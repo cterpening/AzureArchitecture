@@ -1,0 +1,26 @@
+# Static Website - Terraform Variables Example
+# Copy this file to terraform.tfvars and update with your values
+
+# Resource naming
+resource_prefix = "staticweb"
+location        = "eastus"
+swa_location    = "eastus2"  # Static Web Apps available in limited regions
+
+# Tags
+tags = {
+  Environment = "Development"
+  Project     = "StaticWebsite"
+  ManagedBy   = "Terraform"
+  Owner       = "YourName"
+}
+
+# Static Web App Configuration
+sku_tier = "Free"  # Free or Standard
+sku_size = "Free"  # Free or Standard
+
+# Custom Domain (Optional)
+custom_domain = ""  # e.g., "www.example.com" - leave empty to skip
+
+# Monitoring (Optional)
+enable_application_insights = false
+log_retention_days          = 30
