@@ -61,9 +61,9 @@ Catalog entries should use one of these statuses:
 | Title | Category | Status | Path | Source |
 |---|---|---|---|---|
 | Event Hubs and Azure Functions - Performance and Scale | integration | implemented | `integration/event-hubs-functions-performance/` | Source link pending confirmation |
-| Basic Web Application on Azure | web | planned | `web/basic-web-application/` | [Basic web application](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/basic-web-app) |
-| Serverless API with Azure Functions and API Management | integration | planned | `integration/serverless-api/` | [Serverless web application](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/serverless/web-app) |
-| Static Website with Azure Static Web Apps | web | planned | `web/static-website/` | [Static web app with API](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/static-web-app-with-api) |
+| Basic Web Application on Azure | web | implemented | `web/basic-web-application/` | [Basic web application](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/basic-web-app) |
+| Serverless API with Azure Functions and API Management | integration | implemented | `integration/serverless-api/` | [Serverless web application](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/serverless/web-app) |
+| Static Website with Azure Static Web Apps | web | implemented | `web/static-website/` | [Static web app with API](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/static-web-app-with-api) |
 
 ## Per-Solution Documentation Standard
 
