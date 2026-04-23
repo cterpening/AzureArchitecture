@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "resourcePrefix": {
+      "value": "staticweb"
+    },
+    "location": {
+      "value": "eastus"
+    },
+    "swaLocation": {
+      "value": "eastus2"
+    },
+    "tags": {
+      "value": {
+        "Environment": "Development",
+        "Project": "StaticWebsite",
+        "ManagedBy": "Bicep",
+        "Owner": "YourName"
+      }
+    },
+    "skuTier": {
+      "value": "Free"
+    },
+    "skuSize": {
+      "value": "Free"
+    },
+    "customDomain": {
+      "value": ""
+    },
+    "enableApplicationInsights": {
+      "value": false
+    },
+    "logRetentionDays": {
+      "value": 30
+    }
+  }
+}
