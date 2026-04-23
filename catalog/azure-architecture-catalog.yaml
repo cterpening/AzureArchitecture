@@ -1,0 +1,156 @@
+catalog_version: 1
+generated_at_utc: 2026-04-23T21:21:00Z
+source_index:
+  browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+  notes: >
+    Initial scaffold catalog for tracking Azure Architecture Center implementations.
+    Source-page discovery for some entries is still being refined.
+
+statuses:
+  - implemented
+  - in-progress
+  - planned
+  - blocked
+  - not-started
+
+categories:
+  - slug: integration
+    name: Integration
+    description: Messaging, event-driven integration, and workflow solutions
+  - slug: data
+    name: Data
+    description: Analytics, storage, streaming, and data platform solutions
+  - slug: ai-ml
+    name: AI and ML
+    description: AI, ML, generative AI, and intelligent application solutions
+  - slug: networking
+    name: Networking
+    description: Connectivity, topology, routing, and edge network solutions
+  - slug: security
+    name: Security
+    description: Identity, governance, security, and compliance solutions
+  - slug: web
+    name: Web
+    description: Web applications, APIs, and front-end delivery solutions
+  - slug: compute
+    name: Compute
+    description: VM, container, serverless, and general compute solutions
+  - slug: devops
+    name: DevOps
+    description: Delivery, automation, platform engineering, and operations solutions
+  - slug: hybrid
+    name: Hybrid
+    description: Hybrid, multicloud, and edge deployment solutions
+  - slug: industry
+    name: Industry
+    description: Industry and vertical-specific reference solutions
+  - slug: planned
+    name: Planned
+    description: Temporary holding category for entries not yet categorized
+
+entries:
+  - id: integration-event-hubs-functions-performance
+    title: Event Hubs and Azure Functions - Performance and Scale
+    category: integration
+    status: implemented
+    path: integration/event-hubs-functions-performance/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: null
+      article_title: null
+      note: Original source article link still needs confirmation
+    implementation:
+      type: terraform
+      has_architecture_doc: true
+      has_examples: true
+      readme_path: integration/event-hubs-functions-performance/README.md
+      architecture_path: integration/event-hubs-functions-performance/ARCHITECTURE.md
+    tags:
+      - azure-functions
+      - event-hubs
+      - integration
+      - serverless
+      - streaming
+      - performance
+    notes:
+      - Full Terraform implementation with examples
+      - Organized under integration category folder
+
+  - id: web-basic-web-application
+    title: Basic Web Application on Azure
+    category: web
+    status: planned
+    path: web/basic-web-application/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/basic-web-app
+      article_title: Basic web application
+      note: Foundational pattern for web app hosting with App Service
+    implementation:
+      type: pending
+      has_architecture_doc: false
+      has_examples: false
+      readme_path: web/basic-web-application/README.md
+      architecture_path: null
+    tags:
+      - app-service
+      - web-app
+      - sql-database
+      - application-insights
+    notes:
+      - Simple, scalable web application pattern
+      - Good starting point for web app implementations
+
+  - id: integration-serverless-api
+    title: Serverless API with Azure Functions and API Management
+    category: integration
+    status: planned
+    path: integration/serverless-api/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/serverless/web-app
+      article_title: Serverless web application
+      note: Serverless API pattern with Functions and API Management
+    implementation:
+      type: pending
+      has_architecture_doc: false
+      has_examples: false
+      readme_path: integration/serverless-api/README.md
+      architecture_path: null
+    tags:
+      - azure-functions
+      - api-management
+      - serverless
+      - api
+      - integration
+    notes:
+      - Cost-effective serverless API pattern
+      - Combines Functions with API gateway capabilities
+
+  - id: web-static-website
+    title: Static Website with Azure Static Web Apps
+    category: web
+    status: planned
+    path: web/static-website/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/static-web-app-with-api
+      article_title: Static web app with API
+      note: Modern static website with integrated CDN and serverless APIs
+    implementation:
+      type: pending
+      has_architecture_doc: false
+      has_examples: false
+      readme_path: web/static-website/README.md
+      architecture_path: null
+    tags:
+      - static-web-apps
+      - cdn
+      - jamstack
+      - spa
+      - serverless
+    notes:
+      - Ideal for JAMstack and SPA applications
+      - Built-in CI/CD and global distribution
+
+# Made with Bob

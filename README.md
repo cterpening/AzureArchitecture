@@ -1,0 +1,103 @@
+# Azure Architecture Implementations Catalog
+
+This repository is organized to track and implement Azure Architecture Center solutions as reusable infrastructure and documentation assets.
+
+## Repository Goals
+
+- Maintain a root index of implemented and planned architectures
+- Preserve the original Microsoft Learn source link for every solution
+- Group solutions into consistent category folders
+- Track implementation status in a machine-readable catalog
+- Provide detailed documentation in each solution folder
+
+## Structure
+
+```text
+integration/
+  event-hubs-functions-performance/
+    README.md
+    ARCHITECTURE.md
+    main.tf
+    variables.tf
+    outputs.tf
+  serverless-api/
+    README.md
+web/
+  basic-web-application/
+    README.md
+  static-website/
+    README.md
+catalog/
+  azure-architecture-catalog.yaml
+```
+
+## Categories
+
+Solutions are organized into category folders:
+
+- `integration/` - messaging, integration, event-driven, and workflow patterns
+- `data/` - analytics, storage, data platform, and streaming patterns
+- `ai-ml/` - AI, ML, generative AI, and intelligent app patterns
+- `networking/` - network topology, connectivity, and edge patterns
+- `security/` - identity, governance, compliance, and security patterns
+- `web/` - web apps, APIs, and front-end delivery patterns
+- `compute/` - virtual machines, containers, batch, and general compute patterns
+- `devops/` - platform engineering, CI/CD, operations, and deployment patterns
+- `hybrid/` - hybrid, multicloud, and edge deployment patterns
+- `industry/` - industry-specific and vertical solution patterns
+
+## Status Model
+
+Catalog entries should use one of these statuses:
+
+- `implemented`
+- `in-progress`
+- `planned`
+- `blocked`
+- `not-started`
+
+## Current Index
+
+| Title | Category | Status | Path | Source |
+|---|---|---|---|---|
+| Event Hubs and Azure Functions - Performance and Scale | integration | implemented | `integration/event-hubs-functions-performance/` | Source link pending confirmation |
+| Basic Web Application on Azure | web | planned | `web/basic-web-application/` | [Basic web application](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/basic-web-app) |
+| Serverless API with Azure Functions and API Management | integration | planned | `integration/serverless-api/` | [Serverless web application](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/serverless/web-app) |
+| Static Website with Azure Static Web Apps | web | planned | `web/static-website/` | [Static web app with API](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/static-web-app-with-api) |
+
+## Per-Solution Documentation Standard
+
+Each solution folder should contain:
+
+- `README.md` with:
+  - title
+  - summary
+  - original source link
+  - category
+  - implementation status
+  - architecture overview
+  - deployed resources
+  - prerequisites
+  - usage steps
+  - customization guidance
+  - operational considerations
+  - cost considerations
+  - security considerations
+  - known gaps
+  - next steps
+- `ARCHITECTURE.md` for detailed design notes and diagrams
+- implementation files such as Terraform, Bicep, scripts, examples, and test assets
+
+## Tracking Workflow
+
+1. Add or update an entry in `catalog/azure-architecture-catalog.yaml`
+2. Create the category and solution folder if it does not exist (e.g., `integration/solution-name/`)
+3. Add a detailed `README.md` with the source URL and implementation notes
+4. Add or update implementation assets
+5. Update this root index table
+
+## Notes
+
+- Repository uses a flat category structure: `<category>/<solution-slug>/`
+- Three Azure Architecture Center implementations added with proper source attribution
+- Event Hubs implementation relocated to `integration/` category for consistency
