@@ -1,0 +1,47 @@
+# Example terraform.tfvars file
+# Copy this file to terraform.tfvars and customize the values
+
+# Project Configuration
+project_name = "eventhub-func"
+environment  = "dev"
+location     = "eastus"
+
+# Event Hubs Configuration
+eventhub_sku              = "Standard"  # Options: Basic, Standard, Premium
+eventhub_capacity         = 2           # Throughput units
+eventhub_partition_count  = 4           # Number of partitions (2-32)
+eventhub_message_retention = 1          # Days (1-7 for Standard, 1-90 for Premium)
+
+# Auto-inflate settings (optional)
+enable_auto_inflate         = true
+maximum_throughput_units    = 10
+
+# Function App Configuration
+function_app_plan_type      = "Premium"  # Options: Consumption, Premium, Dedicated
+function_app_sku            = "EP1"      # EP1, EP2, EP3 for Premium; Y1 for Consumption
+function_app_runtime        = "dotnet"   # Options: dotnet, node, python, java
+function_app_runtime_version = "8"       # Version depends on runtime
+
+# Premium plan scaling
+function_app_worker_count         = 1
+maximum_elastic_worker_count      = 10
+
+# Storage Configuration
+storage_account_tier             = "Standard"
+storage_account_replication_type = "ZRS"  # Options: LRS, GRS, RAGRS, ZRS
+
+# Monitoring
+enable_application_insights   = true
+log_analytics_retention_days  = 30
+
+# Security
+enable_managed_identity = true
+allowed_ip_ranges       = []  # Add IP ranges if needed, e.g., ["1.2.3.4/32"]
+
+# Tags
+tags = {
+  ManagedBy   = "Terraform"
+  Purpose     = "EventProcessing"
+  CostCenter  = "Engineering"
+  Owner       = "Platform Team"
+}

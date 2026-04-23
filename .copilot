@@ -1,0 +1,347 @@
+# Azure Architecture Implementations Catalog - Copilot Instructions
+
+## Repository Purpose
+This repository tracks and implements Azure Architecture Center solutions as reusable infrastructure and documentation assets. Each implementation includes proper source attribution, comprehensive documentation, and infrastructure as code.
+
+## Repository Structure
+
+### Directory Layout
+```
+<category>/
+  <solution-slug>/
+    README.md           # Required: Complete solution documentation
+    ARCHITECTURE.md     # Optional: Detailed architecture notes
+    main.tf            # Optional: Terraform main configuration (root level)
+    variables.tf       # Optional: Terraform variables
+    outputs.tf         # Optional: Terraform outputs
+    terraform.tfvars.example  # Optional: Example variable values
+    bicep/             # Optional: Bicep implementation folder
+      main.bicep       # Bicep main file
+      parameters.json  # Bicep parameters
+      README.md        # Bicep-specific documentation
+    examples/          # Optional: Sample code and usage examples
+catalog/
+  azure-architecture-catalog.yaml  # Required: Machine-readable catalog
+README.md              # Required: Root index and overview
+```
+
+### Dual IaC Implementation Pattern
+Solutions should ideally provide both Terraform and Bicep implementations:
+
+**Terraform (Root Level):**
+- Place Terraform files at the solution root
+- Standard files: `main.tf`, `variables.tf`, `outputs.tf`
+- Include `terraform.tfvars.example` with sample values
+- Add `.terraform.lock.hcl` to version control
+
+**Bicep (Subfolder):**
+- Place Bicep files in `bicep/` subfolder
+- Standard files: `main.bicep`, `parameters.json`
+- Include `bicep/README.md` with Bicep-specific deployment instructions
+- Use same parameter values/examples as Terraform for consistency
+
+**Benefits:**
+- Users can choose their preferred IaC tool
+- Maintains consistency across implementations
+- Easy to compare approaches
+- Demonstrates best practices for both tools
+
+### Category Folders
+Solutions are organized into category folders at the root level:
+- `integration/` - messaging, integration, event-driven, and workflow patterns
+- `data/` - analytics, storage, data platform, and streaming patterns
+- `ai-ml/` - AI, ML, generative AI, and intelligent app patterns
+- `networking/` - network topology, connectivity, and edge patterns
+- `security/` - identity, governance, compliance, and security patterns
+- `web/` - web apps, APIs, and front-end delivery patterns
+- `compute/` - virtual machines, containers, batch, and general compute patterns
+- `devops/` - platform engineering, CI/CD, operations, and deployment patterns
+- `hybrid/` - hybrid, multicloud, and edge deployment patterns
+- `industry/` - industry-specific and vertical solution patterns
+
+## Adding a New Architecture Implementation
+
+### Step 1: Select Source Architecture
+- Browse Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/browse/
+- Choose an architecture with clear documentation
+- Note the exact article URL and title
+
+### Step 2: Create Catalog Entry
+Add entry to `catalog/azure-architecture-catalog.yaml`:
+
+```yaml
+- id: <category>-<solution-slug>
+  title: <Full Architecture Title>
+  category: <category>
+  status: planned  # or implemented, in-progress, blocked, not-started
+  path: <category>/<solution-slug>/
+  source:
+    browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+    article_url: <exact-article-url>
+    article_title: <exact-article-title>
+    note: <brief-description>
+  implementation:
+    type: terraform  # or bicep, arm, pending
+    has_architecture_doc: true/false
+    has_examples: true/false
+    readme_path: <category>/<solution-slug>/README.md
+    architecture_path: <category>/<solution-slug>/ARCHITECTURE.md  # if exists
+  tags:
+    - <relevant-tag-1>
+    - <relevant-tag-2>
+  notes:
+    - <implementation-note-1>
+    - <implementation-note-2>
+```
+
+### Step 3: Create Solution Folder
+```bash
+mkdir -p <category>/<solution-slug>
+```
+
+### Step 4: Create README.md
+Every solution MUST have a comprehensive README.md with these sections:
+
+```markdown
+# <Architecture Title>
+
+## Summary
+Brief description of the architecture and its purpose.
+
+## Source
+- Browse Index: https://learn.microsoft.com/en-us/azure/architecture/browse/
+- Original Source Article: <exact-url>
+- Source Status: Implemented/Planned
+
+## Classification
+- Category: <category>
+- Implementation Status: planned/implemented/in-progress
+- Solution Slug: `<solution-slug>`
+
+## Architecture Overview
+Description of the solution and key Azure services used.
+
+## Key Features
+- Feature 1
+- Feature 2
+
+## Deployed Azure Resources
+List of Azure resources deployed by this solution.
+
+## Prerequisites
+- Azure subscription
+- Required tools and dependencies
+
+## Architecture Components
+Detailed description of each component.
+
+## Configuration Options
+Key configuration parameters and customization options.
+
+## Security Considerations
+Security best practices and recommendations.
+
+## Cost Considerations
+Cost factors and optimization tips.
+
+## Operational Considerations
+Deployment, monitoring, and maintenance guidance.
+
+## Known Gaps
+Current limitations or missing features.
+
+## Next Steps
+Future improvements and enhancements.
+```
+
+### Step 5: Add Implementation Files
+
+**For Terraform Implementation:**
+1. Create at solution root level:
+   - `main.tf` - Main resource definitions
+   - `variables.tf` - Input variables with descriptions and defaults
+   - `outputs.tf` - Output values
+   - `terraform.tfvars.example` - Example variable values (DO NOT include secrets)
+   - `.terraform.lock.hcl` - Dependency lock file (commit to repo)
+
+2. Follow Terraform best practices:
+   - Use meaningful resource names
+   - Add descriptions to all variables
+   - Include validation rules where appropriate
+   - Use locals for computed values
+   - Add comments for complex logic
+
+**For Bicep Implementation:**
+1. Create `bicep/` subfolder in solution directory
+2. Create Bicep files:
+   - `bicep/main.bicep` - Main Bicep template
+   - `bicep/parameters.json` - Parameter values (use same values as Terraform example)
+   - `bicep/README.md` - Bicep-specific deployment instructions
+
+3. Bicep README.md should include:
+   ```markdown
+   # Bicep Deployment
+   
+   ## Prerequisites
+   - Azure CLI with Bicep support
+   - Azure subscription
+   
+   ## Deployment
+   ```bash
+   # Login to Azure
+   az login
+   
+   # Set subscription
+   az account set --subscription <subscription-id>
+   
+   # Create resource group
+   az group create --name <rg-name> --location <location>
+   
+   # Deploy
+   az deployment group create \
+     --resource-group <rg-name> \
+     --template-file main.bicep \
+     --parameters parameters.json
+   ```
+   
+   ## Parameters
+   List and describe key parameters
+   ```
+
+4. Follow Bicep best practices:
+   - Use parameter decorators (@description, @minLength, etc.)
+   - Use same parameter names as Terraform variables when possible
+   - Include resource naming conventions
+   - Add comments for complex expressions
+   - Use modules for reusable components
+
+**Consistency Between Terraform and Bicep:**
+- Use identical parameter/variable names where possible
+- Deploy the same Azure resources with same configurations
+- Use same example values in tfvars.example and parameters.json
+- Ensure both produce equivalent infrastructure
+- Document any differences in approach or capabilities
+
+**Additional Files:**
+- Add example code in `examples/` folder
+- Create `ARCHITECTURE.md` for detailed design notes
+- Include any helper scripts or utilities
+
+### Step 6: Update Root README.md
+Add entry to the Current Index table:
+
+```markdown
+| <Title> | <category> | <status> | `<category>/<solution-slug>/` | [<link-text>](<url>) |
+```
+
+## Naming Conventions
+
+### Solution Slugs
+- Use lowercase with hyphens
+- Be descriptive but concise
+- Examples: `event-hubs-functions-performance`, `basic-web-application`, `serverless-api`
+
+### File Names
+- `README.md` - Always uppercase
+- `ARCHITECTURE.md` - Always uppercase
+- `main.tf`, `variables.tf`, `outputs.tf` - Lowercase for Terraform
+- `main.bicep`, `parameters.json` - Lowercase for Bicep
+
+### IDs in Catalog
+Format: `<category>-<solution-slug>`
+Example: `integration-event-hubs-functions-performance`
+
+## Status Values
+Use these exact status values in the catalog:
+- `implemented` - Fully implemented with IaC and documentation
+- `in-progress` - Currently being developed
+- `planned` - Documented but not yet implemented
+- `blocked` - Blocked by dependencies or issues
+- `not-started` - Identified but no work started
+
+## Source Attribution Rules
+ALWAYS include:
+1. Exact Azure Architecture Center article URL
+2. Exact article title from Microsoft Learn
+3. Link in the README.md Source section
+4. Link in the catalog YAML source section
+5. Link in the root README.md index table
+
+## Documentation Standards
+
+### README.md Requirements
+- Must include all standard sections listed above
+- Must link to original Microsoft source
+- Must describe all deployed resources
+- Must include security and cost considerations
+- Must document known gaps and limitations
+
+### ARCHITECTURE.md (Optional)
+Use for:
+- Detailed design decisions
+- Architecture diagrams (as code or images)
+- Deep technical explanations
+- Alternative approaches considered
+
+## Implementation Types
+- `terraform` - Terraform IaC implementation
+- `bicep` - Azure Bicep implementation
+- `arm` - ARM template implementation
+- `pending` - Not yet implemented
+
+## Tags
+Use relevant tags for searchability:
+- Azure service names (e.g., `azure-functions`, `event-hubs`, `app-service`)
+- Pattern types (e.g., `serverless`, `microservices`, `streaming`)
+- Technology categories (e.g., `integration`, `web-app`, `api`)
+
+## Common Tasks
+
+### Relocating a Solution
+1. Move folder: `mv old/path new/path`
+2. Update `catalog/azure-architecture-catalog.yaml` paths
+3. Update root `README.md` index table
+4. Update any cross-references
+
+### Updating Implementation Status
+1. Update status in `catalog/azure-architecture-catalog.yaml`
+2. Update status in root `README.md` index table
+3. Update implementation section in catalog entry
+4. Update solution README.md if needed
+
+### Adding Examples
+1. Create `examples/` folder in solution directory
+2. Add well-commented example code
+3. Include README.md in examples folder
+4. Update catalog entry: `has_examples: true`
+
+## Quality Checklist
+Before marking a solution as "implemented":
+- [ ] README.md includes all required sections
+- [ ] Source attribution is complete and accurate
+- [ ] Catalog entry is complete
+- [ ] Root README.md index is updated
+- [ ] IaC code is tested and working
+- [ ] Examples are provided (if applicable)
+- [ ] Documentation is clear and comprehensive
+- [ ] Security considerations are documented
+- [ ] Cost considerations are documented
+
+## Best Practices
+1. Always start with the official Azure Architecture Center article
+2. Preserve exact source URLs and titles
+3. Keep documentation comprehensive but concise
+4. Use consistent formatting and structure
+5. Test all IaC code before committing
+6. Document known limitations honestly
+7. Keep the catalog YAML synchronized with actual files
+8. Use meaningful commit messages
+9. Update all three locations: catalog YAML, root README, solution README
+
+## File Locations Reference
+- Catalog: `catalog/azure-architecture-catalog.yaml`
+- Root index: `README.md` (Current Index section)
+- Solution docs: `<category>/<solution-slug>/README.md`
+- Architecture details: `<category>/<solution-slug>/ARCHITECTURE.md`
+- IaC code: `<category>/<solution-slug>/*.tf` or `*.bicep`
+- Examples: `<category>/<solution-slug>/examples/`
