@@ -1,0 +1,36 @@
+# Basic Web Application - Terraform Variables Example
+# Copy this file to terraform.tfvars and update with your values
+
+# Resource naming
+resource_prefix = "basicweb"
+location        = "eastus"
+
+# Tags
+tags = {
+  Environment = "Development"
+  Project     = "BasicWebApp"
+  ManagedBy   = "Terraform"
+  Owner       = "YourName"
+}
+
+# SQL Server Configuration
+sql_admin_username       = "sqladmin"
+sql_aad_admin_login      = "admin@yourdomain.com"
+sql_aad_admin_object_id  = "00000000-0000-0000-0000-000000000000"
+
+# Database Configuration
+database_name           = "AppDatabase"
+database_max_size_gb    = 2
+database_sku            = "S0"  # Basic, S0, S1, P1, etc.
+database_zone_redundant = false
+
+# App Service Configuration
+app_service_sku       = "B1"  # B1, S1, P1v2, P2v2, etc.
+app_service_always_on = false # Set to true for production (requires S1 or higher)
+dotnet_version        = "8.0"
+environment           = "Development"
+health_check_path     = "/health"
+enable_staging_slot   = false # Set to true to enable staging slot
+
+# Monitoring
+log_retention_days = 30

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "resourcePrefix": {
+      "value": "basicweb"
+    },
+    "location": {
+      "value": "eastus"
+    },
+    "tags": {
+      "value": {
+        "Environment": "Development",
+        "Project": "BasicWebApp",
+        "ManagedBy": "Bicep",
+        "Owner": "YourName"
+      }
+    },
+    "logRetentionDays": {
+      "value": 30
+    },
+    "sqlAdminUsername": {
+      "value": "sqladmin"
+    },
+    "sqlAdminPassword": {
+      "value": "REPLACE_WITH_SECURE_PASSWORD"
+    },
+    "sqlAadAdminLogin": {
+      "value": "admin@yourdomain.com"
+    },
+    "sqlAadAdminObjectId": {
+      "value": "00000000-0000-0000-0000-000000000000"
+    },
+    "databaseName": {
+      "value": "AppDatabase"
+    },
+    "databaseMaxSizeGB": {
+      "value": 2
+    },
+    "databaseSku": {
+      "value": "S0"
+    },
+    "databaseZoneRedundant": {
+      "value": false
+    },
+    "appServiceSku": {
+      "value": "B1"
+    },
+    "appServiceAlwaysOn": {
+      "value": false
+    },
+    "dotnetVersion": {
+      "value": "8.0"
+    },
+    "environment": {
+      "value": "Development"
+    },
+    "healthCheckPath": {
+      "value": "/health"
+    },
+    "enableStagingSlot": {
+      "value": false
+    }
+  }
+}
