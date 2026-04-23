@@ -400,3 +400,35 @@ Before committing IaC code:
 - Architecture details: `<category>/<solution-slug>/ARCHITECTURE.md`
 - IaC code: `<category>/<solution-slug>/*.tf` or `*.bicep`
 - Examples: `<category>/<solution-slug>/examples/`
+
+## Implementation Commit History
+
+### Basic Web Application (web/basic-web-application/)
+- **Commit**: 1b682f5
+- **Date**: 2026-04-23
+- **Message**: "Add Basic Web Application implementation with Terraform, Bicep, and example code"
+- **Files Added**:
+  - Terraform: main.tf, variables.tf, outputs.tf, terraform.tfvars.example
+  - Bicep: bicep/main.bicep, bicep/parameters.example.json, bicep/README.md
+  - Documentation: README.md, ARCHITECTURE.md
+  - Examples: examples/Program.cs, examples/BasicWebApp.csproj, examples/appsettings.json, examples/README.md
+  - Other: .gitignore
+- **Status**: Completed and pushed to main
+
+### Serverless API (integration/serverless-api/)
+- **Status**: In progress
+- **Planned Files**:
+  - Terraform: main.tf, variables.tf, outputs.tf, terraform.tfvars.example
+  - Bicep: bicep/main.bicep, bicep/parameters.example.json, bicep/README.md
+  - Documentation: ARCHITECTURE.md (README.md already exists)
+  - Examples: examples/HttpTrigger.cs, examples/host.json, examples/README.md
+  - Other: .gitignore
+
+### Static Website (web/static-website/)
+- **Status**: Planned
+- **Planned Files**:
+  - Terraform: main.tf, variables.tf, outputs.tf, terraform.tfvars.example
+  - Bicep: bicep/main.bicep, bicep/parameters.example.json, bicep/README.md
+  - Documentation: ARCHITECTURE.md (README.md already exists)
+  - Examples: examples/index.html, examples/staticwebapp.config.json, examples/README.md
+  - Other: .gitignore
