@@ -1,0 +1,74 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "projectName": {
+      "value": "eventhub-func"
+    },
+    "environment": {
+      "value": "dev"
+    },
+    "location": {
+      "value": "eastus"
+    },
+    "eventhubSku": {
+      "value": "Standard"
+    },
+    "eventhubCapacity": {
+      "value": 2
+    },
+    "eventhubPartitionCount": {
+      "value": 4
+    },
+    "eventhubMessageRetention": {
+      "value": 1
+    },
+    "enableAutoInflate": {
+      "value": true
+    },
+    "maximumThroughputUnits": {
+      "value": 10
+    },
+    "functionAppPlanType": {
+      "value": "Premium"
+    },
+    "functionAppSku": {
+      "value": "EP1"
+    },
+    "functionAppRuntime": {
+      "value": "dotnet"
+    },
+    "functionAppRuntimeVersion": {
+      "value": "8"
+    },
+    "functionAppWorkerCount": {
+      "value": 1
+    },
+    "maximumElasticWorkerCount": {
+      "value": 10
+    },
+    "storageAccountTier": {
+      "value": "Standard"
+    },
+    "storageAccountReplicationType": {
+      "value": "ZRS"
+    },
+    "enableApplicationInsights": {
+      "value": true
+    },
+    "logAnalyticsRetentionDays": {
+      "value": 30
+    },
+    "enableManagedIdentity": {
+      "value": true
+    },
+    "tags": {
+      "value": {
+        "ManagedBy": "Bicep",
+        "Purpose": "EventProcessing",
+        "CostCenter": "Engineering",
+        "Owner": "Platform Team"
+      }
+    }
+  }
+}
