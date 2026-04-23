@@ -84,7 +84,7 @@ entries:
   - id: web-basic-web-application
     title: Basic Web Application on Azure
     category: web
-    status: planned
+    status: implemented
     path: web/basic-web-application/
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
@@ -92,24 +92,29 @@ entries:
       article_title: Basic web application
       note: Foundational pattern for web app hosting with App Service
     implementation:
-      type: pending
-      has_architecture_doc: false
-      has_examples: false
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: true
       readme_path: web/basic-web-application/README.md
-      architecture_path: null
+      architecture_path: web/basic-web-application/ARCHITECTURE.md
+      terraform_path: web/basic-web-application/
+      bicep_path: web/basic-web-application/bicep/
     tags:
       - app-service
       - web-app
       - sql-database
       - application-insights
+      - terraform
+      - bicep
     notes:
-      - Simple, scalable web application pattern
-      - Good starting point for web app implementations
+      - Full Terraform and Bicep implementations
+      - .NET 8 example application included
+      - Comprehensive architecture documentation
 
   - id: integration-serverless-api
     title: Serverless API with Azure Functions and API Management
     category: integration
-    status: planned
+    status: implemented
     path: integration/serverless-api/
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
@@ -117,25 +122,30 @@ entries:
       article_title: Serverless web application
       note: Serverless API pattern with Functions and API Management
     implementation:
-      type: pending
-      has_architecture_doc: false
-      has_examples: false
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: true
       readme_path: integration/serverless-api/README.md
-      architecture_path: null
+      architecture_path: integration/serverless-api/ARCHITECTURE.md
+      terraform_path: integration/serverless-api/
+      bicep_path: integration/serverless-api/bicep/
     tags:
       - azure-functions
       - api-management
       - serverless
       - api
       - integration
+      - terraform
+      - bicep
     notes:
-      - Cost-effective serverless API pattern
-      - Combines Functions with API gateway capabilities
+      - Full Terraform and Bicep implementations
+      - .NET 8 isolated worker Functions example
+      - Optional Cosmos DB integration
 
   - id: web-static-website
     title: Static Website with Azure Static Web Apps
     category: web
-    status: planned
+    status: implemented
     path: web/static-website/
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
@@ -143,19 +153,24 @@ entries:
       article_title: Static web app with API
       note: Modern static website with integrated CDN and serverless APIs
     implementation:
-      type: pending
-      has_architecture_doc: false
-      has_examples: false
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: true
       readme_path: web/static-website/README.md
-      architecture_path: null
+      architecture_path: web/static-website/ARCHITECTURE.md
+      terraform_path: web/static-website/
+      bicep_path: web/static-website/bicep/
     tags:
       - static-web-apps
       - cdn
       - jamstack
       - spa
       - serverless
+      - terraform
+      - bicep
     notes:
-      - Ideal for JAMstack and SPA applications
-      - Built-in CI/CD and global distribution
+      - Full Terraform and Bicep implementations
+      - Complete HTML/CSS/JS example site
+      - Static Web Apps configuration included
 
 # Made with Bob

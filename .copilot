@@ -416,19 +416,25 @@ Before committing IaC code:
 - **Status**: Completed and pushed to main
 
 ### Serverless API (integration/serverless-api/)
-- **Status**: In progress
-- **Planned Files**:
+- **Commit**: 01dcfb4
+- **Date**: 2026-04-23
+- **Message**: "Add Serverless API implementation with Terraform, Bicep, and example Azure Functions code"
+- **Files Added**:
   - Terraform: main.tf, variables.tf, outputs.tf, terraform.tfvars.example
   - Bicep: bicep/main.bicep, bicep/parameters.example.json, bicep/README.md
   - Documentation: ARCHITECTURE.md (README.md already exists)
-  - Examples: examples/HttpTrigger.cs, examples/host.json, examples/README.md
+  - Examples: examples/HttpTrigger.cs, examples/Program.cs, examples/ServerlessApi.csproj, examples/host.json, examples/README.md
   - Other: .gitignore
+- **Status**: Completed and pushed to main
 
 ### Static Website (web/static-website/)
-- **Status**: Planned
-- **Planned Files**:
+- **Commit**: cfef454
+- **Date**: 2026-04-23
+- **Message**: "Add Static Website implementation with Terraform, Bicep, and example HTML/CSS/JS code"
+- **Files Added**:
   - Terraform: main.tf, variables.tf, outputs.tf, terraform.tfvars.example
   - Bicep: bicep/main.bicep, bicep/parameters.example.json, bicep/README.md
   - Documentation: ARCHITECTURE.md (README.md already exists)
-  - Examples: examples/index.html, examples/staticwebapp.config.json, examples/README.md
+  - Examples: examples/index.html, examples/styles.css, examples/app.js, examples/staticwebapp.config.json, examples/README.md
   - Other: .gitignore
+- **Status**: Completed and pushed to main
