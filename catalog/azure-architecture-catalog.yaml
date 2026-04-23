@@ -1,4 +1,4 @@
-catalog_version: 1
+Ycatalog_version: 1
 generated_at_utc: 2026-04-23T21:21:00Z
 source_index:
   browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
@@ -60,11 +60,13 @@ entries:
       article_title: null
       note: Original source article link still needs confirmation
     implementation:
-      type: terraform
+      type: terraform,bicep
       has_architecture_doc: true
       has_examples: true
       readme_path: integration/event-hubs-functions-performance/README.md
       architecture_path: integration/event-hubs-functions-performance/ARCHITECTURE.md
+      terraform_path: integration/event-hubs-functions-performance/
+      bicep_path: integration/event-hubs-functions-performance/bicep/
     tags:
       - azure-functions
       - event-hubs
@@ -72,8 +74,11 @@ entries:
       - serverless
       - streaming
       - performance
+      - terraform
+      - bicep
     notes:
-      - Full Terraform implementation with examples
+      - Full Terraform and Bicep implementations
+      - Both validated and equivalent infrastructure
       - Organized under integration category folder
 
   - id: web-basic-web-application

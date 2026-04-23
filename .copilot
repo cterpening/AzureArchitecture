@@ -171,6 +171,24 @@ Future improvements and enhancements.
    - Use locals for computed values
    - Add comments for complex logic
 
+3. Validate Terraform configuration:
+   ```bash
+   # Initialize Terraform
+   terraform init
+   
+   # Format code
+   terraform fmt -recursive
+   
+   # Validate configuration
+   terraform validate
+   
+   # Check for issues (optional, requires tflint)
+   tflint
+   
+   # Plan to verify (requires Azure credentials)
+   terraform plan
+   ```
+
 **For Bicep Implementation:**
 1. Create `bicep/` subfolder in solution directory
 2. Create Bicep files:
@@ -214,6 +232,27 @@ Future improvements and enhancements.
    - Include resource naming conventions
    - Add comments for complex expressions
    - Use modules for reusable components
+
+5. Validate Bicep configuration:
+   ```bash
+   # Build Bicep to ARM template (validates syntax)
+   az bicep build --file bicep/main.bicep
+   
+   # Lint Bicep file for best practices
+   az bicep lint --file bicep/main.bicep
+   
+   # Validate deployment (requires Azure credentials and resource group)
+   az deployment group validate \
+     --resource-group <rg-name> \
+     --template-file bicep/main.bicep \
+     --parameters bicep/parameters.json
+   
+   # Generate what-if results (shows what would be deployed)
+   az deployment group what-if \
+     --resource-group <rg-name> \
+     --template-file bicep/main.bicep \
+     --parameters bicep/parameters.json
+   ```
 
 **Consistency Between Terraform and Bicep:**
 - Use identical parameter/variable names where possible
@@ -326,6 +365,22 @@ Before marking a solution as "implemented":
 - [ ] Documentation is clear and comprehensive
 - [ ] Security considerations are documented
 - [ ] Cost considerations are documented
+
+### IaC Validation Checklist
+Before committing IaC code:
+- [ ] **Terraform validation passed:**
+  - [ ] `terraform init` successful
+  - [ ] `terraform fmt` applied
+  - [ ] `terraform validate` passed
+  - [ ] `terraform plan` reviewed (if possible)
+- [ ] **Bicep validation passed:**
+  - [ ] `az bicep build` successful (no errors)
+  - [ ] Warnings reviewed and addressed or documented
+  - [ ] `az bicep lint` passed
+  - [ ] `az deployment group validate` passed (if possible)
+- [ ] Both implementations deploy equivalent infrastructure
+- [ ] Parameter/variable names are consistent between Terraform and Bicep
+- [ ] Example values match in terraform.tfvars.example and parameters.json
 
 ## Best Practices
 1. Always start with the official Azure Architecture Center article
