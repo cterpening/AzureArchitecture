@@ -1,0 +1,68 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "resourcePrefix": {
+      "value": "svrlessapi"
+    },
+    "location": {
+      "value": "eastus"
+    },
+    "tags": {
+      "value": {
+        "Environment": "Development",
+        "Project": "ServerlessAPI",
+        "ManagedBy": "Bicep",
+        "Owner": "YourName"
+      }
+    },
+    "logRetentionDays": {
+      "value": 30
+    },
+    "functionAppPlanSku": {
+      "value": "Y1"
+    },
+    "functionAppAlwaysOn": {
+      "value": false
+    },
+    "dotnetVersion": {
+      "value": "8.0"
+    },
+    "environment": {
+      "value": "Development"
+    },
+    "corsAllowedOrigins": {
+      "value": ["*"]
+    },
+    "apimPublisherName": {
+      "value": "Your Organization"
+    },
+    "apimPublisherEmail": {
+      "value": "admin@yourdomain.com"
+    },
+    "apimSku": {
+      "value": "Developer_1"
+    },
+    "apimSubscriptionRequired": {
+      "value": true
+    },
+    "apimRateLimitCalls": {
+      "value": 100
+    },
+    "apimRateLimitPeriod": {
+      "value": 60
+    },
+    "enableCosmosDb": {
+      "value": false
+    },
+    "cosmosDatabaseName": {
+      "value": "ApiDatabase"
+    },
+    "cosmosContainerName": {
+      "value": "Items"
+    },
+    "cosmosThroughput": {
+      "value": 400
+    }
+  }
+}
