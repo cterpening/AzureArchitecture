@@ -157,21 +157,61 @@ Future improvements and enhancements.
 ### Step 5: Add Implementation Files
 
 **For Terraform Implementation:**
+
+**Modular File Structure (Recommended for Complex Solutions):**
+For solutions with multiple services or complex architectures, use a modular structure:
+
 1. Create at solution root level:
-   - `main.tf` - Main resource definitions
+   - `main.tf` - Provider configuration and documentation comments only
+   - `locals.tf` - Local values, computed variables, and data transformations
    - `variables.tf` - Input variables with descriptions and defaults
    - `outputs.tf` - Output values
    - `terraform.tfvars.example` - Example variable values (DO NOT include secrets)
    - `.terraform.lock.hcl` - Dependency lock file (commit to repo)
+   - Service-specific files (one per major service/component):
+     - `resource-group.tf` - Resource group definitions
+     - `<service-name>.tf` - Resources for specific service (e.g., `storage.tf`, `networking.tf`, `firewall.tf`)
 
-2. Follow Terraform best practices:
+2. Example modular structure:
+   ```
+   solution/
+     main.tf                    # Provider config only
+     locals.tf                  # Local values and transformations
+     variables.tf               # Input variables
+     outputs.tf                 # Output values
+     terraform.tfvars.example   # Example values
+     resource-group.tf          # Resource groups
+     networking.tf              # VNets, subnets, NSGs
+     storage.tf                 # Storage accounts
+     compute.tf                 # VMs, scale sets
+     monitoring.tf              # Log Analytics, App Insights
+     security.tf                # Key Vault, managed identities
+   ```
+
+3. Benefits of modular structure:
+   - **Better organization** - Each service has its own file
+   - **Improved maintainability** - Easy to find and modify specific resources
+   - **Clearer dependencies** - Resource relationships are more apparent
+   - **Easier code reviews** - Reviewers can focus on specific service files
+   - **Scalability** - Easy to add new services without affecting others
+
+**Simple File Structure (For Basic Solutions):**
+For simple solutions with few resources, use traditional structure:
+   - `main.tf` - All resource definitions
+   - `variables.tf` - Input variables
+   - `outputs.tf` - Output values
+   - `terraform.tfvars.example` - Example values
+
+4. Follow Terraform best practices:
    - Use meaningful resource names
    - Add descriptions to all variables
    - Include validation rules where appropriate
    - Use locals for computed values
    - Add comments for complex logic
+   - Group related resources in the same file
+   - Keep main.tf focused on provider configuration in modular structures
 
-3. Validate Terraform configuration:
+5. Validate Terraform configuration:
    ```bash
    # Initialize Terraform
    terraform init
