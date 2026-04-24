@@ -1,0 +1,35 @@
+# Event-Driven Architecture Configuration Example
+# Copy this file to terraform.tfvars and customize the values
+
+# Project Configuration
+project_name = "eventdriven"
+environment  = "dev"
+location     = "eastus"
+
+# Optional: Specify a custom suffix for resource names
+# If not specified, a random suffix will be generated
+# resource_suffix = "abc123"
+
+# Storage Configuration
+storage_replication_type = "LRS"  # Use GRS or GZRS for production
+enable_event_archive     = true
+
+# Service Bus Configuration
+service_bus_sku      = "Standard"  # Use Premium for production with geo-DR
+service_bus_capacity = 1           # Only applies to Premium SKU (1, 2, 4, 8, or 16)
+
+# Function App Configuration
+function_plan_sku = "Y1"  # Y1 = Consumption, EP1/EP2/EP3 = Premium
+
+# Logic Apps Configuration
+enable_logic_apps = true
+
+# Monitoring Configuration
+log_retention_days = 30  # 30-730 days
+
+# Additional Tags
+tags = {
+  CostCenter  = "Engineering"
+  Owner       = "Platform Team"
+  Application = "Event Processing"
+}

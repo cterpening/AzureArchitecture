@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "projectName": {
+      "value": "eventdriven"
+    },
+    "environment": {
+      "value": "dev"
+    },
+    "location": {
+      "value": "eastus"
+    },
+    "storageReplicationType": {
+      "value": "LRS"
+    },
+    "enableEventArchive": {
+      "value": true
+    },
+    "serviceBusSku": {
+      "value": "Standard"
+    },
+    "serviceBusCapacity": {
+      "value": 1
+    },
+    "functionPlanSku": {
+      "value": "Y1"
+    },
+    "enableLogicApps": {
+      "value": true
+    },
+    "logRetentionDays": {
+      "value": 30
+    },
+    "tags": {
+      "value": {
+        "CostCenter": "Engineering",
+        "Owner": "Platform Team",
+        "Application": "Event Processing"
+      }
+    }
+  }
+}

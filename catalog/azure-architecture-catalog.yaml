@@ -1,5 +1,5 @@
 Ycatalog_version: 1
-generated_at_utc: 2026-04-23T21:21:00Z
+generated_at_utc: 2026-04-24T20:35:00Z
 source_index:
   browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
   notes: >
@@ -209,5 +209,114 @@ entries:
       - Container Insights and Log Analytics integration
       - Example Kubernetes manifests included
       - Multi-zone deployment for high availability
+
+  - id: networking-hub-spoke-topology
+    title: Hub-spoke Network Topology
+    category: networking
+    status: implemented
+    path: networking/hub-spoke-topology/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hub-spoke
+      article_title: Hub-spoke network topology in Azure
+      note: Foundational enterprise network segmentation pattern with centralized shared services
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: true
+      readme_path: networking/hub-spoke-topology/README.md
+      architecture_path: networking/hub-spoke-topology/ARCHITECTURE.md
+      terraform_path: networking/hub-spoke-topology/
+      bicep_path: networking/hub-spoke-topology/bicep/
+    tags:
+      - networking
+      - hub-spoke
+      - vnet-peering
+      - azure-firewall
+      - route-tables
+      - network-security-groups
+      - landing-zones
+      - terraform
+      - bicep
+    notes:
+      - Full Terraform and Bicep implementations
+      - Configurable hub and spoke virtual network definitions
+      - Optional Azure Firewall with spoke route tables for centralized egress
+      - Reserved platform subnets for gateway, bastion, and shared services
+      - Example validation guidance and spoke extension sample
+
+  - id: web-multi-region-web-app
+    title: Multi-Region Web Application on Azure
+    category: web
+    status: implemented
+    path: web/multi-region-web-app/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/multi-region
+      article_title: Run a web application in multiple regions
+      note: Regional App Service deployment pattern with Traffic Manager-based failover
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: true
+      readme_path: web/multi-region-web-app/README.md
+      architecture_path: web/multi-region-web-app/ARCHITECTURE.md
+      terraform_path: web/multi-region-web-app/
+      bicep_path: web/multi-region-web-app/bicep/
+    tags:
+      - web
+      - app-service
+      - traffic-manager
+      - multi-region
+      - sql-database
+      - key-vault
+      - application-insights
+      - terraform
+      - bicep
+    notes:
+      - Full Terraform and Bicep implementations
+      - Dual-region App Service and SQL deployment model
+      - Traffic Manager priority routing for regional failover
+      - Regional Key Vault and Application Insights resources
+      - Example operational guidance for failover testing
+  - id: integration-event-driven-architecture
+    title: Event-Driven Architecture on Azure
+    category: integration
+    status: implemented
+    path: integration/event-driven-architecture/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven
+      article_title: Event-driven architecture style
+      note: Comprehensive event-driven pattern with Event Grid, Service Bus, Functions, and Logic Apps
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: true
+      readme_path: integration/event-driven-architecture/README.md
+      architecture_path: integration/event-driven-architecture/ARCHITECTURE.md
+      terraform_path: integration/event-driven-architecture/
+      bicep_path: integration/event-driven-architecture/bicep/
+    tags:
+      - integration
+      - event-driven
+      - event-grid
+      - service-bus
+      - azure-functions
+      - logic-apps
+      - messaging
+      - serverless
+      - terraform
+      - bicep
+    notes:
+      - Full Terraform and Bicep implementations
+      - Event Grid for intelligent event routing with Cloud Events schema
+      - Service Bus topics and subscriptions with dead-lettering
+      - Dual Function Apps for Event Grid and Service Bus processing
+      - Optional Logic Apps for workflow orchestration
+      - Managed identities and RBAC for secure access
+      - Event archival and dead-letter handling
+      - Comprehensive example Function code with .NET 8 isolated worker
+
 
 # Made with Bob

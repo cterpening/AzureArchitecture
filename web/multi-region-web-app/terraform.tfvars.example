@@ -1,0 +1,41 @@
+# Resource naming
+resource_prefix = "multiregionweb"
+
+# Regional configuration
+primary_location   = "eastus"
+secondary_location = "westus2"
+
+# Traffic Manager
+traffic_manager_profile_name = "tm-multiregionweb-prod"
+traffic_manager_dns_name     = "tm-multiregionweb-prod"
+traffic_manager_ttl          = 30
+
+# Tags
+tags = {
+  Environment = "Production"
+  Project     = "MultiRegionWebApp"
+  ManagedBy   = "Terraform"
+  Owner       = "Platform-Team"
+}
+
+# SQL Server configuration
+sql_admin_username      = "sqladmin"
+sql_aad_admin_login     = "admin@yourdomain.com"
+sql_aad_admin_object_id = "00000000-0000-0000-0000-000000000000"
+
+# Database configuration
+database_name           = "AppDatabase"
+database_max_size_gb    = 2
+database_sku            = "S0"
+database_zone_redundant = false
+
+# App Service configuration
+app_service_sku       = "S1"
+app_service_always_on = true
+dotnet_version        = "8.0"
+environment           = "Production"
+health_check_path     = "/health"
+enable_staging_slot   = true
+
+# Monitoring
+log_retention_days = 30

@@ -1,0 +1,11 @@
+{
+  "name": "sharedapp",
+  "vnetName": "vnet-spoke-sharedapp-prod",
+  "addressSpace": "10.3.0.0/16",
+  "subnetName": "workload",
+  "subnetPrefix": "10.3.1.0/24",
+  "tags": {
+    "Workload": "SharedApp",
+    "Tier": "Application"
+  }
+}
