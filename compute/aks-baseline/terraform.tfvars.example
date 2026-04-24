@@ -1,0 +1,75 @@
+# Resource Group Configuration
+resource_group_name = "rg-aks-baseline-prod"
+location            = "eastus"
+
+# AKS Cluster Configuration
+cluster_name       = "aks-baseline-prod"
+dns_prefix         = "aks-baseline-prod"
+kubernetes_version = "1.27"
+
+# Network Configuration
+vnet_address_space                 = ["10.0.0.0/16"]
+system_node_subnet_address_prefix  = "10.0.0.0/22"
+user_node_subnet_address_prefix    = "10.0.4.0/22"
+pod_subnet_address_prefix          = "10.0.8.0/20"
+service_cidr                       = "10.1.0.0/16"
+dns_service_ip                     = "10.1.0.10"
+
+# Network Plugin and Policy
+network_plugin = "azure"   # azure or kubenet
+network_policy = "azure"   # azure, calico, or "" for none
+
+# System Node Pool Configuration
+system_node_count         = 3
+system_node_vm_size       = "Standard_D4s_v3"
+system_node_os_disk_size_gb = 128
+
+# User Node Pool Configuration
+user_node_count_min       = 3
+user_node_count_max       = 10
+user_node_vm_size         = "Standard_D4s_v3"
+user_node_os_disk_size_gb = 128
+enable_auto_scaling       = true
+
+# Security Configuration
+enable_private_cluster = false
+# authorized_ip_ranges = ["1.2.3.4/32", "5.6.7.8/32"]  # Uncomment and add your IPs
+authorized_ip_ranges = []  # Empty list allows all IPs (not recommended for production)
+
+# Azure AD Integration
+# admin_group_object_ids = ["00000000-0000-0000-0000-000000000000"]  # Add your Azure AD group IDs
+admin_group_object_ids = []
+
+# Add-ons Configuration
+enable_azure_policy               = true
+enable_key_vault_secrets_provider = true
+enable_oms_agent                  = true
+
+# Log Analytics Configuration
+log_analytics_workspace_sku   = "PerGB2018"
+log_analytics_retention_days  = 30
+
+# Azure Container Registry Configuration
+acr_name = "acraksbaselineprod"  # Must be globally unique, alphanumeric only
+acr_sku  = "Standard"            # Basic, Standard, or Premium
+
+# ACR Geo-Replication (requires Premium SKU)
+enable_acr_geo_replication    = false
+# acr_geo_replication_locations = ["westus", "westeurope"]
+
+# Advanced Configuration
+enable_node_public_ip   = false
+outbound_type           = "loadBalancer"  # loadBalancer or userDefinedRouting
+load_balancer_sku       = "standard"      # basic or standard
+enable_host_encryption  = false
+enable_azure_rbac       = true
+sku_tier                = "Standard"      # Free or Standard (Standard recommended for production)
+
+# Tags
+tags = {
+  Environment = "Production"
+  ManagedBy   = "Terraform"
+  Pattern     = "AKS-Baseline"
+  CostCenter  = "Engineering"
+  Owner       = "Platform-Team"
+}

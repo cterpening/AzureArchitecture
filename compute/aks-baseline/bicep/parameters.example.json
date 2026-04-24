@@ -1,0 +1,111 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "clusterName": {
+      "value": "aks-baseline-prod"
+    },
+    "location": {
+      "value": "eastus"
+    },
+    "dnsPrefix": {
+      "value": "aks-baseline-prod"
+    },
+    "kubernetesVersion": {
+      "value": "1.27"
+    },
+    "vnetAddressSpace": {
+      "value": "10.0.0.0/16"
+    },
+    "systemNodeSubnetPrefix": {
+      "value": "10.0.0.0/22"
+    },
+    "userNodeSubnetPrefix": {
+      "value": "10.0.4.0/22"
+    },
+    "podSubnetPrefix": {
+      "value": "10.0.8.0/20"
+    },
+    "serviceCidr": {
+      "value": "10.1.0.0/16"
+    },
+    "dnsServiceIp": {
+      "value": "10.1.0.10"
+    },
+    "systemNodeCount": {
+      "value": 3
+    },
+    "systemNodeVmSize": {
+      "value": "Standard_D4s_v3"
+    },
+    "systemNodeOsDiskSizeGb": {
+      "value": 128
+    },
+    "userNodeCountMin": {
+      "value": 3
+    },
+    "userNodeCountMax": {
+      "value": 10
+    },
+    "userNodeVmSize": {
+      "value": "Standard_D4s_v3"
+    },
+    "userNodeOsDiskSizeGb": {
+      "value": 128
+    },
+    "enableAutoScaling": {
+      "value": true
+    },
+    "networkPlugin": {
+      "value": "azure"
+    },
+    "networkPolicy": {
+      "value": "azure"
+    },
+    "enablePrivateCluster": {
+      "value": false
+    },
+    "authorizedIpRanges": {
+      "value": []
+    },
+    "enableAzurePolicy": {
+      "value": true
+    },
+    "enableKeyVaultSecretsProvider": {
+      "value": true
+    },
+    "enableOmsAgent": {
+      "value": true
+    },
+    "logAnalyticsWorkspaceSku": {
+      "value": "PerGB2018"
+    },
+    "logAnalyticsRetentionDays": {
+      "value": 30
+    },
+    "acrName": {
+      "value": "acraksbaselineprod"
+    },
+    "acrSku": {
+      "value": "Standard"
+    },
+    "adminGroupObjectIds": {
+      "value": []
+    },
+    "enableAzureRbac": {
+      "value": true
+    },
+    "skuTier": {
+      "value": "Standard"
+    },
+    "tags": {
+      "value": {
+        "Environment": "Production",
+        "ManagedBy": "Bicep",
+        "Pattern": "AKS-Baseline",
+        "CostCenter": "Engineering",
+        "Owner": "Platform-Team"
+      }
+    }
+  }
+}
