@@ -11,6 +11,19 @@
 | 5 | Azure Kubernetes Service (AKS) Baseline Architecture | compute | 2026-04-24 | Final | ✅ Terraform + Bicep |
 | 6 | Hub-spoke network topology | networking | 2026-04-24 | Final | ✅ Terraform + Bicep |
 | 7 | Multi-region web app | web | 2026-04-24 | Final | ✅ Terraform + Bicep |
+## Terraform Refactoring to Modular Standard 🔧
+
+| # | Pattern | Date | Status |
+|---|---------|------|--------|
+| 1 | Event Hubs and Azure Functions - Performance and Scale | 2026-04-24 | ✅ Refactored to modular structure (8 files) |
+| 2 | Basic Web Application on Azure | 2026-04-24 | ✅ Refactored to modular structure (7 files) |
+| 3 | Serverless API with Azure Functions and API Management | 2026-04-24 | 🔄 In progress |
+| 4 | Static Website with Azure Static Web Apps | 2026-04-24 | ⏳ Pending |
+| 5 | Multi-Region Web Application on Azure | 2026-04-24 | ⏳ Pending |
+| 6 | Event-Driven Architecture on Azure | 2026-04-24 | ⏳ Pending |
+
+**Modular Standard:** Following the pattern established in AKS Baseline and Hub-Spoke Topology, Terraform configurations are split into purpose-specific files (main.tf, locals.tf, resource-group.tf, and resource-specific files) for better organization and maintainability.
+
 | 8 | Event-driven architecture | integration | 2026-04-24 | Final | ✅ Terraform + Bicep |
 
 ## In Progress 🔄
