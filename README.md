@@ -64,6 +64,7 @@ Catalog entries should use one of these statuses:
 | Basic Web Application on Azure | web | implemented | `web/basic-web-application/` | [Basic web application](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/basic-web-app) |
 | Serverless API with Azure Functions and API Management | integration | implemented | `integration/serverless-api/` | [Serverless web application](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/serverless/web-app) |
 | Static Website with Azure Static Web Apps | web | implemented | `web/static-website/` | [Static web app with API](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/static-web-app-with-api) |
+| Azure Kubernetes Service (AKS) Baseline Architecture | compute | implemented | `compute/aks-baseline/` | [Baseline architecture for an AKS cluster](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks) |
 
 ## Per-Solution Documentation Standard
 

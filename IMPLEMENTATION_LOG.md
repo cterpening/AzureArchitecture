@@ -8,6 +8,7 @@
 | 2 | Basic Web Application on Azure | web | 2026-04-23 | 1b682f5 | ✅ Terraform + Bicep |
 | 3 | Serverless API with Azure Functions and API Management | integration | 2026-04-23 | 01dcfb4 | ✅ Terraform + Bicep |
 | 4 | Static Website with Azure Static Web Apps | web | 2026-04-23 | cfef454 | ✅ Terraform + Bicep |
+| 5 | Azure Kubernetes Service (AKS) Baseline Architecture | compute | 2026-04-24 | Pending | ✅ Terraform + Bicep |
 
 ## In Progress 🔄
 
@@ -20,7 +21,6 @@
 ### High Priority - Common Patterns
 | # | Pattern | Category | Source | Priority |
 |---|---------|----------|--------|----------|
-| 5 | Microservices with AKS | compute | [AKS baseline](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks) | High |
 | 6 | Hub-spoke network topology | networking | [Hub-spoke](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hub-spoke) | High |
 | 7 | Multi-region web app | web | [Multi-region](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/multi-region) | High |
 | 8 | Event-driven architecture | integration | [Event-driven](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven) | High |
@@ -48,19 +48,28 @@
 ## Implementation Notes
 
 ### Current Session (2026-04-24)
-- Starting new implementations
-- Will commit after each complete pattern (Terraform + Bicep + docs + examples)
+- Completed AKS Baseline implementation
+- Full Terraform and Bicep implementations with comprehensive documentation
+- Example Kubernetes manifests included
 - Following established patterns from completed implementations
 
+### AKS Baseline Implementation Details
+- **Files Created**: 15+ files including IaC, docs, and examples
+- **Terraform**: main.tf, variables.tf, outputs.tf, terraform.tfvars.example
+- **Bicep**: main.bicep, parameters.example.json, README.md
+- **Documentation**: README.md (349 lines), ARCHITECTURE.md (449 lines)
+- **Examples**: 5 Kubernetes manifests with comprehensive README
+- **Features**: System/user node pools, Azure CNI, network policies, Container Insights, ACR integration
+
 ### Next Up
-Starting with: **Microservices with AKS** (compute category)
-- Common enterprise pattern
-- Good complexity level
+Next implementation: **Hub-spoke network topology** (networking category)
+- Foundational networking pattern
+- Commonly used in enterprise architectures
 - Clear Azure Architecture Center documentation
 
 ## Statistics
-- **Total Completed**: 4
+- **Total Completed**: 5
 - **In Progress**: 0
-- **Planned**: 16+
-- **Categories Covered**: integration (2), web (2)
-- **Categories Pending**: compute, networking, data, ai-ml, devops, security, hybrid, industry
+- **Planned**: 15+
+- **Categories Covered**: integration (2), web (2), compute (1)
+- **Categories Pending**: networking, data, ai-ml, devops, security, hybrid, industry

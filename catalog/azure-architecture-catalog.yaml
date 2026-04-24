@@ -173,4 +173,41 @@ entries:
       - Complete HTML/CSS/JS example site
       - Static Web Apps configuration included
 
+  - id: compute-aks-baseline
+    title: Azure Kubernetes Service (AKS) Baseline Architecture
+    category: compute
+    status: implemented
+    path: compute/aks-baseline/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks
+      article_title: Baseline architecture for an Azure Kubernetes Service (AKS) cluster
+      note: Production-ready AKS cluster with security, monitoring, and high availability
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: true
+      readme_path: compute/aks-baseline/README.md
+      architecture_path: compute/aks-baseline/ARCHITECTURE.md
+      terraform_path: compute/aks-baseline/
+      bicep_path: compute/aks-baseline/bicep/
+    tags:
+      - aks
+      - kubernetes
+      - containers
+      - azure-cni
+      - network-policy
+      - container-registry
+      - log-analytics
+      - azure-monitor
+      - terraform
+      - bicep
+    notes:
+      - Full Terraform and Bicep implementations
+      - System and user node pools with autoscaling
+      - Azure CNI networking with network policies
+      - Container Insights and Log Analytics integration
+      - Example Kubernetes manifests included
+      - Multi-zone deployment for high availability
+
 # Made with Bob
