@@ -20,7 +20,7 @@
 | 3 | Serverless API with Azure Functions and API Management | 2026-04-24 | ✅ Refactored to modular structure (9 files) |
 | 4 | Static Website with Azure Static Web Apps | 2026-04-24 | ✅ Refactored to modular structure (5 files) |
 | 5 | Multi-Region Web Application on Azure | 2026-04-24 | ✅ Refactored to modular structure (8 files) |
-| 6 | Event-Driven Architecture on Azure | 2026-04-24 | ⏳ Pending |
+| 6 | Event-Driven Architecture on Azure | 2026-04-24 | ✅ Refactored to modular structure (11 files) |
 
 **Modular Standard:** Following the pattern established in AKS Baseline and Hub-Spoke Topology, Terraform configurations are split into purpose-specific files (main.tf, locals.tf, resource-group.tf, and resource-specific files) for better organization and maintainability.
 
