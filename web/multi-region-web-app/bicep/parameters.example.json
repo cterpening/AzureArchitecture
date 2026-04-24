@@ -1,0 +1,77 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "resourcePrefix": {
+      "value": "multiregionweb"
+    },
+    "primaryLocation": {
+      "value": "eastus"
+    },
+    "secondaryLocation": {
+      "value": "westus2"
+    },
+    "tags": {
+      "value": {
+        "Environment": "Production",
+        "Project": "MultiRegionWebApp",
+        "ManagedBy": "Bicep",
+        "Owner": "Platform-Team"
+      }
+    },
+    "logRetentionDays": {
+      "value": 30
+    },
+    "trafficManagerProfileName": {
+      "value": "tm-multiregionweb-prod"
+    },
+    "trafficManagerDnsName": {
+      "value": "tm-multiregionweb-prod"
+    },
+    "trafficManagerTtl": {
+      "value": 30
+    },
+    "sqlAdminUsername": {
+      "value": "sqladmin"
+    },
+    "sqlAdminPassword": {
+      "value": "REPLACE_WITH_SECURE_PASSWORD"
+    },
+    "sqlAadAdminLogin": {
+      "value": "admin@yourdomain.com"
+    },
+    "sqlAadAdminObjectId": {
+      "value": "00000000-0000-0000-0000-000000000000"
+    },
+    "databaseName": {
+      "value": "AppDatabase"
+    },
+    "databaseMaxSizeGB": {
+      "value": 2
+    },
+    "databaseSku": {
+      "value": "S0"
+    },
+    "databaseZoneRedundant": {
+      "value": false
+    },
+    "appServiceSku": {
+      "value": "S1"
+    },
+    "appServiceAlwaysOn": {
+      "value": true
+    },
+    "dotnetVersion": {
+      "value": "8.0"
+    },
+    "environment": {
+      "value": "Production"
+    },
+    "healthCheckPath": {
+      "value": "/health"
+    },
+    "enableStagingSlot": {
+      "value": true
+    }
+  }
+}

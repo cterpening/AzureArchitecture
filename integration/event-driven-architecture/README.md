@@ -1,0 +1,372 @@
+# Event-Driven Architecture on Azure
+
+## Overview
+
+This implementation demonstrates an event-driven architecture pattern on Azure, enabling loosely coupled, scalable, and resilient systems through asynchronous event processing. The architecture uses Azure Event Grid for event routing, Azure Service Bus for reliable messaging, Azure Functions for event processing, and Azure Logic Apps for workflow orchestration.
+
+**Source**: [Event-driven architecture style](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven)
+
+**Category**: Integration
+
+**Status**: Implemented ✅
+
+## Architecture
+
+This solution implements a comprehensive event-driven architecture with the following components:
+
+- **Event Grid Topic**: Central event routing hub for publishing and subscribing to events
+- **Service Bus Namespace**: Reliable message queuing with topics and subscriptions
+- **Azure Functions**: Serverless event processors for handling events
+- **Logic Apps**: Workflow orchestration for complex event-driven processes
+- **Storage Account**: Event storage and dead-letter queue for failed events
+- **Application Insights**: Monitoring and diagnostics for event flows
+- **Key Vault**: Secure storage for connection strings and secrets
+
+### Key Features
+
+- **Event Routing**: Event Grid for intelligent event routing with filtering
+- **Reliable Messaging**: Service Bus topics and subscriptions with dead-lettering
+- **Serverless Processing**: Azure Functions with Event Grid and Service Bus triggers
+- **Workflow Orchestration**: Logic Apps for complex event-driven workflows
+- **Event Replay**: Storage-based event archival for replay scenarios
+- **Monitoring**: End-to-end event tracking with Application Insights
+- **Security**: Managed identities and Key Vault integration
+
+## Deployed Resources
+
+### Core Resources
+- **Event Grid Topic** (`Microsoft.EventGrid/topics`)
+- **Service Bus Namespace** (`Microsoft.ServiceBus/namespaces`)
+  - Topics and Subscriptions
+  - Dead-letter queues
+- **Function App** (`Microsoft.Web/sites`)
+  - Consumption or Premium plan
+  - Event Grid and Service Bus triggers
+- **Logic App** (`Microsoft.Logic/workflows`)
+  - Event-driven workflow definitions
+- **Storage Account** (`Microsoft.Storage/storageAccounts`)
+  - Event archive container
+  - Function app storage
+- **Application Insights** (`Microsoft.Insights/components`)
+- **Key Vault** (`Microsoft.KeyVault/vaults`)
+- **Log Analytics Workspace** (`Microsoft.OperationalInsights/workspaces`)
+
+### Supporting Resources
+- **App Service Plan** (if using Premium Functions)
+- **Managed Identity** (System-assigned for Functions and Logic Apps)
+- **Role Assignments** (Event Grid Data Sender, Service Bus Data Owner)
+
+## Prerequisites
+
+- Azure subscription with appropriate permissions
+- Azure CLI or PowerShell
+- Terraform >= 1.0 (for Terraform deployment)
+- Azure Bicep CLI (for Bicep deployment)
+- .NET 8 SDK (for Function app development)
+
+## Deployment
+
+### Using Terraform
+
+1. **Initialize Terraform**:
+   ```bash
+   cd integration/event-driven-architecture
+   terraform init
+   ```
+
+2. **Configure Variables**:
+   ```bash
+   cp terraform.tfvars.example terraform.tfvars
+   # Edit terraform.tfvars with your values
+   ```
+
+3. **Review Plan**:
+   ```bash
+   terraform plan
+   ```
+
+4. **Deploy**:
+   ```bash
+   terraform apply
+   ```
+
+### Using Bicep
+
+1. **Create Parameters File**:
+   ```bash
+   cd integration/event-driven-architecture/bicep
+   cp parameters.example.json parameters.json
+   # Edit parameters.json with your values
+   ```
+
+2. **Deploy**:
+   ```bash
+   az deployment group create \
+     --resource-group <resource-group-name> \
+     --template-file main.bicep \
+     --parameters parameters.json
+   ```
+
+## Configuration
+
+### Key Variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `project_name` | Project name for resource naming | `eventdriven` |
+| `environment` | Environment name (dev, staging, prod) | `dev` |
+| `location` | Azure region | `eastus` |
+| `enable_logic_apps` | Deploy Logic Apps workflow | `true` |
+| `function_plan_sku` | Function App plan SKU | `Y1` (Consumption) |
+| `service_bus_sku` | Service Bus SKU | `Standard` |
+| `enable_event_archive` | Enable event archival to storage | `true` |
+
+### Event Grid Configuration
+
+- **Event Schema**: Cloud Events v1.0
+- **Delivery Retry**: 30 attempts over 24 hours
+- **Dead-letter**: Enabled with blob storage destination
+- **Filtering**: Subject and advanced filtering support
+
+### Service Bus Configuration
+
+- **Message TTL**: 14 days default
+- **Max Delivery Count**: 10
+- **Dead-letter**: Enabled on all subscriptions
+- **Sessions**: Disabled by default (configurable)
+
+## Usage
+
+### Publishing Events to Event Grid
+
+```bash
+# Get Event Grid endpoint
+EVENT_GRID_ENDPOINT=$(terraform output -raw event_grid_endpoint)
+EVENT_GRID_KEY=$(terraform output -raw event_grid_key)
+
+# Publish event
+curl -X POST "$EVENT_GRID_ENDPOINT" \
+  -H "aeg-sas-key: $EVENT_GRID_KEY" \
+  -H "Content-Type: application/json" \
+  -d '[{
+    "id": "unique-event-id",
+    "eventType": "OrderCreated",
+    "subject": "orders/12345",
+    "eventTime": "'$(date -u +%Y-%m-%dT%H:%M:%SZ)'",
+    "data": {
+      "orderId": "12345",
+      "customerId": "customer-001",
+      "amount": 99.99
+    },
+    "dataVersion": "1.0"
+  }]'
+```
+
+### Sending Messages to Service Bus
+
+```bash
+# Get Service Bus connection string
+SERVICE_BUS_CONNECTION=$(terraform output -raw service_bus_connection_string)
+
+# Send message using Azure CLI
+az servicebus topic message send \
+  --namespace-name <namespace-name> \
+  --topic-name orders \
+  --body '{"orderId":"12345","status":"processing"}'
+```
+
+### Monitoring Events
+
+```bash
+# View Application Insights logs
+az monitor app-insights query \
+  --app <app-insights-name> \
+  --analytics-query "traces | where message contains 'Event' | take 50"
+```
+
+## Event Flow Examples
+
+### Order Processing Flow
+
+1. **Order Created Event** → Event Grid Topic
+2. **Event Grid** → Routes to multiple subscribers:
+   - Function App (order validation)
+   - Service Bus Topic (order processing)
+   - Storage Account (event archive)
+3. **Service Bus Subscription** → Function App (inventory check)
+4. **Logic App** → Orchestrates fulfillment workflow
+5. **Completion Event** → Published back to Event Grid
+
+### Error Handling Flow
+
+1. **Processing Failure** → Automatic retry (up to 10 times)
+2. **Max Retries Exceeded** → Message moved to dead-letter queue
+3. **Dead-letter Monitor** → Function App processes failed messages
+4. **Alert** → Notification sent via Logic App
+
+## Customization
+
+### Adding Event Subscriptions
+
+Edit `main.tf` or `main.bicep` to add new Event Grid subscriptions:
+
+```hcl
+resource "azurerm_eventgrid_event_subscription" "custom_subscription" {
+  name  = "custom-subscription"
+  scope = azurerm_eventgrid_topic.main.id
+
+  webhook_endpoint {
+    url = "https://your-endpoint.com/api/events"
+  }
+
+  subject_filter {
+    subject_begins_with = "orders/"
+  }
+}
+```
+
+### Adding Service Bus Topics
+
+```hcl
+resource "azurerm_servicebus_topic" "custom_topic" {
+  name         = "custom-topic"
+  namespace_id = azurerm_servicebus_namespace.main.id
+}
+
+resource "azurerm_servicebus_subscription" "custom_subscription" {
+  name               = "custom-subscription"
+  topic_id           = azurerm_servicebus_topic.custom_topic.id
+  max_delivery_count = 10
+}
+```
+
+### Configuring Function Triggers
+
+See `examples/` directory for sample Function code with Event Grid and Service Bus triggers.
+
+## Operational Considerations
+
+### Monitoring
+
+- **Event Grid Metrics**: Publish success rate, delivery success rate, dropped events
+- **Service Bus Metrics**: Active messages, dead-letter messages, incoming/outgoing messages
+- **Function Metrics**: Execution count, execution duration, failures
+- **Application Insights**: End-to-end transaction tracking with correlation IDs
+
+### Scaling
+
+- **Event Grid**: Automatically scales to handle millions of events per second
+- **Service Bus**: Standard tier supports up to 1000 concurrent connections
+- **Functions**: Consumption plan auto-scales based on event volume
+- **Logic Apps**: Automatically scales based on workflow triggers
+
+### Reliability
+
+- **Event Grid**: Built-in retry with exponential backoff
+- **Service Bus**: Message persistence with dead-lettering
+- **Functions**: Automatic retry policies configurable per trigger
+- **Dead-letter Handling**: Separate queues for failed message analysis
+
+### Disaster Recovery
+
+- **Event Grid**: Geo-redundant by default
+- **Service Bus**: Geo-disaster recovery available in Premium tier
+- **Storage**: GRS or GZRS for event archive
+- **Functions**: Deploy to multiple regions with Traffic Manager
+
+## Cost Considerations
+
+### Estimated Monthly Costs (Development)
+
+- Event Grid: ~$0.60 per million operations
+- Service Bus Standard: ~$10 base + $0.05 per million operations
+- Functions Consumption: ~$0.20 per million executions
+- Logic Apps: ~$0.000125 per action execution
+- Storage: ~$0.02 per GB
+- Application Insights: ~$2.30 per GB ingested
+
+**Total Estimated**: $15-30/month for development workloads
+
+### Cost Optimization
+
+- Use Consumption plan for Functions in dev/test
+- Enable event filtering to reduce unnecessary processing
+- Implement message batching where possible
+- Use Standard tier Service Bus for development
+- Set appropriate message TTL to avoid storage costs
+
+## Security Considerations
+
+### Authentication & Authorization
+
+- **Managed Identity**: Functions and Logic Apps use system-assigned identities
+- **RBAC**: Least-privilege role assignments for Event Grid and Service Bus
+- **Key Vault**: Connection strings and secrets stored securely
+- **SAS Tokens**: Time-limited tokens for Event Grid publishing
+
+### Network Security
+
+- **Private Endpoints**: Optional for Event Grid, Service Bus, and Storage
+- **VNet Integration**: Functions can be deployed in VNet
+- **Service Endpoints**: Restrict access to Azure services only
+- **Firewall Rules**: IP-based restrictions for Event Grid and Service Bus
+
+### Data Protection
+
+- **Encryption at Rest**: All data encrypted using Azure-managed keys
+- **Encryption in Transit**: TLS 1.2+ for all communications
+- **Event Validation**: Webhook signature validation for Event Grid
+- **Message Validation**: Schema validation in Function code
+
+## Known Limitations
+
+- Event Grid has a 1MB event size limit
+- Service Bus Standard tier has 256KB message size limit
+- Consumption Functions have 5-minute execution timeout
+- Event Grid webhook endpoints must respond within 30 seconds
+- Service Bus sessions not enabled by default (requires configuration)
+
+## Troubleshooting
+
+### Events Not Being Delivered
+
+1. Check Event Grid metrics for failed deliveries
+2. Verify webhook endpoint is accessible and returns 200 OK
+3. Check dead-letter storage for failed events
+4. Verify Event Grid subscription filters
+
+### Service Bus Messages Stuck
+
+1. Check dead-letter queue for failed messages
+2. Verify Function app is running and scaled
+3. Check Application Insights for processing errors
+4. Verify Service Bus connection string in Key Vault
+
+### High Latency
+
+1. Check Function cold start times (consider Premium plan)
+2. Verify Service Bus is not throttled
+3. Check Application Insights for slow dependencies
+4. Consider message batching for high-volume scenarios
+
+## Next Steps
+
+1. **Deploy Sample Functions**: Use examples in `examples/` directory
+2. **Configure Monitoring**: Set up alerts for failed events and dead-letters
+3. **Implement Event Schemas**: Define and validate event schemas
+4. **Add Integration Tests**: Test end-to-end event flows
+5. **Enable Private Endpoints**: For production security
+6. **Configure Geo-DR**: For Service Bus in production
+7. **Implement Event Replay**: Use archived events for replay scenarios
+
+## Additional Resources
+
+- [Event-driven architecture style](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven)
+- [Azure Event Grid documentation](https://learn.microsoft.com/en-us/azure/event-grid/)
+- [Azure Service Bus documentation](https://learn.microsoft.com/en-us/azure/service-bus-messaging/)
+- [Azure Functions Event Grid trigger](https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-event-grid)
+- [Azure Logic Apps documentation](https://learn.microsoft.com/en-us/azure/logic-apps/)
+
+## License
+
+This implementation is provided as-is for reference and learning purposes.

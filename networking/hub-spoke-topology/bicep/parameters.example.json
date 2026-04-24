@@ -1,0 +1,83 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "hubVnetName": {
+      "value": "vnet-hub-prod"
+    },
+    "location": {
+      "value": "eastus"
+    },
+    "hubAddressSpace": {
+      "value": "10.0.0.0/16"
+    },
+    "gatewaySubnetPrefix": {
+      "value": "10.0.0.0/24"
+    },
+    "azureFirewallSubnetPrefix": {
+      "value": "10.0.1.0/24"
+    },
+    "azureBastionSubnetPrefix": {
+      "value": "10.0.2.0/24"
+    },
+    "sharedServicesSubnetPrefix": {
+      "value": "10.0.10.0/24"
+    },
+    "enableFirewall": {
+      "value": true
+    },
+    "firewallName": {
+      "value": "afw-hub-prod"
+    },
+    "firewallSkuTier": {
+      "value": "Standard"
+    },
+    "firewallZones": {
+      "value": ["1", "2", "3"]
+    },
+    "enableGatewayTransit": {
+      "value": false
+    },
+    "allowGatewayTransitToSpokes": {
+      "value": false
+    },
+    "enableResourceLock": {
+      "value": false
+    },
+    "spokes": {
+      "value": [
+        {
+          "name": "app1",
+          "vnetName": "vnet-spoke-app1-prod",
+          "addressSpace": "10.1.0.0/16",
+          "subnetName": "workload",
+          "subnetPrefix": "10.1.1.0/24",
+          "tags": {
+            "Workload": "App1",
+            "Tier": "Application"
+          }
+        },
+        {
+          "name": "app2",
+          "vnetName": "vnet-spoke-app2-prod",
+          "addressSpace": "10.2.0.0/16",
+          "subnetName": "workload",
+          "subnetPrefix": "10.2.1.0/24",
+          "tags": {
+            "Workload": "App2",
+            "Tier": "Data"
+          }
+        }
+      ]
+    },
+    "tags": {
+      "value": {
+        "Environment": "Production",
+        "ManagedBy": "Bicep",
+        "Pattern": "Hub-Spoke-Topology",
+        "CostCenter": "Networking",
+        "Owner": "Platform-Team"
+      }
+    }
+  }
+}

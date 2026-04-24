@@ -8,7 +8,10 @@
 | 2 | Basic Web Application on Azure | web | 2026-04-23 | 1b682f5 | ✅ Terraform + Bicep |
 | 3 | Serverless API with Azure Functions and API Management | integration | 2026-04-23 | 01dcfb4 | ✅ Terraform + Bicep |
 | 4 | Static Website with Azure Static Web Apps | web | 2026-04-23 | cfef454 | ✅ Terraform + Bicep |
-| 5 | Azure Kubernetes Service (AKS) Baseline Architecture | compute | 2026-04-24 | Pending | ✅ Terraform + Bicep |
+| 5 | Azure Kubernetes Service (AKS) Baseline Architecture | compute | 2026-04-24 | Final | ✅ Terraform + Bicep |
+| 6 | Hub-spoke network topology | networking | 2026-04-24 | Final | ✅ Terraform + Bicep |
+| 7 | Multi-region web app | web | 2026-04-24 | Final | ✅ Terraform + Bicep |
+| 8 | Event-driven architecture | integration | 2026-04-24 | Final | ✅ Terraform + Bicep |
 
 ## In Progress 🔄
 
@@ -21,17 +24,14 @@
 ### High Priority - Common Patterns
 | # | Pattern | Category | Source | Priority |
 |---|---------|----------|--------|----------|
-| 6 | Hub-spoke network topology | networking | [Hub-spoke](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hub-spoke) | High |
-| 7 | Multi-region web app | web | [Multi-region](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/multi-region) | High |
-| 8 | Event-driven architecture | integration | [Event-driven](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven) | High |
 | 9 | Data lake with Azure Data Lake Storage | data | [Data lake](https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake) | High |
 | 10 | CI/CD pipeline with Azure DevOps | devops | [CI/CD](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/devops-dotnet-baseline) | High |
+| 11 | Azure OpenAI chat baseline | ai-ml | [OpenAI baseline](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-openai-e2e-chat) | Medium |
+| 12 | Real-time analytics with Stream Analytics | data | [Stream Analytics](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/real-time-analytics) | Medium |
 
 ### Medium Priority - Specialized Patterns
 | # | Pattern | Category | Source | Priority |
 |---|---------|----------|--------|----------|
-| 11 | Azure OpenAI chat baseline | ai-ml | [OpenAI baseline](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-openai-e2e-chat) | Medium |
-| 12 | Real-time analytics with Stream Analytics | data | [Stream Analytics](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/real-time-analytics) | Medium |
 | 13 | Secure hybrid network | networking | [Secure hybrid](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/secure-vnet-dmz) | Medium |
 | 14 | Batch processing with Azure Batch | compute | [Batch processing](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/batch/batch-processing) | Medium |
 | 15 | API gateway with Application Gateway | integration | [API gateway](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway) | Medium |
@@ -49,8 +49,10 @@
 
 ### Current Session (2026-04-24)
 - Completed AKS Baseline implementation
-- Full Terraform and Bicep implementations with comprehensive documentation
-- Example Kubernetes manifests included
+- Completed Hub-spoke network topology implementation
+- Completed Multi-region web app implementation
+- Added full Terraform and Bicep implementations with comprehensive documentation
+- Added example guidance for topology validation, failover testing, and extension
 - Following established patterns from completed implementations
 
 ### AKS Baseline Implementation Details
@@ -61,15 +63,39 @@
 - **Examples**: 5 Kubernetes manifests with comprehensive README
 - **Features**: System/user node pools, Azure CNI, network policies, Container Insights, ACR integration
 
+### Hub-Spoke Topology Implementation Details
+- **Files Created**: 11+ files including IaC, docs, and examples
+- **Terraform**: main.tf, variables.tf, outputs.tf, terraform.tfvars.example
+- **Bicep**: main.bicep, parameters.example.json, README.md
+- **Documentation**: README.md and ARCHITECTURE.md with design rationale and deployment guidance
+- **Examples**: Validation guide and reusable spoke definition example
+- **Features**: Hub and spoke VNets, peering, NSGs, optional Azure Firewall, route tables, reserved platform subnets
+
+### Multi-Region Web App Implementation Details
+- **Files Created**: 11+ files including IaC, docs, and examples
+- **Terraform**: main.tf, variables.tf, outputs.tf, terraform.tfvars.example
+- **Bicep**: main.bicep, parameters.example.json, README.md
+- **Documentation**: README.md and ARCHITECTURE.md covering failover model, routing, and resilience guidance
+- **Examples**: Operations guide and sample regional appsettings
+- **Features**: Traffic Manager priority routing, dual-region App Service, dual-region SQL, regional Key Vault, shared monitoring
+
+### Event-Driven Architecture Implementation Details
+- **Files Created**: 14+ files including IaC, docs, and examples
+- **Terraform**: main.tf (398 lines), variables.tf, outputs.tf, terraform.tfvars.example
+- **Bicep**: main.bicep (608 lines), parameters.example.json, README.md
+- **Documentation**: README.md (371 lines), ARCHITECTURE.md (598 lines)
+- **Examples**: Function code samples (EventGridProcessor.cs, ServiceBusProcessor.cs), host.json, comprehensive README
+- **Features**: Event Grid with Cloud Events schema, Service Bus topics/subscriptions, dual Function Apps, optional Logic Apps, managed identities, RBAC, event archival, dead-letter handling
+
 ### Next Up
-Next implementation: **Hub-spoke network topology** (networking category)
-- Foundational networking pattern
-- Commonly used in enterprise architectures
-- Clear Azure Architecture Center documentation
+Next implementation: **Data lake with Azure Data Lake Storage** (data category)
+- First data category implementation
+- Foundation for analytics and big data scenarios
+- Complements existing integration patterns
 
 ## Statistics
-- **Total Completed**: 5
+- **Total Completed**: 8
 - **In Progress**: 0
-- **Planned**: 15+
-- **Categories Covered**: integration (2), web (2), compute (1)
-- **Categories Pending**: networking, data, ai-ml, devops, security, hybrid, industry
+- **Planned**: 12+
+- **Categories Covered**: integration (3), web (3), compute (1), networking (1)
+- **Categories Pending**: data, ai-ml, devops, security, hybrid, industry
