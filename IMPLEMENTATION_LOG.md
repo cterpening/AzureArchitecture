@@ -17,7 +17,7 @@
 |---|---------|------|--------|
 | 1 | Event Hubs and Azure Functions - Performance and Scale | 2026-04-24 | ✅ Refactored to modular structure (8 files) |
 | 2 | Basic Web Application on Azure | 2026-04-24 | ✅ Refactored to modular structure (7 files) |
-| 3 | Serverless API with Azure Functions and API Management | 2026-04-24 | 🔄 In progress |
+| 3 | Serverless API with Azure Functions and API Management | 2026-04-24 | ✅ Refactored to modular structure (9 files) |
 | 4 | Static Website with Azure Static Web Apps | 2026-04-24 | ⏳ Pending |
 | 5 | Multi-Region Web Application on Azure | 2026-04-24 | ⏳ Pending |
 | 6 | Event-Driven Architecture on Azure | 2026-04-24 | ⏳ Pending |
