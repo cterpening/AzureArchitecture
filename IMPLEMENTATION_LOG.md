@@ -1,7 +1,52 @@
 # Azure Architecture Implementation Log
 
-## Completed Implementations ✅
+## Next Item to Process
+- **Current Next Item**: CI/CD pipeline with Azure DevOps
+- **Category**: devops
+- **Priority**: High
+- **Source**: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/devops-dotnet-baseline
+- **Ready Status**: ready-to-start
+- **Last Confirmed**: 2026-04-27 13:48 EDT
 
+## To Do
+- [x] 2026-04-27 13:36 EDT - Start implementation: Data lake with Azure Data Lake Storage (`data`), set status to `in-progress`, create catalog entry and solution folder
+- [x] 2026-04-27 13:42 EDT - Add `data/data-lake-with-azure-data-lake-storage/README.md` with required source attribution and standard sections
+- [x] 2026-04-27 13:44 EDT - Add Terraform implementation files for data lake solution
+- [x] 2026-04-27 13:44 EDT - Add Bicep implementation files for data lake solution
+- [x] 2026-04-27 13:45 EDT - Update `catalog/azure-architecture-catalog.yaml` for the data lake implementation
+- [x] 2026-04-27 13:45 EDT - Update root `README.md` current index after implementation status changes
+- [x] 2026-04-27 13:48 EDT - Validate Terraform and Bicep assets for the data lake solution
+- [x] 2026-04-27 13:45 EDT - Select and confirm the following item after the data lake implementation
+
+## Change Log
+- 2026-04-27 13:50 EDT - Governance update: `.copilot` now requires end-of-work completion steps for documentation, log updates, Git staging, commit, and push before work is considered finished.
+- 2026-04-27 13:48 EDT - Validation update: Terraform `fmt`, `init -backend=false`, and `validate` succeeded; Bicep `az bicep build --file main.bicep` succeeded for Data lake with Azure Data Lake Storage.
+- 2026-04-27 13:45 EDT - Next item queued: CI/CD pipeline with Azure DevOps (`devops`) set as the next item to process after the current in-progress data lake work.
+- 2026-04-27 13:45 EDT - Root index update: added `data/data-lake-with-azure-data-lake-storage/` to `README.md` with status `in-progress`.
+- 2026-04-27 13:45 EDT - Catalog update: registered `data-data-lake-with-azure-data-lake-storage` as `in-progress` with Terraform and Bicep implementation paths.
+- 2026-04-27 13:44 EDT - Implementation update: added Bicep assets for Data lake with Azure Data Lake Storage including `bicep/main.bicep`, `bicep/parameters.example.json`, and `bicep/README.md`.
+- 2026-04-27 13:44 EDT - Implementation update: added Terraform assets for Data lake with Azure Data Lake Storage including provider, locals, variables, resource group, monitoring, storage, Key Vault, RBAC, outputs, and example tfvars.
+- 2026-04-27 13:42 EDT - Documentation update: created `data/data-lake-with-azure-data-lake-storage/README.md` and `examples/README.md` for the new data lake solution.
+- 2026-04-27 13:41 EDT - Started implementation: Data lake with Azure Data Lake Storage (`data`) and created solution folder structure.
+- 2026-04-27 13:39 EDT - Governance update: `.copilot` now defaults solution slugs to mirror source titles unless a conflict requires user confirmation.
+- 2026-04-27 13:36 EDT - Process update: standardized work tracking on timestamped entries in `IMPLEMENTATION_LOG.md` with required `Next Item to Process`, `To Do`, and `Change Log` sections.
+- 2026-04-27 13:36 EDT - Governance update: `.copilot` now requires timestamped status updates, chronological change logging, and explicit identification of the next item to process for every work session.
+- 2026-04-24 00:00 EDT - Completed implementation: Event-Driven Architecture on Azure (`integration`) with Terraform + Bicep, documentation, and examples.
+- 2026-04-24 00:00 EDT - Completed modular Terraform refactoring: Event-Driven Architecture on Azure.
+- 2026-04-24 00:00 EDT - Completed modular Terraform refactoring: Multi-Region Web Application on Azure.
+- 2026-04-24 00:00 EDT - Completed modular Terraform refactoring: Static Website with Azure Static Web Apps.
+- 2026-04-24 00:00 EDT - Completed modular Terraform refactoring: Serverless API with Azure Functions and API Management.
+- 2026-04-24 00:00 EDT - Completed modular Terraform refactoring: Basic Web Application on Azure.
+- 2026-04-24 00:00 EDT - Completed modular Terraform refactoring: Event Hubs and Azure Functions - Performance and Scale.
+- 2026-04-24 00:00 EDT - Completed implementation: Multi-Region Web Application on Azure (`web`) with Terraform + Bicep.
+- 2026-04-24 00:00 EDT - Completed implementation: Hub-spoke network topology (`networking`) with Terraform + Bicep.
+- 2026-04-24 00:00 EDT - Completed implementation: Azure Kubernetes Service (AKS) Baseline Architecture (`compute`) with Terraform + Bicep.
+- 2026-04-23 00:00 EDT - Completed implementation: Static Website with Azure Static Web Apps (`web`), commit `cfef454`.
+- 2026-04-23 00:00 EDT - Completed implementation: Serverless API with Azure Functions and API Management (`integration`), commit `01dcfb4`.
+- 2026-04-23 00:00 EDT - Completed implementation: Basic Web Application on Azure (`web`), commit `1b682f5`.
+- 2026-04-23 00:00 EDT - Completed implementation: Event Hubs and Azure Functions - Performance and Scale (`integration`), initial implementation.
+
+## Completed Implementations
 | # | Pattern | Category | Date | Commit | Status |
 |---|---------|----------|------|--------|--------|
 | 1 | Event Hubs and Azure Functions - Performance and Scale | integration | 2026-04-23 | Initial | ✅ Terraform + Bicep |
@@ -11,29 +56,9 @@
 | 5 | Azure Kubernetes Service (AKS) Baseline Architecture | compute | 2026-04-24 | Final | ✅ Terraform + Bicep |
 | 6 | Hub-spoke network topology | networking | 2026-04-24 | Final | ✅ Terraform + Bicep |
 | 7 | Multi-region web app | web | 2026-04-24 | Final | ✅ Terraform + Bicep |
-## Terraform Refactoring to Modular Standard 🔧
-
-| # | Pattern | Date | Status |
-|---|---------|------|--------|
-| 1 | Event Hubs and Azure Functions - Performance and Scale | 2026-04-24 | ✅ Refactored to modular structure (8 files) |
-| 2 | Basic Web Application on Azure | 2026-04-24 | ✅ Refactored to modular structure (7 files) |
-| 3 | Serverless API with Azure Functions and API Management | 2026-04-24 | ✅ Refactored to modular structure (9 files) |
-| 4 | Static Website with Azure Static Web Apps | 2026-04-24 | ✅ Refactored to modular structure (5 files) |
-| 5 | Multi-Region Web Application on Azure | 2026-04-24 | ✅ Refactored to modular structure (8 files) |
-| 6 | Event-Driven Architecture on Azure | 2026-04-24 | ✅ Refactored to modular structure (11 files) |
-
-**Modular Standard:** Following the pattern established in AKS Baseline and Hub-Spoke Topology, Terraform configurations are split into purpose-specific files (main.tf, locals.tf, resource-group.tf, and resource-specific files) for better organization and maintainability.
-
 | 8 | Event-driven architecture | integration | 2026-04-24 | Final | ✅ Terraform + Bicep |
 
-## In Progress 🔄
-
-| # | Pattern | Category | Started | Status |
-|---|---------|----------|---------|--------|
-| - | - | - | - | - |
-
-## Planned Implementations 📋
-
+## Planned Implementations
 ### High Priority - Common Patterns
 | # | Pattern | Category | Source | Priority |
 |---|---------|----------|--------|----------|
@@ -58,57 +83,9 @@
 | 19 | Azure Arc hybrid management | hybrid | [Arc](https://learn.microsoft.com/en-us/azure/architecture/hybrid/arc-hybrid-kubernetes) | Low |
 | 20 | Gaming backend services | industry | [Gaming](https://learn.microsoft.com/en-us/gaming/azure/reference-architectures/multiplayer) | Low |
 
-## Implementation Notes
-
-### Current Session (2026-04-24)
-- Completed AKS Baseline implementation
-- Completed Hub-spoke network topology implementation
-- Completed Multi-region web app implementation
-- Added full Terraform and Bicep implementations with comprehensive documentation
-- Added example guidance for topology validation, failover testing, and extension
-- Following established patterns from completed implementations
-
-### AKS Baseline Implementation Details
-- **Files Created**: 15+ files including IaC, docs, and examples
-- **Terraform**: main.tf, variables.tf, outputs.tf, terraform.tfvars.example
-- **Bicep**: main.bicep, parameters.example.json, README.md
-- **Documentation**: README.md (349 lines), ARCHITECTURE.md (449 lines)
-- **Examples**: 5 Kubernetes manifests with comprehensive README
-- **Features**: System/user node pools, Azure CNI, network policies, Container Insights, ACR integration
-
-### Hub-Spoke Topology Implementation Details
-- **Files Created**: 11+ files including IaC, docs, and examples
-- **Terraform**: main.tf, variables.tf, outputs.tf, terraform.tfvars.example
-- **Bicep**: main.bicep, parameters.example.json, README.md
-- **Documentation**: README.md and ARCHITECTURE.md with design rationale and deployment guidance
-- **Examples**: Validation guide and reusable spoke definition example
-- **Features**: Hub and spoke VNets, peering, NSGs, optional Azure Firewall, route tables, reserved platform subnets
-
-### Multi-Region Web App Implementation Details
-- **Files Created**: 11+ files including IaC, docs, and examples
-- **Terraform**: main.tf, variables.tf, outputs.tf, terraform.tfvars.example
-- **Bicep**: main.bicep, parameters.example.json, README.md
-- **Documentation**: README.md and ARCHITECTURE.md covering failover model, routing, and resilience guidance
-- **Examples**: Operations guide and sample regional appsettings
-- **Features**: Traffic Manager priority routing, dual-region App Service, dual-region SQL, regional Key Vault, shared monitoring
-
-### Event-Driven Architecture Implementation Details
-- **Files Created**: 14+ files including IaC, docs, and examples
-- **Terraform**: main.tf (398 lines), variables.tf, outputs.tf, terraform.tfvars.example
-- **Bicep**: main.bicep (608 lines), parameters.example.json, README.md
-- **Documentation**: README.md (371 lines), ARCHITECTURE.md (598 lines)
-- **Examples**: Function code samples (EventGridProcessor.cs, ServiceBusProcessor.cs), host.json, comprehensive README
-- **Features**: Event Grid with Cloud Events schema, Service Bus topics/subscriptions, dual Function Apps, optional Logic Apps, managed identities, RBAC, event archival, dead-letter handling
-
-### Next Up
-Next implementation: **Data lake with Azure Data Lake Storage** (data category)
-- First data category implementation
-- Foundation for analytics and big data scenarios
-- Complements existing integration patterns
-
 ## Statistics
 - **Total Completed**: 8
-- **In Progress**: 0
+- **In Progress**: 1
 - **Planned**: 12+
 - **Categories Covered**: integration (3), web (3), compute (1), networking (1)
 - **Categories Pending**: data, ai-ml, devops, security, hybrid, industry

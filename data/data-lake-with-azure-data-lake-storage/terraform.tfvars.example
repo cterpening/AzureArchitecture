@@ -1,0 +1,23 @@
+project_name = "datalake"
+environment  = "dev"
+location     = "eastus"
+
+storage_replication_type = "LRS"
+storage_access_tier      = "Hot"
+
+container_names = [
+  "raw",
+  "curated",
+  "consumption",
+  "archive"
+]
+
+log_retention_days = 30
+enable_key_vault   = true
+
+assign_current_user_storage_blob_data_owner = false
+
+tags = {
+  CostCenter = "data-platform"
+  Owner      = "architecture-team"
+}
