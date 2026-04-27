@@ -319,4 +319,36 @@ entries:
       - Comprehensive example Function code with .NET 8 isolated worker
 
 
+  - id: data-data-lake-with-azure-data-lake-storage
+    title: Data lake with Azure Data Lake Storage
+    category: data
+    status: in-progress
+    path: data/data-lake-with-azure-data-lake-storage/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake
+      article_title: Data lake with Azure Data Lake Storage
+      note: Foundational data lake pattern using Azure Data Lake Storage Gen2 with secure zone-based organization
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: false
+      has_examples: true
+      readme_path: data/data-lake-with-azure-data-lake-storage/README.md
+      architecture_path: null
+      terraform_path: data/data-lake-with-azure-data-lake-storage/
+      bicep_path: data/data-lake-with-azure-data-lake-storage/bicep/
+    tags:
+      - data
+      - data-lake
+      - azure-data-lake-storage
+      - adls-gen2
+      - storage
+      - analytics
+      - terraform
+      - bicep
+    notes:
+      - Initial Terraform and Bicep implementation scaffold created
+      - Includes secure storage, monitoring, optional Key Vault, and zone containers
+      - Examples folder currently contains planning guidance only
+
 # Made with Bob

@@ -68,6 +68,7 @@ Catalog entries should use one of these statuses:
 | Hub-spoke Network Topology | networking | ✅ implemented | `networking/hub-spoke-topology/` | [Hub-spoke](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hub-spoke) |
 | Multi-Region Web Application on Azure | web | ✅ implemented | `web/multi-region-web-app/` | [Multi-region web application](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/multi-region) |
 | Event-Driven Architecture on Azure | integration | ✅ implemented | `integration/event-driven-architecture/` | [Event-driven architecture style](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven) |
+| Data lake with Azure Data Lake Storage | data | 🔄 in-progress | `data/data-lake-with-azure-data-lake-storage/` | [Data lake with Azure Data Lake Storage](https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake) |
 
 ## Per-Solution Documentation Standard
 

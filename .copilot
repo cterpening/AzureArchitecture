@@ -317,7 +317,9 @@ Add entry to the Current Index table:
 
 ### Solution Slugs
 - Use lowercase with hyphens
-- Be descriptive but concise
+- Mirror the source title in slug form by default
+- Only shorten or alter the slug when the source title creates a conflict, ambiguity, or impractical path length
+- If a slug conflict or naming exception is identified, stop and confirm the alternative with the user before proceeding
 - Examples: `event-hubs-functions-performance`, `basic-web-application`, `serverless-api`
 
 ### File Names
@@ -394,6 +396,29 @@ Use relevant tags for searchability:
 3. Include README.md in examples folder
 4. Update catalog entry: `has_examples: true`
 
+## Work Tracking and Change Log Requirements
+- Maintain `IMPLEMENTATION_LOG.md` as the canonical repository work tracker.
+- Every work session update must include a timestamp in Eastern Time using format `YYYY-MM-DD HH:MM EDT` or `YYYY-MM-DD HH:MM EST`.
+- `IMPLEMENTATION_LOG.md` must always include:
+  - `## To Do` for queued and active work
+  - `## Change Log` for chronological repository updates
+  - a clearly labeled next item to process
+- When an item status changes, update the relevant to-do entry and add a corresponding change-log entry with timestamp.
+- When starting work on an implementation, record:
+  - timestamp
+  - item name
+  - category
+  - status change to `in-progress`
+- When completing work, record:
+  - timestamp
+  - item name
+  - files or areas updated
+  - resulting status
+  - brief summary of what changed
+- Keep change-log entries newest-first for fast review.
+- Keep to-do entries actionable and status-oriented so a reader can immediately see what remains.
+- Before ending a work session, ensure the log reflects the latest completed action and the next item to process.
+
 ## Quality Checklist
 Before marking a solution as "implemented":
 - [ ] README.md includes all required sections
@@ -432,6 +457,17 @@ Before committing IaC code:
 7. Keep the catalog YAML synchronized with actual files
 8. Use meaningful commit messages
 9. Update all three locations: catalog YAML, root README, solution README
+
+## Required End-of-Work Tasks
+For every implementation or material repository update, complete these tasks before considering the work finished:
+1. Update documentation impacted by the change
+2. Update `IMPLEMENTATION_LOG.md` with timestamped status and changelog entries
+3. Review changed files for completeness and consistency
+4. Stage all intended changes with Git
+5. Create a meaningful commit
+6. Push the commit to the remote branch
+7. Record the commit or push status in `IMPLEMENTATION_LOG.md` when applicable
+8. Do not report completion until documentation, staging, commit, and push steps are addressed or explicitly blocked
 
 ## File Locations Reference
 - Catalog: `catalog/azure-architecture-catalog.yaml`
