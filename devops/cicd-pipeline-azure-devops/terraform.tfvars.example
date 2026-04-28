@@ -1,0 +1,54 @@
+# Project Configuration
+project_name = "myapp"
+environment  = "dev"
+location     = "eastus"
+
+# App Service Configuration
+app_service_sku = {
+  tier = "Basic"
+  size = "B1"
+}
+
+# SQL Database Configuration
+sql_database_sku = {
+  name     = "Basic"
+  tier     = "Basic"
+  capacity = 5
+}
+
+# SQL Admin Credentials (use environment variables or Key Vault in production)
+sql_admin_username = "sqladmin"
+sql_admin_password = "P@ssw0rd123!" # CHANGE THIS - Use secure password
+
+# Feature Flags
+enable_monitoring        = true
+enable_key_vault         = true
+enable_deployment_slots  = true
+enable_auto_scaling      = false
+enable_sql_threat_detection = false
+enable_app_service_logs  = true
+
+# Deployment Slot Configuration
+deployment_slot_name = "staging"
+
+# Allowed IP Addresses for SQL Server (optional)
+allowed_ip_addresses = [
+  # "1.2.3.4",  # Office IP
+  # "5.6.7.8",  # VPN IP
+]
+
+# Scaling Configuration
+min_instances = 1
+max_instances = 3
+
+# Retention Configuration
+log_retention_days    = 30
+backup_retention_days = 7
+
+# Tagging
+cost_center = "Engineering"
+tags = {
+  Owner       = "DevOps Team"
+  Application = "Web Application"
+  Criticality = "Medium"
+}

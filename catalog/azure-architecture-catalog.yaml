@@ -350,5 +350,40 @@ entries:
       - Initial Terraform and Bicep implementation scaffold created
       - Includes secure storage, monitoring, optional Key Vault, and zone containers
       - Examples folder currently contains planning guidance only
+  - id: devops-cicd-pipeline-azure-devops
+    title: CI/CD pipeline with Azure DevOps
+    category: devops
+    status: in-progress
+    path: devops/cicd-pipeline-azure-devops/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/devops-dotnet-baseline
+      article_title: DevOps baseline architecture with Azure DevOps
+      note: Foundational CI/CD pipeline pattern using Azure DevOps for .NET applications with infrastructure as code
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: true
+      readme_path: devops/cicd-pipeline-azure-devops/README.md
+      architecture_path: devops/cicd-pipeline-azure-devops/ARCHITECTURE.md
+      terraform_path: devops/cicd-pipeline-azure-devops/
+      bicep_path: devops/cicd-pipeline-azure-devops/bicep/
+    tags:
+      - devops
+      - ci-cd
+      - azure-devops
+      - pipelines
+      - azure-repos
+      - azure-artifacts
+      - app-service
+      - infrastructure-as-code
+      - terraform
+      - bicep
+    notes:
+      - Implementation in progress
+      - Includes Azure DevOps organization and project setup
+      - Pipeline examples for build, test, and deployment
+      - Infrastructure provisioning with Terraform and Bicep
+
 
 # Made with Bob
