@@ -322,7 +322,7 @@ entries:
   - id: data-data-lake-with-azure-data-lake-storage
     title: Data lake with Azure Data Lake Storage
     category: data
-    status: in-progress
+    status: implemented
     path: data/data-lake-with-azure-data-lake-storage/
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
