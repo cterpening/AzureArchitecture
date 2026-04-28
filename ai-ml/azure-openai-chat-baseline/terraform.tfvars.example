@@ -1,0 +1,51 @@
+# Azure OpenAI Chat Baseline - Example Configuration
+# Copy this file to terraform.tfvars and customize the values
+
+# Basic Configuration
+project_name = "openai-chat"
+environment  = "dev"
+location     = "eastus"
+
+# Tags
+tags = {
+  Project     = "Azure OpenAI Chat"
+  Environment = "Development"
+  ManagedBy   = "Terraform"
+  CostCenter  = "Engineering"
+}
+
+# Azure OpenAI Configuration
+openai_sku_name            = "S0"
+gpt_model_name             = "gpt-4"
+gpt_model_version          = "0613"
+gpt_deployment_capacity    = 10
+embedding_model_name       = "text-embedding-ada-002"
+embedding_model_version    = "2"
+embedding_deployment_capacity = 10
+
+# Cognitive Search Configuration
+search_sku                 = "standard"
+search_replica_count       = 1
+search_partition_count     = 1
+enable_semantic_search     = true
+
+# Cosmos DB Configuration
+cosmos_consistency_level   = "Session"
+
+# Storage Configuration
+storage_replication_type   = "LRS"
+
+# App Service Configuration
+app_service_sku            = "P1v3"
+
+# Networking Configuration
+enable_private_endpoints   = false
+vnet_address_space         = "10.0.0.0/16"
+allowed_ip_addresses       = []
+allowed_origins            = ["*"]
+
+# Security Configuration
+enable_content_safety      = false
+
+# Monitoring Configuration
+log_retention_days         = 30

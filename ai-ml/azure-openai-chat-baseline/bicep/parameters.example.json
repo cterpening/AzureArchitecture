@@ -1,0 +1,83 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "projectName": {
+      "value": "openai-chat"
+    },
+    "environment": {
+      "value": "dev"
+    },
+    "location": {
+      "value": "eastus"
+    },
+    "tags": {
+      "value": {
+        "Project": "Azure OpenAI Chat",
+        "Environment": "Development",
+        "ManagedBy": "Bicep",
+        "CostCenter": "Engineering"
+      }
+    },
+    "openaiSkuName": {
+      "value": "S0"
+    },
+    "gptModelName": {
+      "value": "gpt-4"
+    },
+    "gptModelVersion": {
+      "value": "0613"
+    },
+    "gptDeploymentCapacity": {
+      "value": 10
+    },
+    "embeddingModelName": {
+      "value": "text-embedding-ada-002"
+    },
+    "embeddingModelVersion": {
+      "value": "2"
+    },
+    "embeddingDeploymentCapacity": {
+      "value": 10
+    },
+    "searchSku": {
+      "value": "standard"
+    },
+    "searchReplicaCount": {
+      "value": 1
+    },
+    "searchPartitionCount": {
+      "value": 1
+    },
+    "enableSemanticSearch": {
+      "value": true
+    },
+    "cosmosConsistencyLevel": {
+      "value": "Session"
+    },
+    "storageReplicationType": {
+      "value": "LRS"
+    },
+    "appServiceSku": {
+      "value": "P1v3"
+    },
+    "enablePrivateEndpoints": {
+      "value": false
+    },
+    "vnetAddressSpace": {
+      "value": "10.0.0.0/16"
+    },
+    "allowedIpAddresses": {
+      "value": []
+    },
+    "allowedOrigins": {
+      "value": ["*"]
+    },
+    "enableContentSafety": {
+      "value": false
+    },
+    "logRetentionDays": {
+      "value": 30
+    }
+  }
+}

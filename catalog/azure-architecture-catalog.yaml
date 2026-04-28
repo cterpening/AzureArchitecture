@@ -383,6 +383,44 @@ entries:
       - Implementation in progress
       - Includes Azure DevOps organization and project setup
       - Pipeline examples for build, test, and deployment
+  - id: ai-ml-azure-openai-chat-baseline
+    title: Azure OpenAI chat baseline architecture
+    category: ai-ml
+    status: in-progress
+    path: ai-ml/azure-openai-chat-baseline/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-openai-e2e-chat
+      article_title: Baseline OpenAI end-to-end chat reference architecture
+      note: Foundational architecture for building enterprise chat applications with Azure OpenAI Service
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: true
+      readme_path: ai-ml/azure-openai-chat-baseline/README.md
+      architecture_path: ai-ml/azure-openai-chat-baseline/ARCHITECTURE.md
+      terraform_path: ai-ml/azure-openai-chat-baseline/
+      bicep_path: ai-ml/azure-openai-chat-baseline/bicep/
+    tags:
+      - ai-ml
+      - azure-openai
+      - openai
+      - chat
+      - gpt
+      - cognitive-services
+      - app-service
+      - cosmos-db
+      - search
+      - terraform
+      - bicep
+    notes:
+      - Implementation in progress
+      - Includes Azure OpenAI Service with GPT models
+      - Azure Cognitive Search for RAG pattern
+      - Cosmos DB for chat history
+      - App Service for web interface
+      - Managed identities for secure access
+
       - Infrastructure provisioning with Terraform and Bicep
 
 
