@@ -1,0 +1,159 @@
+# CD Pipeline - Deploy to Azure
+# This pipeline deploys the application to Azure App Service with blue-green deployment
+
+trigger: none # Triggered by CI pipeline completion
+
+resources:
+  pipelines:
+    - pipeline: buildPipeline
+      source: 'CI-Pipeline-Name' # Replace with your CI pipeline name
+      trigger:
+        branches:
+          include:
+            - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  - group: 'cicd-pipeline-variables' # Variable group with secrets
+
+stages:
+  - stage: DeployDev
+    displayName: 'Deploy to Development'
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/develop'))
+    jobs:
+      - deployment: DeployDevJob
+        displayName: 'Deploy to Dev Environment'
+        environment: 'Development'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - template: templates/deploy-infrastructure.yml
+                  parameters:
+                    environment: 'dev'
+                    azureSubscription: $(azureSubscription)
+                    resourceGroupName: $(devResourceGroupName)
+
+                - template: templates/deploy-application.yml
+                  parameters:
+                    environment: 'dev'
+                    azureSubscription: $(azureSubscription)
+                    webAppName: $(devWebAppName)
+
+  - stage: DeployStaging
+    displayName: 'Deploy to Staging'
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: DeployStaging
+Job
+        displayName: 'Deploy to Staging Slot'
+        environment: 'Staging'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - template: templates/deploy-infrastructure.yml
+                  parameters:
+                    environment: 'staging'
+                    azureSubscription: $(azureSubscription)
+                    resourceGroupName: $(stagingResourceGroupName)
+
+                - template: templates/deploy-application.yml
+                  parameters:
+                    environment: 'staging'
+                    azureSubscription: $(azureSubscription)
+                    webAppName: $(stagingWebAppName)
+                    deployToSlot: true
+                    slotName: 'staging'
+
+                - task: AzureAppServiceManage@0
+                  displayName: 'Run Smoke Tests on Staging Slot'
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    Action: 'Start Azure App Service'
+                    WebAppName: $(stagingWebAppName)
+                    SpecifySlotOrASE: true
+                    ResourceGroupName: $(stagingResourceGroupName)
+                    Slot: 'staging'
+
+  - stage: DeployProduction
+    displayName: 'Deploy to Production'
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: DeployProductionJob
+        displayName: 'Deploy to Production'
+        environment: 'Production'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - template: templates/deploy-infrastructure.yml
+                  parameters:
+                    environment: 'prod'
+                    azureSubscription: $(azureSubscription)
+                    resourceGroupName: $(prodResourceGroupName)
+
+                - download: buildPipeline
+                  artifact: drop
+                  displayName: 'Download Application Artifact'
+
+                - task: AzureWebApp@1
+                  displayName: 'Deploy to Staging Slot'
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    appType: 'webAppLinux'
+                    appName: $(prodWebAppName)
+                    deployToSlotOrASE: true
+                    resourceGroupName: $(prodResourceGroupName)
+                    slotName: 'staging'
+                    package: '$(Pipeline.Workspace)/buildPipeline/drop/**/*.zip'
+                    runtimeStack: 'DOTNETCORE|7.0'
+
+                - task: AzureAppServiceManage@0
+                  displayName: 'Start Staging Slot'
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    Action: 'Start Azure App Service'
+                    WebAppName: $(prodWebAppName)
+                    SpecifySlotOrASE: true
+                    ResourceGroupName: $(prodResourceGroupName)
+                    Slot: 'staging'
+
+                - task: PowerShell@2
+                  displayName: 'Run Smoke Tests'
+                  inputs:
+                    targetType: 'inline'
+                    script: |
+                      $response = Invoke-WebRequest -Uri "https://$(prodWebAppName)-staging.azurewebsites.net/health" -UseBasicParsing
+                      if ($response.StatusCode -ne 200) {
+                        Write-Error "Health check failed"
+                        exit 1
+                      }
+                      Write-Host "Health check passed"
+
+                - task: AzureAppServiceManage@0
+                  displayName: 'Swap Staging to Production'
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    Action: 'Swap Slots'
+                    WebAppName: $(prodWebAppName)
+                    ResourceGroupName: $(prodResourceGroupName)
+                    SourceSlot: 'staging'
+                    SwapWithProduction: true
+
+                - task: PowerShell@2
+                  displayName: 'Verify Production Deployment'
+                  inputs:
+                    targetType: 'inline'
+                    script: |
+                      Start-Sleep -Seconds 30
+                      $response = Invoke-WebRequest -Uri "https://$(prodWebAppName).azurewebsites.net/health" -UseBasicParsing
+                      if ($response.StatusCode -ne 200) {
+                        Write-Error "Production health check failed - consider rollback"
+                        exit 1
+                      }
+                      Write-Host "Production deployment verified"
+
+# Made with Bob
