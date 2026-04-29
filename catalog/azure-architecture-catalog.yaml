@@ -460,4 +460,40 @@ entries:
       - Real-time dashboards and monitoring
       - Example queries and sample data generators
 
+  - id: networking-secure-hybrid-network
+    title: Secure Hybrid Network
+    category: networking
+    status: in-progress
+    path: networking/secure-hybrid-network/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/secure-vnet-dmz
+      article_title: Network DMZ between Azure and an on-premises datacenter
+      note: Secure hybrid network with DMZ, VPN Gateway, and network security controls
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: true
+      readme_path: networking/secure-hybrid-network/README.md
+      architecture_path: networking/secure-hybrid-network/ARCHITECTURE.md
+      terraform_path: networking/secure-hybrid-network/
+      bicep_path: networking/secure-hybrid-network/bicep/
+    tags:
+      - networking
+      - hybrid
+      - vpn-gateway
+      - dmz
+      - network-security
+      - nsg
+      - udr
+      - azure-firewall
+      - terraform
+      - bicep
+    notes:
+      - Implementation in progress
+      - VPN Gateway for site-to-site connectivity
+      - DMZ subnet with network virtual appliances
+      - Network security groups and user-defined routes
+      - Azure Firewall for centralized security
+
 # Made with Bob
