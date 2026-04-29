@@ -6,8 +6,8 @@ This solution implements a secure hybrid network architecture that connects an o
 
 **Source**: [Network DMZ between Azure and an on-premises datacenter](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/secure-vnet-dmz)
 
-**Category**: Networking  
-**Status**: In Progress
+**Category**: Networking
+**Status**: Implemented
 
 ## Architecture
 

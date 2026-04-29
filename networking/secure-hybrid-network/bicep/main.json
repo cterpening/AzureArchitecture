@@ -1,0 +1,555 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.42.1.51946",
+      "templateHash": "3213333878017497667"
+    }
+  },
+  "parameters": {
+    "location": {
+      "type": "string",
+      "defaultValue": "eastus",
+      "metadata": {
+        "description": "Azure region for resources"
+      }
+    },
+    "environment": {
+      "type": "string",
+      "defaultValue": "prod",
+      "allowedValues": [
+        "dev",
+        "staging",
+        "prod"
+      ],
+      "metadata": {
+        "description": "Environment name (dev, staging, prod)"
+      }
+    },
+    "projectName": {
+      "type": "string",
+      "defaultValue": "secure-hybrid",
+      "metadata": {
+        "description": "Project name used in resource naming"
+      }
+    },
+    "tags": {
+      "type": "object",
+      "defaultValue": {},
+      "metadata": {
+        "description": "Tags to apply to all resources"
+      }
+    },
+    "vnetAddressSpace": {
+      "type": "array",
+      "defaultValue": [
+        "10.0.0.0/16"
+      ],
+      "metadata": {
+        "description": "Address space for the virtual network"
+      }
+    },
+    "gatewaySubnetPrefix": {
+      "type": "string",
+      "defaultValue": "10.0.0.0/27",
+      "metadata": {
+        "description": "Address prefix for the Gateway subnet"
+      }
+    },
+    "firewallSubnetPrefix": {
+      "type": "string",
+      "defaultValue": "10.0.255.0/26",
+      "metadata": {
+        "description": "Address prefix for the Azure Firewall subnet"
+      }
+    },
+    "dmzSubnetPrefix": {
+      "type": "string",
+      "defaultValue": "10.0.1.0/24",
+      "metadata": {
+        "description": "Address prefix for the DMZ subnet"
+      }
+    },
+    "internalSubnetPrefix": {
+      "type": "string",
+      "defaultValue": "10.0.2.0/24",
+      "metadata": {
+        "description": "Address prefix for the internal subnet"
+      }
+    },
+    "bastionSubnetPrefix": {
+      "type": "string",
+      "defaultValue": "10.0.3.0/27",
+      "metadata": {
+        "description": "Address prefix for the Azure Bastion subnet"
+      }
+    },
+    "vpnGatewaySku": {
+      "type": "string",
+      "defaultValue": "VpnGw1",
+      "allowedValues": [
+        "VpnGw1",
+        "VpnGw2",
+        "VpnGw3",
+        "VpnGw1AZ",
+        "VpnGw2AZ",
+        "VpnGw3AZ"
+      ],
+      "metadata": {
+        "description": "SKU for the VPN Gateway"
+      }
+    },
+    "vpnGatewayGeneration": {
+      "type": "string",
+      "defaultValue": "Generation1",
+      "allowedValues": [
+        "Generation1",
+        "Generation2"
+      ],
+      "metadata": {
+        "description": "Generation of the VPN Gateway"
+      }
+    },
+    "enableBgp": {
+      "type": "bool",
+      "defaultValue": false,
+      "metadata": {
+        "description": "Enable BGP for VPN Gateway"
+      }
+    },
+    "onPremisesGatewayIp": {
+      "type": "string",
+      "metadata": {
+        "description": "Public IP address of the on-premises VPN device"
+      }
+    },
+    "onPremisesAddressSpace": {
+      "type": "array",
+      "defaultValue": [
+        "192.168.0.0/16"
+      ],
+      "metadata": {
+        "description": "Address space of the on-premises network"
+      }
+    },
+    "vpnSharedKey": {
+      "type": "securestring",
+      "metadata": {
+        "description": "Shared key for VPN connection"
+      }
+    },
+    "firewallSkuTier": {
+      "type": "string",
+      "defaultValue": "Standard",
+      "allowedValues": [
+        "Standard",
+        "Premium",
+        "Basic"
+      ],
+      "metadata": {
+        "description": "SKU tier for Azure Firewall"
+      }
+    },
+    "firewallThreatIntelMode": {
+      "type": "string",
+      "defaultValue": "Alert",
+      "allowedValues": [
+        "Off",
+        "Alert",
+        "Deny"
+      ],
+      "metadata": {
+        "description": "Threat intelligence mode for Azure Firewall"
+      }
+    },
+    "enableBastion": {
+      "type": "bool",
+      "defaultValue": true,
+      "metadata": {
+        "description": "Enable Azure Bastion deployment"
+      }
+    },
+    "logAnalyticsRetentionDays": {
+      "type": "int",
+      "defaultValue": 30,
+      "minValue": 30,
+      "maxValue": 730,
+      "metadata": {
+        "description": "Number of days to retain logs in Log Analytics"
+      }
+    }
+  },
+  "variables": {
+    "vnetName": "[format('vnet-{0}-{1}', parameters('projectName'), parameters('environment'))]",
+    "vpnGatewayName": "[format('vpngw-{0}-{1}', parameters('projectName'), parameters('environment'))]",
+    "vpnGatewayPipName": "[format('pip-vpngw-{0}-{1}', parameters('projectName'), parameters('environment'))]",
+    "localGatewayName": "[format('lgw-onprem-{0}', parameters('environment'))]",
+    "vpnConnectionName": "[format('vpncon-{0}-{1}', parameters('projectName'), parameters('environment'))]",
+    "firewallName": "[format('afw-{0}-{1}', parameters('projectName'), parameters('environment'))]",
+    "firewallPipName": "[format('pip-afw-{0}-{1}', parameters('projectName'), parameters('environment'))]",
+    "bastionName": "[format('bas-{0}-{1}', parameters('projectName'), parameters('environment'))]",
+    "bastionPipName": "[format('pip-bas-{0}-{1}', parameters('projectName'), parameters('environment'))]",
+    "logAnalyticsName": "[format('log-{0}-{1}', parameters('projectName'), parameters('environment'))]",
+    "nsgDmzName": "[format('nsg-{0}-dmz-{1}', parameters('projectName'), parameters('environment'))]",
+    "nsgInternalName": "[format('nsg-{0}-internal-{1}', parameters('projectName'), parameters('environment'))]",
+    "commonTags": "[union(parameters('tags'), createObject('Environment', parameters('environment'), 'ManagedBy', 'Bicep', 'Project', parameters('projectName')))]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.OperationalInsights/workspaces",
+      "apiVersion": "2022-10-01",
+      "name": "[variables('logAnalyticsName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('commonTags')]",
+      "properties": {
+        "sku": {
+          "name": "PerGB2018"
+        },
+        "retentionInDays": "[parameters('logAnalyticsRetentionDays')]",
+        "features": {
+          "enableLogAccessUsingOnlyResourcePermissions": true
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('vnetName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('commonTags')]",
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": "[parameters('vnetAddressSpace')]"
+        },
+        "subnets": [
+          {
+            "name": "GatewaySubnet",
+            "properties": {
+              "addressPrefix": "[parameters('gatewaySubnetPrefix')]"
+            }
+          },
+          {
+            "name": "AzureFirewallSubnet",
+            "properties": {
+              "addressPrefix": "[parameters('firewallSubnetPrefix')]"
+            }
+          },
+          {
+            "name": "dmz-subnet",
+            "properties": {
+              "addressPrefix": "[parameters('dmzSubnetPrefix')]",
+              "networkSecurityGroup": {
+                "id": "[resourceId('Microsoft.Network/networkSecurityGroups', variables('nsgDmzName'))]"
+              }
+            }
+          },
+          {
+            "name": "internal-subnet",
+            "properties": {
+              "addressPrefix": "[parameters('internalSubnetPrefix')]",
+              "networkSecurityGroup": {
+                "id": "[resourceId('Microsoft.Network/networkSecurityGroups', variables('nsgInternalName'))]"
+              }
+            }
+          },
+          {
+            "name": "AzureBastionSubnet",
+            "properties": {
+              "addressPrefix": "[parameters('bastionSubnetPrefix')]"
+            }
+          }
+        ]
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', variables('nsgDmzName'))]",
+        "[resourceId('Microsoft.Network/networkSecurityGroups', variables('nsgInternalName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('nsgDmzName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('commonTags')]",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "AllowVPNInbound",
+            "properties": {
+              "priority": 100,
+              "direction": "Inbound",
+              "access": "Allow",
+              "protocol": "*",
+              "sourceAddressPrefix": "[parameters('gatewaySubnetPrefix')]",
+              "sourcePortRange": "*",
+              "destinationAddressPrefix": "[parameters('dmzSubnetPrefix')]",
+              "destinationPortRange": "*"
+            }
+          },
+          {
+            "name": "AllowInternalOutbound",
+            "properties": {
+              "priority": 100,
+              "direction": "Outbound",
+              "access": "Allow",
+              "protocol": "*",
+              "sourceAddressPrefix": "[parameters('dmzSubnetPrefix')]",
+              "sourcePortRange": "*",
+              "destinationAddressPrefix": "[parameters('internalSubnetPrefix')]",
+              "destinationPortRange": "*"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('nsgInternalName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('commonTags')]",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "AllowDMZInbound",
+            "properties": {
+              "priority": 100,
+              "direction": "Inbound",
+              "access": "Allow",
+              "protocol": "*",
+              "sourceAddressPrefix": "[parameters('dmzSubnetPrefix')]",
+              "sourcePortRange": "*",
+              "destinationAddressPrefix": "[parameters('internalSubnetPrefix')]",
+              "destinationPortRange": "*"
+            }
+          },
+          {
+            "name": "DenyAllInbound",
+            "properties": {
+              "priority": 4096,
+              "direction": "Inbound",
+              "access": "Deny",
+              "protocol": "*",
+              "sourceAddressPrefix": "*",
+              "sourcePortRange": "*",
+              "destinationAddressPrefix": "*",
+              "destinationPortRange": "*"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('vpnGatewayPipName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('commonTags')]",
+      "sku": {
+        "name": "Standard"
+      },
+      "properties": {
+        "publicIPAllocationMethod": "Static",
+        "publicIPAddressVersion": "IPv4"
+      }
+    },
+    {
+      "type": "Microsoft.Network/virtualNetworkGateways",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('vpnGatewayName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('commonTags')]",
+      "properties": {
+        "gatewayType": "Vpn",
+        "vpnType": "RouteBased",
+        "enableBgp": "[parameters('enableBgp')]",
+        "sku": {
+          "name": "[parameters('vpnGatewaySku')]",
+          "tier": "[parameters('vpnGatewaySku')]"
+        },
+        "vpnGatewayGeneration": "[parameters('vpnGatewayGeneration')]",
+        "ipConfigurations": [
+          {
+            "name": "vnetGatewayConfig",
+            "properties": {
+              "privateIPAllocationMethod": "Dynamic",
+              "subnet": {
+                "id": "[format('{0}/subnets/GatewaySubnet', resourceId('Microsoft.Network/virtualNetworks', variables('vnetName')))]"
+              },
+              "publicIPAddress": {
+                "id": "[resourceId('Microsoft.Network/publicIPAddresses', variables('vpnGatewayPipName'))]"
+              }
+            }
+          }
+        ]
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]",
+        "[resourceId('Microsoft.Network/publicIPAddresses', variables('vpnGatewayPipName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Network/localNetworkGateways",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('localGatewayName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('commonTags')]",
+      "properties": {
+        "gatewayIpAddress": "[parameters('onPremisesGatewayIp')]",
+        "localNetworkAddressSpace": {
+          "addressPrefixes": "[parameters('onPremisesAddressSpace')]"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Network/connections",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('vpnConnectionName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('commonTags')]",
+      "properties": {
+        "connectionType": "IPsec",
+        "virtualNetworkGateway1": {
+          "id": "[resourceId('Microsoft.Network/virtualNetworkGateways', variables('vpnGatewayName'))]",
+          "properties": {}
+        },
+        "localNetworkGateway2": {
+          "id": "[resourceId('Microsoft.Network/localNetworkGateways', variables('localGatewayName'))]",
+          "properties": {}
+        },
+        "sharedKey": "[parameters('vpnSharedKey')]",
+        "enableBgp": "[parameters('enableBgp')]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/localNetworkGateways', variables('localGatewayName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworkGateways', variables('vpnGatewayName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('firewallPipName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('commonTags')]",
+      "sku": {
+        "name": "Standard"
+      },
+      "properties": {
+        "publicIPAllocationMethod": "Static",
+        "publicIPAddressVersion": "IPv4"
+      }
+    },
+    {
+      "type": "Microsoft.Network/azureFirewalls",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('firewallName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('commonTags')]",
+      "properties": {
+        "sku": {
+          "name": "AZFW_VNet",
+          "tier": "[parameters('firewallSkuTier')]"
+        },
+        "threatIntelMode": "[parameters('firewallThreatIntelMode')]",
+        "ipConfigurations": [
+          {
+            "name": "firewallConfig",
+            "properties": {
+              "subnet": {
+                "id": "[format('{0}/subnets/AzureFirewallSubnet', resourceId('Microsoft.Network/virtualNetworks', variables('vnetName')))]"
+              },
+              "publicIPAddress": {
+                "id": "[resourceId('Microsoft.Network/publicIPAddresses', variables('firewallPipName'))]"
+              }
+            }
+          }
+        ]
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', variables('firewallPipName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]"
+      ]
+    },
+    {
+      "condition": "[parameters('enableBastion')]",
+      "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('bastionPipName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('commonTags')]",
+      "sku": {
+        "name": "Standard"
+      },
+      "properties": {
+        "publicIPAllocationMethod": "Static",
+        "publicIPAddressVersion": "IPv4"
+      }
+    },
+    {
+      "condition": "[parameters('enableBastion')]",
+      "type": "Microsoft.Network/bastionHosts",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('bastionName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('commonTags')]",
+      "sku": {
+        "name": "Basic"
+      },
+      "properties": {
+        "ipConfigurations": [
+          {
+            "name": "bastionConfig",
+            "properties": {
+              "subnet": {
+                "id": "[format('{0}/subnets/AzureBastionSubnet', resourceId('Microsoft.Network/virtualNetworks', variables('vnetName')))]"
+              },
+              "publicIPAddress": {
+                "id": "[resourceId('Microsoft.Network/publicIPAddresses', variables('bastionPipName'))]"
+              }
+            }
+          }
+        ]
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', variables('bastionPipName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]"
+      ]
+    }
+  ],
+  "outputs": {
+    "vnetId": {
+      "type": "string",
+      "value": "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]"
+    },
+    "vnetName": {
+      "type": "string",
+      "value": "[variables('vnetName')]"
+    },
+    "vpnGatewayId": {
+      "type": "string",
+      "value": "[resourceId('Microsoft.Network/virtualNetworkGateways', variables('vpnGatewayName'))]"
+    },
+    "vpnGatewayPublicIp": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.Network/publicIPAddresses', variables('vpnGatewayPipName')), '2023-05-01').ipAddress]"
+    },
+    "firewallId": {
+      "type": "string",
+      "value": "[resourceId('Microsoft.Network/azureFirewalls', variables('firewallName'))]"
+    },
+    "firewallPrivateIp": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.Network/azureFirewalls', variables('firewallName')), '2023-05-01').ipConfigurations[0].properties.privateIPAddress]"
+    },
+    "bastionId": {
+      "type": "string",
+      "value": "[if(parameters('enableBastion'), resourceId('Microsoft.Network/bastionHosts', variables('bastionName')), '')]"
+    },
+    "logAnalyticsWorkspaceId": {
+      "type": "string",
+      "value": "[resourceId('Microsoft.OperationalInsights/workspaces', variables('logAnalyticsName'))]"
+    }
+  }
+}

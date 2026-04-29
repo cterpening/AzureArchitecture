@@ -1,0 +1,97 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "value": "eastus"
+    },
+    "environment": {
+      "value": "prod"
+    },
+    "projectName": {
+      "value": "secure-hybrid"
+    },
+    "tags": {
+      "value": {
+        "Environment": "Production",
+        "CostCenter": "IT",
+        "Owner": "Network Team"
+      }
+    },
+    "vnetAddressSpace": {
+      "value": ["10.0.0.0/16"]
+    },
+    "gatewaySubnetPrefix": {
+      "value": "10.0.0.0/27"
+    },
+    "firewallSubnetPrefix": {
+      "value": "10.0.255.0/26"
+    },
+    "dmzSubnetPrefix": {
+      "value": "10.0.1.0/24"
+    },
+    "internalSubnetPrefix": {
+      "value": "10.0.2.0/24"
+    },
+    "bastionSubnetPrefix": {
+      "value": "10.0.3.0/27"
+    },
+    "vpnGatewaySku": {
+      "value": "VpnGw1"
+    },
+    "vpnGatewayGeneration": {
+      "value": "Generation1"
+    },
+    "enableActiveActiveVpn": {
+      "value": false
+    },
+    "enableBgp": {
+      "value": false
+    },
+    "bgpAsn": {
+      "value": 65515
+    },
+    "onPremisesGatewayIp": {
+      "value": "203.0.113.1"
+    },
+    "onPremisesAddressSpace": {
+      "value": ["192.168.0.0/16"]
+    },
+    "vpnSharedKey": {
+      "value": "REPLACE-WITH-YOUR-SECURE-SHARED-KEY"
+    },
+    "firewallSkuTier": {
+      "value": "Standard"
+    },
+    "firewallThreatIntelMode": {
+      "value": "Alert"
+    },
+    "enableFirewallDnsProxy": {
+      "value": true
+    },
+    "bastionSku": {
+      "value": "Basic"
+    },
+    "enableBastion": {
+      "value": true
+    },
+    "enableDdosProtection": {
+      "value": false
+    },
+    "logAnalyticsRetentionDays": {
+      "value": 30
+    },
+    "enableNetworkWatcher": {
+      "value": true
+    },
+    "enableNsgFlowLogs": {
+      "value": true
+    },
+    "enableTrafficAnalytics": {
+      "value": true
+    },
+    "enableDiagnosticSettings": {
+      "value": true
+    }
+  }
+}
