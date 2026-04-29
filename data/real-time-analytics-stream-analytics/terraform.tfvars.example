@@ -1,0 +1,60 @@
+# Azure Configuration
+location    = "eastus"
+environment = "dev"
+
+# Tags
+tags = {
+  Project     = "Real-time Analytics"
+  Owner       = "Data Team"
+  CostCenter  = "Engineering"
+  Environment = "Development"
+}
+
+# Event Hub Configuration
+event_hub_partition_count            = 4
+event_hub_retention_days             = 7
+event_hub_sku                        = "Standard"
+event_hub_capacity                   = 2
+enable_event_hub_auto_inflate        = true
+event_hub_maximum_throughput_units   = 10
+
+# Stream Analytics Configuration
+streaming_units                                  = 3
+compatibility_level                              = "1.2"
+output_error_policy                              = "Drop"
+events_out_of_order_policy                       = "Adjust"
+events_out_of_order_max_delay_in_seconds         = 5
+events_late_arrival_max_delay_in_seconds         = 60
+
+# SQL Database Configuration
+# sql_admin_password = "YourSecurePassword123!" # Uncomment and set a secure password
+sql_database_sku       = "S1"
+sql_database_max_size_gb = 10
+enable_sql_output      = true
+
+# Storage Configuration
+storage_account_tier             = "Standard"
+storage_account_replication_type = "LRS"
+enable_storage_output            = true
+
+# Power BI Configuration
+enable_power_bi_output = false
+power_bi_dataset_name  = "RealTimeAnalytics"
+power_bi_table_name    = "AggregatedEvents"
+
+# Monitoring Configuration
+enable_diagnostics   = true
+log_retention_days   = 30
+enable_alerts        = true
+alert_email_addresses = [
+  # "admin@example.com",
+  # "ops@example.com"
+]
+
+# Security Configuration
+enable_private_endpoints = false
+allowed_ip_addresses = [
+  # "203.0.113.0/24",  # Office network
+  # "198.51.100.50"    # VPN gateway
+]
+enable_key_vault = true
