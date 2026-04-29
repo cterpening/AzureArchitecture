@@ -500,4 +500,46 @@ entries:
       - Network security groups and user-defined routes
       - Azure Firewall for centralized security
 
+  - id: compute-batch-processing-azure-batch
+    title: Batch Processing with Azure Batch
+    category: compute
+    status: implemented
+    path: compute/batch-processing-azure-batch/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview
+      article_title: Azure Batch overview
+      note: Large-scale parallel and high-performance computing (HPC) batch processing with Azure Batch
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: true
+      readme_path: compute/batch-processing-azure-batch/README.md
+      architecture_path: compute/batch-processing-azure-batch/ARCHITECTURE.md
+      terraform_path: compute/batch-processing-azure-batch/
+      bicep_path: compute/batch-processing-azure-batch/bicep/
+    tags:
+      - compute
+      - batch
+      - hpc
+      - parallel-processing
+      - auto-scaling
+      - storage
+      - key-vault
+      - container-registry
+      - monitoring
+      - terraform
+      - bicep
+    notes:
+      - Full Terraform and Bicep implementations
+      - Azure Batch account with auto-scaling pool
+      - VNet integration for secure networking
+      - Storage account for input/output data
+      - Optional Container Registry for containerized workloads
+      - Key Vault for secrets management
+      - Comprehensive monitoring with Log Analytics and Application Insights
+      - Example Python scripts for job submission
+      - Start task scripts for Linux and Windows nodes
+      - Auto-scaling formulas and task processing examples
+
 # Made with Bob
