@@ -1,0 +1,57 @@
+# Basic Configuration
+location     = "eastus"
+environment  = "prod"
+project_name = "secure-hybrid"
+
+# Virtual Network Configuration
+vnet_address_space       = ["10.0.0.0/16"]
+gateway_subnet_prefix    = "10.0.0.0/27"
+firewall_subnet_prefix   = "10.0.255.0/26"
+dmz_subnet_prefix        = "10.0.1.0/24"
+internal_subnet_prefix   = "10.0.2.0/24"
+bastion_subnet_prefix    = "10.0.3.0/27"
+
+# VPN Gateway Configuration
+vpn_gateway_sku        = "VpnGw1"
+vpn_gateway_generation = "Generation1"
+enable_active_active_vpn = false
+enable_bgp             = false
+bgp_asn                = 65515
+
+# On-Premises Configuration
+# IMPORTANT: Replace with your actual on-premises VPN device public IP
+on_premises_gateway_ip    = "203.0.113.1"
+on_premises_address_space = ["192.168.0.0/16"]
+
+# VPN Shared Key
+# IMPORTANT: Use a strong, unique shared key
+# Consider using Azure Key Vault or environment variables for production
+vpn_shared_key = "YourSecureSharedKeyHere123!"
+
+# Azure Firewall Configuration
+firewall_sku_tier         = "Standard"  # Options: Standard, Premium, Basic
+firewall_threat_intel_mode = "Alert"    # Options: Off, Alert, Deny
+enable_firewall_dns_proxy = true
+
+# Azure Bastion Configuration
+enable_bastion = true
+bastion_sku    = "Basic"  # Options: Basic, Standard
+
+# DDoS Protection
+enable_ddos_protection = false  # Set to true for production (additional cost)
+
+# Monitoring Configuration
+log_analytics_retention_days = 30
+enable_network_watcher       = true
+enable_nsg_flow_logs         = true
+enable_traffic_analytics     = true
+enable_diagnostic_settings   = true
+
+# Tags
+tags = {
+  Environment = "Production"
+  ManagedBy   = "Terraform"
+  CostCenter  = "IT"
+  Owner       = "Network Team"
+  Project     = "Secure Hybrid Network"
+}
