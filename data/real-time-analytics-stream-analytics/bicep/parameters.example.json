@@ -1,0 +1,61 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "value": "eastus"
+    },
+    "environment": {
+      "value": "dev"
+    },
+    "eventHubPartitionCount": {
+      "value": 4
+    },
+    "eventHubRetentionDays": {
+      "value": 7
+    },
+    "eventHubSku": {
+      "value": "Standard"
+    },
+    "eventHubCapacity": {
+      "value": 2
+    },
+    "enableEventHubAutoInflate": {
+      "value": true
+    },
+    "eventHubMaximumThroughputUnits": {
+      "value": 10
+    },
+    "streamingUnits": {
+      "value": 3
+    },
+    "sqlAdminPassword": {
+      "value": "YourSecurePassword123!"
+    },
+    "sqlDatabaseSku": {
+      "value": "S1"
+    },
+    "sqlDatabaseMaxSizeGb": {
+      "value": 10
+    },
+    "enableSqlOutput": {
+      "value": true
+    },
+    "enableStorageOutput": {
+      "value": true
+    },
+    "enableDiagnostics": {
+      "value": true
+    },
+    "logRetentionDays": {
+      "value": 30
+    },
+    "tags": {
+      "value": {
+        "Project": "Real-time Analytics",
+        "Owner": "Data Team",
+        "CostCenter": "Engineering"
+      }
+    }
+  }
+}

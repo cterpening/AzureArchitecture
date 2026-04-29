@@ -423,5 +423,41 @@ entries:
 
       - Infrastructure provisioning with Terraform and Bicep
 
+  - id: data-real-time-analytics-stream-analytics
+    title: Real-time Analytics with Azure Stream Analytics
+    category: data
+    status: in-progress
+    path: data/real-time-analytics-stream-analytics/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/data/stream-processing-stream-analytics
+      article_title: Stream processing with Azure Stream Analytics
+      note: Real-time data processing and analytics using Stream Analytics with Event Hubs
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: true
+      readme_path: data/real-time-analytics-stream-analytics/README.md
+      architecture_path: data/real-time-analytics-stream-analytics/ARCHITECTURE.md
+      terraform_path: data/real-time-analytics-stream-analytics/
+      bicep_path: data/real-time-analytics-stream-analytics/bicep/
+    tags:
+      - data
+      - stream-analytics
+      - event-hubs
+      - real-time
+      - analytics
+      - streaming
+      - sql-database
+      - power-bi
+      - terraform
+      - bicep
+    notes:
+      - Implementation in progress
+      - Event Hubs for data ingestion
+      - Stream Analytics job with windowing and aggregations
+      - Multiple output sinks (SQL Database, Power BI, Storage)
+      - Real-time dashboards and monitoring
+      - Example queries and sample data generators
 
 # Made with Bob
