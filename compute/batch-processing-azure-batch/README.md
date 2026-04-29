@@ -1,0 +1,336 @@
+# Batch Processing with Azure Batch
+
+## Overview
+
+This solution implements a scalable batch processing architecture using Azure Batch for running large-scale parallel and high-performance computing (HPC) workloads efficiently in the cloud. The architecture provides automatic scaling, job scheduling, and resource management for compute-intensive batch jobs.
+
+**Source**: [Batch processing with Azure Batch](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/batch/batch-processing)
+
+**Category**: Compute  
+**Status**: Implemented
+
+## Architecture
+
+This implementation creates:
+
+- **Azure Batch Account** for managing batch workloads
+- **Batch Pools** with auto-scaling compute nodes
+- **Storage Account** for input/output data and application packages
+- **Key Vault** for secure credential management
+- **Application Insights** for monitoring and diagnostics
+- **Virtual Network** for secure network isolation
+- **Container Registry** (optional) for containerized workloads
+- **Log Analytics** for centralized logging
+
+## Key Features
+
+- **Auto-scaling**: Automatically scale compute nodes based on workload
+- **Job Scheduling**: Queue and schedule batch jobs with dependencies
+- **Parallel Processing**: Run tasks in parallel across multiple nodes
+- **Container Support**: Run containerized workloads
+- **Cost Optimization**: Pay only for compute resources used
+- **Monitoring**: Comprehensive metrics and diagnostics
+
+## Prerequisites
+
+- Azure subscription with appropriate permissions
+- Terraform >= 1.0 or Azure CLI with Bicep
+- Understanding of batch processing concepts
+- (Optional) Docker for containerized workloads
+
+## Quick Start
+
+### Terraform Deployment
+
+```bash
+# Navigate to the solution directory
+cd compute/batch-processing-azure-batch
+
+# Initialize Terraform
+terraform init
+
+# Review the planned changes
+terraform plan
+
+# Deploy the infrastructure
+terraform apply
+
+# View outputs
+terraform output
+```
+
+### Bicep Deployment
+
+```bash
+# Navigate to the Bicep directory
+cd compute/batch-processing-azure-batch/bicep
+
+# Create resource group
+az group create --name rg-batch-prod --location eastus
+
+# Deploy using Azure CLI
+az deployment group create \
+  --resource-group rg-batch-prod \
+  --template-file main.bicep \
+  --parameters parameters.example.json
+
+# View outputs
+az deployment group show \
+  --resource-group rg-batch-prod \
+  --name main \
+  --query properties.outputs
+```
+
+## Configuration
+
+### Required Variables
+
+Create a `terraform.tfvars` file based on `terraform.tfvars.example`:
+
+```hcl
+# Basic Configuration
+location            = "eastus"
+environment         = "prod"
+project_name        = "batch-processing"
+
+# Batch Configuration
+batch_pool_vm_size  = "Standard_D2s_v3"
+batch_pool_node_count_min = 0
+batch_pool_node_count_max = 10
+
+# Tags
+tags = {
+  Environment = "Production"
+  ManagedBy   = "Terraform"
+  CostCenter  = "Analytics"
+}
+```
+
+### Pool Configuration Options
+
+- **VM Size**: Choose based on workload requirements (CPU, memory, GPU)
+- **Node Count**: Set min/max for auto-scaling
+- **OS**: Windows or Linux
+- **Container Support**: Enable for Docker workloads
+
+## Deployed Resources
+
+### Core Resources
+- Azure Batch Account
+- Batch Pool(s) with compute nodes
+- Storage Account for data and packages
+- Key Vault for secrets
+- Application Insights for monitoring
+
+### Networking (Optional)
+- Virtual Network for pool isolation
+- Network Security Groups
+- Private Endpoints for secure access
+
+### Container Support (Optional)
+- Azure Container Registry
+- Container configuration for pools
+
+## Batch Job Workflow
+
+1. **Upload Data**: Upload input data to Storage Account
+2. **Create Job**: Define job with tasks
+3. **Submit Tasks**: Tasks are queued and distributed to nodes
+4. **Process**: Nodes execute tasks in parallel
+5. **Collect Results**: Output data written to Storage Account
+6. **Monitor**: Track progress via Application Insights
+
+## Use Cases
+
+### Data Processing
+- ETL pipelines
+- Log file processing
+- Data transformation
+
+### Media Processing
+- Video transcoding
+- Image processing
+- Audio conversion
+
+### Scientific Computing
+- Simulations
+- Monte Carlo analysis
+- Rendering
+
+### Financial Services
+- Risk calculations
+- Portfolio analysis
+- Fraud detection
+
+## Cost Considerations
+
+### Primary Cost Drivers
+- **Compute Nodes**: Charged per hour based on VM size
+- **Storage**: Data storage and transactions
+- **Networking**: Data transfer (especially egress)
+- **Container Registry**: Storage and operations (if used)
+
+### Cost Optimization
+- Use auto-scaling to minimize idle nodes
+- Use low-priority VMs for non-time-sensitive workloads (up to 80% savings)
+- Choose appropriate VM sizes for workload
+- Clean up completed jobs and data
+- Use spot instances when possible
+
+**Estimated Monthly Cost**: $100-$5,000+ depending on workload and scale
+
+## Operational Considerations
+
+### Job Management
+- Monitor job progress and task completion
+- Handle task failures and retries
+- Manage job priorities and dependencies
+- Clean up completed jobs
+
+### Pool Management
+- Configure auto-scaling formulas
+- Monitor node health and availability
+- Update pool configurations
+- Manage application packages
+
+### Performance Optimization
+- Optimize task granularity
+- Use task dependencies efficiently
+- Leverage parallel execution
+- Monitor and tune auto-scaling
+
+### Security
+- Use managed identities for authentication
+- Store secrets in Key Vault
+- Enable network isolation with VNet
+- Use private endpoints for storage
+- Implement RBAC for access control
+
+## Monitoring and Diagnostics
+
+### Key Metrics
+- Pool utilization
+- Task completion rate
+- Task failures
+- Node availability
+- Queue depth
+
+### Logging
+- Task output logs
+- Node logs
+- Application logs
+- Diagnostic logs to Log Analytics
+
+### Alerts
+- Pool scaling issues
+- Task failures
+- Node unavailability
+- Storage quota exceeded
+
+## Troubleshooting
+
+### Common Issues
+
+**Tasks Not Starting**
+```bash
+# Check pool status
+az batch pool show --pool-id mypool --account-name mybatchaccount
+
+# Check node status
+az batch node list --pool-id mypool --account-name mybatchaccount
+```
+
+**Task Failures**
+```bash
+# View task details
+az batch task show --job-id myjob --task-id mytask --account-name mybatchaccount
+
+# Get task output
+az batch task file download \
+  --job-id myjob \
+  --task-id mytask \
+  --file-path stdout.txt \
+  --destination ./stdout.txt \
+  --account-name mybatchaccount
+```
+
+**Pool Scaling Issues**
+```bash
+# Check auto-scale evaluation
+az batch pool autoscale evaluate \
+  --pool-id mypool \
+  --auto-scale-formula "$formula" \
+  --account-name mybatchaccount
+```
+
+## Examples
+
+See the `examples/` directory for:
+- Sample batch job definitions
+- Task scripts (Python, PowerShell)
+- Auto-scaling formulas
+- Container configurations
+- Monitoring queries
+
+## Best Practices
+
+### Job Design
+- Break work into appropriately-sized tasks
+- Use task dependencies for workflows
+- Implement retry logic for transient failures
+- Clean up resources after completion
+
+### Performance
+- Use dedicated pools for consistent workloads
+- Use auto-scale pools for variable workloads
+- Optimize data transfer (minimize, parallelize)
+- Use local SSD for temporary data
+
+### Cost Management
+- Use low-priority VMs when possible
+- Set appropriate auto-scale min/max
+- Monitor and optimize VM sizes
+- Clean up unused resources
+
+### Security
+- Use managed identities
+- Enable encryption at rest
+- Use private endpoints
+- Implement least privilege access
+- Audit access and operations
+
+## Known Limitations
+
+- Pool creation can take several minutes
+- Maximum pool size limits (varies by subscription)
+- Low-priority VMs can be preempted
+- Some VM sizes not available in all regions
+- Container support requires specific pool configuration
+
+## Next Steps
+
+1. **Deploy Infrastructure**: Use Terraform or Bicep to deploy
+2. **Upload Application**: Package and upload your batch application
+3. **Create Job**: Define job and tasks
+4. **Submit Tasks**: Queue tasks for processing
+5. **Monitor**: Track progress and performance
+6. **Optimize**: Tune auto-scaling and task configuration
+
+## Additional Resources
+
+- [Azure Batch Documentation](https://learn.microsoft.com/en-us/azure/batch/)
+- [Batch Best Practices](https://learn.microsoft.com/en-us/azure/batch/best-practices)
+- [Auto-scaling Formulas](https://learn.microsoft.com/en-us/azure/batch/batch-automatic-scaling)
+- [Batch Pricing](https://azure.microsoft.com/en-us/pricing/details/batch/)
+
+## Contributing
+
+Contributions are welcome! Please ensure:
+- Code follows Terraform/Bicep best practices
+- Documentation is updated
+- Security considerations are addressed
+- Examples are tested and working
+
+## License
+
+This solution is provided as-is under the MIT License.

@@ -1,0 +1,53 @@
+# Basic Configuration
+location     = "eastus"
+environment  = "prod"
+project_name = "batch"
+
+# Batch Pool Configuration
+batch_pool_vm_size            = "Standard_D2s_v3"
+batch_pool_node_agent_sku     = "batch.node.ubuntu 20.04"
+batch_pool_os_type            = "linux"
+enable_auto_scale             = true
+batch_pool_node_count_min     = 0
+batch_pool_node_count_max     = 10
+batch_pool_fixed_node_count   = 2
+batch_pool_low_priority_node_count = 0
+auto_scale_evaluation_interval = "PT5M"
+
+# Storage Configuration
+storage_account_tier             = "Standard"
+storage_account_replication_type = "LRS"
+enable_storage_versioning        = true
+storage_delete_retention_days    = 7
+
+# Networking Configuration
+vnet_address_space       = ["10.0.0.0/16"]
+batch_subnet_prefix      = "10.0.1.0/24"
+enable_vnet_integration  = true
+allowed_ip_ranges        = []  # Add your IP ranges for management access
+
+# Container Registry Configuration
+enable_container_registry = false
+container_registry_sku    = "Premium"
+
+# Key Vault Configuration
+key_vault_sku                        = "standard"
+key_vault_soft_delete_retention_days = 7
+
+# Monitoring Configuration
+log_analytics_retention_days = 30
+enable_diagnostic_settings   = true
+application_insights_type    = "other"
+
+# Start Task Configuration
+enable_start_task      = true
+start_task_command     = "/bin/bash -c 'apt-get update && apt-get install -y python3 python3-pip'"
+start_task_max_retries = 3
+
+# Tags
+tags = {
+  Environment = "Production"
+  ManagedBy   = "Terraform"
+  CostCenter  = "Analytics"
+  Owner       = "DataTeam"
+}

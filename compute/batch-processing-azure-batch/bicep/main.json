@@ -1,0 +1,661 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.42.1.51946",
+      "templateHash": "18304520852780195308"
+    }
+  },
+  "parameters": {
+    "location": {
+      "type": "string",
+      "defaultValue": "[resourceGroup().location]",
+      "metadata": {
+        "description": "The Azure region where resources will be deployed"
+      }
+    },
+    "environment": {
+      "type": "string",
+      "maxLength": 10,
+      "metadata": {
+        "description": "Environment name (e.g., dev, staging, prod)"
+      }
+    },
+    "projectName": {
+      "type": "string",
+      "maxLength": 10,
+      "metadata": {
+        "description": "Project name used for resource naming"
+      }
+    },
+    "tags": {
+      "type": "object",
+      "defaultValue": {},
+      "metadata": {
+        "description": "Tags to apply to all resources"
+      }
+    },
+    "batchAccountName": {
+      "type": "string",
+      "defaultValue": "[format('batch{0}', uniqueString(resourceGroup().id))]",
+      "metadata": {
+        "description": "Batch account name"
+      }
+    },
+    "storageAccountName": {
+      "type": "string",
+      "defaultValue": "[format('st{0}', uniqueString(resourceGroup().id))]",
+      "minLength": 3,
+      "maxLength": 24,
+      "metadata": {
+        "description": "Storage account name for batch data"
+      }
+    },
+    "storageAccountSku": {
+      "type": "string",
+      "defaultValue": "Standard_LRS",
+      "allowedValues": [
+        "Standard_LRS",
+        "Standard_GRS",
+        "Standard_RAGRS",
+        "Standard_ZRS",
+        "Premium_LRS"
+      ],
+      "metadata": {
+        "description": "Storage account SKU"
+      }
+    },
+    "poolName": {
+      "type": "string",
+      "defaultValue": "batch-pool",
+      "metadata": {
+        "description": "Batch pool name"
+      }
+    },
+    "vmSize": {
+      "type": "string",
+      "defaultValue": "Standard_D2s_v3",
+      "metadata": {
+        "description": "VM size for batch pool nodes"
+      }
+    },
+    "dedicatedNodes": {
+      "type": "int",
+      "defaultValue": 2,
+      "minValue": 0,
+      "maxValue": 100,
+      "metadata": {
+        "description": "Number of dedicated nodes in the pool"
+      }
+    },
+    "lowPriorityNodes": {
+      "type": "int",
+      "defaultValue": 0,
+      "minValue": 0,
+      "maxValue": 100,
+      "metadata": {
+        "description": "Number of low-priority nodes in the pool"
+      }
+    },
+    "enableAutoScale": {
+      "type": "bool",
+      "defaultValue": false,
+      "metadata": {
+        "description": "Enable auto-scaling for the batch pool"
+      }
+    },
+    "autoScaleFormula": {
+      "type": "string",
+      "defaultValue": "startingNumberOfVMs = 1;\r\nmaxNumberofVMs = 10;\r\npendingTaskSamplePercent = $PendingTasks.GetSamplePercent(180 * TimeInterval_Second);\r\npendingTaskSamples = pendingTaskSamplePercent < 70 ? startingNumberOfVMs : avg($PendingTasks.GetSample(180 * TimeInterval_Second));\r\n$TargetDedicatedNodes=min(maxNumberofVMs, pendingTaskSamples);\r\n$NodeDeallocationOption = taskcompletion;\r\n",
+      "metadata": {
+        "description": "Auto-scale formula"
+      }
+    },
+    "autoScaleEvaluationInterval": {
+      "type": "int",
+      "defaultValue": 15,
+      "minValue": 5,
+      "maxValue": 168,
+      "metadata": {
+        "description": "Auto-scale evaluation interval in minutes"
+      }
+    },
+    "enableVnet": {
+      "type": "bool",
+      "defaultValue": true,
+      "metadata": {
+        "description": "Enable virtual network integration"
+      }
+    },
+    "vnetAddressPrefix": {
+      "type": "string",
+      "defaultValue": "10.0.0.0/16",
+      "metadata": {
+        "description": "Virtual network address prefix"
+      }
+    },
+    "batchSubnetPrefix": {
+      "type": "string",
+      "defaultValue": "10.0.1.0/24",
+      "metadata": {
+        "description": "Batch subnet address prefix"
+      }
+    },
+    "enableKeyVault": {
+      "type": "bool",
+      "defaultValue": true,
+      "metadata": {
+        "description": "Enable Key Vault for secrets management"
+      }
+    },
+    "keyVaultSku": {
+      "type": "string",
+      "defaultValue": "standard",
+      "allowedValues": [
+        "standard",
+        "premium"
+      ],
+      "metadata": {
+        "description": "Key Vault SKU"
+      }
+    },
+    "enableContainerRegistry": {
+      "type": "bool",
+      "defaultValue": false,
+      "metadata": {
+        "description": "Enable Container Registry"
+      }
+    },
+    "containerRegistrySku": {
+      "type": "string",
+      "defaultValue": "Standard",
+      "allowedValues": [
+        "Basic",
+        "Standard",
+        "Premium"
+      ],
+      "metadata": {
+        "description": "Container Registry SKU"
+      }
+    },
+    "enableMonitoring": {
+      "type": "bool",
+      "defaultValue": true,
+      "metadata": {
+        "description": "Enable monitoring and diagnostics"
+      }
+    },
+    "logRetentionDays": {
+      "type": "int",
+      "defaultValue": 30,
+      "minValue": 30,
+      "maxValue": 730,
+      "metadata": {
+        "description": "Log Analytics workspace retention in days"
+      }
+    },
+    "enableAppInsights": {
+      "type": "bool",
+      "defaultValue": true,
+      "metadata": {
+        "description": "Enable Application Insights"
+      }
+    },
+    "enableStartTask": {
+      "type": "bool",
+      "defaultValue": false,
+      "metadata": {
+        "description": "Enable start task on pool nodes"
+      }
+    },
+    "startTaskCommand": {
+      "type": "string",
+      "defaultValue": "/bin/bash -c \"echo Starting node setup\"",
+      "metadata": {
+        "description": "Start task command line"
+      }
+    },
+    "osType": {
+      "type": "string",
+      "defaultValue": "Linux",
+      "allowedValues": [
+        "Linux",
+        "Windows"
+      ],
+      "metadata": {
+        "description": "OS type for batch pool"
+      }
+    }
+  },
+  "variables": {
+    "commonTags": "[union(parameters('tags'), createObject('Environment', parameters('environment'), 'Project', parameters('projectName'), 'ManagedBy', 'Bicep', 'Architecture', 'Batch Processing'))]",
+    "keyVaultName": "[format('kv-{0}-{1}-{2}', parameters('projectName'), parameters('environment'), uniqueString(resourceGroup().id))]",
+    "containerRegistryName": "[format('cr{0}{1}{2}', parameters('projectName'), parameters('environment'), uniqueString(resourceGroup().id))]",
+    "logAnalyticsName": "[format('log-{0}-{1}-{2}', parameters('projectName'), parameters('environment'), uniqueString(resourceGroup().id))]",
+    "appInsightsName": "[format('appi-{0}-{1}-{2}', parameters('projectName'), parameters('environment'), uniqueString(resourceGroup().id))]",
+    "vnetName": "[format('vnet-{0}-{1}', parameters('projectName'), parameters('environment'))]",
+    "batchSubnetName": "snet-batch",
+    "nsgName": "[format('nsg-{0}-batch-{1}', parameters('projectName'), parameters('environment'))]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-01-01",
+      "name": "[parameters('storageAccountName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('commonTags')]",
+      "sku": {
+        "name": "[parameters('storageAccountSku')]"
+      },
+      "kind": "StorageV2",
+      "properties": {
+        "supportsHttpsTrafficOnly": true,
+        "minimumTlsVersion": "TLS1_2",
+        "allowBlobPublicAccess": false,
+        "networkAcls": {
+          "defaultAction": "Allow",
+          "bypass": "AzureServices"
+        },
+        "encryption": {
+          "services": {
+            "blob": {
+              "enabled": true
+            },
+            "file": {
+              "enabled": true
+            }
+          },
+          "keySource": "Microsoft.Storage"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+      "apiVersion": "2023-01-01",
+      "name": "[format('{0}/default/input', parameters('storageAccountName'))]",
+      "properties": {
+        "publicAccess": "None"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+      "apiVersion": "2023-01-01",
+      "name": "[format('{0}/default/output', parameters('storageAccountName'))]",
+      "properties": {
+        "publicAccess": "None"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+      "apiVersion": "2023-01-01",
+      "name": "[format('{0}/default/applications', parameters('storageAccountName'))]",
+      "properties": {
+        "publicAccess": "None"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName'))]"
+      ]
+    },
+    {
+      "condition": "[parameters('enableVnet')]",
+      "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('vnetName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('commonTags')]",
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": [
+            "[parameters('vnetAddressPrefix')]"
+          ]
+        },
+        "subnets": [
+          {
+            "name": "[variables('batchSubnetName')]",
+            "properties": {
+              "addressPrefix": "[parameters('batchSubnetPrefix')]",
+              "networkSecurityGroup": {
+                "id": "[resourceId('Microsoft.Network/networkSecurityGroups', variables('nsgName'))]"
+              },
+              "serviceEndpoints": [
+                {
+                  "service": "Microsoft.Storage"
+                },
+                {
+                  "service": "Microsoft.KeyVault"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', variables('nsgName'))]"
+      ]
+    },
+    {
+      "condition": "[parameters('enableVnet')]",
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('nsgName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('commonTags')]",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "AllowBatchNodeManagement",
+            "properties": {
+              "protocol": "Tcp",
+              "sourcePortRange": "*",
+              "destinationPortRange": "29876-29877",
+              "sourceAddressPrefix": "BatchNodeManagement",
+              "destinationAddressPrefix": "*",
+              "access": "Allow",
+              "priority": 100,
+              "direction": "Inbound"
+            }
+          },
+          {
+            "name": "AllowAzureLoadBalancer",
+            "properties": {
+              "protocol": "*",
+              "sourcePortRange": "*",
+              "destinationPortRange": "*",
+              "sourceAddressPrefix": "AzureLoadBalancer",
+              "destinationAddressPrefix": "*",
+              "access": "Allow",
+              "priority": 110,
+              "direction": "Inbound"
+            }
+          },
+          {
+            "name": "DenyAllInbound",
+            "properties": {
+              "protocol": "*",
+              "sourcePortRange": "*",
+              "destinationPortRange": "*",
+              "sourceAddressPrefix": "*",
+              "destinationAddressPrefix": "*",
+              "access": "Deny",
+              "priority": 4096,
+              "direction": "Inbound"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "condition": "[parameters('enableKeyVault')]",
+      "type": "Microsoft.KeyVault/vaults",
+      "apiVersion": "2023-07-01",
+      "name": "[variables('keyVaultName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('commonTags')]",
+      "properties": {
+        "sku": {
+          "family": "A",
+          "name": "[parameters('keyVaultSku')]"
+        },
+        "tenantId": "[subscription().tenantId]",
+        "enableRbacAuthorization": true,
+        "enableSoftDelete": true,
+        "softDeleteRetentionInDays": 90,
+        "enablePurgeProtection": true,
+        "networkAcls": {
+          "defaultAction": "Allow",
+          "bypass": "AzureServices"
+        }
+      }
+    },
+    {
+      "condition": "[parameters('enableKeyVault')]",
+      "type": "Microsoft.KeyVault/vaults/secrets",
+      "apiVersion": "2023-07-01",
+      "name": "[format('{0}/{1}', variables('keyVaultName'), 'storage-account-key')]",
+      "properties": {
+        "value": "[listKeys(resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName')), '2023-01-01').keys[0].value]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.KeyVault/vaults', variables('keyVaultName'))]",
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName'))]"
+      ]
+    },
+    {
+      "condition": "[parameters('enableContainerRegistry')]",
+      "type": "Microsoft.ContainerRegistry/registries",
+      "apiVersion": "2023-07-01",
+      "name": "[variables('containerRegistryName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('commonTags')]",
+      "sku": {
+        "name": "[parameters('containerRegistrySku')]"
+      },
+      "properties": {
+        "adminUserEnabled": true,
+        "publicNetworkAccess": "Enabled",
+        "networkRuleBypassOptions": "AzureServices"
+      }
+    },
+    {
+      "condition": "[parameters('enableMonitoring')]",
+      "type": "Microsoft.OperationalInsights/workspaces",
+      "apiVersion": "2022-10-01",
+      "name": "[variables('logAnalyticsName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('commonTags')]",
+      "properties": {
+        "sku": {
+          "name": "PerGB2018"
+        },
+        "retentionInDays": "[parameters('logRetentionDays')]",
+        "features": {
+          "enableLogAccessUsingOnlyResourcePermissions": true
+        }
+      }
+    },
+    {
+      "condition": "[and(parameters('enableAppInsights'), parameters('enableMonitoring'))]",
+      "type": "Microsoft.Insights/components",
+      "apiVersion": "2020-02-02",
+      "name": "[variables('appInsightsName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('commonTags')]",
+      "kind": "web",
+      "properties": {
+        "Application_Type": "web",
+        "WorkspaceResourceId": "[if(parameters('enableMonitoring'), resourceId('Microsoft.OperationalInsights/workspaces', variables('logAnalyticsName')), null())]",
+        "RetentionInDays": 90
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.OperationalInsights/workspaces', variables('logAnalyticsName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Batch/batchAccounts",
+      "apiVersion": "2024-02-01",
+      "name": "[parameters('batchAccountName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('commonTags')]",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "properties": {
+        "autoStorage": {
+          "storageAccountId": "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName'))]"
+        },
+        "poolAllocationMode": "BatchService",
+        "publicNetworkAccess": "Enabled",
+        "encryption": {
+          "keySource": "Microsoft.Batch"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Batch/batchAccounts/pools",
+      "apiVersion": "2024-02-01",
+      "name": "[format('{0}/{1}', parameters('batchAccountName'), parameters('poolName'))]",
+      "properties": {
+        "vmSize": "[parameters('vmSize')]",
+        "deploymentConfiguration": "[if(equals(parameters('osType'), 'Linux'), createObject('virtualMachineConfiguration', createObject('imageReference', createObject('publisher', 'Canonical', 'offer', '0001-com-ubuntu-server-jammy', 'sku', '22_04-lts-gen2', 'version', 'latest'), 'nodeAgentSkuId', 'batch.node.ubuntu 22.04')), createObject('virtualMachineConfiguration', createObject('imageReference', createObject('publisher', 'MicrosoftWindowsServer', 'offer', 'WindowsServer', 'sku', '2022-datacenter', 'version', 'latest'), 'nodeAgentSkuId', 'batch.node.windows amd64')))]",
+        "scaleSettings": "[if(parameters('enableAutoScale'), createObject('autoScale', createObject('evaluationInterval', format('PT{0}M', parameters('autoScaleEvaluationInterval')), 'formula', parameters('autoScaleFormula'))), createObject('fixedScale', createObject('targetDedicatedNodes', parameters('dedicatedNodes'), 'targetLowPriorityNodes', parameters('lowPriorityNodes'), 'resizeTimeout', 'PT15M')))]",
+        "networkConfiguration": "[if(parameters('enableVnet'), createObject('subnetId', reference(resourceId('Microsoft.Network/virtualNetworks', variables('vnetName')), '2023-05-01').subnets[0].id, 'publicIPAddressConfiguration', createObject('provision', 'NoPublicIPAddresses')), null())]",
+        "startTask": "[if(parameters('enableStartTask'), createObject('commandLine', parameters('startTaskCommand'), 'waitForSuccess', true(), 'userIdentity', createObject('autoUser', createObject('elevationLevel', 'Admin', 'scope', 'Pool'))), null())]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Batch/batchAccounts', parameters('batchAccountName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]"
+      ]
+    },
+    {
+      "condition": "[parameters('enableMonitoring')]",
+      "type": "Microsoft.Insights/diagnosticSettings",
+      "apiVersion": "2021-05-01-preview",
+      "scope": "[resourceId('Microsoft.Batch/batchAccounts', parameters('batchAccountName'))]",
+      "name": "batch-diagnostics",
+      "properties": {
+        "workspaceId": "[resourceId('Microsoft.OperationalInsights/workspaces', variables('logAnalyticsName'))]",
+        "logs": [
+          {
+            "category": "ServiceLog",
+            "enabled": true,
+            "retentionPolicy": {
+              "enabled": true,
+              "days": "[parameters('logRetentionDays')]"
+            }
+          }
+        ],
+        "metrics": [
+          {
+            "category": "AllMetrics",
+            "enabled": true,
+            "retentionPolicy": {
+              "enabled": true,
+              "days": "[parameters('logRetentionDays')]"
+            }
+          }
+        ]
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Batch/batchAccounts', parameters('batchAccountName'))]",
+        "[resourceId('Microsoft.OperationalInsights/workspaces', variables('logAnalyticsName'))]"
+      ]
+    },
+    {
+      "condition": "[parameters('enableMonitoring')]",
+      "type": "Microsoft.Insights/diagnosticSettings",
+      "apiVersion": "2021-05-01-preview",
+      "scope": "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName'))]",
+      "name": "storage-diagnostics",
+      "properties": {
+        "workspaceId": "[resourceId('Microsoft.OperationalInsights/workspaces', variables('logAnalyticsName'))]",
+        "metrics": [
+          {
+            "category": "Transaction",
+            "enabled": true,
+            "retentionPolicy": {
+              "enabled": true,
+              "days": "[parameters('logRetentionDays')]"
+            }
+          }
+        ]
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.OperationalInsights/workspaces', variables('logAnalyticsName'))]",
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName'))]"
+      ]
+    }
+  ],
+  "outputs": {
+    "batchAccountId": {
+      "type": "string",
+      "value": "[resourceId('Microsoft.Batch/batchAccounts', parameters('batchAccountName'))]"
+    },
+    "batchAccountName": {
+      "type": "string",
+      "value": "[parameters('batchAccountName')]"
+    },
+    "batchAccountEndpoint": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.Batch/batchAccounts', parameters('batchAccountName')), '2024-02-01').accountEndpoint]"
+    },
+    "batchPoolId": {
+      "type": "string",
+      "value": "[resourceId('Microsoft.Batch/batchAccounts/pools', parameters('batchAccountName'), parameters('poolName'))]"
+    },
+    "batchPoolName": {
+      "type": "string",
+      "value": "[parameters('poolName')]"
+    },
+    "storageAccountId": {
+      "type": "string",
+      "value": "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName'))]"
+    },
+    "storageAccountName": {
+      "type": "string",
+      "value": "[parameters('storageAccountName')]"
+    },
+    "storageAccountPrimaryEndpoints": {
+      "type": "object",
+      "value": "[reference(resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName')), '2023-01-01').primaryEndpoints]"
+    },
+    "keyVaultId": {
+      "type": "string",
+      "value": "[if(parameters('enableKeyVault'), resourceId('Microsoft.KeyVault/vaults', variables('keyVaultName')), '')]"
+    },
+    "keyVaultName": {
+      "type": "string",
+      "value": "[if(parameters('enableKeyVault'), variables('keyVaultName'), '')]"
+    },
+    "containerRegistryId": {
+      "type": "string",
+      "value": "[if(parameters('enableContainerRegistry'), resourceId('Microsoft.ContainerRegistry/registries', variables('containerRegistryName')), '')]"
+    },
+    "containerRegistryName": {
+      "type": "string",
+      "value": "[if(parameters('enableContainerRegistry'), variables('containerRegistryName'), '')]"
+    },
+    "containerRegistryLoginServer": {
+      "type": "string",
+      "value": "[if(parameters('enableContainerRegistry'), reference(resourceId('Microsoft.ContainerRegistry/registries', variables('containerRegistryName')), '2023-07-01').loginServer, '')]"
+    },
+    "logAnalyticsWorkspaceId": {
+      "type": "string",
+      "value": "[if(parameters('enableMonitoring'), resourceId('Microsoft.OperationalInsights/workspaces', variables('logAnalyticsName')), '')]"
+    },
+    "logAnalyticsWorkspaceName": {
+      "type": "string",
+      "value": "[if(parameters('enableMonitoring'), variables('logAnalyticsName'), '')]"
+    },
+    "appInsightsId": {
+      "type": "string",
+      "value": "[if(and(parameters('enableAppInsights'), parameters('enableMonitoring')), resourceId('Microsoft.Insights/components', variables('appInsightsName')), '')]"
+    },
+    "appInsightsInstrumentationKey": {
+      "type": "string",
+      "value": "[if(and(parameters('enableAppInsights'), parameters('enableMonitoring')), reference(resourceId('Microsoft.Insights/components', variables('appInsightsName')), '2020-02-02').InstrumentationKey, '')]"
+    },
+    "vnetId": {
+      "type": "string",
+      "value": "[if(parameters('enableVnet'), resourceId('Microsoft.Network/virtualNetworks', variables('vnetName')), '')]"
+    },
+    "vnetName": {
+      "type": "string",
+      "value": "[if(parameters('enableVnet'), variables('vnetName'), '')]"
+    },
+    "batchSubnetId": {
+      "type": "string",
+      "value": "[if(parameters('enableVnet'), reference(resourceId('Microsoft.Network/virtualNetworks', variables('vnetName')), '2023-05-01').subnets[0].id, '')]"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "value": "eastus"
+    },
+    "environment": {
+      "value": "dev"
+    },
+    "projectName": {
+      "value": "batch"
+    },
+    "tags": {
+      "value": {
+        "CostCenter": "IT",
+        "Owner": "Platform Team",
+        "Criticality": "High"
+      }
+    },
+    "batchAccountName": {
+      "value": "batchdev001"
+    },
+    "storageAccountName": {
+      "value": "stbatchdev001"
+    },
+    "storageAccountSku": {
+      "value": "Standard_LRS"
+    },
+    "poolName": {
+      "value": "batch-pool"
+    },
+    "vmSize": {
+      "value": "Standard_D2s_v3"
+    },
+    "dedicatedNodes": {
+      "value": 2
+    },
+    "lowPriorityNodes": {
+      "value": 0
+    },
+    "enableAutoScale": {
+      "value": false
+    },
+    "autoScaleFormula": {
+      "value": "startingNumberOfVMs = 1;\nmaxNumberofVMs = 10;\npendingTaskSamplePercent = $PendingTasks.GetSamplePercent(180 * TimeInterval_Second);\npendingTaskSamples = pendingTaskSamplePercent < 70 ? startingNumberOfVMs : avg($PendingTasks.GetSample(180 * TimeInterval_Second));\n$TargetDedicatedNodes=min(maxNumberofVMs, pendingTaskSamples);\n$NodeDeallocationOption = taskcompletion;"
+    },
+    "autoScaleEvaluationInterval": {
+      "value": 15
+    },
+    "enableVnet": {
+      "value": true
+    },
+    "vnetAddressPrefix": {
+      "value": "10.0.0.0/16"
+    },
+    "batchSubnetPrefix": {
+      "value": "10.0.1.0/24"
+    },
+    "enableKeyVault": {
+      "value": true
+    },
+    "keyVaultSku": {
+      "value": "standard"
+    },
+    "enableContainerRegistry": {
+      "value": false
+    },
+    "containerRegistrySku": {
+      "value": "Standard"
+    },
+    "enableMonitoring": {
+      "value": true
+    },
+    "logRetentionDays": {
+      "value": 30
+    },
+    "enableAppInsights": {
+      "value": true
+    },
+    "enableStartTask": {
+      "value": false
+    },
+    "startTaskCommand": {
+      "value": "/bin/bash -c \"echo Starting node setup\""
+    },
+    "osType": {
+      "value": "Linux"
+    }
+  }
+}

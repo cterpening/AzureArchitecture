@@ -1,0 +1,30 @@
+// Auto-scale formula for Azure Batch pool
+// This formula scales the pool based on pending and running tasks
+
+// Get pending tasks over the last 5 minutes
+$pendingTasks = $PendingTasks.GetSample(TimeInterval_Minute * 5);
+
+// Get running tasks over the last 5 minutes
+$runningTasks = $RunningTasks.GetSample(TimeInterval_Minute * 5);
+
+// Calculate total tasks
+$totalTasks = $pendingTasks + $runningTasks;
+
+// Calculate target nodes (1 node per 4 tasks)
+$targetNodes = $totalTasks / 4;
+
+// Round up to ensure we have enough capacity
+$targetNodes = ceil($targetNodes);
+
+// Apply min/max constraints
+$targetNodes = max(${min_nodes}, $targetNodes);
+$targetNodes = min(${max_nodes}, $targetNodes);
+
+// Set target dedicated nodes
+$TargetDedicatedNodes = $targetNodes;
+
+// Use low-priority nodes for cost savings (optional)
+$TargetLowPriorityNodes = 0;
+
+// Node deallocation option
+$NodeDeallocationOption = taskcompletion;
