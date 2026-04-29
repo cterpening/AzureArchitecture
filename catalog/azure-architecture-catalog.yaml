@@ -386,7 +386,7 @@ entries:
   - id: ai-ml-azure-openai-chat-baseline
     title: Azure OpenAI chat baseline architecture
     category: ai-ml
-    status: in-progress
+    status: implemented
     path: ai-ml/azure-openai-chat-baseline/
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
@@ -426,7 +426,7 @@ entries:
   - id: data-real-time-analytics-stream-analytics
     title: Real-time Analytics with Azure Stream Analytics
     category: data
-    status: in-progress
+    status: implemented
     path: data/real-time-analytics-stream-analytics/
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
