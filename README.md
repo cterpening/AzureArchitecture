@@ -72,7 +72,7 @@ Catalog entries should use one of these statuses:
 | CI/CD Pipeline with Azure DevOps | devops | ✅ implemented | `devops/cicd-pipeline-azure-devops/` | [DevOps baseline architecture](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/devops-dotnet-baseline) |
 | Azure OpenAI Chat Baseline | ai-ml | ✅ implemented | `ai-ml/azure-openai-chat-baseline/` | [Azure OpenAI chat baseline architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-openai-e2e-chat) |
 | Real-time Analytics with Stream Analytics | data | ✅ implemented | `data/real-time-analytics-stream-analytics/` | [Stream processing with Azure Stream Analytics](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/data/stream-processing-stream-analytics) |
-| Secure Hybrid Network | networking | 🔄 in-progress | `networking/secure-hybrid-network/` | [Network DMZ between Azure and on-premises](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/secure-vnet-dmz) |
+| Secure Hybrid Network | networking | ✅ implemented | `networking/secure-hybrid-network/` | [Network DMZ between Azure and on-premises](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/secure-vnet-dmz) |
 
 ## Per-Solution Documentation Standard
 
