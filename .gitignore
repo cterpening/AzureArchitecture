@@ -24,6 +24,7 @@ override.tf.json
 *.swp
 *.swo
 *~
+.bob/
 
 # OS
 .DS_Store
