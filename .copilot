@@ -458,6 +458,99 @@ Before committing IaC code:
 8. Use meaningful commit messages
 9. Update all three locations: catalog YAML, root README, solution README
 
+## Microsoft Cloud Adoption Framework (CAF) Compliance
+
+All implementations must follow Microsoft Cloud Adoption Framework best practices:
+
+### Naming Conventions (CAF)
+- Follow Azure naming conventions: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/resource-naming
+- Use recommended abbreviations for resource types
+- Include environment, workload, region, and instance in names
+- Example format: `<resource-type>-<workload>-<environment>-<region>-<instance>`
+- Resource-specific examples:
+  - Resource Group: `rg-<workload>-<environment>-<region>-<instance>`
+  - Storage Account: `st<workload><environment><region><instance>` (no hyphens, 3-24 chars)
+  - Key Vault: `kv-<workload>-<environment>-<region>-<instance>` (3-24 chars, alphanumeric and hyphens only)
+  - App Service: `app-<workload>-<environment>-<region>-<instance>`
+  - SQL Server: `sql-<workload>-<environment>-<region>-<instance>`
+
+### Tagging Strategy (CAF)
+All resources must include these mandatory tags:
+- `Environment` - Development, Staging, Production
+- `Workload` - Application or service name
+- `Owner` - Team or individual responsible
+- `CostCenter` - For cost allocation (optional but recommended)
+- `ManagedBy` - Terraform, Bicep, Manual, etc.
+- `DataClassification` - Public, Internal, Confidential, Restricted (for data resources)
+
+### Security Baseline (CAF)
+- Enable Azure Policy for governance
+- Use managed identities instead of service principals where possible
+- Implement least privilege access (RBAC)
+- Enable Azure Defender/Microsoft Defender for Cloud
+- Use Private Endpoints for PaaS services where applicable
+- Enable diagnostic logging for all resources
+- Store secrets in Azure Key Vault only
+- Enable soft delete and purge protection on Key Vault
+- Use Azure AD authentication for all services that support it
+- Implement network segmentation with NSGs and Azure Firewall
+
+### Resource Organization (CAF)
+- Use management groups for multi-subscription environments
+- Organize resources by workload, not by resource type
+- Use resource groups as deployment and lifecycle boundaries
+- Apply resource locks on production resources
+- Implement consistent resource group naming
+
+### Monitoring and Operations (CAF)
+- Enable Azure Monitor for all resources
+- Configure Log Analytics workspace per environment or workload
+- Set up Application Insights for application monitoring
+- Create action groups for alerting
+- Implement health checks and availability tests
+- Configure diagnostic settings to send logs to Log Analytics
+
+### Cost Management (CAF)
+- Use Azure Cost Management + Billing
+- Implement cost allocation tags
+- Set up budgets and alerts
+- Use Azure Advisor recommendations
+- Right-size resources based on actual usage
+- Use reserved instances for predictable workloads
+- Implement auto-shutdown for non-production resources
+
+### Governance (CAF)
+- Define and enforce Azure Policy
+- Use Azure Blueprints for repeatable environments
+- Implement resource locks on critical resources
+- Use Azure Resource Graph for inventory and compliance queries
+- Document architecture decisions and rationale
+- Maintain a configuration management database (CMDB)
+
+### Compliance Requirements
+When implementing solutions, always:
+1. Reference CAF documentation: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/
+2. Follow Azure Well-Architected Framework: https://learn.microsoft.com/en-us/azure/well-architected/
+3. Implement security baseline from Azure Security Benchmark
+4. Use CAF-compliant naming conventions
+5. Apply mandatory tags to all resources
+6. Enable monitoring and diagnostics
+7. Document compliance decisions in ARCHITECTURE.md
+8. Include CAF compliance notes in README.md
+
+### CAF Validation Checklist
+Before marking implementation as complete:
+- [ ] Resource names follow CAF naming conventions
+- [ ] All mandatory tags are applied
+- [ ] Managed identities used instead of service principals
+- [ ] Azure Monitor and diagnostics enabled
+- [ ] Secrets stored in Key Vault only
+- [ ] Network security properly configured
+- [ ] RBAC follows least privilege principle
+- [ ] Cost management tags applied
+- [ ] Documentation includes CAF compliance notes
+- [ ] Architecture decisions documented
+
 ## Required End-of-Work Tasks
 For every implementation or material repository update, complete these tasks before considering the work finished:
 1. Update documentation impacted by the change

@@ -1,7 +1,18 @@
+variable "subscription_id" {
+  description = "Azure subscription ID"
+  type        = string
+}
+
 variable "resource_prefix" {
   description = "Prefix for all resource names"
   type        = string
   default     = "basicweb"
+}
+
+variable "resource_group_name" {
+  description = "Name of the resource group (will be created if it doesn't exist)"
+  type        = string
+  default     = null
 }
 
 variable "location" {

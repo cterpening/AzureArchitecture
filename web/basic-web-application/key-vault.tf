@@ -1,6 +1,8 @@
 # Key Vault
+# Note: Key Vault names must be 3-24 characters, alphanumeric and dashes only
+# Using shortened prefix to stay within 24 char limit
 resource "azurerm_key_vault" "main" {
-  name                       = "${var.resource_prefix}-kv-${random_string.suffix.result}"
+  name                       = "kv-${substr(replace(var.resource_prefix, "_", "-"), 0, 12)}-${random_string.suffix.result}"
   location                   = azurerm_resource_group.main.location
   resource_group_name        = azurerm_resource_group.main.name
   tenant_id                  = data.azurerm_client_config.current.tenant_id
