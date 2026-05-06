@@ -17,3 +17,35 @@ resource "azurerm_application_insights" "main" {
   application_type    = "web"
   tags                = local.common_tags
 }
+
+# Diagnostic Settings - Service Bus
+resource "azurerm_monitor_diagnostic_setting" "service_bus" {
+  name                       = "diag-servicebus-${var.project_name}-${var.environment}"
+  target_resource_id         = azurerm_servicebus_namespace.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category = "OperationalLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+
+# Diagnostic Settings - Function App
+resource "azurerm_monitor_diagnostic_setting" "function_app" {
+  name                       = "diag-func-${var.project_name}-${var.environment}"
+  target_resource_id         = azurerm_linux_function_app.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category = "FunctionAppLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}

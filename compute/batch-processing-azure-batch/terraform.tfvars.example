@@ -46,8 +46,7 @@ start_task_max_retries = 3
 
 # Tags
 tags = {
-  Environment = "Production"
-  ManagedBy   = "Terraform"
-  CostCenter  = "Analytics"
-  Owner       = "DataTeam"
+  Owner              = "Data-Team"
+  CostCenter         = "Analytics"
+  DataClassification = "Internal"
 }

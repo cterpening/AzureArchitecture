@@ -4,10 +4,9 @@ environment = "dev"
 
 # Tags
 tags = {
-  Project     = "Real-time Analytics"
-  Owner       = "Data Team"
-  CostCenter  = "Engineering"
-  Environment = "Development"
+  Owner              = "Data-Team"
+  CostCenter         = "Engineering"
+  DataClassification = "Confidential"
 }
 
 # Event Hub Configuration

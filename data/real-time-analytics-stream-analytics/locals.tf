@@ -16,13 +16,16 @@ locals {
 
   # Tags
   common_tags = merge(
-    var.tags,
     {
-      Environment = var.environment
-      ManagedBy   = "Terraform"
-      Solution    = "Real-time Analytics"
-      CreatedDate = timestamp()
-    }
+      Environment        = var.environment
+      Workload           = "RealTimeAnalytics"
+      ManagedBy          = "Terraform"
+      Owner              = "Platform-Team"
+      CostCenter         = "Engineering"
+      DataClassification = "Confidential"
+      Solution           = "Real-time Analytics"
+    },
+    var.tags
   )
 
   # Event Hub configuration

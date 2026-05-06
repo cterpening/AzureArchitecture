@@ -18,14 +18,16 @@ locals {
 
   # Common tags
   common_tags = merge(
-    var.tags,
     {
-      Environment  = var.environment
-      Project      = var.project_name
-      ManagedBy    = "Terraform"
-      Architecture = "Azure OpenAI Chat Baseline"
-      CostCenter   = var.cost_center
-      Solution     = "AI Chat Application"
-    }
+      Environment        = var.environment
+      Workload           = var.project_name
+      ManagedBy          = "Terraform"
+      Owner              = "Platform-Team"
+      CostCenter         = var.cost_center
+      DataClassification = "Confidential"
+      Architecture       = "Azure OpenAI Chat Baseline"
+      Solution           = "AI Chat Application"
+    },
+    var.tags
   )
 }

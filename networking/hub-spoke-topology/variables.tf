@@ -136,10 +136,12 @@ variable "tags" {
   description = "Tags to apply to all resources"
   type        = map(string)
   default = {
-    Environment = "Production"
-    ManagedBy   = "Terraform"
-    Pattern     = "Hub-Spoke-Topology"
-    CostCenter  = "Networking"
-    Owner       = "Platform-Team"
+    Environment        = "Production"
+    Workload           = "HubSpokeNetwork"
+    ManagedBy          = "Terraform"
+    Pattern            = "Hub-Spoke-Topology"
+    CostCenter         = "Networking"
+    Owner              = "Platform-Team"
+    DataClassification = "Internal"
   }
 }

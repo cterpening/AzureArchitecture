@@ -15,15 +15,17 @@ locals {
 
   # Common tags
   common_tags = merge(
-    var.tags,
     {
-      Environment  = var.environment
-      Project      = var.project_name
-      ManagedBy    = "Terraform"
-      Architecture = "CI/CD Pipeline"
-      CostCenter   = var.cost_center
-      DeployedBy   = "Azure DevOps"
-    }
+      Environment        = var.environment
+      Workload           = var.project_name
+      ManagedBy          = "Terraform"
+      Owner              = "Platform-Team"
+      CostCenter         = var.cost_center
+      DataClassification = "Internal"
+      Architecture       = "CI/CD Pipeline"
+      DeployedBy         = "Azure DevOps"
+    },
+    var.tags
   )
 
   # Key Vault secrets

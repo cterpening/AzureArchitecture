@@ -27,9 +27,9 @@ enable_logic_apps = true
 # Monitoring Configuration
 log_retention_days = 30  # 30-730 days
 
-# Additional Tags
+# Additional Tags (merged with mandatory tags set in locals.tf)
 tags = {
-  CostCenter  = "Engineering"
-  Owner       = "Platform Team"
-  Application = "Event Processing"
+  CostCenter         = "Engineering"
+  Owner              = "Platform-Team"
+  DataClassification = "Internal"
 }

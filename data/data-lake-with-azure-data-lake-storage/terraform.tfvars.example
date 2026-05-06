@@ -18,6 +18,7 @@ enable_key_vault   = true
 assign_current_user_storage_blob_data_owner = false
 
 tags = {
-  CostCenter = "data-platform"
-  Owner      = "architecture-team"
+  CostCenter         = "data-platform"
+  Owner              = "architecture-team"
+  DataClassification = "Confidential"
 }

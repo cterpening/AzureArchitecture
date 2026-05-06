@@ -18,3 +18,28 @@ resource "azurerm_application_insights" "regional" {
   application_type    = "web"
   tags                = merge(var.tags, { RegionRole = each.key })
 }
+
+# Diagnostic Settings - Regional App Services
+resource "azurerm_monitor_diagnostic_setting" "app_service" {
+  for_each                   = local.regions
+  name                       = "${var.resource_prefix}-${each.key}-app-diag"
+  target_resource_id         = azurerm_linux_web_app.regional[each.key].id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category = "AppServiceHTTPLogs"
+  }
+
+  enabled_log {
+    category = "AppServiceAppLogs"
+  }
+
+  enabled_log {
+    category = "AppServiceAuditLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}

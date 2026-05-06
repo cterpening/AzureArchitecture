@@ -17,3 +17,59 @@ resource "azurerm_application_insights" "main" {
   application_type    = "web"
   tags                = var.tags
 }
+
+# Diagnostic Settings - App Service
+resource "azurerm_monitor_diagnostic_setting" "app_service" {
+  name                       = "${var.resource_prefix}-app-diag"
+  target_resource_id         = azurerm_linux_web_app.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category = "AppServiceHTTPLogs"
+  }
+
+  enabled_log {
+    category = "AppServiceConsoleLogs"
+  }
+
+  enabled_log {
+    category = "AppServiceAppLogs"
+  }
+
+  enabled_log {
+    category = "AppServiceAuditLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+
+# Diagnostic Settings - SQL Database
+resource "azurerm_monitor_diagnostic_setting" "sql_database" {
+  name                       = "${var.resource_prefix}-sql-diag"
+  target_resource_id         = azurerm_mssql_database.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category = "SQLInsights"
+  }
+
+  enabled_log {
+    category = "AutomaticTuning"
+  }
+
+  enabled_log {
+    category = "QueryStoreRuntimeStatistics"
+  }
+
+  enabled_log {
+    category = "Errors"
+  }
+
+  metric {
+    category = "Basic"
+    enabled  = true
+  }
+}

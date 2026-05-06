@@ -1,6 +1,6 @@
 # Diagnostic Settings for Event Hubs
 resource "azurerm_monitor_diagnostic_setting" "eventhub" {
-  count                      = var.enable_application_insights ? 1 : 0
+  count                      = 1
   name                       = "eventhub-diagnostics"
   target_resource_id         = azurerm_eventhub_namespace.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
@@ -25,7 +25,7 @@ resource "azurerm_monitor_diagnostic_setting" "eventhub" {
 
 # Diagnostic Settings for Function App
 resource "azurerm_monitor_diagnostic_setting" "function" {
-  count                      = var.enable_application_insights ? 1 : 0
+  count                      = 1
   name                       = "function-diagnostics"
   target_resource_id         = azurerm_linux_function_app.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id

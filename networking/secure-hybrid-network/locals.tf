@@ -4,13 +4,16 @@ locals {
 
   # Common tags
   common_tags = merge(
-    var.tags,
     {
-      Environment = var.environment
-      ManagedBy   = "Terraform"
-      Project     = var.project_name
-      Solution    = "Secure Hybrid Network"
-    }
+      Environment        = var.environment
+      Workload           = var.project_name
+      ManagedBy          = "Terraform"
+      Owner              = "Platform-Team"
+      CostCenter         = "Networking"
+      DataClassification = "Internal"
+      Solution           = "Secure Hybrid Network"
+    },
+    var.tags
   )
 
   # Subnet configurations

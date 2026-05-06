@@ -11,11 +11,14 @@ resource "random_string" "suffix" {
 locals {
   resource_suffix = var.resource_suffix != "" ? var.resource_suffix : random_string.suffix.result
   common_tags = merge(
-    var.tags,
     {
-      Environment = var.environment
-      ManagedBy   = "Terraform"
-      Project     = var.project_name
-    }
+      Environment        = var.environment
+      Workload           = var.project_name
+      ManagedBy          = "Terraform"
+      Owner              = "Platform-Team"
+      CostCenter         = "Engineering"
+      DataClassification = "Internal"
+    },
+    var.tags
   )
 }
