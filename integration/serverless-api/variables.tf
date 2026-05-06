@@ -14,9 +14,12 @@ variable "tags" {
   description = "Tags to apply to all resources"
   type        = map(string)
   default = {
-    Environment = "Development"
-    Project     = "ServerlessAPI"
-    ManagedBy   = "Terraform"
+    Environment        = "Development"
+    Workload           = "ServerlessAPI"
+    ManagedBy          = "Terraform"
+    Owner              = "Platform-Team"
+    CostCenter         = "Engineering"
+    DataClassification = "Internal"
   }
 }
 

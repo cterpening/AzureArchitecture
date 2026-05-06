@@ -20,9 +20,12 @@ variable "tags" {
   description = "Tags to apply to all resources"
   type        = map(string)
   default = {
-    Environment = "Development"
-    Project     = "StaticWebsite"
-    ManagedBy   = "Terraform"
+    Environment        = "Development"
+    Workload           = "StaticWebsite"
+    ManagedBy          = "Terraform"
+    Owner              = "Platform-Team"
+    CostCenter         = "Engineering"
+    DataClassification = "Public"
   }
 }
 
@@ -55,7 +58,7 @@ variable "custom_domain" {
 variable "enable_application_insights" {
   description = "Enable Application Insights for monitoring"
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "log_retention_days" {

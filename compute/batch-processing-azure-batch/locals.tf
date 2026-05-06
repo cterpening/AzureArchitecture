@@ -19,13 +19,16 @@ locals {
 
   # Common tags
   common_tags = merge(
-    var.tags,
     {
-      Environment = var.environment
-      ManagedBy   = "Terraform"
-      Project     = var.project_name
-      Solution    = "BatchProcessing"
-    }
+      Environment        = var.environment
+      Workload           = var.project_name
+      ManagedBy          = "Terraform"
+      Owner              = "Platform-Team"
+      CostCenter         = "Engineering"
+      DataClassification = "Internal"
+      Solution           = "BatchProcessing"
+    },
+    var.tags
   )
 
   # Auto-scale formula

@@ -8,10 +8,12 @@ swa_location    = "eastus2"  # Static Web Apps available in limited regions
 
 # Tags
 tags = {
-  Environment = "Development"
-  Project     = "StaticWebsite"
-  ManagedBy   = "Terraform"
-  Owner       = "YourName"
+  Environment        = "Development"
+  Workload           = "StaticWebsite"
+  ManagedBy          = "Terraform"
+  Owner              = "YourName"
+  CostCenter         = "Engineering"
+  DataClassification = "Public"
 }
 
 # Static Web App Configuration

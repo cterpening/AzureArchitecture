@@ -12,10 +12,12 @@ traffic_manager_ttl          = 30
 
 # Tags
 tags = {
-  Environment = "Production"
-  Project     = "MultiRegionWebApp"
-  ManagedBy   = "Terraform"
-  Owner       = "Platform-Team"
+  Environment        = "Production"
+  Workload           = "MultiRegionWebApp"
+  ManagedBy          = "Terraform"
+  Owner              = "Platform-Team"
+  CostCenter         = "Engineering"
+  DataClassification = "Internal"
 }
 
 # SQL Server configuration

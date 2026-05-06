@@ -17,3 +17,35 @@ resource "azurerm_application_insights" "main" {
   application_type    = "web"
   tags                = var.tags
 }
+
+# Diagnostic Settings - Function App
+resource "azurerm_monitor_diagnostic_setting" "function_app" {
+  name                       = "${var.resource_prefix}-func-diag"
+  target_resource_id         = azurerm_linux_function_app.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category = "FunctionAppLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+
+# Diagnostic Settings - API Management
+resource "azurerm_monitor_diagnostic_setting" "apim" {
+  name                       = "${var.resource_prefix}-apim-diag"
+  target_resource_id         = azurerm_api_management.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category = "GatewayLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}

@@ -49,9 +49,7 @@ enable_diagnostic_settings   = true
 
 # Tags
 tags = {
-  Environment = "Production"
-  ManagedBy   = "Terraform"
-  CostCenter  = "IT"
-  Owner       = "Network Team"
-  Project     = "Secure Hybrid Network"
+  Owner              = "Network-Team"
+  CostCenter         = "Networking"
+  DataClassification = "Internal"
 }

@@ -40,8 +40,10 @@ allowed_ip_ranges       = []  # Add IP ranges if needed, e.g., ["1.2.3.4/32"]
 
 # Tags
 tags = {
-  ManagedBy   = "Terraform"
-  Purpose     = "EventProcessing"
-  CostCenter  = "Engineering"
-  Owner       = "Platform Team"
+  Environment        = "Development"
+  Workload           = "EventProcessing"
+  ManagedBy          = "Terraform"
+  Owner              = "Platform-Team"
+  CostCenter         = "Engineering"
+  DataClassification = "Internal"
 }

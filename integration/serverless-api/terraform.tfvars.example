@@ -7,10 +7,12 @@ location        = "eastus"
 
 # Tags
 tags = {
-  Environment = "Development"
-  Project     = "ServerlessAPI"
-  ManagedBy   = "Terraform"
-  Owner       = "YourName"
+  Environment        = "Development"
+  Workload           = "ServerlessAPI"
+  ManagedBy          = "Terraform"
+  Owner              = "YourName"
+  CostCenter         = "Engineering"
+  DataClassification = "Internal"
 }
 
 # Function App Configuration

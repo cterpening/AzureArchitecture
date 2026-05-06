@@ -7,10 +7,12 @@ location        = "eastus"
 
 # Tags
 tags = {
-  Environment = "Development"
-  Project     = "BasicWebApp"
-  ManagedBy   = "Terraform"
-  Owner       = "YourName"
+  Environment        = "Development"
+  Workload           = "BasicWebApp"
+  ManagedBy          = "Terraform"
+  Owner              = "YourName"
+  CostCenter         = "Engineering"
+  DataClassification = "Internal"
 }
 
 # SQL Server Configuration

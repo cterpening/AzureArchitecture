@@ -8,10 +8,9 @@ location     = "eastus"
 
 # Tags
 tags = {
-  Project     = "Azure OpenAI Chat"
-  Environment = "Development"
-  ManagedBy   = "Terraform"
-  CostCenter  = "Engineering"
+  Owner              = "Platform-Team"
+  CostCenter         = "Engineering"
+  DataClassification = "Confidential"
 }
 
 # Azure OpenAI Configuration

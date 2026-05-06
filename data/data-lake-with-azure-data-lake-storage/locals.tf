@@ -4,10 +4,13 @@ locals {
 
   common_tags = merge(
     {
-      Environment = var.environment
-      ManagedBy   = "Terraform"
-      Project     = var.project_name
-      Solution    = "data-lake-with-azure-data-lake-storage"
+      Environment        = var.environment
+      Workload           = var.project_name
+      ManagedBy          = "Terraform"
+      Owner              = "Platform-Team"
+      CostCenter         = "Engineering"
+      DataClassification = "Confidential"
+      Solution           = "data-lake-with-azure-data-lake-storage"
     },
     var.tags
   )
