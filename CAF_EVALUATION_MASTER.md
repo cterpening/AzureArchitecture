@@ -10,14 +10,14 @@
 
 | Module | Pillar | Status | Assessment Doc | Remediation Needed | Priority |
 |--------|--------|--------|---------------|--------------------|----------|
-| Storage Account | Security | 🟡 In Progress | [STORAGE_ACCOUNT_ASSESSMENT.md](CAF_ASSESSMENTS/STORAGE_ACCOUNT_ASSESSMENT.md) | Diagnostic logging, network isolation, managed identity | HIGH |
-| App Service | Reliability | 🟡 In Progress | [APP_SERVICE_ASSESSMENT.md](CAF_ASSESSMENTS/APP_SERVICE_ASSESSMENT.md) | Tier upgrade to Standard+, auto-scaling, monitoring, backups, slots | HIGH |
+| Storage Account | Security | ✅ Assessment Complete | [STORAGE_ACCOUNT_ASSESSMENT.md](CAF_ASSESSMENTS/STORAGE_ACCOUNT_ASSESSMENT.md) | Diagnostic logging, network isolation, managed identity | HIGH |
+| App Service | Reliability | ✅ Assessment Complete | [APP_SERVICE_ASSESSMENT.md](CAF_ASSESSMENTS/APP_SERVICE_ASSESSMENT.md) | Tier upgrade to Standard+, auto-scaling, monitoring, backups, slots | HIGH |
 | Virtual Network | Operational Excellence | 🟡 In Progress | [VIRTUAL_NETWORK_ASSESSMENT.md](CAF_ASSESSMENTS/VIRTUAL_NETWORK_ASSESSMENT.md) | ⚠️ CRITICAL: Empty NSG, no segmentation, no diagnostics | CRITICAL |
-| SQL Database | Security | 🟡 In Progress | [SQL_DATABASE_ASSESSMENT.md](CAF_ASSESSMENTS/SQL_DATABASE_ASSESSMENT.md) | No auditing, no threat detection, firewall too permissive, no diagnostics | HIGH |
-| AKS Cluster | Cost Optimization | ⏳ Pending | TBD | TBD | HIGH |
-| Cosmos DB | Reliability | ⏳ Pending | TBD | TBD | MEDIUM |
-| Key Vault | Security | ⏳ Pending | TBD | TBD | HIGH |
-| Network Security Groups | Operational Excellence | ⏳ Pending | TBD | TBD | MEDIUM |
+| SQL Database | Security | ⚠️ Assessment Complete (HIGH RISK) | [SQL_DATABASE_ASSESSMENT.md](CAF_ASSESSMENTS/SQL_DATABASE_ASSESSMENT.md) | No auditing, no threat detection, firewall too permissive, no diagnostics | HIGH |
+| AKS Cluster | Cost Optimization | ⏳ Pending Assessment | - | TBD | HIGH |
+| Cosmos DB | Reliability | ⏳ Pending Assessment | - | TBD | MEDIUM |
+| Key Vault | Security | ⏳ Pending Assessment | - | TBD | HIGH |
+| Network Security Groups | Operational Excellence | ⏳ Pending Assessment | - | TBD | MEDIUM |
 
 ---
 
@@ -48,7 +48,7 @@
 | Serverless API | ⏳ Pending | - | - |
 | Event-Driven Architecture | ⏳ Pending | - | - |
 | Event Hubs + Functions | ⏳ Pending | - | - |
-| API Gateway + Application Gateway | ⏳ Pending | - | - |
+| API Gateway + Application Gateway | ⏳ Pending Assessment | Just completed (2026-05-08) | - |
 
 ### Data
 | Architecture | Status | Notes | Assessment Date |
