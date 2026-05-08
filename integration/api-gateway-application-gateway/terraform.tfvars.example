@@ -1,0 +1,40 @@
+# Resource Group Configuration
+resource_group_name = "rg-api-gateway-dev"
+location            = "East US"
+
+# Project Configuration
+project_name = "api-gateway"
+environment  = "dev"
+
+# Application Gateway Configuration
+app_gateway_sku_name = "WAF_v2"
+app_gateway_sku_tier = "WAF_v2"
+app_gateway_capacity = 2
+
+# WAF Configuration
+waf_mode = "Prevention"
+
+# API Management Configuration
+apim_sku_name         = "Developer"
+apim_publisher_name   = "API Publisher"
+apim_publisher_email  = "admin@contoso.com"
+
+# Networking Configuration
+vnet_address_space     = ["10.0.0.0/16"]
+app_gateway_subnet_cidr = "10.0.1.0/24"
+apim_subnet_cidr       = "10.0.2.0/24"
+backend_subnet_cidr    = "10.0.3.0/24"
+
+# Monitoring Configuration
+log_retention_days = 30
+
+# Security Configuration
+enable_https_only = true
+
+# Tags
+tags = {
+  Environment = "dev"
+  Project     = "api-gateway"
+  CostCenter  = "engineering"
+  Owner       = "platform-team"
+}
