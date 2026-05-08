@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "value": "East US"
+    },
+    "environment": {
+      "value": "dev"
+    },
+    "projectName": {
+      "value": "api-gateway"
+    },
+    "appGatewaySku": {
+      "value": "WAF_v2"
+    },
+    "appGatewayTier": {
+      "value": "WAF_v2"
+    },
+    "appGatewayCapacity": {
+      "value": 2
+    },
+    "apimSku": {
+      "value": "Developer"
+    },
+    "apimPublisherName": {
+      "value": "API Publisher"
+    },
+    "apimPublisherEmail": {
+      "value": "admin@contoso.com"
+    },
+    "vnetAddressSpace": {
+      "value": "10.0.0.0/16"
+    },
+    "appGatewaySubnetCidr": {
+      "value": "10.0.1.0/24"
+    },
+    "apimSubnetCidr": {
+      "value": "10.0.2.0/24"
+    },
+    "backendSubnetCidr": {
+      "value": "10.0.3.0/24"
+    },
+    "wafMode": {
+      "value": "Prevention"
+    },
+    "logRetentionDays": {
+      "value": 30
+    },
+    "tags": {
+      "value": {
+        "Environment": "dev",
+        "Project": "api-gateway",
+        "CostCenter": "engineering",
+        "Owner": "platform-team"
+      }
+    }
+  }
+}

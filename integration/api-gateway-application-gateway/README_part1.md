@@ -30,7 +30,7 @@ The API gateway pattern using Azure Application Gateway provides a single entry 
 
 ### Core Resources
 - **Azure Application Gateway**: Layer 7 load balancer and WAF
-- **Azure API Management**: API lifecycle management (optional)
+- **Azure API Management**: API lifecycle management
 - **Virtual Network**: Isolated network with dedicated subnets
 - **Public IP Address**: Frontend IP for Application Gateway
 - **Key Vault**: SSL certificate and secret storage
@@ -53,7 +53,7 @@ The API gateway pattern using Azure Application Gateway provides a single entry 
 
 ### Application Gateway
 - **SKU**: WAF_v2 (recommended for production)
-- **Tier**: WAF_v2 with auto-scaling (min 1, max 10 instances)
+- **Tier**: WAF_v2 with auto-scaling (min 1, max 32 instances)
 - **Frontend**: Public IP with HTTP and HTTPS listeners
 - **Backend Pools**: Configurable pools for different microservices
 - **Routing Rules**: Path-based and host-based routing
@@ -63,12 +63,12 @@ The API gateway pattern using Azure Application Gateway provides a single entry 
 - **VNet**: Dedicated virtual network for gateway resources
 - **App Gateway Subnet**: /24 minimum, dedicated for Application Gateway
 - **Backend Subnet**: /24 for backend services
-- **APIM Subnet**: /29 minimum for API Management (if enabled)
+- **APIM Subnet**: /29 minimum for API Management
 
 ### Security
-- **WAF Mode**: Prevention mode for production
-- **SSL Policy**: AppGwSslPolicy20220101S (TLS 1.2/1.3)
-- **Managed Identity**: System-assigned for Key Vault access
+- **WAF Mode**: Prevention mode for production, Detection mode for testing
+- **SSL Policy**: TLS 1.2 minimum
+- **Managed Identity**: User-assigned for Key Vault access
 - **NSG Rules**: Restricted to required ports only
 - **Private Backend**: Backend services not directly internet-accessible
 
@@ -76,31 +76,31 @@ The API gateway pattern using Azure Application Gateway provides a single entry 
 - **Access Logs**: All requests logged to Log Analytics
 - **Performance Logs**: Latency and throughput metrics
 - **Firewall Logs**: WAF rule matches and blocks
-- **Metrics**: Request count, latency, failed requests, WAF stats
+- **Metrics**: Request count, latency, failed requests, WAF statistics
 
-## Configuration Options
+## Configuration Variables
 
 ### Terraform Variables
 Key configuration parameters in `variables.tf`:
 
-```hcl
-project_name              # Project name for resource naming
-environment               # Environment (dev, staging, prod)
-location                  # Azure region
-skу_name                  # Application Gateway SKU (Standard_v2, WAF_v2)
-enable_waf                # Enable Web Application Firewall
-waf_mode                  # WAF mode (Detection, Prevention)
-enable_autoscaling        # Enable auto-scaling
-autoscale_min_capacity    # Minimum instances
-autoscale_max_capacity    # Maximum instances
-backend_pools             # Backend pool definitions
-routing_rules             # URL routing rules
-enable_apim               # Enable API Management integration
-apim_sku_name             # API Management SKU
-```
-
-### Bicep Parameters
-Equivalent parameters in `bicep/parameters.example.json`.
+| Variable | Type | Default | Description |
+|----------|------|---------|-------------|
+| `resource_group_name` | string | required | Name of the resource group |
+| `location` | string | "East US" | Azure region for resources |
+| `environment` | string | "dev" | Environment (dev, staging, prod) |
+| `project_name` | string | "api-gateway" | Project name for resource naming |
+| `app_gateway_sku_name` | string | "WAF_v2" | Application Gateway SKU |
+| `app_gateway_capacity` | number | 2 | Number of instances (1-32) |
+| `apim_sku_name` | string | "Developer" | API Management SKU (Developer, Standard, Premium) |
+| `apim_publisher_name` | string | "API Publisher" | APIM publisher name |
+| `apim_publisher_email` | string | "admin@contoso.com" | APIM publisher email |
+| `vnet_address_space` | list(string) | ["10.0.0.0/16"] | Virtual Network address space |
+| `app_gateway_subnet_cidr` | string | "10.0.1.0/24" | Application Gateway subnet |
+| `apim_subnet_cidr` | string | "10.0.2.0/24" | API Management subnet |
+| `backend_subnet_cidr` | string | "10.0.3.0/24" | Backend services subnet |
+| `waf_mode` | string | "Prevention" | WAF mode (Detection, Prevention) |
+| `log_retention_days` | number | 30 | Log retention period (30-730 days) |
+| `tags` | map(string) | {} | Additional tags for resources |
 
 ## Deployment Instructions
 
@@ -118,12 +118,18 @@ Equivalent parameters in `bicep/parameters.example.json`.
    # Edit terraform.tfvars with your values
    ```
 
-3. **Plan Deployment**:
+3. **Validate Configuration**:
+   ```bash
+   terraform fmt
+   terraform validate
+   ```
+
+4. **Plan Deployment**:
    ```bash
    terraform plan -out=tfplan
    ```
 
-4. **Apply Configuration**:
+5. **Apply Configuration**:
    ```bash
    terraform apply tfplan
    ```
@@ -132,10 +138,42 @@ Equivalent parameters in `bicep/parameters.example.json`.
 
 See [bicep/README.md](bicep/README.md) for Bicep-specific deployment instructions.
 
+## Backend Integration
+
+### Adding Backend Pools
+
+```hcl
+# Add to backends backend_address_pool configuration
+backend_address_pool {
+  name  = "microservice-pool"
+  fqdns = ["api1.contoso.com", "api2.contoso.com"]
+}
+```
+
+### Adding URL Path Rules
+
+```hcl
+request_routing_rule {
+  name                   = "path-based-rule"
+  rule_type              = "PathBasedRouting"
+  http_listener_name     = "https-listener"
+  url_path_map_name      = "path-map"
+  backend_address_pool_name  = "microservice-pool"
+  backend_http_settings_name = "microservice-settings"
+}
+```
+
+### Configuring APIM APIs
+
+1. Import API from OpenAPI specification
+2. Configure API backends
+3. Add policies for rate limiting, authentication
+4. Publish API to developer portal
+
 ## Security Considerations
 
 ### WAF Configuration
-- Use Prevention mode in production (Detection mode for initial testing)
+- Use Prevention mode in production
 - Review and tune WAF rules to reduce false positives
 - Add custom rules for application-specific threats
 - Enable bot protection rules
@@ -158,8 +196,9 @@ See [bicep/README.md](bicep/README.md) for Bicep-specific deployment instruction
 ### Identity and Access
 - Use managed identities for Key Vault access
 - Apply least privilege RBAC
-- Enable Azure AD authentication on APIM (if used)
+- Enable Azure AD authentication on APIM
 - Rotate API keys and subscription keys regularly
+- Use managed identities instead of connection strings
 
 ## Cost Considerations
 
@@ -167,10 +206,10 @@ See [bicep/README.md](bicep/README.md) for Bicep-specific deployment instruction
 - **WAF_v2**: Fixed capacity unit price + variable capacity units
   - Fixed: ~$0.246/hour per gateway
   - Variable: ~$0.008/hour per capacity unit
-- **Standard_v2**: Lower cost without WAF features
 - **Data Processing**: ~$0.008/GB processed
+- **Regional Bandwidth**: Variable by region
 
-### API Management Costs (if enabled)
+### API Management Costs
 - **Developer**: ~$50/month (non-production only)
 - **Basic**: ~$150/month
 - **Standard**: ~$750/month
@@ -180,6 +219,7 @@ See [bicep/README.md](bicep/README.md) for Bicep-specific deployment instruction
 - **Public IP**: Standard SKU ~$3.65/month
 - **Key Vault**: ~$0.03/10,000 operations
 - **Log Analytics**: ~$2.30/GB ingested
+- **Application Insights**: Included in Log Analytics
 
 **Estimated Monthly Cost**: $200-500+ (WAF_v2 without APIM), $350-1,000+ (with APIM Standard)
 
@@ -189,58 +229,12 @@ See [bicep/README.md](bicep/README.md) for Bicep-specific deployment instruction
 - Use Developer SKU for APIM in non-production environments
 - Monitor capacity unit usage and right-size
 - Use reserved capacity for predictable workloads
+- Consider Azure Front Door for multi-region scenarios
 
 ## Operational Considerations
 
 ### Deployment
 - Application Gateway deployments take 5-10 minutes
-- Certificate changes require a full redeployment
-- Backend pool changes apply immediately
-- WAF rule changes apply within minutes
-
-### Monitoring and Alerting
-- Alert on: high latency (>2s), error rate (>5%), WAF blocks
-- Monitor capacity unit utilization
-- Track backend health probe failures
-- Review WAF logs for false positives
-
-### Scaling
-- Auto-scaling responds to traffic within 2-3 minutes
-- Set minimum instances >= 2 for production
-- Monitor capacity unit consumption
-- Plan for cold-start latency with auto-scaling
-
-### Troubleshooting
-- Use Application Gateway Access logs for request tracing
-- Check backend health probes in Azure Portal
-- Review WAF logs for blocked legitimate traffic
-- Use Connection Draining for zero-downtime backend updates
-
-## Known Gaps
-
-### Current Limitations
-- No mutual TLS (mTLS) configuration
-- No advanced WAF custom rule examples
-- No multi-region active-active configuration
-- No Private Link integration for backends
-- No Azure Front Door integration example
-
-### Not Included
-- Application-specific backend configurations
-- Certificate automation (Let's Encrypt)
-- Custom WAF rule sets
-- Advanced APIM policies
-- CI/CD pipeline integration
-
-## Next Steps
-
-### Enhancements
-1. Add Azure Front Door for global load balancing
-2. Implement Private Link for backend services
-3. Add mutual TLS configuration
-4. Create custom WAF rules examples
-5. Add certificate automation with Key Vault
-6. Implement APIM developer portal customization
-7. Add multi-region active-passive configuration
-
-### Re
+- APIM deployments take 20-30 minutes
+- Certificate changes require Application Gateway redeployment
+- Backend po
