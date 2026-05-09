@@ -14,10 +14,10 @@
 | App Service | Reliability | ✅ Assessment Complete | [APP_SERVICE_ASSESSMENT.md](CAF_ASSESSMENTS/APP_SERVICE_ASSESSMENT.md) | Tier upgrade to Standard+, auto-scaling, monitoring, backups, slots | HIGH |
 | Virtual Network | Operational Excellence | 🟡 In Progress | [VIRTUAL_NETWORK_ASSESSMENT.md](CAF_ASSESSMENTS/VIRTUAL_NETWORK_ASSESSMENT.md) | ⚠️ CRITICAL: Empty NSG, no segmentation, no diagnostics | CRITICAL |
 | SQL Database | Security | ⚠️ Assessment Complete (HIGH RISK) | [SQL_DATABASE_ASSESSMENT.md](CAF_ASSESSMENTS/SQL_DATABASE_ASSESSMENT.md) | No auditing, no threat detection, firewall too permissive, no diagnostics | HIGH |
-| AKS Cluster | Cost Optimization | ⏳ Pending Assessment | - | TBD | HIGH |
+| AKS Cluster | Cost Optimization | ✅ Assessment Complete | [AKS_CLUSTER_ASSESSMENT.md](CAF_ASSESSMENTS/AKS_CLUSTER_ASSESSMENT.md) | Spot instances, Reserved Instances, right-sizing, HPA, cost monitoring | HIGH |
 | Cosmos DB | Reliability | ⏳ Pending Assessment | - | TBD | MEDIUM |
 | Key Vault | Security | ⏳ Pending Assessment | - | TBD | HIGH |
-| Network Security Groups | Operational Excellence | ⏳ Pending Assessment | - | TBD | MEDIUM |
+| Network Security Groups | Operational Excellence | ✅ Assessment Complete | [NSG_ASSESSMENT.md](CAF_ASSESSMENTS/NSG_ASSESSMENT.md) | Flow logs, monitoring, rule documentation, automation | MEDIUM |
 
 ---
 
@@ -33,7 +33,7 @@
 ### Compute
 | Architecture | Status | Notes | Assessment Date |
 |--|--|--|--|
-| AKS Baseline | ⏳ Pending | - | - |
+| AKS Baseline | ⏳ Pending Assessment | Core module assessment complete | 2026-05-08 |
 | Batch Processing | ⏳ Pending | - | - |
 
 ### Networking
