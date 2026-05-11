@@ -13,7 +13,7 @@
 | Storage Account | Security | ✅ Assessment Complete | [STORAGE_ACCOUNT_ASSESSMENT.md](CAF_ASSESSMENTS/STORAGE_ACCOUNT_ASSESSMENT.md) | Diagnostic logging, network isolation, managed identity | HIGH |
 | App Service | Reliability | ✅ Assessment Complete | [APP_SERVICE_ASSESSMENT.md](CAF_ASSESSMENTS/APP_SERVICE_ASSESSMENT.md) | Tier upgrade to Standard+, auto-scaling, monitoring, backups, slots | HIGH |
 | Virtual Network | Operational Excellence | ✅ Assessment Complete | [NETWORK_SECURITY_MODULE](networking/network-security-module/) | Multi-tier NSGs, diagnostics, service endpoints, flow logs | HIGH |
-| SQL Database | Security | ⚠️ Assessment Complete (HIGH RISK) | [SQL_DATABASE_ASSESSMENT.md](CAF_ASSESSMENTS/SQL_DATABASE_ASSESSMENT.md) | No auditing, no threat detection, firewall too permissive, no diagnostics | HIGH |
+| SQL Database | Security | 🟡 Assessment Complete (HIGH RISK) | [SQL_DATABASE_ASSESSMENT.md](CAF_ASSESSMENTS/SQL_DATABASE_ASSESSMENT.md) | No auditing, no threat detection, firewall too permissive, no diagnostics | CRITICAL |
 | AKS Cluster | Cost Optimization | ✅ Assessment Complete | [AKS_CLUSTER_ASSESSMENT.md](CAF_ASSESSMENTS/AKS_CLUSTER_ASSESSMENT.md) | Spot instances, Reserved Instances, right-sizing, HPA, cost monitoring | HIGH |
 | Cosmos DB | Reliability | ⏳ Pending Assessment | - | TBD | MEDIUM |
 | Key Vault | Security | 🟡 Assessment Complete (HIGH RISK) | [KEY_VAULT_ASSESSMENT.md](CAF_ASSESSMENTS/KEY_VAULT_ASSESSMENT_part1.md) | Purge protection disabled, no network ACLs, no audit logging, no rotation | CRITICAL |
