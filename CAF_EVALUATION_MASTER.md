@@ -14,7 +14,7 @@
 | App Service | Reliability | ✅ Assessment Complete | [APP_SERVICE_ASSESSMENT.md](CAF_ASSESSMENTS/APP_SERVICE_ASSESSMENT.md) | Tier upgrade to Standard+, auto-scaling, monitoring, backups, slots | HIGH |
 | Virtual Network | Operational Excellence | ✅ Assessment Complete | [NETWORK_SECURITY_MODULE](networking/network-security-module/) | Multi-tier NSGs, diagnostics, service endpoints, flow logs | HIGH |
 | SQL Database | Security | 🟡 Assessment Complete (HIGH RISK) | [SQL_DATABASE_ASSESSMENT.md](CAF_ASSESSMENTS/SQL_DATABASE_ASSESSMENT.md) | No auditing, no threat detection, firewall too permissive, no diagnostics | CRITICAL |
-| AKS Cluster | Cost Optimization | ✅ Assessment Complete | [AKS_CLUSTER_ASSESSMENT.md](CAF_ASSESSMENTS/AKS_CLUSTER_ASSESSMENT.md) | Spot instances, Reserved Instances, right-sizing, HPA, cost monitoring | HIGH |
+| AKS Cluster | Cost Optimization & Reliability | 🟡 Assessment Complete (MEDIUM) | [AKS_CLUSTER_ASSESSMENT.md](CAF_ASSESSMENTS/AKS_CLUSTER_ASSESSMENT_part1.md) | No spot instances ($12K savings/yr), no backup, no pod limits, no PSS | HIGH |
 | Cosmos DB | Reliability | ⏳ Pending Assessment | - | TBD | MEDIUM |
 | Key Vault | Security | 🟡 Assessment Complete (HIGH RISK) | [KEY_VAULT_ASSESSMENT.md](CAF_ASSESSMENTS/KEY_VAULT_ASSESSMENT_part1.md) | Purge protection disabled, no network ACLs, no audit logging, no rotation | CRITICAL |
 | Network Security Groups | Operational Excellence | ✅ Assessment Complete | [NSG_ASSESSMENT.md](CAF_ASSESSMENTS/NSG_ASSESSMENT.md) | Flow logs, monitoring, rule documentation, automation | MEDIUM |
