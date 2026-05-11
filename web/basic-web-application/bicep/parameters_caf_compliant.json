@@ -1,0 +1,80 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "resourcePrefix": {
+      "value": "basicweb"
+    },
+    "location": {
+      "value": "eastus"
+    },
+    "deploymentEnvironment": {
+      "value": "prod"
+    },
+    "tags": {
+      "value": {
+        "Environment": "Production",
+        "Project": "BasicWebApp",
+        "ManagedBy": "Bicep",
+        "CAFCompliant": "true",
+        "CostCenter": "IT-001",
+        "Owner": "Platform Team",
+        "DataClassification": "Internal"
+      }
+    },
+    "logRetentionDays": {
+      "value": 30
+    },
+    "sqlAdminUsername": {
+      "value": "sqladmin"
+    },
+    "sqlAdminPassword": {
+      "value": "ChangeMe@1234"
+    },
+    "sqlAadAdminLogin": {
+      "value": "your-azure-ad-user@contoso.com"
+    },
+    "sqlAadAdminObjectId": {
+      "value": "00000000-0000-0000-0000-000000000000"
+    },
+    "databaseName": {
+      "value": "AppDatabase"
+    },
+    "databaseMaxSizeGB": {
+      "value": 2
+    },
+    "databaseSku": {
+      "value": "S0"
+    },
+    "databaseZoneRedundant": {
+      "value": false
+    },
+    "appServiceSku": {
+      "value": "S1"
+    },
+    "appServiceAlwaysOn": {
+      "value": true
+    },
+    "dotnetVersion": {
+      "value": "8.0"
+    },
+    "healthCheckPath": {
+      "value": "/health"
+    },
+    "enableStagingSlot": {
+      "value": true
+    },
+    "vnetAddressSpace": {
+      "value": "10.0.0.0/16"
+    },
+    "flowLogsStorageAccountId": {
+      "value": ""
+    },
+    "enableFlowLogs": {
+      "value": true
+    },
+    "managementSourceIp": {
+      "value": ""
+    }
+  }
+}
