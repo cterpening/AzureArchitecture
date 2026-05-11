@@ -17,7 +17,7 @@
 | AKS Cluster | Cost Optimization & Reliability | 🟡 Assessment Complete (MEDIUM) | [AKS_CLUSTER_ASSESSMENT.md](CAF_ASSESSMENTS/AKS_CLUSTER_ASSESSMENT_part1.md) | No spot instances ($12K savings/yr), no backup, no pod limits, no PSS | HIGH |
 | Cosmos DB | Reliability & Cost | 🟡 Assessment Complete (MEDIUM) | [COSMOS_DB_ASSESSMENT.md](CAF_ASSESSMENTS/COSMOS_DB_ASSESSMENT_part1.md) | No autoscale (30-50% cost savings), no multi-region, no CMK, no monitoring | HIGH |
 | Key Vault | Security | 🟡 Assessment Complete (HIGH RISK) | [KEY_VAULT_ASSESSMENT.md](CAF_ASSESSMENTS/KEY_VAULT_ASSESSMENT_part1.md) | Purge protection disabled, no network ACLs, no audit logging, no rotation | CRITICAL |
-| Network Security Groups | Operational Excellence | ✅ Assessment Complete | [NSG_ASSESSMENT.md](CAF_ASSESSMENTS/NSG_ASSESSMENT.md) | Flow logs, monitoring, rule documentation, automation | MEDIUM |
+| Network Security Groups | Operational Excellence | ✅ COMPLETE | [NSG_ASSESSMENT.md](CAF_ASSESSMENTS/NSG_ASSESSMENT_part1.md) | Flow logs, monitoring, rule documentation, automation | MEDIUM |
 
 ---
 
