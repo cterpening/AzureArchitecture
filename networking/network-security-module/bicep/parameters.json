@@ -1,0 +1,70 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "value": "eastus"
+    },
+    "vnetName": {
+      "value": "vnet-app-prod-eastus"
+    },
+    "vnetAddressSpace": {
+      "value": "10.0.0.0/16"
+    },
+    "environment": {
+      "value": "prod"
+    },
+    "workloadName": {
+      "value": "app"
+    },
+    "tags": {
+      "value": {
+        "CostCenter": "IT-001",
+        "Owner": "Platform Team",
+        "DataClassification": "Internal"
+      }
+    },
+    "webSubnetPrefix": {
+      "value": "10.0.1.0/24"
+    },
+    "appSubnetPrefix": {
+      "value": "10.0.2.0/24"
+    },
+    "dataSubnetPrefix": {
+      "value": "10.0.3.0/24"
+    },
+    "managementSubnetPrefix": {
+      "value": "10.0.4.0/24"
+    },
+    "enableDdosProtection": {
+      "value": false
+    },
+    "ddosProtectionPlanId": {
+      "value": ""
+    },
+    "customDnsServers": {
+      "value": []
+    },
+    "enableFlowLogs": {
+      "value": true
+    },
+    "flowLogsStorageAccountId": {
+      "value": ""
+    },
+    "logAnalyticsWorkspaceId": {
+      "value": ""
+    },
+    "flowLogsRetentionDays": {
+      "value": 90
+    },
+    "enableServiceEndpoints": {
+      "value": true
+    },
+    "allowInternetToWeb": {
+      "value": true
+    },
+    "managementSourceIp": {
+      "value": ""
+    }
+  }
+}
