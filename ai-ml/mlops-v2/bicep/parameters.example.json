@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "projectName": { "value": "mlopsv2" },
+    "environment": { "value": "dev" },
+    "location": { "value": "eastus2" },
+    "storageReplicationType": { "value": "LRS" },
+    "acrSku": { "value": "Basic" },
+    "computeClusterVmSize": { "value": "Standard_DS3_v2" },
+    "computeClusterVmPriority": { "value": "Dedicated" },
+    "computeClusterMinNodes": { "value": 0 },
+    "computeClusterMaxNodes": { "value": 4 },
+    "enableComputeInstance": { "value": true },
+    "computeInstanceVmSize": { "value": "Standard_DS3_v2" },
+    "logRetentionDays": { "value": 30 },
+    "tags": {
+      "value": {
+        "Owner": "ml-platform-team",
+        "CostCenter": "AI-Research"
+      }
+    }
+  }
+}

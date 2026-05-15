@@ -76,6 +76,7 @@ Catalog entries should use one of these statuses:
 | Batch Processing with Azure Batch | compute | ✅ implemented | `compute/batch-processing-azure-batch/` | [Azure Batch overview](https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview) |
 | API Gateway with Azure Application Gateway | integration | ✅ implemented | `integration/api-gateway-application-gateway/` | [API Gateway for Microservices](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway) |
 | IoT Solution with IoT Hub | industry | ✅ implemented | `industry/iot-hub-architecture/` | [Azure IoT reference architecture](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/iot) |
+| MLOps v2 on Azure | ai-ml | ✅ implemented | `ai-ml/mlops-v2/` | [Machine learning operations (MLOps) v2](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2) |
 
 ## Per-Solution Documentation Standard
 
