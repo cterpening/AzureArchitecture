@@ -44,6 +44,10 @@ resource "azurerm_application_gateway" "main" {
     pick_host_name_from_backend_address = true
   }
 
+  # HTTP listener — starter template uses HTTP only.
+  # For HTTPS: add an ssl_certificate block referencing a PFX cert stored in Key Vault,
+  # then add an https-listener with ssl_certificate_name = "<your-cert-name>" and a
+  # separate routing rule. See examples/README.md for the full SSL configuration.
   http_listener {
     name                           = "http-listener"
     frontend_ip_configuration_name = "appgw-frontend-ip"
@@ -51,26 +55,11 @@ resource "azurerm_application_gateway" "main" {
     protocol                       = "Http"
   }
 
-  http_listener {
-    name                           = "https-listener"
-    frontend_ip_configuration_name = "appgw-frontend-ip"
-    frontend_port_name             = "frontend-https-port"
-    protocol                       = "Https"
-    ssl_certificate_id             = azurerm_application_gateway.main.id
-  }
-
   request_routing_rule {
-    name               = "http-routing-rule"
-    rule_type          = "Basic"
-    http_listener_name = "http-listener"
-    backend_address_pool_name  = "apim-backend-pool"
-    backend_http_settings_name = "apim-backend-settings"
-  }
-
-  request_routing_rule {
-    name               = "https-routing-rule"
-    rule_type          = "Basic"
-    http_listener_name = "https-listener"
+    name                       = "http-routing-rule"
+    rule_type                  = "Basic"
+    priority                   = 100
+    http_listener_name         = "http-listener"
     backend_address_pool_name  = "apim-backend-pool"
     backend_http_settings_name = "apim-backend-settings"
   }

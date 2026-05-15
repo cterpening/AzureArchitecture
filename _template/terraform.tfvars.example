@@ -1,0 +1,18 @@
+# Copy this file to terraform.tfvars and fill in your values.
+# Never commit terraform.tfvars — it may contain environment-specific details.
+
+project_name       = "myproject"
+environment        = "dev"
+location           = "eastus"
+log_retention_days = 30
+
+# Optional: pin the suffix instead of using a random one
+# resource_suffix = "abc123"
+
+# Optional: override or extend the default tags
+tags = {
+  CostCenter = "Engineering"
+  Owner      = "Platform Team"
+}
+
+# TODO: Add architecture-specific variable values below.

@@ -5,10 +5,12 @@ locals {
   # Common tags applied to all resources
   common_tags = merge(
     {
-      Environment = var.environment
-      Project     = var.project_name
-      ManagedBy   = "Terraform"
-      Solution    = "api-gateway-application-gateway"
+      Environment        = var.environment
+      Workload           = var.project_name
+      ManagedBy          = "Terraform"
+      Owner              = "Platform-Team"
+      CostCenter         = "Engineering"
+      DataClassification = "Internal"
     },
     var.tags
   )

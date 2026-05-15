@@ -1,0 +1,55 @@
+# Large or generated content that rarely helps Claude Code reasoning
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+coverage/
+.terraform/
+*.tfstate*
+.azure/
+bin/
+obj/
+logs/
+*.log
+*.zip
+*.tar
+*.gz
+*.pdf
+*.pptx
+# Azure preset overlay
+*.publishsettings
+azure-pipelines-secrets.yml
+arm-export*/
+portal-export*/
+*.parameters.json.bak
+
+# Terraform preset overlay
+*.tfvars
+!*.example.tfvars
+crash.log
+crash.*.log
+*.tfplan
+*.plan
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Bicep preset overlay
+*.arm.json
+main.parameters.json.local
+*.bicepparam.user
+.bicep/
+
+# GitHub Actions preset overlay
+.act/
+runner-diagnostic-logs/
+*.runner.log
+
+# Kubernetes preset overlay
+*.kubeconfig.local
+rendered-manifests/
+.helmcache/
