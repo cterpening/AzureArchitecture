@@ -423,6 +423,45 @@ entries:
 
       - Infrastructure provisioning with Terraform and Bicep
 
+  - id: ai-ml-mlops-v2
+    title: MLOps v2 on Azure
+    category: ai-ml
+    status: implemented
+    path: ai-ml/mlops-v2/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2
+      article_title: Machine learning operations (MLOps) v2
+      note: End-to-end ML operations platform covering data estate, model development, deployment, and monitoring
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: true
+      readme_path: ai-ml/mlops-v2/README.md
+      architecture_path: ai-ml/mlops-v2/ARCHITECTURE.md
+      terraform_path: ai-ml/mlops-v2/
+      bicep_path: ai-ml/mlops-v2/bicep/
+    tags:
+      - ai-ml
+      - machine-learning
+      - mlops
+      - aml
+      - adls-gen2
+      - container-registry
+      - key-vault
+      - application-insights
+      - log-analytics
+      - terraform
+      - bicep
+    notes:
+      - Full Terraform and Bicep implementations
+      - AML workspace with compute cluster (scale-to-zero) and optional compute instance
+      - ADLS Gen2 storage with raw-data, processed-data, and models containers
+      - Key Vault in RBAC mode with purge protection
+      - ACR with admin disabled; managed identity auth only
+      - SystemAssigned identities with least-privilege role assignments
+      - Diagnostic settings on AML workspace, Key Vault, Storage blob, and ACR
+
   - id: data-real-time-analytics-stream-analytics
     title: Real-time Analytics with Azure Stream Analytics
     category: data

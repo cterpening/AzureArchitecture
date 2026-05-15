@@ -1,0 +1,21 @@
+project_name = "mlopsv2"
+environment  = "dev"
+location     = "eastus2"
+
+storage_replication_type = "LRS"
+acr_sku                  = "Basic"
+
+compute_cluster_vm_size     = "Standard_DS3_v2"
+compute_cluster_vm_priority = "Dedicated"
+compute_cluster_min_nodes   = 0
+compute_cluster_max_nodes   = 4
+
+enable_compute_instance  = true
+compute_instance_vm_size = "Standard_DS3_v2"
+
+log_retention_days = 30
+
+tags = {
+  Owner      = "ml-platform-team"
+  CostCenter = "AI-Research"
+}

@@ -124,20 +124,21 @@
 | 14 | Batch processing with Azure Batch | compute | 2026-04-29 | 5ebe748 | ✅ Terraform + Bicep |
 | 15 | API Gateway with Azure Application Gateway | integration | 2026-05-15 | 02f78dc | ✅ Terraform + Bicep |
 | 16 | IoT Solution with IoT Hub | industry | 2026-05-15 | 02f78dc | ✅ Terraform + Bicep |
+| 17 | Machine learning operations (MLOps) v2 | ai-ml | 2026-05-15 | — | ✅ Terraform + Bicep |
 
 ## Planned Implementations
 
 ### Lower Priority - Advanced/Niche Patterns
+
 | # | Pattern | Category | Source | Priority |
-|---|---------|----------|--------|----------|
-| 17 | Machine learning operations (MLOps) | ai-ml | [MLOps](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2) | Low |
+| --- | ------- | -------- | ------ | -------- |
 | 18 | SAP on Azure | industry | [SAP](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/sap/sap-overview) | Low |
 | 19 | Azure Arc hybrid management | hybrid | [Arc](https://learn.microsoft.com/en-us/azure/architecture/hybrid/arc-hybrid-kubernetes) | Low |
 | 20 | Gaming backend services | industry | [Gaming](https://learn.microsoft.com/en-us/gaming/azure/reference-architectures/multiplayer) | Low |
 
 ## Statistics
-- **Total Completed**: 16
+- **Total Completed**: 17
 - **In Progress**: 0
-- **Planned**: 4
-- **Categories Covered**: integration (4), web (3), compute (2), networking (2), data (2), devops (1), ai-ml (1), industry (1)
+- **Planned**: 3
+- **Categories Covered**: integration (4), web (3), compute (2), networking (2), data (2), ai-ml (2), devops (1), industry (2)
 - **Categories Pending**: security, hybrid
