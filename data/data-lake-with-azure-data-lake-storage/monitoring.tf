@@ -39,3 +39,20 @@ resource "azurerm_monitor_diagnostic_setting" "storage" {
     enabled  = true
   }
 }
+
+# Diagnostic Settings - Key Vault
+resource "azurerm_monitor_diagnostic_setting" "key_vault" {
+  count                      = var.enable_key_vault ? 1 : 0
+  name                       = "diag-kv-${var.project_name}-${var.environment}"
+  target_resource_id         = azurerm_key_vault.main[0].id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category = "AuditEvent"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}

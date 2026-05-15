@@ -49,3 +49,23 @@ resource "azurerm_monitor_diagnostic_setting" "function_app" {
     enabled  = true
   }
 }
+
+# Diagnostic Settings - Event Grid Topic
+resource "azurerm_monitor_diagnostic_setting" "event_grid" {
+  name                       = "diag-evgt-${var.project_name}-${var.environment}"
+  target_resource_id         = azurerm_eventgrid_topic.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category = "DeliveryFailures"
+  }
+
+  enabled_log {
+    category = "PublishFailures"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}

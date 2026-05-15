@@ -122,29 +122,22 @@
 | 12 | Real-time Analytics with Stream Analytics | data | 2026-04-29 | 318e9f7 | ✅ Terraform + Bicep |
 | 13 | Secure Hybrid Network | networking | 2026-04-29 | c08fca7 | ✅ Terraform + Bicep |
 | 14 | Batch processing with Azure Batch | compute | 2026-04-29 | 5ebe748 | ✅ Terraform + Bicep |
+| 15 | API Gateway with Azure Application Gateway | integration | 2026-05-15 | 02f78dc | ✅ Terraform + Bicep |
+| 16 | IoT Solution with IoT Hub | industry | 2026-05-15 | 02f78dc | ✅ Terraform + Bicep |
 
 ## Planned Implementations
-### High Priority - Common Patterns
-| # | Pattern | Category | Source | Priority |
-|---|---------|----------|--------|----------|
-
-### Medium Priority - Specialized Patterns
-| # | Pattern | Category | Source | Priority |
-|---|---------|----------|--------|----------|
-| 15 | API gateway with Application Gateway | integration | [API gateway](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway) | Medium |
 
 ### Lower Priority - Advanced/Niche Patterns
 | # | Pattern | Category | Source | Priority |
 |---|---------|----------|--------|----------|
-| 16 | IoT solution with IoT Hub | industry | [IoT](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/iot) | Low |
 | 17 | Machine learning operations (MLOps) | ai-ml | [MLOps](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2) | Low |
 | 18 | SAP on Azure | industry | [SAP](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/sap/sap-overview) | Low |
 | 19 | Azure Arc hybrid management | hybrid | [Arc](https://learn.microsoft.com/en-us/azure/architecture/hybrid/arc-hybrid-kubernetes) | Low |
 | 20 | Gaming backend services | industry | [Gaming](https://learn.microsoft.com/en-us/gaming/azure/reference-architectures/multiplayer) | Low |
 
 ## Statistics
-- **Total Completed**: 14
+- **Total Completed**: 16
 - **In Progress**: 0
-- **Planned**: 6+
-- **Categories Covered**: integration (3), web (3), compute (2), networking (2), data (2), devops (1), ai-ml (1)
-- **Categories Pending**: security, hybrid, industry
+- **Planned**: 4
+- **Categories Covered**: integration (4), web (3), compute (2), networking (2), data (2), devops (1), ai-ml (1), industry (1)
+- **Categories Pending**: security, hybrid

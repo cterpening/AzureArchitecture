@@ -104,12 +104,12 @@ output "application_insights_app_id" {
 # Log Analytics Outputs
 output "log_analytics_workspace_name" {
   description = "Name of the Log Analytics workspace"
-  value       = var.enable_application_insights ? azurerm_log_analytics_workspace.main[0].name : null
+  value       = azurerm_log_analytics_workspace.main.name
 }
 
 output "log_analytics_workspace_id" {
   description = "ID of the Log Analytics workspace"
-  value       = var.enable_application_insights ? azurerm_log_analytics_workspace.main[0].id : null
+  value       = azurerm_log_analytics_workspace.main.id
 }
 
 # Service Plan Outputs
