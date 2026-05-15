@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "projectName": {
+      "value": "iotdemo"
+    },
+    "environment": {
+      "value": "dev"
+    },
+    "location": {
+      "value": "eastus2"
+    },
+    "iotHubSku": {
+      "value": "S1"
+    },
+    "iotHubCapacity": {
+      "value": 1
+    },
+    "eventHubSku": {
+      "value": "Standard"
+    },
+    "eventHubCapacity": {
+      "value": 1
+    },
+    "eventHubRetentionDays": {
+      "value": 1
+    },
+    "cosmosConsistencyLevel": {
+      "value": "Session"
+    },
+    "cosmosThroughput": {
+      "value": 400
+    },
+    "streamAnalyticsUnits": {
+      "value": 1
+    },
+    "functionsSku": {
+      "value": "Y1"
+    },
+    "logRetentionDays": {
+      "value": 30
+    },
+    "tags": {
+      "value": {
+        "Project": "IoT Hub Architecture Demo"
+      }
+    }
+  }
+}
