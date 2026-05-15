@@ -1,0 +1,49 @@
+{
+  "_comment": "STACK GUARDS profile — opt-in infrastructure/database guardrails for stack-heavy repos",
+  "_usage": "Copy the 'hooks' block into ~/.claude/settings.json or .claude/settings.json",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(terraform *)",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/hooks/stack-guard.sh",
+            "statusMessage": "Stack guard: Terraform command review"
+          },
+          {
+            "type": "command",
+            "if": "Bash(kubectl *)",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/hooks/stack-guard.sh",
+            "statusMessage": "Stack guard: Kubernetes command review"
+          },
+          {
+            "type": "command",
+            "if": "Bash(helm *)",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/hooks/stack-guard.sh",
+            "statusMessage": "Stack guard: Helm command review"
+          },
+          {
+            "type": "command",
+            "if": "Bash(sqlcmd *)",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/hooks/stack-guard.sh",
+            "statusMessage": "Stack guard: SQL command review"
+          },
+          {
+            "type": "command",
+            "if": "Bash(psql *)",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/hooks/stack-guard.sh",
+            "statusMessage": "Stack guard: SQL command review"
+          },
+          {
+            "type": "command",
+            "if": "Bash(mysql *)",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/hooks/stack-guard.sh",
+            "statusMessage": "Stack guard: SQL command review"
+          }
+        ]
+      }
+    ]
+  }
+}

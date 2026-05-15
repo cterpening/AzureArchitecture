@@ -9,7 +9,7 @@ param environment string = 'dev'
 param projectName string = 'api-gateway'
 
 @description('Application Gateway SKU name')
-Param appGatewaySku string = 'WAF_v2'
+param appGatewaySku string = 'WAF_v2'
 
 @description('Application Gateway tier')
 param appGatewayTier string = 'WAF_v2'
@@ -70,9 +70,11 @@ var apimIdentityName = '${resourcePrefix}-apim-identity'
 
 var commonTags = union(tags, {
   Environment: environment
-  Project: projectName
+  Workload: projectName
   ManagedBy: 'Bicep'
-  Solution: 'api-gateway-application-gateway'
+  Owner: 'Platform-Team'
+  CostCenter: 'Engineering'
+  DataClassification: 'Internal'
 })
 
 // Log Analytics Workspace
@@ -96,59 +98,6 @@ resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
   properties: {
     Application_Type: 'web'
     WorkspaceResourceId: logAnalyticsWorkspace.id
-  }
-  tags: commonTags
-}
-
-// Virtual Network
-resource vnet 'Microsoft.Network/virtualNetworks@2023-05-01' = {
-  name: vnetName
-  location: location
-  properties: {
-    addressSpace: {
-      addressPrefixes: [
-        vnetAddressSpace
-      ]
-    }
-    subnets: [
-      {
-        name: appGatewaySubnetName
-        properties: {
-          addressPrefix: appGatewaySubnetCidr
-          networkSecurityGroup: {
-            id: appGatewayNsg.id
-          }
-        }
-      }
-      {
-        name: apimSubnetName
-        properties: {
-          addressPrefix: apimSubnetCidr
-          networkSecurityGroup: {
-            id: apimNsg.id
-          }
-          serviceEndpoints: [
-            {
-              service: 'Microsoft.ApiManagement'
-            }
-          }
-          delegations: [
-            {
-              name: 'delegation'
-              properties: {
-                serviceName: 'Microsoft.ApiManagement/service'
-              }
-            }
-          ]
-        }
-      }
-      {
-        name: backendSubnetName
-        properties: {
-          addressPrefix: backendSubnetCidr
-        }
-      }
-    ]
   }
   tags: commonTags
 }
@@ -240,6 +189,59 @@ resource apimNsg 'Microsoft.Network/networkSecurityGroups@2023-05-01' = {
   tags: commonTags
 }
 
+// Virtual Network
+resource vnet 'Microsoft.Network/virtualNetworks@2023-05-01' = {
+  name: vnetName
+  location: location
+  properties: {
+    addressSpace: {
+      addressPrefixes: [
+        vnetAddressSpace
+      ]
+    }
+    subnets: [
+      {
+        name: appGatewaySubnetName
+        properties: {
+          addressPrefix: appGatewaySubnetCidr
+          networkSecurityGroup: {
+            id: appGatewayNsg.id
+          }
+        }
+      }
+      {
+        name: apimSubnetName
+        properties: {
+          addressPrefix: apimSubnetCidr
+          networkSecurityGroup: {
+            id: apimNsg.id
+          }
+          serviceEndpoints: [
+            {
+              service: 'Microsoft.ApiManagement'
+            }
+          ]
+          delegations: [
+            {
+              name: 'delegation'
+              properties: {
+                serviceName: 'Microsoft.ApiManagement/service'
+              }
+            }
+          ]
+        }
+      }
+      {
+        name: backendSubnetName
+        properties: {
+          addressPrefix: backendSubnetCidr
+        }
+      }
+    ]
+  }
+  tags: commonTags
+}
+
 // Public IP for Application Gateway
 resource appGatewayPip 'Microsoft.Network/publicIPAddresses@2023-05-01' = {
   name: appGatewayPipName
@@ -253,7 +255,9 @@ resource appGatewayPip 'Microsoft.Network/publicIPAddresses@2023-05-01' = {
   tags: commonTags
 }
 
-// Application Gateway
+// Application Gateway (WAF v2, HTTP-only starter)
+// For HTTPS: add a sslCertificates block referencing a PFX from Key Vault,
+// then add an https-listener and a separate routing rule.
 resource appGateway 'Microsoft.Network/applicationGateways@2023-05-01' = {
   name: appGatewayName
   location: location
@@ -268,7 +272,7 @@ resource appGateway 'Microsoft.Network/applicationGateways@2023-05-01' = {
         name: 'appgw-ip-config'
         properties: {
           subnet: {
-            id: '${vnet.id}/subnets/${appGatewaySubnetName}'
+            id: resourceId('Microsoft.Network/virtualNetworks/subnets', vnetName, appGatewaySubnetName)
           }
         }
       }
@@ -322,10 +326,10 @@ resource appGateway 'Microsoft.Network/applicationGateways@2023-05-01' = {
         name: 'http-listener'
         properties: {
           frontendIPConfiguration: {
-            id: '${appGateway.id}/frontendIPConfigurations/appgw-frontend-ip'
+            id: resourceId('Microsoft.Network/applicationGateways/frontendIPConfigurations', appGatewayName, 'appgw-frontend-ip')
           }
           frontendPort: {
-            id: '${appGateway.id}/frontendPorts/frontend-http-port'
+            id: resourceId('Microsoft.Network/applicationGateways/frontendPorts', appGatewayName, 'frontend-http-port')
           }
           protocol: 'Http'
         }
@@ -336,14 +340,15 @@ resource appGateway 'Microsoft.Network/applicationGateways@2023-05-01' = {
         name: 'http-routing-rule'
         properties: {
           ruleType: 'Basic'
+          priority: 100
           httpListener: {
-            id: '${appGateway.id}/httpListeners/http-listener'
+            id: resourceId('Microsoft.Network/applicationGateways/httpListeners', appGatewayName, 'http-listener')
           }
           backendAddressPool: {
-            id: '${appGateway.id}/backendAddressPools/apim-backend-pool'
+            id: resourceId('Microsoft.Network/applicationGateways/backendAddressPools', appGatewayName, 'apim-backend-pool')
           }
           backendHttpSettings: {
-            id: '${appGateway.id}/backendHttpSettingsCollection/apim-backend-settings'
+            id: resourceId('Microsoft.Network/applicationGateways/backendHttpSettingsCollection', appGatewayName, 'apim-backend-settings')
           }
         }
       }
@@ -357,8 +362,164 @@ resource appGateway 'Microsoft.Network/applicationGateways@2023-05-01' = {
       maxRequestBodySizeInKb: 128
     }
   }
+  dependsOn: [vnet]
   tags: commonTags
 }
 
 // API Management Managed Identity
-resource apimIdentity 'Mic
+resource apimIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
+  name: apimIdentityName
+  location: location
+  tags: commonTags
+}
+
+// API Management (Internal VNet mode)
+resource apim 'Microsoft.ApiManagement/service@2023-05-01-preview' = {
+  name: apimName
+  location: location
+  sku: {
+    name: apimSku
+    capacity: 1
+  }
+  properties: {
+    publisherName: apimPublisherName
+    publisherEmail: apimPublisherEmail
+    virtualNetworkType: 'Internal'
+    virtualNetworkConfiguration: {
+      subnetResourceId: resourceId('Microsoft.Network/virtualNetworks/subnets', vnetName, apimSubnetName)
+    }
+  }
+  identity: {
+    type: 'UserAssigned'
+    userAssignedIdentities: {
+      '${apimIdentity.id}': {}
+    }
+  }
+  dependsOn: [vnet]
+  tags: commonTags
+}
+
+// Key Vault
+resource keyVault 'Microsoft.KeyVault/vaults@2023-07-01' = {
+  name: keyVaultName
+  location: location
+  properties: {
+    tenantId: subscription().tenantId
+    sku: {
+      family: 'A'
+      name: 'standard'
+    }
+    accessPolicies: []
+    enableSoftDelete: true
+    softDeleteRetentionInDays: 90
+    enablePurgeProtection: true
+    enabledForDeployment: true
+    enabledForTemplateDeployment: true
+    networkAcls: {
+      defaultAction: 'Deny'
+      bypass: 'AzureServices'
+    }
+  }
+  tags: commonTags
+}
+
+// Diagnostic settings — Application Gateway
+resource appGatewayDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
+  name: '${appGatewayName}-diag'
+  scope: appGateway
+  properties: {
+    workspaceId: logAnalyticsWorkspace.id
+    logs: [
+      {
+        category: 'ApplicationGatewayAccessLog'
+        enabled: true
+      }
+      {
+        category: 'ApplicationGatewayPerformanceLog'
+        enabled: true
+      }
+      {
+        category: 'ApplicationGatewayFirewallLog'
+        enabled: true
+      }
+    ]
+    metrics: [
+      {
+        category: 'AllMetrics'
+        enabled: true
+      }
+    ]
+  }
+}
+
+// Diagnostic settings — API Management
+resource apimDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
+  name: '${apimName}-diag'
+  scope: apim
+  properties: {
+    workspaceId: logAnalyticsWorkspace.id
+    logs: [
+      {
+        category: 'GatewayLogs'
+        enabled: true
+      }
+    ]
+    metrics: [
+      {
+        category: 'AllMetrics'
+        enabled: true
+      }
+    ]
+  }
+}
+
+// Diagnostic settings — Key Vault
+resource keyVaultDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
+  name: '${keyVaultName}-diag'
+  scope: keyVault
+  properties: {
+    workspaceId: logAnalyticsWorkspace.id
+    logs: [
+      {
+        category: 'AuditEvent'
+        enabled: true
+      }
+    ]
+    metrics: [
+      {
+        category: 'AllMetrics'
+        enabled: true
+      }
+    ]
+  }
+}
+
+@description('Resource group name')
+output resourceGroupName string = resourceGroup().name
+
+@description('Application Gateway ID')
+output appGatewayId string = appGateway.id
+
+@description('Application Gateway public IP')
+output appGatewayPublicIp string = appGatewayPip.properties.ipAddress
+
+@description('API Management ID')
+output apimId string = apim.id
+
+@description('API Management gateway URL')
+output apimGatewayUrl string = apim.properties.gatewayUrl
+
+@description('Virtual Network ID')
+output vnetId string = vnet.id
+
+@description('Key Vault ID')
+output keyVaultId string = keyVault.id
+
+@description('Key Vault URI')
+output keyVaultUri string = keyVault.properties.vaultUri
+
+@description('Log Analytics Workspace ID')
+output logAnalyticsWorkspaceId string = logAnalyticsWorkspace.id
+
+@description('Application Insights ID')
+output appInsightsId string = appInsights.id
