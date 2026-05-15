@@ -18,13 +18,15 @@ locals {
   app_insights_name       = "appi-${var.project_name}-${var.environment}-${local.resource_suffix}"
   log_analytics_name      = "log-${var.project_name}-${var.environment}-${local.resource_suffix}"
 
-  # Merge default and custom tags
   common_tags = merge(
-    var.tags,
     {
-      Environment = var.environment
-      Project     = var.project_name
-      ManagedBy   = "Terraform"
-    }
+      Environment        = var.environment
+      Workload           = var.project_name
+      ManagedBy          = "Terraform"
+      Owner              = "Platform-Team"
+      CostCenter         = "Engineering"
+      DataClassification = "Internal"
+    },
+    var.tags
   )
 }
