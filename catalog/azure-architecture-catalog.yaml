@@ -1,4 +1,4 @@
-Ycatalog_version: 1
+catalog_version: 1
 generated_at_utc: 2026-04-24T20:35:00Z
 source_index:
   browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
@@ -541,5 +541,85 @@ entries:
       - Example Python scripts for job submission
       - Start task scripts for Linux and Windows nodes
       - Auto-scaling formulas and task processing examples
+
+  - id: integration-api-gateway-application-gateway
+    title: API Gateway with Azure Application Gateway
+    category: integration
+    status: implemented
+    path: integration/api-gateway-application-gateway/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway
+      article_title: API Gateway for Microservices
+      note: Secure, scalable API gateway using Application Gateway WAF v2 + APIM in Internal VNet mode
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: true
+      readme_path: integration/api-gateway-application-gateway/README.md
+      architecture_path: integration/api-gateway-application-gateway/ARCHITECTURE.md
+      terraform_path: integration/api-gateway-application-gateway/
+      bicep_path: integration/api-gateway-application-gateway/bicep/
+    tags:
+      - application-gateway
+      - api-management
+      - waf
+      - integration
+      - networking
+      - key-vault
+      - managed-identity
+      - private-dns
+      - log-analytics
+      - application-insights
+      - terraform
+      - bicep
+    notes:
+      - Full Terraform and Bicep implementations
+      - WAF v2 in Prevention mode with OWASP 3.2 rule set
+      - APIM in Internal VNet mode; accessible only via Application Gateway
+      - User-assigned managed identity for APIM Key Vault access
+      - HTTP-only starter; HTTPS wiring documented in examples/README.md
+      - Three-subnet topology: App Gateway, APIM, Backend
+
+  - id: industry-iot-hub-architecture
+    title: IoT Solution with IoT Hub
+    category: industry
+    status: implemented
+    path: industry/iot-hub-architecture/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/iot
+      article_title: Azure IoT reference architecture
+      note: Full hot/warm/cold telemetry pipeline — IoT Hub → Event Hubs → Stream Analytics → Cosmos DB / Blob / Functions
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: false
+      has_examples: false
+      readme_path: industry/iot-hub-architecture/README.md
+      terraform_path: industry/iot-hub-architecture/
+      bicep_path: industry/iot-hub-architecture/bicep/
+    tags:
+      - iot
+      - iot-hub
+      - device-provisioning
+      - event-hubs
+      - stream-analytics
+      - cosmos-db
+      - azure-functions
+      - blob-storage
+      - key-vault
+      - log-analytics
+      - application-insights
+      - terraform
+      - bicep
+    notes:
+      - Full Terraform and Bicep implementations
+      - IoT Hub S1 with DPS for zero-touch device provisioning
+      - Message routing to Event Hubs; Stream Analytics for real-time processing
+      - Three output paths: cold (Blob), warm state (Cosmos DB), alerts (Event Hubs + Functions)
+      - Lifecycle policy: cool 30d, archive 90d, delete 365d
+      - Cosmos DB TTL: device state 30 days, device events 7 days
+      - System-assigned managed identity for Function App with least-privilege RBAC
+      - Four metric alerts covering device connectivity, ASA health, and Event Hubs throttling
 
 # Made with Bob

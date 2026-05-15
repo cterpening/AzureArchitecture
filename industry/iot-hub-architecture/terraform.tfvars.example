@@ -1,0 +1,47 @@
+# ---------------------------------------------------------------------------
+# Example variable values — copy to terraform.tfvars and adjust
+# ---------------------------------------------------------------------------
+
+# Core
+project_name = "iotdemo"
+environment  = "dev"
+location     = "eastus2"
+
+# Logging
+log_retention_days = 30
+
+# IoT Hub
+# SKUs: F1 (free, 1 unit max, dev only), B1/B2/B3 (basic, no C2D or twins),
+#        S1/S2/S3 (standard, all features). Use S1 for production.
+iothub_sku                   = "S1"
+iothub_capacity              = 1
+iothub_message_retention_days = 1
+
+# Event Hubs
+# SKUs: Basic (no consumer groups, 1 day retention),
+#        Standard (consumer groups, auto-inflate, 1-7 day retention),
+#        Premium (dedicated, 7-90 day retention)
+eventhub_sku                      = "Standard"
+eventhub_capacity                 = 1
+eventhub_message_retention_days   = 1
+
+# Cosmos DB
+# Consistency levels: Eventual, Session, BoundedStaleness, Strong, ConsistentPrefix
+# Session is recommended for device-state workloads (per-device consistency).
+# Minimum throughput is 400 RU/s per container.
+cosmosdb_consistency_level = "Session"
+cosmosdb_throughput        = 400
+
+# Stream Analytics
+# Allowed streaming units: 1, 3, 6, 12, 18, 24, 30, 36, 42, 48
+stream_analytics_units = 1
+
+# Functions
+# SKUs: Y1 (Consumption — pay per execution, scales to zero),
+#        EP1/EP2/EP3 (Premium — pre-warmed, VNET integration, no cold start)
+functions_sku = "Y1"
+
+# Extra tags (merged with CAF defaults)
+tags = {
+  Project = "IoT Hub Architecture Demo"
+}

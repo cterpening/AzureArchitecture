@@ -74,6 +74,8 @@ Catalog entries should use one of these statuses:
 | Real-time Analytics with Stream Analytics | data | ✅ implemented | `data/real-time-analytics-stream-analytics/` | [Stream processing with Azure Stream Analytics](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/data/stream-processing-stream-analytics) |
 | Secure Hybrid Network | networking | ✅ implemented | `networking/secure-hybrid-network/` | [Network DMZ between Azure and on-premises](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/secure-vnet-dmz) |
 | Batch Processing with Azure Batch | compute | ✅ implemented | `compute/batch-processing-azure-batch/` | [Azure Batch overview](https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview) |
+| API Gateway with Azure Application Gateway | integration | ✅ implemented | `integration/api-gateway-application-gateway/` | [API Gateway for Microservices](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway) |
+| IoT Solution with IoT Hub | industry | ✅ implemented | `industry/iot-hub-architecture/` | [Azure IoT reference architecture](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/iot) |
 
 ## Per-Solution Documentation Standard
 

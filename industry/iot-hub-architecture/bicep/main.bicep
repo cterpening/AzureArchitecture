@@ -1,0 +1,274 @@
+// ---------------------------------------------------------------------------
+// IoT Solution with IoT Hub — Bicep mirror
+// Reference: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/iot
+// ---------------------------------------------------------------------------
+
+targetScope = 'subscription'
+
+// ---------------------------------------------------------------------------
+// Parameters
+// ---------------------------------------------------------------------------
+
+@description('Project identifier used in all resource names')
+param projectName string
+
+@description('Deployment environment')
+@allowed(['dev', 'staging', 'prod'])
+param environment string
+
+@description('Azure region for all resources')
+param location string = 'eastus2'
+
+@description('IoT Hub SKU')
+@allowed(['F1', 'B1', 'B2', 'B3', 'S1', 'S2', 'S3'])
+param iotHubSku string = 'S1'
+
+@description('IoT Hub capacity units')
+param iotHubCapacity int = 1
+
+@description('Event Hubs SKU')
+@allowed(['Basic', 'Standard', 'Premium'])
+param eventHubSku string = 'Standard'
+
+@description('Event Hubs capacity (throughput units)')
+param eventHubCapacity int = 1
+
+@description('Event Hub message retention in days')
+param eventHubRetentionDays int = 1
+
+@description('Cosmos DB consistency level')
+@allowed(['Eventual', 'Session', 'BoundedStaleness', 'Strong', 'ConsistentPrefix'])
+param cosmosConsistencyLevel string = 'Session'
+
+@description('Cosmos DB throughput per container (RU/s)')
+param cosmosThroughput int = 400
+
+@description('Stream Analytics streaming units')
+param streamAnalyticsUnits int = 1
+
+@description('Functions App Service Plan SKU')
+@allowed(['Y1', 'EP1', 'EP2', 'EP3'])
+param functionsSku string = 'Y1'
+
+@description('Log Analytics retention in days')
+param logRetentionDays int = 30
+
+@description('Extra tags to merge with CAF defaults')
+param tags object = {}
+
+// ---------------------------------------------------------------------------
+// Variables
+// ---------------------------------------------------------------------------
+
+var suffix = uniqueString(rg.id)
+var commonTags = union({
+  Environment: environment
+  Workload: projectName
+  ManagedBy: 'Bicep'
+  Owner: 'Platform-Team'
+  CostCenter: 'Engineering'
+  DataClassification: 'Internal'
+}, tags)
+
+// ---------------------------------------------------------------------------
+// Resource Group
+// ---------------------------------------------------------------------------
+
+resource rg 'Microsoft.Resources/resourceGroups@2023-07-01' = {
+  name: 'rg-${projectName}-${environment}-${suffix}'
+  location: location
+  tags: commonTags
+}
+
+// ---------------------------------------------------------------------------
+// Log Analytics Workspace
+// ---------------------------------------------------------------------------
+
+module logAnalytics 'modules/log-analytics.bicep' = {
+  name: 'logAnalytics'
+  scope: rg
+  params: {
+    name: 'log-${projectName}-${environment}-${suffix}'
+    location: location
+    retentionDays: logRetentionDays
+    tags: commonTags
+  }
+}
+
+// ---------------------------------------------------------------------------
+// IoT Hub + DPS
+// ---------------------------------------------------------------------------
+
+module iotHub 'modules/iot-hub.bicep' = {
+  name: 'iotHub'
+  scope: rg
+  params: {
+    name: 'iot-${projectName}-${environment}-${suffix}'
+    dpsName: 'provs-${projectName}-${environment}-${suffix}'
+    location: location
+    sku: iotHubSku
+    capacity: iotHubCapacity
+    eventHubConnectionString: eventHubs.outputs.iotHubSendConnectionString
+    storageConnectionString: storage.outputs.primaryBlobConnectionString
+    uploadContainerName: storage.outputs.uploadContainerName
+    logAnalyticsWorkspaceId: logAnalytics.outputs.workspaceId
+    tags: commonTags
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Event Hubs
+// ---------------------------------------------------------------------------
+
+module eventHubs 'modules/event-hubs.bicep' = {
+  name: 'eventHubs'
+  scope: rg
+  params: {
+    namespaceName: 'evhns-${projectName}-${environment}-${suffix}'
+    location: location
+    sku: eventHubSku
+    capacity: eventHubCapacity
+    retentionDays: eventHubRetentionDays
+    logAnalyticsWorkspaceId: logAnalytics.outputs.workspaceId
+    tags: commonTags
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Storage Account (cold path + file uploads)
+// ---------------------------------------------------------------------------
+
+module storage 'modules/storage.bicep' = {
+  name: 'storage'
+  scope: rg
+  params: {
+    name: 'st${projectName}${environment}${suffix}'
+    location: location
+    logAnalyticsWorkspaceId: logAnalytics.outputs.workspaceId
+    tags: commonTags
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Cosmos DB (warm path)
+// ---------------------------------------------------------------------------
+
+module cosmosDb 'modules/cosmos-db.bicep' = {
+  name: 'cosmosDb'
+  scope: rg
+  params: {
+    accountName: 'cosmos-${projectName}-${environment}-${suffix}'
+    location: location
+    consistencyLevel: cosmosConsistencyLevel
+    throughput: cosmosThroughput
+    logAnalyticsWorkspaceId: logAnalytics.outputs.workspaceId
+    tags: commonTags
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Stream Analytics
+// ---------------------------------------------------------------------------
+
+module streamAnalytics 'modules/stream-analytics.bicep' = {
+  name: 'streamAnalytics'
+  scope: rg
+  params: {
+    jobName: 'asa-${projectName}-${environment}-${suffix}'
+    location: location
+    streamingUnits: streamAnalyticsUnits
+    eventHubNamespace: eventHubs.outputs.namespaceName
+    telemetryEventHubName: eventHubs.outputs.telemetryHubName
+    alertsEventHubName: eventHubs.outputs.alertsHubName
+    streamAnalyticsListenKey: eventHubs.outputs.streamAnalyticsListenKey
+    storageAccountName: storage.outputs.accountName
+    storageAccountKey: storage.outputs.primaryAccessKey
+    telemetryContainerName: storage.outputs.telemetryContainerName
+    cosmosDbAccountKey: cosmosDb.outputs.primaryKey
+    cosmosDbAccountId: cosmosDb.outputs.accountId
+    cosmosDbDatabase: cosmosDb.outputs.databaseName
+    cosmosDbStateContainer: cosmosDb.outputs.deviceStateContainerName
+    logAnalyticsWorkspaceId: logAnalytics.outputs.workspaceId
+    tags: commonTags
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Key Vault
+// ---------------------------------------------------------------------------
+
+module keyVault 'modules/key-vault.bicep' = {
+  name: 'keyVault'
+  scope: rg
+  params: {
+    name: 'kv-${projectName}-${environment}-${suffix}'
+    location: location
+    tenantId: tenant().tenantId
+    logAnalyticsWorkspaceId: logAnalytics.outputs.workspaceId
+    tags: commonTags
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Application Insights
+// ---------------------------------------------------------------------------
+
+module appInsights 'modules/app-insights.bicep' = {
+  name: 'appInsights'
+  scope: rg
+  params: {
+    name: 'appi-${projectName}-${environment}-${suffix}'
+    location: location
+    workspaceId: logAnalytics.outputs.workspaceId
+    tags: commonTags
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Azure Functions
+// ---------------------------------------------------------------------------
+
+module functions 'modules/functions.bicep' = {
+  name: 'functions'
+  scope: rg
+  params: {
+    planName: 'asp-${projectName}-${environment}-${suffix}'
+    appName: 'func-${projectName}-${environment}-${suffix}'
+    location: location
+    sku: functionsSku
+    storageAccountName: storage.outputs.accountName
+    storageAccountKey: storage.outputs.primaryAccessKey
+    eventHubConnectionString: eventHubs.outputs.defaultConnectionString
+    telemetryEventHubName: eventHubs.outputs.telemetryHubName
+    functionsConsumerGroup: eventHubs.outputs.functionsConsumerGroupName
+    alertsEventHubName: eventHubs.outputs.alertsHubName
+    cosmosConnectionString: cosmosDb.outputs.primarySqlConnectionString
+    cosmosDatabase: cosmosDb.outputs.databaseName
+    cosmosEventsContainer: cosmosDb.outputs.deviceEventsContainerName
+    iotHubConnectionString: 'HostName=${iotHub.outputs.hostname};SharedAccessKeyName=iothubowner;SharedAccessKey=${iotHub.outputs.primaryKey}'
+    keyVaultUri: keyVault.outputs.vaultUri
+    appInsightsConnectionString: appInsights.outputs.connectionString
+    logAnalyticsWorkspaceId: logAnalytics.outputs.workspaceId
+    tags: commonTags
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Outputs
+// ---------------------------------------------------------------------------
+
+output resourceGroupName string = rg.name
+output iotHubName string = iotHub.outputs.name
+output iotHubHostname string = iotHub.outputs.hostname
+output dpsName string = iotHub.outputs.dpsName
+output dpsIdScope string = iotHub.outputs.dpsIdScope
+output eventHubNamespaceName string = eventHubs.outputs.namespaceName
+output storageAccountName string = storage.outputs.accountName
+output cosmosDbAccountName string = cosmosDb.outputs.accountName
+output cosmosDbEndpoint string = cosmosDb.outputs.endpoint
+output streamAnalyticsJobName string = streamAnalytics.outputs.jobName
+output functionAppName string = functions.outputs.appName
+output functionAppHostname string = functions.outputs.defaultHostname
+output keyVaultName string = keyVault.outputs.name
+output keyVaultUri string = keyVault.outputs.vaultUri
+output logAnalyticsWorkspaceId string = logAnalytics.outputs.workspaceId

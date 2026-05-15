@@ -1,12 +1,10 @@
 # Azure Architecture Implementation Log
 
 ## Next Item to Process
-- **Current Next Item**: API gateway with Application Gateway
-- **Category**: integration
-- **Priority**: Medium
-- **Source**: https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway
-- **Ready Status**: ready-to-start
-- **Last Confirmed**: 2026-04-29 12:49 EDT
+- **Current Next Item**: TBD — IoT solution with IoT Hub (#16) is now complete; select next from backlog
+- **Category**: TBD
+- **Ready Status**: needs-selection
+- **Last Confirmed**: 2026-05-15
 
 ## To Do
 - [x] 2026-04-27 13:36 EDT - Start implementation: Data lake with Azure Data Lake Storage (`data`), set status to `in-progress`, create catalog entry and solution folder
@@ -77,6 +75,7 @@
 - 2026-04-28 18:43 EDT - Completion update: Azure OpenAI chat baseline marked as `implemented` in catalog.
 - 2026-04-28 18:43 EDT - Implementation update: Azure OpenAI chat baseline (`ai-ml`) - created comprehensive Terraform (16 files) and Bicep implementations, added Python Flask chat app with RAG pattern, validated successfully, commit `dada06d` pushed.
 - 2026-04-28 14:56 EDT - Completion update: CI/CD pipeline with Azure DevOps marked as `implemented` in catalog and README, commit `5237d4b` pushed.
+- 2026-05-15 00:00 EDT - Completion update: IoT Solution with IoT Hub (#16) marked as `implemented`. Created 11 Terraform files (main, locals, variables, resource-group, iot-hub, event-hubs, storage, cosmos-db, stream-analytics, functions, key-vault, monitoring, rbac, outputs + tfvars example), Bicep main.bicep + parameters, README.md, catalog entry, and root README row.
 - 2026-04-28 14:56 EDT - Implementation update: CI/CD pipeline with Azure DevOps (`devops`) - created comprehensive Terraform (13 files) and Bicep implementations, added pipeline examples, validated successfully.
 - 2026-04-28 12:12 EDT - Completion update: Data lake with Azure Data Lake Storage marked as `implemented` in catalog and README, commit `6feffac` already pushed.
 - 2026-04-27 13:50 EDT - Governance update: `.copilot` now requires end-of-work completion steps for documentation, log updates, Git staging, commit, and push before work is considered finished.
