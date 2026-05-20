@@ -1,0 +1,47 @@
+# Copy this file to terraform.tfvars and fill in real values before running.
+# Never commit terraform.tfvars to source control.
+
+project_name = "myarc"
+environment  = "dev"
+location     = "eastus2"
+
+owner       = "platform-team"
+cost_center = "infra-001"
+
+tags = {
+  project = "hybrid-management"
+}
+
+# On-premises servers to onboard to Azure Arc
+arc_servers = [
+  {
+    name    = "srv-web-01"
+    os_type = "linux"
+  },
+  {
+    name    = "srv-app-01"
+    os_type = "windows"
+  }
+]
+
+# On-premises Kubernetes clusters to register with Azure Arc
+arc_kubernetes_clusters = [
+  {
+    name = "k8s-onprem-01"
+  }
+]
+
+# GitOps configuration (Flux v2)
+enable_gitops      = true
+gitops_repo_url    = "https://github.com/your-org/your-gitops-repo"
+gitops_repo_branch = "main"
+gitops_repo_path   = "./clusters"
+
+# Feature flags
+enable_container_insights = true
+enable_policy_initiative  = true
+enable_defender           = false
+enable_update_management  = true
+
+log_retention_days = 90
+key_vault_sku      = "standard"

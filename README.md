@@ -59,7 +59,7 @@ Catalog entries should use one of these statuses:
 ## Current Index
 
 | Title | Category | Status | Path | Source |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Event Hubs and Azure Functions - Performance and Scale | integration | ✅ implemented | `integration/event-hubs-functions-performance/` | Source link pending confirmation |
 | Basic Web Application on Azure | web | ✅ implemented | `web/basic-web-application/` | [Basic web application](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/basic-web-app) |
 | Serverless API with Azure Functions and API Management | integration | ✅ implemented | `integration/serverless-api/` | [Serverless web application](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/serverless/web-app) |
@@ -77,6 +77,7 @@ Catalog entries should use one of these statuses:
 | API Gateway with Azure Application Gateway | integration | ✅ implemented | `integration/api-gateway-application-gateway/` | [API Gateway for Microservices](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway) |
 | IoT Solution with IoT Hub | industry | ✅ implemented | `industry/iot-hub-architecture/` | [Azure IoT reference architecture](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/iot) |
 | MLOps v2 on Azure | ai-ml | ✅ implemented | `ai-ml/mlops-v2/` | [Machine learning operations (MLOps) v2](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2) |
+| SAP on Azure | industry | ✅ implemented | `industry/sap-on-azure/` | [SAP on Azure Architecture Guide](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/sap/sap-overview) |
 
 ## Per-Solution Documentation Standard
 
