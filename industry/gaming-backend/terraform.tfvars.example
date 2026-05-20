@@ -1,0 +1,82 @@
+# Gaming Backend Services — example variable values
+# Copy to terraform.tfvars and adjust before deploying.
+# Never commit terraform.tfvars if it contains real secrets or subscription IDs.
+
+project_name = "gamebackend"
+environment  = "dev"
+location     = "eastus2"
+owner        = "platform-team@example.com"
+cost_center  = "CC-8800"
+
+tags = {
+  application = "gaming-backend"
+}
+
+# ---------------------------------------------------------------------------
+# Networking
+# ---------------------------------------------------------------------------
+
+vnet_address_space  = "10.20.0.0/16"
+aks_subnet_prefix   = "10.20.1.0/24"
+data_subnet_prefix  = "10.20.2.0/24"
+apim_subnet_prefix  = "10.20.3.0/24"
+
+# ---------------------------------------------------------------------------
+# AKS game server cluster
+# ---------------------------------------------------------------------------
+
+kubernetes_version = "1.29"
+system_vm_size     = "Standard_D2ds_v5"
+game_vm_size       = "Standard_F8s_v2"
+game_node_min_count = 2
+game_node_max_count = 20
+
+# ---------------------------------------------------------------------------
+# Cosmos DB
+# ---------------------------------------------------------------------------
+
+cosmos_consistency_level = "Session"
+
+# Add secondary regions for production:
+# cosmos_additional_regions = ["westus2", "northeurope"]
+cosmos_additional_regions = []
+
+# ---------------------------------------------------------------------------
+# Redis Cache
+# ---------------------------------------------------------------------------
+
+redis_sku_name = "Standard"
+redis_family   = "C"
+redis_capacity = 1
+
+# ---------------------------------------------------------------------------
+# Event Hubs
+# ---------------------------------------------------------------------------
+
+eventhub_sku              = "Standard"
+eventhub_capacity         = 2
+eventhub_partition_count  = 8
+eventhub_message_retention = 3
+
+# ---------------------------------------------------------------------------
+# Optional features (all disabled by default for dev cost savings)
+# ---------------------------------------------------------------------------
+
+enable_web_pubsub    = false
+web_pubsub_sku       = "Standard_S1"
+web_pubsub_capacity  = 1
+
+enable_api_management  = false
+apim_sku_name          = "Developer_1"
+apim_publisher_email   = "admin@example.com"
+apim_publisher_name    = "Gaming Platform Team"
+
+enable_front_door = false
+
+# ---------------------------------------------------------------------------
+# Storage & observability
+# ---------------------------------------------------------------------------
+
+storage_replication_type = "LRS"
+log_retention_days       = 30
+key_vault_sku            = "standard"

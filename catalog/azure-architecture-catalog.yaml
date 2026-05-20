@@ -661,4 +661,131 @@ entries:
       - System-assigned managed identity for Function App with least-privilege RBAC
       - Four metric alerts covering device connectivity, ASA health, and Event Hubs throttling
 
+
+  - id: industry-sap-on-azure
+    title: SAP on Azure
+    category: industry
+    status: implemented
+    source_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/sap/sap-overview
+    path: industry/sap-on-azure/
+    implementation:
+      has_terraform: true
+      has_bicep: true
+      has_architecture_doc: true
+      has_examples: false
+      readme_path: industry/sap-on-azure/README.md
+      terraform_path: industry/sap-on-azure/
+      bicep_path: industry/sap-on-azure/bicep/
+    tags:
+      - sap
+      - sap-hana
+      - sap-ascs
+      - high-availability
+      - proximity-placement-group
+      - internal-load-balancer
+      - azure-netapp-files
+      - pacemaker
+      - key-vault
+      - log-analytics
+      - terraform
+      - bicep
+    notes:
+      - Full Terraform and Bicep implementations
+      - ASCS/ERS HA pair with Standard ILB and floating IP for Pacemaker compatibility
+      - HANA HA pair with Standard ILB and floating IP; HSR probe port 62503
+      - Proximity Placement Group shared across all three tiers
+      - 5-subnet design: app, db, mgmt, anf (delegated), bastion
+      - HANA disk layout with 4 separate managed disks per VM (data/log/shared/backup)
+      - Conditional Azure NetApp Files with SAPMNT and HANA NFS volumes
+      - Conditional Azure Bastion for secure VM access
+      - SUSE SLES for SAP 15 SP5 default OS image
+
+  - id: hybrid-azure-arc-hybrid-management
+    title: Azure Arc Hybrid Management
+    category: hybrid
+    status: implemented
+    path: industry/azure-arc/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/hybrid/arc-hybrid-kubernetes
+      article_title: Azure Arc-enabled Kubernetes with GitOps
+      note: Hybrid management of on-premises servers and Kubernetes clusters via Azure Arc
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: false
+      readme_path: industry/azure-arc/README.md
+      architecture_path: industry/azure-arc/ARCHITECTURE.md
+      terraform_path: industry/azure-arc/
+      bicep_path: industry/azure-arc/bicep/
+    tags:
+      - azure-arc
+      - hybrid
+      - arc-enabled-servers
+      - arc-enabled-kubernetes
+      - gitops
+      - flux-v2
+      - azure-policy
+      - update-management
+      - automation-account
+      - log-analytics
+      - key-vault
+      - managed-identity
+      - terraform
+      - bicep
+    notes:
+      - Full Terraform and Bicep implementations
+      - Arc-enabled servers with MMA and Dependency Agent extensions
+      - Arc-enabled Kubernetes with Container Insights and Flux v2 GitOps
+      - Built-in Azure Policy initiative for Arc machine configuration
+      - Automation Account for update management and patch orchestration
+      - User-assigned managed identity for Arc onboarding
+      - linux_onboarding_command output for automated server registration
+
+  - id: industry-gaming-backend-services
+    title: Gaming Backend Services
+    category: industry
+    status: implemented
+    path: industry/gaming-backend/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/gaming/azure/reference-architectures/multiplayer
+      article_title: Azure multiplayer game backend reference architecture
+      note: Cloud-native gaming backend with AKS, Cosmos DB, Redis, Event Hubs, and optional CDN/APIM/PubSub
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: false
+      readme_path: industry/gaming-backend/README.md
+      architecture_path: industry/gaming-backend/ARCHITECTURE.md
+      terraform_path: industry/gaming-backend/
+      bicep_path: industry/gaming-backend/bicep/
+    tags:
+      - gaming
+      - aks
+      - kubernetes
+      - cosmos-db
+      - redis
+      - event-hubs
+      - web-pubsub
+      - api-management
+      - front-door
+      - cdn
+      - key-vault
+      - log-analytics
+      - application-insights
+      - managed-identity
+      - terraform
+      - bicep
+    notes:
+      - Full Terraform and Bicep implementations
+      - AKS with dedicated game server node pool (F8s_v2) with taints and autoscaler
+      - Cosmos DB with 4 containers optimized for gaming workloads
+      - Redis Cache with allkeys-lru eviction for session state
+      - Event Hubs namespace with telemetry, matchmaking, and audit hubs
+      - Optional Azure Web PubSub for real-time game event broadcasting
+      - Optional API Management with rate limiting and CORS policies
+      - Optional Azure Front Door for global game asset CDN delivery
+      - Pre-wired metric alerts for Cosmos RU and Redis memory
+
 # Made with Bob

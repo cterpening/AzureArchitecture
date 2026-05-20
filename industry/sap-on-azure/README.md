@@ -1,0 +1,148 @@
+# SAP on Azure
+
+**Category:** Industry  
+**Status:** Implemented  
+**Source:** [SAP on Azure Architecture Guide](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/sap/sap-overview)
+
+## Summary
+
+A production-ready SAP on Azure reference architecture deploying SAP ASCS/ERS (Central Services), SAP Application Servers, and SAP HANA database across a 5-subnet virtual network with optional High Availability using Pacemaker-compatible internal load balancers and Azure NetApp Files for shared volumes.
+
+## Architecture Overview
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                   Virtual Network (10.1.0.0/16)         │
+│                                                         │
+│  ┌──────────────────────┐  ┌──────────────────────┐    │
+│  │  snet-app (10.1.0/24)│  │  snet-db (10.1.1/24) │    │
+│  │                      │  │                      │    │
+│  │  ASCS VM 0  ─┐       │  │  HANA VM 0  ─┐       │    │
+│  │  ASCS VM 1  ─┤ ILB   │  │  HANA VM 1  ─┤ ILB   │    │
+│  │  APP VM 0    │(ASCS) │  │              │(HANA) │    │
+│  │  APP VM 1    │       │  │              │       │    │
+│  │  APP VM N   ─┘       │  │             ─┘       │    │
+│  └──────────────────────┘  └──────────────────────┘    │
+│                                                         │
+│  ┌─────────────┐  ┌──────────────┐  ┌───────────────┐  │
+│  │ snet-mgmt   │  │  snet-anf    │  │AzureBastionSub│  │
+│  │(10.1.2/24)  │  │(10.1.3/24)   │  │(10.1.4/27)    │  │
+│  │             │  │  ANF Volumes │  │  Bastion Host │  │
+│  └─────────────┘  └──────────────┘  └───────────────┘  │
+└─────────────────────────────────────────────────────────┘
+         │                   │
+    Key Vault           Log Analytics
+```
+
+## Key Design Decisions
+
+- **Proximity Placement Groups**: All three tiers (ASCS, App, HANA) share a single PPG to minimize inter-tier latency.
+- **HA Load Balancers**: Standard ILBs with `enable_floating_ip = true` required for Pacemaker/corosync cluster VIPs.
+- **SAP Probe Ports**: ASCS probe port = `62100 + instance_number`; HANA probe = `62503` (HSR convention).
+- **HANA Disk Layout**: 4 separate managed disks per VM (data/log/shared/backup) for performance isolation.
+- **ANF for shared volumes**: Conditional Azure NetApp Files deployment for `/sapmnt`, `/hana/data`, `/hana/log`, `/hana/shared` (recommended for HA).
+- **SUSE SLES for SAP 15 SP5**: Default OS image; certified for SAP workloads on Azure.
+
+## Deployed Resources
+
+| Resource | Count | Notes |
+|---|---|---|
+| Resource Group | 1 | |
+| Virtual Network | 1 | 5 subnets |
+| NSGs | 3 | app, db, mgmt |
+| Proximity Placement Group | 1 | Shared by all tiers |
+| ASCS/ERS VMs | 1–2 | 2 when `enable_ha = true` |
+| App Server VMs | 1–20 | Configurable via `app_server_count` |
+| HANA VMs | 1–2 | 2 when `enable_ha = true` |
+| Internal Load Balancers | 0–2 | ASCS + HANA ILBs (HA only) |
+| Availability Sets | 3 | ASCS, App, HANA |
+| HANA Managed Disks | 4 per VM | data/log/shared/backup |
+| ANF Account + Pool + Volumes | conditional | 4 volumes when `enable_anf = true` |
+| Azure Bastion | conditional | When `enable_bastion = true` |
+| Key Vault | 1 | RBAC-enabled, purge-protected |
+| Log Analytics Workspace | 1 | Always deployed |
+
+## Prerequisites
+
+- Azure subscription with sufficient quota for M-series or E-series VMs in the target region
+- For production HANA: M-series VMs require quota approval; use `Standard_E16s_v5` for dev/test
+- SSH key pair for VM access
+- If using ANF: Azure NetApp Files resource provider must be registered
+
+## Usage
+
+```bash
+# 1. Copy and fill in the example vars
+cp terraform.tfvars.example terraform.tfvars
+# Edit terraform.tfvars with your SAP SID, SSH key, etc.
+
+# 2. Initialize
+terraform init
+
+# 3. Review
+terraform plan
+
+# 4. Apply
+terraform apply
+```
+
+### Bicep deployment
+
+```bash
+az deployment sub create \
+  --location eastus2 \
+  --template-file bicep/main.bicep \
+  --parameters projectName=sap-demo environment=dev sapSid=HN1 \
+               adminSshPublicKey="$(cat ~/.ssh/id_rsa.pub)"
+```
+
+## Customization
+
+| Variable | Default | Notes |
+|---|---|---|
+| `enable_ha` | `true` | Set `false` for single-node dev deployments |
+| `hana_vm_size` | `Standard_E16s_v5` | Use `Standard_M32s` or larger for production |
+| `app_server_count` | `2` | Scale out horizontally |
+| `enable_anf` | `false` | Enable for production HA NFS shares |
+| `enable_bastion` | `false` | Enable for secure jump access |
+
+## Operational Considerations
+
+- **Pacemaker/STONITH**: The ILB with floating IP provides the VIP; Pacemaker cluster configuration and STONITH fencing are **not** automated by this Terraform and must be done post-deployment.
+- **SAP software installation**: This deploys infrastructure only; SAP software installation uses SAP's own installers (SWPM) or Azure Center for SAP Solutions (ACSS).
+- **HANA System Replication**: HANA HSR must be configured manually after VM deployment.
+- **Backup**: Consider Azure Backup for SAP HANA (Backint agent) in addition to the local backup disk.
+
+## Cost Considerations
+
+| Environment | Estimated Monthly (USD) |
+|---|---|
+| Dev (single-node, E16s_v5) | ~$800–$1,200 |
+| Staging (HA, E16s_v5) | ~$2,000–$3,000 |
+| Production (HA, M32s) | ~$8,000–$15,000+ |
+
+*M-series pricing varies significantly by instance size; M32s is a minimum for small HANA deployments.*
+
+## Security Considerations
+
+- All VMs use SSH key authentication only (no passwords)
+- Key Vault uses RBAC authorization with deny-by-default network ACLs
+- NSGs enforce deny-all inbound with explicit allow rules only
+- Managed Identity on all VMs — no shared keys or connection strings
+- Bastion provides SSH access without exposing public IPs
+
+## Known Gaps
+
+- Pacemaker/Corosync cluster configuration is not automated
+- SAP software and HANA installation require SWPM or ACSS post-deployment
+- Azure Monitor for SAP Solutions (AMS) integration not included
+- Private DNS zones not configured (add for production)
+- Azure Defender for Servers not enabled (add for production)
+
+## Next Steps
+
+- Enable Azure Center for SAP Solutions (ACSS) for integrated SAP lifecycle management
+- Configure Pacemaker HA cluster using Azure Fence Agent
+- Set up HANA System Replication (HSR) between the two HANA nodes
+- Integrate Azure Monitor for SAP Solutions for SAP-aware monitoring
+- Add private DNS zones for SAP hostname resolution
