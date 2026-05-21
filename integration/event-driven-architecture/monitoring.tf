@@ -37,7 +37,7 @@ resource "azurerm_monitor_diagnostic_setting" "service_bus" {
 # Diagnostic Settings - Function App
 resource "azurerm_monitor_diagnostic_setting" "function_app" {
   name                       = "diag-func-${var.project_name}-${var.environment}"
-  target_resource_id         = azurerm_linux_function_app.main.id
+  target_resource_id         = azurerm_linux_function_app.eventgrid_processor.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
 
   enabled_log {

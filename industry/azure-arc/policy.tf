@@ -56,8 +56,8 @@ resource "azurerm_policy_definition" "require_mma" {
           equals = "Microsoft.HybridCompute/machines"
         },
         {
-          field    = "Microsoft.HybridCompute/machines/extensions[*].type"
-          notIn    = ["MicrosoftMonitoringAgent", "OmsAgentForLinux"]
+          field = "Microsoft.HybridCompute/machines/extensions[*].type"
+          notIn = ["MicrosoftMonitoringAgent", "OmsAgentForLinux"]
         }
       ]
     }

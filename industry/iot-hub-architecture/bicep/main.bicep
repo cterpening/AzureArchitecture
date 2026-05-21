@@ -60,7 +60,7 @@ param tags object = {}
 // Variables
 // ---------------------------------------------------------------------------
 
-var suffix = uniqueString(rg.id)
+var suffix = uniqueString(subscription().subscriptionId, projectName, environment)
 var commonTags = union({
   Environment: environment
   Workload: projectName

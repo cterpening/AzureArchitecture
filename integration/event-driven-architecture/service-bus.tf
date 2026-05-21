@@ -7,12 +7,12 @@ resource "azurerm_servicebus_namespace" "main" {
   name                = "sb-${var.project_name}-${var.environment}-${local.resource_suffix}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
-  sku                 = var.servicebus_sku
-  
+  sku                 = var.service_bus_sku
+
   identity {
     type = "SystemAssigned"
   }
-  
+
   tags = local.common_tags
 }
 
@@ -20,9 +20,9 @@ resource "azurerm_servicebus_namespace" "main" {
 resource "azurerm_servicebus_topic" "events" {
   name         = "events"
   namespace_id = azurerm_servicebus_namespace.main.id
-  
-  enable_partitioning = true
-  max_size_in_megabytes = var.servicebus_sku == "Premium" ? 81920 : 5120
+
+  enable_partitioning   = true
+  max_size_in_megabytes = var.service_bus_sku == "Premium" ? 81920 : 5120
 }
 
 # Service Bus Subscription - Processor
@@ -36,9 +36,9 @@ resource "azurerm_servicebus_subscription" "processor" {
 resource "azurerm_servicebus_topic" "commands" {
   name         = "commands"
   namespace_id = azurerm_servicebus_namespace.main.id
-  
-  enable_partitioning = true
-  max_size_in_megabytes = var.servicebus_sku == "Premium" ? 81920 : 5120
+
+  enable_partitioning   = true
+  max_size_in_megabytes = var.service_bus_sku == "Premium" ? 81920 : 5120
 }
 
 # Service Bus Subscription - Command Handler

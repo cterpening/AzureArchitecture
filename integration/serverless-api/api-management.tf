@@ -27,14 +27,14 @@ resource "azurerm_api_management_logger" "main" {
 
 # API Management API
 resource "azurerm_api_management_api" "main" {
-  name                = "functions-api"
-  resource_group_name = azurerm_resource_group.main.name
-  api_management_name = azurerm_api_management.main.name
-  revision            = "1"
-  display_name        = "Functions API"
-  path                = "api"
-  protocols           = ["https"]
-  service_url         = "https://${azurerm_linux_function_app.main.default_hostname}/api"
+  name                  = "functions-api"
+  resource_group_name   = azurerm_resource_group.main.name
+  api_management_name   = azurerm_api_management.main.name
+  revision              = "1"
+  display_name          = "Functions API"
+  path                  = "api"
+  protocols             = ["https"]
+  service_url           = "https://${azurerm_linux_function_app.main.default_hostname}/api"
   subscription_required = var.apim_subscription_required
 }
 

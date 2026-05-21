@@ -1,19 +1,19 @@
 # Key Vault
 resource "azurerm_key_vault" "main" {
-  name                        = local.key_vault_name
-  location                    = azurerm_resource_group.main.location
-  resource_group_name         = azurerm_resource_group.main.name
-  tenant_id                   = data.azurerm_client_config.current.tenant_id
-  sku_name                    = "standard"
-  soft_delete_retention_days  = 90
-  purge_protection_enabled    = true
-  enabled_for_disk_encryption = false
-  enabled_for_deployment      = true
+  name                            = local.key_vault_name
+  location                        = azurerm_resource_group.main.location
+  resource_group_name             = azurerm_resource_group.main.name
+  tenant_id                       = data.azurerm_client_config.current.tenant_id
+  sku_name                        = "standard"
+  soft_delete_retention_days      = 90
+  purge_protection_enabled        = true
+  enabled_for_disk_encryption     = false
+  enabled_for_deployment          = true
   enabled_for_template_deployment = true
 
-  network_rules {
+  network_acls {
     default_action = "Deny"
-    bypass         = ["AzureServices"]
+    bypass         = "AzureServices"
   }
 
   tags = local.common_tags

@@ -16,7 +16,7 @@ resource "azurerm_arc_kubernetes_cluster" "clusters" {
   name                         = each.value.name
   resource_group_name          = azurerm_resource_group.main.name
   location                     = coalesce(each.value.location, var.location)
-  agent_public_key_certificate = "" # set by az connectedk8s connect; managed outside Terraform
+  agent_public_key_certificate = "Cg==" # placeholder; actual cert is set by az connectedk8s connect and ignored via lifecycle
 
   identity {
     type = "SystemAssigned"
@@ -40,6 +40,10 @@ resource "azurerm_arc_kubernetes_cluster_extension" "container_insights" {
   name           = "azuremonitor-containers"
   cluster_id     = azurerm_arc_kubernetes_cluster.clusters[each.key].id
   extension_type = "Microsoft.AzureMonitor.Containers"
+
+  identity {
+    type = "SystemAssigned"
+  }
 
   configuration_settings = {
     "logAnalyticsWorkspaceResourceID" = azurerm_log_analytics_workspace.main.id

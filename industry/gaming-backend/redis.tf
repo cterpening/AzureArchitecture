@@ -11,11 +11,11 @@ resource "azurerm_redis_cache" "main" {
   public_network_access_enabled = true
 
   redis_configuration {
-    enable_authentication         = true
-    maxmemory_reserved            = 50
-    maxmemory_delta               = 50
-    maxmemory_policy              = "allkeys-lru"
-    notify_keyspace_events        = ""
+    enable_authentication  = true
+    maxmemory_reserved     = 50
+    maxmemory_delta        = 50
+    maxmemory_policy       = "allkeys-lru"
+    notify_keyspace_events = ""
   }
 
   patch_schedule {

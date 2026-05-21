@@ -350,11 +350,14 @@ resource stagingSlots 'Microsoft.Web/sites/slots@2023-01-01' = [for (region, i) 
 
 output trafficManagerFqdn string = trafficManager.properties.dnsConfig.fqdn
 output regionalWebApps object = {
-  for (region, i) in regions: region.role: webApps[i].name
+  '${regions[0].role}': webApps[0].name
+  '${regions[1].role}': webApps[1].name
 }
 output regionalWebAppUrls object = {
-  for (region, i) in regions: region.role: 'https://${webApps[i].properties.defaultHostName}'
+  '${regions[0].role}': 'https://${webApps[0].properties.defaultHostName}'
+  '${regions[1].role}': 'https://${webApps[1].properties.defaultHostName}'
 }
 output regionalSqlServers object = {
-  for (region, i) in regions: region.role: sqlServers[i].properties.fullyQualifiedDomainName
+  '${regions[0].role}': sqlServers[0].properties.fullyQualifiedDomainName
+  '${regions[1].role}': sqlServers[1].properties.fullyQualifiedDomainName
 }

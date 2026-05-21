@@ -36,11 +36,11 @@ resource "azurerm_application_gateway" "main" {
   }
 
   backend_http_settings {
-    name                  = "apim-backend-settings"
-    cookie_based_affinity = "Disabled"
-    port                  = 443
-    protocol              = "Https"
-    request_timeout       = 30
+    name                                = "apim-backend-settings"
+    cookie_based_affinity               = "Disabled"
+    port                                = 443
+    protocol                            = "Https"
+    request_timeout                     = 30
     pick_host_name_from_backend_address = true
   }
 
@@ -65,11 +65,11 @@ resource "azurerm_application_gateway" "main" {
   }
 
   waf_configuration {
-    enabled          = true
-    firewall_mode    = var.waf_mode
-    rule_set_type    = "OWASP"
-    rule_set_version = "3.2"
-    file_upload_limit_mb = 100
+    enabled                  = true
+    firewall_mode            = var.waf_mode
+    rule_set_type            = "OWASP"
+    rule_set_version         = "3.2"
+    file_upload_limit_mb     = 100
     max_request_body_size_kb = 128
   }
 

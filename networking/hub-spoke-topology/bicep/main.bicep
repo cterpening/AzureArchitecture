@@ -264,9 +264,5 @@ output hubVnetId string = hubVnet.id
 output hubVnetNameOutput string = hubVnet.name
 output firewallId string = enableFirewall ? firewall.id : ''
 output firewallPrivateIp string = enableFirewall ? firewall.properties.ipConfigurations[0].properties.privateIPAddress : ''
-output spokeVnetIds object = {
-  for (spoke, i) in spokes: spoke.name: spokeVnets[i].id
-}
-output spokeSubnetIds object = {
-  for (spoke, i) in spokes: spoke.name: '${spokeVnets[i].id}/subnets/${spoke.subnetName}'
-}
+output spokeVnetIds array = [for spoke in spokes: { name: spoke.name, id: resourceId('Microsoft.Network/virtualNetworks', spoke.vnetName) }]
+output spokeSubnetIds array = [for spoke in spokes: { name: spoke.name, subnetId: '${resourceId('Microsoft.Network/virtualNetworks', spoke.vnetName)}/subnets/${spoke.subnetName}' }]

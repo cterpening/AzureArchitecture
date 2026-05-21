@@ -19,19 +19,16 @@ resource "azurerm_api_management" "main" {
   # VNet integration
   virtual_network_type = "Internal"
 
+  virtual_network_configuration {
+    subnet_id = azurerm_subnet.apim.id
+  }
+
   identity {
     type         = "UserAssigned"
     identity_ids = [azurerm_user_assigned_identity.apim.id]
   }
 
   tags = local.common_tags
-}
-
-# APIM VNet Association
-resource "azurerm_api_management_virtual_network_configuration" "main" {
-  api_management_id = azurerm_api_management.main.id
-  virtual_network_id = azurerm_virtual_network.main.id
-  subnet_id         = azurerm_subnet.apim.id
 }
 
 # APIM Product for Backend APIs
@@ -44,7 +41,7 @@ resource "azurerm_api_management_product" "backend_api" {
   approval_required     = false
   published             = true
 
-  depends_on = [azurerm_api_management_virtual_network_configuration.main]
+  depends_on = [azurerm_api_management.main]
 }
 
 # APIM Logger for Application Insights
@@ -54,14 +51,14 @@ resource "azurerm_api_management_logger" "appinsights" {
   resource_group_name = azurerm_resource_group.main.name
   resource_id         = azurerm_application_insights.main.id
 
-  depends_on = [azurerm_api_management_virtual_network_configuration.main]
+  depends_on = [azurerm_api_management.main]
 }
 
 # APIM Diagnostic Setting
 resource "azurerm_api_management_diagnostic" "main" {
-  identifier              = "applicationinsights"
-  resource_group_name     = azurerm_resource_group.main.name
-  api_management_name     = azurerm_api_management.main.name
+  identifier               = "applicationinsights"
+  resource_group_name      = azurerm_resource_group.main.name
+  api_management_name      = azurerm_api_management.main.name
   api_management_logger_id = azurerm_api_management_logger.appinsights.id
 
   sampling_percentage       = 100
@@ -86,5 +83,5 @@ resource "azurerm_api_management_diagnostic" "main" {
     body_bytes = 1024
   }
 
-  depends_on = [azurerm_api_management_virtual_network_configuration.main]
+  depends_on = [azurerm_api_management.main]
 }

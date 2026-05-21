@@ -33,8 +33,8 @@ resource "azurerm_linux_web_app" "regional" {
     "APPLICATIONINSIGHTS_CONNECTION_STRING"      = azurerm_application_insights.regional[each.key].connection_string
     "ApplicationInsightsAgent_EXTENSION_VERSION" = "~3"
     "ASPNETCORE_ENVIRONMENT"                     = var.environment
-    "REGION_ROLE"                               = each.key
-    "KEY_VAULT_URI"                             = azurerm_key_vault.regional[each.key].vault_uri
+    "REGION_ROLE"                                = each.key
+    "KEY_VAULT_URI"                              = azurerm_key_vault.regional[each.key].vault_uri
   }
 
   identity {
@@ -63,6 +63,6 @@ resource "azurerm_linux_web_app_slot" "staging" {
     "APPLICATIONINSIGHTS_CONNECTION_STRING"      = azurerm_application_insights.regional[each.key].connection_string
     "ApplicationInsightsAgent_EXTENSION_VERSION" = "~3"
     "ASPNETCORE_ENVIRONMENT"                     = "Staging"
-    "REGION_ROLE"                               = each.key
+    "REGION_ROLE"                                = each.key
   }
 }

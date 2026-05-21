@@ -41,7 +41,7 @@ output "arc_onboarding_identity_client_id" {
 
 output "arc_server_ids" {
   description = "Map of Arc-enabled server names to their Azure resource IDs"
-  value       = { for k, v in azurerm_arc_machine.servers : k => v.id }
+  value       = { for k, v in data.azurerm_arc_machine.servers : k => v.id }
 }
 
 output "arc_kubernetes_cluster_ids" {

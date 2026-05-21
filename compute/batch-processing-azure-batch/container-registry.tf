@@ -12,7 +12,7 @@ resource "azurerm_container_registry" "main" {
     for_each = var.enable_vnet_integration || length(var.allowed_ip_ranges) > 0 ? [1] : []
     content {
       default_action = var.enable_vnet_integration ? "Deny" : "Allow"
-      
+
       dynamic "virtual_network" {
         for_each = var.enable_vnet_integration ? [1] : []
         content {
@@ -20,7 +20,7 @@ resource "azurerm_container_registry" "main" {
           subnet_id = azurerm_subnet.batch[0].id
         }
       }
-      
+
       dynamic "ip_rule" {
         for_each = var.allowed_ip_ranges
         content {
