@@ -3,14 +3,14 @@
 # ---------------------------------------------------------------------------
 
 resource "azurerm_eventhub_namespace" "main" {
-  name                = "evhns-${var.project_name}-${var.environment}-${local.resource_suffix}"
-  location            = azurerm_resource_group.main.location
-  resource_group_name = azurerm_resource_group.main.name
-  sku                 = var.eventhub_sku
-  capacity            = var.eventhub_capacity
+  name                     = "evhns-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  location                 = azurerm_resource_group.main.location
+  resource_group_name      = azurerm_resource_group.main.name
+  sku                      = var.eventhub_sku
+  capacity                 = var.eventhub_capacity
   auto_inflate_enabled     = var.eventhub_sku == "Standard" ? true : false
   maximum_throughput_units = var.eventhub_sku == "Standard" ? 10 : null
-  tags                = local.common_tags
+  tags                     = local.common_tags
 }
 
 # Telemetry hub: receives device-to-cloud messages routed from IoT Hub

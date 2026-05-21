@@ -23,12 +23,12 @@ resource "azurerm_traffic_manager_profile" "main" {
 
 # Traffic Manager Endpoints
 resource "azurerm_traffic_manager_azure_endpoint" "regional" {
-  for_each           = local.regions
-  name               = "${each.key}-web-endpoint"
-  profile_id         = azurerm_traffic_manager_profile.main.id
-  target_resource_id = azurerm_linux_web_app.regional[each.key].id
-  priority           = each.value.priority
-  weight             = 100
-  enabled            = true
+  for_each             = local.regions
+  name                 = "${each.key}-web-endpoint"
+  profile_id           = azurerm_traffic_manager_profile.main.id
+  target_resource_id   = azurerm_linux_web_app.regional[each.key].id
+  priority             = each.value.priority
+  weight               = 100
+  enabled              = true
   always_serve_enabled = false
 }

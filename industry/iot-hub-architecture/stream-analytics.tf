@@ -79,9 +79,9 @@ resource "azurerm_stream_analytics_output_blob" "cold_storage" {
   time_format               = "HH"
 
   serialization {
-    type            = "Json"
-    encoding        = "UTF8"
-    format          = "LineSeparated"
+    type     = "Json"
+    encoding = "UTF8"
+    format   = "LineSeparated"
   }
 }
 
@@ -104,14 +104,12 @@ resource "azurerm_stream_analytics_output_eventhub" "alerts" {
 
 # Output: Cosmos DB device state container
 resource "azurerm_stream_analytics_output_cosmosdb" "device_state" {
-  name                      = "output-cosmos-state"
-  stream_analytics_job_name = azurerm_stream_analytics_job.main.name
-  resource_group_name       = azurerm_resource_group.main.name
-  cosmosdb_account_key      = azurerm_cosmosdb_account.main.primary_key
-  cosmosdb_account_id       = azurerm_cosmosdb_account.main.id
-  database                  = azurerm_cosmosdb_sql_database.iot.name
-  container_name            = azurerm_cosmosdb_sql_container.device_state.name
-  document_id               = "deviceId"
+  name                     = "output-cosmos-state"
+  stream_analytics_job_id  = azurerm_stream_analytics_job.main.id
+  cosmosdb_account_key     = azurerm_cosmosdb_account.main.primary_key
+  cosmosdb_sql_database_id = azurerm_cosmosdb_sql_database.iot.id
+  container_name           = azurerm_cosmosdb_sql_container.device_state.name
+  document_id              = "deviceId"
 }
 
 # Diagnostic settings — Stream Analytics

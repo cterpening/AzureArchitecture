@@ -39,7 +39,7 @@ resource "azurerm_batch_pool" "main" {
     content {
       command_line     = var.start_task_command
       wait_for_success = true
-      
+
       user_identity {
         auto_user {
           elevation_level = "Admin"

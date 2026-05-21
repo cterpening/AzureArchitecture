@@ -11,8 +11,8 @@ resource "azurerm_static_web_app" "main" {
 
 # Custom Domain (Optional)
 resource "azurerm_static_web_app_custom_domain" "main" {
-  count               = var.custom_domain != "" ? 1 : 0
-  static_web_app_id   = azurerm_static_web_app.main.id
-  domain_name         = var.custom_domain
-  validation_type     = "cname-delegation"
+  count             = var.custom_domain != "" ? 1 : 0
+  static_web_app_id = azurerm_static_web_app.main.id
+  domain_name       = var.custom_domain
+  validation_type   = "cname-delegation"
 }

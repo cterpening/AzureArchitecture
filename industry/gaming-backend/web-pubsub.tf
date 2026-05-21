@@ -21,7 +21,7 @@ resource "azurerm_web_pubsub" "main" {
 resource "azurerm_web_pubsub_hub" "game_events" {
   count = var.enable_web_pubsub ? 1 : 0
 
-  name          = "game-events"
+  name          = "gameevents"
   web_pubsub_id = azurerm_web_pubsub.main[0].id
 
   event_handler {

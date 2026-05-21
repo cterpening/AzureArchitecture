@@ -43,7 +43,7 @@
 
 <!-- Add project-specific rules below this line. -->
 
-- (Add your project-specific instructions here)
+- Before marking any pattern as `implemented` in `IMPLEMENTATION_LOG.md` or closing a related issue, run `/validate-pattern` to confirm `terraform fmt`, `terraform validate`, and `az bicep build` all pass and that no `.terraform/`, `*.tfstate`, or compiled `bicep/main.json` artifacts remain.
 
 # Azure Projects
 - Prefer Azure CLI commands with explicit scope and predictable output such as `--output table` or `--output json` over portal-only steps.

@@ -19,7 +19,7 @@ resource "azurerm_linux_web_app" "main" {
 
   site_config {
     always_on = var.app_service_always_on
-    
+
     application_stack {
       dotnet_version = var.dotnet_version
     }
@@ -50,7 +50,7 @@ resource "azurerm_linux_web_app_slot" "staging" {
 
   site_config {
     always_on = var.app_service_always_on
-    
+
     application_stack {
       dotnet_version = var.dotnet_version
     }

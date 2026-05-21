@@ -6,12 +6,12 @@ resource "azurerm_kubernetes_cluster" "main" {
   kubernetes_version  = var.aks_kubernetes_version
 
   default_node_pool {
-    name                = "system"
-    node_count          = 2
-    vm_size             = var.aks_system_vm_size
-    vnet_subnet_id      = azurerm_subnet.aks.id
-    os_disk_size_gb     = 128
-    type                = "VirtualMachineScaleSets"
+    name                         = "system"
+    node_count                   = 2
+    vm_size                      = var.aks_system_vm_size
+    vnet_subnet_id               = azurerm_subnet.aks.id
+    os_disk_size_gb              = 128
+    type                         = "VirtualMachineScaleSets"
     only_critical_addons_enabled = true
 
     upgrade_settings {

@@ -85,6 +85,7 @@ module keyVault 'modules/key-vault.bicep' = {
 
 module policy 'modules/policy.bicep' = {
   name: 'arc-policy'
+  scope: subscription()
   params: {
     namePrefix: namePrefix
     location: location

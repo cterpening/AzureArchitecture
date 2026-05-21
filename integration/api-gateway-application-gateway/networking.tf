@@ -23,9 +23,12 @@ resource "azurerm_subnet" "apim" {
   virtual_network_name = azurerm_virtual_network.main.name
   address_prefixes     = [var.apim_subnet_cidr]
 
-  service_delegation {
-    name = "Microsoft.ApiManagement/service"
-    actions = ["Microsoft.Network/virtualNetworks/subnets/action"]
+  delegation {
+    name = "apim-delegation"
+    service_delegation {
+      name    = "Microsoft.ApiManagement/service"
+      actions = ["Microsoft.Network/virtualNetworks/subnets/action"]
+    }
   }
 }
 

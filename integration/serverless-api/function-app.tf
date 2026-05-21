@@ -39,11 +39,11 @@ resource "azurerm_linux_function_app" "main" {
   }
 
   app_settings = {
-    "FUNCTIONS_WORKER_RUNTIME"       = "dotnet-isolated"
-    "WEBSITE_RUN_FROM_PACKAGE"       = "1"
-    "ASPNETCORE_ENVIRONMENT"         = var.environment
-    "CosmosDbEndpoint"               = var.enable_cosmos_db ? azurerm_cosmosdb_account.main[0].endpoint : ""
-    "CosmosDbDatabaseName"           = var.cosmos_database_name
-    "CosmosDbContainerName"          = var.cosmos_container_name
+    "FUNCTIONS_WORKER_RUNTIME" = "dotnet-isolated"
+    "WEBSITE_RUN_FROM_PACKAGE" = "1"
+    "ASPNETCORE_ENVIRONMENT"   = var.environment
+    "CosmosDbEndpoint"         = var.enable_cosmos_db ? azurerm_cosmosdb_account.main[0].endpoint : ""
+    "CosmosDbDatabaseName"     = var.cosmos_database_name
+    "CosmosDbContainerName"    = var.cosmos_container_name
   }
 }

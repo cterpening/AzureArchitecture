@@ -2,7 +2,7 @@ variable "project_name" {
   description = "Project name used for resource naming"
   type        = string
   default     = "eventdriven"
-  
+
   validation {
     condition     = length(var.project_name) <= 12 && can(regex("^[a-z0-9]+$", var.project_name))
     error_message = "Project name must be lowercase alphanumeric and max 12 characters."
@@ -13,7 +13,7 @@ variable "environment" {
   description = "Environment name (dev, staging, prod)"
   type        = string
   default     = "dev"
-  
+
   validation {
     condition     = contains(["dev", "staging", "prod"], var.environment)
     error_message = "Environment must be dev, staging, or prod."
@@ -43,7 +43,7 @@ variable "storage_replication_type" {
   description = "Storage account replication type"
   type        = string
   default     = "LRS"
-  
+
   validation {
     condition     = contains(["LRS", "GRS", "RAGRS", "ZRS", "GZRS", "RAGZRS"], var.storage_replication_type)
     error_message = "Storage replication type must be LRS, GRS, RAGRS, ZRS, GZRS, or RAGZRS."
@@ -61,7 +61,7 @@ variable "service_bus_sku" {
   description = "Service Bus namespace SKU (Basic, Standard, Premium)"
   type        = string
   default     = "Standard"
-  
+
   validation {
     condition     = contains(["Basic", "Standard", "Premium"], var.service_bus_sku)
     error_message = "Service Bus SKU must be Basic, Standard, or Premium."
@@ -72,7 +72,7 @@ variable "service_bus_capacity" {
   description = "Service Bus Premium capacity (1, 2, 4, 8, or 16 messaging units)"
   type        = number
   default     = 1
-  
+
   validation {
     condition     = contains([1, 2, 4, 8, 16], var.service_bus_capacity)
     error_message = "Service Bus capacity must be 1, 2, 4, 8, or 16."
@@ -84,7 +84,7 @@ variable "function_plan_sku" {
   description = "Function App service plan SKU (Y1 for Consumption, EP1/EP2/EP3 for Premium)"
   type        = string
   default     = "Y1"
-  
+
   validation {
     condition     = contains(["Y1", "EP1", "EP2", "EP3"], var.function_plan_sku)
     error_message = "Function plan SKU must be Y1 (Consumption) or EP1/EP2/EP3 (Premium)."
@@ -103,7 +103,7 @@ variable "log_retention_days" {
   description = "Log Analytics workspace retention in days"
   type        = number
   default     = 30
-  
+
   validation {
     condition     = var.log_retention_days >= 30 && var.log_retention_days <= 730
     error_message = "Log retention must be between 30 and 730 days."

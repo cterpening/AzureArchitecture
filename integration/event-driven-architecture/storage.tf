@@ -6,15 +6,15 @@ resource "azurerm_storage_account" "main" {
   account_tier             = "Standard"
   account_replication_type = var.storage_replication_type
   min_tls_version          = "TLS1_2"
-  
+
   blob_properties {
     versioning_enabled = true
-    
+
     delete_retention_policy {
       days = 7
     }
   }
-  
+
   tags = local.common_tags
 }
 

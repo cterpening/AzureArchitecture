@@ -22,8 +22,8 @@ resource "azurerm_application_insights" "main" {
 
 # Application Gateway Diagnostics
 resource "azurerm_monitor_diagnostic_setting" "app_gateway" {
-  name               = "${local.app_gateway_name}-diagnostics"
-  target_resource_id = azurerm_application_gateway.main.id
+  name                       = "${local.app_gateway_name}-diagnostics"
+  target_resource_id         = azurerm_application_gateway.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
 
   enabled_log {
@@ -45,8 +45,8 @@ resource "azurerm_monitor_diagnostic_setting" "app_gateway" {
 
 # API Management Diagnostics
 resource "azurerm_monitor_diagnostic_setting" "apim" {
-  name               = "${local.apim_name}-diagnostics"
-  target_resource_id = azurerm_api_management.main.id
+  name                       = "${local.apim_name}-diagnostics"
+  target_resource_id         = azurerm_api_management.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
 
   enabled_log {
@@ -60,8 +60,8 @@ resource "azurerm_monitor_diagnostic_setting" "apim" {
 
 # Key Vault Diagnostics
 resource "azurerm_monitor_diagnostic_setting" "key_vault" {
-  name               = "${local.key_vault_name}-diagnostics"
-  target_resource_id = azurerm_key_vault.main.id
+  name                       = "${local.key_vault_name}-diagnostics"
+  target_resource_id         = azurerm_key_vault.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
 
   enabled_log {

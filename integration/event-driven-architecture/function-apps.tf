@@ -8,8 +8,8 @@ resource "azurerm_service_plan" "main" {
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   os_type             = "Linux"
-  sku_name            = var.function_app_sku
-  
+  sku_name            = var.function_plan_sku
+
   tags = local.common_tags
 }
 
@@ -21,27 +21,27 @@ resource "azurerm_linux_function_app" "eventgrid_processor" {
   service_plan_id            = azurerm_service_plan.main.id
   storage_account_name       = azurerm_storage_account.main.name
   storage_account_access_key = azurerm_storage_account.main.primary_access_key
-  
+
   site_config {
     application_stack {
       dotnet_version              = "8.0"
       use_dotnet_isolated_runtime = true
     }
-    
+
     application_insights_connection_string = azurerm_application_insights.main.connection_string
     application_insights_key               = azurerm_application_insights.main.instrumentation_key
   }
-  
+
   app_settings = {
-    "FUNCTIONS_WORKER_RUNTIME"       = "dotnet-isolated"
-    "EventGridTopicEndpoint"         = azurerm_eventgrid_topic.main.endpoint
+    "FUNCTIONS_WORKER_RUNTIME"                      = "dotnet-isolated"
+    "EventGridTopicEndpoint"                        = azurerm_eventgrid_topic.main.endpoint
     "ServiceBusConnection__fullyQualifiedNamespace" = "${azurerm_servicebus_namespace.main.name}.servicebus.windows.net"
   }
-  
+
   identity {
     type = "SystemAssigned"
   }
-  
+
   tags = local.common_tags
 }
 
@@ -53,25 +53,25 @@ resource "azurerm_linux_function_app" "servicebus_processor" {
   service_plan_id            = azurerm_service_plan.main.id
   storage_account_name       = azurerm_storage_account.main.name
   storage_account_access_key = azurerm_storage_account.main.primary_access_key
-  
+
   site_config {
     application_stack {
       dotnet_version              = "8.0"
       use_dotnet_isolated_runtime = true
     }
-    
+
     application_insights_connection_string = azurerm_application_insights.main.connection_string
     application_insights_key               = azurerm_application_insights.main.instrumentation_key
   }
-  
+
   app_settings = {
-    "FUNCTIONS_WORKER_RUNTIME"       = "dotnet-isolated"
+    "FUNCTIONS_WORKER_RUNTIME"                      = "dotnet-isolated"
     "ServiceBusConnection__fullyQualifiedNamespace" = "${azurerm_servicebus_namespace.main.name}.servicebus.windows.net"
   }
-  
+
   identity {
     type = "SystemAssigned"
   }
-  
+
   tags = local.common_tags
 }

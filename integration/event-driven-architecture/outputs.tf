@@ -47,11 +47,6 @@ output "service_bus_connection_string" {
   sensitive   = true
 }
 
-output "service_bus_orders_topic_name" {
-  description = "Name of the orders Service Bus topic"
-  value       = azurerm_servicebus_topic.orders.name
-}
-
 output "service_bus_events_topic_name" {
   description = "Name of the events Service Bus topic"
   value       = azurerm_servicebus_topic.events.name
@@ -183,7 +178,7 @@ output "logic_app_principal_id" {
 # Deployment Information
 output "deployment_instructions" {
   description = "Next steps for deployment"
-  value = <<-EOT
+  value       = <<-EOT
     Event-Driven Architecture deployed successfully!
     
     Next Steps:

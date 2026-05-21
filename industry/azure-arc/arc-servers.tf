@@ -29,28 +29,15 @@ resource "azurerm_role_assignment" "arc_law_contributor" {
 # onboarding script:
 #
 #   terraform import \
-#     'azurerm_arc_machine.servers["<name>"]' \
+#     'data.azurerm_arc_machine.servers["<name>"]' \
 #     /subscriptions/<sub>/resourceGroups/<rg>/providers/Microsoft.HybridCompute/machines/<name>
 # ---------------------------------------------------------------------------
 
-resource "azurerm_arc_machine" "servers" {
+data "azurerm_arc_machine" "servers" {
   for_each = local.arc_server_map
 
   name                = each.value.name
   resource_group_name = azurerm_resource_group.main.name
-  location            = coalesce(each.value.location, var.location)
-  kind                = "HCI"
-
-  identity {
-    type = "SystemAssigned"
-  }
-
-  tags = local.tags
-
-  lifecycle {
-    # agent_public_key_certificate is set by the Connected Machine agent on first registration
-    ignore_changes = [tags["azcmagent_version"]]
-  }
 }
 
 # ---------------------------------------------------------------------------
@@ -61,7 +48,7 @@ resource "azurerm_arc_machine_extension" "mma" {
   for_each = local.arc_server_map
 
   name           = "MicrosoftMonitoringAgent"
-  arc_machine_id = azurerm_arc_machine.servers[each.key].id
+  arc_machine_id = data.azurerm_arc_machine.servers[each.key].id
   location       = coalesce(each.value.location, var.location)
   publisher      = "Microsoft.EnterpriseCloud.Monitoring"
   type           = each.value.os_type == "windows" ? "MicrosoftMonitoringAgent" : "OmsAgentForLinux"
@@ -76,7 +63,7 @@ resource "azurerm_arc_machine_extension" "mma" {
 
   tags = local.tags
 
-  depends_on = [azurerm_arc_machine.servers]
+  depends_on = [data.azurerm_arc_machine.servers]
 }
 
 # ---------------------------------------------------------------------------
@@ -87,7 +74,7 @@ resource "azurerm_arc_machine_extension" "dependency_agent" {
   for_each = local.arc_server_map
 
   name           = "DependencyAgentLinux"
-  arc_machine_id = azurerm_arc_machine.servers[each.key].id
+  arc_machine_id = data.azurerm_arc_machine.servers[each.key].id
   location       = coalesce(each.value.location, var.location)
   publisher      = "Microsoft.Azure.Monitoring.DependencyAgent"
   type           = each.value.os_type == "windows" ? "DependencyAgentWindows" : "DependencyAgentLinux"

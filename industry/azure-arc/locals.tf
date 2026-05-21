@@ -4,13 +4,13 @@ locals {
   name_prefix = "${var.project_name}-${var.environment}"
 
   default_tags = {
-    environment      = var.environment
-    application      = var.project_name
-    workload         = "azure-arc-hybrid"
-    managed_by       = "terraform"
-    owner            = var.owner
-    cost_center      = var.cost_center
-    data_class       = "internal"
+    environment = var.environment
+    application = var.project_name
+    workload    = "azure-arc-hybrid"
+    managed_by  = "terraform"
+    owner       = var.owner
+    cost_center = var.cost_center
+    data_class  = "internal"
   }
 
   tags = merge(local.default_tags, var.tags)
@@ -21,8 +21,8 @@ locals {
   automation_account_name = "aa-${local.name_prefix}"
   uami_onboarding_name    = "uami-arc-${local.name_prefix}"
 
-  arc_server_map    = { for s in var.arc_servers : s.name => s }
-  arc_k8s_map       = { for c in var.arc_kubernetes_clusters : c.name => c }
+  arc_server_map = { for s in var.arc_servers : s.name => s }
+  arc_k8s_map    = { for c in var.arc_kubernetes_clusters : c.name => c }
 
   # Arc onboarding command template (populated via outputs)
   arc_linux_onboard_cmd = join(" ", [

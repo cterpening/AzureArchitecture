@@ -50,7 +50,7 @@ output "key_vault_uri" {
 
 output "storage_account_name" {
   description = "Name of the Storage Account"
-  value       = azurerm_storage_account.functions.name
+  value       = azurerm_storage_account.main.name
 }
 
 output "application_insights_name" {

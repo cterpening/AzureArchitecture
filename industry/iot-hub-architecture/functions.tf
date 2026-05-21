@@ -26,21 +26,21 @@ resource "azurerm_linux_function_app" "main" {
 
   app_settings = {
     # Event Hubs trigger — telemetry consumer group
-    "EventHubConnectionString"        = azurerm_eventhub_namespace.main.default_primary_connection_string
-    "TelemetryEventHubName"           = azurerm_eventhub.telemetry.name
-    "TelemetryConsumerGroup"          = azurerm_eventhub_consumer_group.functions.name
-    "AlertsEventHubName"              = azurerm_eventhub.alerts.name
+    "EventHubConnectionString" = azurerm_eventhub_namespace.main.default_primary_connection_string
+    "TelemetryEventHubName"    = azurerm_eventhub.telemetry.name
+    "TelemetryConsumerGroup"   = azurerm_eventhub_consumer_group.functions.name
+    "AlertsEventHubName"       = azurerm_eventhub.alerts.name
 
     # Cosmos DB output binding
-    "CosmosDbConnectionString"        = azurerm_cosmosdb_account.main.primary_sql_connection_string
-    "CosmosDbDatabase"                = azurerm_cosmosdb_sql_database.iot.name
-    "CosmosDbEventsContainer"         = azurerm_cosmosdb_sql_container.device_events.name
+    "CosmosDbConnectionString" = azurerm_cosmosdb_account.main.primary_sql_connection_string
+    "CosmosDbDatabase"         = azurerm_cosmosdb_sql_database.iot.name
+    "CosmosDbEventsContainer"  = azurerm_cosmosdb_sql_container.device_events.name
 
     # IoT Hub service client (for cloud-to-device commands)
-    "IoTHubConnectionString"          = "HostName=${azurerm_iothub.main.hostname};SharedAccessKeyName=iothubowner;SharedAccessKey=${azurerm_iothub.main.shared_access_policy[0].primary_key}"
+    "IoTHubConnectionString" = "HostName=${azurerm_iothub.main.hostname};SharedAccessKeyName=iothubowner;SharedAccessKey=${azurerm_iothub.main.shared_access_policy[0].primary_key}"
 
     # Key Vault reference URI — secrets resolved at runtime
-    "KeyVaultUri"                     = azurerm_key_vault.main.vault_uri
+    "KeyVaultUri" = azurerm_key_vault.main.vault_uri
 
     # Application Insights
     "APPLICATIONINSIGHTS_CONNECTION_STRING" = azurerm_application_insights.main.connection_string
