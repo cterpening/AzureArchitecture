@@ -86,6 +86,7 @@ Catalog entries should use one of these statuses:
 | AKS Microservices with Istio Service Mesh | compute | ✅ implemented | `compute/aks-microservices-service-mesh/` | [Microservices on AKS](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-microservices/aks-microservices) |
 | AKS Secure Baseline for PCI-DSS | compute | ✅ implemented | `compute/aks-secure-baseline-pci/` | [AKS regulated cluster for PCI-DSS](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-pci/aks-pci-intro) |
 | AKS with Azure AI Foundry — GenAI Workloads on Kubernetes | ai-ml | ✅ implemented | `ai-ml/aks-azure-ai-foundry/` | [Azure OpenAI chat baseline landing zone](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-baseline-landing-zone) |
+| Azure AI Foundry Agent Service Baseline | ai-ml | ✅ implemented | `ai-ml/azure-ai-foundry-agent-baseline/` | [Azure AI Foundry Agent Service Baseline](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-baseline-landing-zone) |
 
 ## Per-Solution Documentation Standard
 

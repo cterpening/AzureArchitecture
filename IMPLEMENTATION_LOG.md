@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: None — all backlog items complete. Consider additional security patterns (e.g., Azure Policy Initiative, Private Endpoint Landing Zone) or CAF remediation work.
-- **Last Confirmed**: 2026-05-22
+- **Current Next Item**: #26 — Azure AI Foundry RAG with Azure AI Search (`ai-ml/azure-ai-foundry-rag/`)
+- **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #25: Azure AI Foundry Agent Service Baseline (`ai-ml/azure-ai-foundry-agent-baseline/`) — Terraform validated, Bicep built, README/ARCHITECTURE written, catalog+README updated, committed+pushed
 - [x] 2026-04-27 13:36 EDT - Start implementation: Data lake with Azure Data Lake Storage (`data`), set status to `in-progress`, create catalog entry and solution folder
 - [x] 2026-04-27 13:42 EDT - Add `data/data-lake-with-azure-data-lake-storage/README.md` with required source attribution and standard sections
 - [x] 2026-04-27 13:44 EDT - Add Terraform implementation files for data lake solution
