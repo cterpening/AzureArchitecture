@@ -88,6 +88,7 @@ Catalog entries should use one of these statuses:
 | AKS with Azure AI Foundry — GenAI Workloads on Kubernetes | ai-ml | ✅ implemented | `ai-ml/aks-azure-ai-foundry/` | [Azure OpenAI chat baseline landing zone](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-baseline-landing-zone) |
 | Azure AI Foundry Agent Service Baseline | ai-ml | ✅ implemented | `ai-ml/azure-ai-foundry-agent-baseline/` | [Azure AI Foundry Agent Service Baseline](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-baseline-landing-zone) |
 | Azure AI Foundry RAG with Azure AI Search | ai-ml | ✅ implemented | `ai-ml/azure-ai-foundry-rag/` | [RAG solution design guide](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/rag-solution-design-and-evaluation-guide) |
+| Private Endpoint Hub — Landing Zone Connectivity | networking | ✅ implemented | `networking/private-endpoint-hub/` | [Private Link and DNS integration at scale](https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network) |
 
 ## Per-Solution Documentation Standard
 

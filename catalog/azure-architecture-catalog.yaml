@@ -1057,4 +1057,47 @@ entries:
       - User-assigned managed identity with least-privilege RBAC
       - All 6 mandatory CAF tags
 
+  - id: networking-private-endpoint-hub
+    title: Private Endpoint Hub — Landing Zone Connectivity
+    category: networking
+    status: implemented
+    path: networking/private-endpoint-hub/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network
+      article_title: Private Link and DNS integration at scale
+      note: Centralised hub VNet with 12 private DNS zones, DNS Private Resolver, private endpoints for Storage/KV, spoke peering
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: false
+      readme_path: networking/private-endpoint-hub/README.md
+      architecture_path: networking/private-endpoint-hub/ARCHITECTURE.md
+      terraform_path: networking/private-endpoint-hub/
+      bicep_path: networking/private-endpoint-hub/bicep/
+      has_terraform: true
+      has_bicep: true
+    tags:
+      - private-endpoint
+      - private-dns
+      - private-link
+      - hub-spoke
+      - dns-private-resolver
+      - landing-zone
+      - networking
+      - key-vault
+      - storage
+      - managed-identity
+      - terraform
+      - bicep
+      - caf
+    notes:
+      - Full Terraform and Bicep implementations
+      - 12 pre-deployed private DNS zones covering major Azure PaaS services
+      - Azure DNS Private Resolver (inbound/outbound) for on-premises DNS forwarding
+      - Sample private endpoints for Storage (blob) and Key Vault
+      - Spoke VNet peering and DNS zone auto-linking
+      - NSG on PE subnet with diagnostic logs
+      - All 6 mandatory CAF tags
+
 # Made with Bob

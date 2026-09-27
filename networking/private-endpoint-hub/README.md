@@ -1,0 +1,158 @@
+# Private Endpoint Hub — Landing Zone Connectivity
+
+> **Source**: [Azure Architecture Center — Private Link and DNS integration at scale](https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network)
+> **Category**: Networking
+> **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
+
+## Overview
+
+This pattern deploys a **centralised Private Endpoint Hub** for enterprise landing zones. A dedicated hub VNet hosts all private DNS zones and a DNS Private Resolver, enabling spoke workloads to resolve Azure PaaS service FQDNs to private IP addresses — both from Azure and from on-premises via ExpressRoute/VPN.
+
+## Architecture
+
+```
+┌──────────────────────────────────────────────────────────────────────────┐
+│ Hub Resource Group: rg-<project>-<env>-<suffix>                          │
+│                                                                          │
+│  ┌────────────────────────────────────────────────────────────────────┐  │
+│  │  Hub VNet  10.0.0.0/16                                             │  │
+│  │                                                                    │  │
+│  │  ┌────────────────────────┐  ┌──────────────┐  ┌───────────────┐  │  │
+│  │  │  snet-privateendpoints │  │ snet-dns-in  │  │ snet-dns-out  │  │  │
+│  │  │  10.0.1.0/24           │  │ 10.0.2.0/28  │  │ 10.0.3.0/28  │  │  │
+│  │  └───────────┬────────────┘  └──────┬───────┘  └───────┬───────┘  │  │
+│  │              │                      │                  │           │  │
+│  │  ┌───────────▼──────────────────────▼──────────────────▼────────┐ │  │
+│  │  │              Private DNS Zones (12 zones)                    │ │  │
+│  │  │  • privatelink.blob.core.windows.net                         │ │  │
+│  │  │  • privatelink.vaultcore.azure.net                           │ │  │
+│  │  │  • privatelink.openai.azure.com                              │ │  │
+│  │  │  • privatelink.search.windows.net  ... (9 more)             │ │  │
+│  │  └──────────────────────────────────────────────────────────────┘ │  │
+│  │                                                                    │  │
+│  │  ┌─────────────────────────────────────────────────────────────┐  │  │
+│  │  │  DNS Private Resolver (optional)                            │  │  │
+│  │  │  Inbound IP: resolves Azure DNS from on-premises            │  │  │
+│  │  └─────────────────────────────────────────────────────────────┘  │  │
+│  └────────────────────────────────────────────────────────────────────┘  │
+│                                                                          │
+│  Sample private endpoints in hub subnet:                                 │
+│  • pe-st<name>-blob  →  Storage Account (private)                       │
+│  • pe-kv-<name>      →  Key Vault (private)                             │
+└──────────────────────────────────────────────────────────────────────────┘
+         │ VNet Peering                │ VNet Peering
+         ▼                             ▼
+  ┌─────────────┐               ┌─────────────┐
+  │  Spoke VNet │               │  Spoke VNet │
+  │  (workload) │               │  (workload) │
+  └─────────────┘               └─────────────┘
+```
+
+## Private DNS Zones Deployed
+
+| DNS Zone | Service |
+|----------|---------|
+| `privatelink.blob.core.windows.net` | Azure Blob Storage |
+| `privatelink.file.core.windows.net` | Azure File Storage |
+| `privatelink.queue.core.windows.net` | Azure Queue Storage |
+| `privatelink.table.core.windows.net` | Azure Table Storage |
+| `privatelink.vaultcore.azure.net` | Azure Key Vault |
+| `privatelink.servicebus.windows.net` | Azure Service Bus |
+| `privatelink.database.windows.net` | Azure SQL Database |
+| `privatelink.documents.azure.com` | Azure Cosmos DB |
+| `privatelink.search.windows.net` | Azure AI Search |
+| `privatelink.openai.azure.com` | Azure OpenAI |
+| `privatelink.azurewebsites.net` | Azure App Service |
+| `privatelink.azurecr.io` | Azure Container Registry |
+
+## Resources Deployed
+
+| Resource | Type | Purpose |
+|----------|------|---------|
+| Hub VNet | `azurerm_virtual_network` | Central connectivity hub |
+| PE Subnet | `azurerm_subnet` | Hosts all private endpoints |
+| DNS Inbound Subnet | `azurerm_subnet` | DNS resolver inbound (delegated) |
+| DNS Outbound Subnet | `azurerm_subnet` | DNS resolver outbound (delegated) |
+| Private DNS Zones (12) | `azurerm_private_dns_zone` | Per-service private DNS |
+| DNS Zone Hub Links | `azurerm_private_dns_zone_virtual_network_link` | Auto-resolve in hub |
+| DNS Private Resolver | `azurerm_private_dns_resolver` (optional) | On-prem DNS forwarding |
+| Storage Account | `azurerm_storage_account` | Hub artifacts (private) |
+| Storage Private Endpoint | `azurerm_private_endpoint` | Blob PE example |
+| Key Vault | `azurerm_key_vault` | Secrets (private) |
+| Key Vault Private Endpoint | `azurerm_private_endpoint` | Vault PE example |
+| NSG | `azurerm_network_security_group` | Defence-in-depth |
+| Log Analytics | `azurerm_log_analytics_workspace` | Centralized logs |
+| User Identity | `azurerm_user_assigned_identity` | Secretless auth |
+
+## CAF Compliance
+
+- **Naming**: `vnet-hub-`, `snet-`, `dnspr-`, `kv-`, `log-`, `id-`
+- **Tagging**: 6 mandatory tags — `Environment`, `Workload`, `ManagedBy`, `Owner`, `CostCenter`, `DataClassification`
+- **Network**: PE subnet with `PrivateEndpointNetworkPolicies = Disabled`
+- **Storage/KV**: Network deny-all, AzureServices bypass only
+- **DNS**: Centralised zones, spoke VNets linked automatically
+- **Monitoring**: NSG diagnostic settings → Log Analytics
+
+## Prerequisites
+
+- Azure subscription with VNet/PE quota in target region
+- `terraform` ≥ 1.0 or `az` CLI ≥ 2.50
+
+## Deployment — Terraform
+
+```bash
+cd networking/private-endpoint-hub
+
+cp terraform.tfvars.example terraform.tfvars
+# Edit as needed
+
+terraform init
+terraform plan -out=tfplan
+terraform apply tfplan
+```
+
+## Deployment — Bicep
+
+```bash
+az group create --name rg-pehub-dev --location eastus
+
+az deployment group create \
+  --resource-group rg-pehub-dev \
+  --template-file bicep/main.bicep \
+  --parameters bicep/parameters.example.json
+```
+
+## Adding a Spoke
+
+After deploying the hub, add spoke VNets to receive DNS resolution:
+
+```hcl
+# In spoke module or root config:
+module "spoke_dns_links" {
+  # Link spoke to hub's DNS zones via hub_vnet_ids output
+}
+
+# OR add spoke ID to terraform.tfvars:
+spoke_vnet_ids = [
+  "/subscriptions/.../virtualNetworks/vnet-spoke-workloada"
+]
+```
+
+## Configuration
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `hub_vnet_address_space` | `10.0.0.0/16` | Hub VNet CIDR |
+| `pe_subnet_prefix` | `10.0.1.0/24` | Private endpoints subnet |
+| `enable_dns_resolver` | `true` | Deploy DNS Private Resolver |
+| `spoke_vnet_ids` | `[]` | Spoke VNets to peer and link DNS |
+
+## References
+
+- [Private Link and DNS integration at scale](https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network)
+- [Azure Private Endpoint DNS configuration](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns)
+- [Azure DNS Private Resolver](https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview)
+- [Hub-spoke network topology](https://learn.microsoft.com/en-us/azure/architecture/networking/hub-spoke-vwan-architecture)
+
+---
+*Made with IBM Bob — Azure Architecture Accelerator*
