@@ -1430,4 +1430,35 @@ entries:
       - bicep
       - caf
 
+  - id: compute-azure-red-hat-openshift
+    title: Azure Red Hat OpenShift
+    category: compute
+    status: implemented
+    path: compute/azure-red-hat-openshift/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aro/aro
+      article_title: ARO reference architecture
+      note: ARO 4.13 with master/worker VNet subnets, service principal, public API and ingress
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: false
+      readme_path: compute/azure-red-hat-openshift/README.md
+      architecture_path: compute/azure-red-hat-openshift/ARCHITECTURE.md
+      terraform_path: compute/azure-red-hat-openshift/
+      bicep_path: compute/azure-red-hat-openshift/bicep/
+      has_terraform: true
+      has_bicep: true
+    tags:
+      - aro
+      - openshift
+      - kubernetes
+      - red-hat
+      - vnet
+      - managed-identity
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
