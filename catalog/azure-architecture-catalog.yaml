@@ -1265,4 +1265,45 @@ entries:
       - Cosmos DB SQL RBAC role assignment for managed identity
       - All 6 mandatory CAF tags
 
+  - id: data-synapse-analytics-end-to-end
+    title: Azure Synapse Analytics End-to-End
+    category: data
+    status: implemented
+    path: data/synapse-analytics-end-to-end/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end
+      article_title: Azure Synapse Analytics end-to-end
+      note: Synapse workspace + ADLS Gen2 (raw/curated/synapse) + Spark pool + serverless SQL + optional dedicated SQL pool
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: false
+      readme_path: data/synapse-analytics-end-to-end/README.md
+      architecture_path: data/synapse-analytics-end-to-end/ARCHITECTURE.md
+      terraform_path: data/synapse-analytics-end-to-end/
+      bicep_path: data/synapse-analytics-end-to-end/bicep/
+      has_terraform: true
+      has_bicep: true
+    tags:
+      - synapse-analytics
+      - adls-gen2
+      - spark
+      - analytics
+      - data-warehouse
+      - managed-vnet
+      - managed-identity
+      - key-vault
+      - log-analytics
+      - terraform
+      - bicep
+      - caf
+    notes:
+      - Full Terraform and Bicep implementations
+      - ADLS Gen2 with raw/curated/synapse containers
+      - Synapse workspace with managed VNet
+      - Spark pool MemoryOptimized Small (3-10 nodes) with auto-pause
+      - Dedicated SQL pool optional (disabled by default)
+      - All 6 mandatory CAF tags
+
 # Made with Bob
