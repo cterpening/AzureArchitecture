@@ -1,0 +1,91 @@
+# Azure Cache for Redis
+
+## Summary
+
+Implements the [Azure Cache for Redis](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-overview) caching pattern — in-memory data store for session state, query result caching, and pub/sub messaging, with an App Service consumer, Key Vault for connection string storage, and optional geo-replication and RDB backup for Premium SKU.
+
+## Source
+
+- **Browse URL**: <https://learn.microsoft.com/en-us/azure/architecture/browse/>
+- **Article URL**: <https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching>
+- **Article Title**: Caching guidance on Azure
+
+## Category
+
+`data`
+
+## Status
+
+✅ implemented
+
+## Architecture Overview
+
+- **Azure Cache for Redis** (Standard C1 by default) — in-memory key/value store with TLS 1.2, SSL-only port
+- **App Service (Linux/Node 18)** — consumer application with Redis connection string in app settings
+- **Key Vault** — stores Redis primary connection string as a secret
+- **Application Insights + Log Analytics** — telemetry and Redis connected-client diagnostics
+- **Premium SKU** — optional zone-redundant deployment with RDB backup and geo-replication
+
+## Deployed Resources
+
+| Resource | CAF Name Pattern | Notes |
+|---|---|---|
+| Resource Group | `rg-<project>-<env>-<suffix>` | |
+| Redis Cache | `redis-<project>-<env>-<suffix>` | Standard C1, TLS only |
+| App Service Plan | `asp-<project>-<env>-<suffix>` | Linux B2 |
+| Web App | `app-<project>-<env>-<suffix>` | Node 18 LTS |
+| Application Insights | `appi-<project>-<env>-<suffix>` | |
+| Key Vault | `kv-<project>-<suffix>` | Standard, RBAC auth |
+| Log Analytics | `log-<project>-<env>-<suffix>` | PerGB2018 |
+
+## Prerequisites
+
+- Terraform ≥ 1.0, Azure CLI ≥ 2.50
+- `Microsoft.Cache`, `Microsoft.Web`, `Microsoft.KeyVault` providers registered
+
+## Usage — Terraform
+
+```bash
+cd data/azure-cache-redis
+terraform init
+terraform plan -var="project_name=myredis" -var="environment=dev"
+terraform apply -var="project_name=myredis" -var="environment=dev"
+```
+
+## Usage — Bicep
+
+```bash
+az group create --name rg-myredis-dev --location eastus
+az deployment group create \
+  --resource-group rg-myredis-dev \
+  --template-file bicep/main.bicep \
+  --parameters projectName=myredis environment=dev
+```
+
+## Customization
+
+| Variable | Default | Description |
+|---|---|---|
+| `redis_sku` | `Standard` | `Basic`, `Standard`, or `Premium` |
+| `redis_capacity` | `1` | Cache size (C1 = 1 GB) |
+| `redis_family` | `C` | `C` for Basic/Standard, `P` for Premium |
+| `enable_geo_replication` | `false` | Enable geo-replication (Premium only) |
+
+## Security Considerations
+
+- Non-SSL port disabled; TLS 1.2 minimum enforced
+- Redis connection string stored in Key Vault, not in app config directly
+- App Service managed identity assigned `Key Vault Secrets User`
+- `maxmemory-policy: allkeys-lru` prevents OOM by evicting least-recently-used keys
+
+## Cost Considerations
+
+- Standard C1: ~$55/month
+- Premium P1: ~$380/month (zone-redundant, supports geo-replication + backup)
+- Basic C0 (dev): ~$16/month
+
+## Known Gaps
+
+- Private endpoint for Redis not configured — add `azurerm_private_endpoint` for VNet-connected scenarios
+- Redis Cluster mode (sharding) not configured — available in Premium C3+
+- Azure Managed Redis (preview) not covered — successor service

@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #51 Azure Cache for Redis (`data/azure-cache-redis/`)
+- **Current Next Item**: #52 Azure Logic Apps Enterprise Integration (`integration/logic-apps-enterprise/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #51: Azure Cache for Redis (`data/azure-cache-redis/`) — Terraform validated (deprecation warnings only), Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #50: Azure Databricks Delta Lake (`data/databricks-delta-lake/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #49: Azure Data Factory ETL Pipeline (`data/data-factory-etl/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #48: Azure Front Door + WAF Global Ingress (`networking/front-door-waf/`) — Terraform validated, Bicep built, committed+pushed.
