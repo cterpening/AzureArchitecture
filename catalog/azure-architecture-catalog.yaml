@@ -1522,4 +1522,23 @@ entries:
       - bicep
       - caf
 
+  - id: azure-communication-services
+    name: Azure Communication Services
+    category: integration
+    status: implemented
+    path: integration/azure-communication-services
+    source: https://learn.microsoft.com/en-us/azure/communication-services/overview
+    description: >
+      Cloud-native communication APIs for SMS, voice, video, chat, and email.
+      Includes Azure Communication Services and Email Communication Services global resources.
+    tags:
+      - communication
+      - sms
+      - email
+      - voice
+      - chat
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

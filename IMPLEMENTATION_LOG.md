@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #41 — Azure Communication Services (`integration/azure-communication-services/`)
+- **Current Next Item**: #42 — Azure Confidential Computing (`security/confidential-computing/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #41: Azure Communication Services (`integration/azure-communication-services/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #40: Azure Digital Twins IoT Analytics (`industry/azure-digital-twins/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #39: Azure Kubernetes Fleet Manager (`compute/aks-fleet-manager/`) — Terraform validated, Bicep built (BCP037 type warning noted), committed+pushed.
 - [x] 2026-05-23 EDT - Complete #38: Azure Spring Apps Enterprise (`compute/azure-spring-apps/`) — Terraform validated, Bicep built, committed+pushed. Note: retiring 31 March 2028.
