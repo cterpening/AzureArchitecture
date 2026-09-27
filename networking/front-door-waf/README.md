@@ -1,0 +1,87 @@
+# Azure Front Door + WAF Global Ingress
+
+## Summary
+
+Implements the [Azure Front Door with Web Application Firewall](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/firewall-application-gateway) global ingress pattern — Azure Front Door Premium with WAF Prevention mode, origin health probing, HTTPS-only routing, Bot Manager rule set, custom rate-limit rules, and diagnostic logs to Log Analytics.
+
+## Source
+
+- **Browse URL**: <https://learn.microsoft.com/en-us/azure/architecture/browse/>
+- **Article URL**: <https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/firewall-application-gateway>
+- **Article Title**: Azure Front Door with Web Application Firewall
+
+## Category
+
+`networking`
+
+## Status
+
+✅ implemented
+
+## Architecture Overview
+
+- **Azure Front Door Premium** — global anycast CDN + L7 load balancer
+- **WAF Policy** (Prevention mode) — OWASP DefaultRuleSet 2.1, BotManager 1.0, custom API rate-limit rule (100 req/min)
+- **Security Policy** — WAF attached to Front Door endpoint covering `/*`
+- **Origin Group** — health-probed backend pool with sample-based health evaluation
+- **App Service (Linux/Node 18)** — single origin backend with HTTPS-only enforcement
+- **Application Insights + Log Analytics** — request tracing and WAF log analysis
+
+## Deployed Resources
+
+| Resource | CAF Name Pattern | Notes |
+|---|---|---|
+| Resource Group | `rg-<project>-<env>-<suffix>` | |
+| Front Door Profile | `afd-<project>-<suffix>` | Premium SKU |
+| Front Door Endpoint | `fde-<project>-<suffix>` | Anycast endpoint |
+| WAF Policy | `waf<project><suffix>` | Prevention + DRS 2.1 + Bot |
+| Origin Group | `og-<project>-<suffix>` | HEAD /health, 30s |
+| App Service Plan | `asp-<project>-<env>-<suffix>` | Linux P1v3 |
+| Web App | `app-<project>-<env>-<suffix>` | Node 18 LTS |
+| Application Insights | `appi-<project>-<env>-<suffix>` | |
+| Log Analytics | `log-<project>-<env>-<suffix>` | PerGB2018 |
+
+## Prerequisites
+
+- Azure CLI ≥ 2.50
+- Terraform ≥ 1.0
+- `Microsoft.Cdn`, `Microsoft.Network`, `Microsoft.Web` resource providers registered
+
+## Usage — Terraform
+
+```bash
+cd networking/front-door-waf
+terraform init
+terraform plan -var="project_name=myapp" -var="environment=prod"
+terraform apply -var="project_name=myapp" -var="environment=prod"
+```
+
+## Usage — Bicep
+
+```bash
+az group create --name rg-myapp-prod --location eastus
+az deployment group create \
+  --resource-group rg-myapp-prod \
+  --template-file bicep/main.bicep \
+  --parameters projectName=myapp environment=prod
+```
+
+## Security Considerations
+
+- WAF in **Prevention** mode — requests matching managed rules are blocked outright
+- BotManager rule set blocks known malicious bots
+- Custom rate-limit rule: 100 requests/minute per source on `/api/*`
+- HTTPS redirect enforced at Front Door; origin also HTTPS-only
+- Diagnostic logs (access + WAF firewall) shipped to Log Analytics
+
+## Cost Considerations
+
+- Front Door Premium: ~$35/month + $0.02/GB data transfer
+- WAF policy: included in Premium SKU
+- App Service P1v3: ~$140/month
+
+## Known Gaps
+
+- Custom domain + managed TLS certificate not configured — add `azurerm_cdn_frontdoor_custom_domain`
+- Private origin (private endpoint to App Service) not configured
+- Geo-filtering rule not included — add custom rule with `GeoMatch` operator
