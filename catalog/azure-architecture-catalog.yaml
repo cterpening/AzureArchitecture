@@ -1794,4 +1794,28 @@ entries:
       - bicep
       - caf
 
+  - id: compute-aks-dapr-microservices
+    name: Microservices with Dapr on AKS
+    category: compute
+    status: implemented
+    path: compute/aks-dapr-microservices
+    source: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-microservices/aks-microservices-advanced
+    description: >
+      AKS with Dapr sidecar extension, Service Bus pub/sub, Cosmos DB state store,
+      Key Vault Secrets Provider CSI driver, and private ACR. Managed identity RBAC
+      for all component bindings.
+    tags:
+      - aks
+      - dapr
+      - microservices
+      - service-bus
+      - cosmos-db
+      - key-vault
+      - acr
+      - managed-identity
+      - compute
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
