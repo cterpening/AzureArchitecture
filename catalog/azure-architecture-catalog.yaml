@@ -1709,4 +1709,26 @@ entries:
       - bicep
       - caf
 
+  - id: data-databricks-delta-lake
+    name: Azure Databricks Delta Lake
+    category: data
+    status: implemented
+    path: data/databricks-delta-lake
+    source: https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture
+    description: >
+      Azure Databricks Premium workspace with VNet injection and ADLS Gen2 Delta Lake
+      storage in bronze/silver/gold medallion architecture. Key Vault for secret scope,
+      NSG-protected subnets, and diagnostic logs to Log Analytics.
+    tags:
+      - databricks
+      - delta-lake
+      - adls-gen2
+      - medallion-architecture
+      - vnet-injection
+      - key-vault
+      - data
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
