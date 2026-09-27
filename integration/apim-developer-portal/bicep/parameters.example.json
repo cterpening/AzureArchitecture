@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "projectName": { "value": "apimdev" },
+    "environment": { "value": "dev" },
+    "location": { "value": "eastus" },
+    "owner": { "value": "Platform-Team" },
+    "costCenter": { "value": "Platform" },
+    "logRetentionDays": { "value": 30 },
+    "apimSku": { "value": "Developer" },
+    "apimSkuCapacity": { "value": 1 },
+    "publisherName": { "value": "My Organisation" },
+    "publisherEmail": { "value": "admin@example.com" }
+  }
+}

@@ -2,10 +2,12 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #29 — Azure API Management Developer Portal (`integration/apim-developer-portal/`)
+- **Current Next Item**: #30 — Azure Virtual Desktop Enterprise (`compute/azure-virtual-desktop/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #29: Azure API Management Developer Portal (`integration/apim-developer-portal/`) — Terraform validated, Bicep built, committed+pushed
+
 - [x] 2026-05-23 EDT - Complete #28: Azure Container Apps Microservices (`compute/container-apps-microservices/`) — Terraform validated, Bicep built, committed+pushed
 
 - [x] 2026-05-23 EDT - Complete #27: Private Endpoint Hub — Landing Zone Connectivity (`networking/private-endpoint-hub/`) — Terraform validated, Bicep built, committed+pushed

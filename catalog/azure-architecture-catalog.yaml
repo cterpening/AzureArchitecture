@@ -1143,4 +1143,44 @@ entries:
       - ACR admin disabled, managed identity AcrPull only
       - All 6 mandatory CAF tags
 
+  - id: integration-apim-developer-portal
+    title: Azure API Management with Developer Portal
+    category: integration
+    status: implemented
+    path: integration/apim-developer-portal/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/integration/app-gateway-internal-api-management-function
+      article_title: APIM landing zone accelerator
+      note: APIM Developer/Standard/Premium, App Insights logger, Key Vault named values, sample Echo API + Starter product
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: false
+      readme_path: integration/apim-developer-portal/README.md
+      architecture_path: integration/apim-developer-portal/ARCHITECTURE.md
+      terraform_path: integration/apim-developer-portal/
+      bicep_path: integration/apim-developer-portal/bicep/
+      has_terraform: true
+      has_bicep: true
+    tags:
+      - api-management
+      - developer-portal
+      - api-gateway
+      - app-insights
+      - key-vault
+      - managed-identity
+      - log-analytics
+      - terraform
+      - bicep
+      - caf
+    notes:
+      - Full Terraform and Bicep implementations
+      - APIM with App Insights logger for distributed tracing
+      - Sample Echo API and Starter product pre-configured
+      - Key Vault integration for TLS certs and named values
+      - Supports Developer/Basic/Standard/Premium/Consumption SKUs
+      - VNet integration type configurable (None/External/Internal)
+      - All 6 mandatory CAF tags
+
 # Made with Bob
