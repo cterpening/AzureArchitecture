@@ -99,6 +99,7 @@ Catalog entries should use one of these statuses:
 | Azure SQL Managed Instance | database | ✅ implemented | `database/sql-managed-instance/` | [SQL MI landing zone](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/sql-managed-instance-landing-zone) |
 | Microsoft Fabric Analytics Platform | data | ✅ implemented | `data/microsoft-fabric-analytics/` | [Microsoft Fabric analytics](https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start) |
 | Azure Red Hat OpenShift | compute | ✅ implemented | `compute/azure-red-hat-openshift/` | [ARO reference architecture](https://learn.microsoft.com/en-us/azure/openshift/intro-openshift) |
+| Azure Spring Apps Enterprise ⚠️ (retiring 2028) | compute | ✅ implemented | `compute/azure-spring-apps/` | [Azure Spring Apps docs](https://learn.microsoft.com/en-us/azure/spring-apps/) |
 
 ## Per-Solution Documentation Standard
 
