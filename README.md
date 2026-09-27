@@ -98,6 +98,7 @@ Catalog entries should use one of these statuses:
 | Azure App Service Landing Zone | web | ✅ implemented | `web/app-service-landing-zone/` | [App Service baseline architecture](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant) |
 | Azure SQL Managed Instance | database | ✅ implemented | `database/sql-managed-instance/` | [SQL MI landing zone](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/sql-managed-instance-landing-zone) |
 | Microsoft Fabric Analytics Platform | data | ✅ implemented | `data/microsoft-fabric-analytics/` | [Microsoft Fabric analytics](https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start) |
+| Azure Red Hat OpenShift | compute | ✅ implemented | `compute/azure-red-hat-openshift/` | [ARO reference architecture](https://learn.microsoft.com/en-us/azure/openshift/intro-openshift) |
 
 ## Per-Solution Documentation Standard
 

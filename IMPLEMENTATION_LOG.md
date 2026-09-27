@@ -2,10 +2,12 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #37 — Azure Red Hat OpenShift (`compute/azure-red-hat-openshift/`)
+- **Current Next Item**: #38 — Azure Spring Apps Enterprise (`compute/azure-spring-apps/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #37: Azure Red Hat OpenShift (`compute/azure-red-hat-openshift/`) — Terraform validated, Bicep built, committed+pushed
+
 - [x] 2026-05-23 EDT - Complete #36: Microsoft Fabric Analytics Platform (`data/microsoft-fabric-analytics/`) — Terraform validated, Bicep built, committed+pushed
 
 - [x] 2026-05-23 EDT - Complete #35: Azure SQL Managed Instance (`database/sql-managed-instance/`) — Terraform validated, Bicep built, committed+pushed
