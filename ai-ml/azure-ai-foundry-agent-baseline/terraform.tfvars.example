@@ -1,0 +1,18 @@
+project_name = "aifoundry"
+environment  = "dev"
+location     = "eastus"
+owner        = "AI-Team"
+cost_center  = "AI-ML"
+
+openai_sku    = "S0"
+ai_search_sku = "basic"
+enable_acr    = false
+
+openai_deployments = [
+  { name = "gpt-4o", model = "gpt-4o", version = "2024-05-13", capacity = 10 },
+  { name = "gpt-4o-mini", model = "gpt-4o-mini", version = "2024-07-18", capacity = 20 },
+  { name = "text-embedding-ada-002", model = "text-embedding-ada-002", version = "2", capacity = 30 }
+]
+
+log_retention_days = 30
+tags               = { UseCase = "AgentService" }

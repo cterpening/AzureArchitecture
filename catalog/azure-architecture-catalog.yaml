@@ -971,4 +971,47 @@ entries:
       - OpenAI Audit and RequestResponse diagnostic logs
       - DataClassification=Confidential
 
+  - id: ai-ml-azure-ai-foundry-agent-baseline
+    title: Azure AI Foundry Agent Service Baseline
+    category: ai-ml
+    status: implemented
+    path: ai-ml/azure-ai-foundry-agent-baseline/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-baseline-landing-zone
+      article_title: Azure AI Foundry Agent Service Baseline
+      note: AI Hub + AI Project backed by Azure OpenAI (gpt-4o/mini/embedding), AI Search, Key Vault, Storage, managed identity
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: false
+      readme_path: ai-ml/azure-ai-foundry-agent-baseline/README.md
+      architecture_path: ai-ml/azure-ai-foundry-agent-baseline/ARCHITECTURE.md
+      terraform_path: ai-ml/azure-ai-foundry-agent-baseline/
+      bicep_path: ai-ml/azure-ai-foundry-agent-baseline/bicep/
+      has_terraform: true
+      has_bicep: true
+    tags:
+      - azure-ai-foundry
+      - ai-hub
+      - ai-project
+      - azure-openai
+      - gpt-4o
+      - azure-ai-search
+      - rag
+      - managed-identity
+      - key-vault
+      - log-analytics
+      - terraform
+      - bicep
+      - caf
+    notes:
+      - Full Terraform and Bicep implementations
+      - AI Hub and AI Project as azurerm_machine_learning_workspace
+      - GPT-4o, GPT-4o-mini, text-embedding-ada-002 deployments
+      - Azure AI Search for RAG grounding
+      - User-assigned managed identity with least-privilege RBAC
+      - Key Vault with RBAC authorization and purge protection
+      - All 6 mandatory CAF tags
+
 # Made with Bob
