@@ -1666,4 +1666,25 @@ entries:
       - bicep
       - caf
 
+  - id: networking-front-door-waf
+    name: Azure Front Door + WAF Global Ingress
+    category: networking
+    status: implemented
+    path: networking/front-door-waf
+    source: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/firewall-application-gateway
+    description: >
+      Azure Front Door Premium global ingress with WAF in Prevention mode (DefaultRuleSet 2.1 + BotManager 1.0),
+      custom API rate-limit rules, origin health probing, HTTPS-only routing, and diagnostic logs to Log Analytics.
+    tags:
+      - front-door
+      - waf
+      - cdn
+      - app-service
+      - networking
+      - global-ingress
+      - security
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

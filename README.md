@@ -109,6 +109,7 @@ Catalog entries should use one of these statuses:
 | Azure Policy Governance Landing Zone | security | ✅ implemented | `security/policy-governance-landing-zone/` | [Azure Policy overview](https://learn.microsoft.com/en-us/azure/governance/policy/overview) |
 | Azure Backup and Disaster Recovery | devops | ✅ implemented | `devops/backup-disaster-recovery/` | [Azure Backup docs](https://learn.microsoft.com/en-us/azure/backup/backup-overview) |
 | Azure Mission-Critical Baseline | reliability | ✅ implemented | `reliability/mission-critical-baseline/` | [Mission-Critical Baseline on Azure](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro) |
+| Azure Front Door + WAF Global Ingress | networking | ✅ implemented | `networking/front-door-waf/` | [Azure Front Door with WAF](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/firewall-application-gateway) |
 
 ## Per-Solution Documentation Standard
 
