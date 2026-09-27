@@ -101,6 +101,7 @@ Catalog entries should use one of these statuses:
 | Azure Red Hat OpenShift | compute | ✅ implemented | `compute/azure-red-hat-openshift/` | [ARO reference architecture](https://learn.microsoft.com/en-us/azure/openshift/intro-openshift) |
 | Azure Spring Apps Enterprise ⚠️ (retiring 2028) | compute | ✅ implemented | `compute/azure-spring-apps/` | [Azure Spring Apps docs](https://learn.microsoft.com/en-us/azure/spring-apps/) |
 | Azure Kubernetes Fleet Manager | compute | ✅ implemented | `compute/aks-fleet-manager/` | [AKS Fleet Manager overview](https://learn.microsoft.com/en-us/azure/kubernetes-fleet/overview) |
+| Azure Digital Twins IoT Analytics | industry | ✅ implemented | `industry/azure-digital-twins/` | [Azure Digital Twins docs](https://learn.microsoft.com/en-us/azure/digital-twins/) |
 
 ## Per-Solution Documentation Standard
 

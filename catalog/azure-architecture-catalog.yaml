@@ -1503,4 +1503,23 @@ entries:
       - bicep
       - caf
 
+  - id: azure-digital-twins-iot
+    name: Azure Digital Twins IoT Analytics
+    category: industry
+    status: implemented
+    path: industry/azure-digital-twins
+    source: https://learn.microsoft.com/en-us/azure/digital-twins/
+    description: >
+      Azure Digital Twins spatial intelligence graph connected to IoT Hub for
+      device telemetry ingestion and Event Hubs for event routing and downstream analytics.
+    tags:
+      - digital-twins
+      - iot
+      - iot-hub
+      - event-hubs
+      - managed-identity
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

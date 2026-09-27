@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #40 — Azure Digital Twins IoT Analytics (`industry/azure-digital-twins/`)
+- **Current Next Item**: #41 — Azure Communication Services (`integration/azure-communication-services/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #40: Azure Digital Twins IoT Analytics (`industry/azure-digital-twins/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #39: Azure Kubernetes Fleet Manager (`compute/aks-fleet-manager/`) — Terraform validated, Bicep built (BCP037 type warning noted), committed+pushed.
 - [x] 2026-05-23 EDT - Complete #38: Azure Spring Apps Enterprise (`compute/azure-spring-apps/`) — Terraform validated, Bicep built, committed+pushed. Note: retiring 31 March 2028.
 - [x] 2026-05-23 EDT - Complete #37: Azure Red Hat OpenShift (`compute/azure-red-hat-openshift/`) — Terraform validated, Bicep built, committed+pushed
