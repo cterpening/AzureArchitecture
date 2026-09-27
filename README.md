@@ -110,6 +110,7 @@ Catalog entries should use one of these statuses:
 | Azure Backup and Disaster Recovery | devops | ✅ implemented | `devops/backup-disaster-recovery/` | [Azure Backup docs](https://learn.microsoft.com/en-us/azure/backup/backup-overview) |
 | Azure Mission-Critical Baseline | reliability | ✅ implemented | `reliability/mission-critical-baseline/` | [Mission-Critical Baseline on Azure](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro) |
 | Azure Front Door + WAF Global Ingress | networking | ✅ implemented | `networking/front-door-waf/` | [Azure Front Door with WAF](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/firewall-application-gateway) |
+| Azure Data Factory ETL Pipeline | data | ✅ implemented | `data/data-factory-etl/` | [ETL on Azure](https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl) |
 
 ## Per-Solution Documentation Standard
 

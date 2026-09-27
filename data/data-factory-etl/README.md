@@ -1,0 +1,100 @@
+# Azure Data Factory ETL Pipeline
+
+## Summary
+
+Implements the [Azure Data Factory ETL pattern](https://learn.microsoft.com/en-us/azure/data-factory/introduction) — a managed ETL/ELT service with ADLS Gen2 landing and curated zones, Azure SQL Database destination, Key Vault for credential management, and managed identity throughout. Covers the Copy Activity + data flow model for batch and incremental ingestion.
+
+## Source
+
+- **Browse URL**: <https://learn.microsoft.com/en-us/azure/architecture/browse/>
+- **Article URL**: <https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl>
+- **Article Title**: Extract, transform, and load (ETL) on Azure
+
+## Category
+
+`data`
+
+## Status
+
+✅ implemented
+
+## Architecture Overview
+
+- **Azure Data Factory** — pipeline orchestration with system-assigned managed identity
+- **ADLS Gen2 (raw)** — landing zone for raw ingested data (`landing` container)
+- **ADLS Gen2 (curated)** — transformed/quality-controlled data (`curated` container)
+- **Azure SQL Database** — relational destination for transformed datasets
+- **Azure Key Vault** — credential store for linked service secrets
+- **Log Analytics** — pipeline runs, activity runs, and trigger run diagnostics
+
+## Deployed Resources
+
+| Resource | CAF Name Pattern | Notes |
+|---|---|---|
+| Resource Group | `rg-<project>-<env>-<suffix>` | |
+| Data Factory | `adf-<project>-<env>-<suffix>` | System-assigned identity |
+| Storage Account (raw) | `straw<project><suffix>` | ADLS Gen2 HNS enabled |
+| Storage Account (curated) | `stcurated<project><suffix>` | ADLS Gen2 HNS enabled |
+| SQL Server | `sql-<project>-<env>-<suffix>` | v12, Entra admin |
+| SQL Database | `sqldb-<project>-<env>` | Standard S1 |
+| Key Vault | `kv-<project>-<suffix>` | Standard, RBAC auth |
+| Log Analytics | `log-<project>-<env>-<suffix>` | PerGB2018 |
+
+## Prerequisites
+
+- Azure CLI ≥ 2.50
+- Terraform ≥ 1.0
+- `Microsoft.DataFactory`, `Microsoft.Storage`, `Microsoft.Sql`, `Microsoft.KeyVault` providers registered
+
+## Usage — Terraform
+
+```bash
+cd data/data-factory-etl
+terraform init
+terraform plan \
+  -var="project_name=myetl" \
+  -var="environment=dev" \
+  -var="sql_admin_password=<secure-password>"
+terraform apply \
+  -var="project_name=myetl" \
+  -var="environment=dev" \
+  -var="sql_admin_password=<secure-password>"
+```
+
+## Usage — Bicep
+
+```bash
+az group create --name rg-myetl-dev --location eastus
+az deployment group create \
+  --resource-group rg-myetl-dev \
+  --template-file bicep/main.bicep \
+  --parameters projectName=myetl environment=dev sqlAdminPassword='<secure-password>'
+```
+
+## Customization
+
+| Variable | Default | Description |
+|---|---|---|
+| `sql_sku` | `S1` | SQL Database SKU |
+| `log_retention_days` | `30` | Log retention (days) |
+
+## Security Considerations
+
+- ADF uses **system-assigned managed identity** for all storage and Key Vault access
+- RBAC assignments: `Storage Blob Data Contributor` on both storage accounts, `Key Vault Secrets User` on vault
+- SQL Server AAD admin configured to current deployment principal
+- Key Vault uses RBAC authorization mode (not access policies)
+- TLS 1.2 enforced on storage and SQL
+
+## Cost Considerations
+
+- ADF: ~$1/1,000 activity runs + $0.25/DIU-hour for data flows
+- ADLS Gen2: ~$0.02/GB/month
+- SQL S1: ~$15/month
+- Key Vault: ~$0.03/10,000 operations
+
+## Known Gaps
+
+- Self-hosted integration runtime not configured — add `azurerm_data_factory_integration_runtime_self_hosted` for on-premises sources
+- Trigger definitions (schedule, tumbling window) not included — add `azurerm_data_factory_trigger_schedule`
+- Pipeline definitions require ADF Studio or ARM template pipelines — this IaC provisions the infrastructure
