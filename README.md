@@ -112,6 +112,7 @@ Catalog entries should use one of these statuses:
 | Azure Front Door + WAF Global Ingress | networking | ✅ implemented | `networking/front-door-waf/` | [Azure Front Door with WAF](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/firewall-application-gateway) |
 | Azure Data Factory ETL Pipeline | data | ✅ implemented | `data/data-factory-etl/` | [ETL on Azure](https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl) |
 | Azure Databricks Delta Lake | data | ✅ implemented | `data/databricks-delta-lake/` | [Modern analytics with Azure Databricks](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture) |
+| Azure Cache for Redis | data | ✅ implemented | `data/azure-cache-redis/` | [Caching guidance on Azure](https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching) |
 
 ## Per-Solution Documentation Standard
 

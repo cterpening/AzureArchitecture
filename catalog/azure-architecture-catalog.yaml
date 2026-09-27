@@ -1731,4 +1731,25 @@ entries:
       - bicep
       - caf
 
+  - id: data-azure-cache-redis
+    name: Azure Cache for Redis
+    category: data
+    status: implemented
+    path: data/azure-cache-redis
+    source: https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching
+    description: >
+      Azure Cache for Redis Standard C1 with TLS-only access, allkeys-lru eviction policy,
+      App Service consumer, Key Vault connection string storage, and optional Premium
+      geo-replication and RDB backup.
+    tags:
+      - redis
+      - caching
+      - app-service
+      - key-vault
+      - session-state
+      - data
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
