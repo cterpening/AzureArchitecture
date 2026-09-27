@@ -1306,4 +1306,36 @@ entries:
       - Dedicated SQL pool optional (disabled by default)
       - All 6 mandatory CAF tags
 
+  - id: integration-service-bus-messaging
+    title: Azure Service Bus Messaging Patterns
+    category: integration
+    status: implemented
+    path: integration/service-bus-messaging/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/enterprise-integration/queues-events
+      article_title: Enterprise integration message broker and events
+      note: Service Bus Standard with queues (DLQ) + topic subscriptions, RBAC data roles
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: false
+      readme_path: integration/service-bus-messaging/README.md
+      architecture_path: integration/service-bus-messaging/ARCHITECTURE.md
+      terraform_path: integration/service-bus-messaging/
+      bicep_path: integration/service-bus-messaging/bicep/
+      has_terraform: true
+      has_bicep: true
+    tags:
+      - service-bus
+      - messaging
+      - queues
+      - topics
+      - dead-letter
+      - pub-sub
+      - managed-identity
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
