@@ -1369,4 +1369,35 @@ entries:
       - bicep
       - caf
 
+  - id: database-sql-managed-instance
+    title: Azure SQL Managed Instance
+    category: database
+    status: implemented
+    path: database/sql-managed-instance/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/sql-managed-instance-landing-zone
+      article_title: SQL Managed Instance landing zone accelerator
+      note: SQL MI GP_Gen5 with dedicated VNet subnet, NSG, route table, no public endpoint, audit logs
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: false
+      readme_path: database/sql-managed-instance/README.md
+      architecture_path: database/sql-managed-instance/ARCHITECTURE.md
+      terraform_path: database/sql-managed-instance/
+      bicep_path: database/sql-managed-instance/bicep/
+      has_terraform: true
+      has_bicep: true
+    tags:
+      - sql-managed-instance
+      - sql-server
+      - database
+      - managed-identity
+      - vnet
+      - private-endpoint
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
