@@ -1,0 +1,69 @@
+# Azure DNS Private Resolver
+
+## Overview
+
+Deploys an **Azure DNS Private Resolver** with inbound and outbound endpoints enabling hybrid DNS resolution between Azure and on-premises networks without deploying custom DNS VMs. Includes a DNS Forwarding Ruleset with conditional forwarding rules for on-premises domains.
+
+## Architecture
+
+```
+Resource Group
+├── Virtual Network (10.0.0.0/16)
+│   ├── snet-dns-inbound  (10.0.1.0/28) — delegated to dnsResolvers
+│   └── snet-dns-outbound (10.0.2.0/28) — delegated to dnsResolvers
+├── DNS Private Resolver
+│   ├── Inbound Endpoint (receives DNS queries from on-prem via private IP)
+│   └── Outbound Endpoint (forwards to on-premises DNS)
+├── DNS Forwarding Ruleset
+│   ├── Forwarding Rule (corp.contoso.com → on-prem DNS)
+│   └── VNet Link (hub VNet)
+└── Log Analytics Workspace
+```
+
+## CAF Compliance
+
+| Check | Status |
+|-------|--------|
+| Naming convention (dnsresolver-, vnet-, log-) | ✅ |
+| All 6 mandatory tags | ✅ |
+| Dedicated delegated subnets | ✅ |
+| DNS Forwarding Ruleset with conditional rules | ✅ |
+
+## Usage
+
+### Terraform
+
+```hcl
+terraform init
+terraform plan -var="project_name=mydns" \
+  -var='on_premises_dns_servers=["192.168.1.10"]' \
+  -var="forwarding_domain=corp.contoso.com."
+terraform apply -var="project_name=mydns"
+```
+
+### Bicep
+
+```bash
+az group create --name rg-mydns-dev --location eastus
+az deployment group create \
+  --resource-group rg-mydns-dev \
+  --template-file bicep/main.bicep \
+  --parameters projectName=mydns forwardingDomain=corp.contoso.com.
+```
+
+## Variables
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `project_name` | string | — | Project name (lowercase alphanumeric, max 12) |
+| `environment` | string | `dev` | dev / staging / prod |
+| `location` | string | `eastus` | Azure region |
+| `on_premises_dns_servers` | list(string) | `["192.168.1.1"]` | On-premises DNS IPs for forwarding |
+| `forwarding_domain` | string | `corp.contoso.com.` | Domain name to forward (must end with `.`) |
+| `log_retention_days` | number | `30` | Log Analytics retention |
+
+## References
+
+- [Azure DNS Private Resolver overview](https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview)
+- [DNS Private Resolver architecture](https://learn.microsoft.com/en-us/azure/dns/private-resolver-architecture)
+- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/browse/)

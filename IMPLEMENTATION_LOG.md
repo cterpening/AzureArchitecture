@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #43 — Azure DNS Private Resolver (`networking/dns-private-resolver/`)
+- **Current Next Item**: #44 — Azure Monitor SIEM with Sentinel (`security/azure-sentinel-siem/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #43: Azure DNS Private Resolver (`networking/dns-private-resolver/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #42: Azure Confidential Computing (`security/confidential-computing/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #41: Azure Communication Services (`integration/azure-communication-services/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #40: Azure Digital Twins IoT Analytics (`industry/azure-digital-twins/`) — Terraform validated, Bicep built, committed+pushed.

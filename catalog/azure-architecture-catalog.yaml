@@ -1561,4 +1561,23 @@ entries:
       - bicep
       - caf
 
+  - id: azure-dns-private-resolver
+    name: Azure DNS Private Resolver
+    category: networking
+    status: implemented
+    path: networking/dns-private-resolver
+    source: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview
+    description: >
+      Managed DNS resolver with inbound and outbound endpoints for hybrid DNS resolution.
+      DNS Forwarding Ruleset enables conditional forwarding to on-premises DNS servers.
+    tags:
+      - dns
+      - private-resolver
+      - hybrid-networking
+      - vnet
+      - forwarding-rules
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
