@@ -1,0 +1,15 @@
+project_name        = "apimdev"
+environment         = "dev"
+location            = "eastus"
+owner               = "Platform-Team"
+cost_center         = "Platform"
+log_retention_days  = 30
+apim_sku            = "Developer"
+apim_sku_capacity   = 1
+publisher_name      = "My Organisation"
+publisher_email     = "admin@example.com"
+virtual_network_type = "None"
+
+tags = {
+  Tier = "Platform"
+}
