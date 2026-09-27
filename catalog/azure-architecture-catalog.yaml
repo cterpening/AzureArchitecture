@@ -1014,4 +1014,47 @@ entries:
       - Key Vault with RBAC authorization and purge protection
       - All 6 mandatory CAF tags
 
+  - id: ai-ml-azure-ai-foundry-rag
+    title: Azure AI Foundry RAG with Azure AI Search
+    category: ai-ml
+    status: implemented
+    path: ai-ml/azure-ai-foundry-rag/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/rag-solution-design-and-evaluation-guide
+      article_title: Build a RAG solution using Azure OpenAI and Azure AI Search
+      note: Azure OpenAI (gpt-4o + ada-002) + AI Search (vector + hybrid + semantic) + Azure Functions RAG orchestrator
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: false
+      readme_path: ai-ml/azure-ai-foundry-rag/README.md
+      architecture_path: ai-ml/azure-ai-foundry-rag/ARCHITECTURE.md
+      terraform_path: ai-ml/azure-ai-foundry-rag/
+      bicep_path: ai-ml/azure-ai-foundry-rag/bicep/
+      has_terraform: true
+      has_bicep: true
+    tags:
+      - azure-openai
+      - azure-ai-search
+      - rag
+      - vector-search
+      - hybrid-search
+      - semantic-ranking
+      - azure-functions
+      - managed-identity
+      - key-vault
+      - log-analytics
+      - terraform
+      - bicep
+      - caf
+    notes:
+      - Full Terraform and Bicep implementations
+      - GPT-4o for generation, text-embedding-ada-002 for vectorization
+      - AI Search standard with vector, hybrid, and semantic search modes
+      - Azure Functions Python 3.11 RAG orchestrator (optional)
+      - Storage with documents/ and chunks/ containers
+      - User-assigned managed identity with least-privilege RBAC
+      - All 6 mandatory CAF tags
+
 # Made with Bob
