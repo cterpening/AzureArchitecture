@@ -1,0 +1,64 @@
+# Azure Policy Governance Landing Zone
+
+## Overview
+
+Deploys a **Policy-driven Governance baseline** following CAF principles. Includes custom policy definitions (mandatory tags, allowed locations), a Policy Initiative (Set), and resource group/subscription-level assignments to enforce guardrails across the landing zone.
+
+## Architecture
+
+```
+Subscription Scope (Bicep) / Resource Group Scope (Terraform)
+├── Policy Definition: Require Mandatory CAF Tags (deny effect)
+├── Policy Definition: Allowed Locations (deny effect)
+├── Policy Initiative: CAF Baseline Governance
+│   ├── → Require Mandatory CAF Tags
+│   └── → Allowed Locations [eastus, eastus2, westeurope, northeurope]
+├── Policy Assignment: CAF Baseline Governance
+└── Log Analytics Workspace (policy compliance events)
+```
+
+## CAF Compliance
+
+| Check | Status |
+|-------|--------|
+| Naming convention (log-) | ✅ |
+| All 6 mandatory tags | ✅ |
+| Policy initiative enforces CAF tags | ✅ |
+| Location guardrails | ✅ |
+
+> **Bicep Note**: Policy definitions and initiatives are subscription-scoped resources. The Bicep template uses `targetScope = 'subscription'` and deploys Log Analytics via a nested module.
+
+## Usage
+
+### Terraform
+
+```hcl
+terraform init
+terraform plan -var="project_name=govlz"
+terraform apply -var="project_name=govlz"
+```
+
+### Bicep (subscription-scope deployment)
+
+```bash
+az deployment sub create \
+  --location eastus \
+  --template-file bicep/main.bicep \
+  --parameters projectName=govlz
+```
+
+## Variables
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `project_name` | string | — | Project name (lowercase alphanumeric, max 12) |
+| `environment` | string | `dev` | dev / staging / prod |
+| `location` | string | `eastus` | Azure region |
+| `allowed_locations` | list(string) | `["eastus","eastus2","westeurope","northeurope"]` | Approved deployment regions |
+| `log_retention_days` | number | `30` | Log Analytics retention |
+
+## References
+
+- [Azure Policy documentation](https://learn.microsoft.com/en-us/azure/governance/policy/overview)
+- [CAF Landing Zone governance](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/governance)
+- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/browse/)

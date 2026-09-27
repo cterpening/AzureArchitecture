@@ -1601,4 +1601,23 @@ entries:
       - bicep
       - caf
 
+  - id: azure-policy-governance-landing-zone
+    name: Azure Policy Governance Landing Zone
+    category: security
+    status: implemented
+    path: security/policy-governance-landing-zone
+    source: https://learn.microsoft.com/en-us/azure/governance/policy/overview
+    description: >
+      Policy-driven CAF governance baseline with custom policy definitions for mandatory tags
+      and allowed locations, grouped in a Policy Initiative and assigned at resource group scope.
+    tags:
+      - policy
+      - governance
+      - landing-zone
+      - caf
+      - tags
+      - compliance
+      - terraform
+      - bicep
+
 # Made with Bob

@@ -106,6 +106,7 @@ Catalog entries should use one of these statuses:
 | Azure Confidential Computing | security | ✅ implemented | `security/confidential-computing/` | [Confidential Computing overview](https://learn.microsoft.com/en-us/azure/confidential-computing/overview) |
 | Azure DNS Private Resolver | networking | ✅ implemented | `networking/dns-private-resolver/` | [DNS Private Resolver overview](https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview) |
 | Azure Monitor SIEM with Sentinel | security | ✅ implemented | `security/azure-sentinel-siem/` | [Microsoft Sentinel overview](https://learn.microsoft.com/en-us/azure/sentinel/overview) |
+| Azure Policy Governance Landing Zone | security | ✅ implemented | `security/policy-governance-landing-zone/` | [Azure Policy overview](https://learn.microsoft.com/en-us/azure/governance/policy/overview) |
 
 ## Per-Solution Documentation Standard
 
