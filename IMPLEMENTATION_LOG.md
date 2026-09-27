@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: COMPLETE — All 46 patterns implemented ✅
+- **Current Next Item**: #48 Azure Front Door + WAF Global Ingress (`networking/front-door-waf/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #47: Azure Mission-Critical Baseline (`reliability/mission-critical-baseline/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #46: Azure Backup and Disaster Recovery (`devops/backup-disaster-recovery/`) — Terraform validated, Bicep built, committed+pushed. 🎉 ALL 46 PATTERNS COMPLETE.
 - [x] 2026-05-23 EDT - Complete #45: Azure Policy Governance Landing Zone (`security/policy-governance-landing-zone/`) — Terraform validated, Bicep built (subscription-scoped), committed+pushed.
 - [x] 2026-05-23 EDT - Complete #44: Azure Monitor SIEM with Sentinel (`security/azure-sentinel-siem/`) — Terraform validated, Bicep built, committed+pushed.

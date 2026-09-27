@@ -108,6 +108,7 @@ Catalog entries should use one of these statuses:
 | Azure Monitor SIEM with Sentinel | security | ✅ implemented | `security/azure-sentinel-siem/` | [Microsoft Sentinel overview](https://learn.microsoft.com/en-us/azure/sentinel/overview) |
 | Azure Policy Governance Landing Zone | security | ✅ implemented | `security/policy-governance-landing-zone/` | [Azure Policy overview](https://learn.microsoft.com/en-us/azure/governance/policy/overview) |
 | Azure Backup and Disaster Recovery | devops | ✅ implemented | `devops/backup-disaster-recovery/` | [Azure Backup docs](https://learn.microsoft.com/en-us/azure/backup/backup-overview) |
+| Azure Mission-Critical Baseline | reliability | ✅ implemented | `reliability/mission-critical-baseline/` | [Mission-Critical Baseline on Azure](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro) |
 
 ## Per-Solution Documentation Standard
 

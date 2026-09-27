@@ -1641,4 +1641,29 @@ entries:
       - bicep
       - caf
 
+  - id: reliability-mission-critical-baseline
+    name: Azure Mission-Critical Baseline
+    category: reliability
+    status: implemented
+    path: reliability/mission-critical-baseline
+    source: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro
+    description: >
+      Multi-region active/active mission-critical baseline using Azure Front Door Premium with WAF,
+      dual AKS stamps (zone-redundant), Cosmos DB with multi-region replication, Event Hubs for health
+      signalling, and Key Vault Premium for secrets management.
+    tags:
+      - mission-critical
+      - aks
+      - front-door
+      - waf
+      - cosmos-db
+      - event-hubs
+      - key-vault
+      - multi-region
+      - reliability
+      - managed-identity
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
