@@ -2,10 +2,12 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #28 — Azure Container Apps Microservices (`compute/container-apps-microservices/`)
+- **Current Next Item**: #29 — Azure API Management Developer Portal (`integration/apim-developer-portal/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #28: Azure Container Apps Microservices (`compute/container-apps-microservices/`) — Terraform validated, Bicep built, committed+pushed
+
 - [x] 2026-05-23 EDT - Complete #27: Private Endpoint Hub — Landing Zone Connectivity (`networking/private-endpoint-hub/`) — Terraform validated, Bicep built, committed+pushed
 
 - [x] 2026-05-23 EDT - Complete #26: Azure AI Foundry RAG with Azure AI Search (`ai-ml/azure-ai-foundry-rag/`) — Terraform validated, Bicep built, README/ARCHITECTURE written, catalog+README updated, committed+pushed

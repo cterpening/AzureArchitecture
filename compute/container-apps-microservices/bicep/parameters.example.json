@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "projectName": { "value": "caapps" },
+    "environment": { "value": "dev" },
+    "location": { "value": "eastus" },
+    "owner": { "value": "App-Team" },
+    "costCenter": { "value": "Engineering" },
+    "logRetentionDays": { "value": 30 },
+    "acrSku": { "value": "Basic" },
+    "enableServiceBus": { "value": true },
+    "serviceBusSku": { "value": "Standard" }
+  }
+}
