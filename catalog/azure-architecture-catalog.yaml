@@ -788,4 +788,56 @@ entries:
       - Optional Azure Front Door for global game asset CDN delivery
       - Pre-wired metric alerts for Cosmos RU and Redis memory
 
+  - id: security-zero-trust-network-firewall
+    title: Zero Trust Network Architecture with Azure Firewall Premium
+    category: security
+    status: implemented
+    path: security/zero-trust-network-firewall/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/application-gateway-before-azure-firewall
+      article_title: Zero-trust network for web applications with Azure Firewall and Application Gateway
+      note: Hub VNet with Azure Firewall Premium, IDPS, DNS proxy, UDR-based forced inspection, Azure Bastion, Key Vault, NSG flow logs
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: false
+      readme_path: security/zero-trust-network-firewall/README.md
+      architecture_path: security/zero-trust-network-firewall/ARCHITECTURE.md
+      terraform_path: security/zero-trust-network-firewall/
+      bicep_path: security/zero-trust-network-firewall/bicep/
+      has_terraform: true
+      has_bicep: true
+    tags:
+      - azure-firewall
+      - azure-firewall-premium
+      - zero-trust
+      - idps
+      - tls-inspection
+      - dns-proxy
+      - udr
+      - nsg
+      - nsg-flow-logs
+      - azure-bastion
+      - key-vault
+      - log-analytics
+      - ddos-protection
+      - managed-identity
+      - hub-vnet
+      - terraform
+      - bicep
+    notes:
+      - Full Terraform and Bicep implementations
+      - Azure Firewall Premium with IDPS (Alert/Deny mode configurable)
+      - DNS proxy for FQDN-based network rules
+      - Optional TLS inspection with Key Vault CA certificate
+      - UDR forces all workload subnet traffic through Firewall
+      - NSGs provide defence-in-depth at subnet level
+      - Azure Bastion (Basic/Standard) for secure RDP/SSH
+      - NSG Flow Logs with Traffic Analytics via Network Watcher
+      - Optional Azure DDoS Network Protection Plan
+      - Zone-redundant Firewall across three availability zones
+      - Metric alert on FirewallHealth
+      - All 6 mandatory CAF tags including DataClassification=Confidential
+
 # Made with Bob

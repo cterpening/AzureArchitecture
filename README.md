@@ -78,6 +78,9 @@ Catalog entries should use one of these statuses:
 | IoT Solution with IoT Hub | industry | ✅ implemented | `industry/iot-hub-architecture/` | [Azure IoT reference architecture](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/iot) |
 | MLOps v2 on Azure | ai-ml | ✅ implemented | `ai-ml/mlops-v2/` | [Machine learning operations (MLOps) v2](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2) |
 | SAP on Azure | industry | ✅ implemented | `industry/sap-on-azure/` | [SAP on Azure Architecture Guide](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/sap/sap-overview) |
+| Azure Arc Hybrid Management | hybrid | ✅ implemented | `industry/azure-arc/` | [Azure Arc-enabled Kubernetes with GitOps](https://learn.microsoft.com/en-us/azure/architecture/hybrid/arc-hybrid-kubernetes) |
+| Gaming Backend Services | industry | ✅ implemented | `industry/gaming-backend/` | [Azure multiplayer game backend](https://learn.microsoft.com/en-us/gaming/azure/reference-architectures/multiplayer) |
+| Zero Trust Network with Azure Firewall Premium | security | ✅ implemented | `security/zero-trust-network-firewall/` | [Zero-trust network for web applications](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/application-gateway-before-azure-firewall) |
 
 ## Per-Solution Documentation Standard
 
