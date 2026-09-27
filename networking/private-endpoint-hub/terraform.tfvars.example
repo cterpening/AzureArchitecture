@@ -1,0 +1,23 @@
+project_name = "pehub"
+environment  = "dev"
+location     = "eastus"
+owner        = "Platform-Team"
+cost_center  = "Platform"
+
+log_retention_days = 30
+
+hub_vnet_address_space    = "10.0.0.0/16"
+pe_subnet_prefix          = "10.0.1.0/24"
+dns_inbound_subnet_prefix  = "10.0.2.0/28"
+dns_outbound_subnet_prefix = "10.0.3.0/28"
+
+enable_dns_resolver = true
+
+# spoke_vnet_ids = [
+#   "/subscriptions/<id>/resourceGroups/<rg>/providers/Microsoft.Network/virtualNetworks/spoke-vnet-1"
+# ]
+spoke_vnet_ids = []
+
+tags = {
+  Tier = "Platform"
+}

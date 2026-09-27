@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "projectName": { "value": "pehub" },
+    "environment": { "value": "dev" },
+    "location": { "value": "eastus" },
+    "owner": { "value": "Platform-Team" },
+    "costCenter": { "value": "Platform" },
+    "logRetentionDays": { "value": 30 },
+    "hubVnetAddressSpace": { "value": "10.0.0.0/16" },
+    "peSubnetPrefix": { "value": "10.0.1.0/24" },
+    "dnsInboundSubnetPrefix": { "value": "10.0.2.0/28" },
+    "dnsOutboundSubnetPrefix": { "value": "10.0.3.0/28" },
+    "enableDnsResolver": { "value": true }
+  }
+}
