@@ -1338,4 +1338,35 @@ entries:
       - bicep
       - caf
 
+  - id: web-app-service-landing-zone
+    title: Azure App Service Landing Zone
+    category: web
+    status: implemented
+    path: web/app-service-landing-zone/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant
+      article_title: App Service baseline architecture
+      note: Linux App Service Plan P1v3, VNet integration, managed identity, Key Vault, App Insights, diagnostic logs
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: false
+      readme_path: web/app-service-landing-zone/README.md
+      architecture_path: web/app-service-landing-zone/ARCHITECTURE.md
+      terraform_path: web/app-service-landing-zone/
+      bicep_path: web/app-service-landing-zone/bicep/
+      has_terraform: true
+      has_bicep: true
+    tags:
+      - app-service
+      - web-app
+      - vnet-integration
+      - managed-identity
+      - key-vault
+      - app-insights
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
