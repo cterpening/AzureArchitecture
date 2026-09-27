@@ -1,0 +1,38 @@
+project_name       = "cosmosmr"
+environment        = "dev"
+location           = "eastus"
+owner              = "Data-Team"
+cost_center        = "Data"
+log_retention_days = 30
+
+consistency_level = "Session"
+enable_multi_write = true
+enable_serverless  = false
+default_throughput = 400
+
+failover_locations = [
+  {
+    location          = "westus"
+    failover_priority = 1
+    zone_redundant    = false
+  }
+]
+
+databases = {
+  app-db = {
+    containers = {
+      items = {
+        partition_key = "/id"
+        throughput    = null
+      }
+      sessions = {
+        partition_key = "/userId"
+        throughput    = null
+      }
+    }
+  }
+}
+
+tags = {
+  Tier = "Data"
+}

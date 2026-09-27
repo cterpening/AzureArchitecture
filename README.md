@@ -92,6 +92,7 @@ Catalog entries should use one of these statuses:
 | Azure Container Apps Microservices | compute | ✅ implemented | `compute/container-apps-microservices/` | [Microservices with Container Apps](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/serverless/microservices-with-container-apps) |
 | Azure API Management with Developer Portal | integration | ✅ implemented | `integration/apim-developer-portal/` | [APIM landing zone accelerator](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/integration/app-gateway-internal-api-management-function) |
 | Azure Virtual Desktop Enterprise | compute | ✅ implemented | `compute/azure-virtual-desktop/` | [AVD for the enterprise](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/wvd/windows-virtual-desktop) |
+| Azure Cosmos DB Multi-Region Write | data | ✅ implemented | `data/cosmos-db-multi-region/` | [Globally distributed apps with Cosmos DB](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/globally-distributed-mission-critical-applications-using-cosmos-db) |
 
 ## Per-Solution Documentation Standard
 

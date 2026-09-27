@@ -1224,4 +1224,45 @@ entries:
       - NSG blocks direct RDP; only WindowsVirtualDesktop service tag allowed
       - All 6 mandatory CAF tags including DataClassification=Confidential
 
+  - id: data-cosmos-db-multi-region
+    title: Azure Cosmos DB Multi-Region Write
+    category: data
+    status: implemented
+    path: data/cosmos-db-multi-region/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/globally-distributed-mission-critical-applications-using-cosmos-db
+      article_title: Globally distributed applications using Cosmos DB
+      note: Multi-region write Cosmos DB with configurable consistency, dynamic DB/container map, RBAC data access, geo backups
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: false
+      readme_path: data/cosmos-db-multi-region/README.md
+      architecture_path: data/cosmos-db-multi-region/ARCHITECTURE.md
+      terraform_path: data/cosmos-db-multi-region/
+      bicep_path: data/cosmos-db-multi-region/bicep/
+      has_terraform: true
+      has_bicep: true
+    tags:
+      - cosmos-db
+      - multi-region
+      - global-distribution
+      - nosql
+      - session-consistency
+      - managed-identity
+      - key-vault
+      - log-analytics
+      - terraform
+      - bicep
+      - caf
+    notes:
+      - Full Terraform and Bicep implementations
+      - Dynamic databases variable drives DB/container provisioning via for_each
+      - Multi-region writes enabled with configurable failover regions
+      - Session consistency default; all 5 levels supported
+      - Periodic geo-redundant backups (4h interval, 8h retention)
+      - Cosmos DB SQL RBAC role assignment for managed identity
+      - All 6 mandatory CAF tags
+
 # Made with Bob
