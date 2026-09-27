@@ -91,6 +91,7 @@ Catalog entries should use one of these statuses:
 | Private Endpoint Hub — Landing Zone Connectivity | networking | ✅ implemented | `networking/private-endpoint-hub/` | [Private Link and DNS integration at scale](https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network) |
 | Azure Container Apps Microservices | compute | ✅ implemented | `compute/container-apps-microservices/` | [Microservices with Container Apps](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/serverless/microservices-with-container-apps) |
 | Azure API Management with Developer Portal | integration | ✅ implemented | `integration/apim-developer-portal/` | [APIM landing zone accelerator](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/integration/app-gateway-internal-api-management-function) |
+| Azure Virtual Desktop Enterprise | compute | ✅ implemented | `compute/azure-virtual-desktop/` | [AVD for the enterprise](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/wvd/windows-virtual-desktop) |
 
 ## Per-Solution Documentation Standard
 

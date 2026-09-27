@@ -2,10 +2,12 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #30 — Azure Virtual Desktop Enterprise (`compute/azure-virtual-desktop/`)
+- **Current Next Item**: #31 — Azure Cosmos DB Multi-Region Write (`data/cosmos-db-multi-region/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #30: Azure Virtual Desktop Enterprise (`compute/azure-virtual-desktop/`) — Terraform validated, Bicep built, committed+pushed
+
 - [x] 2026-05-23 EDT - Complete #29: Azure API Management Developer Portal (`integration/apim-developer-portal/`) — Terraform validated, Bicep built, committed+pushed
 
 - [x] 2026-05-23 EDT - Complete #28: Azure Container Apps Microservices (`compute/container-apps-microservices/`) — Terraform validated, Bicep built, committed+pushed

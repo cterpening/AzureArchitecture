@@ -1,0 +1,140 @@
+# Azure Virtual Desktop Enterprise
+
+> **Source**: [Azure Architecture Center — Azure Virtual Desktop for the enterprise](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/wvd/windows-virtual-desktop)
+> **Category**: Compute
+> **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
+
+## Overview
+
+This pattern deploys an enterprise **Azure Virtual Desktop (AVD)** environment — a Host Pool of Windows 11 multi-session session hosts, an Application Group, and a Workspace, with FSLogix profile storage on Azure Files, Key Vault for secrets, and full diagnostic logging.
+
+## Architecture
+
+```
+Users (web browser or AVD client)
+        │ HTTPS
+        ▼
+┌───────────────────────────────────────────────────────────────────────┐
+│              Azure Virtual Desktop Service (control plane)            │
+│  • Workspace: avdws-*                                                 │
+│  • App Group: avdag-* (Full Desktop)                                  │
+│  • Host Pool: avdhp-* (Pooled, BreadthFirst)                         │
+└────────────────────────────┬──────────────────────────────────────────┘
+                             │ RDP via AVD gateway (HTTPS/443)
+                             ▼
+┌───────────────────────────────────────────────────────────────────────┐
+│ Resource Group / VNet: 10.20.0.0/16                                   │
+│                                                                       │
+│  ┌────────────────────────────────────────────────────────────────┐  │
+│  │  snet-sessionhosts  10.20.1.0/24                               │  │
+│  │                                                                │  │
+│  │  vm-avd-01  vm-avd-02  ...  vm-avd-N                          │  │
+│  │  Windows 11 23H2 AVD multi-session                             │  │
+│  │  Size: Standard_D4s_v4   Premium SSD OS disk                  │  │
+│  └────────────────────────────────────────────────────────────────┘  │
+│                                                                       │
+│  NSG: Allow RDP from WindowsVirtualDesktop service tag only          │
+│       Deny direct RDP from internet                                  │
+│                                                                       │
+│  ┌─────────────────┐  ┌──────────────────────┐  ┌────────────────┐  │
+│  │  Azure Files     │  │  Key Vault            │  │  Log Analytics │  │
+│  │  FSLogix profiles│  │  Secrets/certs RBAC   │  │  + AVD logs    │  │
+│  └─────────────────┘  └──────────────────────┘  └────────────────┘  │
+└───────────────────────────────────────────────────────────────────────┘
+```
+
+## Resources Deployed
+
+| Resource | Type | Purpose |
+|----------|------|---------|
+| Host Pool | `azurerm_virtual_desktop_host_pool` | Session host management |
+| App Group | `azurerm_virtual_desktop_application_group` | Full desktop delivery |
+| Workspace | `azurerm_virtual_desktop_workspace` | User portal |
+| Session Host VMs | `azurerm_windows_virtual_machine` | Windows 11 AVD multi-session |
+| Network Interfaces | `azurerm_network_interface` | One per session host |
+| VNet + Subnet | `azurerm_virtual_network` | Isolated network |
+| NSG | `azurerm_network_security_group` | Block direct RDP |
+| Storage + Share | `azurerm_storage_account` + share | FSLogix profiles |
+| Key Vault | `azurerm_key_vault` | Secrets management |
+| Log Analytics | `azurerm_log_analytics_workspace` | AVD diagnostic logs |
+| User Identity | `azurerm_user_assigned_identity` | Managed auth |
+
+## CAF Compliance
+
+- **Naming**: `avdhp-`, `avdws-`, `avdag-`, `vm-avd-`, `vnet-`, `kv-`, `log-`
+- **Tagging**: 6 mandatory tags including `DataClassification=Confidential`
+- **NSG**: Blocks direct RDP; only AVD gateway service tag allowed
+- **FSLogix**: Azure Files with AAD Kerberos authentication
+- **Monitoring**: Host Pool and Workspace diagnostic logs → Log Analytics
+
+## Prerequisites
+
+- Azure subscription with AVD resource provider registered
+- Entra ID (Azure AD) for user authentication
+- `az provider register --namespace Microsoft.DesktopVirtualization`
+
+## Deployment — Terraform
+
+```bash
+cd compute/azure-virtual-desktop
+
+cp terraform.tfvars.example terraform.tfvars
+# Edit: set admin_password (use Key Vault reference in production)
+
+terraform init
+terraform plan -out=tfplan
+terraform apply tfplan
+```
+
+## Deployment — Bicep
+
+```bash
+az group create --name rg-avdent-dev --location eastus
+
+az deployment group create \
+  --resource-group rg-avdent-dev \
+  --template-file bicep/main.bicep \
+  --parameters bicep/parameters.example.json \
+  --parameters adminPassword='YourSecurePassword123!'
+```
+
+## Assigning Users
+
+After deployment, assign users to the App Group:
+
+```bash
+az role assignment create \
+  --assignee user@domain.com \
+  --role "Desktop Virtualization User" \
+  --scope <app_group_id_from_outputs>
+```
+
+## Configuration
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `host_pool_type` | `Pooled` | `Pooled` (shared) or `Personal` (dedicated) |
+| `load_balancer_type` | `BreadthFirst` | `BreadthFirst` (distribute) or `DepthFirst` (fill) |
+| `max_sessions_allowed` | `10` | Max concurrent users per VM |
+| `session_host_count` | `2` | Number of session host VMs |
+| `session_host_size` | `Standard_D4s_v4` | VM size |
+
+## Cost Estimate
+
+| Resource | Approximate Monthly Cost |
+|----------|--------------------------|
+| 2x Standard_D4s_v4 (8h/day, 22 days) | ~$200 |
+| Azure Files (100 GB, LRS) | ~$5 |
+| Key Vault | ~$5 |
+| Log Analytics | ~$10 |
+| **Total** | **~$220 (usage-dependent)** |
+
+## References
+
+- [AVD for the enterprise](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/wvd/windows-virtual-desktop)
+- [FSLogix profile containers](https://learn.microsoft.com/en-us/azure/virtual-desktop/fslogix-containers-azure-files)
+- [AVD CAF guidance](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/scenarios/wvd/)
+- [AVD security baseline](https://learn.microsoft.com/en-us/azure/virtual-desktop/security-guide)
+
+---
+*Made with IBM Bob — Azure Architecture Accelerator*
