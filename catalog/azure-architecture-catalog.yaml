@@ -1620,4 +1620,25 @@ entries:
       - terraform
       - bicep
 
+  - id: azure-backup-disaster-recovery
+    name: Azure Backup and Disaster Recovery
+    category: devops
+    status: implemented
+    path: devops/backup-disaster-recovery
+    source: https://learn.microsoft.com/en-us/azure/backup/backup-overview
+    description: >
+      Dual-region Business Continuity solution with Recovery Services Vaults for Azure Backup
+      (daily/weekly/monthly VM policies) and Azure Site Recovery fabrics and protection
+      containers for VM failover orchestration.
+    tags:
+      - backup
+      - disaster-recovery
+      - site-recovery
+      - recovery-services-vault
+      - multi-region
+      - managed-identity
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
