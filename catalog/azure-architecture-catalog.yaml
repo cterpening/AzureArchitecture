@@ -1461,4 +1461,26 @@ entries:
       - bicep
       - caf
 
+  - id: azure-spring-apps-enterprise
+    name: Azure Spring Apps Enterprise
+    category: compute
+    status: implemented
+    deprecated: true
+    deprecation_note: Azure Spring Apps retiring 31 March 2028; migrate to Azure Container Apps
+    path: compute/azure-spring-apps
+    source: https://learn.microsoft.com/en-us/azure/spring-apps/
+    description: >
+      Managed Spring Cloud service for Java microservices with built-in Config Server,
+      Service Registry, and Application Insights integration. Deprecated in favour of
+      Azure Container Apps (pattern #28).
+    tags:
+      - spring-boot
+      - java
+      - microservices
+      - managed-identity
+      - app-insights
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
