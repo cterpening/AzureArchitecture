@@ -2,10 +2,12 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #32 — Azure Synapse Analytics End-to-End (`data/synapse-analytics-end-to-end/`)
+- **Current Next Item**: #33 — Azure Service Bus Messaging Patterns (`integration/service-bus-messaging/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #32: Azure Synapse Analytics End-to-End (`data/synapse-analytics-end-to-end/`) — Terraform validated, Bicep built, committed+pushed
+
 - [x] 2026-05-23 EDT - Complete #31: Azure Cosmos DB Multi-Region Write (`data/cosmos-db-multi-region/`) — Terraform validated, Bicep built, committed+pushed
 
 - [x] 2026-05-23 EDT - Complete #30: Azure Virtual Desktop Enterprise (`compute/azure-virtual-desktop/`) — Terraform validated, Bicep built, committed+pushed

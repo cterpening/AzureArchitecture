@@ -1,0 +1,15 @@
+project_name           = "synapse"
+environment            = "dev"
+location               = "eastus"
+owner                  = "Data-Team"
+cost_center            = "Analytics"
+log_retention_days     = 30
+synapse_admin_login    = "sqladmin"
+synapse_admin_password = "ChangeMe123!"  # Store in Key Vault in production
+storage_replication    = "LRS"
+enable_dedicated_sql_pool = false
+dedicated_sql_pool_sku    = "DW100c"
+
+tags = {
+  Tier = "Analytics"
+}

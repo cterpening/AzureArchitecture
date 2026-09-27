@@ -1,0 +1,85 @@
+# Azure Synapse Analytics End-to-End
+
+> **Source**: [Azure Architecture Center — Azure Synapse Analytics end-to-end](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end)
+> **Category**: Data
+> **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
+
+## Overview
+
+This pattern deploys an **end-to-end Azure Synapse Analytics** platform — ADLS Gen2 data lake with raw/curated/synapse containers, a Synapse workspace with managed VNet, a Spark pool for big data processing, and optional dedicated SQL pool for enterprise data warehousing.
+
+## Architecture
+
+```
+Data Sources (ingestion)
+        │
+        ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│ ADLS Gen2 Storage Account (HNS enabled)                             │
+│  raw/     → Landing zone for raw data                               │
+│  curated/ → Processed, business-ready data                          │
+│  synapse/ → Synapse workspace artifacts                              │
+└─────────────────────┬───────────────────────────────────────────────┘
+                      │
+┌─────────────────────▼───────────────────────────────────────────────┐
+│ Azure Synapse Analytics Workspace                                   │
+│  (Managed VNet enabled)                                             │
+│                                                                     │
+│  ┌──────────────────────┐  ┌──────────────────────────────────────┐│
+│  │  Synapse Spark Pool   │  │  Serverless SQL Pool (built-in)      ││
+│  │  MemoryOptimized/    │  │  Query data lake with T-SQL          ││
+│  │  Small, 3-10 nodes   │  │  Pay-per-query                       ││
+│  │  Auto-pause: 15 min  │  │                                      ││
+│  └──────────────────────┘  └──────────────────────────────────────┘│
+│                                                                     │
+│  ┌──────────────────────────────────────────────────────────────┐  │
+│  │  Dedicated SQL Pool (optional — high cost)                   │  │
+│  │  DW100c-DW30000c, MPP engine for complex analytics           │  │
+│  └──────────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────┘
+│
+┌─────────────────┐  ┌──────────────┐  ┌────────────────────────────┐
+│  Key Vault      │  │  Log Analytics│  │  User Identity             │
+│  Secrets/certs  │  │  Synapse logs │  │  Storage Blob Contributor  │
+└─────────────────┘  └──────────────┘  └────────────────────────────┘
+```
+
+## Resources Deployed
+
+| Resource | Type | Purpose |
+|----------|------|---------|
+| Synapse Workspace | `azurerm_synapse_workspace` | Central analytics platform |
+| ADLS Gen2 | `azurerm_storage_account` (HNS) | Data lake storage |
+| Spark Pool | `azurerm_synapse_spark_pool` | Big data / ML processing |
+| Dedicated SQL Pool | `azurerm_synapse_sql_pool` (optional) | DWH analytics |
+| Key Vault | `azurerm_key_vault` | Credentials management |
+| Log Analytics | `azurerm_log_analytics_workspace` | Diagnostic logs |
+| User Identity | `azurerm_user_assigned_identity` | Secretless auth |
+
+## CAF Compliance
+
+- **Naming**: `syn-`, `st` (ADLS), `kv-`, `log-`, `id-`
+- **Tagging**: 6 mandatory CAF tags including `DataClassification=Confidential`
+- **Network**: Managed VNet enabled for Synapse workspace
+- **Storage**: HNS (ADLS Gen2), TLS 1.2, no public blob access
+- **Monitoring**: SynapseRbacOperations, GatewayApiRequests, BuiltinSqlReqsEnded logs
+
+## Deployment
+
+```bash
+cd data/synapse-analytics-end-to-end
+
+cp terraform.tfvars.example terraform.tfvars
+terraform init
+terraform plan -out=tfplan
+terraform apply tfplan
+```
+
+## References
+
+- [Azure Synapse Analytics end-to-end](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end)
+- [Synapse Analytics documentation](https://learn.microsoft.com/en-us/azure/synapse-analytics/)
+- [ADLS Gen2 best practices](https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-best-practices)
+
+---
+*Made with IBM Bob — Azure Architecture Accelerator*
