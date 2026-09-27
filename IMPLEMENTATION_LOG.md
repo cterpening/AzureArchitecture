@@ -2,8 +2,8 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: None — all backlog items implemented as of 2026-05-20
-- **Last Confirmed**: 2026-05-20
+- **Current Next Item**: None — all backlog items complete. Consider additional security patterns (e.g., Azure Policy Initiative, Private Endpoint Landing Zone) or CAF remediation work.
+- **Last Confirmed**: 2026-05-22
 
 ## To Do
 - [x] 2026-04-27 13:36 EDT - Start implementation: Data lake with Azure Data Lake Storage (`data`), set status to `in-progress`, create catalog entry and solution folder
@@ -65,6 +65,8 @@
 
 ## Change Log
 
+- 2026-05-22 00:00 EDT - Completion update: Zero Trust Network with Azure Firewall Premium (#21) marked as `implemented`. Created 12 Terraform files (main, locals, variables, resource-group, networking, firewall, bastion, ddos, key-vault, identity, rbac, monitoring + outputs + tfvars.example), Bicep main.bicep + parameters.example.json, README.md (251 lines), ARCHITECTURE.md (263 lines), catalog entry, root README row. Terraform fmt/init/validate passed, Bicep build passed zero errors.
+- 2026-05-22 00:00 EDT - Maintenance: Remediated 11 Dependabot alerts. Bumped gunicorn>=22.0.0, requests>=2.33.0, azure-identity>=1.16.1, python-dotenv>=1.2.2, flask>=3.1.3 in ai-ml examples; azure-identity>=1.16.1 in data examples; Azure.Identity 1.10.4→1.11.4 in web/basic-web-application examples.
 - 2026-05-20 00:00 EDT - Completion update: Gaming Backend Services (#20) marked as `implemented`. Created 16 Terraform files (main, locals, variables, resource-group, networking, game-servers, cosmos-db, redis, event-hubs, web-pubsub, storage, api-management, front-door, monitoring, key-vault, outputs + tfvars example), Bicep main.bicep + 5 modules (game-servers, data, realtime, monitoring, key-vault), README.md, ARCHITECTURE.md, catalog entry.
 - 2026-05-20 00:00 EDT - Completion update: Azure Arc Hybrid Management (#19) marked as `implemented`. Created 11 Terraform files (main, locals, variables, resource-group, monitoring, key-vault, arc-servers, arc-kubernetes, policy, automation, outputs + tfvars example), Bicep main.bicep + 4 modules (monitoring, key-vault, policy, arc-kubernetes), README.md, ARCHITECTURE.md, catalog entry.
 - 2026-05-15 00:00 EDT - Completion update: SAP on Azure (#18) marked as `implemented`. Created 12 Terraform files (main, locals, variables, resource-group, networking, compute-ascs, compute-app, compute-hana, storage-anf, key-vault, monitoring, outputs + tfvars example), Bicep main.bicep + 4 modules (networking, compute, key-vault, monitoring), README.md, ARCHITECTURE.md, catalog entry, and root README row.
@@ -131,15 +133,23 @@
 | 18 | SAP on Azure | industry | 2026-05-15 | — | ✅ Terraform + Bicep |
 | 19 | Azure Arc Hybrid Management | hybrid | 2026-05-20 | — | ✅ Terraform + Bicep |
 | 20 | Gaming Backend Services | industry | 2026-05-20 | — | ✅ Terraform + Bicep |
+| 21 | Zero Trust Network with Azure Firewall Premium | security | 2026-05-22 | — | ✅ Terraform + Bicep |
 
 ## Planned Implementations
 
-All backlog items have been implemented.
+All architecture-pattern backlog items have been implemented. Maintenance backlog below.
+
+### Maintenance Backlog
+
+- [x] 2026-05-22 - Remediated Dependabot alerts (11 open: 2 high, 8 medium, 1 low) in example/sample code. All clean version bumps applied:
+  - `ai-ml/azure-openai-chat-baseline/examples/requirements.txt`: bumped `gunicorn` → `>=22.0.0`, `requests` → `>=2.33.0`, `azure-identity` → `>=1.16.1`, `python-dotenv` → `>=1.2.2`, `flask` → `>=3.1.3`
+  - `data/real-time-analytics-stream-analytics/examples/requirements.txt`: bumped `azure-identity` → `>=1.16.1`
+  - `web/basic-web-application/examples/BasicWebApp.csproj`: bumped `Azure.Identity` → `1.11.4`
 
 ## Statistics
 
-- **Total Completed**: 20
+- **Total Completed**: 21
 - **In Progress**: 0
 - **Planned**: 0
-- **Categories Covered**: integration (4), web (3), compute (2), networking (2), data (2), ai-ml (2), devops (1), industry (4), hybrid (1)
-- **Categories Pending**: security
+- **Categories Covered**: integration (4), web (3), compute (2), networking (2), data (2), ai-ml (2), devops (1), industry (4), hybrid (1), security (1)
+- **Categories Pending**: none

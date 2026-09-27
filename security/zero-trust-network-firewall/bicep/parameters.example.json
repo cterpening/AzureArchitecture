@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "projectName": {
+      "value": "ztfirewall"
+    },
+    "environment": {
+      "value": "prod"
+    },
+    "location": {
+      "value": "eastus"
+    },
+    "owner": {
+      "value": "Security-Team"
+    },
+    "costCenter": {
+      "value": "Security"
+    },
+    "firewallSkuTier": {
+      "value": "Premium"
+    },
+    "firewallAvailabilityZones": {
+      "value": ["1", "2", "3"]
+    },
+    "enableIdps": {
+      "value": true
+    },
+    "idpsMode": {
+      "value": "Alert"
+    },
+    "enableDnsProxy": {
+      "value": true
+    },
+    "enableBastion": {
+      "value": true
+    },
+    "bastionSku": {
+      "value": "Basic"
+    },
+    "logRetentionDays": {
+      "value": 90
+    },
+    "tags": {
+      "value": {
+        "BusinessUnit": "Platform",
+        "Criticality": "High"
+      }
+    }
+  }
+}
