@@ -1752,4 +1752,25 @@ entries:
       - bicep
       - caf
 
+  - id: integration-logic-apps-enterprise
+    name: Azure Logic Apps Enterprise Integration
+    category: integration
+    status: implemented
+    path: integration/logic-apps-enterprise
+    source: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/enterprise-integration/basic-enterprise-integration
+    description: >
+      Logic Apps Standard (WS1) with Service Bus Standard topics and subscriptions, Integration Account
+      (Basic) for B2B/EDI/XML, system-assigned managed identity with RBAC on Service Bus.
+    tags:
+      - logic-apps
+      - service-bus
+      - integration-account
+      - b2b
+      - edi
+      - enterprise-integration
+      - managed-identity
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

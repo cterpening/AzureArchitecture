@@ -113,6 +113,7 @@ Catalog entries should use one of these statuses:
 | Azure Data Factory ETL Pipeline | data | ✅ implemented | `data/data-factory-etl/` | [ETL on Azure](https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl) |
 | Azure Databricks Delta Lake | data | ✅ implemented | `data/databricks-delta-lake/` | [Modern analytics with Azure Databricks](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture) |
 | Azure Cache for Redis | data | ✅ implemented | `data/azure-cache-redis/` | [Caching guidance on Azure](https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching) |
+| Azure Logic Apps Enterprise Integration | integration | ✅ implemented | `integration/logic-apps-enterprise/` | [Basic enterprise integration](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/enterprise-integration/basic-enterprise-integration) |
 
 ## Per-Solution Documentation Standard
 
