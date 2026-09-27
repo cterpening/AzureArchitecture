@@ -1,0 +1,69 @@
+# Azure Confidential Computing
+
+## Overview
+
+Deploys an **Azure Confidential VM** using the DCsv3 series (`Standard_DC4s_v3`) with **Secure Boot**, **vTPM**, and hardware-based Trusted Execution Environment (TEE). Includes Azure Key Vault Premium for attestation key management and Log Analytics for audit logging.
+
+## Architecture
+
+```
+Resource Group
+├── Confidential VM (DCsv3, vTPM + Secure Boot, CVM image)
+│   ├── User-Assigned Managed Identity
+│   └── Premium OS Disk (DiskWithVMGuestState encryption)
+├── Key Vault (Premium SKU, purge protection, RBAC)
+├── Virtual Network → Confidential Subnet (NSG: deny all inbound)
+└── Log Analytics Workspace (90-day retention)
+```
+
+## CAF Compliance
+
+| Check | Status |
+|-------|--------|
+| Naming convention (vm-cc-, kv-, vnet-, log-) | ✅ |
+| All 6 mandatory tags (DataClassification=Confidential) | ✅ |
+| User-assigned managed identity | ✅ |
+| Key Vault Premium with purge protection | ✅ |
+| vTPM + Secure Boot | ✅ |
+| NSG deny-all inbound | ✅ |
+
+## Usage
+
+### Terraform
+
+```hcl
+terraform init
+terraform plan \
+  -var="project_name=mycc" \
+  -var="ssh_public_key=$(cat ~/.ssh/id_rsa.pub)"
+terraform apply \
+  -var="project_name=mycc" \
+  -var="ssh_public_key=$(cat ~/.ssh/id_rsa.pub)"
+```
+
+### Bicep
+
+```bash
+az group create --name rg-mycc-dev --location eastus
+az deployment group create \
+  --resource-group rg-mycc-dev \
+  --template-file bicep/main.bicep \
+  --parameters projectName=mycc sshPublicKey="$(cat ~/.ssh/id_rsa.pub)"
+```
+
+## Variables
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `project_name` | string | — | Project name (lowercase alphanumeric, max 12) |
+| `environment` | string | `dev` | dev / staging / prod |
+| `location` | string | `eastus` | Azure region (DCsv3 availability: eastus, westeurope, etc.) |
+| `admin_username` | string | `azureadmin` | VM admin username |
+| `ssh_public_key` | string | — | SSH public key for VM access |
+| `log_retention_days` | number | `90` | Log Analytics retention |
+
+## References
+
+- [Azure Confidential Computing overview](https://learn.microsoft.com/en-us/azure/confidential-computing/overview)
+- [Confidential VMs](https://learn.microsoft.com/en-us/azure/confidential-computing/confidential-vm-overview)
+- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/browse/)
