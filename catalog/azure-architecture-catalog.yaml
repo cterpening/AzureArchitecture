@@ -840,4 +840,135 @@ entries:
       - Metric alert on FirewallHealth
       - All 6 mandatory CAF tags including DataClassification=Confidential
 
+  - id: compute-aks-microservices-service-mesh
+    title: AKS Microservices with Istio Service Mesh
+    category: compute
+    status: implemented
+    path: compute/aks-microservices-service-mesh/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-microservices/aks-microservices
+      article_title: Microservices architecture on Azure Kubernetes Service
+      note: AKS with Istio managed add-on, Azure CNI Overlay, Cilium, OIDC Workload Identity, ACR Premium
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: false
+      readme_path: compute/aks-microservices-service-mesh/README.md
+      architecture_path: compute/aks-microservices-service-mesh/ARCHITECTURE.md
+      terraform_path: compute/aks-microservices-service-mesh/
+      bicep_path: compute/aks-microservices-service-mesh/bicep/
+      has_terraform: true
+      has_bicep: true
+    tags:
+      - aks
+      - kubernetes
+      - istio
+      - service-mesh
+      - azure-cni-overlay
+      - cilium
+      - workload-identity
+      - oidc
+      - acr
+      - key-vault
+      - managed-identity
+      - terraform
+      - bicep
+    notes:
+      - Full Terraform and Bicep implementations
+      - Istio managed add-on with configurable ingress gateway
+      - Azure CNI Overlay with Cilium eBPF network policy
+      - OIDC issuer and Workload Identity enabled
+      - System + User node pools, both zone-redundant
+      - ACR Premium with AcrPull role assignment
+
+  - id: compute-aks-secure-baseline-pci
+    title: AKS Secure Baseline for PCI-DSS
+    category: compute
+    status: implemented
+    path: compute/aks-secure-baseline-pci/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-pci/aks-pci-intro
+      article_title: AKS regulated cluster for PCI-DSS 3.2.1
+      note: Private AKS cluster with Azure Firewall egress, UDR, private ACR, PCI-DSS controls
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: false
+      readme_path: compute/aks-secure-baseline-pci/README.md
+      architecture_path: compute/aks-secure-baseline-pci/ARCHITECTURE.md
+      terraform_path: compute/aks-secure-baseline-pci/
+      bicep_path: compute/aks-secure-baseline-pci/bicep/
+      has_terraform: true
+      has_bicep: true
+    tags:
+      - aks
+      - kubernetes
+      - pci-dss
+      - private-cluster
+      - azure-firewall
+      - udr
+      - cilium
+      - acr-private
+      - key-vault
+      - image-cleaner
+      - workload-identity
+      - compliance
+      - terraform
+      - bicep
+    notes:
+      - Full Terraform and Bicep implementations
+      - Private AKS cluster (API server not internet-accessible)
+      - Azure Firewall Standard egress with AKS FQDN allow-list
+      - UDR with outboundType=userDefinedRouting
+      - ACR Premium with publicNetworkAccess=Disabled
+      - Image Cleaner every 48 hours
+      - 90-day log retention for PCI requirement 10.7
+      - DataClassification=Restricted
+
+  - id: ai-ml-aks-azure-ai-foundry
+    title: AKS with Azure AI Foundry — GenAI Workloads on Kubernetes
+    category: ai-ml
+    status: implemented
+    path: ai-ml/aks-azure-ai-foundry/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-baseline-landing-zone
+      article_title: Azure OpenAI chat baseline landing zone architecture
+      note: AKS cluster with Azure OpenAI, OIDC Workload Identity, optional GPU node pool for self-hosted inference
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: false
+      readme_path: ai-ml/aks-azure-ai-foundry/README.md
+      architecture_path: ai-ml/aks-azure-ai-foundry/ARCHITECTURE.md
+      terraform_path: ai-ml/aks-azure-ai-foundry/
+      bicep_path: ai-ml/aks-azure-ai-foundry/bicep/
+      has_terraform: true
+      has_bicep: true
+    tags:
+      - aks
+      - kubernetes
+      - azure-openai
+      - azure-ai-foundry
+      - gpu
+      - workload-identity
+      - oidc
+      - acr
+      - key-vault
+      - gpt-4o
+      - cognitive-services
+      - managed-identity
+      - terraform
+      - bicep
+    notes:
+      - Full Terraform and Bicep implementations
+      - Azure OpenAI with gpt-4o and text-embedding-ada-002 deployments
+      - OIDC Workload Identity for pod-level Azure RBAC (no API keys)
+      - Optional GPU node pool (Standard_NC6s_v3) with nvidia.com/gpu taint
+      - CPU worker pool for Azure OpenAI inference
+      - OpenAI Audit and RequestResponse diagnostic logs
+      - DataClassification=Confidential
+
 # Made with Bob
