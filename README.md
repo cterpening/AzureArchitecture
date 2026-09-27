@@ -105,6 +105,7 @@ Catalog entries should use one of these statuses:
 | Azure Communication Services | integration | ✅ implemented | `integration/azure-communication-services/` | [ACS overview](https://learn.microsoft.com/en-us/azure/communication-services/overview) |
 | Azure Confidential Computing | security | ✅ implemented | `security/confidential-computing/` | [Confidential Computing overview](https://learn.microsoft.com/en-us/azure/confidential-computing/overview) |
 | Azure DNS Private Resolver | networking | ✅ implemented | `networking/dns-private-resolver/` | [DNS Private Resolver overview](https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview) |
+| Azure Monitor SIEM with Sentinel | security | ✅ implemented | `security/azure-sentinel-siem/` | [Microsoft Sentinel overview](https://learn.microsoft.com/en-us/azure/sentinel/overview) |
 
 ## Per-Solution Documentation Standard
 

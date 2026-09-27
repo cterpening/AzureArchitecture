@@ -1580,4 +1580,25 @@ entries:
       - bicep
       - caf
 
+  - id: azure-sentinel-siem
+    name: Azure Monitor SIEM with Microsoft Sentinel
+    category: security
+    status: implemented
+    path: security/azure-sentinel-siem
+    source: https://learn.microsoft.com/en-us/azure/sentinel/overview
+    description: >
+      Cloud-native SIEM and SOAR using Microsoft Sentinel on a dedicated Log Analytics
+      workspace with scheduled analytics rules, watchlists, and Automation Account playbooks.
+    tags:
+      - sentinel
+      - siem
+      - soar
+      - log-analytics
+      - analytics-rules
+      - automation
+      - managed-identity
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

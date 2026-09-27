@@ -1,0 +1,63 @@
+# Azure Monitor SIEM with Microsoft Sentinel
+
+## Overview
+
+Deploys **Microsoft Sentinel** on a dedicated Log Analytics workspace for cloud-native SIEM and SOAR. Includes a scheduled analytics rule for brute-force detection, a Sentinel Watchlist, and an Azure Automation Account for playbook-driven incident response.
+
+## Architecture
+
+```
+Resource Group
+├── Log Analytics Workspace (Sentinel-dedicated, 90-day retention)
+│   └── Microsoft Sentinel (onboarded)
+│        ├── Scheduled Analytics Rule (brute force sign-in)
+│        └── Watchlist (Trusted IP Ranges)
+└── Azure Automation Account (playbook orchestration, SystemAssigned identity)
+```
+
+## CAF Compliance
+
+| Check | Status |
+|-------|--------|
+| Naming convention (law-sentinel-, auto-sentinel-) | ✅ |
+| All 6 mandatory tags (DataClassification=Restricted) | ✅ |
+| System-assigned managed identity on Automation | ✅ |
+| Diagnostic settings on Automation → Sentinel workspace | ✅ |
+| 90-day minimum retention | ✅ |
+
+## Usage
+
+### Terraform
+
+```hcl
+terraform init
+terraform plan -var="project_name=mysoc"
+terraform apply -var="project_name=mysoc"
+```
+
+### Bicep
+
+```bash
+az group create --name rg-mysoc-dev --location eastus
+az deployment group create \
+  --resource-group rg-mysoc-dev \
+  --template-file bicep/main.bicep \
+  --parameters projectName=mysoc
+```
+
+## Variables
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `project_name` | string | — | Project name (lowercase alphanumeric, max 12) |
+| `environment` | string | `dev` | dev / staging / prod |
+| `location` | string | `eastus` | Azure region |
+| `log_retention_days` | number | `90` | Log retention (min 30) |
+| `owner` | string | `Security-Team` | Owner tag |
+| `cost_center` | string | `Security` | Cost center tag |
+
+## References
+
+- [Microsoft Sentinel overview](https://learn.microsoft.com/en-us/azure/sentinel/overview)
+- [Sentinel analytics rules](https://learn.microsoft.com/en-us/azure/sentinel/detect-threats-built-in)
+- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/browse/)
