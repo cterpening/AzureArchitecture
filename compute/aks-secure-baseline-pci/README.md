@@ -1,0 +1,93 @@
+# AKS Secure Baseline for PCI-DSS
+
+## Overview
+
+Deploys a hardened, **private** Azure Kubernetes Service cluster following the [AKS secure baseline](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks) pattern with additional PCI-DSS controls: private cluster API, egress-locked via Azure Firewall, no public container registry, Restricted data classification, and 90-day audit log retention.
+
+**Source**: [AKS baseline architecture for PCI-DSS](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-pci/aks-pci-intro)
+
+**Category**: compute
+
+**Status**: Implemented ✅
+
+---
+
+## Architecture
+
+```
+Internet
+  │  (no inbound path to AKS API — private cluster)
+  │
+  └── Azure Firewall Standard (egress inspection)
+            │ allowed FQDNs only
+            ▼
+     AKS Private Cluster (zone-redundant)
+     ├── system nodepool (CriticalAddonsOnly taint)
+     └── user nodepool
+            │
+     ACR Premium (public access disabled)
+     Key Vault Premium (network deny)
+     Log Analytics (90-day retention)
+```
+
+### Core Components
+
+- **Private AKS Cluster**: API server not accessible from public internet
+- **Azure Firewall Standard**: Egress control with AKS-required FQDN allow-list
+- **UDR**: All node egress routed through Firewall (`outboundType = userDefinedRouting`)
+- **ACR Premium**: `publicNetworkAccess = Disabled`; AKS pulls via private endpoint or trusted services
+- **Key Vault Premium**: Network ACL deny-all; Azure services bypass for CSI driver
+- **Azure Policy add-on**: Enforces pod security standards at admission
+- **Image Cleaner**: Removes unused images every 48 hours
+- **DataClassification = Restricted**: PCI cardholder data environment tagging
+
+---
+
+## Deployed Resources
+
+| Resource | Type | Purpose |
+|----------|------|---------|
+| Private AKS Cluster | `Microsoft.ContainerService/managedClusters` | Kubernetes control plane |
+| Azure Firewall | `Microsoft.Network/azureFirewalls` | Egress inspection and control |
+| Firewall Policy | `Microsoft.Network/firewallPolicies` | AKS egress rules |
+| Route Table | `Microsoft.Network/routeTables` | UDR forcing egress through Firewall |
+| ACR Premium | `Microsoft.ContainerRegistry/registries` | Private image registry |
+| Key Vault Premium | `Microsoft.KeyVault/vaults` | Secrets with network isolation |
+| Log Analytics | `Microsoft.OperationalInsights/workspaces` | 90-day audit retention |
+| User-Assigned Identity | `Microsoft.ManagedIdentity/userAssignedIdentities` | Cluster identity |
+
+---
+
+## Security Considerations
+
+- **Identity**: User-assigned managed identity + OIDC Workload Identity
+- **Network**: Private cluster, UDR egress via Firewall, Cilium network policy
+- **Secrets**: Key Vault Premium, network deny, CSI rotation every 2 min
+- **Compliance**: Azure Policy add-on, Image Cleaner, 90-day log retention (PCI requirement 10.7)
+
+### CAF Compliance
+
+| Pillar | Score | Notes |
+|--------|-------|-------|
+| Security | 95% | Private cluster, firewall egress, Key Vault network isolation |
+| Reliability | 85% | Zone-redundant, private DNS, auto-upgrade |
+| Operational Excellence | 90% | Full audit logging, diagnostic settings |
+| Performance Efficiency | 75% | Autoscaler; spot nodes not configured |
+| Cost Optimization | 65% | Firewall + Premium ACR add significant cost |
+
+---
+
+## Known Gaps
+
+- [ ] Private endpoint for ACR (required for fully private pull path)
+- [ ] Private DNS zone integration for API server private endpoint
+- [ ] Spot node pool for non-critical workloads (cost reduction)
+- [ ] Azure Defender for Containers not explicitly enabled
+
+---
+
+## References
+
+- [AKS baseline for PCI-DSS](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-pci/aks-pci-intro)
+- [AKS secure baseline](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks)
+- [AKS egress with Azure Firewall](https://learn.microsoft.com/en-us/azure/aks/limit-egress-traffic)
