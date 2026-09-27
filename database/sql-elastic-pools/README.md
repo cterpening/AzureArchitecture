@@ -1,0 +1,97 @@
+# Azure SQL Database Elastic Pools
+
+## Summary
+
+Implements the [Azure SQL Database Elastic Pools](https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview) multi-tenant database pattern — a shared DTU resource pool across multiple tenant databases to optimise cost and manage resource bursts, with AAD authentication, managed identity, and Log Analytics diagnostics.
+
+## Source
+
+- **Browse URL**: <https://learn.microsoft.com/en-us/azure/architecture/browse/>
+- **Article URL**: <https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview>
+- **Article Title**: Azure SQL Database elastic pools
+
+## Category
+
+`database`
+
+## Status
+
+✅ implemented
+
+## Architecture Overview
+
+- **Azure SQL Server** — logical server v12, TLS 1.2, AAD admin, system-assigned identity
+- **Elastic Pool (Standard 100 DTU)** — shared compute resources across tenant databases
+- **Tenant Databases (A, B, C)** — three sample databases assigned to the pool with per-DB min/max DTU (0–50)
+- **Log Analytics** — SQL security audit events and basic metrics
+
+## Deployed Resources
+
+| Resource | CAF Name Pattern | Notes |
+|---|---|---|
+| Resource Group | `rg-<project>-<env>-<suffix>` | |
+| SQL Server | `sql-<project>-<env>-<suffix>` | v12, TLS 1.2 |
+| Elastic Pool | `ep-<project>-<env>-<suffix>` | Standard 100 DTU |
+| SQL DB (tenant-a) | `sqldb-<project>-tenant-a` | ElasticPool SKU |
+| SQL DB (tenant-b) | `sqldb-<project>-tenant-b` | ElasticPool SKU |
+| SQL DB (tenant-c) | `sqldb-<project>-tenant-c` | ElasticPool SKU |
+| Log Analytics | `log-<project>-<env>-<suffix>` | PerGB2018 |
+
+## Prerequisites
+
+- Terraform ≥ 1.0, Azure CLI ≥ 2.50
+- `Microsoft.Sql` resource provider registered
+
+## Usage — Terraform
+
+```bash
+cd database/sql-elastic-pools
+terraform init
+terraform plan \
+  -var="project_name=mypool" \
+  -var="environment=dev" \
+  -var="sql_admin_password=<secure-password>"
+terraform apply \
+  -var="project_name=mypool" \
+  -var="environment=dev" \
+  -var="sql_admin_password=<secure-password>"
+```
+
+## Usage — Bicep
+
+```bash
+az group create --name rg-mypool-dev --location eastus
+az deployment group create \
+  --resource-group rg-mypool-dev \
+  --template-file bicep/main.bicep \
+  --parameters projectName=mypool environment=dev sqlAdminPassword='<secure-password>'
+```
+
+## Customization
+
+| Variable | Default | Description |
+|---|---|---|
+| `pool_capacity_dtu` | `100` | Total pool DTU capacity |
+| `pool_max_size_gb` | `100` | Pool max size in GB |
+| `db_min_dtu` | `0` | Min DTU per database |
+| `db_max_dtu` | `50` | Max DTU per database |
+
+## Security Considerations
+
+- SQL Server uses AAD admin (current deployment principal)
+- Managed identity enabled for SQL Server
+- Firewall allows Azure Services only (0.0.0.0/0.0.0.0)
+- TLS 1.2 minimum enforced
+- `license_type = LicenseIncluded` — no BYOL assumptions
+
+## Cost Considerations
+
+- Standard Pool 100 DTU: ~$150/month for the pool
+- Each additional database in the pool: $0 (share the pool DTU)
+- Log Analytics: ~$2–5/month for SQL audit logs
+
+## Known Gaps
+
+- Private endpoint not configured — add `azurerm_private_endpoint` for VNet-connected scenarios
+- Elastic Job Agent not configured — add for cross-database job orchestration
+- Read replica / geo-replication not configured

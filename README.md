@@ -114,6 +114,7 @@ Catalog entries should use one of these statuses:
 | Azure Databricks Delta Lake | data | ✅ implemented | `data/databricks-delta-lake/` | [Modern analytics with Azure Databricks](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture) |
 | Azure Cache for Redis | data | ✅ implemented | `data/azure-cache-redis/` | [Caching guidance on Azure](https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching) |
 | Azure Logic Apps Enterprise Integration | integration | ✅ implemented | `integration/logic-apps-enterprise/` | [Basic enterprise integration](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/enterprise-integration/basic-enterprise-integration) |
+| Azure SQL Database Elastic Pools | database | ✅ implemented | `database/sql-elastic-pools/` | [Azure SQL elastic pools](https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview) |
 
 ## Per-Solution Documentation Standard
 
