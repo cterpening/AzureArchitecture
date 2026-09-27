@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #54 Microservices with Dapr on AKS (`compute/aks-dapr-microservices/`)
+- **Current Next Item**: #55 Azure OpenAI with APIM Token Throttling (`ai-ml/openai-apim-gateway/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #54: Microservices with Dapr on AKS (`compute/aks-dapr-microservices/`) — Terraform validated (deprecation warning only), Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #53: Azure SQL Database Elastic Pools (`database/sql-elastic-pools/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #52: Azure Logic Apps Enterprise Integration (`integration/logic-apps-enterprise/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #51: Azure Cache for Redis (`data/azure-cache-redis/`) — Terraform validated (deprecation warnings only), Bicep built, committed+pushed.
