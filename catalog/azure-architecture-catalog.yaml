@@ -1687,4 +1687,26 @@ entries:
       - bicep
       - caf
 
+  - id: data-data-factory-etl
+    name: Azure Data Factory ETL Pipeline
+    category: data
+    status: implemented
+    path: data/data-factory-etl
+    source: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl
+    description: >
+      Managed ETL/ELT with Azure Data Factory orchestrating ingest from external sources to
+      ADLS Gen2 landing zone, transformation to curated zone, and load to Azure SQL Database.
+      System-assigned managed identity with RBAC throughout; Key Vault for credentials.
+    tags:
+      - data-factory
+      - etl
+      - adls-gen2
+      - sql-database
+      - key-vault
+      - managed-identity
+      - data
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
