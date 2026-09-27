@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "projectName": { "value": "avdent" },
+    "environment": { "value": "dev" },
+    "location": { "value": "eastus" },
+    "owner": { "value": "IT-Team" },
+    "costCenter": { "value": "IT" },
+    "logRetentionDays": { "value": 30 },
+    "hostPoolType": { "value": "Pooled" },
+    "loadBalancerType": { "value": "BreadthFirst" },
+    "maxSessionsAllowed": { "value": 10 },
+    "sessionHostCount": { "value": 2 },
+    "sessionHostSize": { "value": "Standard_D4s_v4" },
+    "adminUsername": { "value": "avdadmin" },
+    "adminPassword": { "reference": { "keyVault": { "id": "/subscriptions/SUBSCRIPTION_ID/resourceGroups/RG_NAME/providers/Microsoft.KeyVault/vaults/KV_NAME" }, "secretName": "avd-admin-password" } }
+  }
+}

@@ -1,0 +1,30 @@
+data "azurerm_client_config" "current" {}
+
+resource "random_string" "suffix" {
+  length  = 6
+  special = false
+  upper   = false
+}
+
+locals {
+  resource_suffix     = var.resource_suffix != "" ? var.resource_suffix : random_string.suffix.result
+  resource_group_name = "rg-${var.project_name}-${var.environment}-${local.resource_suffix}"
+
+  workspace_name     = "avdws-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  host_pool_name     = "avdhp-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  app_group_name     = "avdag-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  vnet_name          = "vnet-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  log_analytics_name = "log-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  key_vault_name     = "kv-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  identity_name      = "id-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  storage_name       = "st${var.project_name}${local.resource_suffix}"
+
+  common_tags = merge({
+    Environment        = var.environment
+    Workload           = var.project_name
+    ManagedBy          = "Terraform"
+    Owner              = var.owner
+    CostCenter         = var.cost_center
+    DataClassification = "Confidential"
+  }, var.tags)
+}

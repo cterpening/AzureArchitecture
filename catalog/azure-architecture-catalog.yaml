@@ -1183,4 +1183,45 @@ entries:
       - VNet integration type configurable (None/External/Internal)
       - All 6 mandatory CAF tags
 
+  - id: compute-azure-virtual-desktop
+    title: Azure Virtual Desktop Enterprise
+    category: compute
+    status: implemented
+    path: compute/azure-virtual-desktop/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/wvd/windows-virtual-desktop
+      article_title: Azure Virtual Desktop for the enterprise
+      note: AVD Host Pool, App Group, Workspace, Windows 11 session hosts, FSLogix on Azure Files, NSG blocking direct RDP
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: false
+      readme_path: compute/azure-virtual-desktop/README.md
+      architecture_path: compute/azure-virtual-desktop/ARCHITECTURE.md
+      terraform_path: compute/azure-virtual-desktop/
+      bicep_path: compute/azure-virtual-desktop/bicep/
+      has_terraform: true
+      has_bicep: true
+    tags:
+      - azure-virtual-desktop
+      - avd
+      - fslogix
+      - windows-11
+      - session-hosts
+      - azure-files
+      - managed-identity
+      - key-vault
+      - log-analytics
+      - terraform
+      - bicep
+      - caf
+    notes:
+      - Full Terraform and Bicep implementations
+      - Pooled host pool with BreadthFirst load balancing
+      - Windows 11 23H2 AVD multi-session image
+      - FSLogix profiles on Azure Files with AAD Kerberos auth
+      - NSG blocks direct RDP; only WindowsVirtualDesktop service tag allowed
+      - All 6 mandatory CAF tags including DataClassification=Confidential
+
 # Made with Bob

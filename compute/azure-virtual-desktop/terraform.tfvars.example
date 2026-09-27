@@ -1,0 +1,22 @@
+project_name         = "avdent"
+environment          = "dev"
+location             = "eastus"
+owner                = "IT-Team"
+cost_center          = "IT"
+log_retention_days   = 30
+
+vnet_address_space        = "10.20.0.0/16"
+session_host_subnet_prefix = "10.20.1.0/24"
+
+host_pool_type       = "Pooled"
+load_balancer_type   = "BreadthFirst"
+max_sessions_allowed = 10
+
+session_host_count = 2
+session_host_size  = "Standard_D4s_v4"
+admin_username     = "avdadmin"
+admin_password     = "ChangeMe123!"  # Store in Key Vault in production
+
+tags = {
+  Tier = "End-User-Computing"
+}
