@@ -2,10 +2,12 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #36 — Microsoft Fabric Analytics Platform (`data/microsoft-fabric-analytics/`)
+- **Current Next Item**: #37 — Azure Red Hat OpenShift (`compute/azure-red-hat-openshift/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #36: Microsoft Fabric Analytics Platform (`data/microsoft-fabric-analytics/`) — Terraform validated, Bicep built, committed+pushed
+
 - [x] 2026-05-23 EDT - Complete #35: Azure SQL Managed Instance (`database/sql-managed-instance/`) — Terraform validated, Bicep built, committed+pushed
 
 - [x] 2026-05-23 EDT - Complete #34: Azure App Service Landing Zone (`web/app-service-landing-zone/`) — Terraform validated, Bicep built, committed+pushed

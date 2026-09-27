@@ -1400,4 +1400,34 @@ entries:
       - bicep
       - caf
 
+  - id: data-microsoft-fabric-analytics
+    title: Microsoft Fabric Analytics Platform
+    category: data
+    status: implemented
+    path: data/microsoft-fabric-analytics/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start
+      article_title: Microsoft Fabric analytics
+      note: Fabric capacity (F2-F2048) via Bicep + ADLS Gen2 OneLake companion via Terraform; Fabric workspaces configured post-deployment
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: false
+      readme_path: data/microsoft-fabric-analytics/README.md
+      architecture_path: data/microsoft-fabric-analytics/ARCHITECTURE.md
+      terraform_path: data/microsoft-fabric-analytics/
+      bicep_path: data/microsoft-fabric-analytics/bicep/
+      has_terraform: true
+      has_bicep: true
+    tags:
+      - microsoft-fabric
+      - analytics
+      - adls-gen2
+      - onelake
+      - managed-identity
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

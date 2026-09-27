@@ -97,6 +97,7 @@ Catalog entries should use one of these statuses:
 | Azure Service Bus Messaging Patterns | integration | ✅ implemented | `integration/service-bus-messaging/` | [Enterprise messaging with Service Bus](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/enterprise-integration/queues-events) |
 | Azure App Service Landing Zone | web | ✅ implemented | `web/app-service-landing-zone/` | [App Service baseline architecture](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant) |
 | Azure SQL Managed Instance | database | ✅ implemented | `database/sql-managed-instance/` | [SQL MI landing zone](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/sql-managed-instance-landing-zone) |
+| Microsoft Fabric Analytics Platform | data | ✅ implemented | `data/microsoft-fabric-analytics/` | [Microsoft Fabric analytics](https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start) |
 
 ## Per-Solution Documentation Standard
 
