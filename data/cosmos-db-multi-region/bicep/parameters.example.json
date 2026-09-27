@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "projectName": { "value": "cosmosmr" },
+    "environment": { "value": "dev" },
+    "location": { "value": "eastus" },
+    "owner": { "value": "Data-Team" },
+    "costCenter": { "value": "Data" },
+    "logRetentionDays": { "value": 30 },
+    "consistencyLevel": { "value": "Session" },
+    "secondaryLocation": { "value": "westus" },
+    "enableMultiWrite": { "value": true }
+  }
+}

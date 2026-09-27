@@ -2,10 +2,12 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #31 — Azure Cosmos DB Multi-Region Write (`data/cosmos-db-multi-region/`)
+- **Current Next Item**: #32 — Azure Synapse Analytics End-to-End (`data/synapse-analytics-end-to-end/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #31: Azure Cosmos DB Multi-Region Write (`data/cosmos-db-multi-region/`) — Terraform validated, Bicep built, committed+pushed
+
 - [x] 2026-05-23 EDT - Complete #30: Azure Virtual Desktop Enterprise (`compute/azure-virtual-desktop/`) — Terraform validated, Bicep built, committed+pushed
 
 - [x] 2026-05-23 EDT - Complete #29: Azure API Management Developer Portal (`integration/apim-developer-portal/`) — Terraform validated, Bicep built, committed+pushed
