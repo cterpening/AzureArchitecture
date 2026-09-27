@@ -1,5 +1,7 @@
 # Azure Architecture Implementations Catalog
 
+> **Built with [IBM Bob](https://www.ibm.com/products/ibm-bob)** — the majority of the implementations, documentation, IaC validation, and tracking in this repository were generated and maintained by IBM Bob, an AI software engineering assistant. Bob scaffolded each pattern, wrote and validated Terraform and Bicep, authored README and ARCHITECTURE docs, and managed all Git commits end-to-end with minimal human intervention.
+
 This repository is organized to track and implement Azure Architecture Center solutions as reusable infrastructure and documentation assets.
 
 ## Repository Goals
@@ -81,6 +83,9 @@ Catalog entries should use one of these statuses:
 | Azure Arc Hybrid Management | hybrid | ✅ implemented | `industry/azure-arc/` | [Azure Arc-enabled Kubernetes with GitOps](https://learn.microsoft.com/en-us/azure/architecture/hybrid/arc-hybrid-kubernetes) |
 | Gaming Backend Services | industry | ✅ implemented | `industry/gaming-backend/` | [Azure multiplayer game backend](https://learn.microsoft.com/en-us/gaming/azure/reference-architectures/multiplayer) |
 | Zero Trust Network with Azure Firewall Premium | security | ✅ implemented | `security/zero-trust-network-firewall/` | [Zero-trust network for web applications](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/application-gateway-before-azure-firewall) |
+| AKS Microservices with Istio Service Mesh | compute | ✅ implemented | `compute/aks-microservices-service-mesh/` | [Microservices on AKS](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-microservices/aks-microservices) |
+| AKS Secure Baseline for PCI-DSS | compute | ✅ implemented | `compute/aks-secure-baseline-pci/` | [AKS regulated cluster for PCI-DSS](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-pci/aks-pci-intro) |
+| AKS with Azure AI Foundry — GenAI Workloads on Kubernetes | ai-ml | ✅ implemented | `ai-ml/aks-azure-ai-foundry/` | [Azure OpenAI chat baseline landing zone](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-baseline-landing-zone) |
 
 ## Per-Solution Documentation Standard
 

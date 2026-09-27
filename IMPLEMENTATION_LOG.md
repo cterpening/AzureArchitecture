@@ -65,6 +65,9 @@
 
 ## Change Log
 
+- 2026-05-22 12:00 EDT - Completion update: AKS with Azure AI Foundry GenAI Workloads (#24) marked as `implemented`. Created 14 Terraform files (main, locals, variables, resource-group, networking, identity, storage, ai-services, key-vault, acr, aks, monitoring, outputs + tfvars.example), Bicep main.bicep, README.md, ARCHITECTURE.md, catalog entry.
+- 2026-05-22 12:00 EDT - Completion update: AKS Secure Baseline for PCI-DSS (#23) marked as `implemented`. Created 13 Terraform files (main, locals, variables, resource-group, networking, identity, acr, key-vault, aks, monitoring, outputs + tfvars.example), Bicep main.bicep, README.md, ARCHITECTURE.md, catalog entry.
+- 2026-05-22 12:00 EDT - Completion update: AKS Microservices with Istio Service Mesh (#22) marked as `implemented`. Created 12 Terraform files (main, locals, variables, resource-group, networking, identity, acr, key-vault, aks, monitoring, outputs + tfvars.example), Bicep main.bicep, README.md, ARCHITECTURE.md, catalog entry.
 - 2026-05-22 00:00 EDT - Completion update: Zero Trust Network with Azure Firewall Premium (#21) marked as `implemented`. Created 12 Terraform files (main, locals, variables, resource-group, networking, firewall, bastion, ddos, key-vault, identity, rbac, monitoring + outputs + tfvars.example), Bicep main.bicep + parameters.example.json, README.md (251 lines), ARCHITECTURE.md (263 lines), catalog entry, root README row. Terraform fmt/init/validate passed, Bicep build passed zero errors.
 - 2026-05-22 00:00 EDT - Maintenance: Remediated 11 Dependabot alerts. Bumped gunicorn>=22.0.0, requests>=2.33.0, azure-identity>=1.16.1, python-dotenv>=1.2.2, flask>=3.1.3 in ai-ml examples; azure-identity>=1.16.1 in data examples; Azure.Identity 1.10.4→1.11.4 in web/basic-web-application examples.
 - 2026-05-20 00:00 EDT - Completion update: Gaming Backend Services (#20) marked as `implemented`. Created 16 Terraform files (main, locals, variables, resource-group, networking, game-servers, cosmos-db, redis, event-hubs, web-pubsub, storage, api-management, front-door, monitoring, key-vault, outputs + tfvars example), Bicep main.bicep + 5 modules (game-servers, data, realtime, monitoring, key-vault), README.md, ARCHITECTURE.md, catalog entry.
@@ -133,11 +136,14 @@
 | 18 | SAP on Azure | industry | 2026-05-15 | — | ✅ Terraform + Bicep |
 | 19 | Azure Arc Hybrid Management | hybrid | 2026-05-20 | — | ✅ Terraform + Bicep |
 | 20 | Gaming Backend Services | industry | 2026-05-20 | — | ✅ Terraform + Bicep |
-| 21 | Zero Trust Network with Azure Firewall Premium | security | 2026-05-22 | — | ✅ Terraform + Bicep |
+| 21 | Zero Trust Network with Azure Firewall Premium | security | 2026-05-22 | a26ad2d | ✅ Terraform + Bicep |
+| 22 | AKS Microservices with Istio Service Mesh | compute | 2026-05-22 | — | ✅ Terraform + Bicep |
+| 23 | AKS Secure Baseline for PCI-DSS | compute | 2026-05-22 | — | ✅ Terraform + Bicep |
+| 24 | AKS with Azure AI Foundry — GenAI Workloads on Kubernetes | ai-ml | 2026-05-22 | — | ✅ Terraform + Bicep |
 
 ## Planned Implementations
 
-All architecture-pattern backlog items have been implemented. Maintenance backlog below.
+Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog below.
 
 ### Maintenance Backlog
 
@@ -148,8 +154,8 @@ All architecture-pattern backlog items have been implemented. Maintenance backlo
 
 ## Statistics
 
-- **Total Completed**: 21
-- **In Progress**: 0
-- **Planned**: 0
-- **Categories Covered**: integration (4), web (3), compute (2), networking (2), data (2), ai-ml (2), devops (1), industry (4), hybrid (1), security (1)
+- **Total Completed**: 24
+- **In Progress**: 22 more patterns planned (#25–#46)
+- **Planned**: 22
+- **Categories Covered**: integration (4), web (3), compute (4), networking (2), data (2), ai-ml (3), devops (1), industry (4), hybrid (1), security (1)
 - **Categories Pending**: none

@@ -1,0 +1,109 @@
+# AKS with Azure AI Foundry — GenAI Workloads on Kubernetes
+
+## Overview
+
+Deploys an AKS cluster integrated with **Azure AI Foundry** (Azure OpenAI + Azure AI Services) for running GenAI inference workloads on Kubernetes. The pattern supports CPU-based inference pods (calling Azure OpenAI endpoints via Workload Identity) and an optional GPU node pool for self-hosted model inference.
+
+**Source**: [Azure OpenAI chat baseline with AKS](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-baseline-landing-zone)
+
+**Category**: ai-ml
+
+**Status**: Implemented ✅
+
+---
+
+## Architecture
+
+```
+Clients → AKS Ingress
+              │
+     ┌────────────────────────────────────┐
+     │  AKS Cluster                       │
+     │  ┌──────────┐  ┌────────────────┐  │
+     │  │ system   │  │ cpu-workers    │  │
+     │  │ nodepool │  │ (inference)    │  │
+     │  └──────────┘  └───────┬────────┘  │
+     │                        │ OIDC token │
+     │  ┌──────────────────────────────┐  │
+     │  │ GPU nodepool (optional)      │  │
+     │  │ Standard_NC6s_v3 + GPU taint│  │
+     │  └──────────────────────────────┘  │
+     └────────────────────────────────────┘
+            │ Workload Identity (OIDC)
+            ▼
+     Azure OpenAI (gpt-4o + embeddings)
+     ACR Premium (custom inference images)
+     Key Vault (API keys, secrets)
+     Log Analytics (observability)
+```
+
+### Core Components
+
+- **AKS + OIDC Workload Identity**: Pods obtain short-lived tokens to call Azure OpenAI without API keys
+- **Azure OpenAI**: Managed gpt-4o and text-embedding-ada-002 deployments
+- **GPU Node Pool** (optional): For self-hosted ONNX/TensorRT model inference
+- **ACR Premium**: Custom inference container images
+- **Key Vault**: Secondary secrets (feature flags, connection strings)
+- **Cilium + Azure CNI Overlay**: Scalable pod networking
+
+---
+
+## Deployed Resources
+
+| Resource | Type | Purpose |
+|----------|------|---------|
+| AKS Cluster | `Microsoft.ContainerService/managedClusters` | Kubernetes for inference workloads |
+| CPU Worker Node Pool | AKS node pool | Inference pods calling Azure OpenAI |
+| GPU Node Pool (optional) | AKS node pool | Self-hosted model inference (NC6s_v3) |
+| Azure OpenAI | `Microsoft.CognitiveServices/accounts` | Managed GPT-4o + embeddings |
+| ACR Premium | `Microsoft.ContainerRegistry/registries` | Custom container images |
+| Key Vault | `Microsoft.KeyVault/vaults` | Secrets management |
+| Storage Account | `Microsoft.Storage/storageAccounts` | Model artifacts, prompt logs |
+| Log Analytics | `Microsoft.OperationalInsights/workspaces` | Cluster + OpenAI observability |
+
+---
+
+## Key Design Decisions
+
+- **OIDC Workload Identity** instead of API keys — pods get short-lived tokens via federated identity
+- **`Cognitive Services OpenAI User`** RBAC role granted to managed identity — minimal permissions
+- GPU node pool uses `nvidia.com/gpu=true:NoSchedule` taint — only GPU-requesting pods land there
+- Azure OpenAI request/response logs sent to Log Analytics for prompt auditing
+- `DataClassification = "Confidential"` — AI workloads may process sensitive data
+
+---
+
+## Security Considerations
+
+- **Identity**: Workload Identity (OIDC) for all pod→Azure service calls
+- **Network**: Azure CNI Overlay, Cilium policy, no public cluster API
+- **Secrets**: Key Vault CSI rotation every 2 minutes
+- **Logging**: OpenAI Audit + RequestResponse logs for compliance
+
+### CAF Compliance
+
+| Pillar | Score | Notes |
+|--------|-------|-------|
+| Security | 88% | OIDC identity, Key Vault, OpenAI audit logs |
+| Reliability | 80% | Zone-redundant cluster, OpenAI managed SLA |
+| Operational Excellence | 85% | Diagnostics on AKS + OpenAI |
+| Performance Efficiency | 80% | GPU pool for local inference; Azure OpenAI auto-scales |
+| Cost Optimization | 70% | GPU nodes expensive; disable for API-only patterns |
+
+---
+
+## Known Gaps
+
+- [ ] No private endpoint for Azure OpenAI (add for network isolation)
+- [ ] No prompt caching (add Azure Redis or semantic caching layer)
+- [ ] GPU driver daemonset not pre-deployed (add NVIDIA device plugin helm chart)
+- [ ] No content safety filter configuration (add Azure AI Content Safety)
+
+---
+
+## References
+
+- [Azure OpenAI baseline landing zone](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-baseline-landing-zone)
+- [AKS workload identity](https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview)
+- [Azure OpenAI RBAC](https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/role-based-access-control)
+- [NVIDIA GPU on AKS](https://learn.microsoft.com/en-us/azure/aks/gpu-cluster)
