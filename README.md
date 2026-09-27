@@ -87,6 +87,7 @@ Catalog entries should use one of these statuses:
 | AKS Secure Baseline for PCI-DSS | compute | ✅ implemented | `compute/aks-secure-baseline-pci/` | [AKS regulated cluster for PCI-DSS](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-pci/aks-pci-intro) |
 | AKS with Azure AI Foundry — GenAI Workloads on Kubernetes | ai-ml | ✅ implemented | `ai-ml/aks-azure-ai-foundry/` | [Azure OpenAI chat baseline landing zone](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-baseline-landing-zone) |
 | Azure AI Foundry Agent Service Baseline | ai-ml | ✅ implemented | `ai-ml/azure-ai-foundry-agent-baseline/` | [Azure AI Foundry Agent Service Baseline](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-baseline-landing-zone) |
+| Azure AI Foundry RAG with Azure AI Search | ai-ml | ✅ implemented | `ai-ml/azure-ai-foundry-rag/` | [RAG solution design guide](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/rag-solution-design-and-evaluation-guide) |
 
 ## Per-Solution Documentation Standard
 

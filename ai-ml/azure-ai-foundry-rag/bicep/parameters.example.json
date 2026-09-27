@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "projectName": { "value": "airag" },
+    "environment": { "value": "dev" },
+    "location": { "value": "eastus" },
+    "owner": { "value": "AI-Team" },
+    "costCenter": { "value": "AI-ML" },
+    "logRetentionDays": { "value": 30 },
+    "openAiSku": { "value": "S0" },
+    "aiSearchSku": { "value": "standard" },
+    "semanticSearchSku": { "value": "free" },
+    "deployFunctionApp": { "value": true }
+  }
+}
