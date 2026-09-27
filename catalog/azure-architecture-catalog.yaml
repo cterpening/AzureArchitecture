@@ -1541,4 +1541,24 @@ entries:
       - bicep
       - caf
 
+  - id: azure-confidential-computing
+    name: Azure Confidential Computing
+    category: security
+    status: implemented
+    path: security/confidential-computing
+    source: https://learn.microsoft.com/en-us/azure/confidential-computing/overview
+    description: >
+      Confidential VM using DCsv3 series with AMD SEV-SNP hardware TEE, vTPM, Secure Boot,
+      and DiskWithVMGuestState encryption. Key Vault Premium for attestation key management.
+    tags:
+      - confidential-computing
+      - tee
+      - vtpm
+      - secure-boot
+      - key-vault
+      - managed-identity
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

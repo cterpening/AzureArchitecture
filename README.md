@@ -103,6 +103,7 @@ Catalog entries should use one of these statuses:
 | Azure Kubernetes Fleet Manager | compute | ✅ implemented | `compute/aks-fleet-manager/` | [AKS Fleet Manager overview](https://learn.microsoft.com/en-us/azure/kubernetes-fleet/overview) |
 | Azure Digital Twins IoT Analytics | industry | ✅ implemented | `industry/azure-digital-twins/` | [Azure Digital Twins docs](https://learn.microsoft.com/en-us/azure/digital-twins/) |
 | Azure Communication Services | integration | ✅ implemented | `integration/azure-communication-services/` | [ACS overview](https://learn.microsoft.com/en-us/azure/communication-services/overview) |
+| Azure Confidential Computing | security | ✅ implemented | `security/confidential-computing/` | [Confidential Computing overview](https://learn.microsoft.com/en-us/azure/confidential-computing/overview) |
 
 ## Per-Solution Documentation Standard
 
