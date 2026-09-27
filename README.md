@@ -100,6 +100,7 @@ Catalog entries should use one of these statuses:
 | Microsoft Fabric Analytics Platform | data | ✅ implemented | `data/microsoft-fabric-analytics/` | [Microsoft Fabric analytics](https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start) |
 | Azure Red Hat OpenShift | compute | ✅ implemented | `compute/azure-red-hat-openshift/` | [ARO reference architecture](https://learn.microsoft.com/en-us/azure/openshift/intro-openshift) |
 | Azure Spring Apps Enterprise ⚠️ (retiring 2028) | compute | ✅ implemented | `compute/azure-spring-apps/` | [Azure Spring Apps docs](https://learn.microsoft.com/en-us/azure/spring-apps/) |
+| Azure Kubernetes Fleet Manager | compute | ✅ implemented | `compute/aks-fleet-manager/` | [AKS Fleet Manager overview](https://learn.microsoft.com/en-us/azure/kubernetes-fleet/overview) |
 
 ## Per-Solution Documentation Standard
 

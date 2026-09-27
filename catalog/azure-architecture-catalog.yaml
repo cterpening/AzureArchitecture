@@ -1483,4 +1483,24 @@ entries:
       - bicep
       - caf
 
+  - id: aks-fleet-manager
+    name: Azure Kubernetes Fleet Manager
+    category: compute
+    status: implemented
+    path: compute/aks-fleet-manager
+    source: https://learn.microsoft.com/en-us/azure/kubernetes-fleet/overview
+    description: >
+      Multi-cluster Kubernetes orchestration using AKS Fleet Manager hub cluster.
+      Enables workload placement, staged upgrades, and namespace propagation across
+      enrolled AKS member clusters.
+    tags:
+      - kubernetes
+      - aks
+      - multi-cluster
+      - fleet
+      - log-analytics
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
