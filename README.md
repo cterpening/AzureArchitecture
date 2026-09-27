@@ -96,6 +96,7 @@ Catalog entries should use one of these statuses:
 | Azure Synapse Analytics End-to-End | data | ✅ implemented | `data/synapse-analytics-end-to-end/` | [Synapse Analytics end-to-end](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end) |
 | Azure Service Bus Messaging Patterns | integration | ✅ implemented | `integration/service-bus-messaging/` | [Enterprise messaging with Service Bus](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/enterprise-integration/queues-events) |
 | Azure App Service Landing Zone | web | ✅ implemented | `web/app-service-landing-zone/` | [App Service baseline architecture](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant) |
+| Azure SQL Managed Instance | database | ✅ implemented | `database/sql-managed-instance/` | [SQL MI landing zone](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/sql-managed-instance-landing-zone) |
 
 ## Per-Solution Documentation Standard
 
