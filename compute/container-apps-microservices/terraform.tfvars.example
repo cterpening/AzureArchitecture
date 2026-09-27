@@ -1,0 +1,36 @@
+project_name = "caapps"
+environment  = "dev"
+location     = "eastus"
+owner        = "App-Team"
+cost_center  = "Engineering"
+
+log_retention_days = 30
+acr_sku            = "Basic"
+enable_service_bus = true
+service_bus_sku    = "Standard"
+
+vnet_address_space = "10.10.0.0/16"
+cae_subnet_prefix  = "10.10.0.0/23"
+
+container_apps = {
+  frontend = {
+    image        = "mcr.microsoft.com/azuredocs/containerapps-helloworld:latest"
+    cpu          = 0.25
+    memory       = "0.5Gi"
+    min_replicas = 1
+    max_replicas = 5
+    env_vars     = {}
+  }
+  api = {
+    image        = "mcr.microsoft.com/azuredocs/containerapps-helloworld:latest"
+    cpu          = 0.5
+    memory       = "1Gi"
+    min_replicas = 1
+    max_replicas = 10
+    env_vars     = {}
+  }
+}
+
+tags = {
+  Project = "ContainerApps-Demo"
+}

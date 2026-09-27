@@ -1100,4 +1100,47 @@ entries:
       - NSG on PE subnet with diagnostic logs
       - All 6 mandatory CAF tags
 
+  - id: compute-container-apps-microservices
+    title: Azure Container Apps Microservices
+    category: compute
+    status: implemented
+    path: compute/container-apps-microservices/
+    source:
+      browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/serverless/microservices-with-container-apps
+      article_title: Microservices with Azure Container Apps
+      note: CAE VNet-injected, dynamic Container Apps map, ACR, Service Bus KEDA scaling, Key Vault, App Insights
+    implementation:
+      type: terraform,bicep
+      has_architecture_doc: true
+      has_examples: false
+      readme_path: compute/container-apps-microservices/README.md
+      architecture_path: compute/container-apps-microservices/ARCHITECTURE.md
+      terraform_path: compute/container-apps-microservices/
+      bicep_path: compute/container-apps-microservices/bicep/
+      has_terraform: true
+      has_bicep: true
+    tags:
+      - container-apps
+      - microservices
+      - serverless
+      - keda
+      - azure-container-registry
+      - service-bus
+      - vnet-injection
+      - managed-identity
+      - key-vault
+      - log-analytics
+      - terraform
+      - bicep
+      - caf
+    notes:
+      - Full Terraform and Bicep implementations
+      - Dynamic container_apps map drives resource creation via for_each
+      - VNet-injected Container Apps Environment (min /23 subnet)
+      - Service Bus Standard with orders/notifications queues
+      - KEDA-ready for queue-depth based autoscaling
+      - ACR admin disabled, managed identity AcrPull only
+      - All 6 mandatory CAF tags
+
 # Made with Bob
