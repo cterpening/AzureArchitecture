@@ -95,6 +95,7 @@ Catalog entries should use one of these statuses:
 | Azure Cosmos DB Multi-Region Write | data | ✅ implemented | `data/cosmos-db-multi-region/` | [Globally distributed apps with Cosmos DB](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/globally-distributed-mission-critical-applications-using-cosmos-db) |
 | Azure Synapse Analytics End-to-End | data | ✅ implemented | `data/synapse-analytics-end-to-end/` | [Synapse Analytics end-to-end](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end) |
 | Azure Service Bus Messaging Patterns | integration | ✅ implemented | `integration/service-bus-messaging/` | [Enterprise messaging with Service Bus](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/enterprise-integration/queues-events) |
+| Azure App Service Landing Zone | web | ✅ implemented | `web/app-service-landing-zone/` | [App Service baseline architecture](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant) |
 
 ## Per-Solution Documentation Standard
 
