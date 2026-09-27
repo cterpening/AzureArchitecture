@@ -1773,4 +1773,25 @@ entries:
       - bicep
       - caf
 
+  - id: database-sql-elastic-pools
+    name: Azure SQL Database Elastic Pools
+    category: database
+    status: implemented
+    path: database/sql-elastic-pools
+    source: https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview
+    description: >
+      Multi-tenant SQL pattern using Azure SQL elastic pool to share DTU resources across tenant
+      databases. Standard pool 100 DTU with per-DB cap, AAD admin, system-assigned managed identity,
+      and SQL audit logs to Log Analytics.
+    tags:
+      - sql-database
+      - elastic-pool
+      - multi-tenant
+      - aad-auth
+      - managed-identity
+      - database
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
