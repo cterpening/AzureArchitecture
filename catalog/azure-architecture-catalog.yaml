@@ -3362,4 +3362,23 @@ entries:
     - terraform
     - bicep
     - caf
+- title: Azure Functions Durable (Fan-out/Fan-in)
+  category: compute
+  status: implemented
+  path: compute/functions-durable/
+  source: https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-cloud-backup
+  description: >
+    Azure Durable Functions hosting infrastructure (Linux Consumption, Python 3.11) with
+    App Insights (workspace-based), storage account task hub, and system-assigned identity.
+    Enables stateful fan-out/fan-in, chaining, async HTTP, and monitoring orchestration patterns.
+  tags:
+    - durable-functions
+    - fan-out
+    - orchestration
+    - serverless
+    - python
+    - compute
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
