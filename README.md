@@ -156,6 +156,7 @@ Catalog entries should use one of these statuses:
 | App Gateway WAF v2 | web | ✅ implemented | `web/app-gateway-waf-v2/` | [Application Gateway WAF](https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/ag-overview) |
 | Azure SQL Hyperscale | database | ✅ implemented | `database/sql-hyperscale/` | [SQL Hyperscale overview](https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hyperscale) |
 | Azure Database for MySQL Flexible Server | database | ✅ implemented | `database/mysql-flexible-server/` | [MySQL Flexible Server overview](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/overview) |
+| Azure Managed Redis (Premium) | database | ✅ implemented | `database/managed-redis/` | [Azure Cache for Redis overview](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-overview) |
 
 ## Per-Solution Documentation Standard
 
