@@ -25,6 +25,7 @@ Continue adding Azure Architecture Center IaC patterns (Terraform + Bicep) to `C
 - `azurerm_dashboard_grafana` subscription-scope RBAC in Bicep requires `targetScope='subscription'` — document as post-deploy CLI step instead
 - `azurerm_eventgrid_namespace` and related resources NOT in 3.x — use `azurerm_resource_group_template_deployment`
 - `azurerm_spring_cloud_service` provider `recovery_services` block → correct spelling is `recovery_service` (singular, no `vm_to_vm_replication_enabled` arg) → use `features {}` empty block
+- `azurerm_search_service` identity block does NOT support `identity_ids` in 3.x — use `type = "SystemAssigned"` only
 
 **Bicep constraints:**
 - Inline object shorthand `{ key: 'val'; key2: 'val2' }` causes BCP236 — always multiline
@@ -41,57 +42,47 @@ Continue adding Azure Architecture Center IaC patterns (Terraform + Bicep) to `C
 ## Accomplished
 
 ### Last commit
-`ba846f7` — `chore: update CONTINUATION_PROMPT — patterns #102-#121 all complete`
+`7156aaf` — `feat: add pattern #130 — Azure Managed Grafana + Prometheus (devops/grafana-prometheus)`
 
-### All Patterns #1–#121 — ALL COMMITTED + PUSHED
+### All Patterns #1–#130 — ALL COMMITTED + PUSHED
 
 | Range | Status |
 |---|---|
 | #1–#79 | ✅ committed (prior sessions) |
 | #80–#101 | ✅ committed (prior sessions) |
-| #102 | ✅ `e349c6c` Azure Container Apps Jobs |
-| #103 | ✅ `c56c715` Azure Managed Grafana |
-| #104 | ✅ `92afc8e` Azure Load Testing |
-| #105 | ✅ `8937b62` Azure Arc-Enabled Kubernetes |
-| #106 | ✅ `e65ab3f` Azure Service Bus Premium |
-| #107 | ✅ `a99c7fc` Azure OpenAI Assistants API |
-| #108 | ✅ `1ad66f7` Azure Cosmos DB Synapse Link |
-| #109 | ✅ `3dc1123` Azure Front Door + Private Link |
-| #110 | ✅ `ce8e14f` Azure Monitor Baseline |
-| #111 | ✅ `0d84524` Azure Backup + Recovery Services Vault |
-| #112 | ✅ `9d35fd9` Azure Site Recovery |
-| #113 | ✅ `09750a1` Azure Communication Services |
-| #114 | ✅ `8d6884b` Azure Event Grid MQTT Namespace |
-| #115 | ✅ `4dafa8c` Azure Arc-Enabled SQL Server |
-| #116 | ✅ `1fe609a` Azure Container Apps with Dapr |
-| #117 | ✅ `631e87b` Azure CDN + Blob Static Site |
-| #118 | ✅ `b8e7afe` AKS Workload Identity |
-| #119 | ✅ `e54713c` Azure AI Content Safety |
-| #120 | ✅ `c2bc379` Azure Policy + Defender for Cloud |
-| #121 | ✅ `240cb08` Azure Spring Apps Standard (v2) |
+| #102–#121 | ✅ committed (prior session, last = `ba846f7`) |
+| #122 | ✅ `94af908` Azure NetApp Files |
+| #123 | ✅ `c377ec7` Azure Databricks Unity Catalog |
+| #124 | ✅ `23ce547` Azure AI Search Semantic |
+| #125 | ✅ `35610fd` Azure Private DNS Zones |
+| #126 | ✅ `f5d94fc` Azure Traffic Manager |
+| #127 | ✅ `a972469` Azure Bastion |
+| #128 | ✅ `3d6a285` Azure Monitor Alerts + Action Groups |
+| #129 | ✅ `886da2c` Azure Service Health + Alerts |
+| #130 | ✅ `7156aaf` Azure Managed Grafana + Prometheus |
 
 ### Nothing uncommitted — repo is clean
 
-## Planned Next Patterns (#122–#131)
+## Planned Next Patterns (#131–#140)
 
 | # | Pattern | Path |
 |---|---|---|
-| 122 | Azure Virtual Desktop (AVD) | `compute/azure-virtual-desktop/` |
-| 123 | Azure NetApp Files | `storage/azure-netapp-files/` |
-| 124 | Azure Databricks Unity Catalog | `data/databricks-unity-catalog/` |
-| 125 | Azure AI Search (Semantic) | `ai-ml/ai-search-semantic/` |
-| 126 | Azure Private DNS Zones | `networking/private-dns-zones/` |
-| 127 | Azure Traffic Manager | `networking/traffic-manager/` |
-| 128 | Azure Bastion (Developer SKU) | `networking/azure-bastion/` |
-| 129 | Azure Monitor Alerts + Action Groups | `devops/monitor-alerts-action-groups/` |
-| 130 | Azure Service Health + Alerts | `devops/service-health-alerts/` |
-| 131 | Azure Managed Grafana + Prometheus | `devops/grafana-prometheus/` |
+| 131 | Azure Web PubSub | `web/azure-web-pubsub/` |
+| 132 | Azure API Management (Consumption SKU) | `integration/apim-consumption/` |
+| 133 | Azure Functions Durable (Fan-out/Fan-in) | `compute/functions-durable/` |
+| 134 | Azure Logic Apps Standard (VNet integrated) | `integration/logic-apps-standard/` |
+| 135 | Azure Cosmos DB for NoSQL (Serverless) | `data/cosmos-db-serverless/` |
+| 136 | Azure Database for MariaDB | `database/mariadb/` |
+| 137 | Azure IoT Central Application | `industry/iot-central/` |
+| 138 | Azure Maps | `industry/azure-maps/` |
+| 139 | Azure Cognitive Services Multi-Service | `ai-ml/cognitive-services/` |
+| 140 | Azure Bot Service | `ai-ml/azure-bot-service/` |
 
 ## Relevant Files / Directories
 
 ### Tracking files (updated every pattern)
-- `README.md` — index table has 121 rows (last = #121 Spring Apps)
-- `catalog/azure-architecture-catalog.yaml` — entries through #121 (~3150 lines)
+- `README.md` — index table has 130 rows (last = #130 Grafana + Prometheus)
+- `catalog/azure-architecture-catalog.yaml` — entries through #130
 - `IMPLEMENTATION_LOG.md` — footer stats outdated; append fresh entries
 - `CONTINUATION_PROMPT.md` — this file
 
@@ -101,4 +92,4 @@ Continue adding Azure Architecture Center IaC patterns (Terraform + Bicep) to `C
 
 ---
 
-**To resume**: Run `git status` to confirm clean repo, then write and process #122–#131 using the same per-pattern workflow: write Terraform → validate → write Bicep → build → write README + ARCHITECTURE → update README.md + catalog → commit + push.
+**To resume**: Run `git status` to confirm clean repo, then write and process #131–#140 using the same per-pattern workflow: write Terraform → validate → write Bicep → build → write README + ARCHITECTURE → update README.md + catalog → commit + push.
