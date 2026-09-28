@@ -193,6 +193,7 @@ Catalog entries should use one of these statuses:
 | Azure Service Health + Alerts | devops | ✅ implemented | `devops/service-health-alerts/` | [Azure Service Health overview](https://learn.microsoft.com/en-us/azure/service-health/overview) |
 | Azure Managed Grafana + Prometheus | devops | ✅ implemented | `devops/grafana-prometheus/` | [Azure Managed Grafana overview](https://learn.microsoft.com/en-us/azure/managed-grafana/overview) |
 | Azure Web PubSub | web | ✅ implemented | `web/azure-web-pubsub/` | [Azure Web PubSub overview](https://learn.microsoft.com/en-us/azure/azure-web-pubsub/overview) |
+| Azure API Management (Consumption SKU) | integration | ✅ implemented | `integration/apim-consumption/` | [APIM Consumption tier](https://learn.microsoft.com/en-us/azure/api-management/api-management-features) |
 
 ## Per-Solution Documentation Standard
 

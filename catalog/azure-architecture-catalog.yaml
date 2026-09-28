@@ -3343,4 +3343,23 @@ entries:
     - terraform
     - bicep
     - caf
+- title: Azure API Management (Consumption SKU)
+  category: integration
+  status: implemented
+  path: integration/apim-consumption/
+  source: https://learn.microsoft.com/en-us/azure/api-management/api-management-features
+  description: >
+    Azure API Management (Consumption SKU) with serverless per-call billing, system-assigned
+    managed identity, an Echo API demo with OpenAPI import, and rate-limit-by-key policy
+    (100 calls/60s). Ideal for low-volume and dev/test API gateway scenarios.
+  tags:
+    - api-management
+    - apim
+    - consumption
+    - api-gateway
+    - rate-limiting
+    - integration
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

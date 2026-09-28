@@ -1,0 +1,8 @@
+location            = "eastus2"
+environment         = "dev"
+workload            = "apim"
+owner               = "api-team"
+cost_center         = "CC-000"
+data_classification = "Internal"
+publisher_name      = "My Organization"
+publisher_email     = "apiteam@example.com"
