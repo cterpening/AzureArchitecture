@@ -143,6 +143,7 @@ Catalog entries should use one of these statuses:
 | Azure Service Fabric Stateful Microservices | compute | ✅ implemented | `compute/service-fabric-stateful/` | [Service Fabric overview](https://learn.microsoft.com/en-us/azure/service-fabric/service-fabric-overview) |
 | Azure Batch HPC Rendering Farm | compute | ✅ implemented | `compute/azure-batch-rendering/` | [Azure Batch overview](https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview) |
 | Microsoft Purview Data Governance | data | ✅ implemented | `data/purview-data-governance/` | [Microsoft Purview overview](https://learn.microsoft.com/en-us/azure/purview/overview) |
+| Event Hubs Kafka Endpoint | data | ✅ implemented | `data/event-hubs-kafka/` | [Event Hubs for Kafka](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-for-kafka-ecosystem-overview) |
 
 ## Per-Solution Documentation Standard
 

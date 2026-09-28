@@ -2364,4 +2364,26 @@ entries:
       - bicep
       - caf
 
+  - id: data-event-hubs-kafka
+    name: Event Hubs Kafka Endpoint — Kafka-Compatible Streaming
+    category: data
+    status: implemented
+    path: data/event-hubs-kafka/
+    source: https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-for-kafka-ecosystem-overview
+    description: >
+      Azure Event Hubs Standard with Kafka-compatible endpoint. Telemetry and
+      orders hubs with Avro capture to Blob Storage, schema registry, consumer
+      groups, and Log Analytics diagnostics. Drop-in replacement for Kafka
+      brokers — same producer/consumer code, just update bootstrap.servers.
+    tags:
+      - event-hubs
+      - kafka
+      - streaming
+      - capture
+      - schema-registry
+      - data
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

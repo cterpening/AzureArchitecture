@@ -1,0 +1,94 @@
+# Event Hubs Kafka Endpoint — Kafka-Compatible Streaming
+
+## Summary
+
+Azure Event Hubs with Kafka endpoint enabled, providing a Kafka-compatible streaming platform without running Kafka clusters. Includes capture to Azure Storage (Avro), schema registry, consumer groups, and Log Analytics diagnostics.
+
+## Source
+
+[Use Event Hubs from Apache Kafka applications](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-for-kafka-ecosystem-overview)
+
+## Category
+
+`data`
+
+## Implementation Status
+
+✅ Implemented — Terraform + Bicep
+
+## Architecture Overview
+
+- **Event Hubs Namespace** (Standard, Kafka-enabled) — acts as Kafka broker at port 9093 (SASL_SSL)
+- **Event Hubs** — `telemetry` (with Capture) and `orders` streams
+- **Schema Registry** — Avro schema group with Forward compatibility
+- **Capture** — automatic archiving of event data to Azure Blob Storage in Avro format
+- **Log Analytics** — operational and archive log diagnostics
+
+## Deployed Resources
+
+| Resource | Purpose |
+|---|---|
+| `azurerm_eventhub_namespace` | Kafka-compatible broker namespace |
+| `azurerm_eventhub` (telemetry) | High-volume telemetry stream with capture |
+| `azurerm_eventhub` (orders) | Order events stream |
+| `azurerm_eventhub_consumer_group` × 2 | Isolated consumer groups per hub |
+| `azurerm_eventhub_namespace_schema_group` | Avro schema enforcement |
+| `azurerm_storage_account` | Capture destination (Avro files) |
+| `azurerm_log_analytics_workspace` | Diagnostics |
+
+## Prerequisites
+
+- Azure subscription
+- Terraform >= 1.0, AzureRM provider ~> 3.0
+
+## Usage
+
+```bash
+cd data/event-hubs-kafka
+terraform init
+terraform apply -var="project_name=myproj" -var="environment=dev"
+```
+
+## Kafka Connection
+
+Kafka clients connect using:
+
+- **Bootstrap server**: `<namespace>.servicebus.windows.net:9093`
+- **Security protocol**: `SASL_SSL`
+- **SASL mechanism**: `PLAIN`
+- **Username**: `$ConnectionString`
+- **Password**: connection string from the namespace
+
+## Customization
+
+- Increase `throughput_units` and enable `auto_inflate_enabled` for production workloads
+- Add more event hubs for additional topics
+- Enable private endpoint for VNet isolation
+
+## Operational Considerations
+
+- Capture files arrive within 300 seconds or 300MB (whichever comes first)
+- Consumer groups provide isolation between different downstream processors
+- Schema Registry enforces schema compatibility across producers
+
+## Cost Considerations
+
+- Standard tier: ~$0.015/throughput unit/hour + ingress fees
+- Capture: additional cost per GB archived
+
+## Security Considerations
+
+- All connections require TLS 1.2
+- Kafka SASL/PLAIN uses connection strings as credentials
+- Use Managed Identity with `Azure Event Hubs Data Sender/Receiver` roles in production
+
+## Known Gaps
+
+- MSI-based Kafka authentication (OAuth) not configured — uses connection string auth
+- Private endpoint not included in this baseline
+
+## Next Steps
+
+- Switch to MSI OAuth token authentication for Kafka producers/consumers
+- Add VNet integration and private DNS zone
+- Configure dead-letter handling via separate event hub
