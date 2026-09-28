@@ -2682,4 +2682,25 @@ entries:
       - bicep
       - caf
 
+  - id: industry-retail-personalization
+    name: Retail Personalization Engine
+    category: industry
+    status: implemented
+    path: industry/retail-personalization/
+    source: https://learn.microsoft.com/en-us/azure/architecture/industries/retail
+    description: >
+      GPT-4o + Azure AI Search Standard + Cosmos DB for real-time retail
+      recommendations. User preferences container (400 RU/s, /userId partition),
+      Cosmos diagnostics to Log Analytics.
+    tags:
+      - retail
+      - personalization
+      - openai
+      - ai-search
+      - cosmos-db
+      - industry
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

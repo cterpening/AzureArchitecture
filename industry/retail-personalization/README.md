@@ -1,0 +1,88 @@
+# Pattern #98 — Retail Personalization Engine
+
+## Overview
+
+Deploys an **AI-powered retail personalization engine** combining Azure OpenAI (GPT-4o), Azure AI Search, and Cosmos DB. This architecture enables real-time product recommendations, personalized search results, and user preference storage for e-commerce and retail workloads.
+
+## Resources Deployed
+
+| Resource | Name Pattern | Purpose |
+|---|---|---|
+| Resource Group | `rg-<project>-<suffix>` | Logical container |
+| Log Analytics Workspace | `log-<project>-<suffix>` | Centralised monitoring |
+| Azure OpenAI | `oai-<project>-<suffix>` | GPT-4o model endpoint |
+| OpenAI Deployment | `gpt-4o` | GPT-4o 2024-11-20 standard deployment |
+| Azure AI Search | `srch-<project>-<suffix>` | Vector & semantic search |
+| Cosmos DB Account | `cosmos-<project>-<suffix>` | User preference store |
+| Cosmos DB Database | `recommendations` | SQL API database |
+| Cosmos DB Container | `user-preferences` | Partitioned by `/userId` |
+| Diagnostic Setting | `diag-cosmos-<suffix>` | Log/metric forwarding |
+
+## Prerequisites
+
+- Azure subscription with Contributor access
+- OpenAI service quota approved for `gpt-4o` in your target region
+- Resource providers `Microsoft.CognitiveServices`, `Microsoft.Search`, `Microsoft.DocumentDB` registered
+- Terraform >= 1.3 or Azure CLI / Bicep toolchain
+
+## Usage — Terraform
+
+```hcl
+module "retail_personalization" {
+  source       = "./industry/retail-personalization"
+  project_name = "retailapp"
+  environment  = "prod"
+  location     = "eastus"
+  owner        = "ecommerce-team"
+  cost_center  = "CC-3001"
+}
+```
+
+```bash
+terraform init
+terraform plan -var="project_name=retailapp" -var="owner=ecommerce-team" -var="cost_center=CC-3001"
+terraform apply
+```
+
+## Usage — Bicep
+
+```bash
+az group create --name rg-retailapp-prod --location eastus
+az deployment group create \
+  --resource-group rg-retailapp-prod \
+  --template-file bicep/main.bicep \
+  --parameters projectName=retailapp owner=ecommerce-team costCenter=CC-3001
+```
+
+## Variables
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `project_name` | string | — | Project name (max 14, lowercase alphanumeric) |
+| `environment` | string | `dev` | Environment (dev/staging/prod) |
+| `location` | string | `eastus` | Azure region |
+| `log_retention_days` | number | `30` | Log Analytics retention (days) |
+| `owner` | string | — | Owner tag value |
+| `cost_center` | string | — | Cost centre tag value |
+| `tags` | map(string) | `{}` | Additional tags |
+
+## Outputs
+
+| Name | Description |
+|---|---|
+| `resource_group_name` | Resource group name |
+| `openai_endpoint` | Azure OpenAI endpoint URL |
+| `search_service_name` | AI Search service name |
+| `cosmosdb_endpoint` | Cosmos DB endpoint URL |
+| `log_analytics_workspace_id` | Log Analytics workspace resource ID |
+
+## Region Considerations
+
+GPT-4o model availability varies by region. Supported regions include: East US, East US 2, Sweden Central, West Europe. Verify quota availability before deploying to a non-default region.
+
+## Cost Considerations
+
+- Azure OpenAI (S0): Pay-per-token, no base charge — GPT-4o at ~$0.005/1K input tokens
+- AI Search Standard: ~$250/month per replica/partition unit
+- Cosmos DB (400 RU/s): ~$23/month for provisioned throughput
+- Consider Serverless Cosmos DB for dev/low-traffic environments
