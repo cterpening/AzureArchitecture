@@ -138,6 +138,7 @@ Catalog entries should use one of these statuses:
 | LLM Fine-Tuning on Azure AI Foundry | ai-ml | ✅ implemented | `ai-ml/ai-foundry-llm-fine-tuning/` | [Fine-tune models in AI Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/concepts/fine-tuning-overview) |
 | Responsible AI Governance Dashboard | ai-ml | ✅ implemented | `ai-ml/responsible-ai-dashboard/` | [RAI dashboard overview](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard) |
 | Multi-Modal AI — Vision + Language | ai-ml | ✅ implemented | `ai-ml/multimodal-vision-language/` | [GPT-4o vision](https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/gpt-with-vision) |
+| Azure Container Instances | compute | ✅ implemented | `compute/container-instances/` | [ACI overview](https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview) |
 
 ## Per-Solution Documentation Standard
 

@@ -2257,4 +2257,24 @@ entries:
       - bicep
       - caf
 
+  - id: compute-container-instances
+    name: Azure Container Instances
+    category: compute
+    status: implemented
+    path: compute/container-instances
+    source: https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview
+    description: >
+      VNet-injected ACI container groups with user-assigned MSI for ACR pull.
+      Web workload container (OnFailure restart) and one-shot init job container
+      (Never restart). Log Analytics diagnostics integration.
+    tags:
+      - container-instances
+      - aci
+      - vnet-injection
+      - acr
+      - compute
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
