@@ -163,6 +163,16 @@ Catalog entries should use one of these statuses:
 | Finance — Payment Processing and Fraud Detection | industry | ✅ implemented | `industry/finance-payment-fraud/` | [Azure for Financial Services](https://learn.microsoft.com/en-us/azure/architecture/industries/finance) |
 | Connected Factory / Industry 4.0 | industry | ✅ implemented | `industry/connected-factory-iiot/` | [Azure IoT Hub overview](https://learn.microsoft.com/en-us/azure/iot-hub/iot-concepts-and-iot-hub) |
 | Azure CycleCloud HPC on Azure | hpc | ✅ implemented | `hpc/cyclecloud-hpc/` | [Azure CycleCloud overview](https://learn.microsoft.com/en-us/azure/cyclecloud/overview) |
+| Azure Container Apps Jobs | compute | ✅ implemented | `compute/container-apps-jobs/` | [Container Apps Jobs](https://learn.microsoft.com/en-us/azure/container-apps/jobs) |
+| Azure Managed Grafana | devops | ✅ implemented | `devops/managed-grafana/` | [Azure Managed Grafana](https://learn.microsoft.com/en-us/azure/managed-grafana/overview) |
+| Azure Load Testing | devops | ✅ implemented | `devops/azure-load-testing/` | [Azure Load Testing overview](https://learn.microsoft.com/en-us/azure/load-testing/overview-what-is-azure-load-testing) |
+| Azure Arc-Enabled Kubernetes | hybrid | ✅ implemented | `hybrid/arc-enabled-kubernetes/` | [Arc-enabled Kubernetes](https://learn.microsoft.com/en-us/azure/azure-arc/kubernetes/overview) |
+| Azure Service Bus Premium | integration | ✅ implemented | `integration/service-bus-premium/` | [Service Bus Premium](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-premium-messaging) |
+| Azure OpenAI Assistants API | ai-ml | ✅ implemented | `ai-ml/openai-assistants/` | [Azure OpenAI Assistants](https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/assistants) |
+| Azure Cosmos DB Synapse Link | data | ✅ implemented | `data/cosmos-db-synapse-link/` | [Cosmos DB Synapse Link](https://learn.microsoft.com/en-us/azure/cosmos-db/synapse-link) |
+| Azure Front Door + Private Link | networking | ✅ implemented | `networking/front-door-private-link/` | [Front Door Private Link](https://learn.microsoft.com/en-us/azure/frontdoor/private-link) |
+| Azure Monitor Baseline | devops | ✅ implemented | `devops/azure-monitor-baseline/` | [Azure Monitor overview](https://learn.microsoft.com/en-us/azure/azure-monitor/overview) |
+| Azure Backup + Recovery Services Vault | devops | ✅ implemented | `devops/backup-recovery-vault/` | [Azure Backup overview](https://learn.microsoft.com/en-us/azure/backup/backup-overview) |
 
 ## Per-Solution Documentation Standard
 

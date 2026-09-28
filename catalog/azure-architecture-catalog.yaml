@@ -2766,4 +2766,193 @@ entries:
       - bicep
       - caf
 
+  - id: compute-container-apps-jobs
+    name: Azure Container Apps Jobs
+    category: compute
+    status: implemented
+    path: compute/container-apps-jobs/
+    source: https://learn.microsoft.com/en-us/azure/container-apps/jobs
+    description: >
+      Scheduled (cron) and event-driven (KEDA queue) Container App Jobs in a
+      shared environment. SystemAssigned MSI with Storage Blob Data Contributor.
+    tags:
+      - container-apps
+      - jobs
+      - keda
+      - serverless
+      - compute
+      - terraform
+      - bicep
+      - caf
+
+  - id: devops-managed-grafana
+    name: Azure Managed Grafana
+    category: devops
+    status: implemented
+    path: devops/managed-grafana/
+    source: https://learn.microsoft.com/en-us/azure/managed-grafana/overview
+    description: >
+      Azure Managed Grafana Standard (v10) with API key, deterministic outbound IP,
+      SystemAssigned MSI. Monitoring Reader subscription-scope RBAC via CLI post-deploy.
+    tags:
+      - grafana
+      - monitoring
+      - dashboards
+      - devops
+      - terraform
+      - bicep
+      - caf
+
+  - id: devops-azure-load-testing
+    name: Azure Load Testing
+    category: devops
+    status: implemented
+    path: devops/azure-load-testing/
+    source: https://learn.microsoft.com/en-us/azure/load-testing/overview-what-is-azure-load-testing
+    description: >
+      Azure Load Testing resource with Storage Account for JMX scripts and
+      Load Test Contributor RBAC for deploying identity.
+    tags:
+      - load-testing
+      - performance-testing
+      - jmeter
+      - devops
+      - terraform
+      - bicep
+      - caf
+
+  - id: hybrid-arc-enabled-kubernetes
+    name: Azure Arc-Enabled Kubernetes
+    category: hybrid
+    status: implemented
+    path: hybrid/arc-enabled-kubernetes/
+    source: https://learn.microsoft.com/en-us/azure/azure-arc/kubernetes/overview
+    description: >
+      Arc-connected Kubernetes cluster with Flux GitOps extension (microsoft.flux,
+      stable release train) and Log Analytics diagnostics.
+    tags:
+      - azure-arc
+      - kubernetes
+      - gitops
+      - flux
+      - hybrid
+      - terraform
+      - bicep
+      - caf
+
+  - id: integration-service-bus-premium
+    name: Azure Service Bus Premium
+    category: integration
+    status: implemented
+    path: integration/service-bus-premium/
+    source: https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-premium-messaging
+    description: >
+      Service Bus Premium (1 capacity unit) with sessions + dead-letter orders queue,
+      notifications queue, events topic with analytics subscription. Local auth disabled.
+    tags:
+      - service-bus
+      - premium
+      - sessions
+      - dead-letter
+      - messaging
+      - integration
+      - terraform
+      - bicep
+      - caf
+
+  - id: ai-ml-openai-assistants
+    name: Azure OpenAI Assistants API
+    category: ai-ml
+    status: implemented
+    path: ai-ml/openai-assistants/
+    source: https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/assistants
+    description: >
+      OpenAI account with GPT-4o (2024-11-20) and text-embedding-3-large deployments,
+      Storage for assistant file/vector stores, MSI RBAC. Assistants API foundation.
+    tags:
+      - openai
+      - assistants
+      - gpt-4o
+      - embeddings
+      - ai-ml
+      - terraform
+      - bicep
+      - caf
+
+  - id: data-cosmos-db-synapse-link
+    name: Azure Cosmos DB Synapse Link (HTAP)
+    category: data
+    status: implemented
+    path: data/cosmos-db-synapse-link/
+    source: https://learn.microsoft.com/en-us/azure/cosmos-db/synapse-link
+    description: >
+      Cosmos DB with analytical store enabled (analytical_storage_ttl=-1 on container),
+      paired with Synapse Analytics workspace on ADLS Gen2 for HTAP analytics.
+    tags:
+      - cosmos-db
+      - synapse-link
+      - htap
+      - analytical-store
+      - data
+      - terraform
+      - bicep
+      - caf
+
+  - id: networking-front-door-private-link
+    name: Azure Front Door + Private Link Origins
+    category: networking
+    status: implemented
+    path: networking/front-door-private-link/
+    source: https://learn.microsoft.com/en-us/azure/frontdoor/private-link
+    description: >
+      Front Door Premium profile with endpoint, origin group (health probe + load balancing),
+      origin, HTTPS-only route. Foundation for Private Link origin connectivity.
+    tags:
+      - front-door
+      - private-link
+      - cdn
+      - global-load-balancer
+      - networking
+      - terraform
+      - bicep
+      - caf
+
+  - id: devops-azure-monitor-baseline
+    name: Azure Monitor Baseline
+    category: devops
+    status: implemented
+    path: devops/azure-monitor-baseline/
+    source: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
+    description: >
+      Monitor baseline: Log Analytics (90d), workspace-based App Insights, action group,
+      CPU metric alert (>80%), and HTTP 5xx scheduled query rule alert.
+    tags:
+      - azure-monitor
+      - log-analytics
+      - application-insights
+      - alerts
+      - devops
+      - terraform
+      - bicep
+      - caf
+
+  - id: devops-backup-recovery-vault
+    name: Azure Backup + Recovery Services Vault
+    category: devops
+    status: implemented
+    path: devops/backup-recovery-vault/
+    source: https://learn.microsoft.com/en-us/azure/backup/backup-overview
+    description: >
+      Recovery Services Vault (GeoRedundant, cross-region restore) with VM backup policy
+      (30d daily, 12w weekly, 12m monthly) and file share policy. Diagnostic logging.
+    tags:
+      - azure-backup
+      - recovery-services-vault
+      - disaster-recovery
+      - geo-redundant
+      - devops
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
