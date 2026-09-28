@@ -3032,4 +3032,24 @@ entries:
     - bicep
     - caf
 
+- id: aca-dapr
+  name: Azure Container Apps with Dapr
+  category: compute
+  status: implemented
+  path: compute/container-apps-dapr/
+  source: https://learn.microsoft.com/en-us/azure/container-apps/dapr-overview
+  description: >
+    Publisher/subscriber order processing on Container Apps with Dapr pub/sub, Azure Service Bus
+    topics, managed identity authentication, container registry, and Log Analytics.
+  tags:
+    - container-apps
+    - dapr
+    - pub-sub
+    - service-bus
+    - microservices
+    - compute
+    - terraform
+    - bicep
+    - caf
+
 # Made with Bob

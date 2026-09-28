@@ -1,0 +1,93 @@
+# Azure Container Apps with Dapr — Microservices Pattern
+
+## Overview
+Azure Container Apps with Dapr provides a fully managed microservices platform. This pattern deploys a publisher/subscriber order processing system using Dapr's pub/sub building block with Azure Service Bus as the message broker.
+
+## Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│  Container Apps Environment (cae-aca-dapr-<env>)                        │
+│                                                                         │
+│  ┌─────────────────────┐     Dapr pub/sub      ┌────────────────────┐  │
+│  │  ca-order-publisher  │ ──────────────────▶  │  ca-order-processor│  │
+│  │  Dapr app-id:        │   topic: orders       │  Dapr app-id:      │  │
+│  │    order-publisher   │                       │    order-processor │  │
+│  │  1–3 replicas        │                       │  1–5 replicas      │  │
+│  └─────────────────────┘                        └────────────────────┘  │
+│            │ Dapr sidecar                            │ Dapr sidecar     │
+│            └─────────────────┬──────────────────────┘                  │
+│                              │                                          │
+│             Dapr Component: pubsub (Service Bus Topics)                 │
+└──────────────────────────────┼──────────────────────────────────────────┘
+                               │
+                    Service Bus Namespace (Standard)
+                    Topic: orders
+                    Subscription: processor-sub
+```
+
+## Components
+
+| Resource | Purpose |
+|---|---|
+| Container Apps Environment | Shared runtime for all container apps |
+| Service Bus Namespace | Dapr pub/sub message broker |
+| Service Bus Topic: orders | Message channel between publisher and processor |
+| Dapr Component: pubsub | Binds pub/sub to Service Bus with managed identity |
+| Container App: order-publisher | Publishes orders via Dapr publish API |
+| Container App: order-processor | Subscribes to orders via Dapr subscribe decorator |
+| Container Registry | Private image registry (no admin credentials) |
+| User-Assigned Identity | ACR pull + Service Bus Data Owner RBAC |
+| Log Analytics Workspace | Environment and app diagnostic logs |
+
+## CAF Naming
+- Environment: `cae-aca-dapr-<env>`
+- Container Apps: `ca-order-publisher`, `ca-order-processor`
+- Service Bus: `sb-aca-dapr-<env>`
+- Container Registry: `acracadapr<env>`
+- Identity: `id-aca-dapr-<env>-aca`
+
+## Deployment
+
+### Terraform
+```bash
+cd compute/container-apps-dapr
+terraform init
+terraform fmt
+terraform validate
+terraform plan -out=tfplan
+terraform apply tfplan
+```
+
+### Bicep
+```bash
+az deployment group create \
+  --resource-group rg-aca-dapr-prod \
+  --template-file bicep/main.bicep \
+  --parameters environment=prod
+```
+
+## Post-Deploy: Assign RBAC for Managed Identity
+```bash
+# AcrPull
+az role assignment create \
+  --role "AcrPull" \
+  --assignee <identity-principal-id> \
+  --scope <acr-resource-id>
+
+# Service Bus Data Owner
+az role assignment create \
+  --role "Azure Service Bus Data Owner" \
+  --assignee <identity-principal-id> \
+  --scope <servicebus-namespace-resource-id>
+```
+
+## Tags Applied
+| Tag | Value |
+|---|---|
+| Environment | prod |
+| Workload | aca-dapr |
+| ManagedBy | Terraform / Bicep |
+| Owner | platform-team@example.com |
+| CostCenter | CC-APP-003 |
+| DataClassification | Internal |

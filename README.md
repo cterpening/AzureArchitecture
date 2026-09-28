@@ -177,6 +177,7 @@ Catalog entries should use one of these statuses:
 | Azure Communication Services | integration | ✅ implemented | `integration/communication-services/` | [ACS overview](https://learn.microsoft.com/en-us/azure/communication-services/overview) |
 | Azure Event Grid MQTT Namespace | integration | ✅ implemented | `integration/event-grid-mqtt/` | [Event Grid MQTT overview](https://learn.microsoft.com/en-us/azure/event-grid/mqtt-overview) |
 | Azure Arc-Enabled SQL Server | hybrid | ✅ implemented | `hybrid/arc-enabled-sql/` | [Arc SQL Server overview](https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview) |
+| Azure Container Apps with Dapr | compute | ✅ implemented | `compute/container-apps-dapr/` | [Container Apps Dapr overview](https://learn.microsoft.com/en-us/azure/container-apps/dapr-overview) |
 
 ## Per-Solution Documentation Standard
 
