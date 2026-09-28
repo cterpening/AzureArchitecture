@@ -2488,4 +2488,25 @@ entries:
       - bicep
       - caf
 
+  - id: security-entra-external-id-b2c
+    name: Microsoft Entra External ID (B2C)
+    category: security
+    status: implemented
+    path: security/entra-external-id-b2c/
+    source: https://learn.microsoft.com/en-us/azure/active-directory-b2c/overview
+    description: >
+      CIAM infrastructure for Entra External ID (B2C): App Service relying party,
+      Key Vault for client secret (MSI access), Application Insights telemetry.
+      B2C tenant setup is portal-only. DataClassification: Confidential.
+    tags:
+      - azure-ad-b2c
+      - entra-external-id
+      - ciam
+      - customer-identity
+      - oidc
+      - security
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
