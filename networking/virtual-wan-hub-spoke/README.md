@@ -1,0 +1,98 @@
+# Virtual WAN Hub-and-Spoke at Scale
+
+## Summary
+
+Enterprise-scale hub-and-spoke network topology using Azure Virtual WAN Standard tier. Provides any-to-any connectivity between spoke VNets and branches without manual route management, with optional Azure Firewall for inter-spoke traffic inspection.
+
+## Source
+
+[Azure Virtual WAN overview](https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about)
+
+## Category
+
+`networking`
+
+## Implementation Status
+
+✅ Implemented — Terraform + Bicep
+
+## Architecture Overview
+
+- **Virtual WAN** (Standard) — global network fabric with branch-to-branch routing
+- **Virtual Hub** — regional hub with /23 address space, default route table
+- **Spoke VNets** — workload-A and workload-B connected via hub connections
+- **Azure Firewall** (optional) — `AZFW_Hub` SKU for east-west traffic inspection
+
+## Deployed Resources
+
+| Resource | Purpose |
+|---|---|
+| `azurerm_virtual_wan` | Global WAN fabric |
+| `azurerm_virtual_hub` | Regional hub with routing |
+| `azurerm_virtual_hub_connection` × 2 | Spoke peering connections |
+| `azurerm_virtual_network` × 2 | Workload spoke VNets |
+| `azurerm_firewall` (optional) | Hub-based firewall |
+| `azurerm_log_analytics_workspace` | Diagnostics |
+
+## Prerequisites
+
+- Azure subscription with networking quotas
+- Terraform >= 1.0, AzureRM provider ~> 3.0
+- Non-overlapping CIDR ranges for hub and spokes
+
+## Usage
+
+```bash
+cd networking/virtual-wan-hub-spoke
+terraform init
+terraform apply -var="project_name=myproj" -var="environment=dev"
+```
+
+With firewall:
+
+```bash
+terraform apply -var="project_name=myproj" -var="deploy_firewall=true"
+```
+
+## Network Design
+
+| Component | CIDR | Notes |
+|---|---|---|
+| Hub | 10.0.0.0/23 | Minimum /23 for vWAN hub |
+| Workload-A spoke | 10.1.0.0/24 | — |
+| Workload-B spoke | 10.2.0.0/24 | — |
+
+## Customization
+
+- Add secondary hub in another region for global connectivity
+- Configure custom route tables for workload isolation
+- Add VPN Gateway or ExpressRoute gateway to the hub for on-premises connectivity
+
+## Operational Considerations
+
+- vWAN Standard supports up to 1000 VNet connections per hub
+- Route table labels propagate routes automatically to all connected VNets
+- Hub deployment takes 5–10 minutes
+
+## Cost Considerations
+
+- vWAN infrastructure unit: ~$1.25/hour per hub
+- VNet connections billed per GB processed
+- Azure Firewall adds significant cost (~$1.25/hour + data processing)
+
+## Security Considerations
+
+- Enable Azure Firewall for east-west traffic inspection between spokes
+- Use Azure Firewall Policy for centralized rule management
+- All spoke connections use `enableInternetSecurity: true`
+
+## Known Gaps
+
+- VPN/ExpressRoute gateways not included in this baseline
+- Firewall Policy not configured — required before Firewall can filter traffic
+
+## Next Steps
+
+- Add `azurerm_virtual_hub_gateway` for VPN or ExpressRoute connectivity
+- Configure Azure Firewall Policy with network and application rules
+- Add secondary hub for multi-region active-active topology
