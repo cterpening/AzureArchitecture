@@ -2644,4 +2644,22 @@ entries:
       - bicep
       - caf
 
+  - id: integration-data-share
+    name: Azure Data Share — Cross-Tenant Data Sharing
+    category: integration
+    status: implemented
+    path: integration/data-share/
+    source: https://learn.microsoft.com/en-us/azure/data-share/overview
+    description: >
+      Azure Data Share account with CopyBased share, daily snapshot, Storage
+      account scan target, MSI Storage Blob Data Reader role, and diagnostics.
+    tags:
+      - data-share
+      - cross-tenant
+      - data-sharing
+      - integration
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
