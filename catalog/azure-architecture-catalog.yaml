@@ -2080,4 +2080,25 @@ entries:
       - bicep
       - caf
 
+  - id: devops-app-configuration-feature-flags
+    name: Azure App Configuration with Feature Flags
+    category: devops
+    status: implemented
+    path: devops/app-configuration-feature-flags
+    source: https://learn.microsoft.com/en-us/azure/azure-app-configuration/overview
+    description: >
+      Centralised runtime configuration store (Standard SKU) with label-based
+      environment separation, Key Vault secret references, local auth disabled
+      (RBAC-only), feature flags (BetaUI, DarkMode), user-assigned MSI, and
+      audit + HTTP request logs to Log Analytics.
+    tags:
+      - app-configuration
+      - feature-flags
+      - key-vault
+      - managed-identity
+      - devops
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

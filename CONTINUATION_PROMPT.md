@@ -68,11 +68,13 @@ This is an ongoing project in `C:\src\AzureSandbox`. The repo contains **Azure A
 
 ## Remaining Patterns
 
-All 66 patterns from the original plan are now complete. To continue, choose new patterns from the [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/browse/) and add them to this table.
-
 | # | Pattern | Category | Path |
 |---|---------|----------|------|
-| *(add next pattern here)* | | | |
+| 67 | Azure App Configuration + Feature Flags | devops | `devops/app-configuration-feature-flags/` |
+| 68 | Azure NAT Gateway Secure Egress | networking | `networking/nat-gateway-secure-egress/` |
+| 69 | Azure Database for PostgreSQL Flexible Server | database | `database/postgresql-flexible-server/` |
+| 70 | Azure Notification Hubs Mobile Push | integration | `integration/notification-hubs-mobile-push/` |
+| 71 | Azure Static Web Apps with Blob + CDN | web | `web/static-web-apps-cdn/` |
 
 ---
 
