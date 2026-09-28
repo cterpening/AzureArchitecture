@@ -190,6 +190,7 @@ Catalog entries should use one of these statuses:
 | Azure Traffic Manager | networking | ✅ implemented | `networking/traffic-manager/` | [Azure Traffic Manager overview](https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview) |
 | Azure Bastion | networking | ✅ implemented | `networking/azure-bastion/` | [Azure Bastion overview](https://learn.microsoft.com/en-us/azure/bastion/bastion-overview) |
 | Azure Monitor Alerts + Action Groups | devops | ✅ implemented | `devops/monitor-alerts-action-groups/` | [Azure Monitor overview](https://learn.microsoft.com/en-us/azure/azure-monitor/overview) |
+| Azure Service Health + Alerts | devops | ✅ implemented | `devops/service-health-alerts/` | [Azure Service Health overview](https://learn.microsoft.com/en-us/azure/service-health/overview) |
 
 ## Per-Solution Documentation Standard
 

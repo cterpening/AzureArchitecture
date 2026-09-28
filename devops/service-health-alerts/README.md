@@ -1,0 +1,121 @@
+# Azure Service Health + Alerts
+
+## Summary
+
+Azure Service Health alerting that notifies operations teams of Azure platform incidents, planned maintenance, and health advisories for monitored regions. Deploys three Activity Log Alerts covering service outages, planned maintenance, and informational health advisories, all routed to an email Action Group.
+
+## Source
+
+[Azure Service Health overview](https://learn.microsoft.com/en-us/azure/service-health/overview)
+
+## Category
+
+`devops`
+
+## Status
+
+`implemented`
+
+## Architecture Overview
+
+```
+┌──────────────────────────────────────────────────────────────────────┐
+│  Azure Subscription (scope for all alerts)                            │
+│                                                                       │
+│  Resource Group: rg-svchealth-dev                                     │
+│                                                                       │
+│  Action Group: ag-svchealth-dev                                       │
+│   └─ Email: ops-team@example.com                                     │
+│                                                                       │
+│  Activity Log Alerts (subscription-scoped):                           │
+│   ├─ alert-svchealth-issue-dev     (ServiceHealth / Incident)         │
+│   ├─ alert-svchealth-maintenance-dev (ServiceHealth / Maintenance)   │
+│   └─ alert-svchealth-advisory-dev  (ServiceHealth / Informational)   │
+│                                                                       │
+│  Monitored Regions: eastus2, westus2, Global                         │
+└──────────────────────────────────────────────────────────────────────┘
+```
+
+## Deployed Resources
+
+| Resource | Name Pattern | Notes |
+|---|---|---|
+| Resource Group | `rg-{workload}-{env}` | Resources container |
+| Action Group | `ag-svchealth-{env}` | Email notification |
+| Service Issue Alert | `alert-svchealth-issue-{env}` | Outages / Incidents |
+| Maintenance Alert | `alert-svchealth-maintenance-{env}` | Planned maintenance |
+| Advisory Alert | `alert-svchealth-advisory-{env}` | Health advisories |
+
+## Service Health Event Types
+
+| Event Type | Terraform Value | Description |
+|---|---|---|
+| Incident | `Incident` | Active service outage |
+| Maintenance | `Maintenance` | Upcoming planned maintenance |
+| Informational | `Informational` | Health advisories, deprecations |
+| ActionRequired | `ActionRequired` | Customer action needed |
+| Security | (via Informational) | Security advisories |
+
+## Prerequisites
+
+- Terraform >= 1.3.0 / Azure CLI with Bicep
+- Subscription-level permissions (`Monitoring Contributor`)
+- Valid email address for notifications
+
+## Usage
+
+### Terraform
+
+```bash
+cd devops/service-health-alerts
+terraform init
+terraform plan -var-file=terraform.tfvars.example
+terraform apply -var-file=terraform.tfvars.example
+```
+
+### Bicep
+
+```bash
+az deployment group create \
+  --resource-group rg-svchealth-dev \
+  --template-file bicep/main.bicep \
+  --parameters environment=dev workload=svchealth alertEmailAddress=ops@example.com
+```
+
+## Customization
+
+- Add specific services to `monitored_services` (e.g., `["Azure Kubernetes Service", "Azure OpenAI"]`)
+- Add additional regions to `monitored_regions` as workloads expand
+- Add webhook/Logic App receiver to Action Group for automated ITSM ticket creation
+- Scope alerts to resource group level for more targeted notifications
+
+## Operational Considerations
+
+- Service Health alerts fire based on Azure's internal health events, not resource metrics
+- Always use `Global` in `monitored_regions` to catch global service events
+- Activity Log Alerts are subscription-scoped — one set covers all resources
+- Check Azure Service Health dashboard for current and historical incidents
+
+## Cost Considerations
+
+- Activity Log Alerts: **free** (no charge per alert rule)
+- Action Group email notifications: free
+- Service Health events do not consume Log Analytics credits
+
+## Security Considerations
+
+- Alerts expose environment information via email — use distribution lists
+- Restrict Action Group write access to `Monitoring Contributor` role
+- Service Health data is read-only — no write operations to Azure resources
+
+## Known Gaps / Post-Deploy Steps
+
+- Service Health alerts are subscription-scoped; resource-group-scoped filtering requires custom Logic App
+- Webhook integration for ITSM (ServiceNow, PagerDuty) not included
+- Historical incident reporting not included — use Azure Status History in portal
+
+## Next Steps
+
+- Add Logic App webhook for automated PagerDuty/ServiceNow incident creation
+- Add additional services to `monitored_services` for fine-grained filtering
+- Integrate with Azure Monitor Workbooks for health dashboard visualization
