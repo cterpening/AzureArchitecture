@@ -1,0 +1,8 @@
+location            = "eastus2"
+environment         = "dev"
+workload            = "webpubsub"
+owner               = "app-team"
+cost_center         = "CC-000"
+data_classification = "Internal"
+sku                 = "Free_F1"
+capacity            = 1

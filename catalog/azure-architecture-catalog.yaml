@@ -3324,4 +3324,23 @@ entries:
     - terraform
     - bicep
     - caf
+- title: Azure Web PubSub
+  category: web
+  status: implemented
+  path: web/azure-web-pubsub/
+  source: https://learn.microsoft.com/en-us/azure/azure-web-pubsub/overview
+  description: >
+    Azure Web PubSub service for real-time bidirectional WebSocket messaging at scale.
+    Deploys a Free_F1 instance with a default hub, system-assigned identity, event handler
+    integration, anonymous connection denial, and optional diagnostic settings.
+  tags:
+    - web-pubsub
+    - websocket
+    - real-time
+    - signalr
+    - messaging
+    - web
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

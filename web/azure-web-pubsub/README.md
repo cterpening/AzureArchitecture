@@ -1,0 +1,129 @@
+# Azure Web PubSub
+
+## Summary
+
+Azure Web PubSub service providing real-time bidirectional WebSocket messaging at scale, without managing any WebSocket servers. Includes a default hub with event handler integration, system-assigned managed identity, and diagnostic settings for connectivity and messaging logs.
+
+## Source
+
+[Azure Web PubSub overview](https://learn.microsoft.com/en-us/azure/azure-web-pubsub/overview)
+
+## Category
+
+`web`
+
+## Status
+
+`implemented`
+
+## Architecture Overview
+
+```
+┌────────────────────────────────────────────────────────────────────┐
+│  Resource Group: rg-webpubsub-dev                                   │
+│                                                                     │
+│  Azure Web PubSub: wps-webpubsub-dev (Free_F1)                     │
+│   ├─ Identity: SystemAssigned                                       │
+│   └─ Hub: default                                                   │
+│       ├─ Anonymous connections: denied                              │
+│       └─ Event handler → https://placeholder.../api/webpubsub      │
+│           Events: connect, connected, disconnected, *user events   │
+└────────────────────────────────────────────────────────────────────┘
+```
+
+## Deployed Resources
+
+| Resource | Name Pattern | Notes |
+|---|---|---|
+| Resource Group | `rg-{workload}-{env}` | All resources container |
+| Web PubSub Service | `wps-{workload}-{env}` | Free_F1 SKU |
+| Default Hub | `default` | Anonymous connections denied |
+
+## SKU Comparison
+
+| Feature | Free_F1 | Standard_S1 |
+|---|---|---|
+| Connections | 20 concurrent | 1,000 per unit |
+| Messages/day | 20,000 | Unlimited |
+| SLA | None | 99.9% |
+| Private Endpoint | ❌ | ✅ |
+
+## Prerequisites
+
+- Terraform >= 1.3.0 / Azure CLI with Bicep
+- `Microsoft.SignalRService` resource provider registered
+- Post-deploy: update event handler URL to real backend endpoint
+
+## Usage
+
+### Terraform
+
+```bash
+cd web/azure-web-pubsub
+terraform init
+terraform plan -var-file=terraform.tfvars.example
+terraform apply -var-file=terraform.tfvars.example
+```
+
+### Bicep
+
+```bash
+az deployment group create \
+  --resource-group rg-webpubsub-dev \
+  --template-file bicep/main.bicep \
+  --parameters environment=dev workload=webpubsub
+```
+
+## Client Connection (JavaScript)
+
+```javascript
+const { WebPubSubClient } = require("@azure/web-pubsub-client");
+
+const client = new WebPubSubClient(
+  "wss://wps-webpubsub-dev.webpubsub.azure.com/client/hubs/default",
+  { protocol: { name: "json.reliable.webpubsub.azure.v1" } }
+);
+
+await client.start();
+client.on("message", (e) => console.log(e.data));
+await client.sendToGroup("myGroup", "Hello!", "text");
+```
+
+## Customization
+
+- Upgrade to `Standard_S1` for production (SLA, Private Endpoint, higher limits)
+- Add more hubs for different application domains (`azurerm_web_pubsub_hub`)
+- Replace placeholder event handler URL with real Azure Function or App Service endpoint
+- Configure `event_listen` (for pub/sub without server) instead of `event_handler` for simple broadcast
+
+## Operational Considerations
+
+- Connections are billed per concurrent connection for Standard SKU
+- Use `ClientAccessToken` issued server-side to authenticate WebSocket clients
+- Monitor active connections, message count, and error rate via Azure Monitor
+- Connection strings contain credentials — use managed identity where possible
+
+## Cost Considerations
+
+- Free_F1: Free (20 connections, 20,000 messages/day, dev/test only)
+- Standard_S1: ~\$49/unit/month (1,000 connections, unlimited messages)
+- Scale units up for high-concurrency scenarios
+
+## Security Considerations
+
+- Anonymous connections disabled — all clients must present a valid JWT access token
+- System-assigned identity enables server-to-service calls without stored credentials
+- Use Private Endpoint (Standard SKU) to restrict access to VNet in production
+- Rotate access keys regularly or use managed identity exclusively
+
+## Known Gaps / Post-Deploy Steps
+
+- Event handler URL is a placeholder — replace with real backend endpoint
+- Private Endpoint not included — add for production network isolation
+- Client token issuance endpoint (server-side) not included
+
+## Next Steps
+
+- Replace placeholder event handler with Azure Functions backend
+- Issue `ClientAccessToken` from server to authenticate WebSocket clients
+- Configure Private Endpoint for production VNet isolation
