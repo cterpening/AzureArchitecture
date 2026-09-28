@@ -2448,4 +2448,24 @@ entries:
       - bicep
       - caf
 
+  - id: networking-ddos-protection
+    name: Azure DDoS Protection Standard
+    category: networking
+    status: implemented
+    path: networking/ddos-protection/
+    source: https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview
+    description: >
+      DDoS Protection Standard plan attached to VNet with Standard Public IP.
+      Includes metric alert on IfUnderDDoSAttack, action group email notification,
+      and DDoS flow logs/mitigation reports to Log Analytics.
+    tags:
+      - ddos-protection
+      - network-security
+      - public-ip
+      - monitoring
+      - networking
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

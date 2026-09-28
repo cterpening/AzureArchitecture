@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #86 Azure DDoS Protection (`networking/ddos-protection/`)
+- **Current Next Item**: #87 Key Vault + Managed HSM (`security/key-vault-managed-hsm/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #86: Azure DDoS Protection Standard (`networking/ddos-protection/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #85: ExpressRoute + VPN Failover (`networking/expressroute-vpn-failover/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #84: Virtual WAN Hub-and-Spoke (`networking/virtual-wan-hub-spoke/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #83: Stream Analytics + Power BI (`data/stream-analytics-powerbi/`) — Terraform validated, Bicep built, committed+pushed.

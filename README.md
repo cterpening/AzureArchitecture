@@ -147,6 +147,7 @@ Catalog entries should use one of these statuses:
 | Azure Stream Analytics + Power BI | data | ✅ implemented | `data/stream-analytics-powerbi/` | [Stream Analytics overview](https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-introduction) |
 | Virtual WAN Hub-and-Spoke at Scale | networking | ✅ implemented | `networking/virtual-wan-hub-spoke/` | [Azure Virtual WAN overview](https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about) |
 | ExpressRoute + VPN Failover | networking | ✅ implemented | `networking/expressroute-vpn-failover/` | [ER + VPN coexistence](https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-coexist-resource-manager) |
+| Azure DDoS Protection Standard | networking | ✅ implemented | `networking/ddos-protection/` | [Azure DDoS Protection](https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview) |
 
 ## Per-Solution Documentation Standard
 
