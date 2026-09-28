@@ -3417,4 +3417,21 @@ entries:
     - terraform
     - bicep
     - caf
+- title: Azure Database for MariaDB
+  category: database
+  status: implemented
+  path: database/mariadb/
+  source: https://learn.microsoft.com/en-us/azure/mariadb/overview
+  description: >
+    Azure Database for MariaDB (Basic B_Gen5_1, v10.3) with SSL enforcement, TLS 1.2 minimum,
+    public network access disabled, auto-grow storage, and 7-day backup retention.
+    NOTE: Azure Database for MariaDB retires September 19, 2025 — migrate to MySQL Flexible Server.
+  tags:
+    - mariadb
+    - mysql-compatible
+    - database
+    - terraform
+    - bicep
+    - caf
+    - retiring-2025
 # Made with Bob

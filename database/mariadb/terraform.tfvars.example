@@ -1,0 +1,11 @@
+location = "eastus2"
+environment = "dev"
+workload = "mariadb"
+owner = "db-team"
+cost_center = "CC-000"
+data_classification = "Internal"
+admin_username = "dbadmin"
+admin_password = "ChangeMe123!"
+sku_name = "B_Gen5_1"
+storage_mb = 5120
+mariadb_version = "10.3"

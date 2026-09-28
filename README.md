@@ -197,6 +197,7 @@ Catalog entries should use one of these statuses:
 | Azure Functions Durable (Fan-out/Fan-in) | compute | ✅ implemented | `compute/functions-durable/` | [Durable Functions fan-out/fan-in](https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-cloud-backup) |
 | Azure Logic Apps Standard (VNet Integrated) | integration | ✅ implemented | `integration/logic-apps-standard/` | [Logic Apps Standard overview](https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview) |
 | Azure Cosmos DB for NoSQL (Serverless) | data | ✅ implemented | `data/cosmos-db-serverless/` | [Azure Cosmos DB serverless](https://learn.microsoft.com/en-us/azure/cosmos-db/serverless) |
+| Azure Database for MariaDB ⚠️ (retiring 2025) | database | ✅ implemented | `database/mariadb/` | [Azure Database for MariaDB overview](https://learn.microsoft.com/en-us/azure/mariadb/overview) |
 
 ## Per-Solution Documentation Standard
 
