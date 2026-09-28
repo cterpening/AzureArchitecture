@@ -3052,4 +3052,23 @@ entries:
     - bicep
     - caf
 
+- id: cdn-blob-static-site
+  name: Azure CDN + Blob Static Site
+  category: web
+  status: implemented
+  path: web/cdn-blob-static-site/
+  source: https://learn.microsoft.com/en-us/azure/cdn/cdn-create-a-storage-account-with-cdn
+  description: >
+    Azure CDN Standard_Microsoft fronting Blob Storage static website hosting.
+    HTTP-to-HTTPS delivery rule, Log Analytics diagnostics, placeholder for custom domain.
+  tags:
+    - azure-cdn
+    - blob-storage
+    - static-site
+    - https-redirect
+    - web
+    - terraform
+    - bicep
+    - caf
+
 # Made with Bob
