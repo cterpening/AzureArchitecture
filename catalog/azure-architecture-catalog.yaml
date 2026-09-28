@@ -1861,4 +1861,25 @@ entries:
       - bicep
       - caf
 
+  - id: integration-event-grid-driven
+    name: Azure Event Grid Event-Driven Architecture
+    category: integration
+    status: implemented
+    path: integration/event-grid-driven
+    source: https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven
+    description: >
+      Event Grid custom topic (CloudEvents v1.0), Event Grid Domain for fan-out,
+      Service Bus queue delivery, Azure Function event processor, and delivery failure
+      diagnostic logs.
+    tags:
+      - event-grid
+      - event-driven
+      - service-bus
+      - azure-functions
+      - domain
+      - integration
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

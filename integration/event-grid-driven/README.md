@@ -1,0 +1,72 @@
+# Azure Event Grid Event-Driven Architecture
+
+## Summary
+
+Implements the [Azure Event Grid event-driven architecture](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven) pattern — Event Grid custom topic for orders, Event Grid Domain for fan-out, Service Bus queue as delivery target, Azure Function App as event processor, and diagnostic logs to Log Analytics.
+
+## Source
+
+- **Browse URL**: <https://learn.microsoft.com/en-us/azure/architecture/browse/>
+- **Article URL**: <https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven>
+- **Article Title**: Event-driven architecture style
+
+## Category
+
+`integration`
+
+## Status
+
+✅ implemented
+
+## Architecture Overview
+
+- **Event Grid Custom Topic** (CloudEvents v1.0) — `orders` topic for producer publishing
+- **Event Grid Domain** — `inventory` domain topic for fan-out to multiple consumers
+- **Event Grid Event Subscription** — routes `inventory.*` events to Service Bus queue with 30 retry attempts
+- **Service Bus Standard** — `inventory-updates` queue as reliable delivery target
+- **Azure Function App** (Linux/Node 18, Consumption Y1) — serverless event processor
+- **Log Analytics** — Event Grid domain delivery failure logs and metrics
+
+## Deployed Resources
+
+| Resource | CAF Name Pattern | Notes |
+|---|---|---|
+| Resource Group | `rg-<project>-<env>-<suffix>` | |
+| Event Grid Topic | `evgt-orders-<project>-<suffix>` | CloudEvents v1.0 |
+| Event Grid Domain | `evgd-<project>-<env>-<suffix>` | Fan-out |
+| Service Bus Namespace | `sb-<project>-<env>-<suffix>` | Standard SKU |
+| Service Bus Queue | `inventory-updates` | 10 max deliveries |
+| Function App | `func-<project>-<env>-<suffix>` | Consumption Y1 |
+| Log Analytics | `log-<project>-<env>-<suffix>` | PerGB2018 |
+
+## Prerequisites
+
+- Terraform ≥ 1.0, Azure CLI ≥ 2.50
+- `Microsoft.EventGrid`, `Microsoft.ServiceBus`, `Microsoft.Web` providers registered
+
+## Usage — Terraform
+
+```bash
+cd integration/event-grid-driven
+terraform init
+terraform plan -var="project_name=myevg" -var="environment=dev"
+terraform apply -var="project_name=myevg" -var="environment=dev"
+```
+
+## Security Considerations
+
+- Event Grid Domain uses system-assigned MI; RBAC `Azure Service Bus Data Sender` on SB namespace
+- Event delivery uses managed identity authentication
+- Service Bus queue with dead-letter after 10 failed deliveries
+
+## Cost Considerations
+
+- Event Grid: ~$0.60/million operations (first 100K free/month)
+- Service Bus Standard: ~$10/month base
+- Function App Consumption: first 1M executions free
+
+## Known Gaps
+
+- Dead-letter event subscription storage account not configured
+- Private endpoint for Event Grid and Service Bus not included
+- Event Grid push delivery vs pull (MQTT) not demonstrated

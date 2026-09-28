@@ -118,6 +118,7 @@ Catalog entries should use one of these statuses:
 | Microservices with Dapr on AKS | compute | ✅ implemented | `compute/aks-dapr-microservices/` | [Advanced AKS microservices architecture](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-microservices/aks-microservices-advanced) |
 | Azure OpenAI with APIM Token Throttling | ai-ml | ✅ implemented | `ai-ml/openai-apim-gateway/` | [Azure OpenAI architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-architecture) |
 | Azure Cosmos DB for PostgreSQL (Citus) | database | ✅ implemented | `database/cosmos-db-postgresql/` | [Cosmos DB for PostgreSQL](https://learn.microsoft.com/en-us/azure/cosmos-db/postgresql/introduction) |
+| Azure Event Grid Event-Driven Architecture | integration | ✅ implemented | `integration/event-grid-driven/` | [Event-driven architecture style](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven) |
 
 ## Per-Solution Documentation Standard
 
