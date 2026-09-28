@@ -2235,4 +2235,26 @@ entries:
       - bicep
       - caf
 
+  - id: ai-ml-multimodal-vision-language
+    name: Multi-Modal AI — Vision + Language
+    category: ai-ml
+    status: implemented
+    path: ai-ml/multimodal-vision-language
+    source: https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/gpt-with-vision
+    description: >
+      GPT-4o (2024-11-20) + Azure AI Vision (Computer Vision S1) + Azure AI
+      Speech behind a unified APIM gateway. Storage for image/audio inputs.
+      Supports image captioning, OCR, speech-to-text, and visual QA workloads.
+    tags:
+      - gpt-4o
+      - vision
+      - multimodal
+      - computer-vision
+      - speech
+      - apim
+      - ai-ml
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
