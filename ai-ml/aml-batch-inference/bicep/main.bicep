@@ -1,0 +1,192 @@
+// Azure Machine Learning Batch Inference Pipeline
+// AML workspace + compute cluster + ADLS Gen2 + ACR for offline batch scoring
+
+targetScope = 'resourceGroup'
+
+@description('Project name (lowercase alphanumeric, max 10)')
+@maxLength(10)
+param projectName string
+
+@description('Environment name')
+@allowed(['dev', 'staging', 'prod'])
+param environment string = 'dev'
+
+@description('Azure region')
+param location string = resourceGroup().location
+
+@description('VM SKU for batch compute cluster')
+param computeVmSize string = 'Standard_DS3_v2'
+
+@description('Minimum cluster nodes (0 = scale-to-zero)')
+param minNodes int = 0
+
+@description('Maximum cluster nodes')
+param maxNodes int = 4
+
+@description('ACR SKU')
+@allowed(['Basic', 'Standard', 'Premium'])
+param acrSku string = 'Basic'
+
+@description('Log Analytics retention in days')
+param logRetentionDays int = 30
+
+@description('Owner tag value')
+param owner string = 'Platform-Team'
+
+@description('Cost center tag value')
+param costCenter string = 'Engineering'
+
+var suffix = uniqueString(resourceGroup().id, projectName, environment)
+var shortSuffix = substring(suffix, 0, 6)
+
+var amlName      = 'aml-${projectName}-${environment}-${shortSuffix}'
+var storageName  = 'st${projectName}${shortSuffix}'
+var acrName      = 'acr${projectName}${shortSuffix}'
+var kvName       = 'kv-${projectName}-${environment}-${shortSuffix}'
+var logName      = 'log-${projectName}-${environment}-${shortSuffix}'
+var appiName     = 'appi-${projectName}-${environment}-${shortSuffix}'
+
+var commonTags = {
+  Environment: environment
+  Workload: projectName
+  ManagedBy: 'Bicep'
+  Owner: owner
+  CostCenter: costCenter
+  DataClassification: 'Confidential'
+}
+
+resource logWorkspace 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
+  name: logName
+  location: location
+  tags: commonTags
+  properties: {
+    sku: {
+      name: 'PerGB2018'
+    }
+    retentionInDays: logRetentionDays
+  }
+}
+
+resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
+  name: appiName
+  location: location
+  tags: commonTags
+  kind: 'other'
+  properties: {
+    Application_Type: 'other'
+    WorkspaceResourceId: logWorkspace.id
+  }
+}
+
+resource storage 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+  name: storageName
+  location: location
+  tags: commonTags
+  sku: {
+    name: 'Standard_LRS'
+  }
+  kind: 'StorageV2'
+  properties: {
+    isHnsEnabled: true
+    minimumTlsVersion: 'TLS1_2'
+    allowBlobPublicAccess: false
+    supportsHttpsTrafficOnly: true
+  }
+}
+
+resource acr 'Microsoft.ContainerRegistry/registries@2023-01-01-preview' = {
+  name: acrName
+  location: location
+  tags: commonTags
+  sku: {
+    name: acrSku
+  }
+  properties: {
+    adminUserEnabled: false
+  }
+}
+
+resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
+  name: kvName
+  location: location
+  tags: commonTags
+  properties: {
+    tenantId: subscription().tenantId
+    sku: {
+      family: 'A'
+      name: 'standard'
+    }
+    enableRbacAuthorization: true
+    enableSoftDelete: true
+    softDeleteRetentionInDays: 7
+    enablePurgeProtection: true
+  }
+}
+
+resource amlWorkspace 'Microsoft.MachineLearningServices/workspaces@2023-04-01' = {
+  name: amlName
+  location: location
+  tags: commonTags
+  identity: {
+    type: 'SystemAssigned'
+  }
+  properties: {
+    friendlyName: '${projectName} Batch Inference Workspace'
+    storageAccount: storage.id
+    keyVault: keyVault.id
+    applicationInsights: appInsights.id
+    containerRegistry: acr.id
+    publicNetworkAccess: 'Enabled'
+  }
+}
+
+// Batch inference compute cluster (scale to zero)
+resource batchCluster 'Microsoft.MachineLearningServices/workspaces/computes@2023-04-01' = {
+  parent: amlWorkspace
+  name: 'cpu-batch-${projectName}'
+  location: location
+  identity: {
+    type: 'SystemAssigned'
+  }
+  properties: {
+    computeType: 'AmlCompute'
+    properties: {
+      vmSize: computeVmSize
+      vmPriority: 'Dedicated'
+      scaleSettings: {
+        minNodeCount: minNodes
+        maxNodeCount: maxNodes
+        nodeIdleTimeBeforeScaleDown: 'PT15M'
+      }
+    }
+  }
+}
+
+resource amlDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
+  name: 'diag-aml'
+  scope: amlWorkspace
+  properties: {
+    workspaceId: logWorkspace.id
+    logs: [
+      {
+        category: 'AmlComputeClusterEvent'
+        enabled: true
+      }
+      {
+        category: 'AmlComputeJobEvent'
+        enabled: true
+      }
+    ]
+    metrics: [
+      {
+        category: 'AllMetrics'
+        enabled: true
+      }
+    ]
+  }
+}
+
+output amlWorkspaceName string = amlWorkspace.name
+output batchClusterName string = batchCluster.name
+output storageAccountName string = storage.name
+output acrLoginServer string = acr.properties.loginServer

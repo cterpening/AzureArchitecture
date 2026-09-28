@@ -1,0 +1,9 @@
+project_name            = "amlbatch"
+environment             = "dev"
+location                = "eastus2"
+compute_cluster_vm_size = "Standard_DS3_v2"
+compute_cluster_min_nodes = 0
+compute_cluster_max_nodes = 4
+acr_sku                 = "Basic"
+owner                   = "Platform-Team"
+cost_center             = "Engineering"

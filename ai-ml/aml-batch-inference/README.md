@@ -1,0 +1,132 @@
+# Azure Machine Learning Batch Inference Pipeline
+
+> **Source**: [Azure Architecture Center — Batch scoring with Azure Machine Learning](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/machine-learning-batch)
+> **Category**: AI & Machine Learning
+> **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
+
+## Overview
+
+Deploys an **Azure Machine Learning batch inference** platform for offline (asynchronous) model scoring at scale. This pattern provisions the AML workspace, a scale-to-zero CPU compute cluster for batch endpoints, ADLS Gen2 storage for input/output data, a Container Registry for model images, Key Vault, and Application Insights for monitoring.
+
+## Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│ Resource Group                                                      │
+│                                                                     │
+│  ┌──────────────────────────────────────────────────────────────┐   │
+│  │  Azure Machine Learning Workspace                            │   │
+│  │                                                              │   │
+│  │  ┌──────────────────────────────────────────────────────┐   │   │
+│  │  │  Batch Compute Cluster (cpu-batch-*)                  │   │   │
+│  │  │  • Dedicated priority, DS3_v2 (configurable)          │   │   │
+│  │  │  • Min nodes: 0 (scale to zero at idle)               │   │   │
+│  │  │  • Max nodes: 4 (configurable)                        │   │   │
+│  │  │  • Scale-down after 15 min idle                       │   │   │
+│  │  └──────────────────────────────────────────────────────┘   │   │
+│  │                                                              │   │
+│  │  Batch Endpoint → Batch Deployment → Compute Cluster         │   │
+│  └────────────┬─────────────────────────────────────────────────┘   │
+│               │                                                     │
+│  ┌────────────▼────────────────┐  ┌──────────────────────────────┐  │
+│  │  ADLS Gen2 (HNS enabled)   │  │  ACR (Basic/Standard)        │  │
+│  │  • batch-inputs/            │  │  Model container images      │  │
+│  │  • batch-outputs/           │  │  admin_enabled = false       │  │
+│  │  • models/                  │  └──────────────────────────────┘  │
+│  └─────────────────────────────┘                                    │
+│                                                                     │
+│  ┌──────────────────┐  ┌───────────────┐  ┌──────────────────────┐ │
+│  │  Key Vault (RBAC)│  │ App Insights   │  │ Log Analytics        │ │
+│  └──────────────────┘  └───────────────┘  └──────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+## Batch Inference Flow (SDK v2)
+
+```
+1. Upload input data to ADLS (batch-inputs/)
+2. Create/update batch endpoint + deployment
+3. Invoke batch endpoint → AML schedules job on compute cluster
+4. Cluster scales up, runs scoring script across input files
+5. Results written to ADLS (batch-outputs/)
+6. Cluster scales down to zero after idle timeout
+```
+
+## CAF Compliance
+
+| Check | Status |
+|-------|--------|
+| CAF naming (`aml-`, `st`, `acr`, `kv-`, `log-`, `appi-`) | ✅ |
+| 6 mandatory tags | ✅ |
+| SystemAssigned managed identity on workspace | ✅ |
+| Storage Blob Data Contributor RBAC for workspace | ✅ |
+| AcrPull RBAC for workspace | ✅ |
+| RBAC on Key Vault | ✅ |
+| Diagnostic settings → Log Analytics | ✅ |
+
+## Deployment — Terraform
+
+```bash
+cd ai-ml/aml-batch-inference
+cp terraform.tfvars.example terraform.tfvars
+terraform init
+terraform plan -out=tfplan
+terraform apply tfplan
+```
+
+## Deployment — Bicep
+
+```bash
+az group create --name rg-amlbatch-dev --location eastus2
+az deployment group create \
+  --resource-group rg-amlbatch-dev \
+  --template-file bicep/main.bicep \
+  --parameters bicep/parameters.example.json
+```
+
+## Variables
+
+| Name | Default | Description |
+|------|---------|-------------|
+| `project_name` | — | Lowercase alphanumeric, max 10 chars |
+| `environment` | `dev` | `dev` \| `staging` \| `prod` |
+| `location` | `eastus2` | Azure region (AML availability varies by region) |
+| `compute_cluster_vm_size` | `Standard_DS3_v2` | CPU cluster VM SKU |
+| `compute_cluster_min_nodes` | `0` | Scale to zero at idle |
+| `compute_cluster_max_nodes` | `4` | Max parallel nodes |
+| `acr_sku` | `Basic` | `Basic` for dev; `Premium` for geo-replication |
+
+## Creating a Batch Endpoint (SDK v2)
+
+```python
+from azure.ai.ml import MLClient
+from azure.ai.ml.entities import BatchEndpoint, BatchDeployment, BatchRetrySettings
+from azure.identity import DefaultAzureCredential
+
+ml_client = MLClient(DefaultAzureCredential(), subscription_id, resource_group, workspace_name)
+
+# Create batch endpoint
+endpoint = BatchEndpoint(name="my-batch-endpoint")
+ml_client.batch_endpoints.begin_create_or_update(endpoint).result()
+
+# Create batch deployment
+deployment = BatchDeployment(
+    name="my-deployment",
+    endpoint_name="my-batch-endpoint",
+    model="azureml:my-model:1",
+    compute="cpu-batch-myproject",
+    mini_batch_size=10,
+    output_action="append_row",
+    retry_settings=BatchRetrySettings(max_retries=3, timeout=30),
+)
+ml_client.batch_deployments.begin_create_or_update(deployment).result()
+```
+
+## References
+
+- [Batch scoring with Azure Machine Learning](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/machine-learning-batch)
+- [AML batch endpoints documentation](https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints-batch)
+- [Azure ML SDK v2 batch endpoints](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-use-batch-endpoint)
+
+---
+*Made with IBM Bob — Azure Architecture Accelerator*
