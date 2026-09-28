@@ -3091,4 +3091,24 @@ entries:
     - bicep
     - caf
 
+- id: ai-content-safety
+  name: Azure AI Content Safety
+  category: ai-ml
+  status: implemented
+  path: ai-ml/ai-content-safety/
+  source: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview
+  description: >
+    Azure AI Content Safety with private endpoint, Azure OpenAI (gpt-4o) moderation pipeline,
+    VNet isolation, and Log Analytics diagnostics.
+  tags:
+    - ai-content-safety
+    - responsible-ai
+    - content-moderation
+    - openai
+    - private-endpoint
+    - ai-ml
+    - terraform
+    - bicep
+    - caf
+
 # Made with Bob
