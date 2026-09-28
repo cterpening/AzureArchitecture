@@ -161,6 +161,7 @@ Catalog entries should use one of these statuses:
 | Event Hubs Schema Registry | integration | ✅ implemented | `integration/event-hubs-schema-registry/` | [Event Hubs Schema Registry](https://learn.microsoft.com/en-us/azure/event-hubs/schema-registry-overview) |
 | Retail Personalization Engine | industry | ✅ implemented | `industry/retail-personalization/` | [Azure AI Search + Cosmos](https://learn.microsoft.com/en-us/azure/architecture/industries/retail) |
 | Finance — Payment Processing and Fraud Detection | industry | ✅ implemented | `industry/finance-payment-fraud/` | [Azure for Financial Services](https://learn.microsoft.com/en-us/azure/architecture/industries/finance) |
+| Connected Factory / Industry 4.0 | industry | ✅ implemented | `industry/connected-factory-iiot/` | [Azure IoT Hub overview](https://learn.microsoft.com/en-us/azure/iot-hub/iot-concepts-and-iot-hub) |
 
 ## Per-Solution Documentation Standard
 

@@ -2723,4 +2723,24 @@ entries:
       - bicep
       - caf
 
+  - id: industry-connected-factory-iiot
+    name: Connected Factory / Industry 4.0
+    category: industry
+    status: implemented
+    path: industry/connected-factory-iiot/
+    source: https://learn.microsoft.com/en-us/azure/iot-hub/iot-concepts-and-iot-hub
+    description: >
+      IoT Hub S1 with storage routing (JSON, 60s), Azure Digital Twins,
+      Event Hubs, and Storage. Covers device telemetry, digital twin modeling,
+      and IoT event streaming for IIoT workloads.
+    tags:
+      - iot-hub
+      - digital-twins
+      - connected-factory
+      - iiot
+      - industry
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
