@@ -133,6 +133,7 @@ Catalog entries should use one of these statuses:
 | Azure Database for PostgreSQL Flexible Server | database | ✅ implemented | `database/postgresql-flexible-server/` | [PostgreSQL Flexible Server overview](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/overview) |
 | Azure Notification Hubs Mobile Push | integration | ✅ implemented | `integration/notification-hubs-mobile-push/` | [Azure Notification Hubs overview](https://learn.microsoft.com/en-us/azure/notification-hubs/notification-hubs-push-notification-overview) |
 | Azure Static Web Apps with Blob + CDN | web | ✅ implemented | `web/static-web-apps-cdn/` | [Azure Static Web Apps overview](https://learn.microsoft.com/en-us/azure/static-web-apps/overview) |
+| Azure AI Document Intelligence | ai-ml | ✅ implemented | `ai-ml/ai-document-intelligence/` | [Azure AI Document Intelligence](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/) |
 
 ## Per-Solution Documentation Standard
 

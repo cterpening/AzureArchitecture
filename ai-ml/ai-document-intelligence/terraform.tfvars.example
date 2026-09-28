@@ -1,0 +1,6 @@
+project_name = "docintel"
+environment  = "dev"
+location     = "eastus"
+docintel_sku = "S0"
+owner        = "Platform-Team"
+cost_center  = "Engineering"
