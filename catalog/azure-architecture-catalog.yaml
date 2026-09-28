@@ -3245,4 +3245,23 @@ entries:
     - terraform
     - bicep
     - caf
+- title: Azure Bastion
+  category: networking
+  status: implemented
+  path: networking/azure-bastion/
+  source: https://learn.microsoft.com/en-us/azure/bastion/bastion-overview
+  description: >
+    Azure Bastion (Basic SKU) providing secure browser-based RDP/SSH to VMs without public IPs.
+    Deploys AzureBastionSubnet (/26), Standard Public IP, and an isolated VM subnet with NSG
+    denying internet inbound. Supports upgrade to Standard SKU for native client access.
+  tags:
+    - bastion
+    - rdp
+    - ssh
+    - secure-access
+    - jumpbox
+    - networking
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
