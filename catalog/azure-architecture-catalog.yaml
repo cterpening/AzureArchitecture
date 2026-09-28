@@ -3111,4 +3111,23 @@ entries:
     - bicep
     - caf
 
+- id: azure-policy-defender-cloud
+  name: Azure Policy + Defender for Cloud
+  category: security
+  status: implemented
+  path: security/defender-for-cloud/
+  source: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction
+  description: >
+    Defender for Cloud Standard tier for VMs, SQL, Storage, Containers, Key Vaults, ARM.
+    Azure Security Benchmark policy initiative, tag governance policy, security contact, Log Analytics.
+  tags:
+    - defender-for-cloud
+    - azure-policy
+    - security-posture
+    - security-benchmark
+    - security
+    - terraform
+    - bicep
+    - caf
+
 # Made with Bob
