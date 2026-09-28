@@ -2624,4 +2624,24 @@ entries:
       - bicep
       - caf
 
+  - id: database-managed-redis
+    name: Azure Managed Redis — Premium with Private Endpoint
+    category: database
+    status: implemented
+    path: database/managed-redis/
+    source: https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-overview
+    description: >
+      Redis Premium P1 cache with private endpoint, VNet injection,
+      System MSI, allkeys-lru eviction, and diagnostic logging.
+      DataClassification: Confidential.
+    tags:
+      - redis
+      - managed-redis
+      - private-endpoint
+      - cache
+      - database
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
