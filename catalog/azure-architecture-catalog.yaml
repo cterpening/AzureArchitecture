@@ -2170,4 +2170,26 @@ entries:
       - bicep
       - caf
 
+  - id: web-static-web-apps-cdn
+    name: Azure Static Web Apps with Blob + CDN
+    category: web
+    status: implemented
+    path: web/static-web-apps-cdn
+    source: https://learn.microsoft.com/en-us/azure/static-web-apps/overview
+    description: >
+      Azure Static Web Apps (Standard) for SPA/SSG/SSR hosting with built-in
+      CI/CD, Blob Storage GRS static website for media assets, Azure CDN
+      endpoint with HTTPS-enforce delivery rule, and Log Analytics diagnostics.
+      DataClassification: Public.
+    tags:
+      - static-web-apps
+      - cdn
+      - blob-storage
+      - spa
+      - jamstack
+      - web
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
