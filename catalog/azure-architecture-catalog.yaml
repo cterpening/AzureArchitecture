@@ -1967,4 +1967,26 @@ entries:
       - bicep
       - caf
 
+  - id: governance-enterprise-scale-landing-zone
+    name: Azure Landing Zone (Enterprise Scale)
+    category: governance
+    status: implemented
+    path: governance/enterprise-scale-landing-zone
+    source: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/enterprise-scale/architecture
+    description: >
+      Management group hierarchy (LZ → Platform + Workloads), hub-and-spoke with Azure Firewall
+      Standard, centralized Log Analytics, built-in policy assignment for tag governance,
+      and 3-spoke resource group taxonomy (connectivity, identity, management).
+    tags:
+      - landing-zone
+      - enterprise-scale
+      - management-groups
+      - azure-firewall
+      - hub-and-spoke
+      - policy
+      - governance
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
