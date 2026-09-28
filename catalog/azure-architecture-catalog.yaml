@@ -2147,4 +2147,27 @@ entries:
       - bicep
       - caf
 
+  - id: integration-notification-hubs-mobile-push
+    name: Azure Notification Hubs Mobile Push
+    category: integration
+    status: implemented
+    path: integration/notification-hubs-mobile-push
+    source: https://learn.microsoft.com/en-us/azure/notification-hubs/notification-hubs-push-notification-overview
+    description: >
+      Notification Hubs Standard namespace and hub for multi-platform (APNS/FCM)
+      push notification fan-out. Optional APNS and FCM credential blocks, Service
+      Bus push-results queue for delivery telemetry, and operational logs to
+      Log Analytics.
+    tags:
+      - notification-hubs
+      - push-notifications
+      - apns
+      - fcm
+      - mobile
+      - service-bus
+      - integration
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
