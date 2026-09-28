@@ -1,0 +1,83 @@
+# Azure Landing Zone (Enterprise Scale)
+
+## Summary
+
+Implements the [Azure Landing Zone (Enterprise Scale)](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/enterprise-scale/architecture) governance pattern — management group hierarchy (Landing Zone → Platform + Workloads), hub-and-spoke connectivity with Azure Firewall, centralized Log Analytics, and Azure Policy enforcement.
+
+## Source
+
+- **Browse URL**: <https://learn.microsoft.com/en-us/azure/architecture/browse/>
+- **Article URL**: <https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/enterprise-scale/architecture>
+- **Article Title**: Azure landing zone conceptual architecture
+
+## Category
+
+`governance`
+
+## Status
+
+✅ implemented
+
+## Architecture Overview
+
+- **Management Group Hierarchy** — Landing Zone root → Platform + Workloads child groups
+- **Hub VNet** (10.0.0.0/16) — GatewaySubnet (/27) + AzureFirewallSubnet (/26)
+- **Azure Firewall Standard** — centralized hub egress with policy enforcement
+- **Policy Assignment** — built-in "Require tags on resource groups" at Workloads MG scope
+- **3 Resource Groups** — connectivity, identity, management separation
+- **Log Analytics** — Firewall application rule and network rule logs
+
+## Deployed Resources
+
+| Resource | CAF Name Pattern | Notes |
+|---|---|---|
+| Management Group (root) | `mg-<project>-lz-<suffix>` | Landing Zone |
+| Management Group (platform) | `mg-<project>-platform-<suffix>` | Platform child |
+| Management Group (workloads) | `mg-<project>-workloads-<suffix>` | Workloads child |
+| RG: connectivity | `rg-<project>-connectivity-<suffix>` | |
+| RG: identity | `rg-<project>-identity-<suffix>` | |
+| RG: management | `rg-<project>-management-<suffix>` | |
+| Hub VNet | `vnet-hub-<project>-<suffix>` | 10.0.0.0/16 |
+| Azure Firewall | `fw-<project>-<env>-<suffix>` | Standard SKU |
+| Log Analytics | `log-<project>-<env>-<suffix>` | PerGB2018 |
+
+## Prerequisites
+
+- Tenant Root Group permissions (Owner or Contributor + Policy Contributor)
+- `Microsoft.Network` provider registered
+
+## Usage — Terraform
+
+```bash
+cd governance/enterprise-scale-landing-zone
+terraform init
+terraform plan -var="project_name=myalz" -var="environment=prod"
+terraform apply -var="project_name=myalz" -var="environment=prod"
+```
+
+## Customization
+
+| Variable | Default | Description |
+|---|---|---|
+| `hub_vnet_cidr` | `10.0.0.0/16` | Hub network CIDR |
+| `gateway_subnet_cidr` | `10.0.0.0/27` | ExpressRoute/VPN GW subnet |
+| `firewall_subnet_cidr` | `10.0.1.0/26` | AzureFirewallSubnet |
+
+## Security Considerations
+
+- Azure Firewall logs all application and network rule hits to Log Analytics
+- Policy assignment enforces tag governance on all workload resource groups
+- Management group hierarchy enables subscription-level policy inheritance
+- Firewall acts as centralized Internet break-out and east-west inspection point
+
+## Cost Considerations
+
+- Azure Firewall Standard: ~$924/month fixed + $0.016/GB processed data
+- Log Analytics: ~$2/GB ingested
+
+## Known Gaps
+
+- ExpressRoute/VPN Gateway not configured — add for on-premises connectivity
+- Azure Policy Initiative for full CAF compliance not included
+- Spoke VNets and VNet peering not included — extend per workload
+- Defender for Cloud not enabled — add `azurerm_security_center_subscription_pricing`
