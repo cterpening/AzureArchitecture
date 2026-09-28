@@ -2386,4 +2386,25 @@ entries:
       - bicep
       - caf
 
+  - id: data-stream-analytics-powerbi
+    name: Azure Stream Analytics + Power BI Real-Time Dashboard
+    category: data
+    status: implemented
+    path: data/stream-analytics-powerbi/
+    source: https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-introduction
+    description: >
+      Real-time streaming analytics pipeline. Event Hubs ingestion, Stream
+      Analytics tumbling window aggregation, JSON output to Blob Storage.
+      Power BI integration requires OAuth and is configured post-deploy via portal.
+    tags:
+      - stream-analytics
+      - event-hubs
+      - power-bi
+      - real-time
+      - windowing
+      - data
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

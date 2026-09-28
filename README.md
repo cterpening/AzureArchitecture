@@ -144,6 +144,7 @@ Catalog entries should use one of these statuses:
 | Azure Batch HPC Rendering Farm | compute | ✅ implemented | `compute/azure-batch-rendering/` | [Azure Batch overview](https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview) |
 | Microsoft Purview Data Governance | data | ✅ implemented | `data/purview-data-governance/` | [Microsoft Purview overview](https://learn.microsoft.com/en-us/azure/purview/overview) |
 | Event Hubs Kafka Endpoint | data | ✅ implemented | `data/event-hubs-kafka/` | [Event Hubs for Kafka](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-for-kafka-ecosystem-overview) |
+| Azure Stream Analytics + Power BI | data | ✅ implemented | `data/stream-analytics-powerbi/` | [Stream Analytics overview](https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-introduction) |
 
 ## Per-Solution Documentation Standard
 
