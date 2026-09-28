@@ -2320,4 +2320,26 @@ entries:
       - bicep
       - caf
 
+  - id: compute-azure-batch-rendering
+    name: Azure Batch HPC Rendering Farm
+    category: compute
+    status: implemented
+    path: compute/azure-batch-rendering/
+    source: https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview
+    description: >
+      High-performance computing rendering farm using Azure Batch with dedicated and
+      low-priority (spot) node pools. Supports Blender and other rendering workloads
+      with auto-scaling, Storage account integration for job I/O, Key Vault for
+      secret management, and Log Analytics for diagnostics.
+    tags:
+      - azure-batch
+      - hpc
+      - rendering
+      - spot-vms
+      - low-priority
+      - compute
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
