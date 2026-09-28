@@ -153,6 +153,7 @@ Catalog entries should use one of these statuses:
 | PIM + Conditional Access | security | ✅ implemented | `security/pim-conditional-access/` | [Azure AD PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-configure) |
 | Azure API Center — API Governance Catalog | web | ✅ implemented | `web/api-center/` | [Azure API Center overview](https://learn.microsoft.com/en-us/azure/api-center/overview) |
 | Azure SignalR Service — Real-Time Web | web | ✅ implemented | `web/signalr-realtime/` | [Azure SignalR Service overview](https://learn.microsoft.com/en-us/azure/azure-signalr/signalr-overview) |
+| App Gateway WAF v2 | web | ✅ implemented | `web/app-gateway-waf-v2/` | [Application Gateway WAF](https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/ag-overview) |
 
 ## Per-Solution Documentation Standard
 

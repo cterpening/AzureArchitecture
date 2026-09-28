@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #92 App Gateway WAF v2 (`web/app-gateway-waf-v2/`)
+- **Current Next Item**: #93 Azure SQL Hyperscale (`database/sql-hyperscale/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #92: App Gateway WAF v2 (`web/app-gateway-waf-v2/`) — Terraform validated, Bicep built (fixed depends_on → dependsOn), committed+pushed.
 - [x] 2026-05-23 EDT - Complete #91: Azure SignalR Service (`web/signalr-realtime/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #90: Azure API Center (`web/api-center/`) — Terraform validated (API Center via ARM template deployment, no TF resource in ~> 3.x), Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #89: PIM + Conditional Access (`security/pim-conditional-access/`) — Terraform validated, Bicep built (subscription-scope), committed+pushed. Note: PIM eligibility and CA policies require portal/Graph API.
