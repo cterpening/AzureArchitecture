@@ -1,0 +1,9 @@
+location            = "eastus2"
+environment         = "dev"
+workload            = "srch"
+owner               = "ai-platform-team"
+cost_center         = "CC-000"
+data_classification = "Internal"
+search_sku          = "standard"
+replica_count       = 1
+partition_count     = 1
