@@ -1,0 +1,67 @@
+# Pattern #105 — Azure Arc-Enabled Kubernetes
+
+## Overview
+
+Onboards an existing Kubernetes cluster (on-premises, edge, or other cloud) to **Azure Arc** and installs the **Flux GitOps extension** for declarative configuration management. Diagnostic settings stream audit and guard logs to Log Analytics.
+
+## Resources Deployed
+
+| Resource | Name Pattern | Purpose |
+|---|---|---|
+| Resource Group | `rg-<project>-<suffix>` | Container for all resources |
+| Log Analytics Workspace | `law-<project>-<suffix>` | Audit and metrics sink |
+| Arc Kubernetes Cluster | `arc-k8s-<project>-<suffix>` | Azure projection of the cluster |
+| Cluster Extension (Flux) | `flux-ext` | GitOps configuration operator |
+| Diagnostic Setting | `diag-arc-<suffix>` | Audit logs + metrics to Log Analytics |
+
+## Prerequisites
+
+- An existing Kubernetes cluster reachable from the internet (or Azure Private Link)
+- `az connectedk8s connect` requires `kubectl` and `helm` on the machine performing onboarding
+- The **Arc agent** must be deployed to the cluster before this Terraform apply succeeds
+- `agent_public_key_certificate` obtained from the Arc onboarding process
+
+## Usage
+
+### Terraform
+
+```hcl
+module "arc_kubernetes" {
+  source                       = "./hybrid/arc-enabled-kubernetes"
+  project_name                 = "myproject"
+  environment                  = "prod"
+  location                     = "eastus"
+  agent_public_key_certificate = var.arc_agent_cert
+  owner                        = "infra-team"
+  cost_center                  = "CC-2001"
+}
+```
+
+### Bicep
+
+```bash
+az deployment group create \
+  --resource-group rg-myproject \
+  --template-file bicep/main.bicep \
+  --parameters projectName=myproject environment=prod location=eastus \
+               agentPublicKeyCertificate=<base64cert> \
+               owner=infra-team costCenter=CC-2001
+```
+
+## Inputs
+
+| Variable | Type | Default | Description |
+|---|---|---|---|
+| `project_name` | string | — | Project name, max 14 chars |
+| `environment` | string | — | Environment label |
+| `location` | string | — | Azure region |
+| `agent_public_key_certificate` | string | `""` | Base64 Arc agent public key |
+| `log_retention_days` | number | `30` | Log retention in days |
+
+## Outputs
+
+| Output | Description |
+|---|---|
+| `arc_cluster_id` | Azure resource ID of the connected cluster |
+| `arc_cluster_name` | Name of the Arc cluster |
+| `log_analytics_workspace_id` | Workspace resource ID |
