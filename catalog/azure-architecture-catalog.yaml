@@ -3150,4 +3150,22 @@ entries:
     - bicep
     - caf
 
+- title: Azure NetApp Files
+  category: storage
+  status: implemented
+  path: storage/azure-netapp-files/
+  source: https://learn.microsoft.com/en-us/azure/azure-netapp-files/
+  description: >
+    Enterprise-grade, high-performance NFS/SMB file storage via Azure NetApp Files (ANF).
+    Deploys a dedicated NetApp account, capacity pool (4 TiB Standard), and NFSv3 volume (100 GiB)
+    with subnet delegation, CAF tagging, and managed identity ready.
+  tags:
+    - netapp
+    - nfs
+    - smb
+    - high-performance-storage
+    - storage
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

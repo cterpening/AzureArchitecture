@@ -1,0 +1,11 @@
+location            = "eastus2"
+environment         = "dev"
+workload            = "netapp"
+owner               = "platform-team"
+cost_center         = "CC-000"
+data_classification = "Internal"
+address_space       = "10.10.0.0/16"
+netapp_subnet_prefix = "10.10.1.0/24"
+service_level       = "Standard"
+pool_size_tib       = 4
+volume_size_gb      = 100
