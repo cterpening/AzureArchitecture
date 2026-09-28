@@ -1,0 +1,76 @@
+# Azure Cosmos DB for PostgreSQL (Citus)
+
+## Summary
+
+Implements the [Azure Cosmos DB for PostgreSQL (Citus)](https://learn.microsoft.com/en-us/azure/cosmos-db/postgresql/introduction) distributed relational database pattern — a Citus cluster with configurable coordinator and worker nodes for horizontal scaling of PostgreSQL workloads, with HA option and Log Analytics integration.
+
+## Source
+
+- **Browse URL**: <https://learn.microsoft.com/en-us/azure/architecture/browse/>
+- **Article URL**: <https://learn.microsoft.com/en-us/azure/cosmos-db/postgresql/introduction>
+- **Article Title**: Azure Cosmos DB for PostgreSQL
+
+## Category
+
+`database`
+
+## Status
+
+✅ implemented
+
+## Architecture Overview
+
+- **Citus Cluster** — coordinator node (GeneralPurpose, 2 vCores, 128 GB) + 2 worker nodes (MemoryOptimized, 2 vCores, 128 GB each)
+- **Shard distribution** — shards on worker nodes only (coordinator acts as query router)
+- **HA** — optional HA enabled flag (standby on coordinator and each worker)
+- **Firewall** — Azure Services allowed; client IP rules configurable separately
+- **Log Analytics** — cluster-level diagnostics
+
+## Deployed Resources
+
+| Resource | CAF Name Pattern | Notes |
+|---|---|---|
+| Resource Group | `rg-<project>-<env>-<suffix>` | |
+| Citus Cluster | `citus-<project>-<env>-<suffix>` | PG 15, Citus 12.1 |
+| Log Analytics | `log-<project>-<env>-<suffix>` | PerGB2018 |
+
+## Prerequisites
+
+- Terraform ≥ 1.0, Azure CLI ≥ 2.50
+- `Microsoft.DBforPostgreSQL` provider registered
+
+## Usage — Terraform
+
+```bash
+cd database/cosmos-db-postgresql
+terraform init
+terraform plan -var="project_name=mycitus" -var="environment=dev" -var="admin_password=<password>"
+terraform apply -var="project_name=mycitus" -var="environment=dev" -var="admin_password=<password>"
+```
+
+## Customization
+
+| Variable | Default | Description |
+|---|---|---|
+| `coordinator_vcores` | `2` | Coordinator vCore count |
+| `node_count` | `2` | Worker node count (0 = single-node) |
+| `node_vcores` | `2` | Worker vCore count |
+| `ha_enabled` | `false` | Enable HA standby replicas |
+
+## Security Considerations
+
+- Admin password passed as sensitive variable; use Key Vault in production
+- Firewall: only Azure Services (0.0.0.0) — add client IP rules as needed
+- TLS enforced by default; no plain-text connections
+
+## Cost Considerations
+
+- Coordinator (2 vCores): ~$100/month
+- 2 Worker nodes (2 vCores each): ~$200/month
+- Enable HA doubles the node cost
+
+## Known Gaps
+
+- Private endpoint not configured
+- Read replica not configured
+- pgBouncer connection pooling available as cluster parameter
