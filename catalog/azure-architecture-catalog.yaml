@@ -2588,4 +2588,23 @@ entries:
       - bicep
       - caf
 
+  - id: database-sql-hyperscale
+    name: Azure SQL Hyperscale
+    category: database
+    status: implemented
+    path: database/sql-hyperscale/
+    source: https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hyperscale
+    description: >
+      Azure SQL Hyperscale (HS_Gen5_2 default) with Azure AD-only auth,
+      extended auditing, configurable read replicas (0-4), and database
+      diagnostic streaming to Log Analytics.
+    tags:
+      - sql-hyperscale
+      - azure-sql
+      - read-replicas
+      - database
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
