@@ -155,6 +155,7 @@ Catalog entries should use one of these statuses:
 | Azure SignalR Service — Real-Time Web | web | ✅ implemented | `web/signalr-realtime/` | [Azure SignalR Service overview](https://learn.microsoft.com/en-us/azure/azure-signalr/signalr-overview) |
 | App Gateway WAF v2 | web | ✅ implemented | `web/app-gateway-waf-v2/` | [Application Gateway WAF](https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/ag-overview) |
 | Azure SQL Hyperscale | database | ✅ implemented | `database/sql-hyperscale/` | [SQL Hyperscale overview](https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hyperscale) |
+| Azure Database for MySQL Flexible Server | database | ✅ implemented | `database/mysql-flexible-server/` | [MySQL Flexible Server overview](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/overview) |
 
 ## Per-Solution Documentation Standard
 
