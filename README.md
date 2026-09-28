@@ -152,6 +152,7 @@ Catalog entries should use one of these statuses:
 | Microsoft Entra External ID (B2C) | security | ✅ implemented | `security/entra-external-id-b2c/` | [Entra External ID overview](https://learn.microsoft.com/en-us/azure/active-directory-b2c/overview) |
 | PIM + Conditional Access | security | ✅ implemented | `security/pim-conditional-access/` | [Azure AD PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-configure) |
 | Azure API Center — API Governance Catalog | web | ✅ implemented | `web/api-center/` | [Azure API Center overview](https://learn.microsoft.com/en-us/azure/api-center/overview) |
+| Azure SignalR Service — Real-Time Web | web | ✅ implemented | `web/signalr-realtime/` | [Azure SignalR Service overview](https://learn.microsoft.com/en-us/azure/azure-signalr/signalr-overview) |
 
 ## Per-Solution Documentation Standard
 

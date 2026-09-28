@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #91 Azure SignalR Service (`web/signalr-realtime/`)
+- **Current Next Item**: #92 App Gateway WAF v2 (`web/app-gateway-waf-v2/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #91: Azure SignalR Service (`web/signalr-realtime/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #90: Azure API Center (`web/api-center/`) — Terraform validated (API Center via ARM template deployment, no TF resource in ~> 3.x), Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #89: PIM + Conditional Access (`security/pim-conditional-access/`) — Terraform validated, Bicep built (subscription-scope), committed+pushed. Note: PIM eligibility and CA policies require portal/Graph API.
 - [x] 2026-05-23 EDT - Complete #88: Microsoft Entra External ID B2C (`security/entra-external-id-b2c/`) — Terraform validated, Bicep built, committed+pushed. Note: B2C tenant setup is portal-only.
