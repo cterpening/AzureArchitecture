@@ -3490,4 +3490,22 @@ entries:
     - terraform
     - bicep
     - caf
+- title: Azure Bot Service
+  category: ai-ml
+  status: implemented
+  path: ai-ml/azure-bot-service/
+  source: https://learn.microsoft.com/en-us/azure/bot-service/bot-service-overview
+  description: >
+    Azure Bot Service (Bot Channels Registration, F0) for connecting a conversational bot to
+    Teams, Webchat, Slack, and other channels. Includes App Insights workspace-based telemetry.
+    Requires pre-created Azure AD app registration for Microsoft App ID.
+  tags:
+    - bot-service
+    - bot-framework
+    - conversational-ai
+    - teams
+    - ai-ml
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
