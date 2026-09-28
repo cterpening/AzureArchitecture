@@ -2550,4 +2550,22 @@ entries:
       - bicep
       - caf
 
+  - id: web-signalr-realtime
+    name: Azure SignalR Service — Real-Time Web
+    category: web
+    status: implemented
+    path: web/signalr-realtime/
+    source: https://learn.microsoft.com/en-us/azure/azure-signalr/signalr-overview
+    description: >
+      Standard S1 SignalR service in Default mode with Linux Node.js 18 App
+      Service, workspace-based App Insights, and diagnostic logging.
+    tags:
+      - signalr
+      - real-time
+      - websocket
+      - web
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
