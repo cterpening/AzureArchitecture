@@ -158,6 +158,7 @@ Catalog entries should use one of these statuses:
 | Azure Database for MySQL Flexible Server | database | ✅ implemented | `database/mysql-flexible-server/` | [MySQL Flexible Server overview](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/overview) |
 | Azure Managed Redis (Premium) | database | ✅ implemented | `database/managed-redis/` | [Azure Cache for Redis overview](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-overview) |
 | Azure Data Share — Cross-Tenant Sharing | integration | ✅ implemented | `integration/data-share/` | [Azure Data Share overview](https://learn.microsoft.com/en-us/azure/data-share/overview) |
+| Event Hubs Schema Registry | integration | ✅ implemented | `integration/event-hubs-schema-registry/` | [Event Hubs Schema Registry](https://learn.microsoft.com/en-us/azure/event-hubs/schema-registry-overview) |
 
 ## Per-Solution Documentation Standard
 
