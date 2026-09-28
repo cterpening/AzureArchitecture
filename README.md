@@ -179,6 +179,7 @@ Catalog entries should use one of these statuses:
 | Azure Arc-Enabled SQL Server | hybrid | ✅ implemented | `hybrid/arc-enabled-sql/` | [Arc SQL Server overview](https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview) |
 | Azure Container Apps with Dapr | compute | ✅ implemented | `compute/container-apps-dapr/` | [Container Apps Dapr overview](https://learn.microsoft.com/en-us/azure/container-apps/dapr-overview) |
 | Azure CDN + Blob Static Site | web | ✅ implemented | `web/cdn-blob-static-site/` | [CDN with Storage](https://learn.microsoft.com/en-us/azure/cdn/cdn-create-a-storage-account-with-cdn) |
+| AKS Workload Identity | compute | ✅ implemented | `compute/aks-workload-identity/` | [AKS Workload Identity](https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview) |
 
 ## Per-Solution Documentation Standard
 
