@@ -1,0 +1,68 @@
+# Pattern #106 — Azure Service Bus Premium (Sessions + Dead-Letter)
+
+## Overview
+
+Deploys an **Azure Service Bus Premium** namespace with session-enabled queues, dead-letter configuration, a pub/sub topic with subscription, and full diagnostic logging. Premium SKU provides dedicated capacity, network isolation readiness, and large message support.
+
+## Resources Deployed
+
+| Resource | Name Pattern | Purpose |
+|---|---|---|
+| Resource Group | `rg-<project>-<suffix>` | Container for all resources |
+| Log Analytics Workspace | `law-<project>-<suffix>` | Operational log sink |
+| Service Bus Namespace | `sb-<project>-<suffix>` | Premium messaging broker |
+| Queue: orders | `orders` | Session-enabled order processing |
+| Queue: notifications | `notifications` | Fire-and-forget notifications |
+| Topic: events | `events` | Pub/sub event distribution |
+| Subscription | `analytics-sub` | Analytics consumer on events topic |
+| Diagnostic Setting | `diag-sb-<suffix>` | Logs + metrics to Log Analytics |
+
+## Prerequisites
+
+- Azure subscription with `Microsoft.ServiceBus` provider registered
+- Premium SKU is billed per messaging unit (capacity=1 minimum)
+- Local auth is disabled — use managed identity or connection strings from Key Vault
+
+## Usage
+
+### Terraform
+
+```hcl
+module "service_bus" {
+  source       = "./integration/service-bus-premium"
+  project_name = "myproject"
+  environment  = "prod"
+  location     = "eastus"
+  owner        = "integration-team"
+  cost_center  = "CC-3001"
+}
+```
+
+### Bicep
+
+```bash
+az deployment group create \
+  --resource-group rg-myproject \
+  --template-file bicep/main.bicep \
+  --parameters projectName=myproject environment=prod location=eastus \
+               owner=integration-team costCenter=CC-3001
+```
+
+## Inputs
+
+| Variable | Type | Default | Description |
+|---|---|---|---|
+| `project_name` | string | — | Project name, max 14 chars |
+| `environment` | string | — | Environment label |
+| `location` | string | — | Azure region |
+| `log_retention_days` | number | `30` | Log retention in days |
+
+## Outputs
+
+| Output | Description |
+|---|---|
+| `servicebus_namespace_name` | Namespace name |
+| `servicebus_namespace_endpoint` | AMQP endpoint URL |
+| `orders_queue_name` | Orders queue name |
+| `events_topic_name` | Events topic name |
+| `log_analytics_workspace_id` | Workspace resource ID |
