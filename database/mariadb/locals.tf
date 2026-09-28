@@ -1,0 +1,14 @@
+locals {
+  resource_group_name = "rg-${var.workload}-${var.environment}"
+  server_name         = "maria-${var.workload}-${var.environment}"
+  database_name       = "db-${var.workload}"
+
+  tags = {
+    Environment        = var.environment
+    Workload           = var.workload
+    ManagedBy          = "Terraform"
+    Owner              = var.owner
+    CostCenter         = var.cost_center
+    DataClassification = var.data_classification
+  }
+}
