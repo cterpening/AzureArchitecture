@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #93 Azure SQL Hyperscale (`database/sql-hyperscale/`)
+- **Current Next Item**: #94 MySQL Flexible Server (`database/mysql-flexible-server/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #93: Azure SQL Hyperscale (`database/sql-hyperscale/`) — Terraform validated (fixed sku_name to HS_Gen5_2 var, azuread_authentication_only=true), Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #92: App Gateway WAF v2 (`web/app-gateway-waf-v2/`) — Terraform validated, Bicep built (fixed depends_on → dependsOn), committed+pushed.
 - [x] 2026-05-23 EDT - Complete #91: Azure SignalR Service (`web/signalr-realtime/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #90: Azure API Center (`web/api-center/`) — Terraform validated (API Center via ARM template deployment, no TF resource in ~> 3.x), Bicep built, committed+pushed.
