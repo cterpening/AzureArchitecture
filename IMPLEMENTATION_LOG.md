@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #100 Connected Factory / Industry 4.0 (`industry/connected-factory-iiot/`)
+- **Current Next Item**: #101 Azure CycleCloud HPC (`hpc/cyclecloud-hpc/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #100: Connected Factory / Industry 4.0 (`industry/connected-factory-iiot/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #99: Finance Payment Fraud Detection (`industry/finance-payment-fraud/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #98: Retail Personalization Engine (`industry/retail-personalization/`) — Terraform validated (deprecation warning on partition_key_path, non-blocking), Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #97: Event Hubs Schema Registry (`integration/event-hubs-schema-registry/`) — Terraform validated (Json schema_type→Unknown, only Avro/Unknown valid in 3.x), Bicep built, committed+pushed.
