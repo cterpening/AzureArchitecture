@@ -1,0 +1,83 @@
+# Microsoft Purview Data Governance
+
+## Summary
+
+Enterprise data governance platform using Microsoft Purview to scan, classify, and catalog data assets across Azure Storage, SQL, and other data sources. Provides a unified data map, glossary, and lineage tracking.
+
+## Source
+
+[Microsoft Purview documentation](https://learn.microsoft.com/en-us/azure/purview/overview)
+
+## Category
+
+`data`
+
+## Implementation Status
+
+✅ Implemented — Terraform + Bicep
+
+## Architecture Overview
+
+- **Microsoft Purview Account** — managed Purview instance with System-assigned MSI
+- **Azure Storage Account** — data lake scanned by Purview
+- **Event Hub Namespace + Hub** — Purview Kafka-compatible notifications
+- **Log Analytics Workspace** — audit and scan diagnostics
+
+## Deployed Resources
+
+| Resource | Purpose |
+|---|---|
+| `azurerm_purview_account` | Central governance catalog |
+| `azurerm_storage_account` | Data asset to be scanned |
+| `azurerm_eventhub_namespace` | Kafka notifications for Purview events |
+| `azurerm_eventhub` | Purview notifications hub |
+| `azurerm_log_analytics_workspace` | Diagnostics sink |
+| `azurerm_role_assignment` | Purview MSI → Storage Blob Data Reader |
+
+## Prerequisites
+
+- Azure subscription with `Microsoft.Purview` resource provider registered
+- Contributor rights on target resource group
+- Terraform >= 1.0, AzureRM provider ~> 3.0
+
+## Usage
+
+```bash
+cd data/purview-data-governance
+terraform init
+terraform apply -var="project_name=myproj" -var="environment=dev"
+```
+
+## Customization
+
+- Change `location` to a supported Purview region
+- Add additional RBAC assignments to scan SQL/Cosmos/ADX sources
+- Configure scan rules and classification labels in the Purview portal after provisioning
+
+## Operational Considerations
+
+- Purview scans are triggered manually or on a schedule via portal/REST API
+- Managed resource group (`mrg-*`) is created automatically by Purview
+- Enable Purview Private Link for network isolation
+
+## Cost Considerations
+
+- Purview billing based on Data Map capacity units and scan compute
+- Event Hub Standard tier: minimal cost at low throughput
+
+## Security Considerations
+
+- Purview MSI granted only `Storage Blob Data Reader` (least privilege)
+- Purview catalog endpoint is HTTPS only
+- Enable private endpoints for production deployments
+
+## Known Gaps
+
+- Scan rule sets and classification rules must be configured post-deployment via portal/API
+- Private endpoint configuration not included in this baseline
+
+## Next Steps
+
+- Add Azure SQL, Cosmos DB, ADLS Gen2 scan sources
+- Configure Purview collections and access policies
+- Integrate with Microsoft Entra ID for data catalog access control
