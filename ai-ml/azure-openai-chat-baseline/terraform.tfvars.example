@@ -14,12 +14,14 @@ tags = {
 }
 
 # Azure OpenAI Configuration
+# Use gpt-4o (latest) or gpt-4o-mini (cost-optimized) for new deployments.
+# Legacy versions (gpt-4 0613, gpt-35-turbo 0301) are deprecated — do not use for new workloads.
 openai_sku_name            = "S0"
-gpt_model_name             = "gpt-4"
-gpt_model_version          = "0613"
+gpt_model_name             = "gpt-4o"
+gpt_model_version          = "2024-11-20"
 gpt_deployment_capacity    = 10
-embedding_model_name       = "text-embedding-ada-002"
-embedding_model_version    = "2"
+embedding_model_name       = "text-embedding-3-large"
+embedding_model_version    = "1"
 embedding_deployment_capacity = 10
 
 # Cognitive Search Configuration

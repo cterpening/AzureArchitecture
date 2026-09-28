@@ -1,3 +1,8 @@
+# CONSIDER: Microsoft Fabric — for new analytics projects, evaluate Microsoft Fabric before provisioning Synapse.
+# Fabric unifies Synapse Spark, Data Warehouse, Data Factory, Power BI, and Real-Time Intelligence.
+# Migration guide: https://learn.microsoft.com/en-us/fabric/data-warehouse/migration-synapse-dedicated-sql-pool-warehouse
+# Azure Synapse Analytics remains fully supported; no forced migration required for existing workloads.
+
 terraform {
   required_version = ">= 1.0"
 

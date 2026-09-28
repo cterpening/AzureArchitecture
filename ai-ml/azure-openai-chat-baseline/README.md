@@ -17,7 +17,7 @@ This implementation provides a baseline architecture for building enterprise-gra
 This solution implements an end-to-end chat application using Azure OpenAI Service with GPT models. It includes Azure Cognitive Search for implementing the RAG pattern, Cosmos DB for chat history persistence, App Service for hosting the web interface, and comprehensive security through managed identities and private endpoints.
 
 ## Key Features
-- **Azure OpenAI Service**: GPT-4 and GPT-3.5-turbo models for chat completions
+- **Azure OpenAI Service**: GPT-4o and GPT-4o-mini models for chat completions (gpt-4o replaces gpt-4 0613; gpt-4o-mini replaces gpt-35-turbo)
 - **Retrieval Augmented Generation (RAG)**: Azure Cognitive Search for grounding responses
 - **Chat History**: Cosmos DB for persistent conversation storage
 - **Web Interface**: App Service hosting a responsive chat UI
@@ -99,29 +99,24 @@ This solution implements an end-to-end chat application using Azure OpenAI Servi
 - `enable_vnet_integration`: Enable VNet integration
 
 ### Model Deployments
-Configure which OpenAI models to deploy:
+Configure which OpenAI models to deploy (use current GA model names — legacy names are deprecated):
 ```hcl
-openai_model_deployments = [
-  {
-    name     = "gpt-4"
-    model    = "gpt-4"
-    version  = "0613"
-    capacity = 10
-  },
-  {
-    name     = "gpt-35-turbo"
-    model    = "gpt-35-turbo"
-    version  = "0613"
-    capacity = 30
-  },
-  {
-    name     = "text-embedding-ada-002"
-    model    = "text-embedding-ada-002"
-    version  = "2"
-    capacity = 30
-  }
-]
+# Recommended current models
+gpt_model_name          = "gpt-4o"           # replaces gpt-4 0613
+gpt_model_version       = "2024-11-20"
+embedding_model_name    = "text-embedding-3-large"  # replaces text-embedding-ada-002
+embedding_model_version = "1"
+
+# Cost-optimized alternative
+# gpt_model_name    = "gpt-4o-mini"
+# gpt_model_version = "2024-07-18"
 ```
+
+| Current Model | Replaces | Notes |
+|--------------|---------|-------|
+| `gpt-4o` | `gpt-4 0613` | Better, faster, cheaper |
+| `gpt-4o-mini` | `gpt-35-turbo` | Cost-optimized |
+| `text-embedding-3-large` | `text-embedding-ada-002` | Higher accuracy, lower cost |
 
 ## Security Considerations
 

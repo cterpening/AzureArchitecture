@@ -126,6 +126,10 @@ resource "azurerm_application_insights" "main" {
   tags                = local.common_tags
 }
 
+# RETIREMENT: 2028-03-31 — Azure Spring Apps is being retired on 31 March 2028.
+# Microsoft recommends migrating existing workloads to Azure Container Apps.
+# Migration guide: https://learn.microsoft.com/en-us/azure/spring-apps/migration/migrate-to-azure-container-apps-overview
+# This resource is kept for existing workload reference only.
 resource "azurerm_spring_cloud_service" "main" {
   name                = local.spring_name
   resource_group_name = azurerm_resource_group.main.name

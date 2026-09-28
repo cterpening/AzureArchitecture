@@ -50,15 +50,15 @@ variable "openai_sku_name" {
 }
 
 variable "gpt_model_name" {
-  description = "GPT model name"
+  description = "GPT model name (use gpt-4o or gpt-4o-mini for new deployments)"
   type        = string
-  default     = "gpt-4"
+  default     = "gpt-4o"
 }
 
 variable "gpt_model_version" {
-  description = "GPT model version"
+  description = "GPT model version (use '2024-11-20' for gpt-4o)"
   type        = string
-  default     = "0613"
+  default     = "2024-11-20"
 }
 
 variable "gpt_deployment_capacity" {

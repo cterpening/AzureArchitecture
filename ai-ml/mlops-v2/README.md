@@ -1,5 +1,7 @@
 # MLOps v2 on Azure
 
+> ℹ️ **SDK Note**: This pattern is aligned with the **Azure Machine Learning SDK v2** (`azure-ai-ml`) and CLI v2 (`az ml`). The legacy SDK v1 (`azureml-sdk`, `azureml-pipeline-*`) is in maintenance mode — all new MLOps pipelines should use SDK v2 or the YAML-based CLI v2 workflow.
+
 Terraform + Bicep implementation of the [MLOps v2 architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2) from the Azure Architecture Center.
 
 ## Architecture Overview
@@ -25,6 +27,22 @@ This implementation provisions the core infrastructure for a classical ML operat
 | Key Vault | `azurerm_key_vault` | Secrets (RBAC mode) |
 | Application Insights | `azurerm_application_insights` | ML experiment tracking |
 | Log Analytics | `azurerm_log_analytics_workspace` | Centralized logging |
+
+## SDK Version Guidance
+
+| Tool | Recommended | Legacy (maintenance only) |
+|------|-------------|--------------------------|
+| Python SDK | `azure-ai-ml` (SDK v2) | `azureml-sdk` (SDK v1) |
+| CLI | `az ml` (CLI v2) | `az ml` CLI v1 extension |
+| Pipelines | `@pipeline` decorator (SDK v2) | `azureml.pipeline.steps` (SDK v1) |
+| Environments | `azure.ai.ml.entities.Environment` | `azureml.core.Environment` |
+
+Install SDK v2:
+```bash
+pip install azure-ai-ml azure-identity
+```
+
+Reference: [What is Azure Machine Learning CLI and SDK v2?](https://learn.microsoft.com/en-us/azure/machine-learning/concept-v2)
 
 ## Usage — Terraform
 
