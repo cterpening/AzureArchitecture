@@ -1,0 +1,164 @@
+# Azure Kubernetes Service with KEDA Autoscaling
+
+## Overview
+
+Event-driven autoscaling for containerised workloads on AKS using the **Kubernetes Event-Driven Autoscaler (KEDA)**. KEDA scales deployments to zero when queues are empty and ramps up pods in response to queue depth, blob counts, or other event sources — reducing cost while handling burst loads seamlessly.
+
+## Source Reference
+
+- [KEDA on Azure Kubernetes Service](https://learn.microsoft.com/en-us/azure/aks/keda-about)
+- [Scaling workloads with KEDA](https://learn.microsoft.com/en-us/azure/aks/keda-deploy-add-on-arm)
+
+## Category
+
+`compute`
+
+## Status
+
+✅ Implemented
+
+## Architecture Overview
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                        AKS Cluster                              │
+│  ┌─────────────────┐   ┌─────────────────────────────────────┐ │
+│  │  System Node     │   │  Workload Node Pool (min 0)         │ │
+│  │  Pool            │   │  ┌──────────────────────────────┐   │ │
+│  │  (kube-system)   │   │  │ KEDA ScaledObject            │   │ │
+│  │                  │   │  │ ┌──────────┐  ┌───────────┐  │   │ │
+│  │  KEDA Operator  │   │  │ │  Pod 1   │  │   Pod N   │  │   │ │
+│  │  running here   │   │  │ └──────────┘  └───────────┘  │   │ │
+│  └─────────────────┘   │  └──────────────────────────────┘   │ │
+│                         └─────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────┘
+         │  polls queue depth / blob count
+         ▼
+┌──────────────────────┐     ┌───────────────────────┐
+│  Service Bus Queue   │     │  Storage Account      │
+│  (workload-tasks)    │     │  (tasks container)    │
+└──────────────────────┘     └───────────────────────┘
+         │ RBAC: Data Receiver         │ RBAC: Blob Data Reader
+         └─────────────────────────────┘
+                     ▲
+              AKS Kubelet MSI
+```
+
+## Deployed Resources
+
+| Resource | Purpose |
+|---|---|
+| `azurerm_resource_group` | Container for all resources |
+| `azurerm_log_analytics_workspace` | Cluster logs and KEDA metrics |
+| `azurerm_container_registry` | Private image registry |
+| `azurerm_kubernetes_cluster` | AKS cluster with KEDA add-on enabled |
+| `azurerm_kubernetes_cluster_node_pool` (workload) | Separate user node pool, scales to zero |
+| `azurerm_servicebus_namespace` + queue | KEDA Service Bus scaler trigger source |
+| `azurerm_storage_account` + container | KEDA blob count scaler trigger source |
+| `azurerm_key_vault` | Secret store via Secrets Store CSI Driver |
+| `azurerm_monitor_diagnostic_setting` (×2) | Diagnostics for AKS and Service Bus |
+| `azurerm_role_assignment` (×3) | AcrPull, Service Bus Data Receiver, Storage Blob Data Reader |
+
+## Prerequisites
+
+- Azure subscription with Contributor access
+- Terraform ≥ 1.0
+- Azure CLI with Bicep extension
+- `Microsoft.ContainerService` RP registered
+
+## Usage
+
+### Terraform
+
+```hcl
+# terraform.tfvars
+project_name       = "kedademo"
+environment        = "dev"
+location           = "eastus"
+system_node_count  = 3
+workload_max_nodes = 10
+```
+
+```bash
+cd compute/aks-keda-autoscaling
+terraform init
+terraform plan -var-file=terraform.tfvars.example
+terraform apply -var-file=terraform.tfvars.example
+```
+
+### Bicep
+
+```bash
+az group create --name rg-kedademo-dev --location eastus
+az deployment group create \
+  --resource-group rg-kedademo-dev \
+  --template-file bicep/main.bicep \
+  --parameters projectName=kedademo environment=dev
+```
+
+## KEDA ScaledObject Example
+
+After cluster deployment, apply a `ScaledObject` to scale your deployment against the Service Bus queue:
+
+```yaml
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: workload-scaler
+  namespace: default
+spec:
+  scaleTargetRef:
+    name: workload-deployment
+  minReplicaCount: 0
+  maxReplicaCount: 10
+  triggers:
+    - type: azure-servicebus
+      metadata:
+        namespace: <service-bus-namespace>
+        queueName: workload-tasks
+        messageCount: "5"
+      authenticationRef:
+        name: keda-sb-trigger-auth
+```
+
+## Customization
+
+| Variable | Default | Description |
+|---|---|---|
+| `project_name` | *(required)* | Alphanumeric, max 12 chars |
+| `environment` | `dev` | dev / staging / prod |
+| `location` | `eastus` | Azure region |
+| `system_node_count` | `3` | System pool node count |
+| `workload_max_nodes` | `10` | Workload pool maximum nodes |
+| `workload_vm_size` | `Standard_D4s_v3` | Workload pool VM SKU |
+
+## Operational Considerations
+
+- **Scale-to-zero**: The workload node pool starts with `min_count = 0`; AKS Cluster Autoscaler removes nodes when no workload pods are scheduled.
+- **KEDA operator placement**: KEDA operator pods run on the system node pool and are never scaled to zero.
+- **Trigger authentication**: Use KEDA `TriggerAuthentication` with pod-managed identity (workload identity) instead of connection strings for production.
+- **Polling interval**: Default KEDA polling interval is 30 seconds; adjust `pollingInterval` in `ScaledObject` for latency-sensitive workloads.
+- **Node pool taints**: Consider adding a taint to the workload node pool so only KEDA-scaled workloads are scheduled there.
+
+## Cost Considerations
+
+- KEDA itself is free; cost savings come from scale-to-zero during idle periods.
+- Scale-to-zero means node pool VM costs drop to zero when no messages are in the queue.
+- Service Bus Standard tier has per-operation pricing; use Premium for dedicated capacity requirements.
+
+## Security Considerations
+
+- No connection strings stored; MSI-based RBAC grants `Azure Service Bus Data Receiver` and `Storage Blob Data Reader`.
+- Key Vault integration via Secrets Store CSI Driver with secret rotation.
+- Container Registry admin access is disabled; AKS pulls via `AcrPull` role assignment.
+
+## Known Limitations
+
+- `workload_autoscaler_profile` with `keda_enabled` requires AKS API version ≥ 2023-01-02-preview in the Terraform provider.
+- KEDA `ScaledJob` for batch workloads is a Kubernetes-layer resource (not Terraform-managed).
+
+## Next Steps
+
+1. Deploy a sample workload and `ScaledObject` using the example YAML above.
+2. Enable [KEDA HTTP Add-on](https://github.com/kedacore/http-add-on) for HTTP-based scaling.
+3. Integrate Azure Monitor workbooks to visualise queue depth vs replica count.
