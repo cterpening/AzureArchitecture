@@ -1,0 +1,128 @@
+# Azure Functions Durable (Fan-out/Fan-in)
+
+## Summary
+
+Azure Durable Functions hosting infrastructure — Linux Consumption plan, Function App (Python 3.11), App Insights with workspace-based logging, and storage account. Durable Functions enables stateful orchestration patterns including fan-out/fan-in, chaining, async HTTP polling, and monitoring without managing state yourself.
+
+## Source
+
+[Durable Functions fan-out/fan-in pattern](https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-cloud-backup)
+
+## Category
+
+`compute`
+
+## Status
+
+`implemented`
+
+## Architecture Overview
+
+```
+┌──────────────────────────────────────────────────────────────────────┐
+│  Resource Group: rg-durfn-dev                                         │
+│                                                                       │
+│  Function App: func-durfn-dev (Linux Y1 Consumption, Python 3.11)    │
+│   ├─ Identity: SystemAssigned                                         │
+│   ├─ App Insights: appi-durfn-dev → log-durfn-dev                    │
+│   ├─ Storage: stdurfndev (task hub state)                             │
+│   └─ Task Hub: DurableFanOutHub                                       │
+│                                                                       │
+│  Durable Pattern: Fan-out/Fan-in                                      │
+│   Orchestrator → N activity functions → aggregate results             │
+└──────────────────────────────────────────────────────────────────────┘
+```
+
+## Deployed Resources
+
+| Resource | Name Pattern | Notes |
+|---|---|---|
+| Resource Group | `rg-{workload}-{env}` | All resources container |
+| Storage Account | `st{workload}{env}` | Task hub state store |
+| Log Analytics | `log-{workload}-{env}` | Workspace-based monitoring |
+| App Insights | `appi-{workload}-{env}` | Function telemetry |
+| Consumption Plan | `plan-{workload}-{env}` | Linux Y1 |
+| Function App | `func-{workload}-{env}` | Python 3.11 |
+
+## Prerequisites
+
+- Terraform >= 1.3.0 / Azure CLI with Bicep
+- Azure Functions Core Tools v4 for local development
+- Python 3.11 for function code
+
+## Usage
+
+### Terraform
+
+```bash
+cd compute/functions-durable
+terraform init
+terraform plan -var-file=terraform.tfvars.example
+terraform apply -var-file=terraform.tfvars.example
+```
+
+### Bicep
+
+```bash
+az deployment group create \
+  --resource-group rg-durfn-dev \
+  --template-file bicep/main.bicep \
+  --parameters environment=dev workload=durfn
+```
+
+## Fan-out/Fan-in Python Example
+
+```python
+# orchestrator.py
+import azure.durable_functions as df
+
+def orchestrator_function(context: df.DurableOrchestrationContext):
+    # Fan-out: start N parallel activities
+    work_items = ["item1", "item2", "item3"]
+    tasks = [context.call_activity("ProcessItem", item) for item in work_items]
+
+    # Fan-in: wait for ALL to complete
+    results = yield context.task_all(tasks)
+    return results
+
+main = df.Orchestrator.create(orchestrator_function)
+```
+
+## Customization
+
+- Change `FUNCTIONS_WORKER_RUNTIME` to `dotnet-isolated`, `node`, or `java` for other runtimes
+- Upgrade to Premium plan (`EP1`) for VNet integration and no cold starts
+- Add `azurerm_role_assignment` to grant Function App identity access to Azure resources
+- Change `DURABLE_TASK_HUB_NAME` for multi-tenant isolation
+
+## Operational Considerations
+
+- Task hub state stored in Azure Storage (tables, queues, blobs) — monitor storage costs
+- Use App Insights Live Metrics to observe orchestration in real-time
+- Orchestration history retained in storage; use `purgeInstanceHistoryBy` to manage growth
+- Consumption plan has cold-start latency — use Premium for latency-sensitive orchestrations
+
+## Cost Considerations
+
+- Consumption plan: first 1 million executions/month free; ~\$0.20/million beyond
+- Storage: minimal (task hub uses tables/queues/blobs at standard rates)
+- App Insights: ~\$2.88/GB ingested (workspace-based)
+
+## Security Considerations
+
+- Function App code deployed via zip deploy or CI/CD — never hardcode secrets in code
+- System-assigned identity enables credential-less Azure resource access
+- `https_only = true` enforced on Function App
+- Storage account uses TLS 1.2 minimum
+
+## Known Gaps / Post-Deploy Steps
+
+- Function code not included — deploy via `func azure functionapp publish` or CI/CD
+- RBAC for identity (e.g., Storage Blob Data Contributor) not included — add post-deploy
+- VNet integration not included — add `azurerm_app_service_virtual_network_swift_connection`
+
+## Next Steps
+
+- Deploy fan-out/fan-in orchestrator, activity, and client functions
+- Add RBAC assignments for Function App identity to backend services
+- Configure scaling rules and slot deployments for production
