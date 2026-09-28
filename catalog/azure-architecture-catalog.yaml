@@ -2300,4 +2300,24 @@ entries:
       - bicep
       - caf
 
+  - id: compute-service-fabric-stateful
+    name: Azure Service Fabric Stateful Microservices
+    category: compute
+    status: implemented
+    path: compute/service-fabric-stateful
+    source: https://learn.microsoft.com/en-us/azure/service-fabric/service-fabric-overview
+    description: >
+      Service Fabric cluster (Silver reliability, 5 seed nodes) with self-signed
+      cluster certificate in Key Vault, EncryptAndSign node protection, WAD
+      diagnostics to Storage Account, and Automatic upgrade mode.
+    tags:
+      - service-fabric
+      - stateful-microservices
+      - reliable-services
+      - reliable-actors
+      - compute
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

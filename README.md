@@ -140,6 +140,7 @@ Catalog entries should use one of these statuses:
 | Multi-Modal AI — Vision + Language | ai-ml | ✅ implemented | `ai-ml/multimodal-vision-language/` | [GPT-4o vision](https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/gpt-with-vision) |
 | Azure Container Instances | compute | ✅ implemented | `compute/container-instances/` | [ACI overview](https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview) |
 | Azure Functions Premium — Event-Driven | compute | ✅ implemented | `compute/functions-premium-event-driven/` | [Functions Premium plan](https://learn.microsoft.com/en-us/azure/azure-functions/functions-premium-plan) |
+| Azure Service Fabric Stateful Microservices | compute | ✅ implemented | `compute/service-fabric-stateful/` | [Service Fabric overview](https://learn.microsoft.com/en-us/azure/service-fabric/service-fabric-overview) |
 
 ## Per-Solution Documentation Standard
 
