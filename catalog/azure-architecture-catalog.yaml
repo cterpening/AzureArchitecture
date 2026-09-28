@@ -3226,4 +3226,23 @@ entries:
     - terraform
     - bicep
     - caf
+- title: Azure Traffic Manager
+  category: networking
+  status: implemented
+  path: networking/traffic-manager/
+  source: https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview
+  description: >
+    Azure Traffic Manager with Priority routing across two App Service instances in East US 2
+    (primary) and West US 2 (secondary). DNS-based global load balancing with HTTPS health probing,
+    automatic failover, and system-assigned managed identity on both App Services.
+  tags:
+    - traffic-manager
+    - global-load-balancing
+    - failover
+    - multi-region
+    - dns-routing
+    - networking
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
