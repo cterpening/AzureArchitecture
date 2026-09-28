@@ -1,0 +1,84 @@
+# Azure Spring Apps Standard (v2) — Java Microservices Platform
+
+## Overview
+Azure Spring Apps Standard (v2) is a fully managed service for running Spring Boot, Polyglot, and other Java-based microservices without managing Kubernetes or application servers. This pattern deploys a Spring Apps service with a Java 17 application, Key Vault integration, and Log Analytics.
+
+## Architecture
+
+```
+┌────────────────────────────────────────────────────────────────┐
+│  Azure Spring Apps Service (asa-spring-<env>)                  │
+│  SKU: Standard (S0)                                            │
+│                                                                │
+│  ┌──────────────────────────────────────────────────────────┐  │
+│  │  App: api-service                                        │  │
+│  │  Identity: SystemAssigned                                │  │
+│  │  Public: true  |  HTTPS only                             │  │
+│  │                                                          │  │
+│  │  Deployment: default                                     │  │
+│  │    Runtime: Java 17                                      │  │
+│  │    JVM opts: -Xmx512m                                    │  │
+│  │    CPU: 500m  |  Memory: 1Gi                             │  │
+│  │    Instances: 2                                          │  │
+│  └──────────────────────────────────────────────────────────┘  │
+└────────────────────────────────────────────────────────────────┘
+
+Key Vault (kv-spring-<env>)          Log Analytics (law-spring-<env>)
+  RBAC: Key Vault Secrets User          Spring Apps diagnostic logs
+  (app system-assigned identity)
+```
+
+## Components
+
+| Resource | Purpose |
+|---|---|
+| Spring Apps Service (S0) | Managed Spring Boot runtime environment |
+| Spring App: api-service | Application definition with system identity |
+| Spring App Deployment: default | Active deployment (Java 17, 2 instances) |
+| Key Vault (RBAC) | Secrets accessed via managed identity |
+| Log Analytics Workspace | Application and platform diagnostic logs |
+
+## CAF Naming
+- Spring Apps Service: `asa-spring-<env>`
+- Key Vault: `kv-spring-<env>`
+- Log Analytics: `law-spring-<env>`
+
+## Deployment
+
+### Terraform
+```bash
+cd compute/azure-spring-apps-v2
+terraform init
+terraform fmt
+terraform validate
+terraform plan -out=tfplan
+terraform apply tfplan
+```
+
+### Bicep
+```bash
+az deployment group create \
+  --resource-group rg-spring-prod \
+  --template-file bicep/main.bicep \
+  --parameters environment=prod
+```
+
+## Post-Deploy: Deploy Spring Boot Application
+```bash
+az spring app deploy \
+  --resource-group rg-spring-prod \
+  --service asa-spring-prod \
+  --name api-service \
+  --artifact-path ./target/api-service.jar \
+  --runtime-version Java_17
+```
+
+## Tags Applied
+| Tag | Value |
+|---|---|
+| Environment | prod |
+| Workload | spring-apps |
+| ManagedBy | Terraform / Bicep |
+| Owner | platform-team@example.com |
+| CostCenter | CC-APP-004 |
+| DataClassification | Internal |

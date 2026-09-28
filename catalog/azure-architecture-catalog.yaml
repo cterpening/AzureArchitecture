@@ -3130,4 +3130,24 @@ entries:
     - bicep
     - caf
 
+- id: azure-spring-apps-v2
+  name: Azure Spring Apps Standard (v2)
+  category: compute
+  status: implemented
+  path: compute/azure-spring-apps-v2/
+  source: https://learn.microsoft.com/en-us/azure/spring-apps/overview
+  description: >
+    Azure Spring Apps Standard (S0) with Java 17 deployment (2 instances), system-assigned identity,
+    Key Vault Secrets User RBAC, HTTPS-only, and Log Analytics diagnostics.
+  tags:
+    - spring-apps
+    - spring-boot
+    - java
+    - microservices
+    - managed-identity
+    - compute
+    - terraform
+    - bicep
+    - caf
+
 # Made with Bob
