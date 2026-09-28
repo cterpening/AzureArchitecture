@@ -192,6 +192,7 @@ Catalog entries should use one of these statuses:
 | Azure Monitor Alerts + Action Groups | devops | ✅ implemented | `devops/monitor-alerts-action-groups/` | [Azure Monitor overview](https://learn.microsoft.com/en-us/azure/azure-monitor/overview) |
 | Azure Service Health + Alerts | devops | ✅ implemented | `devops/service-health-alerts/` | [Azure Service Health overview](https://learn.microsoft.com/en-us/azure/service-health/overview) |
 | Azure Managed Grafana + Prometheus | devops | ✅ implemented | `devops/grafana-prometheus/` | [Azure Managed Grafana overview](https://learn.microsoft.com/en-us/azure/managed-grafana/overview) |
+| Azure Web PubSub | web | ✅ implemented | `web/azure-web-pubsub/` | [Azure Web PubSub overview](https://learn.microsoft.com/en-us/azure/azure-web-pubsub/overview) |
 
 ## Per-Solution Documentation Standard
 
