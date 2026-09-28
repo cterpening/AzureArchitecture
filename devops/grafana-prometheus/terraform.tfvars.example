@@ -1,0 +1,9 @@
+location                = "eastus2"
+environment             = "dev"
+workload                = "grafana"
+owner                   = "platform-team"
+cost_center             = "CC-000"
+data_classification     = "Internal"
+grafana_sku             = "Standard"
+grafana_admin_object_ids = []
+prometheus_retention_days = 8

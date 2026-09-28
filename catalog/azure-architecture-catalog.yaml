@@ -3303,4 +3303,25 @@ entries:
     - terraform
     - bicep
     - caf
+- title: Azure Managed Grafana + Prometheus
+  category: devops
+  status: implemented
+  path: devops/grafana-prometheus/
+  source: https://learn.microsoft.com/en-us/azure/managed-grafana/overview
+  description: >
+    Azure Managed Grafana (Standard SKU, Grafana 10) integrated with Azure Monitor managed
+    Prometheus workspace. System-assigned identity with Monitoring Reader access enables
+    credential-less data source queries. Includes Log Analytics workspace for log correlation.
+  tags:
+    - grafana
+    - prometheus
+    - azure-monitor
+    - observability
+    - metrics
+    - dashboarding
+    - promql
+    - devops
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
