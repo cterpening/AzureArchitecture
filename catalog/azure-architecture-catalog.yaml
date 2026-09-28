@@ -2407,4 +2407,24 @@ entries:
       - bicep
       - caf
 
+  - id: networking-virtual-wan-hub-spoke
+    name: Virtual WAN Hub-and-Spoke at Scale
+    category: networking
+    status: implemented
+    path: networking/virtual-wan-hub-spoke/
+    source: https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about
+    description: >
+      Azure Virtual WAN Standard hub-and-spoke topology with two spoke VNets,
+      automatic route propagation via default route table labels, and optional
+      Azure Firewall for east-west inspection. Supports up to 1000 VNet connections.
+    tags:
+      - virtual-wan
+      - hub-spoke
+      - networking
+      - azure-firewall
+      - routing
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

@@ -145,6 +145,7 @@ Catalog entries should use one of these statuses:
 | Microsoft Purview Data Governance | data | ✅ implemented | `data/purview-data-governance/` | [Microsoft Purview overview](https://learn.microsoft.com/en-us/azure/purview/overview) |
 | Event Hubs Kafka Endpoint | data | ✅ implemented | `data/event-hubs-kafka/` | [Event Hubs for Kafka](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-for-kafka-ecosystem-overview) |
 | Azure Stream Analytics + Power BI | data | ✅ implemented | `data/stream-analytics-powerbi/` | [Stream Analytics overview](https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-introduction) |
+| Virtual WAN Hub-and-Spoke at Scale | networking | ✅ implemented | `networking/virtual-wan-hub-spoke/` | [Azure Virtual WAN overview](https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about) |
 
 ## Per-Solution Documentation Standard
 

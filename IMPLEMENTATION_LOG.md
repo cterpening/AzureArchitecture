@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #84 Virtual WAN Hub-and-Spoke (`networking/virtual-wan-hub-spoke/`)
+- **Current Next Item**: #85 ExpressRoute + VPN Failover (`networking/expressroute-vpn-failover/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #84: Virtual WAN Hub-and-Spoke (`networking/virtual-wan-hub-spoke/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #83: Stream Analytics + Power BI (`data/stream-analytics-powerbi/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #82: Event Hubs Kafka Endpoint (`data/event-hubs-kafka/`) — Terraform validated (removed kafka_enabled arg, Standard always has Kafka), Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #81: Microsoft Purview Data Governance (`data/purview-data-governance/`) — Terraform validated, Bicep built (version warning only), committed+pushed.
