@@ -1923,4 +1923,25 @@ entries:
       - bicep
       - caf
 
+  - id: data-azure-data-explorer
+    name: Azure Data Explorer (Kusto) Analytics
+    category: data
+    status: implemented
+    path: data/azure-data-explorer
+    source: https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-data-explorer-interactive-analytics
+    description: >
+      ADX cluster with telemetry and logs databases (hot/cold cache tiers), Event Hub streaming
+      ingest, ADLS Gen2 storage, managed identity RBAC, and ingestion diagnostic logs.
+    tags:
+      - azure-data-explorer
+      - kusto
+      - kql
+      - event-hub
+      - streaming-analytics
+      - adls-gen2
+      - data
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

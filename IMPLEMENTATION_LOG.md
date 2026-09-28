@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #60 Azure Data Explorer (Kusto) Analytics (`data/azure-data-explorer/`)
+- **Current Next Item**: #61 Azure AI Search Semantic + Vector RAG (`ai-ml/ai-search-vector-rag/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #60: Azure Data Explorer (Kusto) Analytics (`data/azure-data-explorer/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #59: Azure Stack HCI (`hybrid/azure-stack-hci/`) — Terraform validated, Bicep built, committed+pushed. Note: requires validated hardware + Arc registration to apply.
 - [x] 2026-05-23 EDT - Complete #58: Azure VMware Solution AVS (`hybrid/azure-vmware-solution/`) — Terraform validated, Bicep built, committed+pushed. Note: requires quota + dedicated hosts to apply.
 - [x] 2026-05-23 EDT - Complete #57: Azure Event Grid Event-Driven Architecture (`integration/event-grid-driven/`) — Terraform validated, Bicep built, committed+pushed.
