@@ -128,6 +128,7 @@ Catalog entries should use one of these statuses:
 | Azure Healthcare APIs (FHIR) | industry | ✅ implemented | `industry/healthcare-apis-fhir/` | [Azure Health Data Services](https://learn.microsoft.com/en-us/azure/healthcare-apis/healthcare-apis-overview) |
 | Azure Kubernetes Service with KEDA | compute | ✅ implemented | `compute/aks-keda-autoscaling/` | [KEDA on AKS](https://learn.microsoft.com/en-us/azure/aks/keda-about) |
 | Azure Container Registry with Geo-Replication | devops | ✅ implemented | `devops/container-registry-geo-replication/` | [ACR geo-replication](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-geo-replication) |
+| Azure App Configuration with Feature Flags | devops | ✅ implemented | `devops/app-configuration-feature-flags/` | [Azure App Configuration overview](https://learn.microsoft.com/en-us/azure/azure-app-configuration/overview) |
 
 ## Per-Solution Documentation Standard
 

@@ -1,0 +1,158 @@
+# Azure App Configuration with Feature Flags
+
+## Overview
+
+Centralised runtime configuration management using **Azure App Configuration** with Key Vault secret references, label-based environment separation, and **feature flags** for controlled feature rollout. Applications read configuration and feature state at runtime without redeployment — enabling dynamic configuration, A/B testing, and gradual rollout via SDK polling.
+
+## Source Reference
+
+- [Azure App Configuration overview](https://learn.microsoft.com/en-us/azure/azure-app-configuration/overview)
+- [Feature management overview](https://learn.microsoft.com/en-us/azure/azure-app-configuration/concept-feature-management)
+- [Use Key Vault references in App Configuration](https://learn.microsoft.com/en-us/azure/azure-app-configuration/use-key-vault-references-dotnet-core)
+
+## Category
+
+`devops`
+
+## Status
+
+✅ Implemented
+
+## Architecture Overview
+
+```
+┌───────────────────────────────────────────────┐
+│           App Configuration (Standard)         │
+│                                                │
+│  Key-Values (label: dev / staging / prod)      │
+│  ├── api:baseUrl       → "https://..."         │
+│  ├── api:maxRetryCount → "3"                   │
+│  └── db:password       ─────────────────────┐  │
+│                                             │  │
+│  Feature Flags (label: env)                 │  │
+│  ├── BetaUI   (disabled)                    │  │
+│  └── DarkMode (enabled)                     │  │
+└─────────────────────────────────────────────┼──┘
+         │ Key Vault reference                │
+         │ resolved at runtime                ▼
+         │                        ┌──────────────────┐
+         │                        │    Key Vault      │
+         │                        │  db-password      │
+         │                        └──────────────────┘
+         │ User-Assigned MSI: Key Vault Secrets User
+         │
+         ▼ SDK polling (push / pull)
+┌──────────────┐  ┌──────────────┐  ┌──────────────┐
+│  App Service │  │  AKS Pod     │  │  Function App│
+│  (dev label) │  │ (prod label) │  │ (staging)    │
+└──────────────┘  └──────────────┘  └──────────────┘
+```
+
+## Deployed Resources
+
+| Resource | Purpose |
+|---|---|
+| `azurerm_resource_group` | Container for all resources |
+| `azurerm_log_analytics_workspace` | Audit and HTTP request logs |
+| `azurerm_user_assigned_identity` | MSI for App Config → Key Vault secret references |
+| `azurerm_key_vault` | Stores secrets referenced from App Config |
+| `azurerm_key_vault_secret` (example) | Placeholder `db-password` secret |
+| `azurerm_app_configuration` (Standard) | Config store with local auth disabled, purge protection |
+| `azurerm_app_configuration_key` (×3) | `api:baseUrl`, `api:maxRetryCount`, KV reference for `db:password` |
+| `azurerm_app_configuration_feature` (×2) | `BetaUI` (off), `DarkMode` (on) |
+| `azurerm_role_assignment` (×3) | KV Administrator (deployer), KV Secrets User (MSI), App Config Data Owner (deployer) |
+| `azurerm_monitor_diagnostic_setting` | Audit + HttpRequest logs → Log Analytics |
+
+## Prerequisites
+
+- Azure subscription with Contributor access
+- Terraform ≥ 1.0
+- Azure CLI with Bicep extension
+- `Microsoft.AppConfiguration` RP registered
+
+## Usage
+
+### Terraform
+
+```hcl
+# terraform.tfvars
+project_name = "myapp"
+environment  = "dev"
+location     = "eastus"
+sku          = "standard"
+```
+
+```bash
+cd devops/app-configuration-feature-flags
+terraform init
+terraform plan -var-file=terraform.tfvars.example
+terraform apply -var-file=terraform.tfvars.example
+```
+
+### Bicep
+
+```bash
+az group create --name rg-myapp-dev --location eastus
+az deployment group create \
+  --resource-group rg-myapp-dev \
+  --template-file bicep/main.bicep \
+  --parameters projectName=myapp environment=dev
+```
+
+### Reading config from .NET
+
+```csharp
+builder.Configuration.AddAzureAppConfiguration(options =>
+{
+    options.Connect(new Uri("<endpoint>"), new DefaultAzureCredential())
+           .Select("*", LabelFilter.Null)
+           .Select("*", "dev")        // environment-specific overrides
+           .ConfigureKeyVault(kv =>
+           {
+               kv.SetCredential(new DefaultAzureCredential());
+           })
+           .UseFeatureFlags(ff =>
+           {
+               ff.Label = "dev";
+               ff.CacheExpirationInterval = TimeSpan.FromSeconds(30);
+           });
+});
+```
+
+## Customization
+
+| Variable | Default | Description |
+|---|---|---|
+| `project_name` | *(required)* | Alphanumeric, max 12 chars |
+| `environment` | `dev` | Label applied to all seeded keys |
+| `location` | `eastus` | Azure region |
+| `sku` | `standard` | `free` (10 replicas limit) or `standard` |
+| `log_retention_days` | `30` | Log Analytics retention days |
+
+## Operational Considerations
+
+- **Labels**: Each key-value is tagged with `var.environment`. Apps in different environments read only their own label — same store, isolated config.
+- **Local auth disabled**: `local_auth_enabled = false` forces all access through Azure AD (RBAC). Connection strings are unavailable.
+- **Polling vs push**: The Azure SDK polls for changes by default (configurable interval). For near-instant propagation, use the App Configuration change notification event (Event Grid) to trigger a config refresh.
+- **Geo-replication** (Standard only): Add replicas in additional regions for multi-region apps via the Portal or `az appconfig replica create`.
+- **Purge protection**: Enabled on Standard SKU — deleted store is soft-deleted for 7 days.
+
+## Cost Considerations
+
+- **Free tier**: 1 store per subscription, 10 KB storage, 1,000 requests/day — suitable for dev/test.
+- **Standard tier**: ~$1.20/day per store, 4 replicas included, 200 KB storage, unlimited requests.
+- Feature flags and KV references count as regular key-value operations.
+
+## Security Considerations
+
+- Local auth disabled — no connection string exists; all access requires Azure AD token.
+- Key Vault references mean secret values are never stored in App Config — only a pointer URI.
+- User-assigned MSI with `Key Vault Secrets User` scope-limited to the single Key Vault.
+- Audit logs capture all read/write operations on the configuration store.
+
+## Next Steps
+
+1. Assign `App Configuration Data Reader` to application identities (AKS workload identity, App Service MSI).
+2. Add percentage-based rollout filter to `BetaUI` feature flag for gradual rollout.
+3. Wire App Configuration change events to Azure Event Grid for real-time push refresh.
+4. Add additional labels (`staging`, `prod`) with environment-specific values.
