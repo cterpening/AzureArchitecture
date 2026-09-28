@@ -2530,4 +2530,24 @@ entries:
       - bicep
       - caf
 
+  - id: web-api-center
+    name: Azure API Center — API Governance Catalog
+    category: web
+    status: implemented
+    path: web/api-center/
+    source: https://learn.microsoft.com/en-us/azure/api-center/overview
+    description: >
+      API governance catalog using Azure API Center + APIM. Center provides
+      centralized API inventory across platforms. APIM is the runtime gateway.
+      API Center provisioned via ARM template (TF resource not in ~> 3.x).
+    tags:
+      - api-center
+      - api-management
+      - api-governance
+      - catalog
+      - web
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
