@@ -1903,4 +1903,24 @@ entries:
       - bicep
       - caf
 
+  - id: hybrid-azure-stack-hci
+    name: Azure Stack HCI
+    category: hybrid
+    status: implemented
+    path: hybrid/azure-stack-hci
+    source: https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-stack-hci-baseline
+    description: >
+      Azure Stack HCI Arc-registered cluster with Key Vault and Log Analytics.
+      Represents the Azure ARM projection of validated on-premises HCI hardware.
+      Requires physical HCI hardware and Arc registration.
+    tags:
+      - azure-stack-hci
+      - hybrid
+      - arc
+      - hyperconverged
+      - key-vault
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
