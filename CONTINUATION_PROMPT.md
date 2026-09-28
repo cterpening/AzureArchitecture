@@ -57,7 +57,7 @@ This is an ongoing project in `C:\src\AzureSandbox`. The repo contains **Azure A
 - **Branch**: `main`
 - **Last commit**: `8962c0d` — `feat: #71 Azure Static Web Apps with Blob + CDN`
 - **Patterns implemented**: 71 (all pushed)
-- **Next pattern**: **none — all patterns complete; add new rows to Remaining Patterns to continue**
+- **Next pattern**: **#72 — Azure AI Document Intelligence** (see Remaining Patterns table)
 
 ### Tracking files
 
@@ -69,13 +69,56 @@ This is an ongoing project in `C:\src\AzureSandbox`. The repo contains **Azure A
 
 ---
 
+## Patterns Needing Updates (Priority — do these before new patterns)
+
+| Priority | Pattern | Path | What to Fix |
+|----------|---------|------|-------------|
+| P1 | Azure Spring Apps Enterprise | `compute/azure-spring-apps/` | Add `## Migration Path` section in README pointing to Container Apps; add `# RETIREMENT: 2028-03-31` comment in `main.tf`; keep IaC intact but make retirement unmissable |
+| P2 | MLOps v2 | `ai-ml/mlops-v2/` | Audit for azureml SDK v1 references (`azureml-sdk`, `azureml-pipeline-*`); replace with SDK v2 (`azure-ai-ml`) names; confirm `azurerm_machine_learning_*` resources match current GA |
+| P3 | Azure OpenAI Chat Baseline | `ai-ml/azure-openai-chat-baseline/` | Replace `text-davinci-003`, `gpt-35-turbo-0301`, `gpt-4-0314` with current model names (`gpt-4o`, `gpt-4o-mini`, `gpt-4-turbo`); update `model_version` in Bicep/TF blocks |
+| P4 | Synapse Analytics End-to-End | `data/synapse-analytics-end-to-end/` | Add `## Fabric Migration Notice` in README; add `# CONSIDER: Microsoft Fabric` comment in `main.tf`; link to official migration guide |
+| P5 | AI Foundry RAG + AI Search | `ai-ml/azure-ai-foundry-rag/` | Verify `azurerm_cognitive_account` uses `ai_services` kind; confirm AI Foundry Hub API version is 2024-04-01-preview or later; update ARCHITECTURE.md for `azureml-ai-inference` SDK |
+
+---
+
 ## Remaining Patterns
 
-All patterns #67–#71 are now complete. Add new rows here to continue.
+Patterns #72–#101 from the gap analysis. Ordered by Azure Architecture Center browse page grouping.
 
 | # | Pattern | Category | Path |
 |---|---------|----------|------|
-| *(add next pattern here)* | | | |
+| 72 | Azure AI Document Intelligence | `ai-ml` | `ai-ml/ai-document-intelligence/` |
+| 73 | Azure Machine Learning Batch Inference Pipeline | `ai-ml` | `ai-ml/aml-batch-inference/` |
+| 74 | LLM Fine-Tuning on Azure AI Foundry | `ai-ml` | `ai-ml/ai-foundry-llm-fine-tuning/` |
+| 75 | Responsible AI Governance Dashboard | `ai-ml` | `ai-ml/responsible-ai-dashboard/` |
+| 76 | Multi-Modal AI — Vision + Language (GPT-4o Vision) | `ai-ml` | `ai-ml/multimodal-vision-language/` |
+| 77 | Azure Container Instances — Simple Container Workloads | `compute` | `compute/container-instances/` |
+| 78 | Azure Functions Premium — Event-Driven Serverless | `compute` | `compute/functions-premium-event-driven/` |
+| 79 | Azure Service Fabric Stateful Microservices | `compute` | `compute/service-fabric-stateful/` |
+| 80 | Azure Batch HPC Rendering Farm | `compute` | `compute/azure-batch-rendering/` |
+| 81 | Microsoft Purview Data Governance | `data` | `data/purview-data-governance/` |
+| 82 | Event Hubs Kafka Endpoint — Kafka-Compatible Streaming | `data` | `data/event-hubs-kafka/` |
+| 83 | Azure Stream Analytics + Power BI Real-Time Dashboard | `data` | `data/stream-analytics-powerbi/` |
+| 84 | Virtual WAN Hub-and-Spoke at Scale | `networking` | `networking/virtual-wan-hub-spoke/` |
+| 85 | ExpressRoute + VPN Failover Hybrid Connectivity | `networking` | `networking/expressroute-vpn-failover/` |
+| 86 | Azure DDoS Protection Standard | `networking` | `networking/ddos-protection/` |
+| 87 | Azure Key Vault + Managed HSM | `security` | `security/key-vault-managed-hsm/` |
+| 88 | Microsoft Entra External ID (B2C) | `security` | `security/entra-external-id-b2c/` |
+| 89 | Privileged Identity Management + Conditional Access | `security` | `security/pim-conditional-access/` |
+| 90 | Azure API Center — API Governance Catalog | `web` | `web/api-center/` |
+| 91 | Azure SignalR Service — Real-Time Web | `web` | `web/signalr-realtime/` |
+| 92 | Web Application Firewall Standalone (App Gateway WAF v2) | `web` | `web/app-gateway-waf-v2/` |
+| 93 | Azure SQL Hyperscale | `database` | `database/sql-hyperscale/` |
+| 94 | Azure Database for MySQL Flexible Server | `database` | `database/mysql-flexible-server/` |
+| 95 | Azure Managed Redis | `database` | `database/managed-redis/` |
+| 96 | Azure Data Share — Cross-Tenant Data Sharing | `integration` | `integration/data-share/` |
+| 97 | Event Hubs Schema Registry | `integration` | `integration/event-hubs-schema-registry/` |
+| 98 | Retail Personalization Engine | `industry` | `industry/retail-personalization/` |
+| 99 | Finance — Payment Processing and Fraud Detection | `industry` | `industry/finance-payment-fraud/` |
+| 100 | Manufacturing — Connected Factory / Industry 4.0 | `industry` | `industry/connected-factory-iiot/` |
+| 101 | Azure CycleCloud HPC on Azure | `hpc` | `hpc/cyclecloud-hpc/` |
+
+> **Note on #101**: introduces new top-level category `hpc/` — add a new category block to `catalog/azure-architecture-catalog.yaml` and root `README.md` alongside the pattern entry.
 
 ---
 
