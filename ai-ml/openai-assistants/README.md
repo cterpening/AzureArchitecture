@@ -1,0 +1,69 @@
+# Pattern #107 — Azure OpenAI Assistants API
+
+## Overview
+
+Deploys an **Azure OpenAI** account with GPT-4o and text-embedding-3-large model deployments, a storage account for file/vector stores used by the Assistants API, and comprehensive diagnostic logging. The OpenAI managed identity receives blob contributor access for file operations.
+
+## Resources Deployed
+
+| Resource | Name Pattern | Purpose |
+|---|---|---|
+| Resource Group | `rg-<project>-<suffix>` | Container for all resources |
+| Log Analytics Workspace | `law-<project>-<suffix>` | Audit and trace log sink |
+| Azure OpenAI Account | `oai-<project>-<suffix>` | OpenAI service endpoint |
+| Deployment: GPT-4o | `gpt-4o` | Chat & assistants model |
+| Deployment: Embedding | `text-embedding-3-large` | Vector embedding model |
+| Storage Account | `st<project><suffix>` | Assistant file/vector store |
+| Storage Container | `assistant-files` | Blob container for uploads |
+| Role Assignment | Storage Blob Data Contributor | OpenAI MSI → storage |
+| Diagnostic Setting | `diag-oai-<suffix>` | Audit + trace to Log Analytics |
+
+## Prerequisites
+
+- Azure subscription with `Microsoft.CognitiveServices` provider registered
+- GPT-4o model quota available in the target region (check `az cognitiveservices usage list`)
+- The deploying identity needs **Cognitive Services Contributor** on the subscription
+
+## Usage
+
+### Terraform
+
+```hcl
+module "openai_assistants" {
+  source       = "./ai-ml/openai-assistants"
+  project_name = "myproject"
+  environment  = "dev"
+  location     = "eastus"
+  owner        = "ai-team"
+  cost_center  = "CC-4001"
+}
+```
+
+### Bicep
+
+```bash
+az deployment group create \
+  --resource-group rg-myproject \
+  --template-file bicep/main.bicep \
+  --parameters projectName=myproject environment=dev \
+               owner=ai-team costCenter=CC-4001
+```
+
+## Inputs
+
+| Variable | Type | Default | Description |
+|---|---|---|---|
+| `project_name` | string | — | Project name, max 14 chars |
+| `environment` | string | — | Environment label |
+| `location` | string | `eastus` | Azure region |
+| `log_retention_days` | number | `30` | Log retention in days |
+
+## Outputs
+
+| Output | Description |
+|---|---|
+| `openai_endpoint` | HTTPS endpoint for API calls |
+| `gpt4o_deployment_name` | Deployment name for chat completions |
+| `embedding_deployment_name` | Deployment name for embeddings |
+| `storage_account_name` | Storage for assistant file uploads |
+| `log_analytics_workspace_id` | Workspace resource ID |
