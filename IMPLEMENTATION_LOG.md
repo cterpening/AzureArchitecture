@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #69 Azure Database for PostgreSQL Flexible Server (`database/postgresql-flexible-server/`)
+- **Current Next Item**: #71 Azure Static Web Apps with Blob + CDN (`web/static-web-apps-cdn/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #70: Azure Notification Hubs Mobile Push (`integration/notification-hubs-mobile-push/`) — Terraform validated, Bicep built (version upgrade warning only), committed+pushed.
 - [x] 2026-05-23 EDT - Complete #69: Azure Database for PostgreSQL Flexible Server (`database/postgresql-flexible-server/`) — Terraform validated, Bicep built (version upgrade warning only), committed+pushed.
 - [x] 2026-05-23 EDT - Complete #68: Azure NAT Gateway Secure Egress (`networking/nat-gateway-secure-egress/`) — Terraform validated, Bicep built (version upgrade warning only), committed+pushed.
 - [x] 2026-05-23 EDT - Complete #67: Azure App Configuration with Feature Flags (`devops/app-configuration-feature-flags/`) — Terraform validated, Bicep built (version upgrade warning only), committed+pushed.
