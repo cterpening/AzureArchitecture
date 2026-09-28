@@ -3014,4 +3014,22 @@ entries:
     - bicep
     - caf
 
+- id: azure-arc-enabled-sql
+  name: Azure Arc-Enabled SQL Server
+  category: hybrid
+  status: implemented
+  path: hybrid/arc-enabled-sql/
+  source: https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview
+  description: >
+    Azure control plane for Arc-enabled SQL Server: Log Analytics for SQL assessment,
+    Key Vault (RBAC) for certificates, storage for assessment export, and policy assignment.
+  tags:
+    - azure-arc
+    - sql-server
+    - hybrid
+    - defender-for-sql
+    - terraform
+    - bicep
+    - caf
+
 # Made with Bob
