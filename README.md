@@ -178,6 +178,7 @@ Catalog entries should use one of these statuses:
 | Azure Event Grid MQTT Namespace | integration | ✅ implemented | `integration/event-grid-mqtt/` | [Event Grid MQTT overview](https://learn.microsoft.com/en-us/azure/event-grid/mqtt-overview) |
 | Azure Arc-Enabled SQL Server | hybrid | ✅ implemented | `hybrid/arc-enabled-sql/` | [Arc SQL Server overview](https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview) |
 | Azure Container Apps with Dapr | compute | ✅ implemented | `compute/container-apps-dapr/` | [Container Apps Dapr overview](https://learn.microsoft.com/en-us/azure/container-apps/dapr-overview) |
+| Azure CDN + Blob Static Site | web | ✅ implemented | `web/cdn-blob-static-site/` | [CDN with Storage](https://learn.microsoft.com/en-us/azure/cdn/cdn-create-a-storage-account-with-cdn) |
 
 ## Per-Solution Documentation Standard
 
