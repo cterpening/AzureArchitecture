@@ -1989,4 +1989,26 @@ entries:
       - bicep
       - caf
 
+  - id: industry-swift-on-azure
+    name: SWIFT Connectivity on Azure
+    category: industry
+    status: implemented
+    path: industry/swift-on-azure
+    source: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-swift-cscp
+    description: >
+      SWIFT CSP-CSCF compliant topology with isolated VNet, NSG deny-all, Dedicated HSM
+      (payShield10K), Key Vault Premium, Service Bus Premium with duplicate detection,
+      and Confidential data classification tags.
+    tags:
+      - swift
+      - financial-services
+      - dedicated-hsm
+      - key-vault
+      - service-bus
+      - network-isolation
+      - industry
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

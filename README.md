@@ -124,6 +124,7 @@ Catalog entries should use one of these statuses:
 | Azure Data Explorer (Kusto) Analytics | data | ✅ implemented | `data/azure-data-explorer/` | [Interactive analytics with ADX](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-data-explorer-interactive-analytics) |
 | Azure AI Search Semantic + Vector RAG | ai-ml | ✅ implemented | `ai-ml/ai-search-vector-rag/` | [RAG with Azure AI Search](https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview) |
 | Azure Landing Zone (Enterprise Scale) | governance | ✅ implemented | `governance/enterprise-scale-landing-zone/` | [ALZ conceptual architecture](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/enterprise-scale/architecture) |
+| SWIFT Connectivity on Azure | industry | ✅ implemented | `industry/swift-on-azure/` | [SWIFT CSP-CSCF on Azure](https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-swift-cscp) |
 
 ## Per-Solution Documentation Standard
 
