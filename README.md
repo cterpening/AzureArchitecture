@@ -130,6 +130,7 @@ Catalog entries should use one of these statuses:
 | Azure Container Registry with Geo-Replication | devops | ✅ implemented | `devops/container-registry-geo-replication/` | [ACR geo-replication](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-geo-replication) |
 | Azure App Configuration with Feature Flags | devops | ✅ implemented | `devops/app-configuration-feature-flags/` | [Azure App Configuration overview](https://learn.microsoft.com/en-us/azure/azure-app-configuration/overview) |
 | Azure NAT Gateway Secure Egress | networking | ✅ implemented | `networking/nat-gateway-secure-egress/` | [Azure NAT Gateway overview](https://learn.microsoft.com/en-us/azure/nat-gateway/nat-overview) |
+| Azure Database for PostgreSQL Flexible Server | database | ✅ implemented | `database/postgresql-flexible-server/` | [PostgreSQL Flexible Server overview](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/overview) |
 
 ## Per-Solution Documentation Standard
 

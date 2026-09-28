@@ -2124,4 +2124,27 @@ entries:
       - bicep
       - caf
 
+  - id: database-postgresql-flexible-server
+    name: Azure Database for PostgreSQL Flexible Server
+    category: database
+    status: implemented
+    path: database/postgresql-flexible-server
+    source: https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/overview
+    description: >
+      PostgreSQL 16 Flexible Server with VNet subnet delegation, private DNS zone,
+      zone-redundant HA option, Azure AD + password auth, TLS 1.2 minimum,
+      connection logging, geo-redundant backup option, and admin password stored
+      in Key Vault. DataClassification: Confidential.
+    tags:
+      - postgresql
+      - flexible-server
+      - database
+      - vnet-integration
+      - private-dns
+      - high-availability
+      - key-vault
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
