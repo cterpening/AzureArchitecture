@@ -2058,4 +2058,26 @@ entries:
       - bicep
       - caf
 
+  - id: devops-container-registry-geo-replication
+    name: Azure Container Registry with Geo-Replication
+    category: devops
+    status: implemented
+    path: devops/container-registry-geo-replication
+    source: https://learn.microsoft.com/en-us/azure/container-registry/container-registry-geo-replication
+    description: >
+      ACR Premium registry with configurable multi-region geo-replication,
+      zone redundancy per replica, customer-managed key encryption (Key Vault Premium),
+      user-assigned managed identity, retention and soft-delete policies,
+      and diagnostic logs for supply-chain audit.
+    tags:
+      - container-registry
+      - geo-replication
+      - premium
+      - customer-managed-key
+      - key-vault
+      - devops
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
