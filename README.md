@@ -134,6 +134,8 @@ Catalog entries should use one of these statuses:
 | Azure Notification Hubs Mobile Push | integration | ✅ implemented | `integration/notification-hubs-mobile-push/` | [Azure Notification Hubs overview](https://learn.microsoft.com/en-us/azure/notification-hubs/notification-hubs-push-notification-overview) |
 | Azure Static Web Apps with Blob + CDN | web | ✅ implemented | `web/static-web-apps-cdn/` | [Azure Static Web Apps overview](https://learn.microsoft.com/en-us/azure/static-web-apps/overview) |
 | Azure AI Document Intelligence | ai-ml | ✅ implemented | `ai-ml/ai-document-intelligence/` | [Azure AI Document Intelligence](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/) |
+| Azure Machine Learning Batch Inference Pipeline | ai-ml | ✅ implemented | `ai-ml/aml-batch-inference/` | [AML batch endpoints](https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints-batch) |
+| LLM Fine-Tuning on Azure AI Foundry | ai-ml | ✅ implemented | `ai-ml/ai-foundry-llm-fine-tuning/` | [Fine-tune models in AI Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/concepts/fine-tuning-overview) |
 
 ## Per-Solution Documentation Standard
 
