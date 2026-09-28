@@ -41,7 +41,7 @@ Continue adding Azure Architecture Center IaC patterns (Terraform + Bicep) to `C
 ## Accomplished
 
 ### Last commit
-`240cb08` — `feat: #121 Azure Spring Apps Standard (v2)`
+`ba846f7` — `chore: update CONTINUATION_PROMPT — patterns #102-#121 all complete`
 
 ### All Patterns #1–#121 — ALL COMMITTED + PUSHED
 
