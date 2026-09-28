@@ -2,7 +2,7 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #75 Responsible AI Governance Dashboard (`ai-ml/responsible-ai-dashboard/`)
+- **Current Next Item**: #76 Multi-Modal AI Vision + Language (`ai-ml/multimodal-vision-language/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
