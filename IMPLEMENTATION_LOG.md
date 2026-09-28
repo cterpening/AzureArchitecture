@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #64 Azure Healthcare APIs (FHIR) (`industry/healthcare-apis-fhir/`)
+- **Current Next Item**: #65 Azure Kubernetes Service with KEDA (`compute/aks-keda-autoscaling/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #64: Azure Healthcare APIs FHIR (`industry/healthcare-apis-fhir/`) — Terraform validated, Bicep built (BCP081 warnings non-blocking), committed+pushed. Note: requires HealthcareApis RP registration.
 - [x] 2026-05-23 EDT - Complete #63: SWIFT Connectivity on Azure (`industry/swift-on-azure/`) — Terraform validated, Bicep built, committed+pushed. Note: Dedicated HSM requires quota.
 - [x] 2026-05-23 EDT - Complete #62: Azure Landing Zone Enterprise Scale (`governance/enterprise-scale-landing-zone/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #61: Azure AI Search Semantic + Vector RAG (`ai-ml/ai-search-vector-rag/`) — Terraform validated, Bicep built (BCP037 warning on semanticSearch), committed+pushed.
