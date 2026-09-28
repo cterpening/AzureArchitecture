@@ -149,6 +149,7 @@ Catalog entries should use one of these statuses:
 | ExpressRoute + VPN Failover | networking | ✅ implemented | `networking/expressroute-vpn-failover/` | [ER + VPN coexistence](https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-coexist-resource-manager) |
 | Azure DDoS Protection Standard | networking | ✅ implemented | `networking/ddos-protection/` | [Azure DDoS Protection](https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview) |
 | Azure Key Vault + Managed HSM | security | ✅ implemented | `security/key-vault-managed-hsm/` | [Azure Key Vault overview](https://learn.microsoft.com/en-us/azure/key-vault/general/overview) |
+| Microsoft Entra External ID (B2C) | security | ✅ implemented | `security/entra-external-id-b2c/` | [Entra External ID overview](https://learn.microsoft.com/en-us/azure/active-directory-b2c/overview) |
 
 ## Per-Solution Documentation Standard
 
