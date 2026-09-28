@@ -139,6 +139,7 @@ Catalog entries should use one of these statuses:
 | Responsible AI Governance Dashboard | ai-ml | ✅ implemented | `ai-ml/responsible-ai-dashboard/` | [RAI dashboard overview](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard) |
 | Multi-Modal AI — Vision + Language | ai-ml | ✅ implemented | `ai-ml/multimodal-vision-language/` | [GPT-4o vision](https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/gpt-with-vision) |
 | Azure Container Instances | compute | ✅ implemented | `compute/container-instances/` | [ACI overview](https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview) |
+| Azure Functions Premium — Event-Driven | compute | ✅ implemented | `compute/functions-premium-event-driven/` | [Functions Premium plan](https://learn.microsoft.com/en-us/azure/azure-functions/functions-premium-plan) |
 
 ## Per-Solution Documentation Standard
 

@@ -2277,4 +2277,27 @@ entries:
       - bicep
       - caf
 
+  - id: compute-functions-premium-event-driven
+    name: Azure Functions Premium — Event-Driven Serverless
+    category: compute
+    status: implemented
+    path: compute/functions-premium-event-driven
+    source: https://learn.microsoft.com/en-us/azure/azure-functions/functions-premium-plan
+    description: >
+      Linux Azure Functions on Elastic Premium EP1 with VNet integration,
+      always-on (no cold start), Service Bus queue trigger via MSI
+      (ServiceBusConnection__fullyQualifiedNamespace), Application Insights,
+      and FunctionAppLogs diagnostic setting.
+    tags:
+      - azure-functions
+      - serverless
+      - premium-plan
+      - event-driven
+      - service-bus
+      - vnet-integration
+      - compute
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

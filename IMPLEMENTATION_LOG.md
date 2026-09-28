@@ -2,10 +2,12 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #78 Azure Functions Premium (`compute/functions-premium-event-driven/`)
+- **Current Next Item**: #79 Azure Service Fabric Stateful Microservices (`compute/service-fabric-stateful/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #78: Azure Functions Premium Event-Driven (`compute/functions-premium-event-driven/`) — Terraform validated, Bicep built, committed+pushed.
+- [x] 2026-05-23 EDT - Complete #77: Azure Container Instances (`compute/container-instances/`) — Terraform validated, Bicep built, committed+pushed (560864d).
 - [x] 2026-05-23 EDT - Complete #76: Multi-Modal AI Vision + Language (`ai-ml/multimodal-vision-language/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #75: Responsible AI Governance Dashboard (`ai-ml/responsible-ai-dashboard/`) — Terraform validated, Bicep built, committed+pushed (9740e17).
 - [x] 2026-05-23 EDT - Complete #74: LLM Fine-Tuning on Azure AI Foundry (`ai-ml/ai-foundry-llm-fine-tuning/`) — Terraform validated, Bicep built, committed+pushed (902cccd).
