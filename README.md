@@ -141,6 +141,7 @@ Catalog entries should use one of these statuses:
 | Azure Container Instances | compute | ✅ implemented | `compute/container-instances/` | [ACI overview](https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview) |
 | Azure Functions Premium — Event-Driven | compute | ✅ implemented | `compute/functions-premium-event-driven/` | [Functions Premium plan](https://learn.microsoft.com/en-us/azure/azure-functions/functions-premium-plan) |
 | Azure Service Fabric Stateful Microservices | compute | ✅ implemented | `compute/service-fabric-stateful/` | [Service Fabric overview](https://learn.microsoft.com/en-us/azure/service-fabric/service-fabric-overview) |
+| Azure Batch HPC Rendering Farm | compute | ✅ implemented | `compute/azure-batch-rendering/` | [Azure Batch overview](https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview) |
 
 ## Per-Solution Documentation Standard
 

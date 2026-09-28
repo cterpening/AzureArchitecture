@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #79 Azure Service Fabric Stateful Microservices (`compute/service-fabric-stateful/`)
+- **Current Next Item**: #81 Microsoft Purview Data Governance (`data/purview-data-governance/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #80: Azure Batch HPC Rendering Farm (`compute/azure-batch-rendering/`) — Terraform validated, Bicep built (version warning only), committed+pushed.
 - [x] 2026-05-23 EDT - Complete #79: Azure Service Fabric Stateful Microservices (`compute/service-fabric-stateful/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #78: Azure Functions Premium Event-Driven (`compute/functions-premium-event-driven/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #77: Azure Container Instances (`compute/container-instances/`) — Terraform validated, Bicep built, committed+pushed (560864d).
