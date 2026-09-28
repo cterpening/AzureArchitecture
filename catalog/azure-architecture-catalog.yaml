@@ -3264,4 +3264,24 @@ entries:
     - terraform
     - bicep
     - caf
+- title: Azure Monitor Alerts + Action Groups
+  category: devops
+  status: implemented
+  path: devops/monitor-alerts-action-groups/
+  source: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
+  description: >
+    Azure Monitor alerting infrastructure with Log Analytics workspace, Action Group (email),
+    metric alert for VM CPU > 85%, activity log alert for resource deletion, and a log query
+    alert for error-level diagnostics. Reusable observability foundation for any workload.
+  tags:
+    - azure-monitor
+    - alerts
+    - action-groups
+    - log-analytics
+    - metric-alerts
+    - observability
+    - devops
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

@@ -1,0 +1,113 @@
+# Azure Monitor Alerts + Action Groups
+
+## Summary
+
+Azure Monitor alerting infrastructure with Log Analytics workspace, Action Group (email notifications), metric alert for CPU > 85%, activity log alert for resource deletion, and a log query alert for error-level diagnostics. Provides a reusable foundation for observability and incident response.
+
+## Source
+
+[Azure Monitor overview](https://learn.microsoft.com/en-us/azure/azure-monitor/overview)
+
+## Category
+
+`devops`
+
+## Status
+
+`implemented`
+
+## Architecture Overview
+
+```
+┌──────────────────────────────────────────────────────────────────────┐
+│  Resource Group: rg-monitor-dev                                       │
+│                                                                       │
+│  Log Analytics Workspace: log-monitor-dev (PerGB2018, 30d retention)  │
+│                                                                       │
+│  Action Group: ag-monitor-dev                                         │
+│   └─ Email: ops-team@example.com (common alert schema)               │
+│                                                                       │
+│  Alerts:                                                              │
+│   ├─ Metric Alert: CPU > 85% (5-min window, severity 2)              │
+│   ├─ Activity Log Alert: Resource group delete operations            │
+│   └─ Log Query Alert: > 10 AzureDiagnostics errors in 5 min         │
+└──────────────────────────────────────────────────────────────────────┘
+```
+
+## Deployed Resources
+
+| Resource | Name Pattern | Notes |
+|---|---|---|
+| Resource Group | `rg-{workload}-{env}` | All resources container |
+| Log Analytics Workspace | `log-{workload}-{env}` | PerGB2018, 30d retention |
+| Action Group | `ag-{workload}-{env}` | Email notification |
+| Metric Alert | `alert-cpu-high-{env}` | VM CPU > 85% |
+| Activity Log Alert | `alert-resource-delete-{env}` | Delete operations |
+| Log Query Alert | `alert-error-logs-{env}` | Error count > 10 |
+
+## Prerequisites
+
+- Terraform >= 1.3.0 / Azure CLI with Bicep
+- Valid email address for alert notifications
+- `Microsoft.Insights` resource provider registered
+
+## Usage
+
+### Terraform
+
+```bash
+cd devops/monitor-alerts-action-groups
+terraform init
+terraform plan -var-file=terraform.tfvars.example
+terraform apply -var-file=terraform.tfvars.example
+```
+
+### Bicep
+
+```bash
+az deployment group create \
+  --resource-group rg-monitor-dev \
+  --template-file bicep/main.bicep \
+  --parameters environment=dev workload=monitor alertEmailAddress=ops@example.com
+```
+
+## Customization
+
+- Add webhook/Logic App/ITSM receivers to the Action Group for PagerDuty, ServiceNow integration
+- Add more metric alerts for memory, disk, latency, 5xx error rate, etc.
+- Change `alert_email_address` to a distribution list for team-wide notifications
+- Adjust thresholds and window sizes to match your SLO/SLI targets
+
+## Operational Considerations
+
+- Common alert schema standardizes the JSON payload across all alert types
+- Metric alerts evaluate every `frequency` period; log query alerts can be delayed by ingestion
+- Action Groups support up to 10 email addresses, 10 webhooks, and integrations with ITSM tools
+- Use alert suppression rules to avoid notification storms during maintenance
+
+## Cost Considerations
+
+- Log Analytics: ~\$2.76/GB ingested (PerGB2018 pricing)
+- Metric alerts: first 1,000 alerts/month free; ~\$0.10 per alert rule beyond
+- Activity log alerts: free
+- Log query alerts: ~\$0.10/rule/month
+- Action Group notifications: email is free; SMS/voice incur additional charges
+
+## Security Considerations
+
+- Email notifications may expose environment details — use generic distribution list
+- Restrict Action Group management to `Monitoring Contributor` role
+- Log data retention: 30 days default; extend for compliance requirements
+- Use RBAC to restrict workspace access (Log Analytics Reader vs Contributor)
+
+## Known Gaps / Post-Deploy Steps
+
+- Webhook/Logic App integrations for ITSM not included
+- Diagnostic settings on specific resources not included — add per resource
+- Alert processing rules (suppression during maintenance) not included
+
+## Next Steps
+
+- Add webhook receiver for PagerDuty/Opsgenie integration
+- Configure alert processing rules for maintenance windows
+- Extend log retention to 90+ days for SOC/compliance requirements
