@@ -2,10 +2,20 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: All 101 patterns complete ✅
+- **Current Next Item**: #112 Azure Site Recovery (`devops/site-recovery/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #111: Azure Backup + Recovery Services Vault (`devops/backup-recovery-vault/`) — Terraform validated (removed invalid provider features args), Bicep built, committed+pushed.
+- [x] 2026-05-23 EDT - Complete #110: Azure Monitor Baseline (`devops/azure-monitor-baseline/`) — Terraform validated, Bicep built, committed+pushed.
+- [x] 2026-05-23 EDT - Complete #109: Azure Front Door + Private Link Origins (`networking/front-door-private-link/`) — Terraform validated, Bicep built, committed+pushed.
+- [x] 2026-05-23 EDT - Complete #108: Azure Cosmos DB Synapse Link (`data/cosmos-db-synapse-link/`) — Terraform validated, Bicep built, committed+pushed.
+- [x] 2026-05-23 EDT - Complete #107: Azure OpenAI Assistants API (`ai-ml/openai-assistants/`) — Terraform validated, Bicep built, committed+pushed.
+- [x] 2026-05-23 EDT - Complete #106: Azure Service Bus Premium (`integration/service-bus-premium/`) — Terraform validated, Bicep built, committed+pushed.
+- [x] 2026-05-23 EDT - Complete #105: Azure Arc-Enabled Kubernetes (`hybrid/arc-enabled-kubernetes/`) — Terraform validated, Bicep built, committed+pushed.
+- [x] 2026-05-23 EDT - Complete #104: Azure Load Testing (`devops/azure-load-testing/`) — Terraform validated, Bicep built, committed+pushed.
+- [x] 2026-05-23 EDT - Complete #103: Azure Managed Grafana (`devops/managed-grafana/`) — Terraform validated, Bicep built (subscription-scope RBAC replaced with post-deploy CLI note), committed+pushed.
+- [x] 2026-05-23 EDT - Complete #102: Azure Container Apps Jobs (`compute/container-apps-jobs/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #101: Azure CycleCloud HPC (`hpc/cyclecloud-hpc/`) — Terraform validated, Bicep built (adminusername literal warning non-blocking), committed+pushed. New hpc/ category introduced.
 - [x] 2026-05-23 EDT - Complete #100: Connected Factory / Industry 4.0 (`industry/connected-factory-iiot/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #99: Finance Payment Fraud Detection (`industry/finance-payment-fraud/`) — Terraform validated, Bicep built, committed+pushed.
