@@ -150,6 +150,7 @@ Catalog entries should use one of these statuses:
 | Azure DDoS Protection Standard | networking | ✅ implemented | `networking/ddos-protection/` | [Azure DDoS Protection](https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview) |
 | Azure Key Vault + Managed HSM | security | ✅ implemented | `security/key-vault-managed-hsm/` | [Azure Key Vault overview](https://learn.microsoft.com/en-us/azure/key-vault/general/overview) |
 | Microsoft Entra External ID (B2C) | security | ✅ implemented | `security/entra-external-id-b2c/` | [Entra External ID overview](https://learn.microsoft.com/en-us/azure/active-directory-b2c/overview) |
+| PIM + Conditional Access | security | ✅ implemented | `security/pim-conditional-access/` | [Azure AD PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-configure) |
 
 ## Per-Solution Documentation Standard
 
