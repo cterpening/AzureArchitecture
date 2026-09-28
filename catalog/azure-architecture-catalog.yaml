@@ -1841,4 +1841,24 @@ entries:
       - bicep
       - caf
 
+  - id: database-cosmos-db-postgresql
+    name: Azure Cosmos DB for PostgreSQL (Citus)
+    category: database
+    status: implemented
+    path: database/cosmos-db-postgresql
+    source: https://learn.microsoft.com/en-us/azure/cosmos-db/postgresql/introduction
+    description: >
+      Citus distributed PostgreSQL cluster with coordinator + 2 worker nodes,
+      HA option, Azure Services firewall, PG 15 / Citus 12.1.
+    tags:
+      - cosmos-db
+      - postgresql
+      - citus
+      - distributed-sql
+      - ha
+      - database
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

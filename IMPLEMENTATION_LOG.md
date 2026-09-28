@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #56 Azure Cosmos DB for PostgreSQL (`database/cosmos-db-postgresql/`)
+- **Current Next Item**: #57 Azure Event Grid Event-Driven Architecture (`integration/event-grid-driven/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #56: Azure Cosmos DB for PostgreSQL Citus (`database/cosmos-db-postgresql/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #55: Azure OpenAI with APIM Token Throttling (`ai-ml/openai-apim-gateway/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #54: Microservices with Dapr on AKS (`compute/aks-dapr-microservices/`) — Terraform validated (deprecation warning only), Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #53: Azure SQL Database Elastic Pools (`database/sql-elastic-pools/`) — Terraform validated, Bicep built, committed+pushed.
