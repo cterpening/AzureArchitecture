@@ -3207,4 +3207,23 @@ entries:
     - terraform
     - bicep
     - caf
+- title: Azure Private DNS Zones
+  category: networking
+  status: implemented
+  path: networking/private-dns-zones/
+  source: https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network
+  description: >
+    Centralized Private DNS Zones for Azure Private Link resolution across hub-spoke topology.
+    Deploys zones for Blob, SQL, Key Vault, AI Search, and Container Registry with VNet links
+    to both hub and spoke VNets. Enables private endpoint DNS resolution without public exposure.
+  tags:
+    - private-dns
+    - private-link
+    - private-endpoint
+    - hub-spoke
+    - dns-resolution
+    - networking
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

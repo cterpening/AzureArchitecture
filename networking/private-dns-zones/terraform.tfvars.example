@@ -1,0 +1,15 @@
+location            = "eastus2"
+environment         = "dev"
+workload            = "dns"
+owner               = "network-team"
+cost_center         = "CC-000"
+data_classification = "Internal"
+hub_address_space   = "10.0.0.0/16"
+spoke_address_space = "10.1.0.0/16"
+private_dns_zones = [
+  "privatelink.blob.core.windows.net",
+  "privatelink.database.windows.net",
+  "privatelink.vaultcore.azure.net",
+  "privatelink.search.windows.net",
+  "privatelink.azurecr.io",
+]
