@@ -3434,4 +3434,22 @@ entries:
     - bicep
     - caf
     - retiring-2025
+- title: Azure IoT Central Application
+  category: industry
+  status: implemented
+  path: industry/iot-central/
+  source: https://learn.microsoft.com/en-us/azure/iot-central/core/overview-iot-central
+  description: >
+    Azure IoT Central (ST1 SKU) — fully managed IoT SaaS with built-in device management,
+    dashboards, rules engine, and data export. System-assigned identity for credential-less
+    data export to Event Hubs or Storage. No IoT Hub or Stream Analytics required.
+  tags:
+    - iot-central
+    - iot
+    - saas
+    - device-management
+    - industry
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
