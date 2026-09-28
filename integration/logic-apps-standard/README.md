@@ -1,0 +1,122 @@
+# Azure Logic Apps Standard (VNet Integrated)
+
+## Summary
+
+Azure Logic Apps Standard (WS1 plan) with VNet integration, enabling workflow access to private resources without public IP exposure. Includes storage account, App Insights with workspace-based logging, and system-assigned identity for credential-less Azure service connections.
+
+## Source
+
+[Azure Logic Apps Standard overview](https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview#logic-app-concepts)
+
+## Category
+
+`integration`
+
+## Status
+
+`implemented`
+
+## Architecture Overview
+
+```
+┌──────────────────────────────────────────────────────────────────────┐
+│  Resource Group: rg-logicapp-dev                                      │
+│                                                                       │
+│  VNet: vnet-logicapp-dev (10.40.0.0/16)                               │
+│   └─ Subnet: snet-logicapp-dev (10.40.1.0/24)                        │
+│       delegation: Microsoft.Web/serverFarms                           │
+│                                                                       │
+│  Logic App Standard: logic-logicapp-dev (WS1)                        │
+│   ├─ VNet Integration → snet-logicapp-dev                            │
+│   ├─ Identity: SystemAssigned                                         │
+│   └─ App Insights: appi-logicapp-dev → log-logicapp-dev              │
+└──────────────────────────────────────────────────────────────────────┘
+```
+
+## Deployed Resources
+
+| Resource | Name Pattern | Notes |
+|---|---|---|
+| Resource Group | `rg-{workload}-{env}` | All resources container |
+| VNet | `vnet-{workload}-{env}` | 10.40.0.0/16 |
+| Subnet | `snet-logicapp-{env}` | Delegated to Web/serverFarms |
+| Storage Account | `st{workload}{env}` | Logic App backend storage |
+| Log Analytics | `log-{workload}-{env}` | Workspace-based monitoring |
+| App Insights | `appi-{workload}-{env}` | Workflow telemetry |
+| App Service Plan | `plan-{workload}-{env}` | WS1 (Workflow Standard) |
+| Logic App | `logic-{workload}-{env}` | Standard SKU, VNet-integrated |
+
+## Logic Apps Standard vs Consumption
+
+| Feature | Standard | Consumption |
+|---|---|---|
+| Hosting | Dedicated plan (WS1/2/3) | Serverless, multi-tenant |
+| VNet integration | ✅ | ❌ |
+| Stateful + Stateless | ✅ | Stateful only |
+| Multiple workflows | ✅ per app | One per instance |
+| Local development | ✅ VS Code extension | Limited |
+
+## Prerequisites
+
+- Terraform >= 1.3.0 / Azure CLI with Bicep
+- `Microsoft.Web` provider registered
+- Logic App workflow code deployed via VS Code, CI/CD, or zip deploy
+
+## Usage
+
+### Terraform
+
+```bash
+cd integration/logic-apps-standard
+terraform init
+terraform plan -var-file=terraform.tfvars.example
+terraform apply -var-file=terraform.tfvars.example
+```
+
+### Bicep
+
+```bash
+az deployment group create \
+  --resource-group rg-logicapp-dev \
+  --template-file bicep/main.bicep \
+  --parameters environment=dev workload=logicapp
+```
+
+## Customization
+
+- Upgrade to `WS2` or `WS3` for higher throughput
+- Add Private Endpoint for inbound traffic restriction
+- Add `azurerm_role_assignment` for identity access to Service Bus, Storage, etc.
+- Deploy workflow definitions via VS Code Azure Logic Apps extension or ARM template
+
+## Operational Considerations
+
+- Workflows are authored in VS Code (Azure Logic Apps Standard extension) or Portal
+- VNet integration provides outbound private connectivity — inbound requires Private Endpoint
+- Use stateless workflows for high-throughput, low-latency scenarios (no replay)
+- Use stateful workflows for long-running, durable scenarios (with history)
+
+## Cost Considerations
+
+- WS1: ~\$0.027/vCore-hour (~\$20/month base) + storage + execution time
+- Charged by vCores consumed, storage for workflow state, and connector operations
+- Much more predictable than Consumption for high-volume integrations
+
+## Security Considerations
+
+- VNet integration provides private outbound access to backend services
+- System-assigned identity enables credential-less connections
+- `https_only = true` enforced
+- Store secrets in Key Vault and reference via identity-based connection
+
+## Known Gaps / Post-Deploy Steps
+
+- Workflow definitions not included — author via VS Code and deploy post-provision
+- Private Endpoint for inbound not included — add for fully private deployment
+- Connector credentials not pre-configured — set up via Logic App Designer
+
+## Next Steps
+
+- Deploy workflow definitions using VS Code Azure Logic Apps extension
+- Add Private Endpoint for inbound traffic restriction
+- Configure managed connectors for Service Bus, Storage, and HTTP services

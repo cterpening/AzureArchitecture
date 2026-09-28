@@ -3381,4 +3381,22 @@ entries:
     - terraform
     - bicep
     - caf
+- title: Azure Logic Apps Standard (VNet Integrated)
+  category: integration
+  status: implemented
+  path: integration/logic-apps-standard/
+  source: https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview
+  description: >
+    Azure Logic Apps Standard (WS1) with VNet integration for private outbound connectivity,
+    system-assigned identity, App Insights workspace-based telemetry, and storage backend.
+    Supports stateful and stateless workflows with local development via VS Code.
+  tags:
+    - logic-apps
+    - logic-apps-standard
+    - vnet-integration
+    - workflow
+    - integration
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

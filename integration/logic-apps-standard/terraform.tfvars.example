@@ -1,0 +1,8 @@
+location               = "eastus2"
+environment            = "dev"
+workload               = "logicapp"
+owner                  = "integration-team"
+cost_center            = "CC-000"
+data_classification    = "Internal"
+vnet_address_space     = "10.40.0.0/16"
+logic_app_subnet_prefix = "10.40.1.0/24"

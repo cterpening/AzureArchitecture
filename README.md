@@ -195,6 +195,7 @@ Catalog entries should use one of these statuses:
 | Azure Web PubSub | web | ✅ implemented | `web/azure-web-pubsub/` | [Azure Web PubSub overview](https://learn.microsoft.com/en-us/azure/azure-web-pubsub/overview) |
 | Azure API Management (Consumption SKU) | integration | ✅ implemented | `integration/apim-consumption/` | [APIM Consumption tier](https://learn.microsoft.com/en-us/azure/api-management/api-management-features) |
 | Azure Functions Durable (Fan-out/Fan-in) | compute | ✅ implemented | `compute/functions-durable/` | [Durable Functions fan-out/fan-in](https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-cloud-backup) |
+| Azure Logic Apps Standard (VNet Integrated) | integration | ✅ implemented | `integration/logic-apps-standard/` | [Logic Apps Standard overview](https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview) |
 
 ## Per-Solution Documentation Standard
 
