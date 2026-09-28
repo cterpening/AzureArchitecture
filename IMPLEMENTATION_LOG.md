@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #66 Azure Container Registry with Geo-Replication (`devops/container-registry-geo-replication/`)
+- **Current Next Item**: all patterns complete
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #66: Azure Container Registry with Geo-Replication (`devops/container-registry-geo-replication/`) — Terraform validated, Bicep built (version upgrade warning only), committed+pushed.
 - [x] 2026-05-23 EDT - Complete #65: Azure Kubernetes Service with KEDA Autoscaling (`compute/aks-keda-autoscaling/`) — Terraform validated, Bicep built (version upgrade warning only), committed+pushed.
 - [x] 2026-05-23 EDT - Complete #64: Azure Healthcare APIs FHIR (`industry/healthcare-apis-fhir/`) — Terraform validated, Bicep built (BCP081 warnings non-blocking), committed+pushed. Note: requires HealthcareApis RP registration.
 - [x] 2026-05-23 EDT - Complete #63: SWIFT Connectivity on Azure (`industry/swift-on-azure/`) — Terraform validated, Bicep built, committed+pushed. Note: Dedicated HSM requires quota.
