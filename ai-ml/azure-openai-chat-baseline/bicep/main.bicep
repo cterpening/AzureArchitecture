@@ -21,20 +21,20 @@ param tags object = {}
 @allowed(['S0'])
 param openaiSkuName string = 'S0'
 
-@description('GPT model name')
-param gptModelName string = 'gpt-4'
+@description('GPT model name — use gpt-4o or gpt-4o-mini for new deployments')
+param gptModelName string = 'gpt-4o'
 
-@description('GPT model version')
-param gptModelVersion string = '0613'
+@description('GPT model version — 2024-11-20 for gpt-4o')
+param gptModelVersion string = '2024-11-20'
 
 @description('GPT deployment capacity (TPM in thousands)')
 param gptDeploymentCapacity int = 10
 
-@description('Embedding model name')
-param embeddingModelName string = 'text-embedding-ada-002'
+@description('Embedding model name — text-embedding-3-large replaces text-embedding-ada-002')
+param embeddingModelName string = 'text-embedding-3-large'
 
 @description('Embedding model version')
-param embeddingModelVersion string = '2'
+param embeddingModelVersion string = '1'
 
 @description('Embedding deployment capacity')
 param embeddingDeploymentCapacity int = 10

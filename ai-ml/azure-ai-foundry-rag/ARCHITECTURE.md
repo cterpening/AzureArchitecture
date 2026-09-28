@@ -1,7 +1,11 @@
 # Architecture Decision Record — Azure AI Foundry RAG with Azure AI Search
 
 ## Status
-Implemented
+Implemented — Updated 2025
+
+> ℹ️ **Model Updates**: This pattern uses `gpt-4o` for generation. For embeddings, `text-embedding-3-large` is now recommended over `text-embedding-ada-002` — it delivers higher retrieval accuracy at lower cost. Update the `openai_deployments` variable to switch embedding models.
+>
+> **Inference SDK**: Use `azure-ai-inference` (Azure AI Inference SDK) for production RAG orchestration. Install: `pip install azure-ai-inference`. Legacy `openai` SDK clients continue to work via the OpenAI-compatible endpoint.
 
 ## Context
 

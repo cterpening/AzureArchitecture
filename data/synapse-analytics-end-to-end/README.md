@@ -4,6 +4,16 @@
 > **Category**: Data
 > **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
 
+## Fabric Migration Notice
+
+> ℹ️ **New analytics projects should consider Microsoft Fabric.** Azure Synapse Analytics remains fully supported and GA, but Microsoft recommends **Microsoft Fabric** as the strategic platform for new analytics workloads. Fabric unifies Synapse Spark, Data Warehouse, Data Factory, Power BI, and Real-Time Intelligence into a single SaaS experience.
+>
+> - **Existing Synapse workloads**: continue running — no forced migration
+> - **New projects**: evaluate [Microsoft Fabric](https://learn.microsoft.com/en-us/fabric/get-started/microsoft-fabric-overview) first
+> - **Migration guide**: [Migrate from Azure Synapse Analytics to Microsoft Fabric](https://learn.microsoft.com/en-us/fabric/data-warehouse/migration-synapse-dedicated-sql-pool-warehouse)
+>
+> See also: the [`data/microsoft-fabric-analytics/`](../microsoft-fabric-analytics/) pattern in this repo.
+
 ## Overview
 
 This pattern deploys an **end-to-end Azure Synapse Analytics** platform — ADLS Gen2 data lake with raw/curated/synapse containers, a Synapse workspace with managed VNet, a Spark pool for big data processing, and optional dedicated SQL pool for enterprise data warehousing.

@@ -1,6 +1,26 @@
 # Azure Spring Apps Enterprise
 
-> ⚠️ **Deprecation Notice**: Azure Spring Apps is being retired on 31 March 2028. Microsoft recommends migrating workloads to **Azure Container Apps**. This pattern is implemented for reference and existing workload documentation purposes.
+> ⚠️ **RETIREMENT NOTICE — 31 March 2028**: Azure Spring Apps is being retired. **Do not start new projects on Azure Spring Apps.** Microsoft strongly recommends migrating existing workloads to [Azure Container Apps](https://learn.microsoft.com/en-us/azure/spring-apps/migration/migrate-to-azure-container-apps-overview). This pattern is kept for reference and to support in-flight migration planning.
+
+## Migration Path
+
+Microsoft recommends migrating all Azure Spring Apps workloads to **Azure Container Apps** before 31 March 2028.
+
+### Migration Steps
+
+1. **Assess your apps** — inventory Spring Cloud components in use (Config Server, Service Registry, Circuit Breaker)
+2. **Provision Azure Container Apps** — use the `compute/container-apps-microservices/` pattern in this repo as the target
+3. **Migrate Config Server** → Azure App Configuration + Spring Cloud Azure Config
+4. **Migrate Service Registry** → Azure Container Apps built-in service discovery (Dapr or DNS)
+5. **Update CI/CD** — replace Spring Apps deployment tasks with `az containerapp update`
+6. **Redirect traffic** — use Azure Front Door or Traffic Manager for blue/green cutover
+7. **Decommission** Spring Apps service after validation
+
+### Resources
+
+- [Official Migration Guide](https://learn.microsoft.com/en-us/azure/spring-apps/migration/migrate-to-azure-container-apps-overview)
+- [Azure Container Apps documentation](https://learn.microsoft.com/en-us/azure/container-apps/)
+- [Target pattern: Container Apps Microservices](../../compute/container-apps-microservices/)
 
 ## Overview
 
