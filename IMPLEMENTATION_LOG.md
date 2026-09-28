@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #96 Azure Data Share (`integration/data-share/`)
+- **Current Next Item**: #97 Event Hubs Schema Registry (`integration/event-hubs-schema-registry/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #96: Azure Data Share (`integration/data-share/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #95: Azure Managed Redis (`database/managed-redis/`) — Terraform validated (fixed redis_version 7→6, removed deprecated enable_non_ssl_port), Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #94: MySQL Flexible Server (`database/mysql-flexible-server/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #93: Azure SQL Hyperscale (`database/sql-hyperscale/`) — Terraform validated (fixed sku_name to HS_Gen5_2 var, azuread_authentication_only=true), Bicep built, committed+pushed.
