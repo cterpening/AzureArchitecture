@@ -180,6 +180,7 @@ Catalog entries should use one of these statuses:
 | Azure Container Apps with Dapr | compute | ✅ implemented | `compute/container-apps-dapr/` | [Container Apps Dapr overview](https://learn.microsoft.com/en-us/azure/container-apps/dapr-overview) |
 | Azure CDN + Blob Static Site | web | ✅ implemented | `web/cdn-blob-static-site/` | [CDN with Storage](https://learn.microsoft.com/en-us/azure/cdn/cdn-create-a-storage-account-with-cdn) |
 | AKS Workload Identity | compute | ✅ implemented | `compute/aks-workload-identity/` | [AKS Workload Identity](https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview) |
+| Azure AI Content Safety | ai-ml | ✅ implemented | `ai-ml/ai-content-safety/` | [AI Content Safety overview](https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview) |
 
 ## Per-Solution Documentation Standard
 
