@@ -1,0 +1,91 @@
+# Azure DDoS Protection Standard
+
+## Summary
+
+Enterprise DDoS protection for Azure-hosted workloads using Azure DDoS Protection Standard plan. Protects all public IPs in the VNet, with flow log diagnostics, mitigation reports, and metric-based alerts sent to an action group.
+
+## Source
+
+[Azure DDoS Protection overview](https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview)
+
+## Category
+
+`networking`
+
+## Implementation Status
+
+✅ Implemented — Terraform + Bicep
+
+## Architecture Overview
+
+- **DDoS Protection Plan** — shared plan covering all VNets attached to it
+- **Protected VNet** — web and app subnets, DDoS plan enabled
+- **Standard Public IP** — protected by DDoS plan, diagnostics enabled
+- **Metric Alert** — triggers on `IfUnderDDoSAttack > 0` with email notification
+- **Log Analytics** — DDoS flow logs, mitigation reports, notifications
+
+## Deployed Resources
+
+| Resource | Purpose |
+|---|---|
+| `azurerm_network_ddos_protection_plan` | DDoS plan (covers all attached VNets) |
+| `azurerm_virtual_network` | Protected VNet with plan attached |
+| `azurerm_public_ip` | Standard SKU public IP (DDoS protected) |
+| `azurerm_monitor_metric_alert` | Attack detection alert |
+| `azurerm_monitor_action_group` | Email notification on attack |
+| `azurerm_log_analytics_workspace` | Diagnostics and flow logs |
+
+## Prerequisites
+
+- Azure subscription (DDoS Protection Standard has a fixed monthly cost)
+- Terraform >= 1.0, AzureRM provider ~> 3.0
+
+## Usage
+
+```bash
+cd networking/ddos-protection
+terraform init
+terraform apply -var="project_name=myproj" -var="alert_email=ops@mycompany.com"
+```
+
+## DDoS Tiers
+
+| Tier | Protection | Cost |
+|---|---|---|
+| Basic (free) | Infrastructure-level only | Free |
+| **Standard** | Per-IP, adaptive tuning, telemetry, SLA | ~$2,944/month |
+
+## Customization
+
+- Attach additional VNets to the same DDoS plan for cost sharing
+- Add more public IPs to the protected VNet
+- Integrate with Microsoft Sentinel for advanced threat correlation
+
+## Operational Considerations
+
+- DDoS plan is regional — one plan per region
+- Attack mitigation begins automatically within 2 minutes of attack detection
+- Flow logs are streamed to Log Analytics in real-time
+
+## Cost Considerations
+
+- Standard plan: ~$2,944/month fixed + per-resource fees
+- Cost sharing: one plan covers multiple VNets — spread cost across workloads
+- Consider DDoS IP Protection for smaller deployments
+
+## Security Considerations
+
+- Standard Public IPs are required — Basic IPs do not get DDoS protection
+- Enable diagnostic logs for post-attack forensics
+- Combine with Azure Firewall and WAF for layered defense
+
+## Known Gaps
+
+- DDoS Rapid Response (DRR) team engagement not automated
+- Cost sharing across VNets not configured in this baseline
+
+## Next Steps
+
+- Attach additional protected VNets to the same plan
+- Configure DDoS telemetry dashboards in Azure Monitor Workbooks
+- Integrate alerts with PagerDuty/ServiceNow via webhook
