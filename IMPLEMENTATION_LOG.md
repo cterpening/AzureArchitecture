@@ -2,10 +2,12 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #71 Azure Static Web Apps with Blob + CDN (`web/static-web-apps-cdn/`)
-- **Last Confirmed**: 2026-05-23
+- **Current Next Item**: #73 Azure Machine Learning Batch Inference Pipeline (`ai-ml/aml-batch-inference/`)
+- **Last Confirmed**: 2025-07-11
 
 ## To Do
+- [x] 2025-07-11 - Stale fixes batch: Spring Apps retirement path, MLOps SDK v2, OpenAI gpt-4o models, Synapse Fabric notice, AI Foundry RAG inference SDK — committed+pushed (620b439).
+- [x] 2025-07-11 - Complete #72: Azure AI Document Intelligence (`ai-ml/ai-document-intelligence/`) — Terraform validated, Bicep built (version warning only), committed+pushed.
 - [x] 2026-05-23 EDT - Complete #71: Azure Static Web Apps with Blob + CDN (`web/static-web-apps-cdn/`) — Terraform validated, Bicep built (BCP037 type-library warning non-blocking), committed+pushed.
 - [x] 2026-05-23 EDT - Complete #70: Azure Notification Hubs Mobile Push (`integration/notification-hubs-mobile-push/`) — Terraform validated, Bicep built (version upgrade warning only), committed+pushed.
 - [x] 2026-05-23 EDT - Complete #69: Azure Database for PostgreSQL Flexible Server (`database/postgresql-flexible-server/`) — Terraform validated, Bicep built (version upgrade warning only), committed+pushed.

@@ -2192,4 +2192,25 @@ entries:
       - bicep
       - caf
 
+  - id: ai-document-intelligence
+    name: Azure AI Document Intelligence
+    category: ai-ml
+    status: implemented
+    path: ai-ml/ai-document-intelligence
+    source: https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/
+    description: >
+      Azure AI Document Intelligence (formerly Form Recognizer) with Storage Account
+      for source documents and results, Key Vault, and User-Assigned Managed Identity.
+      Supports prebuilt models (invoice, receipt, ID, W2, layout) and custom models.
+      DataClassification: Confidential.
+    tags:
+      - document-intelligence
+      - form-recognizer
+      - ai
+      - ocr
+      - extraction
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
