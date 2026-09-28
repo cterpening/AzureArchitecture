@@ -3168,4 +3168,24 @@ entries:
     - terraform
     - bicep
     - caf
+- title: Azure Databricks Unity Catalog
+  category: data
+  status: implemented
+  path: data/databricks-unity-catalog/
+  source: https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog/
+  description: >
+    Azure Databricks workspace (Premium SKU) with VNet injection, ADLS Gen2 storage for Unity Catalog
+    metastore, and secure-cluster connectivity (no public IPs). Provides unified data governance
+    across tables, files, models, and functions with column-level security and audit logs.
+  tags:
+    - databricks
+    - unity-catalog
+    - data-governance
+    - delta-lake
+    - adls-gen2
+    - vnet-injection
+    - data
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
