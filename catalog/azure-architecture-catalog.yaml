@@ -2568,4 +2568,24 @@ entries:
       - bicep
       - caf
 
+  - id: web-app-gateway-waf-v2
+    name: App Gateway WAF v2 — Web Application Firewall
+    category: web
+    status: implemented
+    path: web/app-gateway-waf-v2/
+    source: https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/ag-overview
+    description: >
+      Application Gateway WAF_v2 with OWASP 3.2 Prevention mode, User-Assigned
+      MSI, Standard Public IP, dedicated VNet/subnet, and diagnostic logging
+      for access, firewall, and performance logs.
+    tags:
+      - application-gateway
+      - waf
+      - owasp
+      - web-security
+      - web
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

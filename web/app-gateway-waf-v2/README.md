@@ -1,0 +1,101 @@
+# Application Gateway WAF v2
+
+## Summary
+
+This pattern provisions an enterprise-grade Layer 7 Application Gateway with Web Application Firewall (WAF_v2) running OWASP 3.2 Core Rule Set in Prevention mode. It includes a dedicated virtual network and subnet, Standard public IP, User-Assigned Managed Identity for Key Vault SSL offloading, and full diagnostic logging streaming to Log Analytics.
+
+## Source
+
+[Azure Application Gateway WAF v2 Overview](https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/ag-overview)
+
+## Category
+
+`web`
+
+## Implementation Status
+
+✅ Implemented — Terraform + Bicep
+
+## Architecture Overview
+
+- **Application Gateway WAF_v2** — Layer 7 load balancer with integrated WAF engine inspecting inbound HTTP/HTTPS traffic against OWASP Top 10 vulnerabilities (SQLi, XSS, RCE, etc.) in Prevention mode.
+- **Virtual Network & Subnet** — Dedicated `/24` subnet strictly reserved for Application Gateway v2 instances.
+- **User-Assigned Managed Identity** — Configured on the gateway to facilitate secure certificate retrieval from Azure Key Vault for TLS termination.
+- **Log Analytics Workspace** — Diagnostics capture Access Logs, Firewall Logs (blocked/allowed rules), and Performance Metrics.
+
+## Deployed Resources
+
+| Resource | Purpose |
+|---|---|
+| `azurerm_resource_group` | Deployment container and resource lifecycle boundary |
+| `azurerm_virtual_network` | Isolated virtual network container (`10.0.0.0/16`) |
+| `azurerm_subnet` | Dedicated gateway subnet (`snet-agw`, `10.0.1.0/24`) |
+| `azurerm_public_ip` | Static Standard Public IP for ingress traffic |
+| `azurerm_user_assigned_identity` | Identity used for Azure Key Vault SSL certificate retrieval |
+| `azurerm_application_gateway` | WAF v2 gateway with OWASP 3.2 ruleset in Prevention mode |
+| `azurerm_log_analytics_workspace` | Centralized log ingestion and SIEM/monitoring workspace |
+| `azurerm_monitor_diagnostic_setting` | Diagnostic streaming for Access, Firewall, and Performance logs |
+
+## Prerequisites
+
+- Azure subscription
+- Terraform >= 1.0 (AzureRM provider ~> 3.0) or Azure CLI >= 2.45.0
+- Registered resource providers: `Microsoft.Network`, `Microsoft.ManagedIdentity`, `Microsoft.OperationalInsights`, `Microsoft.Insights`
+
+## Usage
+
+### Terraform
+
+```bash
+cd web/app-gateway-waf-v2
+terraform init
+terraform plan -var="project_name=mywafgw" -var="environment=dev"
+terraform apply -var="project_name=mywafgw" -var="environment=dev"
+```
+
+### Bicep
+
+```bash
+cd web/app-gateway-waf-v2/bicep
+az group create --name rg-mywafgw-dev --location eastus
+az deployment group create \
+  --resource-group rg-mywafgw-dev \
+  --template-file main.bicep \
+  --parameters projectName=mywafgw environment=dev
+```
+
+## Customization
+
+- **Capacity & Autoscaling**: Switch SKU capacity to an `autoscale_configuration` block with `min_capacity` (e.g., 2) and `max_capacity` (e.g., 10) for elastic workloads.
+- **TLS Termination**: Bind an SSL certificate from Azure Key Vault to frontend port 443 using the User-Assigned Managed Identity.
+- **Custom WAF Rules**: Add rate-limiting, IP allowlists/blocklists, or geo-filtering rules inside the WAF policy.
+- **Backend Targets**: Add VM private IPs, App Service FQDNs, or AKS ingress controllers into the `default-backend` pool.
+
+## Operational Considerations
+
+- **Subnet Sizing**: Subnet requires at least a `/26` (or `/24` recommended) for private IP allocation during auto-scaling and zero-downtime maintenance updates.
+- **WAF Tuning**: Review `ApplicationGatewayFirewallLog` in Detection mode prior to switching to Prevention mode to avoid false-positive blocking of valid application traffic.
+- **Provisioning Time**: Application Gateway deployments typically take 5–10 minutes to provision.
+
+## Cost Considerations
+
+- **Fixed Gateway Hour**: Billed per gateway-hour for WAF_v2.
+- **Capacity Units (CU)**: Dynamic compute/bandwidth cost based on active connections, throughput, and SSL evaluations.
+- **Public IP**: Standard Static Public IP billed hourly.
+
+## Security Considerations
+
+- **Prevention Mode**: Actively blocks malicious traffic matched against OWASP 3.2 rules.
+- **User-Assigned Identity**: Grants granular RBAC permissions (e.g., Key Vault Secrets User) without storing certificate keys locally.
+- **Encrypted Backend Traffic**: Backend HTTP settings are configured for end-to-end HTTPS (port 443).
+
+## Known Gaps
+
+- Key Vault SSL certificate association is omitted in this baseline and requires provisioning an SSL cert resource.
+- Backend pool instances are left empty as placeholders for downstream application endpoints.
+
+## Next Steps
+
+- Provision an Azure Key Vault and associate a custom domain TLS certificate to the HTTPS listener.
+- Attach backend targets (e.g., AKS internal ingress or App Service).
+- Create custom WAF rules for geo-blocking and rate limiting.
