@@ -42,32 +42,37 @@ This is an ongoing project in `C:\src\AzureSandbox`. The repo contains **Azure A
 - `azurerm_dedicated_hardware_security_module` valid SKU: `payShield10K_LMK1_CPS60`
 - `azurerm_vmware_private_cloud` does NOT expose `vcenter_identity_sources` as an output attribute
 - Healthcare APIs BCP081 warnings are non-blocking (type library not published for newer API versions)
+- ACR name minimum length is 5 — use `acr${projectName}${suffix}` prefix (not `cr`)
+- `azurerm_servicebus_queue` TTL argument is `default_message_ttl` (not `default_message_timetoloive`)
+- `workload_autoscaler_profile { keda_enabled = true }` requires AKS API ≥ 2023-01-02-preview (azurerm ~> 3.x supports it)
+- ACR CMK encryption requires `UserAssigned` identity (not `SystemAssigned`) — identity must exist before registry creation
 
 ---
 
 ## Current State
 
 - **Branch**: `main`
-- **Last commit**: `f119a9c` — `feat: #64 Azure Healthcare APIs (FHIR)`
-- **Patterns implemented**: 64 (all pushed)
-- **Next pattern**: **#65** — `compute/aks-keda-autoscaling/`
+- **Last commit**: `6c31e71` — `feat: #66 Azure Container Registry with Geo-Replication`
+- **Patterns implemented**: 66 (all pushed)
+- **Next pattern**: **none — all patterns from the original list are complete**
 
 ### Tracking files
 
 | File | What to update |
 |---|---|
 | `IMPLEMENTATION_LOG.md` | Add `[x]` entry at top of To Do list; bump "Current Next Item" |
-| `README.md` | Append row to the Current Index table (last row is #64) |
+| `README.md` | Append row to the Current Index table (last row is #66) |
 | `catalog/azure-architecture-catalog.yaml` | Append entry before `# Made with Bob` at end of file |
 
 ---
 
 ## Remaining Patterns
 
+All 66 patterns from the original plan are now complete. To continue, choose new patterns from the [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/browse/) and add them to this table.
+
 | # | Pattern | Category | Path |
 |---|---------|----------|------|
-| 65 | Azure Kubernetes Service with KEDA | compute | `compute/aks-keda-autoscaling/` |
-| 66 | Azure Container Registry with Geo-Replication | devops | `devops/container-registry-geo-replication/` |
+| *(add next pattern here)* | | | |
 
 ---
 
@@ -94,6 +99,8 @@ This is an ongoing project in `C:\src\AzureSandbox`. The repo contains **Azure A
 | 62 | Azure Landing Zone (Enterprise Scale) | governance | `governance/enterprise-scale-landing-zone/` | `4e4e56c` |
 | 63 | SWIFT Connectivity on Azure | industry | `industry/swift-on-azure/` | `0b3db73` |
 | 64 | Azure Healthcare APIs (FHIR) | industry | `industry/healthcare-apis-fhir/` | `f119a9c` |
+| 65 | Azure Kubernetes Service with KEDA | compute | `compute/aks-keda-autoscaling/` | `29dd78f` |
+| 66 | Azure Container Registry with Geo-Replication | devops | `devops/container-registry-geo-replication/` | `6c31e71` |
 
 ---
 
@@ -101,7 +108,8 @@ This is an ongoing project in `C:\src\AzureSandbox`. The repo contains **Azure A
 
 1. Open a new chat with Bob in `C:\src\AzureSandbox`
 2. Paste the contents of this file as your first message
-3. Say **"continue"** — Bob will start at pattern #65 and work through the remaining list
-4. After each pattern is committed and pushed, Bob will pause if instructed, or continue automatically
+3. Add new pattern rows to the **Remaining Patterns** table above
+4. Say **"continue"** — Bob will start at the first remaining pattern and work through the list
+5. After each pattern is committed and pushed, Bob will continue automatically
 
 > **Update this file** at the end of each session: move completed rows to the Completed table, bump "Last commit" and "Next pattern", and add any new gotchas discovered.
