@@ -1818,4 +1818,27 @@ entries:
       - bicep
       - caf
 
+  - id: ai-ml-openai-apim-gateway
+    name: Azure OpenAI with APIM Token Throttling
+    category: ai-ml
+    status: implemented
+    path: ai-ml/openai-apim-gateway
+    source: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-architecture
+    description: >
+      Azure API Management gateway for Azure OpenAI with per-subscription token throttling
+      (10K TPM), call rate limiting (60/min), API key injection from Key Vault, remaining
+      token header, and GatewayLogs + audit logs to Log Analytics.
+    tags:
+      - azure-openai
+      - apim
+      - token-throttling
+      - key-vault
+      - gpt-4
+      - ai-gateway
+      - managed-identity
+      - ai-ml
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

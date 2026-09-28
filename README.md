@@ -116,6 +116,7 @@ Catalog entries should use one of these statuses:
 | Azure Logic Apps Enterprise Integration | integration | ✅ implemented | `integration/logic-apps-enterprise/` | [Basic enterprise integration](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/enterprise-integration/basic-enterprise-integration) |
 | Azure SQL Database Elastic Pools | database | ✅ implemented | `database/sql-elastic-pools/` | [Azure SQL elastic pools](https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview) |
 | Microservices with Dapr on AKS | compute | ✅ implemented | `compute/aks-dapr-microservices/` | [Advanced AKS microservices architecture](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-microservices/aks-microservices-advanced) |
+| Azure OpenAI with APIM Token Throttling | ai-ml | ✅ implemented | `ai-ml/openai-apim-gateway/` | [Azure OpenAI architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-architecture) |
 
 ## Per-Solution Documentation Standard
 
