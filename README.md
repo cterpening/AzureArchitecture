@@ -188,6 +188,7 @@ Catalog entries should use one of these statuses:
 | Azure AI Search (Semantic) | ai-ml | ✅ implemented | `ai-ml/ai-search-semantic/` | [Azure AI Search Semantic ranking](https://learn.microsoft.com/en-us/azure/search/semantic-search-overview) |
 | Azure Private DNS Zones | networking | ✅ implemented | `networking/private-dns-zones/` | [Private Link and DNS integration at scale](https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network) |
 | Azure Traffic Manager | networking | ✅ implemented | `networking/traffic-manager/` | [Azure Traffic Manager overview](https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview) |
+| Azure Bastion | networking | ✅ implemented | `networking/azure-bastion/` | [Azure Bastion overview](https://learn.microsoft.com/en-us/azure/bastion/bastion-overview) |
 
 ## Per-Solution Documentation Standard
 
