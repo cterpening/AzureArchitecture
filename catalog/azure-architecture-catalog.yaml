@@ -3188,4 +3188,23 @@ entries:
     - terraform
     - bicep
     - caf
+- title: Azure AI Search Semantic
+  category: ai-ml
+  status: implemented
+  path: ai-ml/ai-search-semantic/
+  source: https://learn.microsoft.com/en-us/azure/search/semantic-search-overview
+  description: >
+    Azure AI Search (Standard SKU) with semantic ranker enabled, system-assigned managed identity,
+    blob storage indexer source with RBAC-based access, and diagnostic settings. Supports hybrid
+    BM25 + semantic ranking for natural-language RAG retrieval pipelines.
+  tags:
+    - ai-search
+    - semantic-ranker
+    - rag
+    - vector-search
+    - cognitive-search
+    - ai-ml
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

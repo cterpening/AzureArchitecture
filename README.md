@@ -185,6 +185,7 @@ Catalog entries should use one of these statuses:
 | Azure Spring Apps Standard (v2) | compute | ✅ implemented | `compute/azure-spring-apps-v2/` | [Azure Spring Apps overview](https://learn.microsoft.com/en-us/azure/spring-apps/overview) |
 | Azure NetApp Files | storage | ✅ implemented | `storage/azure-netapp-files/` | [Azure NetApp Files documentation](https://learn.microsoft.com/en-us/azure/azure-netapp-files/) |
 | Azure Databricks Unity Catalog | data | ✅ implemented | `data/databricks-unity-catalog/` | [Azure Databricks Unity Catalog](https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog/) |
+| Azure AI Search (Semantic) | ai-ml | ✅ implemented | `ai-ml/ai-search-semantic/` | [Azure AI Search Semantic ranking](https://learn.microsoft.com/en-us/azure/search/semantic-search-overview) |
 
 ## Per-Solution Documentation Standard
 
