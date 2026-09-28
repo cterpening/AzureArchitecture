@@ -1,0 +1,68 @@
+# Azure Maps
+
+## Summary
+
+Azure Maps (G2 SKU) providing geospatial REST APIs for mapping, routing, geocoding, traffic, and weather. System-assigned managed identity enables RBAC-based API access without subscription keys.
+
+## Source
+
+[Azure Maps overview](https://learn.microsoft.com/en-us/azure/azure-maps/about-azure-maps)
+
+## Category
+
+`industry`
+
+## Status
+
+`implemented`
+
+## Architecture Overview
+
+```
+┌────────────────────────────────────────────────────────────┐
+│  Resource Group: rg-maps-dev                                │
+│                                                             │
+│  Azure Maps Account: maps-maps-dev (G2 SKU)                │
+│   ├─ Identity: SystemAssigned                              │
+│   └─ APIs: Render, Search, Route, Traffic, Timezone        │
+└────────────────────────────────────────────────────────────┘
+```
+
+## Azure Maps APIs
+
+| API | Description |
+|---|---|
+| Render | Map tiles, satellite imagery |
+| Search | Geocoding, reverse geocoding, POI search |
+| Route | Turn-by-turn routing, matrix routing |
+| Traffic | Real-time traffic flow and incidents |
+| Timezone | Timezone lookup by location |
+| Weather | Current conditions, forecasts |
+
+## SKU Comparison
+
+| SKU | Authentication | Creator | Cost |
+|---|---|---|---|
+| S0 | Subscription key only | ❌ | Per transaction |
+| G2 | RBAC + subscription key | ✅ | Per transaction |
+
+## Prerequisites
+
+- Terraform >= 1.3.0 / Azure CLI with Bicep
+
+## Usage
+
+### Terraform
+
+```bash
+cd industry/azure-maps
+terraform init
+terraform plan -var-file=terraform.tfvars.example
+terraform apply -var-file=terraform.tfvars.example
+```
+
+## Security Considerations
+
+- Use RBAC (`Azure Maps Data Reader`) instead of subscription keys for applications
+- System-assigned identity enables server-to-service calls without credentials
+- Rotate subscription keys regularly if used for legacy clients

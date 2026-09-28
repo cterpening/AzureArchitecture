@@ -3452,4 +3452,23 @@ entries:
     - terraform
     - bicep
     - caf
+- title: Azure Maps
+  category: industry
+  status: implemented
+  path: industry/azure-maps/
+  source: https://learn.microsoft.com/en-us/azure/azure-maps/about-azure-maps
+  description: >
+    Azure Maps (G2 SKU) providing geospatial REST APIs for mapping, routing, geocoding, traffic,
+    and weather. System-assigned identity for RBAC-based API access. Supports Azure Maps Creator
+    for indoor mapping and Azure AD authentication.
+  tags:
+    - azure-maps
+    - geospatial
+    - mapping
+    - routing
+    - geocoding
+    - industry
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

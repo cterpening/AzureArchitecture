@@ -199,6 +199,7 @@ Catalog entries should use one of these statuses:
 | Azure Cosmos DB for NoSQL (Serverless) | data | ✅ implemented | `data/cosmos-db-serverless/` | [Azure Cosmos DB serverless](https://learn.microsoft.com/en-us/azure/cosmos-db/serverless) |
 | Azure Database for MariaDB ⚠️ (retiring 2025) | database | ✅ implemented | `database/mariadb/` | [Azure Database for MariaDB overview](https://learn.microsoft.com/en-us/azure/mariadb/overview) |
 | Azure IoT Central Application | industry | ✅ implemented | `industry/iot-central/` | [Azure IoT Central overview](https://learn.microsoft.com/en-us/azure/iot-central/core/overview-iot-central) |
+| Azure Maps | industry | ✅ implemented | `industry/azure-maps/` | [Azure Maps overview](https://learn.microsoft.com/en-us/azure/azure-maps/about-azure-maps) |
 
 ## Per-Solution Documentation Standard
 
