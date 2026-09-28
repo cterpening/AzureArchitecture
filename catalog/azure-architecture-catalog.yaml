@@ -1944,4 +1944,27 @@ entries:
       - bicep
       - caf
 
+  - id: ai-ml-ai-search-vector-rag
+    name: Azure AI Search Semantic + Vector RAG
+    category: ai-ml
+    status: implemented
+    path: ai-ml/ai-search-vector-rag
+    source: https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview
+    description: >
+      Azure AI Search with semantic ranking and vector search, Azure OpenAI ada-002 embeddings
+      and GPT-4 completion for RAG. Storage corpus, Key Vault for API keys, managed identity RBAC.
+    tags:
+      - ai-search
+      - vector-search
+      - semantic-search
+      - rag
+      - azure-openai
+      - embeddings
+      - gpt-4
+      - key-vault
+      - ai-ml
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
