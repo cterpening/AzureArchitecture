@@ -136,6 +136,7 @@ Catalog entries should use one of these statuses:
 | Azure AI Document Intelligence | ai-ml | ✅ implemented | `ai-ml/ai-document-intelligence/` | [Azure AI Document Intelligence](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/) |
 | Azure Machine Learning Batch Inference Pipeline | ai-ml | ✅ implemented | `ai-ml/aml-batch-inference/` | [AML batch endpoints](https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints-batch) |
 | LLM Fine-Tuning on Azure AI Foundry | ai-ml | ✅ implemented | `ai-ml/ai-foundry-llm-fine-tuning/` | [Fine-tune models in AI Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/concepts/fine-tuning-overview) |
+| Responsible AI Governance Dashboard | ai-ml | ✅ implemented | `ai-ml/responsible-ai-dashboard/` | [RAI dashboard overview](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard) |
 
 ## Per-Solution Documentation Standard
 

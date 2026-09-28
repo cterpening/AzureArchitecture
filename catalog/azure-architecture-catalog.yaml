@@ -2213,4 +2213,26 @@ entries:
       - bicep
       - caf
 
+  - id: ai-ml-responsible-ai-dashboard
+    name: Responsible AI Governance Dashboard
+    category: ai-ml
+    status: implemented
+    path: ai-ml/responsible-ai-dashboard
+    source: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard
+    description: >
+      Azure Machine Learning workspace with Responsible AI dashboard support.
+      Hosts fairness, error analysis, SHAP explainability, causal analysis,
+      and counterfactual components. AML MSI with Storage/KV/ACR RBAC.
+      DataClassification: Confidential.
+    tags:
+      - responsible-ai
+      - fairness
+      - explainability
+      - machine-learning
+      - governance
+      - ai-ml
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
