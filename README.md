@@ -201,6 +201,7 @@ Catalog entries should use one of these statuses:
 | Azure IoT Central Application | industry | ✅ implemented | `industry/iot-central/` | [Azure IoT Central overview](https://learn.microsoft.com/en-us/azure/iot-central/core/overview-iot-central) |
 | Azure Maps | industry | ✅ implemented | `industry/azure-maps/` | [Azure Maps overview](https://learn.microsoft.com/en-us/azure/azure-maps/about-azure-maps) |
 | Azure Cognitive Services Multi-Service | ai-ml | ✅ implemented | `ai-ml/cognitive-services/` | [Azure AI services overview](https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services) |
+| Azure Bot Service | ai-ml | ✅ implemented | `ai-ml/azure-bot-service/` | [Azure Bot Service overview](https://learn.microsoft.com/en-us/azure/bot-service/bot-service-overview) |
 
 ## Per-Solution Documentation Standard
 
