@@ -2468,4 +2468,24 @@ entries:
       - bicep
       - caf
 
+  - id: security-key-vault-managed-hsm
+    name: Azure Key Vault + Managed HSM
+    category: security
+    status: implemented
+    path: security/key-vault-managed-hsm/
+    source: https://learn.microsoft.com/en-us/azure/key-vault/general/overview
+    description: >
+      Key Vault Standard with RBAC, 90-day soft-delete, purge protection, and
+      user-assigned MSI for app access. Optional Standard_B1 Managed HSM for
+      FIPS 140-2 Level 3 hardware-backed keys. AuditEvent logs to Log Analytics.
+    tags:
+      - key-vault
+      - managed-hsm
+      - secrets-management
+      - rbac
+      - security
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob

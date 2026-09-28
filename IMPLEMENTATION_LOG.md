@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #87 Key Vault + Managed HSM (`security/key-vault-managed-hsm/`)
+- **Current Next Item**: #88 Microsoft Entra External ID B2C (`security/entra-external-id-b2c/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #87: Key Vault + Managed HSM (`security/key-vault-managed-hsm/`) — Terraform validated, Bicep built (BCP318 non-blocking), committed+pushed.
 - [x] 2026-05-23 EDT - Complete #86: Azure DDoS Protection Standard (`networking/ddos-protection/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #85: ExpressRoute + VPN Failover (`networking/expressroute-vpn-failover/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #84: Virtual WAN Hub-and-Spoke (`networking/virtual-wan-hub-spoke/`) — Terraform validated, Bicep built, committed+pushed.
