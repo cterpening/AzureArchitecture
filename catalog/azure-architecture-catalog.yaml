@@ -2034,4 +2034,28 @@ entries:
       - bicep
       - caf
 
+  - id: compute-aks-keda-autoscaling
+    name: Azure Kubernetes Service with KEDA Autoscaling
+    category: compute
+    status: implemented
+    path: compute/aks-keda-autoscaling
+    source: https://learn.microsoft.com/en-us/azure/aks/keda-about
+    description: >
+      AKS cluster with the KEDA add-on enabled for event-driven autoscaling.
+      Workload node pool scales to zero at idle. Service Bus queue and blob
+      storage scaler triggers provisioned with MSI-based RBAC. Key Vault
+      Secrets Store CSI Driver integration included.
+    tags:
+      - aks
+      - keda
+      - autoscaling
+      - event-driven
+      - service-bus
+      - storage
+      - key-vault
+      - compute
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
