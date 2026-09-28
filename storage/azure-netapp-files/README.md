@@ -1,0 +1,107 @@
+# Azure NetApp Files
+
+## Summary
+
+Enterprise-grade, high-performance NFS/SMB file storage hosted on dedicated NetApp hardware via Azure NetApp Files (ANF). Provides sub-millisecond latency at Standard, Premium, or Ultra service levels with protocol support for NFSv3, NFSv4.1, and SMB/CIFS.
+
+## Source
+
+[Azure NetApp Files documentation](https://learn.microsoft.com/en-us/azure/azure-netapp-files/)
+
+## Category
+
+`storage`
+
+## Status
+
+`implemented`
+
+## Architecture Overview
+
+```
+┌────────────────────────────────────────────────────────────────┐
+│  Resource Group: rg-netapp-dev                                 │
+│                                                                │
+│  VNet: vnet-netapp-dev (10.10.0.0/16)                          │
+│   └─ Subnet: snet-netapp-netapp-dev (10.10.1.0/24)            │
+│       └─ Delegation: Microsoft.Netapp/volumes                  │
+│                                                                │
+│  ANF Account: anf-netapp-dev                                   │
+│   └─ Capacity Pool: pool-netapp-dev (4 TiB, Standard)         │
+│       └─ Volume: vol-netapp-dev (100 GiB, NFSv3)              │
+└────────────────────────────────────────────────────────────────┘
+```
+
+## Deployed Resources
+
+| Resource | Name Pattern | Notes |
+|---|---|---|
+| Resource Group | `rg-{workload}-{env}` | All resources container |
+| Virtual Network | `vnet-{workload}-{env}` | 10.10.0.0/16 |
+| Delegated Subnet | `snet-netapp-{workload}-{env}` | Microsoft.Netapp/volumes |
+| NetApp Account | `anf-{workload}-{env}` | Regional ANF account |
+| Capacity Pool | `pool-{workload}-{env}` | 4 TiB Standard |
+| Volume | `vol-{workload}-{env}` | 100 GiB NFSv3 |
+
+## Prerequisites
+
+- Azure subscription with ANF resource provider registered: `az provider register --namespace Microsoft.NetApp`
+- Sufficient quota for the selected service level and region
+- Terraform >= 1.3.0 / Azure CLI with Bicep
+
+## Usage
+
+### Terraform
+
+```bash
+cd storage/azure-netapp-files
+terraform init
+terraform plan -var-file=terraform.tfvars.example
+terraform apply -var-file=terraform.tfvars.example
+```
+
+### Bicep
+
+```bash
+az deployment group create \
+  --resource-group rg-netapp-dev \
+  --template-file bicep/main.bicep \
+  --parameters environment=dev workload=netapp
+```
+
+## Customization
+
+- Change `service_level` to `Premium` or `Ultra` for higher throughput tiers
+- Add `protocols = ["NFSv4.1"]` or `["SMB"]` for alternate protocol support
+- Increase `pool_size_tib` (must be ≥ 4 TiB) for larger workloads
+- Add snapshot policies via `azurerm_netapp_snapshot_policy` for data protection
+
+## Operational Considerations
+
+- ANF volumes mount over NFS/SMB directly to VMs or AKS pods via the delegated subnet
+- Use Azure Monitor ANF metrics (read IOPS, write latency) for performance baselines
+- Cross-region replication available via `azurerm_netapp_volume_replication` for DR
+
+## Cost Considerations
+
+- Billed on capacity pool size (provisioned TiB), not consumed volume space
+- Standard ≈ \$0.000202/GiB-hour; Premium ≈ \$0.000350/GiB-hour; Ultra ≈ \$0.000700/GiB-hour
+- Minimum pool size is 4 TiB — right-size carefully
+
+## Security Considerations
+
+- Subnet delegation restricts the subnet exclusively to NetApp Files traffic
+- Apply NSG rules to limit NFS (TCP/UDP 2049) and SMB (TCP 445) to trusted clients only
+- Enable encryption at rest (default in Azure) and in transit via NFSv4.1 Kerberos or SMB encryption
+
+## Known Gaps / Post-Deploy Steps
+
+- Snapshot policies and replication not included — add for production workloads
+- NSG on the delegated subnet is post-deploy (ANF does not support NSG during provision)
+- Active Directory connection needed for SMB/dual-protocol volumes
+
+## Next Steps
+
+- Configure snapshot policies for hourly/daily recovery points
+- Enable cross-region replication for disaster recovery
+- Integrate ANF metrics into Azure Monitor alerts

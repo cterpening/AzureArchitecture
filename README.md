@@ -183,6 +183,7 @@ Catalog entries should use one of these statuses:
 | Azure AI Content Safety | ai-ml | ✅ implemented | `ai-ml/ai-content-safety/` | [AI Content Safety overview](https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview) |
 | Azure Policy + Defender for Cloud | security | ✅ implemented | `security/defender-for-cloud/` | [Defender for Cloud overview](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction) |
 | Azure Spring Apps Standard (v2) | compute | ✅ implemented | `compute/azure-spring-apps-v2/` | [Azure Spring Apps overview](https://learn.microsoft.com/en-us/azure/spring-apps/overview) |
+| Azure NetApp Files | storage | ✅ implemented | `storage/azure-netapp-files/` | [Azure NetApp Files documentation](https://learn.microsoft.com/en-us/azure/azure-netapp-files/) |
 
 ## Per-Solution Documentation Standard
 

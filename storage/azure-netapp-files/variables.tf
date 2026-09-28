@@ -1,0 +1,71 @@
+variable "location" {
+  description = "Azure region for all resources."
+  type        = string
+  default     = "eastus2"
+}
+
+variable "environment" {
+  description = "Deployment environment (dev, staging, prod)."
+  type        = string
+  default     = "dev"
+}
+
+variable "workload" {
+  description = "Workload name used in resource naming."
+  type        = string
+  default     = "netapp"
+}
+
+variable "owner" {
+  description = "Owner tag value."
+  type        = string
+  default     = "platform-team"
+}
+
+variable "cost_center" {
+  description = "Cost center tag value."
+  type        = string
+  default     = "CC-000"
+}
+
+variable "data_classification" {
+  description = "Data classification tag value."
+  type        = string
+  default     = "Internal"
+}
+
+variable "address_space" {
+  description = "VNet address space."
+  type        = string
+  default     = "10.10.0.0/16"
+}
+
+variable "netapp_subnet_prefix" {
+  description = "Subnet prefix delegated to Azure NetApp Files."
+  type        = string
+  default     = "10.10.1.0/24"
+}
+
+variable "service_level" {
+  description = "NetApp Files service level (Standard, Premium, Ultra)."
+  type        = string
+  default     = "Standard"
+}
+
+variable "pool_size_tib" {
+  description = "Capacity pool size in TiB (min 4)."
+  type        = number
+  default     = 4
+}
+
+variable "volume_size_gb" {
+  description = "Volume quota in GiB."
+  type        = number
+  default     = 100
+}
+
+variable "log_analytics_workspace_id" {
+  description = "Log Analytics workspace resource ID for diagnostics."
+  type        = string
+  default     = ""
+}
