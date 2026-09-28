@@ -2955,4 +2955,24 @@ entries:
       - bicep
       - caf
 
+- id: azure-site-recovery
+  name: Azure Site Recovery
+  category: devops
+  status: implemented
+  path: devops/site-recovery/
+  source: https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview
+  description: >
+    Cross-region VM disaster recovery using Azure Site Recovery (A2A). Recovery Services Vault
+    in secondary region, replication fabrics, protection containers, 24h replication policy,
+    container mapping, and network mapping.
+  tags:
+    - azure-site-recovery
+    - disaster-recovery
+    - vm-replication
+    - cross-region
+    - devops
+    - terraform
+    - bicep
+    - caf
+
 # Made with Bob
