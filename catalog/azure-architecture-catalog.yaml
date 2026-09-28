@@ -2342,4 +2342,26 @@ entries:
       - bicep
       - caf
 
+  - id: data-purview-data-governance
+    name: Microsoft Purview Data Governance
+    category: data
+    status: implemented
+    path: data/purview-data-governance/
+    source: https://learn.microsoft.com/en-us/azure/purview/overview
+    description: >
+      Enterprise data governance using Microsoft Purview to scan, classify, and
+      catalog data assets. Includes storage account scan target, Event Hub
+      Kafka notifications, and Log Analytics diagnostics. Purview MSI granted
+      Storage Blob Data Reader for least-privilege scanning.
+    tags:
+      - purview
+      - data-governance
+      - data-catalog
+      - data-lineage
+      - classification
+      - data
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
