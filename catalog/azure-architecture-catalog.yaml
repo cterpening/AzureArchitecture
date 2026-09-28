@@ -3284,4 +3284,23 @@ entries:
     - terraform
     - bicep
     - caf
+- title: Azure Service Health + Alerts
+  category: devops
+  status: implemented
+  path: devops/service-health-alerts/
+  source: https://learn.microsoft.com/en-us/azure/service-health/overview
+  description: >
+    Azure Service Health alerting for platform incidents, planned maintenance, and health advisories.
+    Three subscription-scoped Activity Log Alerts covering Incidents, Maintenance, and Informational
+    events, all routed to an email Action Group for the monitored regions.
+  tags:
+    - service-health
+    - activity-log-alerts
+    - action-groups
+    - incident-notification
+    - planned-maintenance
+    - devops
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

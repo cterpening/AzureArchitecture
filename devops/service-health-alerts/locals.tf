@@ -1,0 +1,13 @@
+locals {
+  resource_group_name = "rg-${var.workload}-${var.environment}"
+  action_group_name   = "ag-svchealth-${var.environment}"
+
+  tags = {
+    Environment        = var.environment
+    Workload           = var.workload
+    ManagedBy          = "Terraform"
+    Owner              = var.owner
+    CostCenter         = var.cost_center
+    DataClassification = var.data_classification
+  }
+}
