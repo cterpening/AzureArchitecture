@@ -1,0 +1,6 @@
+project_name = "llmftune"
+environment  = "dev"
+location     = "eastus"
+openai_sku   = "S0"
+owner        = "Platform-Team"
+cost_center  = "Engineering"
