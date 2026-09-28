@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "projectName": { "value": "amlbatch" },
+    "environment": { "value": "dev" },
+    "location": { "value": "eastus2" },
+    "computeVmSize": { "value": "Standard_DS3_v2" },
+    "minNodes": { "value": 0 },
+    "maxNodes": { "value": 4 },
+    "acrSku": { "value": "Basic" },
+    "owner": { "value": "Platform-Team" },
+    "costCenter": { "value": "Engineering" }
+  }
+}
