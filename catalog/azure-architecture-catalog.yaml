@@ -2743,4 +2743,27 @@ entries:
       - bicep
       - caf
 
+# HPC (High Performance Computing)
+- category: hpc
+  patterns:
+  - id: hpc-cyclecloud-hpc
+    name: Azure CycleCloud HPC on Azure
+    category: hpc
+    status: implemented
+    path: hpc/cyclecloud-hpc/
+    source: https://learn.microsoft.com/en-us/azure/cyclecloud/overview
+    description: >
+      CycleCloud 8 Gen2 VM with HPC node subnet, Storage locker, Contributor
+      role on RG for MSI-managed node lifecycle. New hpc/ top-level category.
+      SSH key authentication, Standard_D4s_v3 default.
+    tags:
+      - cyclecloud
+      - hpc
+      - slurm
+      - mpi
+      - high-performance-computing
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
