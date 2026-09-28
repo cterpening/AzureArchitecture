@@ -1,0 +1,65 @@
+# Pattern #104 — Azure Load Testing
+
+## Overview
+
+Deploys an **Azure Load Testing** service instance with a storage account for hosting JMX test scripts and a Log Analytics workspace for observability. The deploying identity receives the **Load Test Contributor** role for managing test runs.
+
+## Resources Deployed
+
+| Resource | Name Pattern | Purpose |
+|---|---|---|
+| Resource Group | `rg-<project>-<suffix>` | Container for all resources |
+| Log Analytics Workspace | `law-<project>-<suffix>` | Central log store |
+| Azure Load Test | `alt-<project>-<suffix>` | Load testing orchestration |
+| Storage Account | `st<project><suffix>` | JMX script and artifact store |
+| Storage Container | `test-scripts` | Blob container for test scripts |
+| Role Assignment | Load Test Contributor | Grants deployer test management |
+
+## Prerequisites
+
+- Azure subscription with `Microsoft.LoadTestService` resource provider registered
+- The deploying identity must have **Contributor** or **Owner** on the subscription
+
+## Usage
+
+### Terraform
+
+```hcl
+module "load_testing" {
+  source       = "./devops/azure-load-testing"
+  project_name = "myproject"
+  environment  = "dev"
+  owner        = "perf-team"
+  cost_center  = "CC-1002"
+}
+```
+
+### Bicep
+
+```bash
+az deployment group create \
+  --resource-group rg-myproject \
+  --template-file bicep/main.bicep \
+  --parameters projectName=myproject environment=dev \
+               owner=perf-team costCenter=CC-1002 \
+               deployingPrincipalId=$(az ad signed-in-user show --query id -o tsv)
+```
+
+## Inputs
+
+| Variable | Type | Default | Description |
+|---|---|---|---|
+| `project_name` | string | — | Project name, max 14 chars |
+| `environment` | string | — | Environment label |
+| `location` | string | `eastus` | Azure region |
+| `log_retention_days` | number | `30` | Log retention in days |
+| `owner` | string | — | Owner tag |
+| `cost_center` | string | — | Cost center tag |
+
+## Outputs
+
+| Output | Description |
+|---|---|
+| `load_test_id` | Azure resource ID of the load test |
+| `storage_account_name` | Storage account for JMX scripts |
+| `log_analytics_workspace_id` | Workspace resource ID |
