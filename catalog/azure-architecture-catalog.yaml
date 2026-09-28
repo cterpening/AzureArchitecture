@@ -3471,4 +3471,23 @@ entries:
     - terraform
     - bicep
     - caf
+- title: Azure Cognitive Services Multi-Service
+  category: ai-ml
+  status: implemented
+  path: ai-ml/cognitive-services/
+  source: https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services
+  description: >
+    Azure Cognitive Services multi-service account (S0) providing Vision, Language, Speech,
+    and Decision APIs via a single endpoint. System-assigned identity, custom subdomain for
+    Azure AD auth, and optional diagnostic logging to Log Analytics.
+  tags:
+    - cognitive-services
+    - ai-services
+    - vision
+    - language
+    - speech
+    - ai-ml
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

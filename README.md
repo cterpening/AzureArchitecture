@@ -200,6 +200,7 @@ Catalog entries should use one of these statuses:
 | Azure Database for MariaDB ⚠️ (retiring 2025) | database | ✅ implemented | `database/mariadb/` | [Azure Database for MariaDB overview](https://learn.microsoft.com/en-us/azure/mariadb/overview) |
 | Azure IoT Central Application | industry | ✅ implemented | `industry/iot-central/` | [Azure IoT Central overview](https://learn.microsoft.com/en-us/azure/iot-central/core/overview-iot-central) |
 | Azure Maps | industry | ✅ implemented | `industry/azure-maps/` | [Azure Maps overview](https://learn.microsoft.com/en-us/azure/azure-maps/about-azure-maps) |
+| Azure Cognitive Services Multi-Service | ai-ml | ✅ implemented | `ai-ml/cognitive-services/` | [Azure AI services overview](https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services) |
 
 ## Per-Solution Documentation Standard
 
