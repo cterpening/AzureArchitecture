@@ -1,0 +1,41 @@
+variable "location" {
+  type    = string
+  default = "eastus2"
+}
+
+variable "environment" {
+  type    = string
+  default = "dev"
+}
+
+variable "workload" {
+  type    = string
+  default = "cogsvcs"
+}
+
+variable "owner" {
+  type    = string
+  default = "ai-team"
+}
+
+variable "cost_center" {
+  type    = string
+  default = "CC-000"
+}
+
+variable "data_classification" {
+  type    = string
+  default = "Internal"
+}
+
+variable "sku" {
+  description = "Cognitive Services SKU (F0 = free, S0 = standard)."
+  type        = string
+  default     = "S0"
+}
+
+variable "log_analytics_workspace_id" {
+  description = "Log Analytics workspace resource ID for diagnostics (optional)."
+  type        = string
+  default     = ""
+}
