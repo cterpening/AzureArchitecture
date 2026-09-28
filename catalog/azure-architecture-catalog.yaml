@@ -2101,4 +2101,27 @@ entries:
       - bicep
       - caf
 
+  - id: networking-nat-gateway-secure-egress
+    name: Azure NAT Gateway Secure Egress
+    category: networking
+    status: implemented
+    path: networking/nat-gateway-secure-egress
+    source: https://learn.microsoft.com/en-us/azure/nat-gateway/nat-overview
+    description: >
+      Deterministic outbound-only egress via NAT Gateway with static public IP
+      and IP prefix. Private workload subnet, NSG deny-internet-inbound, Azure
+      Bastion for management access, NSG Flow Logs v2 with Traffic Analytics,
+      and zone-redundant public IPs.
+    tags:
+      - nat-gateway
+      - secure-egress
+      - networking
+      - bastion
+      - nsg
+      - flow-logs
+      - traffic-analytics
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
