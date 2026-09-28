@@ -175,6 +175,7 @@ Catalog entries should use one of these statuses:
 | Azure Backup + Recovery Services Vault | devops | ✅ implemented | `devops/backup-recovery-vault/` | [Azure Backup overview](https://learn.microsoft.com/en-us/azure/backup/backup-overview) |
 | Azure Site Recovery | devops | ✅ implemented | `devops/site-recovery/` | [Site Recovery overview](https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview) |
 | Azure Communication Services | integration | ✅ implemented | `integration/communication-services/` | [ACS overview](https://learn.microsoft.com/en-us/azure/communication-services/overview) |
+| Azure Event Grid MQTT Namespace | integration | ✅ implemented | `integration/event-grid-mqtt/` | [Event Grid MQTT overview](https://learn.microsoft.com/en-us/azure/event-grid/mqtt-overview) |
 
 ## Per-Solution Documentation Standard
 

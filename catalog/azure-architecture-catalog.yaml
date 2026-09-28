@@ -2995,4 +2995,23 @@ entries:
     - bicep
     - caf
 
+- id: azure-event-grid-mqtt
+  name: Azure Event Grid MQTT Namespace
+  category: integration
+  status: implemented
+  path: integration/event-grid-mqtt/
+  source: https://learn.microsoft.com/en-us/azure/event-grid/mqtt-overview
+  description: >
+    Event Grid MQTT Namespace with client group, topic spaces for publish/subscribe,
+    permission bindings, Event Hubs for downstream telemetry, and Log Analytics diagnostics.
+  tags:
+    - event-grid
+    - mqtt
+    - iot
+    - topic-spaces
+    - integration
+    - terraform
+    - bicep
+    - caf
+
 # Made with Bob
