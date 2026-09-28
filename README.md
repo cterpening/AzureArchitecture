@@ -120,6 +120,7 @@ Catalog entries should use one of these statuses:
 | Azure Cosmos DB for PostgreSQL (Citus) | database | ✅ implemented | `database/cosmos-db-postgresql/` | [Cosmos DB for PostgreSQL](https://learn.microsoft.com/en-us/azure/cosmos-db/postgresql/introduction) |
 | Azure Event Grid Event-Driven Architecture | integration | ✅ implemented | `integration/event-grid-driven/` | [Event-driven architecture style](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven) |
 | Azure VMware Solution (AVS) | hybrid | ✅ implemented | `hybrid/azure-vmware-solution/` | [AVS landing zone](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-vmware-solution-foundation-landing-zone) |
+| Azure Stack HCI | hybrid | ✅ implemented | `hybrid/azure-stack-hci/` | [Azure Stack HCI baseline](https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-stack-hci-baseline) |
 
 ## Per-Solution Documentation Standard
 
