@@ -1882,4 +1882,25 @@ entries:
       - bicep
       - caf
 
+  - id: hybrid-azure-vmware-solution
+    name: Azure VMware Solution (AVS)
+    category: hybrid
+    status: implemented
+    path: hybrid/azure-vmware-solution
+    source: https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-vmware-solution-foundation-landing-zone
+    description: >
+      Azure VMware Solution private cloud with AV36 hosts, ExpressRoute authorization key,
+      and Log Analytics monitoring. Requires quota approval and dedicated hardware.
+      Terraform and Bicep definitions validate cleanly.
+    tags:
+      - vmware
+      - avs
+      - hybrid
+      - expressroute
+      - migration
+      - vmware-sddc
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
