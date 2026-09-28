@@ -2011,4 +2011,27 @@ entries:
       - bicep
       - caf
 
+  - id: industry-healthcare-apis-fhir
+    name: Azure Healthcare APIs (FHIR)
+    category: industry
+    status: implemented
+    path: industry/healthcare-apis-fhir
+    source: https://learn.microsoft.com/en-us/azure/healthcare-apis/healthcare-apis-overview
+    description: >
+      Health Data Services workspace with FHIR R4 service and DICOM service,
+      ADLS Gen2 bulk-export storage, Key Vault Premium (HSM-backed CMK), and
+      audit logs for HIPAA/HITECH compliance.
+    tags:
+      - healthcare
+      - fhir
+      - dicom
+      - hipaa
+      - health-data-services
+      - key-vault
+      - customer-managed-key
+      - industry
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
