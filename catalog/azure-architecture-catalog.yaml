@@ -2509,4 +2509,25 @@ entries:
       - bicep
       - caf
 
+  - id: security-pim-conditional-access
+    name: Privileged Identity Management + Conditional Access
+    category: security
+    status: implemented
+    path: security/pim-conditional-access/
+    source: https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-configure
+    description: >
+      Zero-trust identity governance: Azure AD security groups, RBAC Reader
+      (permanent) and Contributor (PIM-eligible), Azure Policy for Environment
+      tag enforcement, and subscription activity logs to Log Analytics.
+    tags:
+      - pim
+      - privileged-identity-management
+      - conditional-access
+      - zero-trust
+      - azure-policy
+      - security
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
