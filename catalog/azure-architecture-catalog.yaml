@@ -2427,4 +2427,25 @@ entries:
       - bicep
       - caf
 
+  - id: networking-expressroute-vpn-failover
+    name: ExpressRoute + VPN Failover Hybrid Connectivity
+    category: networking
+    status: implemented
+    path: networking/expressroute-vpn-failover/
+    source: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-coexist-resource-manager
+    description: >
+      Dual hybrid connectivity: ExpressRoute primary path + active-active VPN
+      Gateway failover, both using BGP for automatic switchover. Hub VNet with
+      shared GatewaySubnet. DataClassification: Confidential.
+    tags:
+      - expressroute
+      - vpn-gateway
+      - hybrid-connectivity
+      - bgp
+      - active-active
+      - networking
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
