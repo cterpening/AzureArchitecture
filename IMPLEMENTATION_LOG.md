@@ -6,6 +6,7 @@
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #79: Azure Service Fabric Stateful Microservices (`compute/service-fabric-stateful/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #78: Azure Functions Premium Event-Driven (`compute/functions-premium-event-driven/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #77: Azure Container Instances (`compute/container-instances/`) — Terraform validated, Bicep built, committed+pushed (560864d).
 - [x] 2026-05-23 EDT - Complete #76: Multi-Modal AI Vision + Language (`ai-ml/multimodal-vision-language/`) — Terraform validated, Bicep built, committed+pushed.
