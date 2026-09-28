@@ -1,0 +1,93 @@
+# Pattern #99 — Finance Payment Fraud Detection
+
+## Overview
+
+Deploys a **real-time payment fraud detection pipeline** using Azure Event Hubs for payment transaction ingestion, Azure Stream Analytics for velocity-based anomaly detection, and Azure Storage for fraud alert archival. Key Vault provides secure secret management for this confidential financial workload.
+
+## Resources Deployed
+
+| Resource | Name Pattern | Purpose |
+|---|---|---|
+| Resource Group | `rg-<project>-<suffix>` | Logical container |
+| Log Analytics Workspace | `log-<project>-<suffix>` | Centralised monitoring |
+| Event Hubs Namespace | `evhns-<project>-<suffix>` | Standard tier, 2 TU capacity |
+| Event Hub | `payment-transactions` | 8-partition high-throughput hub |
+| Stream Analytics Job | `asa-<project>-<suffix>` | Real-time fraud detection query |
+| Storage Account | `st<project><suffix>` | Fraud alert output store |
+| Storage Container | `fraud-alerts` | Private container for alerts |
+| Key Vault | `kv-<project>-<suffix>` | Secret & key management |
+| Diagnostic Setting | `diag-asa-<suffix>` | Log/metric forwarding |
+
+## Prerequisites
+
+- Azure subscription with Contributor access
+- Resource providers `Microsoft.EventHub`, `Microsoft.StreamAnalytics`, `Microsoft.KeyVault` registered
+- Terraform >= 1.3 or Azure CLI / Bicep toolchain
+
+## Usage — Terraform
+
+```hcl
+module "fraud_detection" {
+  source          = "./industry/finance-payment-fraud"
+  project_name    = "frauddetect"
+  environment     = "prod"
+  location        = "eastus"
+  streaming_units = 6
+  owner           = "fintech-team"
+  cost_center     = "CC-4001"
+}
+```
+
+```bash
+terraform init
+terraform plan -var="project_name=frauddetect" -var="owner=fintech-team" -var="cost_center=CC-4001"
+terraform apply
+```
+
+## Usage — Bicep
+
+```bash
+az group create --name rg-frauddetect-prod --location eastus
+az deployment group create \
+  --resource-group rg-frauddetect-prod \
+  --template-file bicep/main.bicep \
+  --parameters projectName=frauddetect owner=fintech-team costCenter=CC-4001
+```
+
+## Variables
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `project_name` | string | — | Project name (max 14, lowercase alphanumeric) |
+| `environment` | string | `dev` | Environment (dev/staging/prod) |
+| `location` | string | `eastus` | Azure region |
+| `streaming_units` | number | `6` | Stream Analytics streaming units |
+| `log_retention_days` | number | `30` | Log Analytics retention (days) |
+| `owner` | string | — | Owner tag value |
+| `cost_center` | string | — | Cost centre tag value |
+| `tags` | map(string) | `{}` | Additional tags |
+
+## Outputs
+
+| Name | Description |
+|---|---|
+| `resource_group_name` | Resource group name |
+| `stream_analytics_job_name` | Stream Analytics job name |
+| `eventhub_namespace_name` | Event Hubs namespace name |
+| `storage_account_name` | Storage account name |
+| `log_analytics_workspace_id` | Log Analytics workspace resource ID |
+
+## Fraud Detection Query
+
+The default query detects high-velocity transactions using a 5-minute tumbling window:
+- **Count threshold**: >5 transactions from the same `AccountId`
+- **Amount threshold**: >$10,000 total in the window
+
+Customise the query by modifying `transformation_query` in `main.tf` or the `query` property in the Bicep template. Stream Analytics supports SAQL (Stream Analytics Query Language) with temporal windowing functions.
+
+## Security Notes
+
+- Data Classification tag set to **Confidential** — financial transaction data
+- Key Vault has purge protection enabled and 90-day soft-delete retention
+- Key Vault uses RBAC authorization (not legacy access policies)
+- Storage blob public access disabled, TLS 1.2 minimum enforced

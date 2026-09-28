@@ -160,6 +160,7 @@ Catalog entries should use one of these statuses:
 | Azure Data Share — Cross-Tenant Sharing | integration | ✅ implemented | `integration/data-share/` | [Azure Data Share overview](https://learn.microsoft.com/en-us/azure/data-share/overview) |
 | Event Hubs Schema Registry | integration | ✅ implemented | `integration/event-hubs-schema-registry/` | [Event Hubs Schema Registry](https://learn.microsoft.com/en-us/azure/event-hubs/schema-registry-overview) |
 | Retail Personalization Engine | industry | ✅ implemented | `industry/retail-personalization/` | [Azure AI Search + Cosmos](https://learn.microsoft.com/en-us/azure/architecture/industries/retail) |
+| Finance — Payment Processing and Fraud Detection | industry | ✅ implemented | `industry/finance-payment-fraud/` | [Azure for Financial Services](https://learn.microsoft.com/en-us/azure/architecture/industries/finance) |
 
 ## Per-Solution Documentation Standard
 
