@@ -2975,4 +2975,24 @@ entries:
     - bicep
     - caf
 
+- id: azure-communication-services
+  name: Azure Communication Services
+  category: integration
+  status: implemented
+  path: integration/communication-services/
+  source: https://learn.microsoft.com/en-us/azure/communication-services/overview
+  description: >
+    Azure Communication Services with Azure-managed email domain, call recording storage,
+    Event Grid system topic for ACS events, and Log Analytics diagnostics.
+  tags:
+    - azure-communication-services
+    - sms
+    - email
+    - voice
+    - video-calling
+    - integration
+    - terraform
+    - bicep
+    - caf
+
 # Made with Bob

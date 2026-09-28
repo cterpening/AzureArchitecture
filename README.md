@@ -174,6 +174,7 @@ Catalog entries should use one of these statuses:
 | Azure Monitor Baseline | devops | ✅ implemented | `devops/azure-monitor-baseline/` | [Azure Monitor overview](https://learn.microsoft.com/en-us/azure/azure-monitor/overview) |
 | Azure Backup + Recovery Services Vault | devops | ✅ implemented | `devops/backup-recovery-vault/` | [Azure Backup overview](https://learn.microsoft.com/en-us/azure/backup/backup-overview) |
 | Azure Site Recovery | devops | ✅ implemented | `devops/site-recovery/` | [Site Recovery overview](https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview) |
+| Azure Communication Services | integration | ✅ implemented | `integration/communication-services/` | [ACS overview](https://learn.microsoft.com/en-us/azure/communication-services/overview) |
 
 ## Per-Solution Documentation Standard
 
