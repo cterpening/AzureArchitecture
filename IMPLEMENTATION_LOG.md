@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #83 Stream Analytics + Power BI (`data/stream-analytics-powerbi/`)
+- **Current Next Item**: #84 Virtual WAN Hub-and-Spoke (`networking/virtual-wan-hub-spoke/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #83: Stream Analytics + Power BI (`data/stream-analytics-powerbi/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #82: Event Hubs Kafka Endpoint (`data/event-hubs-kafka/`) — Terraform validated (removed kafka_enabled arg, Standard always has Kafka), Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #81: Microsoft Purview Data Governance (`data/purview-data-governance/`) — Terraform validated, Bicep built (version warning only), committed+pushed.
 - [x] 2026-05-23 EDT - Complete #80: Azure Batch HPC Rendering Farm (`compute/azure-batch-rendering/`) — Terraform validated, Bicep built (version warning only), committed+pushed.
