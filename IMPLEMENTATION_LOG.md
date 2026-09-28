@@ -2,7 +2,7 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #77 Azure Container Instances (`compute/container-instances/`)
+- **Current Next Item**: #78 Azure Functions Premium (`compute/functions-premium-event-driven/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
