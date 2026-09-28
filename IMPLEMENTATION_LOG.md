@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #63 SWIFT Connectivity on Azure (`industry/swift-on-azure/`)
+- **Current Next Item**: #64 Azure Healthcare APIs (FHIR) (`industry/healthcare-apis-fhir/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #63: SWIFT Connectivity on Azure (`industry/swift-on-azure/`) — Terraform validated, Bicep built, committed+pushed. Note: Dedicated HSM requires quota.
 - [x] 2026-05-23 EDT - Complete #62: Azure Landing Zone Enterprise Scale (`governance/enterprise-scale-landing-zone/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #61: Azure AI Search Semantic + Vector RAG (`ai-ml/ai-search-vector-rag/`) — Terraform validated, Bicep built (BCP037 warning on semanticSearch), committed+pushed.
 - [x] 2026-05-23 EDT - Complete #60: Azure Data Explorer (Kusto) Analytics (`data/azure-data-explorer/`) — Terraform validated, Bicep built, committed+pushed.
