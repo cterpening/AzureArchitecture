@@ -3399,4 +3399,22 @@ entries:
     - terraform
     - bicep
     - caf
+- title: Azure Cosmos DB for NoSQL (Serverless)
+  category: data
+  status: implemented
+  path: data/cosmos-db-serverless/
+  source: https://learn.microsoft.com/en-us/azure/cosmos-db/serverless
+  description: >
+    Azure Cosmos DB for NoSQL in Serverless capacity mode — pay per RU consumed, no provisioned
+    throughput. Deploys a Cosmos DB account with EnableServerless capability, SQL database,
+    and items container with /id partition key and consistent indexing.
+  tags:
+    - cosmos-db
+    - nosql
+    - serverless
+    - document-db
+    - data
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
