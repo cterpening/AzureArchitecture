@@ -46,15 +46,18 @@ This is an ongoing project in `C:\src\AzureSandbox`. The repo contains **Azure A
 - `azurerm_servicebus_queue` TTL argument is `default_message_ttl` (not `default_message_timetoloive`)
 - `workload_autoscaler_profile { keda_enabled = true }` requires AKS API ≥ 2023-01-02-preview (azurerm ~> 3.x supports it)
 - ACR CMK encryption requires `UserAssigned` identity (not `SystemAssigned`) — identity must exist before registry creation
+- `azurerm_cdn_endpoint` output attribute is `fqdn` (not `host_name`)
+- Bicep `environment()` must be qualified as `az.environment()` inside resource definitions
+- Bicep `staticWebsite` on Storage accounts triggers BCP037 (type library gap) — non-blocking, ARM deploys correctly
 
 ---
 
 ## Current State
 
 - **Branch**: `main`
-- **Last commit**: `6c31e71` — `feat: #66 Azure Container Registry with Geo-Replication`
-- **Patterns implemented**: 66 (all pushed)
-- **Next pattern**: **none — all patterns from the original list are complete**
+- **Last commit**: `8962c0d` — `feat: #71 Azure Static Web Apps with Blob + CDN`
+- **Patterns implemented**: 71 (all pushed)
+- **Next pattern**: **none — all patterns complete; add new rows to Remaining Patterns to continue**
 
 ### Tracking files
 
@@ -68,13 +71,11 @@ This is an ongoing project in `C:\src\AzureSandbox`. The repo contains **Azure A
 
 ## Remaining Patterns
 
+All patterns #67–#71 are now complete. Add new rows here to continue.
+
 | # | Pattern | Category | Path |
 |---|---------|----------|------|
-| 67 | Azure App Configuration + Feature Flags | devops | `devops/app-configuration-feature-flags/` |
-| 68 | Azure NAT Gateway Secure Egress | networking | `networking/nat-gateway-secure-egress/` |
-| 69 | Azure Database for PostgreSQL Flexible Server | database | `database/postgresql-flexible-server/` |
-| 70 | Azure Notification Hubs Mobile Push | integration | `integration/notification-hubs-mobile-push/` |
-| 71 | Azure Static Web Apps with Blob + CDN | web | `web/static-web-apps-cdn/` |
+| *(add next pattern here)* | | | |
 
 ---
 
@@ -103,6 +104,11 @@ This is an ongoing project in `C:\src\AzureSandbox`. The repo contains **Azure A
 | 64 | Azure Healthcare APIs (FHIR) | industry | `industry/healthcare-apis-fhir/` | `f119a9c` |
 | 65 | Azure Kubernetes Service with KEDA | compute | `compute/aks-keda-autoscaling/` | `29dd78f` |
 | 66 | Azure Container Registry with Geo-Replication | devops | `devops/container-registry-geo-replication/` | `6c31e71` |
+| 67 | Azure App Configuration with Feature Flags | devops | `devops/app-configuration-feature-flags/` | `fe810a3` |
+| 68 | Azure NAT Gateway Secure Egress | networking | `networking/nat-gateway-secure-egress/` | `dda6f8e` |
+| 69 | Azure Database for PostgreSQL Flexible Server | database | `database/postgresql-flexible-server/` | `ee8133e` |
+| 70 | Azure Notification Hubs Mobile Push | integration | `integration/notification-hubs-mobile-push/` | `b3bfec2` |
+| 71 | Azure Static Web Apps with Blob + CDN | web | `web/static-web-apps-cdn/` | `8962c0d` |
 
 ---
 
