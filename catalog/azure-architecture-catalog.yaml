@@ -2703,4 +2703,24 @@ entries:
       - bicep
       - caf
 
+  - id: industry-finance-payment-fraud
+    name: Finance — Payment Processing and Fraud Detection
+    category: industry
+    status: implemented
+    path: industry/finance-payment-fraud/
+    source: https://learn.microsoft.com/en-us/azure/architecture/industries/finance
+    description: >
+      Event Hubs (2 TU, 8 partitions) + Stream Analytics (6 SU, tumbling
+      window fraud detection) + Storage fraud-alerts + Key Vault.
+      DataClassification: Confidential.
+    tags:
+      - finance
+      - fraud-detection
+      - stream-analytics
+      - event-hubs
+      - industry
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
