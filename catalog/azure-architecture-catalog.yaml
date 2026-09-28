@@ -2607,4 +2607,21 @@ entries:
       - bicep
       - caf
 
+  - id: database-mysql-flexible-server
+    name: Azure Database for MySQL Flexible Server
+    category: database
+    status: implemented
+    path: database/mysql-flexible-server/
+    source: https://learn.microsoft.com/en-us/azure/mysql/flexible-server/overview
+    description: >
+      MySQL 8.0 Flexible Server with secure transport enforcement, B1ms SKU,
+      conditional SameZone HA, utf8mb4 database, and diagnostic logging.
+    tags:
+      - mysql
+      - flexible-server
+      - database
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
