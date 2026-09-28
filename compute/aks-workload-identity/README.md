@@ -1,0 +1,83 @@
+# Azure Kubernetes Service Workload Identity — Credential-Free K8s Pattern
+
+## Overview
+AKS Workload Identity eliminates the need for long-lived secrets in Kubernetes workloads by federating Kubernetes service account tokens with Azure Managed Identities. This pattern deploys an AKS cluster with OIDC issuer, workload identity, federated credentials, and Key Vault access.
+
+## Architecture
+
+```
+Kubernetes Pod (namespace: default)
+  │  ServiceAccount: workload-sa
+  │  annotation: azure.workload.identity/client-id: <client-id>
+  │
+  ▼
+AKS OIDC Issuer URL (JWT token)
+  │
+  ▼
+Azure AD Token Exchange
+  │  Federated Identity Credential validates OIDC token
+  ▼
+User-Assigned Managed Identity (id-aks-wi-<env>-workload)
+  │  RBAC: Key Vault Secrets User
+  ▼
+Azure Key Vault (kv-aks-wi-<env>)
+  (secrets, certificates, keys)
+```
+
+## Components
+
+| Resource | Purpose |
+|---|---|
+| AKS Cluster | Managed Kubernetes with OIDC issuer + Workload Identity enabled |
+| User-Assigned Identity | Managed identity receiving federated OIDC tokens |
+| Federated Identity Credential | Trust relationship between OIDC issuer and managed identity |
+| Key Vault (RBAC) | Secret store accessed without keys or passwords |
+| Log Analytics Workspace | AKS OMS agent diagnostics, container insights |
+
+## CAF Naming
+- AKS Cluster: `aks-aks-wi-<env>`
+- Identity: `id-aks-wi-<env>-workload`
+- Key Vault: `kv-aks-wi-<env>`
+- Log Analytics: `law-aks-wi-<env>`
+
+## Deployment
+
+### Terraform
+```bash
+cd compute/aks-workload-identity
+terraform init
+terraform fmt
+terraform validate
+terraform plan -out=tfplan
+terraform apply tfplan
+```
+
+### Bicep
+```bash
+az deployment group create \
+  --resource-group rg-aks-wi-prod \
+  --template-file bicep/main.bicep \
+  --parameters environment=prod
+```
+
+## Post-Deploy: Configure Kubernetes Service Account
+```bash
+# Get credentials
+az aks get-credentials --resource-group rg-aks-wi-prod --name aks-aks-wi-prod
+
+# Create annotated service account
+kubectl create serviceaccount workload-sa --namespace default
+kubectl annotate serviceaccount workload-sa \
+  azure.workload.identity/client-id=<workload-identity-client-id> \
+  --namespace default
+```
+
+## Tags Applied
+| Tag | Value |
+|---|---|
+| Environment | prod |
+| Workload | aks-wi |
+| ManagedBy | Terraform / Bicep |
+| Owner | platform-team@example.com |
+| CostCenter | CC-K8S-001 |
+| DataClassification | Internal |

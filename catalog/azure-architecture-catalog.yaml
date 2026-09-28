@@ -3071,4 +3071,24 @@ entries:
     - bicep
     - caf
 
+- id: aks-workload-identity
+  name: AKS Workload Identity
+  category: compute
+  status: implemented
+  path: compute/aks-workload-identity/
+  source: https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview
+  description: >
+    AKS cluster with OIDC issuer and Workload Identity. User-assigned managed identity
+    federated to Kubernetes service account, Key Vault Secrets User RBAC, Log Analytics.
+  tags:
+    - aks
+    - workload-identity
+    - oidc
+    - managed-identity
+    - key-vault
+    - compute
+    - terraform
+    - bicep
+    - caf
+
 # Made with Bob
