@@ -26,6 +26,8 @@ Continue adding Azure Architecture Center IaC patterns (Terraform + Bicep) to `C
 - `azurerm_eventgrid_namespace` and related resources NOT in 3.x — use `azurerm_resource_group_template_deployment`
 - `azurerm_spring_cloud_service` provider `recovery_services` block → correct spelling is `recovery_service` (singular, no `vm_to_vm_replication_enabled` arg) → use `features {}` empty block
 - `azurerm_search_service` identity block does NOT support `identity_ids` in 3.x — use `type = "SystemAssigned"` only
+- `azurerm_mariadb_server` is deprecated in 3.x (retires Sept 2025) — acceptable for the pattern, warns during validate
+- Terraform variable blocks do NOT support semicolons for inline one-liners — always use multiline HCL
 
 **Bicep constraints:**
 - Inline object shorthand `{ key: 'val'; key2: 'val2' }` causes BCP236 — always multiline
@@ -35,6 +37,7 @@ Continue adding Azure Architecture Center IaC patterns (Terraform + Bicep) to `C
 - BCP037/BCP081/BCP318/BCP036/BCP334 warnings are non-blocking
 - In Bicep `take()` function string literals: do NOT use backslash escaping; use `'-'` and `''` directly
 - In Bicep strings, `${}` IS parsed as interpolation even in single-quoted strings — use `'+'` to concatenate MQTT-style topic strings instead of literal `${...}`
+- Bicep param declarations with inline decorators + body on same line (e.g., `@description('x') param foo string = 'y'`) cause BCP019 errors — always use separate lines
 
 **Other:**
 - `az bicep build` version warning exits code 1 but is not an error — check ARM JSON was produced
@@ -42,47 +45,49 @@ Continue adding Azure Architecture Center IaC patterns (Terraform + Bicep) to `C
 ## Accomplished
 
 ### Last commit
-`7156aaf` — `feat: add pattern #130 — Azure Managed Grafana + Prometheus (devops/grafana-prometheus)`
+`a2292c0` — `feat: add pattern #140 — Azure Bot Service (ai-ml/azure-bot-service)`
 
-### All Patterns #1–#130 — ALL COMMITTED + PUSHED
+### All Patterns #1–#140 — ALL COMMITTED + PUSHED
 
 | Range | Status |
 |---|---|
 | #1–#79 | ✅ committed (prior sessions) |
 | #80–#101 | ✅ committed (prior sessions) |
 | #102–#121 | ✅ committed (prior session, last = `ba846f7`) |
-| #122 | ✅ `94af908` Azure NetApp Files |
-| #123 | ✅ `c377ec7` Azure Databricks Unity Catalog |
-| #124 | ✅ `23ce547` Azure AI Search Semantic |
-| #125 | ✅ `35610fd` Azure Private DNS Zones |
-| #126 | ✅ `f5d94fc` Azure Traffic Manager |
-| #127 | ✅ `a972469` Azure Bastion |
-| #128 | ✅ `3d6a285` Azure Monitor Alerts + Action Groups |
-| #129 | ✅ `886da2c` Azure Service Health + Alerts |
-| #130 | ✅ `7156aaf` Azure Managed Grafana + Prometheus |
+| #122–#130 | ✅ committed (prior session, last = `3229dd3`) |
+| #131 | ✅ `31e06fa` Azure Web PubSub |
+| #132 | ✅ `2500938` Azure API Management Consumption SKU |
+| #133 | ✅ `a13379e` Azure Functions Durable (Fan-out/Fan-in) |
+| #134 | ✅ `5e90f34` Azure Logic Apps Standard (VNet Integrated) |
+| #135 | ✅ `c1efce3` Azure Cosmos DB for NoSQL Serverless |
+| #136 | ✅ `beff3a8` Azure Database for MariaDB |
+| #137 | ✅ `cc0b592` Azure IoT Central Application |
+| #138 | ✅ `1fd42c8` Azure Maps |
+| #139 | ✅ `0e46b37` Azure Cognitive Services Multi-Service |
+| #140 | ✅ `a2292c0` Azure Bot Service |
 
 ### Nothing uncommitted — repo is clean
 
-## Planned Next Patterns (#131–#140)
+## Planned Next Patterns (#141–#150)
 
 | # | Pattern | Path |
 |---|---|---|
-| 131 | Azure Web PubSub | `web/azure-web-pubsub/` |
-| 132 | Azure API Management (Consumption SKU) | `integration/apim-consumption/` |
-| 133 | Azure Functions Durable (Fan-out/Fan-in) | `compute/functions-durable/` |
-| 134 | Azure Logic Apps Standard (VNet integrated) | `integration/logic-apps-standard/` |
-| 135 | Azure Cosmos DB for NoSQL (Serverless) | `data/cosmos-db-serverless/` |
-| 136 | Azure Database for MariaDB | `database/mariadb/` |
-| 137 | Azure IoT Central Application | `industry/iot-central/` |
-| 138 | Azure Maps | `industry/azure-maps/` |
-| 139 | Azure Cognitive Services Multi-Service | `ai-ml/cognitive-services/` |
-| 140 | Azure Bot Service | `ai-ml/azure-bot-service/` |
+| 141 | Azure Container Registry (Premium, geo-replication) | `devops/acr-premium/` |
+| 142 | Azure Static Web Apps (Hybrid Rendering) | `web/static-web-apps-hybrid/` |
+| 143 | Azure OpenAI Batch API | `ai-ml/openai-batch/` |
+| 144 | Azure Event Hubs Capture to ADLS | `data/event-hubs-capture/` |
+| 145 | Azure Service Bus Dead Letter Processing | `integration/service-bus-dlq/` |
+| 146 | Azure Monitor Workbooks | `devops/monitor-workbooks/` |
+| 147 | Azure Network Watcher | `networking/network-watcher/` |
+| 148 | Azure Policy Exemptions | `governance/policy-exemptions/` |
+| 149 | Azure Cost Management + Budgets | `governance/cost-management/` |
+| 150 | Azure Lighthouse (CSP Delegation) | `governance/azure-lighthouse/` |
 
 ## Relevant Files / Directories
 
 ### Tracking files (updated every pattern)
-- `README.md` — index table has 130 rows (last = #130 Grafana + Prometheus)
-- `catalog/azure-architecture-catalog.yaml` — entries through #130
+- `README.md` — index table has 140 rows (last = #140 Bot Service)
+- `catalog/azure-architecture-catalog.yaml` — entries through #140
 - `IMPLEMENTATION_LOG.md` — footer stats outdated; append fresh entries
 - `CONTINUATION_PROMPT.md` — this file
 
@@ -92,4 +97,4 @@ Continue adding Azure Architecture Center IaC patterns (Terraform + Bicep) to `C
 
 ---
 
-**To resume**: Run `git status` to confirm clean repo, then write and process #131–#140 using the same per-pattern workflow: write Terraform → validate → write Bicep → build → write README + ARCHITECTURE → update README.md + catalog → commit + push.
+**To resume**: Run `git status` to confirm clean repo, then write and process #141–#150 using the same per-pattern workflow: write Terraform → validate → write Bicep → build → write README + ARCHITECTURE → update README.md + catalog → commit + push.
