@@ -1,0 +1,84 @@
+# Pattern #97 — Event Hubs Schema Registry
+
+## Overview
+
+Deploys an **Azure Event Hubs namespace with Schema Registry** for schema-governed event streaming. Includes two schema groups (Avro with Forward compatibility, JSON with Backward compatibility), a dedicated consumer group for downstream processors, and full observability via Log Analytics.
+
+## Resources Deployed
+
+| Resource | Name Pattern | Purpose |
+|---|---|---|
+| Resource Group | `rg-<project>-<suffix>` | Logical container |
+| Log Analytics Workspace | `log-<project>-<suffix>` | Centralised monitoring |
+| Event Hubs Namespace | `evhns-<project>-<suffix>` | Standard tier streaming namespace |
+| Event Hub | `events` | 4-partition event hub |
+| Schema Group (Avro) | `event-schemas` | Forward-compatible Avro schemas |
+| Schema Group (JSON) | `json-schemas` | Backward-compatible JSON schemas |
+| Consumer Group | `processor-consumer` | Dedicated consumer for event processors |
+| Diagnostic Setting | `diag-evhns-<suffix>` | Log/metric forwarding |
+
+## Prerequisites
+
+- Azure subscription with Contributor access
+- Resource provider `Microsoft.EventHub` registered
+- Terraform >= 1.3 or Azure CLI / Bicep toolchain
+
+## Usage — Terraform
+
+```hcl
+module "schema_registry" {
+  source       = "./integration/event-hubs-schema-registry"
+  project_name = "myapp"
+  environment  = "prod"
+  location     = "eastus"
+  owner        = "platform-team"
+  cost_center  = "CC-2345"
+}
+```
+
+```bash
+terraform init
+terraform plan -var="project_name=myapp" -var="owner=platform-team" -var="cost_center=CC-2345"
+terraform apply
+```
+
+## Usage — Bicep
+
+```bash
+az group create --name rg-myapp-prod --location eastus
+az deployment group create \
+  --resource-group rg-myapp-prod \
+  --template-file bicep/main.bicep \
+  --parameters projectName=myapp owner=platform-team costCenter=CC-2345
+```
+
+## Variables
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `project_name` | string | — | Project name (max 14, lowercase alphanumeric) |
+| `environment` | string | `dev` | Environment (dev/staging/prod) |
+| `location` | string | `eastus` | Azure region |
+| `log_retention_days` | number | `30` | Log Analytics retention (days) |
+| `owner` | string | — | Owner tag value |
+| `cost_center` | string | — | Cost centre tag value |
+| `tags` | map(string) | `{}` | Additional tags |
+
+## Outputs
+
+| Name | Description |
+|---|---|
+| `resource_group_name` | Resource group name |
+| `eventhub_namespace_name` | Event Hubs namespace name |
+| `schema_group_avro_name` | Avro schema group name |
+| `schema_group_json_name` | JSON schema group name |
+| `log_analytics_workspace_id` | Log Analytics workspace resource ID |
+
+## Schema Compatibility Notes
+
+- **Forward** (Avro group): new schemas are forward-compatible with old readers. Producers can add new fields; consumers built against old schemas can still read new messages.
+- **Backward** (JSON group): new schemas are backward-compatible with old writers. Consumers can read messages written by older producers.
+
+## Cost Considerations
+
+The Standard tier namespace is billed per throughput unit (TU). At 1 TU, throughput is 1 MB/s ingress and 2 MB/s egress. Schema Registry in Standard tier includes schema storage at no additional cost.

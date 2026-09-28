@@ -2,10 +2,11 @@
 
 ## Next Item to Process
 
-- **Current Next Item**: #97 Event Hubs Schema Registry (`integration/event-hubs-schema-registry/`)
+- **Current Next Item**: #98 Retail Personalization Engine (`industry/retail-personalization/`)
 - **Last Confirmed**: 2026-05-23
 
 ## To Do
+- [x] 2026-05-23 EDT - Complete #97: Event Hubs Schema Registry (`integration/event-hubs-schema-registry/`) — Terraform validated (Json schema_type→Unknown, only Avro/Unknown valid in 3.x), Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #96: Azure Data Share (`integration/data-share/`) — Terraform validated, Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #95: Azure Managed Redis (`database/managed-redis/`) — Terraform validated (fixed redis_version 7→6, removed deprecated enable_non_ssl_port), Bicep built, committed+pushed.
 - [x] 2026-05-23 EDT - Complete #94: MySQL Flexible Server (`database/mysql-flexible-server/`) — Terraform validated, Bicep built, committed+pushed.

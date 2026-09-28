@@ -2662,4 +2662,24 @@ entries:
       - bicep
       - caf
 
+  - id: integration-event-hubs-schema-registry
+    name: Event Hubs Schema Registry
+    category: integration
+    status: implemented
+    path: integration/event-hubs-schema-registry/
+    source: https://learn.microsoft.com/en-us/azure/event-hubs/schema-registry-overview
+    description: >
+      Event Hubs Standard with Avro schema group (Forward compatibility),
+      JSON schema group (Backward/Unknown), events hub, processor consumer
+      group, and diagnostic logging.
+    tags:
+      - event-hubs
+      - schema-registry
+      - avro
+      - streaming
+      - integration
+      - terraform
+      - bicep
+      - caf
+
 # Made with Bob
