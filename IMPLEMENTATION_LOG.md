@@ -426,3 +426,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: VNet, Subnet (PLS policies disabled), Standard ILB, Private Link Service
 - **Notes**: Service alias for consumer connections, auto-approval/visibility configurable
 
+
+## Pattern #162 — Azure Application Gateway Ingress Controller (AGIC) on AKS
+- **Path**: networking/agic-aks/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: AKS (Azure CNI, AGIC add-on), App Gateway WAF_v2, VNet, PIP, Log Analytics
+- **Notes**: OWASP 3.2 Detection mode, system identity, Azure CNI required
+

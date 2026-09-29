@@ -3868,4 +3868,23 @@ entries:
     - terraform
     - bicep
     - caf
+- id: networking-agic-aks
+  title: Azure Application Gateway Ingress Controller (AGIC) on AKS
+  category: networking
+  status: implemented
+  path: networking/agic-aks/
+  source: https://learn.microsoft.com/en-us/azure/application-gateway/ingress-controller-overview
+  description: >
+    AKS with AGIC add-on and WAF_v2 Application Gateway. Azure CNI, system identity,
+    OWASP 3.2 WAF in Detection mode.
+  tags:
+    - agic
+    - aks
+    - application-gateway
+    - waf
+    - ingress
+    - networking
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
