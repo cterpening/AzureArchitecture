@@ -242,6 +242,7 @@ Catalog entries should use one of these statuses:
 | Azure Load Balancer Internal | networking | ? implemented | `networking/load-balancer-internal/` | [Azure Load Balancer](https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview) |
 | Azure Application Gateway v2 (WAF) | networking | ? implemented | `networking/application-gateway-v2/` | [Application Gateway](https://learn.microsoft.com/en-us/azure/application-gateway/overview) |
 | Azure AI Search | ai-ml | ? implemented | `ai-ml/azure-search/` | [Azure AI Search](https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search) |
+| Azure Document Intelligence | ai-ml | ? implemented | `ai-ml/azure-form-recognizer/` | [Document Intelligence](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview) |
 
 ## Per-Solution Documentation Standard
 
