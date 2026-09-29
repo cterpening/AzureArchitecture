@@ -3951,4 +3951,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-lab-services
+  name: Azure Lab Services
+  category: devops
+  path: devops/lab-services/
+  status: implemented
+  description: On-demand lab environments for training and education with auto-shutdown and quota controls
+  source: https://learn.microsoft.com/en-us/azure/lab-services/lab-services-overview
+  tags:
+    - lab-services
+    - education
+    - training
+    - devops
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

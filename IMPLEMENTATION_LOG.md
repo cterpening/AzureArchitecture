@@ -464,3 +464,10 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Status**: implemented
 - **Resources**: VNet, Chaos Experiment (ARM deployment)
 - **Notes**: Chaos experiment resources via ARM template; targets enrolled post-deploy
+
+## Pattern #167 - Azure Lab Services
+- **Path**: devops/lab-services/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Lab Plan, Lab
+- **Notes**: Deprecated in 3.x (retiring 2027) but valid for pattern; web_rdp_access/web_ssh_access must be Private not None; connection_setting block required on lab resource
