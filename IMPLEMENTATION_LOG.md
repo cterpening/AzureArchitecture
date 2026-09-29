@@ -865,3 +865,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Kubernetes Fleet Manager, Log Analytics Workspace
+
+## Pattern #231 - Azure Confidential Computing (SGX VMs)
+- **Path**: security/azure-confidential-computing/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, VNet, Subnet, NIC, Linux VM (Standard_DC2s_v3 SGX)

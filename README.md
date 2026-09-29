@@ -292,6 +292,8 @@ Catalog entries should use one of these statuses:
 | Azure Spring Apps | compute | ✅ implemented | `compute/azure-spring-apps/` | [Azure Spring Apps](https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/overview) |
 | Azure Container Apps Jobs | compute | ✅ implemented | `compute/azure-container-apps-jobs/` | [Container Apps Jobs](https://learn.microsoft.com/en-us/azure/container-apps/jobs) |
 | Azure Kubernetes Fleet Manager | compute | ✅ implemented | `compute/azure-kubernetes-fleet/` | [AKS Fleet Manager](https://learn.microsoft.com/en-us/azure/kubernetes-fleet/overview) |
+| Azure Confidential Computing (SGX VMs) | security | ✅ implemented | `security/azure-confidential-computing/` | [Confidential Computing](https://learn.microsoft.com/en-us/azure/confidential-computing/overview) |
+
 
 ## Per-Solution Documentation Standard
 

@@ -4713,4 +4713,11 @@ entries:
   path: compute/azure-kubernetes-fleet
   description: AKS Fleet Manager for multi-cluster governance and workload propagation.
   tags: [aks, fleet, multi-cluster, kubernetes, compute, terraform, bicep, caf]
+- id: azure-confidential-computing
+  pattern: 231
+  name: Azure Confidential Computing (SGX VMs)
+  category: security
+  path: security/azure-confidential-computing
+  description: Intel SGX DCsv3-series confidential VMs with hardware TEE, managed identity, and isolated subnet.
+  tags: [confidential-computing, sgx, tee, dcv3, security, terraform, bicep, caf]
 # Made with Bob
