@@ -294,6 +294,8 @@ Catalog entries should use one of these statuses:
 | Azure Kubernetes Fleet Manager | compute | ✅ implemented | `compute/azure-kubernetes-fleet/` | [AKS Fleet Manager](https://learn.microsoft.com/en-us/azure/kubernetes-fleet/overview) |
 | Azure Confidential Computing (SGX VMs) | security | ✅ implemented | `security/azure-confidential-computing/` | [Confidential Computing](https://learn.microsoft.com/en-us/azure/confidential-computing/overview) |
 | Azure Red Hat OpenShift (ARO) | compute | ✅ implemented | `compute/azure-red-hat-openshift/` | [ARO](https://learn.microsoft.com/en-us/azure/openshift/intro-openshift) |
+| Azure VMware Solution (AVS) | hybrid | ✅ implemented | `hybrid/azure-vmware-solution/` | [AVS](https://learn.microsoft.com/en-us/azure/azure-vmware/introduction) |
+
 
 
 
