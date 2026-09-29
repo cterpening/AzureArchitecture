@@ -330,3 +330,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: Consumption Budget (RG scope, monthly)
 - **Notes**: 80% forecasted + 100% actual email alerts, FinOps governance
 
+
+## Pattern #150 — Azure Lighthouse (CSP Delegation)
+- **Path**: governance/azure-lighthouse/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Lighthouse Definition, Lighthouse Assignment (subscription scope)
+- **Notes**: Reader + Contributor roles for MSP/CSP, Bicep uses targetScope=subscription
+

@@ -211,6 +211,7 @@ Catalog entries should use one of these statuses:
 | Azure Network Watcher | networking | ✅ implemented | `networking/network-watcher/` | [Network Watcher overview](https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview) |
 | Azure Policy Exemptions | governance | ✅ implemented | `governance/policy-exemptions/` | [Policy exemptions](https://learn.microsoft.com/en-us/azure/governance/policy/concepts/exemption-structure) |
 | Azure Cost Management + Budgets | governance | ✅ implemented | `governance/cost-management/` | [Cost Management overview](https://learn.microsoft.com/en-us/azure/cost-management-billing/cost-management-billing-overview) |
+| Azure Lighthouse (CSP Delegation) | governance | ✅ implemented | `governance/azure-lighthouse/` | [Azure Lighthouse overview](https://learn.microsoft.com/en-us/azure/lighthouse/overview) |
 
 ## Per-Solution Documentation Standard
 

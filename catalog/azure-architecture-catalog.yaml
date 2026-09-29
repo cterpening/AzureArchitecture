@@ -3662,4 +3662,22 @@ entries:
     - terraform
     - bicep
     - caf
+- id: governance-azure-lighthouse
+  title: Azure Lighthouse (CSP Delegation)
+  category: governance
+  status: implemented
+  path: governance/azure-lighthouse/
+  source: https://learn.microsoft.com/en-us/azure/lighthouse/overview
+  description: >
+    Azure Lighthouse cross-tenant delegation with Reader and Contributor authorisations for MSP/CSP.
+    Subscription-scoped assignment with definition and assignment resources.
+  tags:
+    - lighthouse
+    - csp
+    - msp
+    - governance
+    - delegation
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
