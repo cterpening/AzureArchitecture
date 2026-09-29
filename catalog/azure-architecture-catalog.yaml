@@ -3542,4 +3542,21 @@ entries:
     - terraform
     - bicep
     - caf
+- id: ai-ml-openai-batch
+  title: Azure OpenAI Batch API
+  category: ai-ml
+  status: implemented
+  path: ai-ml/openai-batch/
+  source: https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/batch
+  description: >
+    Azure OpenAI Batch API for asynchronous large-scale inference. Blob Storage for JSONL
+    input/output, system-assigned identity, diagnostic settings to Log Analytics.
+  tags:
+    - openai
+    - batch
+    - ai-ml
+    - cognitive-services
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
