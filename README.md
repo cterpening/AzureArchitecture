@@ -20,30 +20,32 @@ The [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architec
 - Track implementation status in a machine-readable catalog (`catalog/azure-architecture-catalog.yaml`)
 - Provide detailed documentation in each solution folder
 
-## Structure
+## Folder Convention
 
 ```text
-integration/
-  event-hubs-functions-performance/
-    README.md
-    ARCHITECTURE.md
-    main.tf
-    variables.tf
-    outputs.tf
-  serverless-api/
-    README.md
-web/
-  basic-web-application/
-    README.md
-  static-website/
-    README.md
+<category>/<slug>/         # azure-architecture-center patterns (site-sourced)
+  main.tf
+  bicep/main.bicep
+  README.md
+  ARCHITECTURE.md
+
+custom/<category>/<slug>/  # custom patterns (not from an Architecture Center article)
+  main.tf
+  bicep/main.bicep
+  README.md
+  ARCHITECTURE.md
+
 catalog/
   azure-architecture-catalog.yaml
 ```
 
+**New patterns** that implement a specific Azure Architecture Center article go in `<category>/<slug>/` with `origin: azure-architecture-center`.
+**New patterns** that are not sourced from a specific article go in `custom/<category>/<slug>/` with `origin: custom`.
+Existing custom entries in the standard category folders are grandfathered in place.
+
 ## Categories
 
-Solutions are organized into category folders:
+Standard category folders (site-sourced patterns):
 
 - `integration/` - messaging, integration, event-driven, and workflow patterns
 - `data/` - analytics, storage, data platform, and streaming patterns
@@ -55,6 +57,7 @@ Solutions are organized into category folders:
 - `devops/` - platform engineering, CI/CD, operations, and deployment patterns
 - `hybrid/` - hybrid, multicloud, and edge deployment patterns
 - `industry/` - industry-specific and vertical solution patterns
+- `custom/` - patterns authored independently — see [`custom/README.md`](custom/README.md)
 
 ## Status Model
 

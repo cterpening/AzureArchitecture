@@ -9,19 +9,24 @@ source_index:
     origin: azure-architecture-center
       The pattern is directly sourced from a published Azure Architecture Center
       article (reference-architectures, example-scenario, solution-ideas, or
-      equivalent). The article_url / source field links to that page.
+      equivalent). The source field links to that specific article. These patterns
+      live in the standard category folders (ai-ml/, compute/, networking/, etc.).
 
     origin: custom
-      The pattern was authored for this repository as a well-structured IaC
-      reference for the named Azure service or scenario. It is not a direct
-      mapping of a specific Architecture Center article, though it follows the
-      same conventions and may reference relevant Azure service documentation.
+      The pattern was authored independently for this repository. It is not a
+      direct mapping of an Architecture Center article. New custom patterns should
+      be placed under custom/<category>/ so they are clearly separated from
+      site-sourced content. Existing custom entries in the standard category
+      folders are grandfathered in place for consistency.
+
+    Folder convention (going forward):
+      azure-architecture-center patterns -> <category>/<slug>/
+      custom patterns (new)              -> custom/<category>/<slug>/
 
     The Azure Architecture Center (learn.microsoft.com/azure/architecture/browse)
     publishes approximately 192 discrete reference architectures. This catalog
-    covers ~46 of those directly. The remaining ~151 entries are custom patterns
-    that complement the site coverage with additional service and scenario
-    implementations that follow the same quality bar.
+    covers ~46 of those directly. The remaining entries are custom patterns that
+    follow the same quality bar and conventions.
 
 statuses:
   - implemented
@@ -64,6 +69,12 @@ categories:
   - slug: planned
     name: Planned
     description: Temporary holding category for entries not yet categorized
+  - slug: custom
+    name: Custom
+    description: >
+      Patterns authored independently for this repository — not direct mappings of
+      an Azure Architecture Center article. New entries go under custom/<category>/
+      to keep them clearly separated from site-sourced content.
 
 entries:
   - id: integration-event-hubs-functions-performance

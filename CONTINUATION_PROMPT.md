@@ -1,5 +1,14 @@
 # AzureSandbox Continuation Prompt
 
+## Folder Convention (IMPORTANT)
+
+- **`origin: azure-architecture-center`** patterns → `<category>/<slug>/` (e.g. `networking/hub-spoke-topology/`)
+  - Source URL must point to a specific `learn.microsoft.com/en-us/azure/architecture/` article
+- **`origin: custom`** patterns (new) → `custom/<category>/<slug>/` (e.g. `custom/networking/nat-gateway/`)
+  - Source URL is the best available Microsoft docs link for the service/feature
+  - Existing custom entries in standard category folders are grandfathered — do NOT move them
+
+
 ## Goal
 Continue adding Azure Architecture Center IaC patterns (Terraform + Bicep) to `C:\src\AzureSandbox`, working through as many reference architectures as possible. The ultimate goal is to capture all major Azure Architecture Center patterns.
 
