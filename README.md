@@ -209,6 +209,7 @@ Catalog entries should use one of these statuses:
 | Azure Service Bus Dead Letter Queue Processing | integration | ✅ implemented | `integration/service-bus-dlq/` | [Service Bus DLQ](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues) |
 | Azure Monitor Workbooks | devops | ✅ implemented | `devops/monitor-workbooks/` | [Monitor Workbooks overview](https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/workbooks-overview) |
 | Azure Network Watcher | networking | ✅ implemented | `networking/network-watcher/` | [Network Watcher overview](https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview) |
+| Azure Policy Exemptions | governance | ✅ implemented | `governance/policy-exemptions/` | [Policy exemptions](https://learn.microsoft.com/en-us/azure/governance/policy/concepts/exemption-structure) |
 
 ## Per-Solution Documentation Standard
 

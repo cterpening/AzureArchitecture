@@ -3628,4 +3628,21 @@ entries:
     - terraform
     - bicep
     - caf
+- id: governance-policy-exemptions
+  title: Azure Policy Exemptions
+  category: governance
+  status: implemented
+  path: governance/policy-exemptions/
+  source: https://learn.microsoft.com/en-us/azure/governance/policy/concepts/exemption-structure
+  description: >
+    Policy assignment with Waiver and Mitigation exemption categories. Time-limited exemption
+    with expiry date. Built-in disk encryption audit policy applied at RG scope.
+  tags:
+    - policy
+    - exemptions
+    - governance
+    - compliance
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
