@@ -4274,4 +4274,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-stream-analytics
+  name: Azure Stream Analytics
+  category: data
+  path: data/stream-analytics/
+  status: implemented
+  description: Real-time stream processing with SQL queries over IoT and event data
+  source: https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-introduction
+  tags:
+    - stream-analytics
+    - real-time
+    - iot
+    - event-processing
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

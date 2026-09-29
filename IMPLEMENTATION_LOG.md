@@ -610,3 +610,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: ADLS Gen2, HDInsight Hadoop Cluster
+
+## Pattern #189 - Azure Stream Analytics
+- **Path**: data/stream-analytics/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: ASA Job (3 SUs, Adjust OOO policy)
