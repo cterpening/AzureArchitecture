@@ -308,6 +308,8 @@ Catalog entries should use one of these statuses:
 | Azure Operator Nexus | industry | ✅ implemented | `industry/azure-operator-nexus/` | [Operator Nexus](https://learn.microsoft.com/en-us/azure/operator-nexus/overview) |
 | Azure CycleCloud + Slurm | hpc | ✅ implemented | `hpc/cyclecloud-slurm/` | [CycleCloud](https://learn.microsoft.com/en-us/azure/cyclecloud/overview) |
 | Azure Well-Architected Governance | governance | ✅ implemented | `governance/waf-governance/` | [WAF](https://learn.microsoft.com/en-us/azure/well-architected/) |
+| Azure Sovereign Landing Zone | governance | ✅ implemented | `governance/sovereign-landing-zone/` | [Sovereign LZ](https://learn.microsoft.com/en-us/azure/governance/landing-zones/sovereign-landing-zone-overview) |
+
 
 
 

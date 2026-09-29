@@ -4825,4 +4825,11 @@ entries:
   path: governance/waf-governance
   description: WAF governance with Log Analytics (90d), Monitor Action Group, and diagnostic settings for assessment telemetry.
   tags: [waf, well-architected, governance, log-analytics, monitor, terraform, bicep, caf]
+- id: sovereign-landing-zone
+  pattern: 247
+  name: Azure Sovereign Landing Zone
+  category: governance
+  path: governance/sovereign-landing-zone
+  description: Sovereign LZ with 365-day Log Analytics, Premium KV with purge protection, and allowed-locations policy.
+  tags: [sovereign, government, fedramp, landing-zone, governance, terraform, bicep, caf]
 # Made with Bob

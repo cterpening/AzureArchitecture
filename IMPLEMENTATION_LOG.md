@@ -961,3 +961,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Resource Group, Log Analytics Workspace (90d), Monitor Action Group, Diagnostic Settings
+
+## Pattern #247 - Azure Sovereign Landing Zone
+- **Path**: governance/sovereign-landing-zone/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, Log Analytics (365d), Key Vault Premium (purge protection), Policy Assignment (allowed locations)
