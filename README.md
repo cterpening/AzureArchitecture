@@ -213,6 +213,7 @@ Catalog entries should use one of these statuses:
 | Azure Cost Management + Budgets | governance | ✅ implemented | `governance/cost-management/` | [Cost Management overview](https://learn.microsoft.com/en-us/azure/cost-management-billing/cost-management-billing-overview) |
 | Azure Lighthouse (CSP Delegation) | governance | ✅ implemented | `governance/azure-lighthouse/` | [Azure Lighthouse overview](https://learn.microsoft.com/en-us/azure/lighthouse/overview) |
 | Azure App Service Autoscale | web | ✅ implemented | `web/app-service-autoscale/` | [Autoscale in Azure](https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview) |
+| Azure Functions Flex Consumption Plan | compute | ✅ implemented | `compute/functions-flex-consumption/` | [Flex Consumption plan](https://learn.microsoft.com/en-us/azure/azure-functions/flex-consumption-plan) |
 
 ## Per-Solution Documentation Standard
 

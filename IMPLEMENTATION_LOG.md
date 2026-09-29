@@ -346,3 +346,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: App Service Plan (P1v3), Linux Web App, Monitor Autoscale Setting, Log Analytics
 - **Notes**: CPU > 70% scale-out, CPU < 30% scale-in, asymmetric cooldowns
 
+
+## Pattern #152 — Azure Functions Flex Consumption Plan
+- **Path**: compute/functions-flex-consumption/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Function App (FC1, Linux), App Insights (workspace-based), Storage Account, Log Analytics
+- **Notes**: Next-gen serverless plan with VNet integration support
+

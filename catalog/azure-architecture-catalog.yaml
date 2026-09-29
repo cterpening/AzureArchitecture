@@ -3696,4 +3696,21 @@ entries:
     - terraform
     - bicep
     - caf
+- id: compute-functions-flex-consumption
+  title: Azure Functions Flex Consumption Plan
+  category: compute
+  status: implemented
+  path: compute/functions-flex-consumption/
+  source: https://learn.microsoft.com/en-us/azure/azure-functions/flex-consumption-plan
+  description: >
+    Azure Functions on FC1 Flex Consumption Linux plan with App Insights, Storage Account,
+    and system-assigned identity.
+  tags:
+    - functions
+    - flex-consumption
+    - serverless
+    - compute
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
