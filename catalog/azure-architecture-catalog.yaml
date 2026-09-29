@@ -3996,4 +3996,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-resource-graph
+  name: Azure Resource Graph
+  category: governance
+  path: governance/resource-graph/
+  status: implemented
+  description: Resource inventory and KQL queries stored as shared queries for team reuse
+  source: https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview
+  tags:
+    - resource-graph
+    - kql
+    - governance
+    - inventory
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
