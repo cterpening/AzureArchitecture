@@ -4671,4 +4671,46 @@ entries:
   path: governance/azure-tags-governance
   description: Policy-based tag inheritance from Resource Group to child resources.
   tags: [tags, governance, policy, terraform, bicep, caf]
+- id: azure-managed-grafana
+  pattern: 225
+  name: Azure Managed Grafana
+  category: devops
+  path: devops/azure-managed-grafana
+  description: Azure Managed Grafana Standard with Azure Monitor Workspace for Prometheus metrics.
+  tags: [grafana, prometheus, monitoring, devops, terraform, bicep, caf]
+- id: azure-data-explorer
+  pattern: 226
+  name: Azure Data Explorer
+  category: data
+  path: data/azure-data-explorer
+  description: ADX cluster with telemetry database for high-throughput KQL analytics.
+  tags: [data-explorer, kusto, kql, analytics, data, terraform, bicep, caf]
+- id: azure-digital-twins
+  pattern: 227
+  name: Azure Digital Twins
+  category: compute
+  path: compute/azure-digital-twins
+  description: Azure Digital Twins for IoT/environment modeling with Event Hubs routing.
+  tags: [digital-twins, iot, dtdl, compute, terraform, bicep, caf]
+- id: azure-spring-apps
+  pattern: 228
+  name: Azure Spring Apps
+  category: compute
+  path: compute/azure-spring-apps
+  description: Azure Spring Apps (Basic B0) for Java microservices hosting — retiring March 2028.
+  tags: [spring-apps, java, microservices, compute, terraform, bicep, caf]
+- id: azure-container-apps-jobs
+  pattern: 229
+  name: Azure Container Apps Jobs
+  category: compute
+  path: compute/azure-container-apps-jobs
+  description: Container Apps Jobs for scheduled or event-driven batch container workloads.
+  tags: [container-apps, jobs, batch, keda, compute, terraform, bicep, caf]
+- id: azure-kubernetes-fleet
+  pattern: 230
+  name: Azure Kubernetes Fleet Manager
+  category: compute
+  path: compute/azure-kubernetes-fleet
+  description: AKS Fleet Manager for multi-cluster governance and workload propagation.
+  tags: [aks, fleet, multi-cluster, kubernetes, compute, terraform, bicep, caf]
 # Made with Bob
