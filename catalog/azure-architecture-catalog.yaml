@@ -3645,4 +3645,21 @@ entries:
     - terraform
     - bicep
     - caf
+- id: governance-cost-management
+  title: Azure Cost Management + Budgets
+  category: governance
+  status: implemented
+  path: governance/cost-management/
+  source: https://learn.microsoft.com/en-us/azure/cost-management-billing/cost-management-billing-overview
+  description: >
+    Monthly budget at resource group scope with 80% forecasted and 100% actual email alerts.
+    FinOps governance pattern for workload-level spend control.
+  tags:
+    - cost-management
+    - budgets
+    - finops
+    - governance
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

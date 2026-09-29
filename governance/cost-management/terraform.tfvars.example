@@ -1,0 +1,8 @@
+location              = "eastus2"
+environment           = "dev"
+workload              = "costmgmt"
+owner                 = "finance-team"
+cost_center           = "CC-000"
+data_classification   = "Internal"
+monthly_budget_amount = 1000
+budget_alert_email    = "finops@contoso.com"

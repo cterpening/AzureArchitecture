@@ -322,3 +322,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: Policy Assignment (RG scope), Policy Exemption (Waiver, time-limited)
 - **Notes**: Built-in disk encryption audit policy, Bicep uses targetScope=subscription
 
+
+## Pattern #149 — Azure Cost Management + Budgets
+- **Path**: governance/cost-management/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Consumption Budget (RG scope, monthly)
+- **Notes**: 80% forecasted + 100% actual email alerts, FinOps governance
+
