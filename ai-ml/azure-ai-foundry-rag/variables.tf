@@ -103,9 +103,10 @@ variable "openai_deployments" {
     version  = string
     capacity = number
   }))
+  # rev B: gpt-4o 2024-05-13 → 2024-11-20; text-embedding-ada-002 → text-embedding-3-large
   default = [
-    { name = "gpt-4o", model = "gpt-4o", version = "2024-05-13", capacity = 10 },
-    { name = "text-embedding-ada-002", model = "text-embedding-ada-002", version = "2", capacity = 30 }
+    { name = "gpt-4o", model = "gpt-4o", version = "2024-11-20", capacity = 10 },
+    { name = "text-embedding-3-large", model = "text-embedding-3-large", version = "1", capacity = 30 }
   ]
 }
 
