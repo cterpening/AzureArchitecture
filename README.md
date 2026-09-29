@@ -207,6 +207,7 @@ Catalog entries should use one of these statuses:
 | Azure OpenAI Batch API | ai-ml | ✅ implemented | `ai-ml/openai-batch/` | [Azure OpenAI Batch](https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/batch) |
 | Azure Event Hubs Capture to ADLS Gen2 | data | ✅ implemented | `data/event-hubs-capture/` | [Event Hubs Capture overview](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-capture-overview) |
 | Azure Service Bus Dead Letter Queue Processing | integration | ✅ implemented | `integration/service-bus-dlq/` | [Service Bus DLQ](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues) |
+| Azure Monitor Workbooks | devops | ✅ implemented | `devops/monitor-workbooks/` | [Monitor Workbooks overview](https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/workbooks-overview) |
 
 ## Per-Solution Documentation Standard
 
