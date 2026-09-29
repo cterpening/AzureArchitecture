@@ -233,6 +233,7 @@ Catalog entries should use one of these statuses:
 | Azure Advisor + Recommendations | governance | ? implemented | `governance/azure-advisor/` | [Azure Advisor](https://learn.microsoft.com/en-us/azure/advisor/advisor-overview) |
 | Azure Resource Graph | governance | ? implemented | `governance/resource-graph/` | [Azure Resource Graph](https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview) |
 | Azure Blueprints | governance | ? implemented | `governance/azure-blueprints/` | [Azure Blueprints](https://learn.microsoft.com/en-us/azure/governance/blueprints/overview) |
+| Azure Management Groups | governance | ? implemented | `governance/management-groups/` | [Azure Management Groups](https://learn.microsoft.com/en-us/azure/governance/management-groups/overview) |
 
 ## Per-Solution Documentation Standard
 

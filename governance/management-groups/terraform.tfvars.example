@@ -1,0 +1,5 @@
+root_management_group_id = "mg-root"
+environment              = "dev"
+workload                 = "contoso"
+owner                    = "governance-team@example.com"
+cost_center              = "CC-GOV-001"
