@@ -937,3 +937,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: 2× Resource Groups, 2× App Service Plans, 2× Linux Web Apps, Front Door Profile/Endpoint/OriginGroup/Origins/Route
+
+## Pattern #243 - Availability Zones Pattern
+- **Path**: reliability/availability-zones/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, VNet, 2× Subnets, Zone-redundant Public IP, Standard LB, VMSS (zone-balanced), Premium Redis
