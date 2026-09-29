@@ -4734,4 +4734,11 @@ entries:
   path: hybrid/azure-vmware-solution
   description: AVS private cloud with AV36 3-node management cluster, /22 network block, and internet-disabled egress.
   tags: [avs, vmware, vsphere, hybrid, terraform, bicep, caf]
+- id: arc-data-services
+  pattern: 234
+  name: Azure Arc-enabled Data Services
+  category: hybrid
+  path: hybrid/arc-data-services
+  description: Arc Data Controller with Log Analytics, supporting Arc SQL MI and Arc PostgreSQL on any Kubernetes.
+  tags: [arc, data-services, sql-mi, postgresql, hybrid, terraform, bicep, caf]
 # Made with Bob
