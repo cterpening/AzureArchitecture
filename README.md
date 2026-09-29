@@ -226,6 +226,7 @@ Catalog entries should use one of these statuses:
 | Azure Application Gateway Ingress Controller (AGIC) on AKS | networking | ✅ implemented | `networking/agic-aks/` | [AGIC overview](https://learn.microsoft.com/en-us/azure/application-gateway/ingress-controller-overview) |
 | Azure Image Builder | devops | ✅ implemented | `devops/image-builder/` | [Azure Image Builder overview](https://learn.microsoft.com/en-us/azure/virtual-machines/image-builder-overview) |
 | Azure Dev Box | devops | ✅ implemented | `devops/azure-dev-box/` | [Azure Dev Box overview](https://learn.microsoft.com/en-us/azure/dev-box/overview-what-is-microsoft-dev-box) |
+| Azure Deployment Environments | devops | ? implemented | `devops/deployment-environments/` | [Azure Deployment Environments](https://learn.microsoft.com/en-us/azure/deployment-environments/overview-what-is-azure-deployment-environments) |
 
 ## Per-Solution Documentation Standard
 
