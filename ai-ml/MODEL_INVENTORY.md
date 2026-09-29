@@ -64,21 +64,27 @@
 
 ## Patterns Needing Model Updates
 
-The following patterns have model references that should be updated at next review:
+### Rev B — completed 2026-09-29
 
-### High Priority (retired or retiring soon)
-- [ ] `ai-search-vector-rag` — `gpt-4` (unversioned) → `gpt-4o 2024-11-20`; `text-embedding-ada-002` → `text-embedding-3-large`
-- [ ] `openai-apim-gateway` — `gpt-4` (unversioned) → `gpt-4o 2024-11-20`
-- [ ] `azure-openai-chat-baseline` — `gpt-4` in `openai.tf` → `gpt-4o 2024-11-20`; `text-embedding-ada-002` default → `text-embedding-3-large`
-- [ ] `azure-openai-embeddings` — `text-embedding-ada-002` → `text-embedding-3-large`
+#### High Priority (retired or retiring soon)
+- [x] `ai-search-vector-rag` — `gpt-4` 0613 → `gpt-4o 2024-11-20`; `text-embedding-ada-002` → `text-embedding-3-large`
+- [x] `openai-apim-gateway` — `gpt-4` 0613 → `gpt-4o 2024-11-20`
+- [x] `azure-openai-chat-baseline` — deployment name + variable default updated; embedding → `text-embedding-3-large`
+- [x] `azure-openai-embeddings` — `text-embedding-ada-002` → `text-embedding-3-large`
 
-### Medium Priority (version needs pinning / upgrade)
-- [ ] `azure-ai-foundry-rag` — `gpt-4o 2024-05-13` → `2024-11-20`; `text-embedding-ada-002` → `text-embedding-3-large`
-- [ ] `azure-ai-foundry-agent-baseline` — `gpt-4o 2024-05-13` → `2024-11-20`; `text-embedding-ada-002` → `text-embedding-3-large`
-- [ ] `aks-azure-ai-foundry` — `gpt-4o 2024-05-13` → `2024-11-20`; `text-embedding-ada-002` → `text-embedding-3-large`
-- [ ] `ai-content-safety` — pin `gpt-4o` to `2024-11-20`
-- [ ] `openai-assistants` — pin `gpt-4o` to `2024-11-20`
-- [ ] `multimodal-vision-language` — pin `gpt-4o` to `2024-11-20`
+#### Medium Priority (version needs pinning / upgrade)
+- [x] `azure-ai-foundry-rag` — `gpt-4o 2024-05-13` → `2024-11-20`; `text-embedding-ada-002` → `text-embedding-3-large`
+- [x] `azure-ai-foundry-agent-baseline` — `gpt-4o 2024-05-13` → `2024-11-20`; `text-embedding-ada-002` → `text-embedding-3-large`
+- [x] `aks-azure-ai-foundry` — `gpt-4o 2024-05-13` → `2024-11-20`; `text-embedding-ada-002` → `text-embedding-3-large`
+- [x] `ai-content-safety` — pinned `gpt-4o` to `2024-11-20`
+- [x] `openai-assistants` — already current; MODEL_HISTORY.md added
+- [x] `multimodal-vision-language` — already current; MODEL_HISTORY.md added
+
+### Rev C — items to watch at next review (due 2027-03-29)
+- [ ] Check if `gpt-4o 2024-11-20` has a newer stable version
+- [ ] Check if `gpt-4o-mini 2024-07-18` has a newer stable version
+- [ ] Check if `text-embedding-3-large` version `1` has been superseded
+- [ ] Check for any newly released model families (o3, o4, etc.) worth adopting
 
 ---
 
