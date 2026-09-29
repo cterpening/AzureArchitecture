@@ -402,3 +402,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: IoT Hub S1, IoT Security Solution (15 recommendations), Log Analytics (90d)
 - **Notes**: Raw events export, anomaly detection, Sentinel-ready
 
+
+## Pattern #159 — Azure Managed Identity Federation (Workload Identity)
+- **Path**: security/managed-identity-federation/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: User-Assigned Identity, Federated Identity Credential (AKS OIDC), Role Assignment
+- **Notes**: Passwordless auth for AKS workloads, no stored secrets
+
