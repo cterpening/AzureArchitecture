@@ -4365,4 +4365,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-cyclecloud
+  name: Azure CycleCloud
+  category: compute
+  path: compute/azure-cyclecloud/
+  status: implemented
+  description: HPC cluster orchestration with auto-scaling compute nodes and scheduler support
+  source: https://learn.microsoft.com/en-us/azure/cyclecloud/overview
+  tags:
+    - cyclecloud
+    - hpc
+    - compute
+    - auto-scaling
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
