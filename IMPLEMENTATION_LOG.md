@@ -520,3 +520,10 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Status**: implemented
 - **Resources**: Log Analytics, ARM placeholder
 - **Notes**: Arc SQL registration requires on-premises agent
+
+## Pattern #175 - Azure Site Recovery
+- **Path**: disaster-recovery/site-recovery/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: 2x Recovery Services Vaults (primary + DR)
+- **Notes**: features block uses empty {}; recovery_services_vaults block not supported in 3.x

@@ -1,0 +1,6 @@
+location    = "eastus2"
+dr_location = "westus2"
+environment = "prod"
+workload    = "siterecovery"
+owner       = "dr-team@example.com"
+cost_center = "CC-DR-001"

@@ -4069,4 +4069,18 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-site-recovery
+  name: Azure Site Recovery
+  category: disaster-recovery
+  path: disaster-recovery/site-recovery/
+  status: implemented
+  description: VM replication and automated failover across Azure regions
+  source: https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview
+  tags:
+    - site-recovery
+    - disaster-recovery
+    - bcdr
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
