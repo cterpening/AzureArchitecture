@@ -97,6 +97,56 @@ variable "default_throughput" {
   default     = 400
 }
 
+variable "enable_private_endpoints" {
+  description = <<-EOT
+    Enable private endpoints for Cosmos DB and Key Vault, and lock down public
+    network access. Set true for production deployments.
+    Why: removes public internet exposure; required for PCI/HIPAA/ISO27001 compliance.
+    Trade-off: requires an existing VNet/subnet; breaks standalone sandbox deploy.
+  EOT
+  type        = bool
+  default     = false
+}
+
+variable "private_endpoint_subnet_id" {
+  description = "Subnet ID for private endpoints (required when enable_private_endpoints = true)"
+  type        = string
+  default     = ""
+}
+
+variable "enable_budget_alert" {
+  description = <<-EOT
+    Create an Azure Monitor budget alert for this resource group.
+    Why: Cosmos DB multi-region writes + multi-region replication can generate
+    significant unexpected costs; an 80%/100% alert provides an early warning.
+    Trade-off: requires budget_contact_email to be set.
+  EOT
+  type        = bool
+  default     = false
+}
+
+variable "budget_amount" {
+  description = "Monthly budget in USD (used when enable_budget_alert = true)"
+  type        = number
+  default     = 500
+}
+
+variable "budget_contact_email" {
+  description = "Email address for budget alert notifications"
+  type        = string
+  default     = ""
+}
+
+variable "enable_zone_redundancy" {
+  description = <<-EOT
+    Enable zone redundancy on the primary Cosmos DB region.
+    Why: protects against single availability zone failure within a region.
+    Trade-off: not available in all regions; increases RU cost slightly.
+  EOT
+  type        = bool
+  default     = false
+}
+
 variable "databases" {
   description = "Map of databases and their containers to create"
   type = map(object({
