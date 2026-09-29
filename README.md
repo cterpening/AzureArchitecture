@@ -232,6 +232,7 @@ Catalog entries should use one of these statuses:
 | Azure Migrate | hybrid | ? implemented | `hybrid/azure-migrate/` | [Azure Migrate](https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview) |
 | Azure Advisor + Recommendations | governance | ? implemented | `governance/azure-advisor/` | [Azure Advisor](https://learn.microsoft.com/en-us/azure/advisor/advisor-overview) |
 | Azure Resource Graph | governance | ? implemented | `governance/resource-graph/` | [Azure Resource Graph](https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview) |
+| Azure Blueprints | governance | ? implemented | `governance/azure-blueprints/` | [Azure Blueprints](https://learn.microsoft.com/en-us/azure/governance/blueprints/overview) |
 
 ## Per-Solution Documentation Standard
 

@@ -1,0 +1,5 @@
+location     = "eastus2"
+environment  = "dev"
+workload     = "blueprints"
+owner        = "governance-team@example.com"
+cost_center  = "CC-GOV-001"
