@@ -1,0 +1,7 @@
+location            = "eastus2"
+environment         = "dev"
+workload            = "sbdlq"
+owner               = "integration-team"
+cost_center         = "CC-000"
+data_classification = "Internal"
+max_delivery_count  = 5

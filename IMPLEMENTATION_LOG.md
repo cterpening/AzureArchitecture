@@ -290,3 +290,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: Event Hubs Namespace (Standard), Event Hub (Capture), ADLS Gen2, Log Analytics
 - **Notes**: Avro format capture, configurable interval/size, HNS enabled for Gen2
 
+
+## Pattern #145 — Azure Service Bus Dead Letter Queue Processing
+- **Path**: integration/service-bus-dlq/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Service Bus Namespace (Standard), orders queue, dlq-processor queue, Log Analytics
+- **Notes**: DLQ on expiration + max delivery count, system identity, no partitioning
+
