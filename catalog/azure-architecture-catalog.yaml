@@ -4334,4 +4334,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-batch
+  name: Azure Batch
+  category: compute
+  path: compute/azure-batch/
+  status: implemented
+  description: Large-scale parallel and HPC workload processing with Azure Batch
+  source: https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview
+  tags:
+    - azure-batch
+    - hpc
+    - compute
+    - parallel
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
