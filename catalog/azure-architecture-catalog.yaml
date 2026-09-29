@@ -4790,4 +4790,11 @@ entries:
   path: disaster-recovery/site-recovery-avs
   description: ASR infrastructure (RSV, fabrics, replication policy, container mapping) for AVS cross-region DR.
   tags: [asr, site-recovery, avs, dr, disaster-recovery, terraform, bicep, caf]
+- id: multi-region-active-active
+  pattern: 242
+  name: Multi-region Active-Active
+  category: reliability
+  path: reliability/multi-region-active-active
+  description: Azure Front Door + 2x App Service in separate regions with equal weight active-active traffic routing.
+  tags: [multi-region, active-active, front-door, app-service, reliability, terraform, bicep, caf]
 # Made with Bob
