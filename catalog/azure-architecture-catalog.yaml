@@ -3904,4 +3904,21 @@ entries:
     - terraform
     - bicep
     - caf
+- id: devops-azure-dev-box
+  title: Azure Dev Box
+  category: devops
+  status: implemented
+  path: devops/azure-dev-box/
+  source: https://learn.microsoft.com/en-us/azure/dev-box/overview-what-is-microsoft-dev-box
+  description: >
+    Azure Dev Center with Dev Box project. Cloud-hosted developer workstations.
+    System-assigned identity on Dev Center.
+  tags:
+    - dev-box
+    - devcenter
+    - developer-experience
+    - devops
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
