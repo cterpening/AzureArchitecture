@@ -919,3 +919,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Resource Group, VNet, Delegated Subnet, Payment HSM payShield 10K (ARM template)
+
+## Pattern #240 - Azure Backup for VMs
+- **Path**: disaster-recovery/backup-vms/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, Recovery Services Vault, VM Backup Policy (daily/weekly/monthly)
