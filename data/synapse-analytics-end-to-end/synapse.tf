@@ -117,9 +117,21 @@ resource "azurerm_synapse_workspace" "main" {
   }
 
   managed_virtual_network_enabled = true
+
+  # Production hardening: data exfiltration protection
+  # Why: prevents pipelines from writing data to unauthorized external endpoints.
+  # Warning: irreversible once enabled — plan before setting true.
+  data_exfiltration_protection_enabled = var.enable_data_exfiltration_protection
+
+  # Production hardening: disable public network access when private endpoints used
+  public_network_access_enabled = !var.enable_private_endpoints
 }
 
+# AllowAzureServices rule enables sandbox connectivity (Power BI, ADF, etc.)
+# Production hardening: set enable_private_endpoints = true to remove this
+# rule and route all traffic through managed private endpoints instead.
 resource "azurerm_synapse_firewall_rule" "allow_azure" {
+  count                = var.enable_private_endpoints ? 0 : 1
   name                 = "AllowAzureServices"
   synapse_workspace_id = azurerm_synapse_workspace.main.id
   start_ip_address     = "0.0.0.0"
@@ -185,5 +197,40 @@ resource "azurerm_monitor_diagnostic_setting" "synapse" {
   metric {
     category = "AllMetrics"
     enabled  = true
+  }
+}
+
+# ---------------------------------------------------------------------------
+# Production hardening: Budget Alert (enable_budget_alert = true)
+# Why: Synapse dedicated pools and Spark compute can be expensive.
+# DW100c ~$1.20/hr = ~$864/month; Spark with 10 nodes easily exceeds $1k/month.
+# Default off because it requires budget_contact_email input.
+# ---------------------------------------------------------------------------
+
+resource "azurerm_consumption_budget_resource_group" "main" {
+  count             = var.enable_budget_alert ? 1 : 0
+  name              = "budget-${var.project_name}-${var.environment}"
+  resource_group_id = azurerm_resource_group.main.id
+  amount            = var.budget_amount
+  time_grain        = "Monthly"
+
+  time_period {
+    start_date = formatdate("YYYY-MM-01'T'00:00:00'Z'", timestamp())
+  }
+
+  notification {
+    enabled        = true
+    threshold      = 80
+    operator       = "GreaterThan"
+    threshold_type = "Actual"
+    contact_emails = [var.budget_contact_email]
+  }
+
+  notification {
+    enabled        = true
+    threshold      = 100
+    operator       = "GreaterThan"
+    threshold_type = "Actual"
+    contact_emails = [var.budget_contact_email]
   }
 }
