@@ -907,3 +907,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Resource Group, AKS Cluster (Standard_L8s_v3), Container Storage Extension (ARM template)
+
+## Pattern #238 - Azure Elastic SAN
+- **Path**: storage/azure-elastic-san/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, Elastic SAN (Premium_LRS), Volume Group, Volume (256 GiB)
