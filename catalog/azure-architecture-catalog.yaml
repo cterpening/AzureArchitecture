@@ -4126,4 +4126,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-application-gateway-v2
+  name: Azure Application Gateway v2
+  category: networking
+  path: networking/application-gateway-v2/
+  status: implemented
+  description: WAF-enabled Application Gateway v2 for L7 load balancing and OWASP protection
+  source: https://learn.microsoft.com/en-us/azure/application-gateway/overview
+  tags:
+    - application-gateway
+    - waf
+    - networking
+    - l7-load-balancer
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
