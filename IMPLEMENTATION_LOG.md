@@ -282,3 +282,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: Azure OpenAI (S0), Storage Account, Blob Containers (batch-input/output), Log Analytics
 - **Notes**: 50% cheaper than online inference for async workloads
 
+
+## Pattern #144 — Azure Event Hubs Capture to ADLS Gen2
+- **Path**: data/event-hubs-capture/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Event Hubs Namespace (Standard), Event Hub (Capture), ADLS Gen2, Log Analytics
+- **Notes**: Avro format capture, configurable interval/size, HNS enabled for Gen2
+

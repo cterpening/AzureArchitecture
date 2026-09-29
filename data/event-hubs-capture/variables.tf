@@ -1,0 +1,41 @@
+variable "location" {
+  type    = string
+  default = "eastus2"
+}
+
+variable "environment" {
+  type    = string
+  default = "dev"
+}
+
+variable "workload" {
+  type    = string
+  default = "ehcapture"
+}
+
+variable "owner" {
+  type    = string
+  default = "data-team"
+}
+
+variable "cost_center" {
+  type    = string
+  default = "CC-000"
+}
+
+variable "data_classification" {
+  type    = string
+  default = "Internal"
+}
+
+variable "capture_interval_seconds" {
+  description = "Capture interval in seconds (60-900)."
+  type        = number
+  default     = 300
+}
+
+variable "capture_size_limit_bytes" {
+  description = "Capture size limit in bytes (10485760-524288000)."
+  type        = number
+  default     = 314572800
+}

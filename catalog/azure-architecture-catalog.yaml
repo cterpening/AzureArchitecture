@@ -3559,4 +3559,22 @@ entries:
     - terraform
     - bicep
     - caf
+- id: data-event-hubs-capture
+  title: Azure Event Hubs Capture to ADLS Gen2
+  category: data
+  status: implemented
+  path: data/event-hubs-capture/
+  source: https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-capture-overview
+  description: >
+    Event Hubs Standard with Capture enabled, archiving events to ADLS Gen2 in Avro format.
+    Configurable interval and size limits.
+  tags:
+    - event-hubs
+    - capture
+    - adls
+    - data-lake
+    - streaming
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
