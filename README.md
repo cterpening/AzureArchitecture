@@ -231,6 +231,7 @@ Catalog entries should use one of these statuses:
 | Azure Lab Services | devops | ? implemented | `devops/lab-services/` | [Azure Lab Services](https://learn.microsoft.com/en-us/azure/lab-services/lab-services-overview) |
 | Azure Migrate | hybrid | ? implemented | `hybrid/azure-migrate/` | [Azure Migrate](https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview) |
 | Azure Advisor + Recommendations | governance | ? implemented | `governance/azure-advisor/` | [Azure Advisor](https://learn.microsoft.com/en-us/azure/advisor/advisor-overview) |
+| Azure Resource Graph | governance | ? implemented | `governance/resource-graph/` | [Azure Resource Graph](https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview) |
 
 ## Per-Solution Documentation Standard
 

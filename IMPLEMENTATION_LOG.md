@@ -485,3 +485,10 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Status**: implemented
 - **Resources**: Log Analytics, Action Group, Activity Log Alert
 - **Notes**: Advisor itself is a built-in service; pattern wires up alert routing
+
+## Pattern #170 - Azure Resource Graph
+- **Path**: governance/resource-graph/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Shared KQL Query (ARM deployment)
+- **Notes**: Microsoft.ResourceGraph/queries via ARM template; BCP081 warning is non-blocking
