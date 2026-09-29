@@ -673,3 +673,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: VNet, Public IP, Route Server (BGP)
+
+## Pattern #199 - Azure Virtual Network Manager
+- **Path**: networking/azure-virtual-network-manager/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Network Manager (subscription scope, Connectivity + SecurityAdmin)
