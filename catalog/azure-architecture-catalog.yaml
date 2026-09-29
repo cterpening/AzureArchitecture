@@ -4201,4 +4201,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-synapse-analytics-workspace
+  name: Azure Synapse Analytics
+  category: data
+  path: data/azure-synapse-analytics/
+  status: implemented
+  description: Unified analytics workspace with ADLS Gen2, SQL pools, and Spark
+  source: https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is
+  tags:
+    - synapse
+    - data-analytics
+    - spark
+    - data-warehouse
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

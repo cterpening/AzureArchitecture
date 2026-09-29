@@ -580,3 +580,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Key Vault Premium (no public access, RBAC, purge protection)
+
+## Pattern #184 - Azure Synapse Analytics
+- **Path**: data/azure-synapse-analytics/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: ADLS Gen2, Synapse Workspace (system identity)

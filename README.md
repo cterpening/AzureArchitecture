@@ -245,6 +245,7 @@ Catalog entries should use one of these statuses:
 | Azure Document Intelligence | ai-ml | ? implemented | `ai-ml/azure-form-recognizer/` | [Document Intelligence](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview) |
 | Azure Video Indexer | ai-ml | ? implemented | `ai-ml/azure-video-indexer/` | [Azure Video Indexer](https://learn.microsoft.com/en-us/azure/azure-video-indexer/video-indexer-overview) |
 | Azure Key Vault Advanced | security | ? implemented | `security/azure-key-vault-advanced/` | [Key Vault security](https://learn.microsoft.com/en-us/azure/key-vault/general/security-features) |
+| Azure Synapse Analytics | data | ? implemented | `data/azure-synapse-analytics/` | [Azure Synapse Analytics](https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is) |
 
 ## Per-Solution Documentation Standard
 
