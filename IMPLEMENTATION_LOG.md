@@ -499,3 +499,10 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Status**: implemented
 - **Resources**: Resource Group (concept pattern only)
 - **Notes**: Blueprints deprecated Nov 2026; pattern documents migration path to Bicep/Terraform
+
+## Pattern #172 - Azure Management Groups
+- **Path**: governance/management-groups/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: 4 Management Groups (Platform, Workloads, Sandbox, Decommissioned)
+- **Notes**: Bicep uses targetScope='tenant'; requires tenant-level permissions

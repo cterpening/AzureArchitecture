@@ -4026,4 +4026,18 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-management-groups
+  name: Azure Management Groups
+  category: governance
+  path: governance/management-groups/
+  status: implemented
+  description: CAF enterprise-scale management group hierarchy for policy and RBAC inheritance
+  source: https://learn.microsoft.com/en-us/azure/governance/management-groups/overview
+  tags:
+    - management-groups
+    - governance
+    - caf
+    - enterprise-scale
+    - terraform
+    - bicep
 # Made with Bob
