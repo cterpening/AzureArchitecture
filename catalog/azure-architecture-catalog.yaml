@@ -3816,4 +3816,22 @@ entries:
     - terraform
     - bicep
     - caf
+- id: security-managed-identity-federation
+  title: Azure Managed Identity Federation (Workload Identity)
+  category: security
+  status: implemented
+  path: security/managed-identity-federation/
+  source: https://learn.microsoft.com/en-us/azure/active-directory/workload-identities/workload-identity-federation
+  description: >
+    User-assigned managed identity with OIDC federated identity credential for AKS workload identity.
+    Storage Blob Data Reader RBAC assignment. Passwordless auth pattern.
+  tags:
+    - managed-identity
+    - workload-identity
+    - federation
+    - oidc
+    - security
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
