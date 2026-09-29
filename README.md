@@ -298,6 +298,8 @@ Catalog entries should use one of these statuses:
 | Azure Arc-enabled Data Services | hybrid | ✅ implemented | `hybrid/arc-data-services/` | [Arc Data Services](https://learn.microsoft.com/en-us/azure/azure-arc/data/overview) |
 | Microsoft Entra External ID (B2C) | security | ✅ implemented | `security/entra-external-id/` | [Entra External ID](https://learn.microsoft.com/en-us/azure/active-directory-b2c/overview) |
 | Azure AI Foundry | ai-ml | ✅ implemented | `ai-ml/azure-ai-foundry/` | [AI Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/what-is-ai-studio) |
+| Azure Container Storage | storage | ✅ implemented | `storage/azure-container-storage/` | [Container Storage](https://learn.microsoft.com/en-us/azure/storage/container-storage/container-storage-introduction) |
+
 
 
 
