@@ -354,3 +354,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: Function App (FC1, Linux), App Insights (workspace-based), Storage Account, Log Analytics
 - **Notes**: Next-gen serverless plan with VNet integration support
 
+
+## Pattern #153 — Azure SQL Ledger
+- **Path**: database/sql-ledger/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: SQL Server, SQL Database (GP_Gen5_2, ledger_enabled), GRS Storage, Log Analytics (90d)
+- **Notes**: Database-level ledger, TLS 1.2, system identity
+
