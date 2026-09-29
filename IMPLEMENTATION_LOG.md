@@ -259,7 +259,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Categories Covered**: integration (4), web (3), compute (4), networking (2), data (2), ai-ml (3), devops (1), industry (4), hybrid (1), security (1)
 - **Categories Pending**: none
 
-## Pattern #141 — Azure Container Registry Premium (Geo-Replication)
+## Pattern #141 ï¿½ Azure Container Registry Premium (Geo-Replication)
 - **Path**: devops/acr-premium/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -267,7 +267,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: System-assigned identity, geo-replication to westus2 + northeurope, admin user disabled
 
 
-## Pattern #142 — Azure Static Web Apps (Hybrid Rendering)
+## Pattern #142 ï¿½ Azure Static Web Apps (Hybrid Rendering)
 - **Path**: web/static-web-apps-hybrid/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -275,7 +275,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: Standard SKU enables SSR hybrid rendering, staging environments enabled
 
 
-## Pattern #143 — Azure OpenAI Batch API
+## Pattern #143 ï¿½ Azure OpenAI Batch API
 - **Path**: ai-ml/openai-batch/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -283,7 +283,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: 50% cheaper than online inference for async workloads
 
 
-## Pattern #144 — Azure Event Hubs Capture to ADLS Gen2
+## Pattern #144 ï¿½ Azure Event Hubs Capture to ADLS Gen2
 - **Path**: data/event-hubs-capture/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -291,7 +291,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: Avro format capture, configurable interval/size, HNS enabled for Gen2
 
 
-## Pattern #145 — Azure Service Bus Dead Letter Queue Processing
+## Pattern #145 ï¿½ Azure Service Bus Dead Letter Queue Processing
 - **Path**: integration/service-bus-dlq/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -299,7 +299,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: DLQ on expiration + max delivery count, system identity, no partitioning
 
 
-## Pattern #146 — Azure Monitor Workbooks
+## Pattern #146 ï¿½ Azure Monitor Workbooks
 - **Path**: devops/monitor-workbooks/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -307,7 +307,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: Starter template with time-range parameter, extensible KQL tiles
 
 
-## Pattern #147 — Azure Network Watcher
+## Pattern #147 ï¿½ Azure Network Watcher
 - **Path**: networking/network-watcher/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -315,7 +315,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: Traffic Analytics with 10-min interval, 30-day retention
 
 
-## Pattern #148 — Azure Policy Exemptions
+## Pattern #148 ï¿½ Azure Policy Exemptions
 - **Path**: governance/policy-exemptions/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -323,7 +323,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: Built-in disk encryption audit policy, Bicep uses targetScope=subscription
 
 
-## Pattern #149 — Azure Cost Management + Budgets
+## Pattern #149 ï¿½ Azure Cost Management + Budgets
 - **Path**: governance/cost-management/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -331,7 +331,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: 80% forecasted + 100% actual email alerts, FinOps governance
 
 
-## Pattern #150 — Azure Lighthouse (CSP Delegation)
+## Pattern #150 ï¿½ Azure Lighthouse (CSP Delegation)
 - **Path**: governance/azure-lighthouse/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -339,7 +339,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: Reader + Contributor roles for MSP/CSP, Bicep uses targetScope=subscription
 
 
-## Pattern #151 — Azure App Service Autoscale
+## Pattern #151 ï¿½ Azure App Service Autoscale
 - **Path**: web/app-service-autoscale/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -347,7 +347,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: CPU > 70% scale-out, CPU < 30% scale-in, asymmetric cooldowns
 
 
-## Pattern #152 — Azure Functions Flex Consumption Plan
+## Pattern #152 ï¿½ Azure Functions Flex Consumption Plan
 - **Path**: compute/functions-flex-consumption/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -355,7 +355,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: Next-gen serverless plan with VNet integration support
 
 
-## Pattern #153 — Azure SQL Ledger
+## Pattern #153 ï¿½ Azure SQL Ledger
 - **Path**: database/sql-ledger/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -363,7 +363,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: Database-level ledger, TLS 1.2, system identity
 
 
-## Pattern #154 — Azure Storage Lifecycle Management
+## Pattern #154 ï¿½ Azure Storage Lifecycle Management
 - **Path**: storage/storage-lifecycle-mgmt/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -371,7 +371,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: Cool 30d, Archive 90d, Delete 365d; logs/ prefix 180d delete
 
 
-## Pattern #155 — Azure Service Fabric Managed Cluster
+## Pattern #155 ï¿½ Azure Service Fabric Managed Cluster
 - **Path**: compute/service-fabric-managed/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -379,7 +379,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: Windows Server 2022, 128GB data disk, LB port 443, Note: SF Mesh is deprecated
 
 
-## Pattern #156 — Azure Orbital Ground Station
+## Pattern #156 ï¿½ Azure Orbital Ground Station
 - **Path**: industry/azure-orbital/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -387,7 +387,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: Requires Orbital enabled in subscription + spacecraft approval
 
 
-## Pattern #157 — Azure IoT Hub Device Provisioning Service
+## Pattern #157 ï¿½ Azure IoT Hub Device Provisioning Service
 - **Path**: industry/iot-hub-dps/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -395,7 +395,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: Zero-touch provisioning, X.509/TPM attestation support
 
 
-## Pattern #158 — Azure Defender for IoT
+## Pattern #158 ï¿½ Azure Defender for IoT
 - **Path**: security/defender-for-iot/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -403,7 +403,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: Raw events export, anomaly detection, Sentinel-ready
 
 
-## Pattern #159 — Azure Managed Identity Federation (Workload Identity)
+## Pattern #159 ï¿½ Azure Managed Identity Federation (Workload Identity)
 - **Path**: security/managed-identity-federation/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -411,7 +411,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: Passwordless auth for AKS workloads, no stored secrets
 
 
-## Pattern #160 — Azure Firewall Premium
+## Pattern #160 ï¿½ Azure Firewall Premium
 - **Path**: networking/firewall-premium/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -419,7 +419,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: Management subnet for forced-tunnel, 4 log categories
 
 
-## Pattern #161 — Azure Private Link Service
+## Pattern #161 ï¿½ Azure Private Link Service
 - **Path**: networking/private-link-service/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -427,7 +427,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: Service alias for consumer connections, auto-approval/visibility configurable
 
 
-## Pattern #162 — Azure Application Gateway Ingress Controller (AGIC) on AKS
+## Pattern #162 ï¿½ Azure Application Gateway Ingress Controller (AGIC) on AKS
 - **Path**: networking/agic-aks/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -435,7 +435,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: OWASP 3.2 Detection mode, system identity, Azure CNI required
 
 
-## Pattern #163 — Azure Image Builder
+## Pattern #163 ï¿½ Azure Image Builder
 - **Path**: devops/image-builder/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -443,7 +443,7 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Notes**: azurerm_image_builder_template not in 3.x, uses ARM deployment
 
 
-## Pattern #164 — Azure Dev Box
+## Pattern #164 ï¿½ Azure Dev Box
 - **Path**: devops/azure-dev-box/
 - **Date**: 2026-09-29
 - **Status**: implemented
@@ -685,3 +685,9 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: VNet, DNS Resolver, Inbound Endpoint
+
+## Pattern #201 - Azure Firewall Manager
+- **Path**: networking/azure-firewall-manager/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Firewall Policy (Premium), Log Analytics Workspace
