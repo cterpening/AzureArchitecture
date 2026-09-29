@@ -727,3 +727,39 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: PostgreSQL Flexible Server, Log Analytics Workspace
+
+## Pattern #208 - Azure File Sync
+- **Path**: storage/azure-file-sync/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Storage Sync Service, Sync Group, Cloud Endpoint, Storage Account
+
+## Pattern #209 - Azure Storage Account Secure
+- **Path**: storage/azure-storage-account-secure/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Storage Account (GRS), Log Analytics Workspace
+
+## Pattern #210 - Azure Backup for Blobs
+- **Path**: storage/azure-backup-blobs/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Backup Vault, Backup Policy, Storage Account
+
+## Pattern #211 - Azure Static Web Apps + API
+- **Path**: web/azure-static-web-apps-api/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Static Web App, Application Insights
+
+## Pattern #212 - Azure App Service Environment
+- **Path**: web/azure-app-service-environment/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: ASEv3, Service Plan, VNet
+
+## Pattern #213 - Azure Front Door CDN
+- **Path**: web/azure-front-door-cdn/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Front Door Profile, Endpoint, Origin Group, Origin, Route

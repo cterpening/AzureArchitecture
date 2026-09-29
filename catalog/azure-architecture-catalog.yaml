@@ -4552,4 +4552,46 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-file-sync
+  pattern: 208
+  name: Azure File Sync
+  category: storage
+  path: storage/azure-file-sync
+  description: Azure File Sync for cloud tiering and multi-site file synchronization.
+  tags: [file-sync, storage, hybrid, terraform, bicep, caf]
+- id: azure-storage-account-secure
+  pattern: 209
+  name: Azure Storage Account Secure
+  category: storage
+  path: storage/azure-storage-account-secure
+  description: Hardened Azure Storage Account with GRS, private networking, versioning, and access key disabled.
+  tags: [storage, security, hardened, terraform, bicep, caf]
+- id: azure-backup-blobs
+  pattern: 210
+  name: Azure Backup for Blobs
+  category: storage
+  path: storage/azure-backup-blobs
+  description: Azure Backup Vault with operational backup policy for Azure Blob Storage.
+  tags: [backup, blobs, storage, data-protection, terraform, bicep, caf]
+- id: azure-static-web-apps-api
+  pattern: 211
+  name: Azure Static Web Apps + API
+  category: web
+  path: web/azure-static-web-apps-api
+  description: Azure Static Web Apps Standard with Application Insights for JAMstack apps with API.
+  tags: [static-web-apps, jamstack, serverless, web, terraform, bicep, caf]
+- id: azure-app-service-environment
+  pattern: 212
+  name: Azure App Service Environment
+  category: web
+  path: web/azure-app-service-environment
+  description: ASEv3 ILB for high-isolation web hosting in a dedicated VNet.
+  tags: [ase, app-service-environment, isolation, web, terraform, bicep, caf]
+- id: azure-front-door-cdn
+  pattern: 213
+  name: Azure Front Door CDN
+  category: web
+  path: web/azure-front-door-cdn
+  description: Azure Front Door Standard with CDN, origin group, and HTTPS-only routing.
+  tags: [front-door, cdn, waf, web, terraform, bicep, caf]
 # Made with Bob

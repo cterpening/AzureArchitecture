@@ -269,6 +269,12 @@ Catalog entries should use one of these statuses:
 | Azure SQL Managed Instance Auto-failover | database | ✅ implemented | `database/azure-sql-managed-instance-auto/` | [Azure SQL MI](https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview) |
 | Azure CosmosDB Cassandra API | database | ✅ implemented | `database/azure-cosmosdb-cassandra/` | [Cosmos DB Cassandra](https://learn.microsoft.com/en-us/azure/cosmos-db/cassandra/introduction) |
 | Azure PostgreSQL Geo-Redundant | database | ✅ implemented | `database/azure-postgresql-geo-redundant/` | [PostgreSQL Flexible Server](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/overview) |
+| Azure File Sync | storage | ✅ implemented | `storage/azure-file-sync/` | [Azure File Sync](https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-introduction) |
+| Azure Storage Account Secure | storage | ✅ implemented | `storage/azure-storage-account-secure/` | [Storage security guide](https://learn.microsoft.com/en-us/azure/storage/blobs/security-recommendations) |
+| Azure Backup for Blobs | storage | ✅ implemented | `storage/azure-backup-blobs/` | [Azure Backup for Blobs](https://learn.microsoft.com/en-us/azure/backup/blob-backup-overview) |
+| Azure Static Web Apps + API | web | ✅ implemented | `web/azure-static-web-apps-api/` | [Azure Static Web Apps](https://learn.microsoft.com/en-us/azure/static-web-apps/overview) |
+| Azure App Service Environment | web | ✅ implemented | `web/azure-app-service-environment/` | [ASEv3 overview](https://learn.microsoft.com/en-us/azure/app-service/environment/intro) |
+| Azure Front Door CDN | web | ✅ implemented | `web/azure-front-door-cdn/` | [Azure Front Door](https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview) |
 
 ## Per-Solution Documentation Standard
 
