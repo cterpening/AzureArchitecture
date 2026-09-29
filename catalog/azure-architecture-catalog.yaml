@@ -4171,4 +4171,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-video-indexer
+  name: Azure Video Indexer
+  category: ai-ml
+  path: ai-ml/azure-video-indexer/
+  status: implemented
+  description: AI-powered video analysis for transcription, faces, topics, and sentiment
+  source: https://learn.microsoft.com/en-us/azure/azure-video-indexer/video-indexer-overview
+  tags:
+    - video-indexer
+    - ai-ml
+    - media
+    - cognitive-services
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
