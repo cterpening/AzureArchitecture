@@ -261,6 +261,7 @@ Catalog entries should use one of these statuses:
 | Azure HPC Cache | compute | ? implemented | `compute/azure-hpc-cache/` | [Azure HPC Cache](https://learn.microsoft.com/en-us/azure/hpc-cache/hpc-cache-overview) |
 | Azure Route Server | networking | ? implemented | `networking/azure-route-server/` | [Azure Route Server](https://learn.microsoft.com/en-us/azure/route-server/overview) |
 | Azure Virtual Network Manager | networking | ? implemented | `networking/azure-virtual-network-manager/` | [Azure VNet Manager](https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview) |
+| Azure Private DNS Resolver | networking | ? implemented | `networking/azure-private-dns-resolver/` | [Azure Private DNS Resolver](https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview) |
 
 ## Per-Solution Documentation Standard
 
