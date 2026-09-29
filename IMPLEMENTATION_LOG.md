@@ -628,3 +628,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: APIM Developer SKU (system identity)
+
+## Pattern #192 - Azure Event Grid
+- **Path**: integration/azure-event-grid/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Event Grid Topic, Storage Account, Queue Subscription
