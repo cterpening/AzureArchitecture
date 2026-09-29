@@ -76,6 +76,53 @@ variable "storage_replication" {
   }
 }
 
+variable "enable_private_endpoints" {
+  description = <<-EOT
+    Disable public network access and use managed private endpoints for Synapse.
+    Why: Synapse workspaces process sensitive data; managed VNet + private endpoints
+    prevents data exfiltration and satisfies compliance requirements.
+    Trade-off: requires managed_virtual_network_enabled (already on); Synapse
+    managed private endpoints require approval workflow.
+  EOT
+  type        = bool
+  default     = false
+}
+
+variable "enable_budget_alert" {
+  description = <<-EOT
+    Create an Azure Monitor budget alert for this resource group.
+    Why: Synapse dedicated SQL pools (~$1.20/DWU/hour) and Spark pools can
+    generate significant costs; early warning prevents bill shock.
+    Trade-off: requires budget_contact_email to be set.
+  EOT
+  type        = bool
+  default     = false
+}
+
+variable "budget_amount" {
+  description = "Monthly budget in USD (used when enable_budget_alert = true)"
+  type        = number
+  default     = 1000
+}
+
+variable "budget_contact_email" {
+  description = "Email address for budget alert notifications"
+  type        = string
+  default     = ""
+}
+
+variable "enable_data_exfiltration_protection" {
+  description = <<-EOT
+    Enable Synapse data exfiltration protection.
+    Why: prevents data from being sent to unauthorized external storage accounts
+    or services — required for regulated data workloads.
+    Trade-off: once enabled, cannot be disabled; restricts outbound connectivity
+    to approved endpoints only.
+  EOT
+  type        = bool
+  default     = false
+}
+
 variable "enable_dedicated_sql_pool" {
   description = "Deploy a dedicated SQL pool (significant cost)"
   type        = bool
