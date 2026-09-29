@@ -3611,4 +3611,21 @@ entries:
     - terraform
     - bicep
     - caf
+- id: networking-network-watcher
+  title: Azure Network Watcher
+  category: networking
+  status: implemented
+  path: networking/network-watcher/
+  source: https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  description: >
+    Network Watcher with NSG Flow Logs v2 and Traffic Analytics. 30-day retention on storage,
+    10-minute Traffic Analytics interval to Log Analytics.
+  tags:
+    - network-watcher
+    - nsg-flow-logs
+    - traffic-analytics
+    - networking
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

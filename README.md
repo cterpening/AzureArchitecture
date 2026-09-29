@@ -208,6 +208,7 @@ Catalog entries should use one of these statuses:
 | Azure Event Hubs Capture to ADLS Gen2 | data | ✅ implemented | `data/event-hubs-capture/` | [Event Hubs Capture overview](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-capture-overview) |
 | Azure Service Bus Dead Letter Queue Processing | integration | ✅ implemented | `integration/service-bus-dlq/` | [Service Bus DLQ](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues) |
 | Azure Monitor Workbooks | devops | ✅ implemented | `devops/monitor-workbooks/` | [Monitor Workbooks overview](https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/workbooks-overview) |
+| Azure Network Watcher | networking | ✅ implemented | `networking/network-watcher/` | [Network Watcher overview](https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview) |
 
 ## Per-Solution Documentation Standard
 

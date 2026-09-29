@@ -306,3 +306,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: Log Analytics Workspace, Application Insights Workbook (shared)
 - **Notes**: Starter template with time-range parameter, extensible KQL tiles
 
+
+## Pattern #147 — Azure Network Watcher
+- **Path**: networking/network-watcher/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Network Watcher, NSG Flow Log v2, NSG, VNet, Storage Account, Log Analytics
+- **Notes**: Traffic Analytics with 10-min interval, 30-day retention
+
