@@ -931,3 +931,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: 2× Resource Groups, Recovery Services Vault, Replication Policy, 2× Fabrics, 2× Protection Containers, Container Mapping
+
+## Pattern #242 - Multi-region Active-Active
+- **Path**: reliability/multi-region-active-active/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: 2× Resource Groups, 2× App Service Plans, 2× Linux Web Apps, Front Door Profile/Endpoint/OriginGroup/Origins/Route
