@@ -634,3 +634,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Event Grid Topic, Storage Account, Queue Subscription
+
+## Pattern #193 - Azure Batch
+- **Path**: compute/azure-batch/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Batch Account (system identity), Storage Account
