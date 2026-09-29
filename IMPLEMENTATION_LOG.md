@@ -541,3 +541,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Status**: implemented
 - **Resources**: VNet, GatewaySubnet, Public IP, VPN Gateway
 - **Notes**: Standard SKU required for static allocation
+
+## Pattern #178 - Azure Load Balancer Internal
+- **Path**: networking/load-balancer-internal/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: VNet, Internal Standard LB, Backend Pool, Health Probe, LB Rule

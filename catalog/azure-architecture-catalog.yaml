@@ -4112,4 +4112,18 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-load-balancer-internal
+  name: Azure Load Balancer Internal
+  category: networking
+  path: networking/load-balancer-internal/
+  status: implemented
+  description: Internal Standard Load Balancer for private backend tier traffic distribution
+  source: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-internal-overview
+  tags:
+    - load-balancer
+    - networking
+    - internal
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

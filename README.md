@@ -239,6 +239,7 @@ Catalog entries should use one of these statuses:
 | Azure Site Recovery | disaster-recovery | ? implemented | `disaster-recovery/site-recovery/` | [Azure Site Recovery](https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview) |
 | Azure Backup Vault | disaster-recovery | ? implemented | `disaster-recovery/backup-vault/` | [Azure Backup Vault](https://learn.microsoft.com/en-us/azure/backup/backup-vault-overview) |
 | Azure VPN Gateway | networking | ? implemented | `networking/vpn-gateway/` | [Azure VPN Gateway](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways) |
+| Azure Load Balancer Internal | networking | ? implemented | `networking/load-balancer-internal/` | [Azure Load Balancer](https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview) |
 
 ## Per-Solution Documentation Standard
 
