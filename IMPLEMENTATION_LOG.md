@@ -654,3 +654,10 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Status**: implemented
 - **Resources**: Storage Account, VNet (2 subnets)
 - **Notes**: CycleCloud server VM deployed post-deploy from Marketplace
+
+## Pattern #196 - Azure VMSS Autoscale
+- **Path**: compute/azure-vmss-autoscale/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: VNet, VMSS, Monitor Autoscale
+- **Notes**: SSH key validation strict; use password auth for validate-only patterns
