@@ -305,6 +305,8 @@ Catalog entries should use one of these statuses:
 | Azure Site Recovery for AVS | disaster-recovery | ✅ implemented | `disaster-recovery/site-recovery-avs/` | [ASR for AVS](https://learn.microsoft.com/en-us/azure/site-recovery/avs-tutorial-prepare-azure) |
 | Multi-region Active-Active | reliability | ✅ implemented | `reliability/multi-region-active-active/` | [Multi-region AA](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/multi-region) |
 | Availability Zones Pattern | reliability | ✅ implemented | `reliability/availability-zones/` | [Availability Zones](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview) |
+| Azure Operator Nexus | industry | ✅ implemented | `industry/azure-operator-nexus/` | [Operator Nexus](https://learn.microsoft.com/en-us/azure/operator-nexus/overview) |
+
 
 
 
