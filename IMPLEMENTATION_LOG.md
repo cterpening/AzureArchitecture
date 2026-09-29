@@ -274,3 +274,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: Static Web App (Standard), Log Analytics Workspace
 - **Notes**: Standard SKU enables SSR hybrid rendering, staging environments enabled
 
+
+## Pattern #143 — Azure OpenAI Batch API
+- **Path**: ai-ml/openai-batch/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Azure OpenAI (S0), Storage Account, Blob Containers (batch-input/output), Log Analytics
+- **Notes**: 50% cheaper than online inference for async workloads
+
