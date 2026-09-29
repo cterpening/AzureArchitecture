@@ -1,0 +1,18 @@
+# Azure Synapse Link for Cosmos DB
+
+Pattern #260 — Deploy Azure Synapse Analytics workspace with a Cosmos DB account (analytical store enabled) for HTAP zero-ETL analytics.
+
+## Resources
+| Resource | Purpose |
+|---|---|
+| `azurerm_resource_group` | Container |
+| `azurerm_storage_account` | ADLS Gen2 for Synapse |
+| `azurerm_storage_data_lake_gen2_filesystem` | Synapse filesystem |
+| `azurerm_synapse_workspace` | Synapse Analytics workspace |
+| `azurerm_cosmosdb_account` | Cosmos DB with analytical store enabled |
+| `azurerm_cosmosdb_sql_database` + container | SQL API database, container with `analytical_storage_ttl = -1` |
+
+## Notes
+- `analytical_storage_enabled = true` on Cosmos DB account enables Synapse Link
+- `analytical_storage_ttl = -1` on container = infinite retention in analytical store
+- Synapse Link eliminates ETL: Cosmos DB transactional data flows to Synapse columnar store automatically
