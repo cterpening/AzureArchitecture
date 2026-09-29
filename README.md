@@ -275,6 +275,12 @@ Catalog entries should use one of these statuses:
 | Azure Static Web Apps + API | web | ✅ implemented | `web/azure-static-web-apps-api/` | [Azure Static Web Apps](https://learn.microsoft.com/en-us/azure/static-web-apps/overview) |
 | Azure App Service Environment | web | ✅ implemented | `web/azure-app-service-environment/` | [ASEv3 overview](https://learn.microsoft.com/en-us/azure/app-service/environment/intro) |
 | Azure Front Door CDN | web | ✅ implemented | `web/azure-front-door-cdn/` | [Azure Front Door](https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview) |
+| Azure Logic Apps Consumption | integration | ✅ implemented | `integration/azure-logic-apps-consumption/` | [Logic Apps Consumption](https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-pricing) |
+| Azure Service Bus Geo-DR | integration | ✅ implemented | `integration/azure-service-bus-geo-dr/` | [Service Bus Geo-DR](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-geo-dr) |
+| Azure Notification Hubs | integration | ✅ implemented | `integration/azure-notification-hubs/` | [Azure Notification Hubs](https://learn.microsoft.com/en-us/azure/notification-hubs/notification-hubs-push-notification-overview) |
+| Azure Applied AI Services | ai-ml | ✅ implemented | `ai-ml/azure-applied-ai-services/` | [Azure Applied AI Services](https://learn.microsoft.com/en-us/azure/applied-ai-services/) |
+| Azure OpenAI Embeddings | ai-ml | ✅ implemented | `ai-ml/azure-openai-embeddings/` | [Azure OpenAI Embeddings](https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/understand-embeddings) |
+| Azure Machine Learning Studio | ai-ml | ✅ implemented | `ai-ml/azure-machine-learning-studio/` | [Azure Machine Learning](https://learn.microsoft.com/en-us/azure/machine-learning/overview-what-is-azure-machine-learning) |
 
 ## Per-Solution Documentation Standard
 

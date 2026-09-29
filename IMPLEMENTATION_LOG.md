@@ -763,3 +763,39 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Front Door Profile, Endpoint, Origin Group, Origin, Route
+
+## Pattern #214 - Azure Logic Apps Consumption
+- **Path**: integration/azure-logic-apps-consumption/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Logic App Workflow, Log Analytics Workspace
+
+## Pattern #215 - Azure Service Bus Geo-DR
+- **Path**: integration/azure-service-bus-geo-dr/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Service Bus Namespaces (primary+secondary), Geo-DR Config
+
+## Pattern #216 - Azure Notification Hubs
+- **Path**: integration/azure-notification-hubs/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Notification Hub Namespace, Notification Hub
+
+## Pattern #217 - Azure Applied AI Services
+- **Path**: ai-ml/azure-applied-ai-services/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Language Service, Computer Vision
+
+## Pattern #218 - Azure OpenAI Embeddings
+- **Path**: ai-ml/azure-openai-embeddings/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: OpenAI Account, text-embedding-ada-002 Deployment, Storage Account
+
+## Pattern #219 - Azure Machine Learning Studio
+- **Path**: ai-ml/azure-machine-learning-studio/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: AML Workspace, Storage Account, Key Vault, App Insights
