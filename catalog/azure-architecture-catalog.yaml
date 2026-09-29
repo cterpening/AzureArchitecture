@@ -4395,4 +4395,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-hpc-cache
+  name: Azure HPC Cache
+  category: compute
+  path: compute/azure-hpc-cache/
+  status: implemented
+  description: High-throughput NFS caching for HPC workloads with sub-millisecond latency
+  source: https://learn.microsoft.com/en-us/azure/hpc-cache/hpc-cache-overview
+  tags:
+    - hpc-cache
+    - hpc
+    - nfs
+    - caching
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

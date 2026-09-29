@@ -661,3 +661,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Status**: implemented
 - **Resources**: VNet, VMSS, Monitor Autoscale
 - **Notes**: SSH key validation strict; use password auth for validate-only patterns
+
+## Pattern #197 - Azure HPC Cache
+- **Path**: compute/azure-hpc-cache/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: VNet, HPC Cache (Standard_2G, 3TB)
