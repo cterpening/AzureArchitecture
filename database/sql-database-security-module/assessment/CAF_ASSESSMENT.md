@@ -484,3 +484,14 @@ WHERE database_id = DB_ID();
 2. Firewall rule "Allow Azure Services" = open to all Azure customers
 3. No private endpoints = data transits public internet
 4. No diagnostics = troubleshooting blind
+
+
+---
+
+## Revision History
+
+| Rev | Date | Author | Score | Changes |
+|---|---|---|---|---|
+| A | 2026-05-08 | IBM Bob | ~65% | Migrated from CAF_ASSESSMENTS/SQL_DATABASE_ASSESSMENT (May 2026). Original Phase 5 audit. |
+
+_Add a new row each time the assessment is updated. Do not edit previous rows._

@@ -102,3 +102,14 @@
 | Medium | No autoscaler | Add autoscaler with change-control guidance in README |
 | Medium | RTO/RPO not documented | Add DR section to ARCHITECTURE.md with RPO/RTO targets |
 | Low | Cost documentation | Add cost estimate section to README for PCI SKU requirements |
+
+
+---
+
+## Revision History
+
+| Rev | Date | Author | Score | Changes |
+|---|---|---|---|---|
+| A | 2026-09-29 | IBM Bob | ~75% | Initial assessment. No IaC changes — gaps documented in remediation plan. |
+
+_Add a new row each time the assessment is updated. Do not edit previous rows._

@@ -104,3 +104,14 @@
 | High | No budget alert | Add `azurerm_consumption_budget_resource_group` |
 | Medium | No monitor alerts | Add metric alerts for search latency and OpenAI throttling |
 | Low | No AZ config | Document zone-redundant AI Search configuration (requires Standard2+) |
+
+
+---
+
+## Revision History
+
+| Rev | Date | Author | Score | Changes |
+|---|---|---|---|---|
+| A | 2026-09-29 | IBM Bob | ~64% | Initial assessment. No IaC changes — gaps documented in remediation plan. |
+
+_Add a new row each time the assessment is updated. Do not edit previous rows._

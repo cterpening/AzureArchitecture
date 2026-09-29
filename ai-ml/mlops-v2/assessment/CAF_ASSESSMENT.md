@@ -101,3 +101,14 @@
 | Medium | No spot compute docs | Add low-priority compute cluster example in README |
 | Medium | No geo-redundant storage | Add `account_replication_type = "GRS"` option for artifact storage |
 | Low | No inference autoscale | Document AML online endpoint autoscale configuration |
+
+
+---
+
+## Revision History
+
+| Rev | Date | Author | Score | Changes |
+|---|---|---|---|---|
+| A | 2026-09-29 | IBM Bob | ~69% | Initial assessment. No IaC changes — gaps documented in remediation plan. |
+
+_Add a new row each time the assessment is updated. Do not edit previous rows._

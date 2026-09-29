@@ -103,3 +103,14 @@
 | Medium | No AZ configuration | Add `zones = ["1","2","3"]` to Firewall and Application Gateway |
 | Medium | No threat intel alert | Add Log Analytics alert query for Firewall threat intelligence hits |
 | Low | Rule optimization docs | Add Firewall policy best practices section to ARCHITECTURE.md |
+
+
+---
+
+## Revision History
+
+| Rev | Date | Author | Score | Changes |
+|---|---|---|---|---|
+| A | 2026-09-29 | IBM Bob | ~72% | Initial assessment. No IaC changes — gaps documented in remediation plan. |
+
+_Add a new row each time the assessment is updated. Do not edit previous rows._
