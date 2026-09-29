@@ -513,3 +513,10 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Status**: implemented
 - **Resources**: Log Analytics, Arc cluster (ARM; agent required on-prem)
 - **Notes**: azurerm_arc_kubernetes_cluster requires non-empty certificate; ARM template + Bicep used
+
+## Pattern #174 - Azure Arc-enabled SQL Server
+- **Path**: hybrid/arc-sql-server/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Log Analytics, ARM placeholder
+- **Notes**: Arc SQL registration requires on-premises agent

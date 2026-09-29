@@ -4055,4 +4055,18 @@ entries:
     - terraform
     - bicep
     - caf
+- id: arc-sql-server
+  name: Azure Arc-enabled SQL Server
+  category: hybrid
+  path: hybrid/arc-sql-server/
+  status: implemented
+  description: Extend Azure SQL management to on-premises SQL Server instances via Arc
+  source: https://learn.microsoft.com/en-us/sql/sql-server/azure-arc/overview
+  tags:
+    - azure-arc
+    - sql-server
+    - hybrid
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
