@@ -221,6 +221,7 @@ Catalog entries should use one of these statuses:
 | Azure IoT Hub Device Provisioning Service | industry | ✅ implemented | `industry/iot-hub-dps/` | [IoT Hub DPS overview](https://learn.microsoft.com/en-us/azure/iot-dps/about-iot-dps) |
 | Azure Defender for IoT | security | ✅ implemented | `security/defender-for-iot/` | [Defender for IoT overview](https://learn.microsoft.com/en-us/azure/defender-for-iot/organizations/overview) |
 | Azure Managed Identity Federation (Workload Identity) | security | ✅ implemented | `security/managed-identity-federation/` | [Workload identity federation](https://learn.microsoft.com/en-us/azure/active-directory/workload-identities/workload-identity-federation) |
+| Azure Firewall Premium | networking | ✅ implemented | `networking/firewall-premium/` | [Azure Firewall Premium](https://learn.microsoft.com/en-us/azure/firewall/premium-features) |
 
 ## Per-Solution Documentation Standard
 

@@ -410,3 +410,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: User-Assigned Identity, Federated Identity Credential (AKS OIDC), Role Assignment
 - **Notes**: Passwordless auth for AKS workloads, no stored secrets
 
+
+## Pattern #160 — Azure Firewall Premium
+- **Path**: networking/firewall-premium/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Firewall Premium, Premium Policy (IDPS Alert), VNet, 2x PIPs, 2x Subnets, Log Analytics (90d)
+- **Notes**: Management subnet for forced-tunnel, 4 log categories
+
