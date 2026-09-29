@@ -829,3 +829,39 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Tag Inheritance Policy Definition
+
+## Pattern #225 - Azure Managed Grafana
+- **Path**: devops/azure-managed-grafana/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Managed Grafana, Azure Monitor Workspace
+
+## Pattern #226 - Azure Data Explorer
+- **Path**: data/azure-data-explorer/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Kusto Cluster, Kusto Database
+
+## Pattern #227 - Azure Digital Twins
+- **Path**: compute/azure-digital-twins/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Digital Twins Instance, Event Hub Namespace, Event Hub
+
+## Pattern #228 - Azure Spring Apps
+- **Path**: compute/azure-spring-apps/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Spring Cloud Service, Spring Cloud App
+
+## Pattern #229 - Azure Container Apps Jobs
+- **Path**: compute/azure-container-apps-jobs/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Container App Environment, Container App Job, Log Analytics Workspace
+
+## Pattern #230 - Azure Kubernetes Fleet Manager
+- **Path**: compute/azure-kubernetes-fleet/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Kubernetes Fleet Manager, Log Analytics Workspace

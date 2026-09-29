@@ -286,6 +286,12 @@ Catalog entries should use one of these statuses:
 | Azure Load Testing | devops | ✅ implemented | `devops/azure-load-testing-new/` | [Azure Load Testing](https://learn.microsoft.com/en-us/azure/load-testing/overview-what-is-azure-load-testing) |
 | Azure Policy Initiatives | governance | ✅ implemented | `governance/azure-policy-initiatives/` | [Azure Policy Initiatives](https://learn.microsoft.com/en-us/azure/governance/policy/concepts/initiative-definition-structure) |
 | Azure Tags Governance | governance | ✅ implemented | `governance/azure-tags-governance/` | [Azure Tagging strategy](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/resource-tagging) |
+| Azure Managed Grafana | devops | ✅ implemented | `devops/azure-managed-grafana/` | [Azure Managed Grafana](https://learn.microsoft.com/en-us/azure/managed-grafana/overview) |
+| Azure Data Explorer | data | ✅ implemented | `data/azure-data-explorer/` | [Azure Data Explorer](https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview) |
+| Azure Digital Twins | compute | ✅ implemented | `compute/azure-digital-twins/` | [Azure Digital Twins](https://learn.microsoft.com/en-us/azure/digital-twins/overview) |
+| Azure Spring Apps | compute | ✅ implemented | `compute/azure-spring-apps/` | [Azure Spring Apps](https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/overview) |
+| Azure Container Apps Jobs | compute | ✅ implemented | `compute/azure-container-apps-jobs/` | [Container Apps Jobs](https://learn.microsoft.com/en-us/azure/container-apps/jobs) |
+| Azure Kubernetes Fleet Manager | compute | ✅ implemented | `compute/azure-kubernetes-fleet/` | [AKS Fleet Manager](https://learn.microsoft.com/en-us/azure/kubernetes-fleet/overview) |
 
 ## Per-Solution Documentation Standard
 
