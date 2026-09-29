@@ -949,3 +949,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Resource Group, Network Fabric Controller (ARM template), Nexus Cluster (ARM template)
+
+## Pattern #245 - Azure CycleCloud + Slurm
+- **Path**: hpc/cyclecloud-slurm/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, VNet, HPC Subnet, Premium FileStorage, Slurm Share, CycleCloud Scheduler VM

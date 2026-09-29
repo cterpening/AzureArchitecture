@@ -306,6 +306,8 @@ Catalog entries should use one of these statuses:
 | Multi-region Active-Active | reliability | ✅ implemented | `reliability/multi-region-active-active/` | [Multi-region AA](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/multi-region) |
 | Availability Zones Pattern | reliability | ✅ implemented | `reliability/availability-zones/` | [Availability Zones](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview) |
 | Azure Operator Nexus | industry | ✅ implemented | `industry/azure-operator-nexus/` | [Operator Nexus](https://learn.microsoft.com/en-us/azure/operator-nexus/overview) |
+| Azure CycleCloud + Slurm | hpc | ✅ implemented | `hpc/cyclecloud-slurm/` | [CycleCloud](https://learn.microsoft.com/en-us/azure/cyclecloud/overview) |
+
 
 
 

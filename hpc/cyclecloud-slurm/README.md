@@ -1,0 +1,41 @@
+# Azure CycleCloud + Slurm
+
+Pattern #245 — Deploy HPC infrastructure: a CycleCloud scheduler VM, Premium FileStorage share for Slurm workload exchange, and isolated HPC subnet.
+
+## Resources
+
+| Resource | Purpose |
+|---|---|
+| `azurerm_resource_group` | Container for all resources |
+| `azurerm_virtual_network` | Isolated HPC VNet (10.0.0.0/16) |
+| `azurerm_subnet` | HPC dedicated subnet |
+| `azurerm_storage_account` | Premium FileStorage for shared Slurm data |
+| `azurerm_storage_share` | `slurm-shared` file share (100 GiB) |
+| `azurerm_linux_virtual_machine` | CycleCloud scheduler VM (D4s_v3) |
+
+## Usage
+
+```bash
+terraform init -backend=false
+terraform validate
+terraform plan
+```
+
+## CAF Tags
+
+| Tag | Default |
+|---|---|
+| Environment | dev |
+| Workload | cyclecloud-slurm |
+| ManagedBy | Terraform |
+| Owner | platform-team |
+| CostCenter | CC-001 |
+| DataClassification | Internal |
+
+## Notes
+
+- CycleCloud software installed post-deployment via cloud-init or marketplace image
+- Slurm job scheduler configured through CycleCloud templates (not shown)
+- Compute nodes are auto-provisioned by CycleCloud on job submission
+- H-series (HBv3) or N-series VMs recommended for actual HPC jobs
+- Proximity placement groups improve MPI latency between compute nodes

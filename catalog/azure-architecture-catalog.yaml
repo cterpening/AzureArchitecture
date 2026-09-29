@@ -4811,4 +4811,11 @@ entries:
   path: industry/azure-operator-nexus
   description: Telco-grade on-premises bare-metal cluster with Network Fabric Controller for 5G and RAN workloads.
   tags: [operator-nexus, telco, 5g, network-cloud, industry, terraform, bicep, caf]
+- id: cyclecloud-slurm
+  pattern: 245
+  name: Azure CycleCloud + Slurm
+  category: hpc
+  path: hpc/cyclecloud-slurm
+  description: CycleCloud scheduler VM with Premium FileStorage and Slurm-ready HPC VNet for autoscaling HPC clusters.
+  tags: [cyclecloud, slurm, hpc, mpi, compute, terraform, bicep, caf]
 # Made with Bob
