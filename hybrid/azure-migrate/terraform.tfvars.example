@@ -1,0 +1,5 @@
+location     = "eastus2"
+environment  = "dev"
+workload     = "migrate"
+owner        = "migration-team@example.com"
+cost_center  = "CC-MIG-001"
