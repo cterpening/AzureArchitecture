@@ -4594,4 +4594,46 @@ entries:
   path: web/azure-front-door-cdn
   description: Azure Front Door Standard with CDN, origin group, and HTTPS-only routing.
   tags: [front-door, cdn, waf, web, terraform, bicep, caf]
+- id: azure-logic-apps-consumption
+  pattern: 214
+  name: Azure Logic Apps Consumption
+  category: integration
+  path: integration/azure-logic-apps-consumption
+  description: Serverless Logic Apps Consumption workflow with system-assigned identity.
+  tags: [logic-apps, consumption, workflow, integration, terraform, bicep, caf]
+- id: azure-service-bus-geo-dr
+  pattern: 215
+  name: Azure Service Bus Geo-DR
+  category: integration
+  path: integration/azure-service-bus-geo-dr
+  description: Service Bus Premium with Geo-DR pairing across East US 2 and West US 2.
+  tags: [service-bus, geo-dr, integration, terraform, bicep, caf]
+- id: azure-notification-hubs
+  pattern: 216
+  name: Azure Notification Hubs
+  category: integration
+  path: integration/azure-notification-hubs
+  description: Multi-platform push notification infrastructure (iOS, Android, Windows).
+  tags: [notification-hubs, push, mobile, integration, terraform, bicep, caf]
+- id: azure-applied-ai-services
+  pattern: 217
+  name: Azure Applied AI Services
+  category: ai-ml
+  path: ai-ml/azure-applied-ai-services
+  description: Language and Computer Vision Applied AI services with system-assigned identity.
+  tags: [language, computer-vision, applied-ai, cognitive-services, ai-ml, terraform, bicep, caf]
+- id: azure-openai-embeddings
+  pattern: 218
+  name: Azure OpenAI Embeddings
+  category: ai-ml
+  path: ai-ml/azure-openai-embeddings
+  description: Azure OpenAI text-embedding-ada-002 for vector search and RAG pipelines.
+  tags: [openai, embeddings, vector-search, rag, ai-ml, terraform, bicep, caf]
+- id: azure-machine-learning-studio
+  pattern: 219
+  name: Azure Machine Learning Studio
+  category: ai-ml
+  path: ai-ml/azure-machine-learning-studio
+  description: AML Workspace with storage, Key Vault, and App Insights for ML workloads.
+  tags: [machine-learning, aml, mlops, ai-ml, terraform, bicep, caf]
 # Made with Bob
