@@ -4762,4 +4762,11 @@ entries:
   path: storage/azure-container-storage
   description: AKS cluster with Azure Container Storage extension for NVMe/SCSI persistent volumes for stateful workloads.
   tags: [container-storage, aks, nvme, persistent-volumes, storage, terraform, bicep, caf]
+- id: azure-elastic-san
+  pattern: 238
+  name: Azure Elastic SAN
+  category: storage
+  path: storage/azure-elastic-san
+  description: Elastic SAN with Premium_LRS SKU, iSCSI volume group, and 256 GiB volume for consolidated block storage.
+  tags: [elastic-san, iscsi, block-storage, storage, terraform, bicep, caf]
 # Made with Bob
