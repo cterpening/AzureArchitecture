@@ -877,3 +877,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Resource Group, VNet, Master Subnet, Worker Subnet, ARO Cluster (OpenShift 4.13)
+
+## Pattern #233 - Azure VMware Solution (AVS)
+- **Path**: hybrid/azure-vmware-solution/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, AVS Private Cloud (AV36 3-node)

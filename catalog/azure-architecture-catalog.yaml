@@ -4727,4 +4727,11 @@ entries:
   path: compute/azure-red-hat-openshift
   description: Managed OpenShift 4.13 cluster with dedicated master/worker subnets, public API, and ingress.
   tags: [aro, openshift, kubernetes, redhat, compute, terraform, bicep, caf]
+- id: azure-vmware-solution
+  pattern: 233
+  name: Azure VMware Solution (AVS)
+  category: hybrid
+  path: hybrid/azure-vmware-solution
+  description: AVS private cloud with AV36 3-node management cluster, /22 network block, and internet-disabled egress.
+  tags: [avs, vmware, vsphere, hybrid, terraform, bicep, caf]
 # Made with Bob

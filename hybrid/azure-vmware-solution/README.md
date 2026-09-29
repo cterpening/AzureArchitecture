@@ -1,72 +1,37 @@
 # Azure VMware Solution (AVS)
 
-## Summary
+Pattern #233 — Deploy an Azure VMware Solution private cloud with 3-node AV36 management cluster, a /22 management network block, and CAF-compliant tagging.
 
-Implements the [Azure VMware Solution](https://learn.microsoft.com/en-us/azure/azure-vmware/introduction) hybrid pattern — a fully managed VMware SDDC (vSphere, vSAN, NSX-T) running as a first-party Azure service. Supports VMware workload lift-and-shift with native Azure integration.
+## Resources
 
-> ⚠️ **Hardware Prerequisites**: AVS requires dedicated AV36 or AV36P bare-metal hosts. Quota approval is required before deployment. Provisioning takes approximately 4 hours. This pattern **validates correctly** but **cannot be applied in a standard sandbox subscription** without quota.
+| Resource | Purpose |
+|---|---|
+| `azurerm_resource_group` | Container for all resources |
+| `azurerm_vmware_private_cloud` | AVS private cloud (AV36, 3-node cluster) |
 
-## Source
-
-- **Browse URL**: <https://learn.microsoft.com/en-us/azure/architecture/browse/>
-- **Article URL**: <https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-vmware-solution-foundation-landing-zone>
-- **Article Title**: Azure VMware Solution foundation and landing zone
-
-## Category
-
-`hybrid`
-
-## Status
-
-✅ implemented
-
-## Architecture Overview
-
-- **AVS Private Cloud** — vSphere cluster, vSAN storage, NSX-T networking, HCX for migration
-- **Management Cluster** — minimum 3 AV36 hosts (dedicated bare-metal)
-- **Network block** — /22 CIDR allocated for AVS management network (non-overlapping with on-premises)
-- **ExpressRoute Authorization** — connects AVS to on-premises and Azure VNet via ExpressRoute circuit
-- **Log Analytics** — AVS monitoring integration
-
-## Prerequisites
-
-1. Request AVS quota: `az vm quota request` or Azure Portal
-2. Register `Microsoft.AVS` resource provider
-3. Select a region with AVS availability: East US, West Europe, Australia East, etc.
-4. Prepare a non-overlapping /22 CIDR block for the management network
-
-## Usage — Terraform
+## Usage
 
 ```bash
-cd hybrid/azure-vmware-solution
-terraform init
-terraform plan \
-  -var="project_name=myavs" \
-  -var="environment=prod" \
-  -var="network_subnet_cidr=192.168.48.0/22"
-terraform apply \
-  -var="project_name=myavs" \
-  -var="environment=prod" \
-  -var="network_subnet_cidr=192.168.48.0/22"
+terraform init -backend=false
+terraform validate
+terraform plan
 ```
 
-## Customization
+## CAF Tags
 
-| Variable | Default | Description |
-|---|---|---|
-| `avs_sku` | `av36` | AV36 or AV36P host SKU |
-| `management_cluster_size` | `3` | Min 3 hosts |
-| `network_subnet_cidr` | `192.168.48.0/22` | Must not overlap on-prem |
+| Tag | Default |
+|---|---|
+| Environment | dev |
+| Workload | avs |
+| ManagedBy | Terraform |
+| Owner | platform-team |
+| CostCenter | CC-001 |
+| DataClassification | Internal |
 
-## Cost Considerations
+## Notes
 
-- AV36 host: ~$8,000–$11,000/month per host
-- Minimum 3-host cluster: ~$24,000–$33,000/month
-- Reserved 1-year pricing provides ~40% discount
-
-## Known Gaps
-
-- VNet Gateway for ExpressRoute connectivity not included
-- HCX (VMware Hybrid Cloud Extension) not configured
-- NSX-T network segments not defined
-- Azure AD integration for vCenter SSO not configured
+- AVS requires quota approval in the target region before deployment
+- Provisioning takes ~4 hours in production
+- The `/22` network block must not overlap with on-premises or Azure VNet ranges
+- `internet_connection_enabled = false` enforces private-only egress by default
+- SKU `av36` = 36-core Intel-based bare-metal hosts

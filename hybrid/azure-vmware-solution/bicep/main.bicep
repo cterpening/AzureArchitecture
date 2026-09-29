@@ -1,78 +1,44 @@
-@description('Project name for resource naming')
-@minLength(2)
-@maxLength(12)
-param projectName string
-
-@description('Deployment environment')
-@allowed(['dev', 'staging', 'prod'])
-param environment string = 'prod'
-
-@description('Azure region (must have AVS quota)')
+@description('Azure region for all resources')
 param location string = resourceGroup().location
 
-@description('Resource suffix')
-param resourceSuffix string = uniqueString(resourceGroup().id)
+@description('Environment tag value')
+param environment string = 'dev'
 
-@description('Log retention in days')
-param logRetentionDays int = 90
-
-@description('AVS host SKU')
-@allowed(['av36', 'av36p', 'av52'])
-param avsSku string = 'av36'
-
-@description('Management cluster host count (min 3)')
-param managementClusterSize int = 3
-
-@description('Non-overlapping /22 CIDR for AVS management network')
-param networkSubnetCidr string = '192.168.48.0/22'
+@description('Workload name')
+param workload string = 'avs'
 
 @description('Owner tag value')
-param owner string = 'Infra-Team'
+param owner string = 'platform-team'
 
 @description('Cost center tag value')
-param costCenter string = 'Infrastructure'
+param costCenter string = 'CC-001'
 
-var commonTags = {
+@description('Data classification tag value')
+param dataClassification string = 'Internal'
+
+var tags = {
   Environment: environment
-  Workload: projectName
+  Workload: workload
   ManagedBy: 'Bicep'
   Owner: owner
   CostCenter: costCenter
-  DataClassification: 'Internal'
+  DataClassification: dataClassification
 }
 
-var logAnalyticsName = 'log-${projectName}-${environment}-${resourceSuffix}'
-var avsPrivateCloudName = 'avs-${projectName}-${environment}-${resourceSuffix}'
+var privateCloudName = 'avs-${workload}-${environment}'
 
-resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
-  name: logAnalyticsName
+resource privateCloud 'Microsoft.AVS/privateClouds@2023-03-01' = {
+  name: privateCloudName
   location: location
-  tags: commonTags
-  properties: {
-    sku: {
-      name: 'PerGB2018'
-    }
-    retentionInDays: logRetentionDays
-  }
-}
-
-// Azure VMware Solution Private Cloud
-// NOTE: Requires quota approval and AV36/AV36P hosts.
-// Deployment is ~4 hours. Not deployable in standard sandbox subscriptions.
-resource avsPrivateCloud 'Microsoft.AVS/privateClouds@2022-05-01' = {
-  name: avsPrivateCloudName
-  location: location
-  tags: commonTags
+  tags: tags
   sku: {
-    name: avsSku
+    name: 'av36'
   }
   properties: {
-    networkBlock: networkSubnetCidr
+    networkBlock: '192.168.48.0/22'
     managementCluster: {
-      clusterSize: managementClusterSize
+      clusterSize: 3
     }
+    internet: 'Disabled'
   }
 }
-
-output avsPrivateCloudId string = avsPrivateCloud.id
-output logAnalyticsWorkspaceId string = logAnalytics.id
