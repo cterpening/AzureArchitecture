@@ -527,3 +527,10 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Status**: implemented
 - **Resources**: 2x Recovery Services Vaults (primary + DR)
 - **Notes**: features block uses empty {}; recovery_services_vaults block not supported in 3.x
+
+## Pattern #176 - Azure Backup Vault
+- **Path**: disaster-recovery/backup-vault/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Backup Vault (GeoRedundant), Blob backup policy
+- **Notes**: retention_duration deprecated in 3.x (use operational_default_retention_duration in 4.x)
