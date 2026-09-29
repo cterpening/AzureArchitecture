@@ -1,15 +1,23 @@
-# Azure Architecture Implementations Catalog
+# Azure Architecture IaC Catalog
 
 > **Built with [IBM Bob](https://www.ibm.com/products/ibm-bob)** — the majority of the implementations, documentation, IaC validation, and tracking in this repository were generated and maintained by IBM Bob, an AI software engineering assistant. Bob scaffolded each pattern, wrote and validated Terraform and Bicep, authored README and ARCHITECTURE docs, and managed all Git commits end-to-end with minimal human intervention.
 
-This repository is organized to track and implement Azure Architecture Center solutions as reusable infrastructure and documentation assets.
+This repository is a collection of Azure infrastructure patterns implemented as Terraform and Bicep. It contains two types of entries:
+
+| Origin | Count | Description |
+|---|---|---|
+| **`azure-architecture-center`** | ~46 | Directly sourced from a published [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/browse/) article. The source link in the catalog points to that specific page. |
+| **`custom`** | ~151 | Authored for this repository as well-structured IaC for a named Azure service or scenario. Not a direct mapping of a specific Architecture Center article, but follows the same conventions and quality bar. |
+
+The [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/browse/) publishes approximately **192 discrete reference architectures**. This repo directly covers ~46 of those. The goal for the `azure-architecture-center` entries is faithful coverage; `custom` entries fill in gaps with additional service and scenario patterns that are useful in practice.
 
 ## Repository Goals
 
-- Maintain a root index of implemented and planned architectures
-- Preserve the original Microsoft Learn source link for every solution
+- Faithfully implement published Azure Architecture Center reference architectures (marked `origin: azure-architecture-center`)
+- Supplement with high-quality custom IaC patterns for services and scenarios not covered by the site (marked `origin: custom`)
+- Preserve the original Microsoft Learn source link for every site-sourced pattern
 - Group solutions into consistent category folders
-- Track implementation status in a machine-readable catalog
+- Track implementation status in a machine-readable catalog (`catalog/azure-architecture-catalog.yaml`)
 - Provide detailed documentation in each solution folder
 
 ## Structure
