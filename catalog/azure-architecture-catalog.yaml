@@ -3577,4 +3577,21 @@ entries:
     - terraform
     - bicep
     - caf
+- id: integration-service-bus-dlq
+  title: Azure Service Bus Dead Letter Queue Processing
+  category: integration
+  status: implemented
+  path: integration/service-bus-dlq/
+  source: https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues
+  description: >
+    Service Bus Standard with orders queue and dlq-processor queue. Configurable max delivery count,
+    TTL, and dead-letter on expiration.
+  tags:
+    - service-bus
+    - dead-letter-queue
+    - dlq
+    - integration
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
