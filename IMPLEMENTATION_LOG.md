@@ -457,3 +457,10 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Status**: implemented
 - **Resources**: Dev Center (system identity), Dev Center Project
 - **Notes**: Self-service cloud environments; environment types and catalogs added post-deploy
+
+## Pattern #166 - Azure Chaos Studio
+- **Path**: devops/chaos-studio/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: VNet, Chaos Experiment (ARM deployment)
+- **Notes**: Chaos experiment resources via ARM template; targets enrolled post-deploy

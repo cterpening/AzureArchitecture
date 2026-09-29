@@ -1,0 +1,5 @@
+location     = "eastus2"
+environment  = "dev"
+workload     = "chaos"
+owner        = "sre-team@example.com"
+cost_center  = "CC-SRE-001"
