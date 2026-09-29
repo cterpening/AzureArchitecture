@@ -799,3 +799,33 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: AML Workspace, Storage Account, Key Vault, App Insights
+
+## Pattern #220 - Azure Monitor Logs
+- **Path**: devops/azure-monitor-logs/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Log Analytics Workspace, Container Insights, VM Insights
+
+## Pattern #221 - Azure Dashboard
+- **Path**: devops/azure-dashboard/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Portal Dashboard, Log Analytics Workspace
+
+## Pattern #222 - Azure Load Testing
+- **Path**: devops/azure-load-testing-new/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Azure Load Test resource
+
+## Pattern #223 - Azure Policy Initiatives
+- **Path**: governance/azure-policy-initiatives/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Policy Definition, Policy Set Definition
+
+## Pattern #224 - Azure Tags Governance
+- **Path**: governance/azure-tags-governance/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Tag Inheritance Policy Definition

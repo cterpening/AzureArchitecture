@@ -4636,4 +4636,39 @@ entries:
   path: ai-ml/azure-machine-learning-studio
   description: AML Workspace with storage, Key Vault, and App Insights for ML workloads.
   tags: [machine-learning, aml, mlops, ai-ml, terraform, bicep, caf]
+- id: azure-monitor-logs
+  pattern: 220
+  name: Azure Monitor Logs
+  category: devops
+  path: devops/azure-monitor-logs
+  description: Centralized Log Analytics Workspace with Container Insights and VM Insights.
+  tags: [monitor, log-analytics, observability, devops, terraform, bicep, caf]
+- id: azure-dashboard
+  pattern: 221
+  name: Azure Dashboard
+  category: devops
+  path: devops/azure-dashboard
+  description: Azure Portal Dashboard for centralized operational visibility.
+  tags: [dashboard, portal, monitoring, devops, terraform, bicep, caf]
+- id: azure-load-testing
+  pattern: 222
+  name: Azure Load Testing
+  category: devops
+  path: devops/azure-load-testing-new
+  description: Azure Load Testing service for performance and scalability validation.
+  tags: [load-testing, performance, jmeter, devops, terraform, bicep, caf]
+- id: azure-policy-initiatives
+  pattern: 223
+  name: Azure Policy Initiatives
+  category: governance
+  path: governance/azure-policy-initiatives
+  description: Custom Policy Set Definition for CAF baseline governance.
+  tags: [policy, initiatives, compliance, governance, terraform, bicep, caf]
+- id: azure-tags-governance
+  pattern: 224
+  name: Azure Tags Governance
+  category: governance
+  path: governance/azure-tags-governance
+  description: Policy-based tag inheritance from Resource Group to child resources.
+  tags: [tags, governance, policy, terraform, bicep, caf]
 # Made with Bob

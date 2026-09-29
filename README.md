@@ -281,6 +281,11 @@ Catalog entries should use one of these statuses:
 | Azure Applied AI Services | ai-ml | ✅ implemented | `ai-ml/azure-applied-ai-services/` | [Azure Applied AI Services](https://learn.microsoft.com/en-us/azure/applied-ai-services/) |
 | Azure OpenAI Embeddings | ai-ml | ✅ implemented | `ai-ml/azure-openai-embeddings/` | [Azure OpenAI Embeddings](https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/understand-embeddings) |
 | Azure Machine Learning Studio | ai-ml | ✅ implemented | `ai-ml/azure-machine-learning-studio/` | [Azure Machine Learning](https://learn.microsoft.com/en-us/azure/machine-learning/overview-what-is-azure-machine-learning) |
+| Azure Monitor Logs | devops | ✅ implemented | `devops/azure-monitor-logs/` | [Azure Monitor Logs](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-overview) |
+| Azure Dashboard | devops | ✅ implemented | `devops/azure-dashboard/` | [Azure Dashboards](https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-dashboards) |
+| Azure Load Testing | devops | ✅ implemented | `devops/azure-load-testing-new/` | [Azure Load Testing](https://learn.microsoft.com/en-us/azure/load-testing/overview-what-is-azure-load-testing) |
+| Azure Policy Initiatives | governance | ✅ implemented | `governance/azure-policy-initiatives/` | [Azure Policy Initiatives](https://learn.microsoft.com/en-us/azure/governance/policy/concepts/initiative-definition-structure) |
+| Azure Tags Governance | governance | ✅ implemented | `governance/azure-tags-governance/` | [Azure Tagging strategy](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/resource-tagging) |
 
 ## Per-Solution Documentation Standard
 
