@@ -1,0 +1,6 @@
+location     = "eastus2"
+environment  = "dev"
+workload     = "advisor"
+owner        = "governance-team@example.com"
+cost_center  = "CC-GOV-001"
+alert_email  = "alerts@example.com"
