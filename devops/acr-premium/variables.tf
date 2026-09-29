@@ -1,0 +1,35 @@
+variable "location" {
+  type    = string
+  default = "eastus2"
+}
+
+variable "environment" {
+  type    = string
+  default = "dev"
+}
+
+variable "workload" {
+  type    = string
+  default = "acr"
+}
+
+variable "owner" {
+  type    = string
+  default = "platform-team"
+}
+
+variable "cost_center" {
+  type    = string
+  default = "CC-000"
+}
+
+variable "data_classification" {
+  type    = string
+  default = "Internal"
+}
+
+variable "geo_replication_locations" {
+  description = "Additional locations for geo-replication."
+  type        = list(string)
+  default     = ["westus2", "northeurope"]
+}

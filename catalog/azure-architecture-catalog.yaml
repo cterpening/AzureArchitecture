@@ -3508,4 +3508,21 @@ entries:
     - terraform
     - bicep
     - caf
+- id: devops-acr-premium
+  title: Azure Container Registry Premium (Geo-Replication)
+  category: devops
+  status: implemented
+  path: devops/acr-premium/
+  source: https://learn.microsoft.com/en-us/azure/container-registry/container-registry-geo-replication
+  description: >
+    ACR Premium with geo-replication across multiple Azure regions. System-assigned managed identity,
+    admin user disabled, and diagnostic settings forwarded to Log Analytics.
+  tags:
+    - container-registry
+    - acr
+    - geo-replication
+    - devops
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
