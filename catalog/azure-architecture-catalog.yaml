@@ -4040,4 +4040,19 @@ entries:
     - enterprise-scale
     - terraform
     - bicep
+- id: arc-kubernetes
+  name: Azure Arc-enabled Kubernetes
+  category: hybrid
+  path: hybrid/arc-kubernetes/
+  status: implemented
+  description: Extend Azure management to on-premises and multi-cloud Kubernetes clusters via Arc
+  source: https://learn.microsoft.com/en-us/azure/azure-arc/kubernetes/overview
+  tags:
+    - azure-arc
+    - kubernetes
+    - hybrid
+    - gitops
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

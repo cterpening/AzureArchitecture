@@ -234,6 +234,7 @@ Catalog entries should use one of these statuses:
 | Azure Resource Graph | governance | ? implemented | `governance/resource-graph/` | [Azure Resource Graph](https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview) |
 | Azure Blueprints | governance | ? implemented | `governance/azure-blueprints/` | [Azure Blueprints](https://learn.microsoft.com/en-us/azure/governance/blueprints/overview) |
 | Azure Management Groups | governance | ? implemented | `governance/management-groups/` | [Azure Management Groups](https://learn.microsoft.com/en-us/azure/governance/management-groups/overview) |
+| Azure Arc-enabled Kubernetes | hybrid | ? implemented | `hybrid/arc-kubernetes/` | [Azure Arc Kubernetes](https://learn.microsoft.com/en-us/azure/azure-arc/kubernetes/overview) |
 
 ## Per-Solution Documentation Standard
 

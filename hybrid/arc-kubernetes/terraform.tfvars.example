@@ -1,0 +1,5 @@
+location     = "eastus2"
+environment  = "dev"
+workload     = "arck8s"
+owner        = "platform-team@example.com"
+cost_center  = "CC-HYB-001"
