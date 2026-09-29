@@ -1,21 +1,68 @@
-# Architecture Decision Record — Azure Red Hat OpenShift
+# Architecture — Azure Red Hat OpenShift (ARO)
 
-## Status
-Implemented
+## Overview
 
-## Key Decisions
+Azure Red Hat OpenShift (ARO) is a jointly managed service by Microsoft and Red Hat that runs OpenShift 4.x on Azure. It removes the operational burden of managing control-plane components while providing enterprise Kubernetes with OpenShift's developer tooling, operator framework, and Red Hat ecosystem.
 
-### AD-001: Public API + Ingress
-Default deployment uses public visibility. Switch both `api_server_profile.visibility` and `ingress_profile.visibility` to `Private` for enterprise deployments.
+## Architecture Diagram
 
-### AD-002: Master Nodes Standard_D8s_v3
-ARO requires minimum 3 master nodes. D8s_v3 is the minimum recommended size.
+```
+┌────────────────────────────────────────────────────┐
+│  Resource Group: rg-aro-dev                        │
+│                                                    │
+│  ┌──────────────────────────────────────────────┐  │
+│  │  VNet: 10.0.0.0/8                            │  │
+│  │                                              │  │
+│  │  ┌─────────────────────┐                     │  │
+│  │  │  snet-master /23    │                     │  │
+│  │  │  [Master nodes x3]  │ ← Managed by ARO   │  │
+│  │  └─────────────────────┘                     │  │
+│  │                                              │  │
+│  │  ┌─────────────────────┐                     │  │
+│  │  │  snet-worker /23    │                     │  │
+│  │  │  [Worker nodes x3]  │ ← Standard_D4s_v3  │  │
+│  │  └─────────────────────┘                     │  │
+│  └──────────────────────────────────────────────┘  │
+│                                                    │
+│  ARO Cluster: aro-aro-dev                          │
+│  API Server:  Public                               │
+│  Ingress:     Public                               │
+└────────────────────────────────────────────────────┘
+           │
+           ▼
+  Managed Resource Group (ARO-provisioned)
+  [VMs, Load Balancers, Storage]
+```
 
-### AD-003: Pull Secret Required
-ARO requires a Red Hat pull secret for access to container images. Obtain from cloud.redhat.com. Pass as a sensitive variable.
+## Components
+
+### ARO Cluster (OpenShift 4.13)
+- 3 master nodes on `Standard_D8s_v3` in dedicated subnet
+- 3 worker nodes on `Standard_D4s_v3` (128 GB disk)
+- Fully managed control plane (upgrades, patching by Microsoft/Red Hat)
+
+### Networking
+- Pod CIDR: `10.128.0.0/14`
+- Service CIDR: `172.30.0.0/16`
+- Master subnet has `privateLinkServiceNetworkPolicies` disabled (required by ARO)
+- `Microsoft.ContainerRegistry` service endpoint on both subnets
+
+### API & Ingress
+- API server: Public (accessible from internet)
+- Ingress: Public (for Route-based workload exposure)
+
+## Security Controls
+
+| Control | Implementation |
+|---|---|
+| Network isolation | Dedicated VNet + subnets |
+| Image access | ContainerRegistry service endpoint |
+| Identity | Service principal for cluster bootstrap |
+| Node OS | RHEL CoreOS (FCOS) — managed and patched by ARO |
+| Update channel | Stable channel — joint SLAs |
 
 ## References
-- [ARO getting started](https://learn.microsoft.com/en-us/azure/openshift/tutorial-create-cluster)
 
----
-*Made with IBM Bob — Azure Architecture Accelerator*
+- [Azure Red Hat OpenShift](https://learn.microsoft.com/en-us/azure/openshift/intro-openshift)
+- [ARO networking concepts](https://learn.microsoft.com/en-us/azure/openshift/concepts-networking)
+- [ARO supported versions](https://learn.microsoft.com/en-us/azure/openshift/support-lifecycle)

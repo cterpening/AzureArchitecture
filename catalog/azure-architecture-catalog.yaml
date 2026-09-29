@@ -4720,4 +4720,11 @@ entries:
   path: security/azure-confidential-computing
   description: Intel SGX DCsv3-series confidential VMs with hardware TEE, managed identity, and isolated subnet.
   tags: [confidential-computing, sgx, tee, dcv3, security, terraform, bicep, caf]
+- id: azure-red-hat-openshift
+  pattern: 232
+  name: Azure Red Hat OpenShift (ARO)
+  category: compute
+  path: compute/azure-red-hat-openshift
+  description: Managed OpenShift 4.13 cluster with dedicated master/worker subnets, public API, and ingress.
+  tags: [aro, openshift, kubernetes, redhat, compute, terraform, bicep, caf]
 # Made with Bob

@@ -1,38 +1,39 @@
-# Azure Red Hat OpenShift
+# Azure Red Hat OpenShift (ARO)
 
-> **Source**: [Azure Architecture Center — ARO reference architecture](https://learn.microsoft.com/en-us/azure/openshift/intro-openshift)
-> **Category**: Compute
-> **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
-
-## Overview
-
-Deploys **Azure Red Hat OpenShift (ARO)** — a fully managed OpenShift 4.x cluster with master nodes on Standard_D8s_v3 and configurable worker nodes in a dedicated VNet.
-
-> **Note**: ARO provisioning takes 30–45 minutes. Requires a Red Hat pull secret from cloud.redhat.com.
+Pattern #232 — Deploy a managed Red Hat OpenShift 4.13 cluster on Azure with dedicated master/worker subnets, public API and ingress, and CAF-compliant tagging.
 
 ## Resources
 
-- ARO cluster (OpenShift 4.13, public API + ingress)
-- VNet with master (/23) and worker (/23) subnets
-- Log Analytics Workspace
+| Resource | Purpose |
+|---|---|
+| `azurerm_resource_group` | Container for all resources |
+| `azurerm_virtual_network` | Isolated VNet (10.0.0.0/8) |
+| `azurerm_subnet` (master) | Master node subnet |
+| `azurerm_subnet` (worker) | Worker node subnet |
+| `azurerm_redhat_openshift_cluster` | ARO managed cluster |
 
-## CAF Compliance
-
-- **Naming**: `aro-`, `vnet-`, `log-`
-- **Tags**: 6 mandatory (DataClassification=Confidential)
-- **Network**: Private Link service policies disabled on master subnet
-
-## Deployment
+## Usage
 
 ```bash
-cd compute/azure-red-hat-openshift
-terraform init && terraform apply
+terraform init -backend=false
+terraform validate
+terraform plan
 ```
 
-## References
+## CAF Tags
 
-- [ARO documentation](https://learn.microsoft.com/en-us/azure/openshift/)
-- [ARO networking](https://learn.microsoft.com/en-us/azure/openshift/concepts-networking)
+| Tag | Default |
+|---|---|
+| Environment | dev |
+| Workload | aro |
+| ManagedBy | Terraform |
+| Owner | platform-team |
+| CostCenter | CC-001 |
+| DataClassification | Internal |
 
----
-*Made with IBM Bob — Azure Architecture Accelerator*
+## Notes
+
+- Requires a Red Hat pull secret from [cloud.redhat.com](https://cloud.redhat.com) in production
+- Service principal must be pre-created and granted `Contributor` on the VNet
+- ARO provisions a separate managed resource group for cluster infrastructure
+- Worker count is 3 by default (minimum for HA)
