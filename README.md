@@ -251,6 +251,7 @@ Catalog entries should use one of these statuses:
 | Microsoft Purview | data | ? implemented | `data/azure-purview/` | [Microsoft Purview](https://learn.microsoft.com/en-us/azure/purview/overview) |
 | Azure HDInsight | data | ? implemented | `data/azure-hdinsight/` | [Azure HDInsight](https://learn.microsoft.com/en-us/azure/hdinsight/hdinsight-overview) |
 | Azure Stream Analytics | data | ? implemented | `data/stream-analytics/` | [Azure Stream Analytics](https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-introduction) |
+| Azure Container Instances | compute | ? implemented | `compute/azure-container-instances/` | [Azure Container Instances](https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview) |
 
 ## Per-Solution Documentation Standard
 
