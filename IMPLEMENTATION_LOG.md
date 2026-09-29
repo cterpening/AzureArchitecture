@@ -554,3 +554,10 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Status**: implemented
 - **Resources**: VNet, Public IP, App Gateway WAF_v2
 - **Notes**: WAF OWASP 3.2 Prevention mode; capacity=2 fixed
+
+## Pattern #180 - Azure AI Search
+- **Path**: ai-ml/azure-search/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Search Service (Standard, system identity)
+- **Notes**: identity block does NOT support identity_ids in 3.x (SystemAssigned only)

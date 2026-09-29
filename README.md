@@ -241,6 +241,7 @@ Catalog entries should use one of these statuses:
 | Azure VPN Gateway | networking | ? implemented | `networking/vpn-gateway/` | [Azure VPN Gateway](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways) |
 | Azure Load Balancer Internal | networking | ? implemented | `networking/load-balancer-internal/` | [Azure Load Balancer](https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview) |
 | Azure Application Gateway v2 (WAF) | networking | ? implemented | `networking/application-gateway-v2/` | [Application Gateway](https://learn.microsoft.com/en-us/azure/application-gateway/overview) |
+| Azure AI Search | ai-ml | ? implemented | `ai-ml/azure-search/` | [Azure AI Search](https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search) |
 
 ## Per-Solution Documentation Standard
 

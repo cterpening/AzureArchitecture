@@ -4141,4 +4141,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-ai-search
+  name: Azure AI Search
+  category: ai-ml
+  path: ai-ml/azure-search/
+  status: implemented
+  description: Managed search-as-a-service with semantic AI ranking (formerly Cognitive Search)
+  source: https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search
+  tags:
+    - azure-search
+    - cognitive-search
+    - ai-ml
+    - semantic-search
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
