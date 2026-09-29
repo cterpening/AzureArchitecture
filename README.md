@@ -217,6 +217,7 @@ Catalog entries should use one of these statuses:
 | Azure SQL Ledger | database | ✅ implemented | `database/sql-ledger/` | [Azure SQL Ledger overview](https://learn.microsoft.com/en-us/azure/azure-sql/database/ledger-overview) |
 | Azure Storage Lifecycle Management | storage | ✅ implemented | `storage/storage-lifecycle-mgmt/` | [Storage lifecycle management](https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview) |
 | Azure Service Fabric Managed Cluster | compute | ✅ implemented | `compute/service-fabric-managed/` | [SF Managed Cluster overview](https://learn.microsoft.com/en-us/azure/service-fabric/overview-managed-cluster) |
+| Azure Orbital Ground Station | industry | ✅ implemented | `industry/azure-orbital/` | [Azure Orbital overview](https://learn.microsoft.com/en-us/azure/orbital/overview) |
 
 ## Per-Solution Documentation Standard
 
