@@ -567,3 +567,10 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Cognitive Account (FormRecognizer kind, S0)
+
+## Pattern #182 - Azure Video Indexer
+- **Path**: ai-ml/azure-video-indexer/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Video Indexer (ARM deployment)
+- **Notes**: ARM template; BCP073 tenantId read-only warning is non-blocking
