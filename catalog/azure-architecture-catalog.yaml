@@ -4097,4 +4097,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-vpn-gateway
+  name: Azure VPN Gateway
+  category: networking
+  path: networking/vpn-gateway/
+  status: implemented
+  description: Site-to-site IPsec VPN connectivity between on-premises and Azure VNets
+  source: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways
+  tags:
+    - vpn-gateway
+    - networking
+    - hybrid
+    - ipsec
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
