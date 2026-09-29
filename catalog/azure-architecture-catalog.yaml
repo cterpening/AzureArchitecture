@@ -3680,4 +3680,20 @@ entries:
     - terraform
     - bicep
     - caf
+- id: web-app-service-autoscale
+  title: Azure App Service Autoscale
+  category: web
+  status: implemented
+  path: web/app-service-autoscale/
+  source: https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview
+  description: >
+    App Service PremiumV3 Linux with Monitor Autoscale. CPU-based scale-out at 70% and scale-in
+    at 30%. Asymmetric cooldowns, system identity, HTTPS-only.
+  tags:
+    - app-service
+    - autoscale
+    - web
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

@@ -338,3 +338,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: Lighthouse Definition, Lighthouse Assignment (subscription scope)
 - **Notes**: Reader + Contributor roles for MSP/CSP, Bicep uses targetScope=subscription
 
+
+## Pattern #151 — Azure App Service Autoscale
+- **Path**: web/app-service-autoscale/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: App Service Plan (P1v3), Linux Web App, Monitor Autoscale Setting, Log Analytics
+- **Notes**: CPU > 70% scale-out, CPU < 30% scale-in, asymmetric cooldowns
+
