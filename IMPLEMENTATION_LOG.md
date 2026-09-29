@@ -913,3 +913,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Resource Group, Elastic SAN (Premium_LRS), Volume Group, Volume (256 GiB)
+
+## Pattern #239 - Azure Payment HSM
+- **Path**: security/azure-payment-hsm/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, VNet, Delegated Subnet, Payment HSM payShield 10K (ARM template)
