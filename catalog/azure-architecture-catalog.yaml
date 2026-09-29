@@ -4380,4 +4380,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-vmss-autoscale
+  name: Azure VMSS Autoscale
+  category: compute
+  path: compute/azure-vmss-autoscale/
+  status: implemented
+  description: Virtual Machine Scale Sets with CPU-based autoscaling for elastic compute
+  source: https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview
+  tags:
+    - vmss
+    - autoscale
+    - compute
+    - elastic
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

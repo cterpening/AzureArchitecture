@@ -257,6 +257,7 @@ Catalog entries should use one of these statuses:
 | Azure Batch | compute | ? implemented | `compute/azure-batch/` | [Azure Batch](https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview) |
 | Azure Communication Services | integration | ? implemented | `integration/azure-communication-services/` | [Azure Communication Services](https://learn.microsoft.com/en-us/azure/communication-services/overview) |
 | Azure CycleCloud | compute | ? implemented | `compute/azure-cyclecloud/` | [Azure CycleCloud](https://learn.microsoft.com/en-us/azure/cyclecloud/overview) |
+| Azure VMSS Autoscale | compute | ? implemented | `compute/azure-vmss-autoscale/` | [Azure VMSS](https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview) |
 
 ## Per-Solution Documentation Standard
 
