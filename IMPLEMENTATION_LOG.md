@@ -883,3 +883,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Resource Group, AVS Private Cloud (AV36 3-node)
+
+## Pattern #234 - Azure Arc-enabled Data Services
+- **Path**: hybrid/arc-data-services/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, Log Analytics Workspace, Arc Data Controller (ARM template)
