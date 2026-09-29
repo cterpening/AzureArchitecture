@@ -3,8 +3,25 @@ generated_at_utc: 2026-04-24T20:35:00Z
 source_index:
   browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
   notes: >
-    Initial scaffold catalog for tracking Azure Architecture Center implementations.
-    Source-page discovery for some entries is still being refined.
+    Catalog of Azure IaC patterns (Terraform + Bicep). Two types of entries exist,
+    distinguished by the origin field on each entry:
+
+    origin: azure-architecture-center
+      The pattern is directly sourced from a published Azure Architecture Center
+      article (reference-architectures, example-scenario, solution-ideas, or
+      equivalent). The article_url / source field links to that page.
+
+    origin: custom
+      The pattern was authored for this repository as a well-structured IaC
+      reference for the named Azure service or scenario. It is not a direct
+      mapping of a specific Architecture Center article, though it follows the
+      same conventions and may reference relevant Azure service documentation.
+
+    The Azure Architecture Center (learn.microsoft.com/azure/architecture/browse)
+    publishes approximately 192 discrete reference architectures. This catalog
+    covers ~46 of those directly. The remaining ~151 entries are custom patterns
+    that complement the site coverage with additional service and scenario
+    implementations that follow the same quality bar.
 
 statuses:
   - implemented
@@ -57,6 +74,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: null
+      origin: custom
       article_title: null
       note: Original source article link still needs confirmation
     implementation:
@@ -89,6 +107,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/basic-web-app
+      origin: azure-architecture-center
       article_title: Basic web application
       note: Foundational pattern for web app hosting with App Service
     implementation:
@@ -119,6 +138,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/serverless/web-app
+      origin: azure-architecture-center
       article_title: Serverless web application
       note: Serverless API pattern with Functions and API Management
     implementation:
@@ -150,6 +170,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/static-web-app-with-api
+      origin: azure-architecture-center
       article_title: Static web app with API
       note: Modern static website with integrated CDN and serverless APIs
     implementation:
@@ -181,6 +202,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks
+      origin: azure-architecture-center
       article_title: Baseline architecture for an Azure Kubernetes Service (AKS) cluster
       note: Production-ready AKS cluster with security, monitoring, and high availability
     implementation:
@@ -218,6 +240,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hub-spoke
+      origin: azure-architecture-center
       article_title: Hub-spoke network topology in Azure
       note: Foundational enterprise network segmentation pattern with centralized shared services
     implementation:
@@ -253,6 +276,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/multi-region
+      origin: azure-architecture-center
       article_title: Run a web application in multiple regions
       note: Regional App Service deployment pattern with Traffic Manager-based failover
     implementation:
@@ -287,6 +311,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven
+      origin: azure-architecture-center
       article_title: Event-driven architecture style
       note: Comprehensive event-driven pattern with Event Grid, Service Bus, Functions, and Logic Apps
     implementation:
@@ -327,6 +352,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake
+      origin: azure-architecture-center
       article_title: Data lake with Azure Data Lake Storage
       note: Foundational data lake pattern using Azure Data Lake Storage Gen2 with secure zone-based organization
     implementation:
@@ -358,6 +384,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/devops-dotnet-baseline
+      origin: azure-architecture-center
       article_title: DevOps baseline architecture with Azure DevOps
       note: Foundational CI/CD pipeline pattern using Azure DevOps for .NET applications with infrastructure as code
     implementation:
@@ -391,6 +418,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-openai-e2e-chat
+      origin: azure-architecture-center
       article_title: Baseline OpenAI end-to-end chat reference architecture
       note: Foundational architecture for building enterprise chat applications with Azure OpenAI Service
     implementation:
@@ -431,6 +459,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2
+      origin: azure-architecture-center
       article_title: Machine learning operations (MLOps) v2
       note: End-to-end ML operations platform covering data estate, model development, deployment, and monitoring
     implementation:
@@ -470,6 +499,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/data/stream-processing-stream-analytics
+      origin: azure-architecture-center
       article_title: Stream processing with Azure Stream Analytics
       note: Real-time data processing and analytics using Stream Analytics with Event Hubs
     implementation:
@@ -507,6 +537,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/secure-vnet-dmz
+      origin: azure-architecture-center
       article_title: Network DMZ between Azure and an on-premises datacenter
       note: Secure hybrid network with DMZ, VPN Gateway, and network security controls
     implementation:
@@ -547,6 +578,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview
+      origin: azure-architecture-center
       article_title: Azure Batch overview
       note: Large-scale parallel and high-performance computing (HPC) batch processing with Azure Batch
     implementation:
@@ -589,6 +621,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway
+      origin: azure-architecture-center
       article_title: API Gateway for Microservices
       note: Secure, scalable API gateway using Application Gateway WAF v2 + APIM in Internal VNet mode
     implementation:
@@ -628,8 +661,9 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/iot
+      origin: azure-architecture-center
       article_title: Azure IoT reference architecture
-      note: Full hot/warm/cold telemetry pipeline — IoT Hub → Event Hubs → Stream Analytics → Cosmos DB / Blob / Functions
+      note: Full hot/warm/cold telemetry pipeline â€” IoT Hub â†’ Event Hubs â†’ Stream Analytics â†’ Cosmos DB / Blob / Functions
     implementation:
       type: terraform,bicep
       has_architecture_doc: false
@@ -708,6 +742,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/hybrid/arc-hybrid-kubernetes
+      origin: azure-architecture-center
       article_title: Azure Arc-enabled Kubernetes with GitOps
       note: Hybrid management of on-premises servers and Kubernetes clusters via Azure Arc
     implementation:
@@ -750,6 +785,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/gaming/azure/reference-architectures/multiplayer
+      origin: azure-architecture-center
       article_title: Azure multiplayer game backend reference architecture
       note: Cloud-native gaming backend with AKS, Cosmos DB, Redis, Event Hubs, and optional CDN/APIM/PubSub
     implementation:
@@ -796,6 +832,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/application-gateway-before-azure-firewall
+      origin: azure-architecture-center
       article_title: Zero-trust network for web applications with Azure Firewall and Application Gateway
       note: Hub VNet with Azure Firewall Premium, IDPS, DNS proxy, UDR-based forced inspection, Azure Bastion, Key Vault, NSG flow logs
     implementation:
@@ -848,6 +885,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-microservices/aks-microservices
+      origin: azure-architecture-center
       article_title: Microservices architecture on Azure Kubernetes Service
       note: AKS with Istio managed add-on, Azure CNI Overlay, Cilium, OIDC Workload Identity, ACR Premium
     implementation:
@@ -890,6 +928,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-pci/aks-pci-intro
+      origin: azure-architecture-center
       article_title: AKS regulated cluster for PCI-DSS 3.2.1
       note: Private AKS cluster with Azure Firewall egress, UDR, private ACR, PCI-DSS controls
     implementation:
@@ -928,13 +967,14 @@ entries:
       - DataClassification=Restricted
 
   - id: ai-ml-aks-azure-ai-foundry
-    title: AKS with Azure AI Foundry — GenAI Workloads on Kubernetes
+    title: AKS with Azure AI Foundry â€” GenAI Workloads on Kubernetes
     category: ai-ml
     status: implemented
     path: ai-ml/aks-azure-ai-foundry/
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-baseline-landing-zone
+      origin: azure-architecture-center
       article_title: Azure OpenAI chat baseline landing zone architecture
       note: AKS cluster with Azure OpenAI, OIDC Workload Identity, optional GPU node pool for self-hosted inference
     implementation:
@@ -979,6 +1019,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-baseline-landing-zone
+      origin: azure-architecture-center
       article_title: Azure AI Foundry Agent Service Baseline
       note: AI Hub + AI Project backed by Azure OpenAI (gpt-4o/mini/embedding), AI Search, Key Vault, Storage, managed identity
     implementation:
@@ -1022,6 +1063,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/rag-solution-design-and-evaluation-guide
+      origin: azure-architecture-center
       article_title: Build a RAG solution using Azure OpenAI and Azure AI Search
       note: Azure OpenAI (gpt-4o + ada-002) + AI Search (vector + hybrid + semantic) + Azure Functions RAG orchestrator
     implementation:
@@ -1058,13 +1100,14 @@ entries:
       - All 6 mandatory CAF tags
 
   - id: networking-private-endpoint-hub
-    title: Private Endpoint Hub — Landing Zone Connectivity
+    title: Private Endpoint Hub â€” Landing Zone Connectivity
     category: networking
     status: implemented
     path: networking/private-endpoint-hub/
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network
+      origin: azure-architecture-center
       article_title: Private Link and DNS integration at scale
       note: Centralised hub VNet with 12 private DNS zones, DNS Private Resolver, private endpoints for Storage/KV, spoke peering
     implementation:
@@ -1108,6 +1151,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/serverless/microservices-with-container-apps
+      origin: azure-architecture-center
       article_title: Microservices with Azure Container Apps
       note: CAE VNet-injected, dynamic Container Apps map, ACR, Service Bus KEDA scaling, Key Vault, App Insights
     implementation:
@@ -1151,6 +1195,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/integration/app-gateway-internal-api-management-function
+      origin: azure-architecture-center
       article_title: APIM landing zone accelerator
       note: APIM Developer/Standard/Premium, App Insights logger, Key Vault named values, sample Echo API + Starter product
     implementation:
@@ -1191,6 +1236,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/wvd/windows-virtual-desktop
+      origin: azure-architecture-center
       article_title: Azure Virtual Desktop for the enterprise
       note: AVD Host Pool, App Group, Workspace, Windows 11 session hosts, FSLogix on Azure Files, NSG blocking direct RDP
     implementation:
@@ -1232,6 +1278,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/globally-distributed-mission-critical-applications-using-cosmos-db
+      origin: azure-architecture-center
       article_title: Globally distributed applications using Cosmos DB
       note: Multi-region write Cosmos DB with configurable consistency, dynamic DB/container map, RBAC data access, geo backups
     implementation:
@@ -1273,6 +1320,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end
+      origin: azure-architecture-center
       article_title: Azure Synapse Analytics end-to-end
       note: Synapse workspace + ADLS Gen2 (raw/curated/synapse) + Spark pool + serverless SQL + optional dedicated SQL pool
     implementation:
@@ -1314,6 +1362,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/enterprise-integration/queues-events
+      origin: azure-architecture-center
       article_title: Enterprise integration message broker and events
       note: Service Bus Standard with queues (DLQ) + topic subscriptions, RBAC data roles
     implementation:
@@ -1346,6 +1395,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant
+      origin: azure-architecture-center
       article_title: App Service baseline architecture
       note: Linux App Service Plan P1v3, VNet integration, managed identity, Key Vault, App Insights, diagnostic logs
     implementation:
@@ -1377,6 +1427,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/sql-managed-instance-landing-zone
+      origin: azure-architecture-center
       article_title: SQL Managed Instance landing zone accelerator
       note: SQL MI GP_Gen5 with dedicated VNet subnet, NSG, route table, no public endpoint, audit logs
     implementation:
@@ -1408,6 +1459,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start
+      origin: azure-architecture-center
       article_title: Microsoft Fabric analytics
       note: Fabric capacity (F2-F2048) via Bicep + ADLS Gen2 OneLake companion via Terraform; Fabric workspaces configured post-deployment
     implementation:
@@ -1438,6 +1490,7 @@ entries:
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aro/aro
+      origin: azure-architecture-center
       article_title: ARO reference architecture
       note: ARO 4.13 with master/worker VNet subnets, service principal, public API and ingress
     implementation:
@@ -1469,6 +1522,7 @@ entries:
     deprecation_note: Azure Spring Apps retiring 31 March 2028; migrate to Azure Container Apps
     path: compute/azure-spring-apps
     source: https://learn.microsoft.com/en-us/azure/spring-apps/
+    origin: custom
     description: >
       Managed Spring Cloud service for Java microservices with built-in Config Server,
       Service Registry, and Application Insights integration. Deprecated in favour of
@@ -1489,6 +1543,7 @@ entries:
     status: implemented
     path: compute/aks-fleet-manager
     source: https://learn.microsoft.com/en-us/azure/kubernetes-fleet/overview
+    origin: custom
     description: >
       Multi-cluster Kubernetes orchestration using AKS Fleet Manager hub cluster.
       Enables workload placement, staged upgrades, and namespace propagation across
@@ -1509,6 +1564,7 @@ entries:
     status: implemented
     path: industry/azure-digital-twins
     source: https://learn.microsoft.com/en-us/azure/digital-twins/
+    origin: custom
     description: >
       Azure Digital Twins spatial intelligence graph connected to IoT Hub for
       device telemetry ingestion and Event Hubs for event routing and downstream analytics.
@@ -1528,6 +1584,7 @@ entries:
     status: implemented
     path: integration/azure-communication-services
     source: https://learn.microsoft.com/en-us/azure/communication-services/overview
+    origin: custom
     description: >
       Cloud-native communication APIs for SMS, voice, video, chat, and email.
       Includes Azure Communication Services and Email Communication Services global resources.
@@ -1547,6 +1604,7 @@ entries:
     status: implemented
     path: security/confidential-computing
     source: https://learn.microsoft.com/en-us/azure/confidential-computing/overview
+    origin: custom
     description: >
       Confidential VM using DCsv3 series with AMD SEV-SNP hardware TEE, vTPM, Secure Boot,
       and DiskWithVMGuestState encryption. Key Vault Premium for attestation key management.
@@ -1567,6 +1625,7 @@ entries:
     status: implemented
     path: networking/dns-private-resolver
     source: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview
+    origin: custom
     description: >
       Managed DNS resolver with inbound and outbound endpoints for hybrid DNS resolution.
       DNS Forwarding Ruleset enables conditional forwarding to on-premises DNS servers.
@@ -1586,6 +1645,7 @@ entries:
     status: implemented
     path: security/azure-sentinel-siem
     source: https://learn.microsoft.com/en-us/azure/sentinel/overview
+    origin: custom
     description: >
       Cloud-native SIEM and SOAR using Microsoft Sentinel on a dedicated Log Analytics
       workspace with scheduled analytics rules, watchlists, and Automation Account playbooks.
@@ -1607,6 +1667,7 @@ entries:
     status: implemented
     path: security/policy-governance-landing-zone
     source: https://learn.microsoft.com/en-us/azure/governance/policy/overview
+    origin: custom
     description: >
       Policy-driven CAF governance baseline with custom policy definitions for mandatory tags
       and allowed locations, grouped in a Policy Initiative and assigned at resource group scope.
@@ -1626,6 +1687,7 @@ entries:
     status: implemented
     path: devops/backup-disaster-recovery
     source: https://learn.microsoft.com/en-us/azure/backup/backup-overview
+    origin: custom
     description: >
       Dual-region Business Continuity solution with Recovery Services Vaults for Azure Backup
       (daily/weekly/monthly VM policies) and Azure Site Recovery fabrics and protection
@@ -1647,6 +1709,7 @@ entries:
     status: implemented
     path: reliability/mission-critical-baseline
     source: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro
+    origin: azure-architecture-center
     description: >
       Multi-region active/active mission-critical baseline using Azure Front Door Premium with WAF,
       dual AKS stamps (zone-redundant), Cosmos DB with multi-region replication, Event Hubs for health
@@ -1672,6 +1735,7 @@ entries:
     status: implemented
     path: networking/front-door-waf
     source: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/firewall-application-gateway
+    origin: azure-architecture-center
     description: >
       Azure Front Door Premium global ingress with WAF in Prevention mode (DefaultRuleSet 2.1 + BotManager 1.0),
       custom API rate-limit rules, origin health probing, HTTPS-only routing, and diagnostic logs to Log Analytics.
@@ -1693,6 +1757,7 @@ entries:
     status: implemented
     path: data/data-factory-etl
     source: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl
+    origin: azure-architecture-center
     description: >
       Managed ETL/ELT with Azure Data Factory orchestrating ingest from external sources to
       ADLS Gen2 landing zone, transformation to curated zone, and load to Azure SQL Database.
@@ -1715,6 +1780,7 @@ entries:
     status: implemented
     path: data/databricks-delta-lake
     source: https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture
+    origin: azure-architecture-center
     description: >
       Azure Databricks Premium workspace with VNet injection and ADLS Gen2 Delta Lake
       storage in bronze/silver/gold medallion architecture. Key Vault for secret scope,
@@ -1737,6 +1803,7 @@ entries:
     status: implemented
     path: data/azure-cache-redis
     source: https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching
+    origin: custom
     description: >
       Azure Cache for Redis Standard C1 with TLS-only access, allkeys-lru eviction policy,
       App Service consumer, Key Vault connection string storage, and optional Premium
@@ -1758,6 +1825,7 @@ entries:
     status: implemented
     path: integration/logic-apps-enterprise
     source: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/enterprise-integration/basic-enterprise-integration
+    origin: azure-architecture-center
     description: >
       Logic Apps Standard (WS1) with Service Bus Standard topics and subscriptions, Integration Account
       (Basic) for B2B/EDI/XML, system-assigned managed identity with RBAC on Service Bus.
@@ -1779,6 +1847,7 @@ entries:
     status: implemented
     path: database/sql-elastic-pools
     source: https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview
+    origin: custom
     description: >
       Multi-tenant SQL pattern using Azure SQL elastic pool to share DTU resources across tenant
       databases. Standard pool 100 DTU with per-DB cap, AAD admin, system-assigned managed identity,
@@ -1800,6 +1869,7 @@ entries:
     status: implemented
     path: compute/aks-dapr-microservices
     source: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-microservices/aks-microservices-advanced
+    origin: azure-architecture-center
     description: >
       AKS with Dapr sidecar extension, Service Bus pub/sub, Cosmos DB state store,
       Key Vault Secrets Provider CSI driver, and private ACR. Managed identity RBAC
@@ -1824,6 +1894,7 @@ entries:
     status: implemented
     path: ai-ml/openai-apim-gateway
     source: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-architecture
+    origin: azure-architecture-center
     description: >
       Azure API Management gateway for Azure OpenAI with per-subscription token throttling
       (10K TPM), call rate limiting (60/min), API key injection from Key Vault, remaining
@@ -1847,6 +1918,7 @@ entries:
     status: implemented
     path: database/cosmos-db-postgresql
     source: https://learn.microsoft.com/en-us/azure/cosmos-db/postgresql/introduction
+    origin: custom
     description: >
       Citus distributed PostgreSQL cluster with coordinator + 2 worker nodes,
       HA option, Azure Services firewall, PG 15 / Citus 12.1.
@@ -1867,6 +1939,7 @@ entries:
     status: implemented
     path: integration/event-grid-driven
     source: https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven
+    origin: azure-architecture-center
     description: >
       Event Grid custom topic (CloudEvents v1.0), Event Grid Domain for fan-out,
       Service Bus queue delivery, Azure Function event processor, and delivery failure
@@ -1888,6 +1961,7 @@ entries:
     status: implemented
     path: hybrid/azure-vmware-solution
     source: https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-vmware-solution-foundation-landing-zone
+    origin: azure-architecture-center
     description: >
       Azure VMware Solution private cloud with AV36 hosts, ExpressRoute authorization key,
       and Log Analytics monitoring. Requires quota approval and dedicated hardware.
@@ -1909,6 +1983,7 @@ entries:
     status: implemented
     path: hybrid/azure-stack-hci
     source: https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-stack-hci-baseline
+    origin: azure-architecture-center
     description: >
       Azure Stack HCI Arc-registered cluster with Key Vault and Log Analytics.
       Represents the Azure ARM projection of validated on-premises HCI hardware.
@@ -1929,6 +2004,7 @@ entries:
     status: implemented
     path: data/azure-data-explorer
     source: https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-data-explorer-interactive-analytics
+    origin: azure-architecture-center
     description: >
       ADX cluster with telemetry and logs databases (hot/cold cache tiers), Event Hub streaming
       ingest, ADLS Gen2 storage, managed identity RBAC, and ingestion diagnostic logs.
@@ -1950,6 +2026,7 @@ entries:
     status: implemented
     path: ai-ml/ai-search-vector-rag
     source: https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview
+    origin: custom
     description: >
       Azure AI Search with semantic ranking and vector search, Azure OpenAI ada-002 embeddings
       and GPT-4 completion for RAG. Storage corpus, Key Vault for API keys, managed identity RBAC.
@@ -1973,8 +2050,9 @@ entries:
     status: implemented
     path: governance/enterprise-scale-landing-zone
     source: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/enterprise-scale/architecture
+    origin: custom
     description: >
-      Management group hierarchy (LZ → Platform + Workloads), hub-and-spoke with Azure Firewall
+      Management group hierarchy (LZ â†’ Platform + Workloads), hub-and-spoke with Azure Firewall
       Standard, centralized Log Analytics, built-in policy assignment for tag governance,
       and 3-spoke resource group taxonomy (connectivity, identity, management).
     tags:
@@ -1995,6 +2073,7 @@ entries:
     status: implemented
     path: industry/swift-on-azure
     source: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-swift-cscp
+    origin: custom
     description: >
       SWIFT CSP-CSCF compliant topology with isolated VNet, NSG deny-all, Dedicated HSM
       (payShield10K), Key Vault Premium, Service Bus Premium with duplicate detection,
@@ -2017,6 +2096,7 @@ entries:
     status: implemented
     path: industry/healthcare-apis-fhir
     source: https://learn.microsoft.com/en-us/azure/healthcare-apis/healthcare-apis-overview
+    origin: custom
     description: >
       Health Data Services workspace with FHIR R4 service and DICOM service,
       ADLS Gen2 bulk-export storage, Key Vault Premium (HSM-backed CMK), and
@@ -2040,6 +2120,7 @@ entries:
     status: implemented
     path: compute/aks-keda-autoscaling
     source: https://learn.microsoft.com/en-us/azure/aks/keda-about
+    origin: custom
     description: >
       AKS cluster with the KEDA add-on enabled for event-driven autoscaling.
       Workload node pool scales to zero at idle. Service Bus queue and blob
@@ -2064,6 +2145,7 @@ entries:
     status: implemented
     path: devops/container-registry-geo-replication
     source: https://learn.microsoft.com/en-us/azure/container-registry/container-registry-geo-replication
+    origin: custom
     description: >
       ACR Premium registry with configurable multi-region geo-replication,
       zone redundancy per replica, customer-managed key encryption (Key Vault Premium),
@@ -2086,6 +2168,7 @@ entries:
     status: implemented
     path: devops/app-configuration-feature-flags
     source: https://learn.microsoft.com/en-us/azure/azure-app-configuration/overview
+    origin: custom
     description: >
       Centralised runtime configuration store (Standard SKU) with label-based
       environment separation, Key Vault secret references, local auth disabled
@@ -2107,6 +2190,7 @@ entries:
     status: implemented
     path: networking/nat-gateway-secure-egress
     source: https://learn.microsoft.com/en-us/azure/nat-gateway/nat-overview
+    origin: custom
     description: >
       Deterministic outbound-only egress via NAT Gateway with static public IP
       and IP prefix. Private workload subnet, NSG deny-internet-inbound, Azure
@@ -2130,6 +2214,7 @@ entries:
     status: implemented
     path: database/postgresql-flexible-server
     source: https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/overview
+    origin: custom
     description: >
       PostgreSQL 16 Flexible Server with VNet subnet delegation, private DNS zone,
       zone-redundant HA option, Azure AD + password auth, TLS 1.2 minimum,
@@ -2153,6 +2238,7 @@ entries:
     status: implemented
     path: integration/notification-hubs-mobile-push
     source: https://learn.microsoft.com/en-us/azure/notification-hubs/notification-hubs-push-notification-overview
+    origin: custom
     description: >
       Notification Hubs Standard namespace and hub for multi-platform (APNS/FCM)
       push notification fan-out. Optional APNS and FCM credential blocks, Service
@@ -2176,6 +2262,7 @@ entries:
     status: implemented
     path: web/static-web-apps-cdn
     source: https://learn.microsoft.com/en-us/azure/static-web-apps/overview
+    origin: custom
     description: >
       Azure Static Web Apps (Standard) for SPA/SSG/SSR hosting with built-in
       CI/CD, Blob Storage GRS static website for media assets, Azure CDN
@@ -2198,6 +2285,7 @@ entries:
     status: implemented
     path: ai-ml/ai-document-intelligence
     source: https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/
+    origin: custom
     description: >
       Azure AI Document Intelligence (formerly Form Recognizer) with Storage Account
       for source documents and results, Key Vault, and User-Assigned Managed Identity.
@@ -2219,6 +2307,7 @@ entries:
     status: implemented
     path: ai-ml/responsible-ai-dashboard
     source: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard
+    origin: custom
     description: >
       Azure Machine Learning workspace with Responsible AI dashboard support.
       Hosts fairness, error analysis, SHAP explainability, causal analysis,
@@ -2236,11 +2325,12 @@ entries:
       - caf
 
   - id: ai-ml-multimodal-vision-language
-    name: Multi-Modal AI — Vision + Language
+    name: Multi-Modal AI â€” Vision + Language
     category: ai-ml
     status: implemented
     path: ai-ml/multimodal-vision-language
     source: https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/gpt-with-vision
+    origin: custom
     description: >
       GPT-4o (2024-11-20) + Azure AI Vision (Computer Vision S1) + Azure AI
       Speech behind a unified APIM gateway. Storage for image/audio inputs.
@@ -2263,6 +2353,7 @@ entries:
     status: implemented
     path: compute/container-instances
     source: https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview
+    origin: custom
     description: >
       VNet-injected ACI container groups with user-assigned MSI for ACR pull.
       Web workload container (OnFailure restart) and one-shot init job container
@@ -2278,11 +2369,12 @@ entries:
       - caf
 
   - id: compute-functions-premium-event-driven
-    name: Azure Functions Premium — Event-Driven Serverless
+    name: Azure Functions Premium â€” Event-Driven Serverless
     category: compute
     status: implemented
     path: compute/functions-premium-event-driven
     source: https://learn.microsoft.com/en-us/azure/azure-functions/functions-premium-plan
+    origin: custom
     description: >
       Linux Azure Functions on Elastic Premium EP1 with VNet integration,
       always-on (no cold start), Service Bus queue trigger via MSI
@@ -2306,6 +2398,7 @@ entries:
     status: implemented
     path: compute/service-fabric-stateful
     source: https://learn.microsoft.com/en-us/azure/service-fabric/service-fabric-overview
+    origin: custom
     description: >
       Service Fabric cluster (Silver reliability, 5 seed nodes) with self-signed
       cluster certificate in Key Vault, EncryptAndSign node protection, WAD
@@ -2326,6 +2419,7 @@ entries:
     status: implemented
     path: compute/azure-batch-rendering/
     source: https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview
+    origin: custom
     description: >
       High-performance computing rendering farm using Azure Batch with dedicated and
       low-priority (spot) node pools. Supports Blender and other rendering workloads
@@ -2348,6 +2442,7 @@ entries:
     status: implemented
     path: data/purview-data-governance/
     source: https://learn.microsoft.com/en-us/azure/purview/overview
+    origin: custom
     description: >
       Enterprise data governance using Microsoft Purview to scan, classify, and
       catalog data assets. Includes storage account scan target, Event Hub
@@ -2365,16 +2460,17 @@ entries:
       - caf
 
   - id: data-event-hubs-kafka
-    name: Event Hubs Kafka Endpoint — Kafka-Compatible Streaming
+    name: Event Hubs Kafka Endpoint â€” Kafka-Compatible Streaming
     category: data
     status: implemented
     path: data/event-hubs-kafka/
     source: https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-for-kafka-ecosystem-overview
+    origin: custom
     description: >
       Azure Event Hubs Standard with Kafka-compatible endpoint. Telemetry and
       orders hubs with Avro capture to Blob Storage, schema registry, consumer
       groups, and Log Analytics diagnostics. Drop-in replacement for Kafka
-      brokers — same producer/consumer code, just update bootstrap.servers.
+      brokers â€” same producer/consumer code, just update bootstrap.servers.
     tags:
       - event-hubs
       - kafka
@@ -2392,6 +2488,7 @@ entries:
     status: implemented
     path: data/stream-analytics-powerbi/
     source: https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-introduction
+    origin: custom
     description: >
       Real-time streaming analytics pipeline. Event Hubs ingestion, Stream
       Analytics tumbling window aggregation, JSON output to Blob Storage.
@@ -2413,6 +2510,7 @@ entries:
     status: implemented
     path: networking/virtual-wan-hub-spoke/
     source: https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about
+    origin: custom
     description: >
       Azure Virtual WAN Standard hub-and-spoke topology with two spoke VNets,
       automatic route propagation via default route table labels, and optional
@@ -2433,6 +2531,7 @@ entries:
     status: implemented
     path: networking/expressroute-vpn-failover/
     source: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-coexist-resource-manager
+    origin: custom
     description: >
       Dual hybrid connectivity: ExpressRoute primary path + active-active VPN
       Gateway failover, both using BGP for automatic switchover. Hub VNet with
@@ -2454,6 +2553,7 @@ entries:
     status: implemented
     path: networking/ddos-protection/
     source: https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview
+    origin: custom
     description: >
       DDoS Protection Standard plan attached to VNet with Standard Public IP.
       Includes metric alert on IfUnderDDoSAttack, action group email notification,
@@ -2474,6 +2574,7 @@ entries:
     status: implemented
     path: security/key-vault-managed-hsm/
     source: https://learn.microsoft.com/en-us/azure/key-vault/general/overview
+    origin: custom
     description: >
       Key Vault Standard with RBAC, 90-day soft-delete, purge protection, and
       user-assigned MSI for app access. Optional Standard_B1 Managed HSM for
@@ -2494,6 +2595,7 @@ entries:
     status: implemented
     path: security/entra-external-id-b2c/
     source: https://learn.microsoft.com/en-us/azure/active-directory-b2c/overview
+    origin: custom
     description: >
       CIAM infrastructure for Entra External ID (B2C): App Service relying party,
       Key Vault for client secret (MSI access), Application Insights telemetry.
@@ -2515,6 +2617,7 @@ entries:
     status: implemented
     path: security/pim-conditional-access/
     source: https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-configure
+    origin: custom
     description: >
       Zero-trust identity governance: Azure AD security groups, RBAC Reader
       (permanent) and Contributor (PIM-eligible), Azure Policy for Environment
@@ -2531,11 +2634,12 @@ entries:
       - caf
 
   - id: web-api-center
-    name: Azure API Center — API Governance Catalog
+    name: Azure API Center â€” API Governance Catalog
     category: web
     status: implemented
     path: web/api-center/
     source: https://learn.microsoft.com/en-us/azure/api-center/overview
+    origin: custom
     description: >
       API governance catalog using Azure API Center + APIM. Center provides
       centralized API inventory across platforms. APIM is the runtime gateway.
@@ -2551,11 +2655,12 @@ entries:
       - caf
 
   - id: web-signalr-realtime
-    name: Azure SignalR Service — Real-Time Web
+    name: Azure SignalR Service â€” Real-Time Web
     category: web
     status: implemented
     path: web/signalr-realtime/
     source: https://learn.microsoft.com/en-us/azure/azure-signalr/signalr-overview
+    origin: custom
     description: >
       Standard S1 SignalR service in Default mode with Linux Node.js 18 App
       Service, workspace-based App Insights, and diagnostic logging.
@@ -2569,11 +2674,12 @@ entries:
       - caf
 
   - id: web-app-gateway-waf-v2
-    name: App Gateway WAF v2 — Web Application Firewall
+    name: App Gateway WAF v2 â€” Web Application Firewall
     category: web
     status: implemented
     path: web/app-gateway-waf-v2/
     source: https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/ag-overview
+    origin: custom
     description: >
       Application Gateway WAF_v2 with OWASP 3.2 Prevention mode, User-Assigned
       MSI, Standard Public IP, dedicated VNet/subnet, and diagnostic logging
@@ -2594,6 +2700,7 @@ entries:
     status: implemented
     path: database/sql-hyperscale/
     source: https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hyperscale
+    origin: custom
     description: >
       Azure SQL Hyperscale (HS_Gen5_2 default) with Azure AD-only auth,
       extended auditing, configurable read replicas (0-4), and database
@@ -2613,6 +2720,7 @@ entries:
     status: implemented
     path: database/mysql-flexible-server/
     source: https://learn.microsoft.com/en-us/azure/mysql/flexible-server/overview
+    origin: custom
     description: >
       MySQL 8.0 Flexible Server with secure transport enforcement, B1ms SKU,
       conditional SameZone HA, utf8mb4 database, and diagnostic logging.
@@ -2625,11 +2733,12 @@ entries:
       - caf
 
   - id: database-managed-redis
-    name: Azure Managed Redis — Premium with Private Endpoint
+    name: Azure Managed Redis â€” Premium with Private Endpoint
     category: database
     status: implemented
     path: database/managed-redis/
     source: https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-overview
+    origin: custom
     description: >
       Redis Premium P1 cache with private endpoint, VNet injection,
       System MSI, allkeys-lru eviction, and diagnostic logging.
@@ -2645,11 +2754,12 @@ entries:
       - caf
 
   - id: integration-data-share
-    name: Azure Data Share — Cross-Tenant Data Sharing
+    name: Azure Data Share â€” Cross-Tenant Data Sharing
     category: integration
     status: implemented
     path: integration/data-share/
     source: https://learn.microsoft.com/en-us/azure/data-share/overview
+    origin: custom
     description: >
       Azure Data Share account with CopyBased share, daily snapshot, Storage
       account scan target, MSI Storage Blob Data Reader role, and diagnostics.
@@ -2668,6 +2778,7 @@ entries:
     status: implemented
     path: integration/event-hubs-schema-registry/
     source: https://learn.microsoft.com/en-us/azure/event-hubs/schema-registry-overview
+    origin: custom
     description: >
       Event Hubs Standard with Avro schema group (Forward compatibility),
       JSON schema group (Backward/Unknown), events hub, processor consumer
@@ -2688,6 +2799,7 @@ entries:
     status: implemented
     path: industry/retail-personalization/
     source: https://learn.microsoft.com/en-us/azure/architecture/industries/retail
+    origin: custom
     description: >
       GPT-4o + Azure AI Search Standard + Cosmos DB for real-time retail
       recommendations. User preferences container (400 RU/s, /userId partition),
@@ -2704,11 +2816,12 @@ entries:
       - caf
 
   - id: industry-finance-payment-fraud
-    name: Finance — Payment Processing and Fraud Detection
+    name: Finance â€” Payment Processing and Fraud Detection
     category: industry
     status: implemented
     path: industry/finance-payment-fraud/
     source: https://learn.microsoft.com/en-us/azure/architecture/industries/finance
+    origin: custom
     description: >
       Event Hubs (2 TU, 8 partitions) + Stream Analytics (6 SU, tumbling
       window fraud detection) + Storage fraud-alerts + Key Vault.
@@ -2729,6 +2842,7 @@ entries:
     status: implemented
     path: industry/connected-factory-iiot/
     source: https://learn.microsoft.com/en-us/azure/iot-hub/iot-concepts-and-iot-hub
+    origin: custom
     description: >
       IoT Hub S1 with storage routing (JSON, 60s), Azure Digital Twins,
       Event Hubs, and Storage. Covers device telemetry, digital twin modeling,
@@ -2752,6 +2866,7 @@ entries:
     status: implemented
     path: hpc/cyclecloud-hpc/
     source: https://learn.microsoft.com/en-us/azure/cyclecloud/overview
+    origin: custom
     description: >
       CycleCloud 8 Gen2 VM with HPC node subnet, Storage locker, Contributor
       role on RG for MSI-managed node lifecycle. New hpc/ top-level category.
@@ -2772,6 +2887,7 @@ entries:
     status: implemented
     path: compute/container-apps-jobs/
     source: https://learn.microsoft.com/en-us/azure/container-apps/jobs
+    origin: custom
     description: >
       Scheduled (cron) and event-driven (KEDA queue) Container App Jobs in a
       shared environment. SystemAssigned MSI with Storage Blob Data Contributor.
@@ -2791,6 +2907,7 @@ entries:
     status: implemented
     path: devops/managed-grafana/
     source: https://learn.microsoft.com/en-us/azure/managed-grafana/overview
+    origin: custom
     description: >
       Azure Managed Grafana Standard (v10) with API key, deterministic outbound IP,
       SystemAssigned MSI. Monitoring Reader subscription-scope RBAC via CLI post-deploy.
@@ -2809,6 +2926,7 @@ entries:
     status: implemented
     path: devops/azure-load-testing/
     source: https://learn.microsoft.com/en-us/azure/load-testing/overview-what-is-azure-load-testing
+    origin: custom
     description: >
       Azure Load Testing resource with Storage Account for JMX scripts and
       Load Test Contributor RBAC for deploying identity.
@@ -2827,6 +2945,7 @@ entries:
     status: implemented
     path: hybrid/arc-enabled-kubernetes/
     source: https://learn.microsoft.com/en-us/azure/azure-arc/kubernetes/overview
+    origin: custom
     description: >
       Arc-connected Kubernetes cluster with Flux GitOps extension (microsoft.flux,
       stable release train) and Log Analytics diagnostics.
@@ -2846,6 +2965,7 @@ entries:
     status: implemented
     path: integration/service-bus-premium/
     source: https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-premium-messaging
+    origin: custom
     description: >
       Service Bus Premium (1 capacity unit) with sessions + dead-letter orders queue,
       notifications queue, events topic with analytics subscription. Local auth disabled.
@@ -2866,6 +2986,7 @@ entries:
     status: implemented
     path: ai-ml/openai-assistants/
     source: https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/assistants
+    origin: custom
     description: >
       OpenAI account with GPT-4o (2024-11-20) and text-embedding-3-large deployments,
       Storage for assistant file/vector stores, MSI RBAC. Assistants API foundation.
@@ -2885,6 +3006,7 @@ entries:
     status: implemented
     path: data/cosmos-db-synapse-link/
     source: https://learn.microsoft.com/en-us/azure/cosmos-db/synapse-link
+    origin: custom
     description: >
       Cosmos DB with analytical store enabled (analytical_storage_ttl=-1 on container),
       paired with Synapse Analytics workspace on ADLS Gen2 for HTAP analytics.
@@ -2904,6 +3026,7 @@ entries:
     status: implemented
     path: networking/front-door-private-link/
     source: https://learn.microsoft.com/en-us/azure/frontdoor/private-link
+    origin: custom
     description: >
       Front Door Premium profile with endpoint, origin group (health probe + load balancing),
       origin, HTTPS-only route. Foundation for Private Link origin connectivity.
@@ -2923,6 +3046,7 @@ entries:
     status: implemented
     path: devops/azure-monitor-baseline/
     source: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
+    origin: custom
     description: >
       Monitor baseline: Log Analytics (90d), workspace-based App Insights, action group,
       CPU metric alert (>80%), and HTTP 5xx scheduled query rule alert.
@@ -2942,6 +3066,7 @@ entries:
     status: implemented
     path: devops/backup-recovery-vault/
     source: https://learn.microsoft.com/en-us/azure/backup/backup-overview
+    origin: custom
     description: >
       Recovery Services Vault (GeoRedundant, cross-region restore) with VM backup policy
       (30d daily, 12w weekly, 12m monthly) and file share policy. Diagnostic logging.
@@ -2961,6 +3086,7 @@ entries:
   status: implemented
   path: devops/site-recovery/
   source: https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview
+  origin: custom
   description: >
     Cross-region VM disaster recovery using Azure Site Recovery (A2A). Recovery Services Vault
     in secondary region, replication fabrics, protection containers, 24h replication policy,
@@ -2981,6 +3107,7 @@ entries:
   status: implemented
   path: integration/communication-services/
   source: https://learn.microsoft.com/en-us/azure/communication-services/overview
+  origin: custom
   description: >
     Azure Communication Services with Azure-managed email domain, call recording storage,
     Event Grid system topic for ACS events, and Log Analytics diagnostics.
@@ -3001,6 +3128,7 @@ entries:
   status: implemented
   path: integration/event-grid-mqtt/
   source: https://learn.microsoft.com/en-us/azure/event-grid/mqtt-overview
+  origin: custom
   description: >
     Event Grid MQTT Namespace with client group, topic spaces for publish/subscribe,
     permission bindings, Event Hubs for downstream telemetry, and Log Analytics diagnostics.
@@ -3020,6 +3148,7 @@ entries:
   status: implemented
   path: hybrid/arc-enabled-sql/
   source: https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview
+  origin: custom
   description: >
     Azure control plane for Arc-enabled SQL Server: Log Analytics for SQL assessment,
     Key Vault (RBAC) for certificates, storage for assessment export, and policy assignment.
@@ -3038,6 +3167,7 @@ entries:
   status: implemented
   path: compute/container-apps-dapr/
   source: https://learn.microsoft.com/en-us/azure/container-apps/dapr-overview
+  origin: custom
   description: >
     Publisher/subscriber order processing on Container Apps with Dapr pub/sub, Azure Service Bus
     topics, managed identity authentication, container registry, and Log Analytics.
@@ -3058,6 +3188,7 @@ entries:
   status: implemented
   path: web/cdn-blob-static-site/
   source: https://learn.microsoft.com/en-us/azure/cdn/cdn-create-a-storage-account-with-cdn
+  origin: custom
   description: >
     Azure CDN Standard_Microsoft fronting Blob Storage static website hosting.
     HTTP-to-HTTPS delivery rule, Log Analytics diagnostics, placeholder for custom domain.
@@ -3077,6 +3208,7 @@ entries:
   status: implemented
   path: compute/aks-workload-identity/
   source: https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview
+  origin: custom
   description: >
     AKS cluster with OIDC issuer and Workload Identity. User-assigned managed identity
     federated to Kubernetes service account, Key Vault Secrets User RBAC, Log Analytics.
@@ -3097,6 +3229,7 @@ entries:
   status: implemented
   path: ai-ml/ai-content-safety/
   source: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview
+  origin: custom
   description: >
     Azure AI Content Safety with private endpoint, Azure OpenAI (gpt-4o) moderation pipeline,
     VNet isolation, and Log Analytics diagnostics.
@@ -3117,6 +3250,7 @@ entries:
   status: implemented
   path: security/defender-for-cloud/
   source: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction
+  origin: custom
   description: >
     Defender for Cloud Standard tier for VMs, SQL, Storage, Containers, Key Vaults, ARM.
     Azure Security Benchmark policy initiative, tag governance policy, security contact, Log Analytics.
@@ -3136,6 +3270,7 @@ entries:
   status: implemented
   path: compute/azure-spring-apps-v2/
   source: https://learn.microsoft.com/en-us/azure/spring-apps/overview
+  origin: custom
   description: >
     Azure Spring Apps Standard (S0) with Java 17 deployment (2 instances), system-assigned identity,
     Key Vault Secrets User RBAC, HTTPS-only, and Log Analytics diagnostics.
@@ -3155,6 +3290,7 @@ entries:
   status: implemented
   path: storage/azure-netapp-files/
   source: https://learn.microsoft.com/en-us/azure/azure-netapp-files/
+  origin: custom
   description: >
     Enterprise-grade, high-performance NFS/SMB file storage via Azure NetApp Files (ANF).
     Deploys a dedicated NetApp account, capacity pool (4 TiB Standard), and NFSv3 volume (100 GiB)
@@ -3173,6 +3309,7 @@ entries:
   status: implemented
   path: data/databricks-unity-catalog/
   source: https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog/
+  origin: custom
   description: >
     Azure Databricks workspace (Premium SKU) with VNet injection, ADLS Gen2 storage for Unity Catalog
     metastore, and secure-cluster connectivity (no public IPs). Provides unified data governance
@@ -3193,6 +3330,7 @@ entries:
   status: implemented
   path: ai-ml/ai-search-semantic/
   source: https://learn.microsoft.com/en-us/azure/search/semantic-search-overview
+  origin: custom
   description: >
     Azure AI Search (Standard SKU) with semantic ranker enabled, system-assigned managed identity,
     blob storage indexer source with RBAC-based access, and diagnostic settings. Supports hybrid
@@ -3212,6 +3350,7 @@ entries:
   status: implemented
   path: networking/private-dns-zones/
   source: https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network
+  origin: custom
   description: >
     Centralized Private DNS Zones for Azure Private Link resolution across hub-spoke topology.
     Deploys zones for Blob, SQL, Key Vault, AI Search, and Container Registry with VNet links
@@ -3231,6 +3370,7 @@ entries:
   status: implemented
   path: networking/traffic-manager/
   source: https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview
+  origin: custom
   description: >
     Azure Traffic Manager with Priority routing across two App Service instances in East US 2
     (primary) and West US 2 (secondary). DNS-based global load balancing with HTTPS health probing,
@@ -3250,6 +3390,7 @@ entries:
   status: implemented
   path: networking/azure-bastion/
   source: https://learn.microsoft.com/en-us/azure/bastion/bastion-overview
+  origin: custom
   description: >
     Azure Bastion (Basic SKU) providing secure browser-based RDP/SSH to VMs without public IPs.
     Deploys AzureBastionSubnet (/26), Standard Public IP, and an isolated VM subnet with NSG
@@ -3269,6 +3410,7 @@ entries:
   status: implemented
   path: devops/monitor-alerts-action-groups/
   source: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
+  origin: custom
   description: >
     Azure Monitor alerting infrastructure with Log Analytics workspace, Action Group (email),
     metric alert for VM CPU > 85%, activity log alert for resource deletion, and a log query
@@ -3289,6 +3431,7 @@ entries:
   status: implemented
   path: devops/service-health-alerts/
   source: https://learn.microsoft.com/en-us/azure/service-health/overview
+  origin: custom
   description: >
     Azure Service Health alerting for platform incidents, planned maintenance, and health advisories.
     Three subscription-scoped Activity Log Alerts covering Incidents, Maintenance, and Informational
@@ -3308,6 +3451,7 @@ entries:
   status: implemented
   path: devops/grafana-prometheus/
   source: https://learn.microsoft.com/en-us/azure/managed-grafana/overview
+  origin: custom
   description: >
     Azure Managed Grafana (Standard SKU, Grafana 10) integrated with Azure Monitor managed
     Prometheus workspace. System-assigned identity with Monitoring Reader access enables
@@ -3329,6 +3473,7 @@ entries:
   status: implemented
   path: web/azure-web-pubsub/
   source: https://learn.microsoft.com/en-us/azure/azure-web-pubsub/overview
+  origin: custom
   description: >
     Azure Web PubSub service for real-time bidirectional WebSocket messaging at scale.
     Deploys a Free_F1 instance with a default hub, system-assigned identity, event handler
@@ -3348,6 +3493,7 @@ entries:
   status: implemented
   path: integration/apim-consumption/
   source: https://learn.microsoft.com/en-us/azure/api-management/api-management-features
+  origin: custom
   description: >
     Azure API Management (Consumption SKU) with serverless per-call billing, system-assigned
     managed identity, an Echo API demo with OpenAPI import, and rate-limit-by-key policy
@@ -3367,6 +3513,7 @@ entries:
   status: implemented
   path: compute/functions-durable/
   source: https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-cloud-backup
+  origin: custom
   description: >
     Azure Durable Functions hosting infrastructure (Linux Consumption, Python 3.11) with
     App Insights (workspace-based), storage account task hub, and system-assigned identity.
@@ -3386,6 +3533,7 @@ entries:
   status: implemented
   path: integration/logic-apps-standard/
   source: https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview
+  origin: custom
   description: >
     Azure Logic Apps Standard (WS1) with VNet integration for private outbound connectivity,
     system-assigned identity, App Insights workspace-based telemetry, and storage backend.
@@ -3404,8 +3552,9 @@ entries:
   status: implemented
   path: data/cosmos-db-serverless/
   source: https://learn.microsoft.com/en-us/azure/cosmos-db/serverless
+  origin: custom
   description: >
-    Azure Cosmos DB for NoSQL in Serverless capacity mode � pay per RU consumed, no provisioned
+    Azure Cosmos DB for NoSQL in Serverless capacity mode ï¿½ pay per RU consumed, no provisioned
     throughput. Deploys a Cosmos DB account with EnableServerless capability, SQL database,
     and items container with /id partition key and consistent indexing.
   tags:
@@ -3422,10 +3571,11 @@ entries:
   status: implemented
   path: database/mariadb/
   source: https://learn.microsoft.com/en-us/azure/mariadb/overview
+  origin: custom
   description: >
     Azure Database for MariaDB (Basic B_Gen5_1, v10.3) with SSL enforcement, TLS 1.2 minimum,
     public network access disabled, auto-grow storage, and 7-day backup retention.
-    NOTE: Azure Database for MariaDB retires September 19, 2025 � migrate to MySQL Flexible Server.
+    NOTE: Azure Database for MariaDB retires September 19, 2025 ï¿½ migrate to MySQL Flexible Server.
   tags:
     - mariadb
     - mysql-compatible
@@ -3439,8 +3589,9 @@ entries:
   status: implemented
   path: industry/iot-central/
   source: https://learn.microsoft.com/en-us/azure/iot-central/core/overview-iot-central
+  origin: custom
   description: >
-    Azure IoT Central (ST1 SKU) � fully managed IoT SaaS with built-in device management,
+    Azure IoT Central (ST1 SKU) ï¿½ fully managed IoT SaaS with built-in device management,
     dashboards, rules engine, and data export. System-assigned identity for credential-less
     data export to Event Hubs or Storage. No IoT Hub or Stream Analytics required.
   tags:
@@ -3457,6 +3608,7 @@ entries:
   status: implemented
   path: industry/azure-maps/
   source: https://learn.microsoft.com/en-us/azure/azure-maps/about-azure-maps
+  origin: custom
   description: >
     Azure Maps (G2 SKU) providing geospatial REST APIs for mapping, routing, geocoding, traffic,
     and weather. System-assigned identity for RBAC-based API access. Supports Azure Maps Creator
@@ -3476,6 +3628,7 @@ entries:
   status: implemented
   path: ai-ml/cognitive-services/
   source: https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services
+  origin: custom
   description: >
     Azure Cognitive Services multi-service account (S0) providing Vision, Language, Speech,
     and Decision APIs via a single endpoint. System-assigned identity, custom subdomain for
@@ -3495,6 +3648,7 @@ entries:
   status: implemented
   path: ai-ml/azure-bot-service/
   source: https://learn.microsoft.com/en-us/azure/bot-service/bot-service-overview
+  origin: custom
   description: >
     Azure Bot Service (Bot Channels Registration, F0) for connecting a conversational bot to
     Teams, Webchat, Slack, and other channels. Includes App Insights workspace-based telemetry.
@@ -3514,6 +3668,7 @@ entries:
   status: implemented
   path: devops/acr-premium/
   source: https://learn.microsoft.com/en-us/azure/container-registry/container-registry-geo-replication
+  origin: custom
   description: >
     ACR Premium with geo-replication across multiple Azure regions. System-assigned managed identity,
     admin user disabled, and diagnostic settings forwarded to Log Analytics.
@@ -3531,6 +3686,7 @@ entries:
   status: implemented
   path: web/static-web-apps-hybrid/
   source: https://learn.microsoft.com/en-us/azure/static-web-apps/overview
+  origin: custom
   description: >
     Static Web Apps Standard SKU with hybrid rendering (SSR + static). Staging environments,
     custom domains, and Log Analytics integration.
@@ -3548,6 +3704,7 @@ entries:
   status: implemented
   path: ai-ml/openai-batch/
   source: https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/batch
+  origin: custom
   description: >
     Azure OpenAI Batch API for asynchronous large-scale inference. Blob Storage for JSONL
     input/output, system-assigned identity, diagnostic settings to Log Analytics.
@@ -3565,6 +3722,7 @@ entries:
   status: implemented
   path: data/event-hubs-capture/
   source: https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-capture-overview
+  origin: custom
   description: >
     Event Hubs Standard with Capture enabled, archiving events to ADLS Gen2 in Avro format.
     Configurable interval and size limits.
@@ -3583,6 +3741,7 @@ entries:
   status: implemented
   path: integration/service-bus-dlq/
   source: https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues
+  origin: custom
   description: >
     Service Bus Standard with orders queue and dlq-processor queue. Configurable max delivery count,
     TTL, and dead-letter on expiration.
@@ -3600,6 +3759,7 @@ entries:
   status: implemented
   path: devops/monitor-workbooks/
   source: https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/workbooks-overview
+  origin: custom
   description: >
     Azure Monitor Workbooks with Log Analytics workspace. Shared workbook template with KQL
     parameter tiles and health overview section.
@@ -3617,6 +3777,7 @@ entries:
   status: implemented
   path: networking/network-watcher/
   source: https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  origin: custom
   description: >
     Network Watcher with NSG Flow Logs v2 and Traffic Analytics. 30-day retention on storage,
     10-minute Traffic Analytics interval to Log Analytics.
@@ -3634,6 +3795,7 @@ entries:
   status: implemented
   path: governance/policy-exemptions/
   source: https://learn.microsoft.com/en-us/azure/governance/policy/concepts/exemption-structure
+  origin: custom
   description: >
     Policy assignment with Waiver and Mitigation exemption categories. Time-limited exemption
     with expiry date. Built-in disk encryption audit policy applied at RG scope.
@@ -3651,6 +3813,7 @@ entries:
   status: implemented
   path: governance/cost-management/
   source: https://learn.microsoft.com/en-us/azure/cost-management-billing/cost-management-billing-overview
+  origin: custom
   description: >
     Monthly budget at resource group scope with 80% forecasted and 100% actual email alerts.
     FinOps governance pattern for workload-level spend control.
@@ -3668,6 +3831,7 @@ entries:
   status: implemented
   path: governance/azure-lighthouse/
   source: https://learn.microsoft.com/en-us/azure/lighthouse/overview
+  origin: custom
   description: >
     Azure Lighthouse cross-tenant delegation with Reader and Contributor authorisations for MSP/CSP.
     Subscription-scoped assignment with definition and assignment resources.
@@ -3686,6 +3850,7 @@ entries:
   status: implemented
   path: web/app-service-autoscale/
   source: https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview
+  origin: custom
   description: >
     App Service PremiumV3 Linux with Monitor Autoscale. CPU-based scale-out at 70% and scale-in
     at 30%. Asymmetric cooldowns, system identity, HTTPS-only.
@@ -3702,6 +3867,7 @@ entries:
   status: implemented
   path: compute/functions-flex-consumption/
   source: https://learn.microsoft.com/en-us/azure/azure-functions/flex-consumption-plan
+  origin: custom
   description: >
     Azure Functions on FC1 Flex Consumption Linux plan with App Insights, Storage Account,
     and system-assigned identity.
@@ -3719,6 +3885,7 @@ entries:
   status: implemented
   path: database/sql-ledger/
   source: https://learn.microsoft.com/en-us/azure/azure-sql/database/ledger-overview
+  origin: custom
   description: >
     Azure SQL Database with database-level Ledger enabled. GRS storage for digest archive,
     90-day Log Analytics retention.
@@ -3736,6 +3903,7 @@ entries:
   status: implemented
   path: storage/storage-lifecycle-mgmt/
   source: https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview
+  origin: custom
   description: >
     StorageV2 GRS with lifecycle management policy. Tiering to Cool (30d), Archive (90d),
     Delete (365d). Separate logs prefix rule. Versioning and change feed enabled.
@@ -3753,6 +3921,7 @@ entries:
   status: implemented
   path: compute/service-fabric-managed/
   source: https://learn.microsoft.com/en-us/azure/service-fabric/overview-managed-cluster
+  origin: custom
   description: >
     Service Fabric Managed Cluster (Basic SKU) with primary node type (3x Standard_D2s_v3).
     Windows Server 2022, 128GB data disk, LB rule on port 443.
@@ -3771,6 +3940,7 @@ entries:
   status: implemented
   path: industry/azure-orbital/
   source: https://learn.microsoft.com/en-us/azure/orbital/overview
+  origin: custom
   description: >
     Azure Orbital spacecraft registration with NORAD ID, TLE data, and S-band downlink link.
     Ground station as a service for LEO satellite telemetry.
@@ -3788,6 +3958,7 @@ entries:
   status: implemented
   path: industry/iot-hub-dps/
   source: https://learn.microsoft.com/en-us/azure/iot-dps/about-iot-dps
+  origin: custom
   description: >
     IoT Hub S1 with DPS (hashed allocation). Zero-touch device provisioning pattern
     with linked hub for automatic device registration.
@@ -3805,6 +3976,7 @@ entries:
   status: implemented
   path: security/defender-for-iot/
   source: https://learn.microsoft.com/en-us/azure/defender-for-iot/organizations/overview
+  origin: custom
   description: >
     Defender for IoT Security Solution on IoT Hub S1. All 15 recommendations enabled,
     90-day Log Analytics retention, raw events export.
@@ -3822,6 +3994,7 @@ entries:
   status: implemented
   path: security/managed-identity-federation/
   source: https://learn.microsoft.com/en-us/azure/active-directory/workload-identities/workload-identity-federation
+  origin: custom
   description: >
     User-assigned managed identity with OIDC federated identity credential for AKS workload identity.
     Storage Blob Data Reader RBAC assignment. Passwordless auth pattern.
@@ -3840,6 +4013,7 @@ entries:
   status: implemented
   path: networking/firewall-premium/
   source: https://learn.microsoft.com/en-us/azure/firewall/premium-features
+  origin: custom
   description: >
     Azure Firewall Premium with IDPS Alert mode, management subnet, Premium policy.
     Diagnostic settings for all 4 log categories to 90-day Log Analytics workspace.
@@ -3858,6 +4032,7 @@ entries:
   status: implemented
   path: networking/private-link-service/
   source: https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview
+  origin: custom
   description: >
     Private Link Service with Standard ILB and NAT IP configuration. Provider subnet with
     network policies disabled. Service alias for consumer Private Endpoint connections.
@@ -3874,6 +4049,7 @@ entries:
   status: implemented
   path: networking/agic-aks/
   source: https://learn.microsoft.com/en-us/azure/application-gateway/ingress-controller-overview
+  origin: custom
   description: >
     AKS with AGIC add-on and WAF_v2 Application Gateway. Azure CNI, system identity,
     OWASP 3.2 WAF in Detection mode.
@@ -3893,6 +4069,7 @@ entries:
   status: implemented
   path: devops/image-builder/
   source: https://learn.microsoft.com/en-us/azure/virtual-machines/image-builder-overview
+  origin: custom
   description: >
     Azure Image Builder with Shared Image Gallery. Ubuntu 22.04 LTS hardening template,
     user-assigned identity, versioned SIG distribution.
@@ -3910,6 +4087,7 @@ entries:
   status: implemented
   path: devops/azure-dev-box/
   source: https://learn.microsoft.com/en-us/azure/dev-box/overview-what-is-microsoft-dev-box
+  origin: custom
   description: >
     Azure Dev Center with Dev Box project. Cloud-hosted developer workstations.
     System-assigned identity on Dev Center.
@@ -3928,6 +4106,7 @@ entries:
   status: implemented
   description: Self-service cloud environments for development teams with governance guardrails
   source: https://learn.microsoft.com/en-us/azure/deployment-environments/overview-what-is-azure-deployment-environments
+  origin: custom
   tags:
     - deployment-environments
     - devcenter
@@ -3943,6 +4122,7 @@ entries:
   status: implemented
   description: Resilience testing via controlled fault injection using Azure Chaos Studio
   source: https://learn.microsoft.com/en-us/azure/chaos-studio/chaos-studio-overview
+  origin: custom
   tags:
     - chaos-studio
     - chaos-engineering
@@ -3958,6 +4138,7 @@ entries:
   status: implemented
   description: On-demand lab environments for training and education with auto-shutdown and quota controls
   source: https://learn.microsoft.com/en-us/azure/lab-services/lab-services-overview
+  origin: custom
   tags:
     - lab-services
     - education
@@ -3973,6 +4154,7 @@ entries:
   status: implemented
   description: Cloud migration assessment and planning hub with Log Analytics and storage
   source: https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview
+  origin: custom
   tags:
     - azure-migrate
     - migration
@@ -3988,6 +4170,7 @@ entries:
   status: implemented
   description: Proactive recommendation alerts using Azure Advisor with Monitor Action Groups
   source: https://learn.microsoft.com/en-us/azure/advisor/advisor-overview
+  origin: custom
   tags:
     - azure-advisor
     - recommendations
@@ -4003,6 +4186,7 @@ entries:
   status: implemented
   description: Resource inventory and KQL queries stored as shared queries for team reuse
   source: https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview
+  origin: custom
   tags:
     - resource-graph
     - kql
@@ -4016,8 +4200,9 @@ entries:
   category: governance
   path: governance/azure-blueprints/
   status: implemented
-  description: Governance scaffolding (deprecated Nov 2026 � migrate to Bicep/Terraform modules)
+  description: Governance scaffolding (deprecated Nov 2026 ï¿½ migrate to Bicep/Terraform modules)
   source: https://learn.microsoft.com/en-us/azure/governance/blueprints/overview
+  origin: custom
   tags:
     - azure-blueprints
     - governance
@@ -4033,6 +4218,7 @@ entries:
   status: implemented
   description: CAF enterprise-scale management group hierarchy for policy and RBAC inheritance
   source: https://learn.microsoft.com/en-us/azure/governance/management-groups/overview
+  origin: custom
   tags:
     - management-groups
     - governance
@@ -4047,6 +4233,7 @@ entries:
   status: implemented
   description: Extend Azure management to on-premises and multi-cloud Kubernetes clusters via Arc
   source: https://learn.microsoft.com/en-us/azure/azure-arc/kubernetes/overview
+  origin: custom
   tags:
     - azure-arc
     - kubernetes
@@ -4062,6 +4249,7 @@ entries:
   status: implemented
   description: Extend Azure SQL management to on-premises SQL Server instances via Arc
   source: https://learn.microsoft.com/en-us/sql/sql-server/azure-arc/overview
+  origin: custom
   tags:
     - azure-arc
     - sql-server
@@ -4076,6 +4264,7 @@ entries:
   status: implemented
   description: VM replication and automated failover across Azure regions
   source: https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview
+  origin: custom
   tags:
     - site-recovery
     - disaster-recovery
@@ -4090,6 +4279,7 @@ entries:
   status: implemented
   description: Modern backup vault (DataProtection API) for Blobs, Disks, AKS, and PostgreSQL
   source: https://learn.microsoft.com/en-us/azure/backup/backup-vault-overview
+  origin: custom
   tags:
     - backup-vault
     - disaster-recovery
@@ -4104,6 +4294,7 @@ entries:
   status: implemented
   description: Site-to-site IPsec VPN connectivity between on-premises and Azure VNets
   source: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways
+  origin: custom
   tags:
     - vpn-gateway
     - networking
@@ -4119,6 +4310,7 @@ entries:
   status: implemented
   description: Internal Standard Load Balancer for private backend tier traffic distribution
   source: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-internal-overview
+  origin: custom
   tags:
     - load-balancer
     - networking
@@ -4133,6 +4325,7 @@ entries:
   status: implemented
   description: WAF-enabled Application Gateway v2 for L7 load balancing and OWASP protection
   source: https://learn.microsoft.com/en-us/azure/application-gateway/overview
+  origin: custom
   tags:
     - application-gateway
     - waf
@@ -4148,6 +4341,7 @@ entries:
   status: implemented
   description: Managed search-as-a-service with semantic AI ranking (formerly Cognitive Search)
   source: https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search
+  origin: custom
   tags:
     - azure-search
     - cognitive-search
@@ -4163,6 +4357,7 @@ entries:
   status: implemented
   description: ML-powered document extraction for invoices, receipts, and custom forms
   source: https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview
+  origin: custom
   tags:
     - document-intelligence
     - form-recognizer
@@ -4178,6 +4373,7 @@ entries:
   status: implemented
   description: AI-powered video analysis for transcription, faces, topics, and sentiment
   source: https://learn.microsoft.com/en-us/azure/azure-video-indexer/video-indexer-overview
+  origin: custom
   tags:
     - video-indexer
     - ai-ml
@@ -4193,6 +4389,7 @@ entries:
   status: implemented
   description: Production-grade Key Vault Premium with HSM, purge protection, RBAC, and private access
   source: https://learn.microsoft.com/en-us/azure/key-vault/general/security-features
+  origin: custom
   tags:
     - key-vault
     - security
@@ -4208,6 +4405,7 @@ entries:
   status: implemented
   description: Unified analytics workspace with ADLS Gen2, SQL pools, and Spark
   source: https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is
+  origin: custom
   tags:
     - synapse
     - data-analytics
@@ -4223,6 +4421,7 @@ entries:
   status: implemented
   description: Apache Spark-based analytics platform with Premium workspace and Unity Catalog
   source: https://learn.microsoft.com/en-us/azure/databricks/introduction/
+  origin: custom
   tags:
     - databricks
     - spark
@@ -4237,6 +4436,7 @@ entries:
   status: implemented
   description: Serverless data integration and ETL/ELT pipelines with system identity
   source: https://learn.microsoft.com/en-us/azure/data-factory/introduction
+  origin: custom
   tags:
     - data-factory
     - etl
@@ -4251,6 +4451,7 @@ entries:
   status: implemented
   description: Unified data governance, cataloging, and lineage with Microsoft Purview
   source: https://learn.microsoft.com/en-us/azure/purview/overview
+  origin: custom
   tags:
     - purview
     - data-governance
@@ -4266,6 +4467,7 @@ entries:
   status: implemented
   description: Managed Hadoop/Spark clusters for big data processing with ADLS Gen2 storage
   source: https://learn.microsoft.com/en-us/azure/hdinsight/hdinsight-overview
+  origin: custom
   tags:
     - hdinsight
     - hadoop
@@ -4281,6 +4483,7 @@ entries:
   status: implemented
   description: Real-time stream processing with SQL queries over IoT and event data
   source: https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-introduction
+  origin: custom
   tags:
     - stream-analytics
     - real-time
@@ -4296,6 +4499,7 @@ entries:
   status: implemented
   description: Serverless on-demand container execution without VM management
   source: https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview
+  origin: custom
   tags:
     - container-instances
     - aci
@@ -4311,6 +4515,7 @@ entries:
   status: implemented
   description: API gateway with developer portal for API discovery, testing, and subscription
   source: https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts
+  origin: custom
   tags:
     - api-management
     - developer-portal
@@ -4326,6 +4531,7 @@ entries:
   status: implemented
   description: Event-driven publish-subscribe messaging with custom topics and queue subscriptions
   source: https://learn.microsoft.com/en-us/azure/event-grid/overview
+  origin: custom
   tags:
     - event-grid
     - integration
@@ -4341,6 +4547,7 @@ entries:
   status: implemented
   description: Large-scale parallel and HPC workload processing with Azure Batch
   source: https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview
+  origin: custom
   tags:
     - azure-batch
     - hpc
@@ -4356,6 +4563,7 @@ entries:
   status: implemented
   description: Multi-channel communications platform (SMS, email, voice, chat) embedded in apps
   source: https://learn.microsoft.com/en-us/azure/communication-services/overview
+  origin: custom
   tags:
     - communication-services
     - sms
@@ -4372,6 +4580,7 @@ entries:
   status: implemented
   description: HPC cluster orchestration with auto-scaling compute nodes and scheduler support
   source: https://learn.microsoft.com/en-us/azure/cyclecloud/overview
+  origin: custom
   tags:
     - cyclecloud
     - hpc
@@ -4387,6 +4596,7 @@ entries:
   status: implemented
   description: Virtual Machine Scale Sets with CPU-based autoscaling for elastic compute
   source: https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview
+  origin: custom
   tags:
     - vmss
     - autoscale
@@ -4402,6 +4612,7 @@ entries:
   status: implemented
   description: High-throughput NFS caching for HPC workloads with sub-millisecond latency
   source: https://learn.microsoft.com/en-us/azure/hpc-cache/hpc-cache-overview
+  origin: custom
   tags:
     - hpc-cache
     - hpc
@@ -4417,6 +4628,7 @@ entries:
   status: implemented
   description: Dynamic BGP routing between NVAs and Azure VNets via Route Server
   source: https://learn.microsoft.com/en-us/azure/route-server/overview
+  origin: custom
   tags:
     - route-server
     - bgp
@@ -4432,6 +4644,7 @@ entries:
   status: implemented
   description: Centralized VNet governance with connectivity configurations and security admin rules
   source: https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview
+  origin: custom
   tags:
     - virtual-network-manager
     - networking
@@ -4447,6 +4660,7 @@ entries:
   status: implemented
   description: Conditional DNS forwarding for hybrid DNS resolution without custom DNS VMs
   source: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview
+  origin: custom
   tags:
     - private-dns-resolver
     - dns
@@ -4697,7 +4911,7 @@ entries:
   name: Azure Spring Apps
   category: compute
   path: compute/azure-spring-apps
-  description: Azure Spring Apps (Basic B0) for Java microservices hosting — retiring March 2028.
+  description: Azure Spring Apps (Basic B0) for Java microservices hosting â€” retiring March 2028.
   tags: [spring-apps, java, microservices, compute, terraform, bicep, caf]
 - id: azure-container-apps-jobs
   pattern: 229
