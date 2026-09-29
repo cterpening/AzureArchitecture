@@ -889,3 +889,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Resource Group, Log Analytics Workspace, Arc Data Controller (ARM template)
+
+## Pattern #235 - Microsoft Entra External ID (B2C)
+- **Path**: security/entra-external-id/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, Azure AD B2C Directory (PremiumP1)

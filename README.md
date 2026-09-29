@@ -296,6 +296,8 @@ Catalog entries should use one of these statuses:
 | Azure Red Hat OpenShift (ARO) | compute | ✅ implemented | `compute/azure-red-hat-openshift/` | [ARO](https://learn.microsoft.com/en-us/azure/openshift/intro-openshift) |
 | Azure VMware Solution (AVS) | hybrid | ✅ implemented | `hybrid/azure-vmware-solution/` | [AVS](https://learn.microsoft.com/en-us/azure/azure-vmware/introduction) |
 | Azure Arc-enabled Data Services | hybrid | ✅ implemented | `hybrid/arc-data-services/` | [Arc Data Services](https://learn.microsoft.com/en-us/azure/azure-arc/data/overview) |
+| Microsoft Entra External ID (B2C) | security | ✅ implemented | `security/entra-external-id/` | [Entra External ID](https://learn.microsoft.com/en-us/azure/active-directory-b2c/overview) |
+
 
 
 

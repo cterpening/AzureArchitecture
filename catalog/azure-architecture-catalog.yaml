@@ -4741,4 +4741,11 @@ entries:
   path: hybrid/arc-data-services
   description: Arc Data Controller with Log Analytics, supporting Arc SQL MI and Arc PostgreSQL on any Kubernetes.
   tags: [arc, data-services, sql-mi, postgresql, hybrid, terraform, bicep, caf]
+- id: entra-external-id
+  pattern: 235
+  name: Microsoft Entra External ID (B2C)
+  category: security
+  path: security/entra-external-id
+  description: Azure AD B2C tenant (PremiumP1) for CIAM with user flows, MFA, and social identity providers.
+  tags: [b2c, entra, ciam, identity, security, terraform, bicep, caf]
 # Made with Bob
