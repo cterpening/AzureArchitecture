@@ -4755,4 +4755,11 @@ entries:
   path: ai-ml/azure-ai-foundry
   description: AI Foundry Hub + Project with Storage, Key Vault, and Application Insights for enterprise AI development.
   tags: [ai-foundry, ai-studio, hub, project, ai-ml, terraform, bicep, caf]
+- id: azure-container-storage
+  pattern: 237
+  name: Azure Container Storage
+  category: storage
+  path: storage/azure-container-storage
+  description: AKS cluster with Azure Container Storage extension for NVMe/SCSI persistent volumes for stateful workloads.
+  tags: [container-storage, aks, nvme, persistent-volumes, storage, terraform, bicep, caf]
 # Made with Bob

@@ -901,3 +901,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Resource Group, Storage Account, Key Vault, Application Insights, AI Foundry Hub + Project (ARM template)
+
+## Pattern #237 - Azure Container Storage
+- **Path**: storage/azure-container-storage/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, AKS Cluster (Standard_L8s_v3), Container Storage Extension (ARM template)
