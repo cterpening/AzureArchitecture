@@ -4846,4 +4846,11 @@ entries:
   path: networking/apim-internal-vnet
   description: APIM Developer in Internal VNet mode with private-only gateway, no public endpoint.
   tags: [apim, internal-vnet, api-gateway, networking, terraform, bicep, caf]
+- id: private-endpoint-hub
+  pattern: 250
+  name: Azure Private Endpoint Hub
+  category: networking
+  path: networking/private-endpoint-hub
+  description: Centralized hub VNet with 12 private DNS zones, DNS Private Resolver, and private endpoints for Storage/KV.
+  tags: [private-endpoint, private-link, dns, hub-spoke, networking, terraform, bicep, caf]
 # Made with Bob
