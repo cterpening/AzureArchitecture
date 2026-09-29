@@ -955,3 +955,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Resource Group, VNet, HPC Subnet, Premium FileStorage, Slurm Share, CycleCloud Scheduler VM
+
+## Pattern #246 - Azure Well-Architected Governance
+- **Path**: governance/waf-governance/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, Log Analytics Workspace (90d), Monitor Action Group, Diagnostic Settings
