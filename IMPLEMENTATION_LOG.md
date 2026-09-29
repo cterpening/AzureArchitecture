@@ -394,3 +394,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: IoT Hub S1, DPS (S1, hashed allocation), linked hub, Log Analytics
 - **Notes**: Zero-touch provisioning, X.509/TPM attestation support
 
+
+## Pattern #158 — Azure Defender for IoT
+- **Path**: security/defender-for-iot/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: IoT Hub S1, IoT Security Solution (15 recommendations), Log Analytics (90d)
+- **Notes**: Raw events export, anomaly detection, Sentinel-ready
+

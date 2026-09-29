@@ -219,6 +219,7 @@ Catalog entries should use one of these statuses:
 | Azure Service Fabric Managed Cluster | compute | ✅ implemented | `compute/service-fabric-managed/` | [SF Managed Cluster overview](https://learn.microsoft.com/en-us/azure/service-fabric/overview-managed-cluster) |
 | Azure Orbital Ground Station | industry | ✅ implemented | `industry/azure-orbital/` | [Azure Orbital overview](https://learn.microsoft.com/en-us/azure/orbital/overview) |
 | Azure IoT Hub Device Provisioning Service | industry | ✅ implemented | `industry/iot-hub-dps/` | [IoT Hub DPS overview](https://learn.microsoft.com/en-us/azure/iot-dps/about-iot-dps) |
+| Azure Defender for IoT | security | ✅ implemented | `security/defender-for-iot/` | [Defender for IoT overview](https://learn.microsoft.com/en-us/azure/defender-for-iot/organizations/overview) |
 
 ## Per-Solution Documentation Standard
 

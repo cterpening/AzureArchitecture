@@ -3799,4 +3799,21 @@ entries:
     - terraform
     - bicep
     - caf
+- id: security-defender-for-iot
+  title: Azure Defender for IoT
+  category: security
+  status: implemented
+  path: security/defender-for-iot/
+  source: https://learn.microsoft.com/en-us/azure/defender-for-iot/organizations/overview
+  description: >
+    Defender for IoT Security Solution on IoT Hub S1. All 15 recommendations enabled,
+    90-day Log Analytics retention, raw events export.
+  tags:
+    - defender
+    - iot
+    - security
+    - threat-detection
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

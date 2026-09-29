@@ -1,0 +1,6 @@
+location            = "eastus2"
+environment         = "dev"
+workload            = "defiot"
+owner               = "security-team"
+cost_center         = "CC-000"
+data_classification = "Confidential"
