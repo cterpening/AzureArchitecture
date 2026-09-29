@@ -4853,4 +4853,11 @@ entries:
   path: networking/private-endpoint-hub
   description: Centralized hub VNet with 12 private DNS zones, DNS Private Resolver, and private endpoints for Storage/KV.
   tags: [private-endpoint, private-link, dns, hub-spoke, networking, terraform, bicep, caf]
+- id: azure-sentinel
+  pattern: 251
+  name: Azure Monitor SIEM (Sentinel)
+  category: security
+  path: security/azure-sentinel
+  description: Microsoft Sentinel enabled on Log Analytics workspace for cloud-native SIEM and SOAR.
+  tags: [sentinel, siem, soar, log-analytics, security, terraform, bicep, caf]
 # Made with Bob
