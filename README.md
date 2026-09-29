@@ -205,6 +205,7 @@ Catalog entries should use one of these statuses:
 | Azure Container Registry Premium (Geo-Replication) | devops | ✅ implemented | `devops/acr-premium/` | [ACR geo-replication](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-geo-replication) |
 | Azure Static Web Apps (Hybrid Rendering) | web | ✅ implemented | `web/static-web-apps-hybrid/` | [SWA hybrid rendering](https://learn.microsoft.com/en-us/azure/static-web-apps/overview) |
 | Azure OpenAI Batch API | ai-ml | ✅ implemented | `ai-ml/openai-batch/` | [Azure OpenAI Batch](https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/batch) |
+| Azure Event Hubs Capture to ADLS Gen2 | data | ✅ implemented | `data/event-hubs-capture/` | [Event Hubs Capture overview](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-capture-overview) |
 
 ## Per-Solution Documentation Standard
 

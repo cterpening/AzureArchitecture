@@ -1,0 +1,8 @@
+location                 = "eastus2"
+environment              = "dev"
+workload                 = "ehcapture"
+owner                    = "data-team"
+cost_center              = "CC-000"
+data_classification      = "Internal"
+capture_interval_seconds = 300
+capture_size_limit_bytes = 314572800
