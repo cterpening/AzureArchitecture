@@ -129,8 +129,9 @@ resource openAiAccount 'Microsoft.CognitiveServices/accounts@2023-05-01' = {
   }
 }
 
+// rev B: upgraded from gpt-4 0613 (retired Nov 2025)
 resource gpt4Deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
-  name: 'gpt-4'
+  name: 'gpt-4o'
   parent: openAiAccount
   sku: {
     name: 'Standard'
@@ -139,8 +140,8 @@ resource gpt4Deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-0
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4'
-      version: '0613'
+      name: 'gpt-4o'
+      version: '2024-11-20'
     }
   }
 }
