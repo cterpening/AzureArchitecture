@@ -312,6 +312,8 @@ Catalog entries should use one of these statuses:
 | Multi-region APIM + Event Grid Fanout | integration | ✅ implemented | `integration/apim-event-grid-fanout/` | [APIM + Event Grid](https://learn.microsoft.com/en-us/azure/api-management/api-management-event-grid-integration) |
 | Azure API Management Internal VNet | networking | ✅ implemented | `networking/apim-internal-vnet/` | [APIM Internal VNet](https://learn.microsoft.com/en-us/azure/api-management/api-management-using-with-internal-vnet) |
 | Azure Private Endpoint Hub (#250) | networking | ✅ implemented | `networking/private-endpoint-hub/` | [Private Link Hub](https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network) |
+| Azure Monitor SIEM (Sentinel) | security | ✅ implemented | `security/azure-sentinel/` | [Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/overview) |
+
 
 
 

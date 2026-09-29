@@ -985,3 +985,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Hub VNet, Private DNS Zones (12), DNS Private Resolver, Private Endpoints (Storage, KV)
+
+## Pattern #251 - Azure Monitor SIEM (Microsoft Sentinel)
+- **Path**: security/azure-sentinel/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, Log Analytics Workspace, Sentinel Onboarding
