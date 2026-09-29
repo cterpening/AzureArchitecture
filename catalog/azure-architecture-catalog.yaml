@@ -4425,4 +4425,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-virtual-network-manager
+  name: Azure Virtual Network Manager
+  category: networking
+  path: networking/azure-virtual-network-manager/
+  status: implemented
+  description: Centralized VNet governance with connectivity configurations and security admin rules
+  source: https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview
+  tags:
+    - virtual-network-manager
+    - networking
+    - governance
+    - connectivity
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
