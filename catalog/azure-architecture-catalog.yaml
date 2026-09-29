@@ -4244,4 +4244,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-purview
+  name: Microsoft Purview
+  category: data
+  path: data/azure-purview/
+  status: implemented
+  description: Unified data governance, cataloging, and lineage with Microsoft Purview
+  source: https://learn.microsoft.com/en-us/azure/purview/overview
+  tags:
+    - purview
+    - data-governance
+    - data-catalog
+    - lineage
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
