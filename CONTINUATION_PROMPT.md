@@ -1,16 +1,47 @@
 # AzureSandbox Continuation Prompt
 
+## Repo Charter
+
+This is a **living repository** — a starting point for Azure IaC work, not a static snapshot.
+It is intended to be used as-is for sandbox exploration, or forked as a template for real workloads.
+
+### Three types of ongoing work
+
+| Work type | Description |
+|---|---|
+| **New patterns** | Add new Architecture Center or custom patterns following the folder convention |
+| **Pattern quality** | Improve existing patterns — CAF gaps, model version updates, hardening |
+| **Maintenance** | Model inventory review (6-month), check for new Architecture Center articles, retire stale entries |
+
+---
+
 ## Folder Convention (IMPORTANT)
 
-- **`origin: azure-architecture-center`** patterns → `<category>/<slug>/` (e.g. `networking/hub-spoke-topology/`)
+- **`origin: azure-architecture-center`** patterns → `<category>/<slug>/`
   - Source URL must point to a specific `learn.microsoft.com/en-us/azure/architecture/` article
-- **`origin: custom`** patterns (new) → `custom/<category>/<slug>/` (e.g. `custom/networking/nat-gateway/`)
+- **`origin: custom`** patterns (new) → `custom/<category>/<slug>/`
   - Source URL is the best available Microsoft docs link for the service/feature
   - Existing custom entries in standard category folders are grandfathered — do NOT move them
+- **Assessments** → `<pattern>/assessment/CAF_ASSESSMENT.md` (and optionally `INTEGRATION_GUIDE.md`)
+  - Use `_template/assessment/CAF_ASSESSMENT.md` as the starting template
 
+---
+
+## AI Model Maintenance
+
+- All OpenAI model names/versions are tracked in `ai-ml/MODEL_INVENTORY.md`
+- **Review every 6 months** — update model versions, check retirement notices, fix patterns
+- Next review due: **2027-03-29**
+- When updating a model: fix both `main.tf` AND `bicep/main.bicep`, commit with:
+  `fix: update model versions in <pattern> per MODEL_INVENTORY review`
+
+---
 
 ## Goal
-Continue adding Azure Architecture Center IaC patterns (Terraform + Bicep) to `C:\src\AzureSandbox`, working through as many reference architectures as possible. The ultimate goal is to capture all major Azure Architecture Center patterns.
+Maintain and grow a high-quality Azure IaC pattern library. Primary focus areas (in order):
+1. **Quality over quantity** — CAF-compliant, validated, well-documented patterns
+2. **Faithful Architecture Center coverage** — patterns with `origin: azure-architecture-center` should faithfully implement the linked article
+3. **Useful custom patterns** — `origin: custom` patterns should be genuinely useful starting points, not padding
 
 ## Instructions
 
