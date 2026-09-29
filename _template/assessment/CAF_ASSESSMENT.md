@@ -81,6 +81,16 @@ List gaps in priority order with the specific `main.tf` / `bicep/main.bicep` cha
 
 ---
 
+## Revision History
+
+| Rev | Date | Author | Score (sandbox / prod) | Changes |
+|---|---|---|---|---|
+| A | {YYYY-MM-DD} | {author} | {x%} / {y%} | Initial assessment. |
+
+_Add a new row each time the assessment is updated. Do not edit previous rows._
+
+---
+
 ## Notes
 
 _Any pattern-specific caveats, known provider limitations, or deferred items._

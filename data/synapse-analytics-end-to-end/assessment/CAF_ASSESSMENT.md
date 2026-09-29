@@ -118,3 +118,13 @@
 | High | LRS storage | Set `storage_replication = "GRS"` for production | `storage_replication` |
 | Medium | No exfiltration protection | Set `enable_data_exfiltration_protection = true` — **plan carefully, irreversible** | `enable_data_exfiltration_protection` |
 | Low | Spark node sizing | Add Spark sizing guidance table to README | Docs only |
+
+---
+
+## Revision History
+
+| Rev | Date | Author | Score (sandbox / prod) | Changes |
+|---|---|---|---|---|
+| A | 2026-09-29 | IBM Bob | 74% / 90% | Initial assessment against `data/synapse-analytics-end-to-end/`. Added `enable_private_endpoints`, `enable_data_exfiltration_protection`, `enable_budget_alert` feature flags to IaC. |
+
+_Next revision (Rev B) due when a flag is promoted to default=true, a new gap is found, or at the next scheduled CAF review._
