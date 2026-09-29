@@ -266,3 +266,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: ACR Premium, Log Analytics Workspace, Diagnostic Settings
 - **Notes**: System-assigned identity, geo-replication to westus2 + northeurope, admin user disabled
 
+
+## Pattern #142 — Azure Static Web Apps (Hybrid Rendering)
+- **Path**: web/static-web-apps-hybrid/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Static Web App (Standard), Log Analytics Workspace
+- **Notes**: Standard SKU enables SSR hybrid rendering, staging environments enabled
+

@@ -203,6 +203,7 @@ Catalog entries should use one of these statuses:
 | Azure Cognitive Services Multi-Service | ai-ml | ✅ implemented | `ai-ml/cognitive-services/` | [Azure AI services overview](https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services) |
 | Azure Bot Service | ai-ml | ✅ implemented | `ai-ml/azure-bot-service/` | [Azure Bot Service overview](https://learn.microsoft.com/en-us/azure/bot-service/bot-service-overview) |
 | Azure Container Registry Premium (Geo-Replication) | devops | ✅ implemented | `devops/acr-premium/` | [ACR geo-replication](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-geo-replication) |
+| Azure Static Web Apps (Hybrid Rendering) | web | ✅ implemented | `web/static-web-apps-hybrid/` | [SWA hybrid rendering](https://learn.microsoft.com/en-us/azure/static-web-apps/overview) |
 
 ## Per-Solution Documentation Standard
 

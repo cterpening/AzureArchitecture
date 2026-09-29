@@ -3525,4 +3525,21 @@ entries:
     - terraform
     - bicep
     - caf
+- id: web-static-web-apps-hybrid
+  title: Azure Static Web Apps (Hybrid Rendering)
+  category: web
+  status: implemented
+  path: web/static-web-apps-hybrid/
+  source: https://learn.microsoft.com/en-us/azure/static-web-apps/overview
+  description: >
+    Static Web Apps Standard SKU with hybrid rendering (SSR + static). Staging environments,
+    custom domains, and Log Analytics integration.
+  tags:
+    - static-web-apps
+    - hybrid-rendering
+    - ssr
+    - web
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
