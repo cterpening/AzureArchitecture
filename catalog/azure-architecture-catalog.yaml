@@ -3405,7 +3405,7 @@ entries:
   path: data/cosmos-db-serverless/
   source: https://learn.microsoft.com/en-us/azure/cosmos-db/serverless
   description: >
-    Azure Cosmos DB for NoSQL in Serverless capacity mode — pay per RU consumed, no provisioned
+    Azure Cosmos DB for NoSQL in Serverless capacity mode ï¿½ pay per RU consumed, no provisioned
     throughput. Deploys a Cosmos DB account with EnableServerless capability, SQL database,
     and items container with /id partition key and consistent indexing.
   tags:
@@ -3425,7 +3425,7 @@ entries:
   description: >
     Azure Database for MariaDB (Basic B_Gen5_1, v10.3) with SSL enforcement, TLS 1.2 minimum,
     public network access disabled, auto-grow storage, and 7-day backup retention.
-    NOTE: Azure Database for MariaDB retires September 19, 2025 — migrate to MySQL Flexible Server.
+    NOTE: Azure Database for MariaDB retires September 19, 2025 ï¿½ migrate to MySQL Flexible Server.
   tags:
     - mariadb
     - mysql-compatible
@@ -3440,7 +3440,7 @@ entries:
   path: industry/iot-central/
   source: https://learn.microsoft.com/en-us/azure/iot-central/core/overview-iot-central
   description: >
-    Azure IoT Central (ST1 SKU) — fully managed IoT SaaS with built-in device management,
+    Azure IoT Central (ST1 SKU) ï¿½ fully managed IoT SaaS with built-in device management,
     dashboards, rules engine, and data export. System-assigned identity for credential-less
     data export to Event Hubs or Storage. No IoT Hub or Stream Analytics required.
   tags:
@@ -4016,7 +4016,7 @@ entries:
   category: governance
   path: governance/azure-blueprints/
   status: implemented
-  description: Governance scaffolding (deprecated Nov 2026 — migrate to Bicep/Terraform modules)
+  description: Governance scaffolding (deprecated Nov 2026 ï¿½ migrate to Bicep/Terraform modules)
   source: https://learn.microsoft.com/en-us/azure/governance/blueprints/overview
   tags:
     - azure-blueprints
@@ -4452,6 +4452,20 @@ entries:
     - dns
     - networking
     - hybrid
+    - terraform
+    - bicep
+    - caf
+- id: azure-firewall-manager
+  pattern: 201
+  name: Azure Firewall Manager
+  category: networking
+  path: networking/azure-firewall-manager
+  description: Centralized Azure Firewall policy management with Premium tier, threat intelligence, and Log Analytics integration.
+  tags:
+    - firewall-manager
+    - firewall-policy
+    - premium
+    - networking
     - terraform
     - bicep
     - caf
