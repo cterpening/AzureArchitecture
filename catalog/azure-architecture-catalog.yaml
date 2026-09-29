@@ -4769,4 +4769,11 @@ entries:
   path: storage/azure-elastic-san
   description: Elastic SAN with Premium_LRS SKU, iSCSI volume group, and 256 GiB volume for consolidated block storage.
   tags: [elastic-san, iscsi, block-storage, storage, terraform, bicep, caf]
+- id: azure-payment-hsm
+  pattern: 239
+  name: Azure Payment HSM
+  category: security
+  path: security/azure-payment-hsm
+  description: Thales payShield 10K dedicated HSM for PCI-DSS payment key management in an isolated delegated subnet.
+  tags: [payment-hsm, hsm, pci-dss, thales, security, terraform, bicep, caf]
 # Made with Bob
