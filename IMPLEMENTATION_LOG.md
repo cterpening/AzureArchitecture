@@ -434,3 +434,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: AKS (Azure CNI, AGIC add-on), App Gateway WAF_v2, VNet, PIP, Log Analytics
 - **Notes**: OWASP 3.2 Detection mode, system identity, Azure CNI required
 
+
+## Pattern #163 — Azure Image Builder
+- **Path**: devops/image-builder/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: User Identity, SIG, Image Definition (Ubuntu 22.04 hardened), ARM template (AIB template)
+- **Notes**: azurerm_image_builder_template not in 3.x, uses ARM deployment
+

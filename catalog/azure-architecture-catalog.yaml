@@ -3887,4 +3887,21 @@ entries:
     - terraform
     - bicep
     - caf
+- id: devops-image-builder
+  title: Azure Image Builder
+  category: devops
+  status: implemented
+  path: devops/image-builder/
+  source: https://learn.microsoft.com/en-us/azure/virtual-machines/image-builder-overview
+  description: >
+    Azure Image Builder with Shared Image Gallery. Ubuntu 22.04 LTS hardening template,
+    user-assigned identity, versioned SIG distribution.
+  tags:
+    - image-builder
+    - shared-image-gallery
+    - vm-images
+    - devops
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
