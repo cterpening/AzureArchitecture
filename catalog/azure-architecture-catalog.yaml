@@ -3852,4 +3852,20 @@ entries:
     - terraform
     - bicep
     - caf
+- id: networking-private-link-service
+  title: Azure Private Link Service
+  category: networking
+  status: implemented
+  path: networking/private-link-service/
+  source: https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview
+  description: >
+    Private Link Service with Standard ILB and NAT IP configuration. Provider subnet with
+    network policies disabled. Service alias for consumer Private Endpoint connections.
+  tags:
+    - private-link
+    - private-link-service
+    - networking
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
