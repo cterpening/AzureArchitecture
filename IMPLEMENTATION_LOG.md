@@ -478,3 +478,10 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Status**: implemented
 - **Resources**: Migrate Project (ARM), Log Analytics, Storage Account
 - **Notes**: azurerm_migrate_project not in 3.x; uses ARM template deployment
+
+## Pattern #169 - Azure Advisor + Recommendations
+- **Path**: governance/azure-advisor/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Log Analytics, Action Group, Activity Log Alert
+- **Notes**: Advisor itself is a built-in service; pattern wires up alert routing

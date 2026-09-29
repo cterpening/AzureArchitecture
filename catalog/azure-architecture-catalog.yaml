@@ -3981,4 +3981,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-advisor
+  name: Azure Advisor + Recommendations
+  category: governance
+  path: governance/azure-advisor/
+  status: implemented
+  description: Proactive recommendation alerts using Azure Advisor with Monitor Action Groups
+  source: https://learn.microsoft.com/en-us/azure/advisor/advisor-overview
+  tags:
+    - azure-advisor
+    - recommendations
+    - governance
+    - monitoring
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
