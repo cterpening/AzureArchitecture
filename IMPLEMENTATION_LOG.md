@@ -979,3 +979,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Resource Group, VNet, APIM Subnet, APIM (Internal VNet mode)
+
+## Pattern #250 - Azure Private Endpoint Hub
+- **Path**: networking/private-endpoint-hub/ (pre-existing pattern, assigned #250)
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Hub VNet, Private DNS Zones (12), DNS Private Resolver, Private Endpoints (Storage, KV)
