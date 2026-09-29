@@ -225,6 +225,7 @@ Catalog entries should use one of these statuses:
 | Azure Private Link Service | networking | ✅ implemented | `networking/private-link-service/` | [Private Link Service overview](https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview) |
 | Azure Application Gateway Ingress Controller (AGIC) on AKS | networking | ✅ implemented | `networking/agic-aks/` | [AGIC overview](https://learn.microsoft.com/en-us/azure/application-gateway/ingress-controller-overview) |
 | Azure Image Builder | devops | ✅ implemented | `devops/image-builder/` | [Azure Image Builder overview](https://learn.microsoft.com/en-us/azure/virtual-machines/image-builder-overview) |
+| Azure Dev Box | devops | ✅ implemented | `devops/azure-dev-box/` | [Azure Dev Box overview](https://learn.microsoft.com/en-us/azure/dev-box/overview-what-is-microsoft-dev-box) |
 
 ## Per-Solution Documentation Standard
 

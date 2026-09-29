@@ -1,0 +1,38 @@
+# Azure Dev Box
+
+## Summary
+Azure Dev Center with a Dev Box project. Dev Box provides cloud-hosted developer workstations that can be spun up from standardised image pools.
+
+## Source
+[Azure Dev Box overview](https://learn.microsoft.com/en-us/azure/dev-box/overview-what-is-microsoft-dev-box)
+
+## Category
+devops
+
+## Status
+✅ implemented
+
+## Architecture Overview
+A Dev Center is the management hub for Dev Box. Projects map to development teams and can limit the number of Dev Boxes per developer. Dev Box definitions (image + compute) and pools are added post-deployment.
+
+## Deployed Resources
+| Resource | Description |
+|---|---|
+| `azurerm_dev_center` | Dev Center with system identity |
+| `azurerm_dev_center_project` | Project for a development team |
+
+## Prerequisites
+- Terraform ≥ 1.3 / Azure CLI with Bicep
+- Microsoft Intune-joined developer workstations require appropriate AAD configuration
+
+## Usage
+```bash
+cd devops/azure-dev-box
+cp terraform.tfvars.example terraform.tfvars
+terraform init && terraform validate && terraform plan
+```
+
+## Customisation
+- Add Dev Box definitions via Azure portal or ARM after infrastructure is in place
+- Add network connections to attach Dev Boxes to corporate VNets
+- Configure RBAC: `DevCenter Dev Box User` role for developers

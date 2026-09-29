@@ -442,3 +442,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: User Identity, SIG, Image Definition (Ubuntu 22.04 hardened), ARM template (AIB template)
 - **Notes**: azurerm_image_builder_template not in 3.x, uses ARM deployment
 
+
+## Pattern #164 — Azure Dev Box
+- **Path**: devops/azure-dev-box/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Dev Center (system identity), Dev Center Project
+- **Notes**: Cloud developer workstations; definitions + pools added post-deploy
+
