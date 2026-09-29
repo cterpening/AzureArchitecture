@@ -244,6 +244,7 @@ Catalog entries should use one of these statuses:
 | Azure AI Search | ai-ml | ? implemented | `ai-ml/azure-search/` | [Azure AI Search](https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search) |
 | Azure Document Intelligence | ai-ml | ? implemented | `ai-ml/azure-form-recognizer/` | [Document Intelligence](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview) |
 | Azure Video Indexer | ai-ml | ? implemented | `ai-ml/azure-video-indexer/` | [Azure Video Indexer](https://learn.microsoft.com/en-us/azure/azure-video-indexer/video-indexer-overview) |
+| Azure Key Vault Advanced | security | ? implemented | `security/azure-key-vault-advanced/` | [Key Vault security](https://learn.microsoft.com/en-us/azure/key-vault/general/security-features) |
 
 ## Per-Solution Documentation Standard
 
