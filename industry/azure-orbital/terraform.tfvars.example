@@ -1,0 +1,8 @@
+location            = "eastus2"
+environment         = "dev"
+workload            = "orbital"
+owner               = "space-team"
+cost_center         = "CC-000"
+data_classification = "Internal"
+norad_id            = 25544
+spacecraft_name     = "ISS"

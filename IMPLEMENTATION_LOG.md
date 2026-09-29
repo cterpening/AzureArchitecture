@@ -378,3 +378,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: SF Managed Cluster (Basic), Primary node type (3x D2s_v3)
 - **Notes**: Windows Server 2022, 128GB data disk, LB port 443, Note: SF Mesh is deprecated
 
+
+## Pattern #156 — Azure Orbital Ground Station
+- **Path**: industry/azure-orbital/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Orbital Spacecraft (NORAD 25544/ISS, TLE, S-band downlink), Log Analytics
+- **Notes**: Requires Orbital enabled in subscription + spacecraft approval
+

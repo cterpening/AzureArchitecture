@@ -3765,4 +3765,21 @@ entries:
     - terraform
     - bicep
     - caf
+- id: industry-azure-orbital
+  title: Azure Orbital Ground Station
+  category: industry
+  status: implemented
+  path: industry/azure-orbital/
+  source: https://learn.microsoft.com/en-us/azure/orbital/overview
+  description: >
+    Azure Orbital spacecraft registration with NORAD ID, TLE data, and S-band downlink link.
+    Ground station as a service for LEO satellite telemetry.
+  tags:
+    - orbital
+    - ground-station
+    - satellite
+    - industry
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
