@@ -4083,4 +4083,18 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-backup-vault
+  name: Azure Backup Vault
+  category: disaster-recovery
+  path: disaster-recovery/backup-vault/
+  status: implemented
+  description: Modern backup vault (DataProtection API) for Blobs, Disks, AKS, and PostgreSQL
+  source: https://learn.microsoft.com/en-us/azure/backup/backup-vault-overview
+  tags:
+    - backup-vault
+    - disaster-recovery
+    - data-protection
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

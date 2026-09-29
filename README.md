@@ -237,6 +237,7 @@ Catalog entries should use one of these statuses:
 | Azure Arc-enabled Kubernetes | hybrid | ? implemented | `hybrid/arc-kubernetes/` | [Azure Arc Kubernetes](https://learn.microsoft.com/en-us/azure/azure-arc/kubernetes/overview) |
 | Azure Arc-enabled SQL Server | hybrid | ? implemented | `hybrid/arc-sql-server/` | [Azure Arc SQL Server](https://learn.microsoft.com/en-us/sql/sql-server/azure-arc/overview) |
 | Azure Site Recovery | disaster-recovery | ? implemented | `disaster-recovery/site-recovery/` | [Azure Site Recovery](https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview) |
+| Azure Backup Vault | disaster-recovery | ? implemented | `disaster-recovery/backup-vault/` | [Azure Backup Vault](https://learn.microsoft.com/en-us/azure/backup/backup-vault-overview) |
 
 ## Per-Solution Documentation Standard
 
