@@ -450,3 +450,10 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: Dev Center (system identity), Dev Center Project
 - **Notes**: Cloud developer workstations; definitions + pools added post-deploy
 
+
+## Pattern #165 - Azure Deployment Environments
+- **Path**: devops/deployment-environments/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Dev Center (system identity), Dev Center Project
+- **Notes**: Self-service cloud environments; environment types and catalogs added post-deploy

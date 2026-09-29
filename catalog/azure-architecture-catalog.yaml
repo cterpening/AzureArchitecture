@@ -3921,4 +3921,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-deployment-environments
+  name: Azure Deployment Environments
+  category: devops
+  path: devops/deployment-environments/
+  status: implemented
+  description: Self-service cloud environments for development teams with governance guardrails
+  source: https://learn.microsoft.com/en-us/azure/deployment-environments/overview-what-is-azure-deployment-environments
+  tags:
+    - deployment-environments
+    - devcenter
+    - developer-experience
+    - devops
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
