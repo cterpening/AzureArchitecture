@@ -313,6 +313,16 @@ Catalog entries should use one of these statuses:
 | Azure API Management Internal VNet | networking | ✅ implemented | `networking/apim-internal-vnet/` | [APIM Internal VNet](https://learn.microsoft.com/en-us/azure/api-management/api-management-using-with-internal-vnet) |
 | Azure Private Endpoint Hub (#250) | networking | ✅ implemented | `networking/private-endpoint-hub/` | [Private Link Hub](https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network) |
 | Azure Monitor SIEM (Sentinel) | security | ✅ implemented | `security/azure-sentinel/` | [Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/overview) |
+| Azure Defender for Containers | security | ✅ implemented | `security/defender-for-containers/` | [Defender Containers](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-containers-introduction) |
+| Azure Container Registry Tasks | devops | ✅ implemented | `devops/acr-tasks/` | [ACR Tasks](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-tasks-overview) |
+| Azure DevTest Labs | devops | ✅ implemented | `devops/devtest-labs/` | [DevTest Labs](https://learn.microsoft.com/en-us/azure/devtest-labs/devtest-lab-overview) |
+| Azure Managed Disks ZRS | storage | ✅ implemented | `storage/managed-disks-zrs/` | [Managed Disks ZRS](https://learn.microsoft.com/en-us/azure/virtual-machines/disks-redundancy) |
+| Azure NetApp Files Cross-Region | storage | ✅ implemented | `storage/netapp-cross-region/` | [ANF CRR](https://learn.microsoft.com/en-us/azure/azure-netapp-files/cross-region-replication-introduction) |
+| Azure Database for MySQL HA | database | ✅ implemented | `database/mysql-flexible-ha/` | [MySQL Flexible HA](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-high-availability) |
+| Azure SQL Hyperscale | database | ✅ implemented | `database/sql-hyperscale/` | [SQL Hyperscale](https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hyperscale-frequently-asked-questions-faq) |
+| Azure Cosmos DB for MongoDB | database | ✅ implemented | `database/cosmos-mongodb/` | [Cosmos MongoDB](https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/introduction) |
+| Azure Synapse Link for Cosmos DB | data | ✅ implemented | `data/synapse-link-cosmos/` | [Synapse Link](https://learn.microsoft.com/en-us/azure/cosmos-db/synapse-link) |
+
 
 
 
