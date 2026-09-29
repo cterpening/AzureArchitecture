@@ -1,0 +1,102 @@
+// Azure Network Watcher with NSG Flow Logs
+// Pattern #147 — networking/network-watcher
+
+@description('Azure region.')
+param location string = 'eastus2'
+
+@description('Environment tag.')
+param environment string = 'dev'
+
+@description('Workload tag.')
+param workload string = 'nwatcher'
+
+@description('Owner tag.')
+param owner string = 'network-team'
+
+@description('Cost center tag.')
+param costCenter string = 'CC-000'
+
+@description('Data classification tag.')
+param dataClassification string = 'Internal'
+
+var nwName = 'nw-${workload}-${environment}'
+var nsgName = 'nsg-${workload}-${environment}'
+var storageName = toLower(take(replace('stnw${workload}${environment}', '-', ''), 24))
+var workspaceName = 'log-${workload}-${environment}'
+
+var tags = {
+  Environment: environment
+  Workload: workload
+  ManagedBy: 'Bicep'
+  Owner: owner
+  CostCenter: costCenter
+  DataClassification: dataClassification
+}
+
+resource logWorkspace 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
+  name: workspaceName
+  location: location
+  tags: tags
+  properties: {
+    sku: {
+      name: 'PerGB2018'
+    }
+    retentionInDays: 30
+  }
+}
+
+resource storage 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+  name: storageName
+  location: location
+  tags: tags
+  sku: {
+    name: 'Standard_LRS'
+  }
+  kind: 'StorageV2'
+  properties: {
+    minimumTlsVersion: 'TLS1_2'
+    allowBlobPublicAccess: false
+  }
+}
+
+resource nsg 'Microsoft.Network/networkSecurityGroups@2022-07-01' = {
+  name: nsgName
+  location: location
+  tags: tags
+}
+
+resource nw 'Microsoft.Network/networkWatchers@2022-07-01' = {
+  name: nwName
+  location: location
+  tags: tags
+}
+
+resource flowLog 'Microsoft.Network/networkWatchers/flowLogs@2022-07-01' = {
+  parent: nw
+  name: 'fl-${workload}-${environment}'
+  location: location
+  tags: tags
+  properties: {
+    storageId: storage.id
+    targetResourceId: nsg.id
+    enabled: true
+    format: {
+      type: 'JSON'
+      version: 2
+    }
+    retentionPolicy: {
+      days: 30
+      enabled: true
+    }
+    flowAnalyticsConfiguration: {
+      networkWatcherFlowAnalyticsConfiguration: {
+        enabled: true
+        workspaceResourceId: logWorkspace.id
+        trafficAnalyticsInterval: 10
+      }
+    }
+  }
+}
+
+output networkWatcherName string = nw.name
+output flowLogId string = flowLog.id
