@@ -3782,4 +3782,21 @@ entries:
     - terraform
     - bicep
     - caf
+- id: industry-iot-hub-dps
+  title: Azure IoT Hub Device Provisioning Service
+  category: industry
+  status: implemented
+  path: industry/iot-hub-dps/
+  source: https://learn.microsoft.com/en-us/azure/iot-dps/about-iot-dps
+  description: >
+    IoT Hub S1 with DPS (hashed allocation). Zero-touch device provisioning pattern
+    with linked hub for automatic device registration.
+  tags:
+    - iot-hub
+    - dps
+    - device-provisioning
+    - industry
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

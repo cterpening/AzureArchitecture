@@ -1,0 +1,6 @@
+location            = "eastus2"
+environment         = "dev"
+workload            = "iotdps"
+owner               = "iot-team"
+cost_center         = "CC-000"
+data_classification = "Internal"
