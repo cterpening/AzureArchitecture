@@ -3834,4 +3834,22 @@ entries:
     - terraform
     - bicep
     - caf
+- id: networking-firewall-premium
+  title: Azure Firewall Premium
+  category: networking
+  status: implemented
+  path: networking/firewall-premium/
+  source: https://learn.microsoft.com/en-us/azure/firewall/premium-features
+  description: >
+    Azure Firewall Premium with IDPS Alert mode, management subnet, Premium policy.
+    Diagnostic settings for all 4 log categories to 90-day Log Analytics workspace.
+  tags:
+    - firewall
+    - premium
+    - idps
+    - networking
+    - security
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
