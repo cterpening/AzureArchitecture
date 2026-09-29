@@ -561,3 +561,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Status**: implemented
 - **Resources**: Search Service (Standard, system identity)
 - **Notes**: identity block does NOT support identity_ids in 3.x (SystemAssigned only)
+
+## Pattern #181 - Azure Document Intelligence
+- **Path**: ai-ml/azure-form-recognizer/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Cognitive Account (FormRecognizer kind, S0)

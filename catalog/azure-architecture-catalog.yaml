@@ -4156,4 +4156,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-document-intelligence
+  name: Azure Document Intelligence
+  category: ai-ml
+  path: ai-ml/azure-form-recognizer/
+  status: implemented
+  description: ML-powered document extraction for invoices, receipts, and custom forms
+  source: https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview
+  tags:
+    - document-intelligence
+    - form-recognizer
+    - ai-ml
+    - cognitive-services
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
