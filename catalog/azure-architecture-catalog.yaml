@@ -4818,4 +4818,11 @@ entries:
   path: hpc/cyclecloud-slurm
   description: CycleCloud scheduler VM with Premium FileStorage and Slurm-ready HPC VNet for autoscaling HPC clusters.
   tags: [cyclecloud, slurm, hpc, mpi, compute, terraform, bicep, caf]
+- id: waf-governance
+  pattern: 246
+  name: Azure Well-Architected Governance
+  category: governance
+  path: governance/waf-governance
+  description: WAF governance with Log Analytics (90d), Monitor Action Group, and diagnostic settings for assessment telemetry.
+  tags: [waf, well-architected, governance, log-analytics, monitor, terraform, bicep, caf]
 # Made with Bob
