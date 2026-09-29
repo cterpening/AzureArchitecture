@@ -4230,4 +4230,18 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-data-factory
+  name: Azure Data Factory
+  category: data
+  path: data/azure-data-factory/
+  status: implemented
+  description: Serverless data integration and ETL/ELT pipelines with system identity
+  source: https://learn.microsoft.com/en-us/azure/data-factory/introduction
+  tags:
+    - data-factory
+    - etl
+    - data-integration
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
