@@ -586,3 +586,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: ADLS Gen2, Synapse Workspace (system identity)
+
+## Pattern #185 - Azure Databricks
+- **Path**: data/azure-databricks/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Databricks Workspace (Premium)

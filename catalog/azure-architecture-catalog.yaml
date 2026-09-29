@@ -4216,4 +4216,18 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-databricks
+  name: Azure Databricks
+  category: data
+  path: data/azure-databricks/
+  status: implemented
+  description: Apache Spark-based analytics platform with Premium workspace and Unity Catalog
+  source: https://learn.microsoft.com/en-us/azure/databricks/introduction/
+  tags:
+    - databricks
+    - spark
+    - data-analytics
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
