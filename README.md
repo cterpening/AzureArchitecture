@@ -202,6 +202,7 @@ Catalog entries should use one of these statuses:
 | Azure Maps | industry | ✅ implemented | `industry/azure-maps/` | [Azure Maps overview](https://learn.microsoft.com/en-us/azure/azure-maps/about-azure-maps) |
 | Azure Cognitive Services Multi-Service | ai-ml | ✅ implemented | `ai-ml/cognitive-services/` | [Azure AI services overview](https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services) |
 | Azure Bot Service | ai-ml | ✅ implemented | `ai-ml/azure-bot-service/` | [Azure Bot Service overview](https://learn.microsoft.com/en-us/azure/bot-service/bot-service-overview) |
+| Azure Container Registry Premium (Geo-Replication) | devops | ✅ implemented | `devops/acr-premium/` | [ACR geo-replication](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-geo-replication) |
 
 ## Per-Solution Documentation Standard
 

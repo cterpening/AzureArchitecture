@@ -1,0 +1,7 @@
+location                  = "eastus2"
+environment               = "dev"
+workload                  = "acr"
+owner                     = "platform-team"
+cost_center               = "CC-001"
+data_classification       = "Internal"
+geo_replication_locations = ["westus2", "northeurope"]

@@ -258,3 +258,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Planned**: 22
 - **Categories Covered**: integration (4), web (3), compute (4), networking (2), data (2), ai-ml (3), devops (1), industry (4), hybrid (1), security (1)
 - **Categories Pending**: none
+
+## Pattern #141 — Azure Container Registry Premium (Geo-Replication)
+- **Path**: devops/acr-premium/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: ACR Premium, Log Analytics Workspace, Diagnostic Settings
+- **Notes**: System-assigned identity, geo-replication to westus2 + northeurope, admin user disabled
+
