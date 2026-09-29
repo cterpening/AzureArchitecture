@@ -314,3 +314,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: Network Watcher, NSG Flow Log v2, NSG, VNet, Storage Account, Log Analytics
 - **Notes**: Traffic Analytics with 10-min interval, 30-day retention
 
+
+## Pattern #148 — Azure Policy Exemptions
+- **Path**: governance/policy-exemptions/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Policy Assignment (RG scope), Policy Exemption (Waiver, time-limited)
+- **Notes**: Built-in disk encryption audit policy, Bicep uses targetScope=subscription
+
