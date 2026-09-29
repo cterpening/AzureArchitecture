@@ -1,0 +1,37 @@
+# Microsoft Entra External ID (B2C)
+
+Pattern #235 — Deploy an Azure AD B2C (Entra External ID) tenant with PremiumP1 SKU for customer identity and access management (CIAM).
+
+## Resources
+
+| Resource | Purpose |
+|---|---|
+| `azurerm_resource_group` | Container for all resources |
+| `azurerm_aadb2c_directory` | Azure AD B2C tenant (PremiumP1) |
+
+## Usage
+
+```bash
+terraform init -backend=false
+terraform validate
+terraform plan
+```
+
+## CAF Tags
+
+| Tag | Default |
+|---|---|
+| Environment | dev |
+| Workload | entra-b2c |
+| ManagedBy | Terraform |
+| Owner | platform-team |
+| CostCenter | CC-001 |
+| DataClassification | Confidential |
+
+## Notes
+
+- Domain name must be globally unique (`.onmicrosoft.com`)
+- `data_residency_location = "United States"` — choose based on compliance requirements
+- PremiumP1 enables conditional access, MFA, and custom domains
+- B2C tenant is separate from the Azure subscription directory
+- User flows and custom policies are configured post-deployment in the B2C portal
