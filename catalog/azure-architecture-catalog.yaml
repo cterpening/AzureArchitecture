@@ -4469,4 +4469,87 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-ddos-ip-protection
+  pattern: 202
+  name: Azure DDoS IP Protection
+  category: security
+  path: security/azure-ddos-ip-protection
+  description: Azure DDoS Protection Plan attached to a VNet for volumetric and protocol attack mitigation.
+  tags:
+    - ddos
+    - networking
+    - security
+    - terraform
+    - bicep
+    - caf
+- id: microsoft-defender-for-cloud
+  pattern: 203
+  name: Microsoft Defender for Cloud
+  category: security
+  path: security/microsoft-defender-for-cloud
+  description: Security posture management and threat protection with Microsoft Defender for Cloud.
+  tags:
+    - defender
+    - cspm
+    - security
+    - threat-protection
+    - terraform
+    - bicep
+    - caf
+- id: azure-attestation
+  pattern: 204
+  name: Azure Attestation
+  category: security
+  path: security/azure-attestation
+  description: Cryptographic verification of trusted execution environments (SGX, TDX, TPM).
+  tags:
+    - attestation
+    - sgx
+    - tdx
+    - security
+    - terraform
+    - bicep
+    - caf
+- id: azure-sql-managed-instance-auto
+  pattern: 205
+  name: Azure SQL Managed Instance Auto-failover
+  category: database
+  path: database/azure-sql-managed-instance-auto
+  description: SQL Managed Instance with VNet isolation, GP_Gen5 SKU, and system-assigned identity.
+  tags:
+    - sql-managed-instance
+    - sql-mi
+    - database
+    - high-availability
+    - terraform
+    - bicep
+    - caf
+- id: azure-cosmosdb-cassandra
+  pattern: 206
+  name: Azure CosmosDB Cassandra API
+  category: database
+  path: database/azure-cosmosdb-cassandra
+  description: Cosmos DB with Cassandra API, multi-region geo-replication, bounded staleness consistency.
+  tags:
+    - cosmos-db
+    - cassandra
+    - multi-region
+    - database
+    - terraform
+    - bicep
+    - caf
+- id: azure-postgresql-geo-redundant
+  pattern: 207
+  name: Azure PostgreSQL Geo-Redundant
+  category: database
+  path: database/azure-postgresql-geo-redundant
+  description: PostgreSQL Flexible Server with geo-redundant backup and zone-redundant HA.
+  tags:
+    - postgresql
+    - geo-redundant
+    - high-availability
+    - database
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

@@ -263,6 +263,12 @@ Catalog entries should use one of these statuses:
 | Azure Virtual Network Manager | networking | ? implemented | `networking/azure-virtual-network-manager/` | [Azure VNet Manager](https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview) |
 | Azure Private DNS Resolver | networking | ✅ implemented | `networking/azure-private-dns-resolver/` | [Azure Private DNS Resolver](https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview) |
 | Azure Firewall Manager | networking | ✅ implemented | `networking/azure-firewall-manager/` | [Azure Firewall Manager](https://learn.microsoft.com/en-us/azure/firewall-manager/overview) |
+| Azure DDoS IP Protection | security | ✅ implemented | `security/azure-ddos-ip-protection/` | [Azure DDoS Protection](https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview) |
+| Microsoft Defender for Cloud | security | ✅ implemented | `security/microsoft-defender-for-cloud/` | [Defender for Cloud](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction) |
+| Azure Attestation | security | ✅ implemented | `security/azure-attestation/` | [Azure Attestation](https://learn.microsoft.com/en-us/azure/attestation/overview) |
+| Azure SQL Managed Instance Auto-failover | database | ✅ implemented | `database/azure-sql-managed-instance-auto/` | [Azure SQL MI](https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview) |
+| Azure CosmosDB Cassandra API | database | ✅ implemented | `database/azure-cosmosdb-cassandra/` | [Cosmos DB Cassandra](https://learn.microsoft.com/en-us/azure/cosmos-db/cassandra/introduction) |
+| Azure PostgreSQL Geo-Redundant | database | ✅ implemented | `database/azure-postgresql-geo-redundant/` | [PostgreSQL Flexible Server](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/overview) |
 
 ## Per-Solution Documentation Standard
 
