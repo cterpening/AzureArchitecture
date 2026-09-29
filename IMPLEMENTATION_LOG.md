@@ -895,3 +895,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Resource Group, Azure AD B2C Directory (PremiumP1)
+
+## Pattern #236 - Azure AI Foundry
+- **Path**: ai-ml/azure-ai-foundry/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, Storage Account, Key Vault, Application Insights, AI Foundry Hub + Project (ARM template)

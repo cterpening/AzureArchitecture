@@ -297,6 +297,8 @@ Catalog entries should use one of these statuses:
 | Azure VMware Solution (AVS) | hybrid | ✅ implemented | `hybrid/azure-vmware-solution/` | [AVS](https://learn.microsoft.com/en-us/azure/azure-vmware/introduction) |
 | Azure Arc-enabled Data Services | hybrid | ✅ implemented | `hybrid/arc-data-services/` | [Arc Data Services](https://learn.microsoft.com/en-us/azure/azure-arc/data/overview) |
 | Microsoft Entra External ID (B2C) | security | ✅ implemented | `security/entra-external-id/` | [Entra External ID](https://learn.microsoft.com/en-us/azure/active-directory-b2c/overview) |
+| Azure AI Foundry | ai-ml | ✅ implemented | `ai-ml/azure-ai-foundry/` | [AI Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/what-is-ai-studio) |
+
 
 
 

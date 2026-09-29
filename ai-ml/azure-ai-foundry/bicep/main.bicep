@@ -1,0 +1,94 @@
+@description('Azure region for all resources')
+param location string = resourceGroup().location
+
+@description('Environment tag value')
+param environment string = 'dev'
+
+@description('Workload name')
+param workload string = 'ai-foundry'
+
+@description('Owner tag value')
+param owner string = 'platform-team'
+
+@description('Cost center tag value')
+param costCenter string = 'CC-001'
+
+@description('Data classification tag value')
+param dataClassification string = 'Internal'
+
+var tags = {
+  Environment: environment
+  Workload: workload
+  ManagedBy: 'Bicep'
+  Owner: owner
+  CostCenter: costCenter
+  DataClassification: dataClassification
+}
+
+var storageName = 'staifoundry${environment}'
+var kvName = 'kv-ai-foundry-${environment}'
+var appiName = 'appi-ai-foundry-${environment}'
+var hubName = 'mlw-hub-${workload}-${environment}'
+var projectName = 'mlw-proj-${workload}-${environment}'
+
+resource storage 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+  name: storageName
+  location: location
+  tags: tags
+  sku: {
+    name: 'Standard_LRS'
+  }
+  kind: 'StorageV2'
+}
+
+resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
+  name: kvName
+  location: location
+  tags: tags
+  properties: {
+    sku: {
+      family: 'A'
+      name: 'standard'
+    }
+    tenantId: subscription().tenantId
+    enabledForDeployment: false
+  }
+}
+
+resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
+  name: appiName
+  location: location
+  tags: tags
+  kind: 'web'
+  properties: {
+    Application_Type: 'web'
+  }
+}
+
+resource aiHub 'Microsoft.MachineLearningServices/workspaces@2024-01-01-preview' = {
+  name: hubName
+  location: location
+  tags: tags
+  kind: 'Hub'
+  identity: {
+    type: 'SystemAssigned'
+  }
+  properties: {
+    storageAccount: storage.id
+    keyVault: keyVault.id
+    applicationInsights: appInsights.id
+  }
+}
+
+resource aiProject 'Microsoft.MachineLearningServices/workspaces@2024-01-01-preview' = {
+  name: projectName
+  location: location
+  tags: tags
+  kind: 'Project'
+  identity: {
+    type: 'SystemAssigned'
+  }
+  properties: {
+    hubResourceId: aiHub.id
+  }
+}
