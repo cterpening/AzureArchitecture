@@ -1,0 +1,42 @@
+variable "location" {
+  type    = string
+  default = "eastus2"
+}
+
+variable "environment" {
+  type    = string
+  default = "dev"
+}
+
+variable "workload" {
+  type    = string
+  default = "sqlledger"
+}
+
+variable "owner" {
+  type    = string
+  default = "data-team"
+}
+
+variable "cost_center" {
+  type    = string
+  default = "CC-000"
+}
+
+variable "data_classification" {
+  type    = string
+  default = "Confidential"
+}
+
+variable "sql_admin_login" {
+  description = "SQL Server administrator login."
+  type        = string
+  default     = "sqladmin"
+}
+
+variable "sql_admin_password" {
+  description = "SQL Server administrator password."
+  type        = string
+  sensitive   = true
+  default     = "P@ssw0rd1234!"
+}

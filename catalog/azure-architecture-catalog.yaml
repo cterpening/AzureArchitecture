@@ -3713,4 +3713,21 @@ entries:
     - terraform
     - bicep
     - caf
+- id: database-sql-ledger
+  title: Azure SQL Ledger
+  category: database
+  status: implemented
+  path: database/sql-ledger/
+  source: https://learn.microsoft.com/en-us/azure/azure-sql/database/ledger-overview
+  description: >
+    Azure SQL Database with database-level Ledger enabled. GRS storage for digest archive,
+    90-day Log Analytics retention.
+  tags:
+    - sql
+    - ledger
+    - tamper-evidence
+    - database
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
