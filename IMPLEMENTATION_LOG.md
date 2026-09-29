@@ -506,3 +506,10 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Status**: implemented
 - **Resources**: 4 Management Groups (Platform, Workloads, Sandbox, Decommissioned)
 - **Notes**: Bicep uses targetScope='tenant'; requires tenant-level permissions
+
+## Pattern #173 - Azure Arc-enabled Kubernetes
+- **Path**: hybrid/arc-kubernetes/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Log Analytics, Arc cluster (ARM; agent required on-prem)
+- **Notes**: azurerm_arc_kubernetes_cluster requires non-empty certificate; ARM template + Bicep used
