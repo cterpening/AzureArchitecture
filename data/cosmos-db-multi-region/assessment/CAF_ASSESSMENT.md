@@ -114,3 +114,13 @@
 | Medium | No zone redundancy | Set `enable_zone_redundancy = true` | `enable_zone_redundancy` |
 | Medium | No autoscale | Add `autoscale_settings` block as alternative to fixed `throughput` | Code change |
 | Low | No CMK | Add optional `azurerm_key_vault_key` + `default_identity_type` on Cosmos DB | Code change |
+
+---
+
+## Revision History
+
+| Rev | Date | Author | Score (sandbox / prod) | Changes |
+|---|---|---|---|---|
+| A | 2026-09-29 | IBM Bob | 75% / 91% | Initial assessment against `data/cosmos-db-multi-region/`. Added `enable_private_endpoints`, `enable_zone_redundancy`, `enable_budget_alert` feature flags to IaC. |
+
+_Next revision (Rev B) due when a flag is promoted to default=true, a new gap is found, or at the next scheduled CAF review._
