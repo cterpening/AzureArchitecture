@@ -534,3 +534,10 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Status**: implemented
 - **Resources**: Backup Vault (GeoRedundant), Blob backup policy
 - **Notes**: retention_duration deprecated in 3.x (use operational_default_retention_duration in 4.x)
+
+## Pattern #177 - Azure VPN Gateway
+- **Path**: networking/vpn-gateway/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: VNet, GatewaySubnet, Public IP, VPN Gateway
+- **Notes**: Standard SKU required for static allocation
