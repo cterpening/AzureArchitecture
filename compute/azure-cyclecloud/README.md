@@ -1,0 +1,23 @@
+# Azure CycleCloud
+
+Pattern #195 — HPC cluster orchestration with Azure CycleCloud and auto-scaling compute nodes.
+
+## Overview
+
+Azure CycleCloud provides flexible HPC cluster management with auto-scaling. It supports PBS, Slurm, Grid Engine, and LSF schedulers. This pattern deploys the supporting infrastructure (VNet, storage locker) for CycleCloud.
+
+## Resources Deployed
+
+| Resource | Type | Purpose |
+|---|---|---|
+| Resource Group | Container | `Microsoft.Resources/resourceGroups` |
+| Storage Account | `Microsoft.Storage/storageAccounts` | CycleCloud locker |
+| VNet | `Microsoft.Network/virtualNetworks` | Cluster network |
+
+## Post-Deploy
+
+CycleCloud server VM is deployed from the Azure Marketplace image. After deployment, configure clusters via the CycleCloud web UI or REST API.
+
+## References
+
+- [Azure CycleCloud overview](https://learn.microsoft.com/en-us/azure/cyclecloud/overview)

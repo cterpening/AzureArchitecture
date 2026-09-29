@@ -647,3 +647,10 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Status**: implemented
 - **Resources**: Communication Services (global resource)
 - **Notes**: location must be 'global'; data_location controls residency
+
+## Pattern #195 - Azure CycleCloud
+- **Path**: compute/azure-cyclecloud/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Storage Account, VNet (2 subnets)
+- **Notes**: CycleCloud server VM deployed post-deploy from Marketplace
