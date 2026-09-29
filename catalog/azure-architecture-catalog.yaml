@@ -4832,4 +4832,11 @@ entries:
   path: governance/sovereign-landing-zone
   description: Sovereign LZ with 365-day Log Analytics, Premium KV with purge protection, and allowed-locations policy.
   tags: [sovereign, government, fedramp, landing-zone, governance, terraform, bicep, caf]
+- id: apim-event-grid-fanout
+  pattern: 248
+  name: Multi-region APIM + Event Grid Fanout
+  category: integration
+  path: integration/apim-event-grid-fanout
+  description: APIM gateway publishing events to Event Grid topic with multi-subscriber fanout via webhooks.
+  tags: [apim, event-grid, fanout, integration, event-driven, terraform, bicep, caf]
 # Made with Bob

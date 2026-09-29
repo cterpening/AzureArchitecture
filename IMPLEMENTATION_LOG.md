@@ -967,3 +967,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Resource Group, Log Analytics (365d), Key Vault Premium (purge protection), Policy Assignment (allowed locations)
+
+## Pattern #248 - Multi-region APIM + Event Grid Fanout
+- **Path**: integration/apim-event-grid-fanout/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, APIM (Developer), Event Grid Topic, 2× Event Subscriptions (webhook)
