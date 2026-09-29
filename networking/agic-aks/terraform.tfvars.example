@@ -1,0 +1,7 @@
+location            = "eastus2"
+environment         = "dev"
+workload            = "agicaks"
+owner               = "platform-team"
+cost_center         = "CC-000"
+data_classification = "Internal"
+node_count          = 2

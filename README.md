@@ -223,6 +223,7 @@ Catalog entries should use one of these statuses:
 | Azure Managed Identity Federation (Workload Identity) | security | ✅ implemented | `security/managed-identity-federation/` | [Workload identity federation](https://learn.microsoft.com/en-us/azure/active-directory/workload-identities/workload-identity-federation) |
 | Azure Firewall Premium | networking | ✅ implemented | `networking/firewall-premium/` | [Azure Firewall Premium](https://learn.microsoft.com/en-us/azure/firewall/premium-features) |
 | Azure Private Link Service | networking | ✅ implemented | `networking/private-link-service/` | [Private Link Service overview](https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview) |
+| Azure Application Gateway Ingress Controller (AGIC) on AKS | networking | ✅ implemented | `networking/agic-aks/` | [AGIC overview](https://learn.microsoft.com/en-us/azure/application-gateway/ingress-controller-overview) |
 
 ## Per-Solution Documentation Standard
 
