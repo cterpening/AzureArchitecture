@@ -471,3 +471,10 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Status**: implemented
 - **Resources**: Lab Plan, Lab
 - **Notes**: Deprecated in 3.x (retiring 2027) but valid for pattern; web_rdp_access/web_ssh_access must be Private not None; connection_setting block required on lab resource
+
+## Pattern #168 - Azure Migrate
+- **Path**: hybrid/azure-migrate/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Migrate Project (ARM), Log Analytics, Storage Account
+- **Notes**: azurerm_migrate_project not in 3.x; uses ARM template deployment

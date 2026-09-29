@@ -3966,4 +3966,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-migrate
+  name: Azure Migrate
+  category: hybrid
+  path: hybrid/azure-migrate/
+  status: implemented
+  description: Cloud migration assessment and planning hub with Log Analytics and storage
+  source: https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview
+  tags:
+    - azure-migrate
+    - migration
+    - hybrid
+    - assessment
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

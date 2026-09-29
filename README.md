@@ -229,6 +229,7 @@ Catalog entries should use one of these statuses:
 | Azure Deployment Environments | devops | ? implemented | `devops/deployment-environments/` | [Azure Deployment Environments](https://learn.microsoft.com/en-us/azure/deployment-environments/overview-what-is-azure-deployment-environments) |
 | Azure Chaos Studio | devops | ? implemented | `devops/chaos-studio/` | [Azure Chaos Studio](https://learn.microsoft.com/en-us/azure/chaos-studio/chaos-studio-overview) |
 | Azure Lab Services | devops | ? implemented | `devops/lab-services/` | [Azure Lab Services](https://learn.microsoft.com/en-us/azure/lab-services/lab-services-overview) |
+| Azure Migrate | hybrid | ? implemented | `hybrid/azure-migrate/` | [Azure Migrate](https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview) |
 
 ## Per-Solution Documentation Standard
 
