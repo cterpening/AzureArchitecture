@@ -991,3 +991,57 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Resource Group, Log Analytics Workspace, Sentinel Onboarding
+
+## Pattern #252 - Azure Defender for Containers
+- **Path**: security/defender-for-containers/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, Log Analytics, Defender Subscription Pricing, AKS with Defender add-on
+
+## Pattern #253 - Azure Container Registry Tasks
+- **Path**: devops/acr-tasks/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, ACR Standard (MSI), ACR Build Task (daily timer)
+
+## Pattern #254 - Azure DevTest Labs
+- **Path**: devops/devtest-labs/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, DevTest Lab, VM Count Policy, VM Size Policy
+
+## Pattern #255 - Azure Managed Disks ZRS
+- **Path**: storage/managed-disks-zrs/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, OS Disk (128 GiB Premium_ZRS), Data Disk (512 GiB Premium_ZRS)
+
+## Pattern #256 - Azure NetApp Files Cross-Region Replication
+- **Path**: storage/netapp-cross-region/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: 2× Resource Groups, 2× ANF Accounts, 2× Premium Capacity Pools (4 TiB)
+
+## Pattern #257 - Azure Database for MySQL HA
+- **Path**: database/mysql-flexible-ha/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, MySQL Flexible Server (ZoneRedundant HA, geo-redundant backup)
+
+## Pattern #258 - Azure SQL Hyperscale
+- **Path**: database/sql-hyperscale/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, SQL Server (MSI), SQL Database Hyperscale (HS_Gen5_2)
+
+## Pattern #259 - Azure Cosmos DB for MongoDB
+- **Path**: database/cosmos-mongodb/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, Cosmos DB Account (MongoDB v4.2), MongoDB Database, Collection
+
+## Pattern #260 - Azure Synapse Link for Cosmos DB
+- **Path**: data/synapse-link-cosmos/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, ADLS Gen2 Storage, Synapse Workspace, Cosmos DB (analytical store), SQL Container

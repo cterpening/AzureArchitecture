@@ -4860,4 +4860,67 @@ entries:
   path: security/azure-sentinel
   description: Microsoft Sentinel enabled on Log Analytics workspace for cloud-native SIEM and SOAR.
   tags: [sentinel, siem, soar, log-analytics, security, terraform, bicep, caf]
+- id: defender-for-containers
+  pattern: 252
+  name: Azure Defender for Containers
+  category: security
+  path: security/defender-for-containers
+  description: Defender for Containers subscription pricing + AKS with Defender DaemonSet add-on for runtime threat detection.
+  tags: [defender, containers, aks, security, terraform, bicep, caf]
+- id: acr-tasks
+  pattern: 253
+  name: Azure Container Registry Tasks
+  category: devops
+  path: devops/acr-tasks
+  description: ACR Standard with SystemAssigned MSI and a build task triggered daily by timer.
+  tags: [acr, tasks, container-registry, devops, terraform, bicep, caf]
+- id: devtest-labs
+  pattern: 254
+  name: Azure DevTest Labs
+  category: devops
+  path: devops/devtest-labs
+  description: DevTest Lab with cost-control policies for max VM count and allowed VM sizes.
+  tags: [devtest-labs, cost-control, dev, devops, terraform, bicep, caf]
+- id: managed-disks-zrs
+  pattern: 255
+  name: Azure Managed Disks ZRS
+  category: storage
+  path: storage/managed-disks-zrs
+  description: Premium_ZRS OS (128 GiB) and data (512 GiB) managed disks for zone-redundant VM deployments.
+  tags: [managed-disks, zrs, zone-redundant, storage, terraform, bicep, caf]
+- id: netapp-cross-region
+  pattern: 256
+  name: Azure NetApp Files Cross-Region Replication
+  category: storage
+  path: storage/netapp-cross-region
+  description: ANF Premium capacity pools in two regions for cross-region replication of NFS volumes.
+  tags: [netapp, anf, crr, cross-region, storage, terraform, bicep, caf]
+- id: mysql-flexible-ha
+  pattern: 257
+  name: Azure Database for MySQL HA
+  category: database
+  path: database/mysql-flexible-ha
+  description: MySQL Flexible Server 8.0 with Zone-Redundant HA (zone 1+2) and geo-redundant backup.
+  tags: [mysql, flexible-server, ha, zone-redundant, database, terraform, bicep, caf]
+- id: sql-hyperscale
+  pattern: 258
+  name: Azure SQL Hyperscale
+  category: database
+  path: database/sql-hyperscale
+  description: Azure SQL Database Hyperscale tier (HS_Gen5_2) for unlimited storage scaling up to 100 TiB.
+  tags: [sql, hyperscale, database, terraform, bicep, caf]
+- id: cosmos-mongodb
+  pattern: 259
+  name: Azure Cosmos DB for MongoDB
+  category: database
+  path: database/cosmos-mongodb
+  description: Cosmos DB MongoDB API v4.2 with Session consistency and a collection with unique _id index.
+  tags: [cosmos-db, mongodb, nosql, database, terraform, bicep, caf]
+- id: synapse-link-cosmos
+  pattern: 260
+  name: Azure Synapse Link for Cosmos DB
+  category: data
+  path: data/synapse-link-cosmos
+  description: Synapse workspace + Cosmos DB with analytical store enabled for zero-ETL HTAP analytics.
+  tags: [synapse, synapse-link, cosmos-db, htap, data, terraform, bicep, caf]
 # Made with Bob
