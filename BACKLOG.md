@@ -47,14 +47,18 @@ Patterns still needing assessment (prioritised by likely usage):
 - [x] `compute/aks-secure-baseline-pci` — completed 2026-09-29 (~75%)
 - [x] `ai-ml/mlops-v2` — completed 2026-09-29 (~69%)
 - [x] `industry/sap-on-azure` — completed 2026-09-29 (~69%)
-- [x] `database/azure-cosmosdb-multi-region` — completed 2026-09-29 (~36% ❌ critical gaps)
-- [x] `data/azure-synapse-analytics-e2e` — completed 2026-09-29 (~36% ❌ critical gaps)
+- [x] `database/azure-cosmosdb-multi-region` — corrected 2026-09-29 (wrong path stub — see data/cosmos-db-multi-region)
+- [x] `data/azure-synapse-analytics-e2e` — corrected 2026-09-29 (wrong path stub — see data/synapse-analytics-end-to-end)
 - [x] `security/zero-trust-network-firewall` — completed 2026-09-29 (~72%)
-- [ ] `integration/serverless-api` *(has partial assessment from Phase 5)*
-- [ ] `data/data-lake-with-azure-data-lake-storage` *(has partial assessment from Phase 5)*
-- [ ] `devops/cicd-pipeline-azure-devops` *(has partial assessment from Phase 5)*
-- [ ] `web/multi-region-web-app` *(has partial assessment from Phase 5)*
-- [ ] `integration/event-driven-architecture` *(has partial assessment from Phase 5)*
+- [x] `integration/serverless-api` — completed 2026-09-29 (~67%)
+- [x] `devops/cicd-pipeline-azure-devops` — completed 2026-09-29 (~75%)
+- [x] `web/multi-region-web-app` — completed 2026-09-29 (~75%)
+- [x] `integration/event-driven-architecture` — completed 2026-09-29 (~72%)
+- [x] `ai-ml/azure-ai-foundry-rag` — completed 2026-09-29 (~74%)
+- [x] `ai-ml/azure-ai-foundry-agent-baseline` — completed 2026-09-29 (~74%)
+- [x] `compute/container-apps-microservices` — completed 2026-09-29 (~77%)
+- [x] `web/app-service-landing-zone` — completed 2026-09-29 (~75%)
+- [ ] `data/data-lake-with-azure-data-lake-storage` *(Phase 5 partial — needs full 5-pillar refresh)*
 
 ---
 
