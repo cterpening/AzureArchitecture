@@ -1,0 +1,81 @@
+terraform {
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 3.0"
+    }
+  }
+}
+
+provider "azurerm" {
+  features {}
+}
+
+variable "location" {
+  type    = string
+  default = "eastus"
+}
+
+variable "environment" {
+  type    = string
+  default = "dev"
+}
+
+variable "workload" {
+  type    = string
+  default = "disks-zrs"
+}
+
+variable "owner" {
+  type    = string
+  default = "platform-team"
+}
+
+variable "cost_center" {
+  type    = string
+  default = "CC-001"
+}
+
+variable "data_classification" {
+  type    = string
+  default = "Internal"
+}
+
+locals {
+  tags = {
+    Environment        = var.environment
+    Workload           = var.workload
+    ManagedBy          = "Terraform"
+    Owner              = var.owner
+    CostCenter         = var.cost_center
+    DataClassification = var.data_classification
+  }
+}
+
+resource "azurerm_resource_group" "this" {
+  name     = "rg-${var.workload}-${var.environment}"
+  location = var.location
+  tags     = local.tags
+}
+
+resource "azurerm_managed_disk" "zrs_os" {
+  name                 = "disk-os-zrs-${var.environment}"
+  resource_group_name  = azurerm_resource_group.this.name
+  location             = azurerm_resource_group.this.location
+  storage_account_type = "Premium_ZRS"
+  create_option        = "Empty"
+  disk_size_gb         = 128
+  zone                 = null
+  tags                 = local.tags
+}
+
+resource "azurerm_managed_disk" "zrs_data" {
+  name                 = "disk-data-zrs-${var.environment}"
+  resource_group_name  = azurerm_resource_group.this.name
+  location             = azurerm_resource_group.this.location
+  storage_account_type = "Premium_ZRS"
+  create_option        = "Empty"
+  disk_size_gb         = 512
+  zone                 = null
+  tags                 = local.tags
+}
