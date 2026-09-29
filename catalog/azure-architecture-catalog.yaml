@@ -3730,4 +3730,21 @@ entries:
     - terraform
     - bicep
     - caf
+- id: storage-lifecycle-management
+  title: Azure Storage Lifecycle Management
+  category: storage
+  status: implemented
+  path: storage/storage-lifecycle-mgmt/
+  source: https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview
+  description: >
+    StorageV2 GRS with lifecycle management policy. Tiering to Cool (30d), Archive (90d),
+    Delete (365d). Separate logs prefix rule. Versioning and change feed enabled.
+  tags:
+    - storage
+    - lifecycle-management
+    - blob
+    - cost-optimisation
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

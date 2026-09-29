@@ -362,3 +362,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: SQL Server, SQL Database (GP_Gen5_2, ledger_enabled), GRS Storage, Log Analytics (90d)
 - **Notes**: Database-level ledger, TLS 1.2, system identity
 
+
+## Pattern #154 — Azure Storage Lifecycle Management
+- **Path**: storage/storage-lifecycle-mgmt/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Storage Account (GRS, versioning, change feed), Management Policy (2 rules)
+- **Notes**: Cool 30d, Archive 90d, Delete 365d; logs/ prefix 180d delete
+
