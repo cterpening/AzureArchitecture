@@ -247,6 +247,7 @@ Catalog entries should use one of these statuses:
 | Azure Key Vault Advanced | security | ? implemented | `security/azure-key-vault-advanced/` | [Key Vault security](https://learn.microsoft.com/en-us/azure/key-vault/general/security-features) |
 | Azure Synapse Analytics | data | ? implemented | `data/azure-synapse-analytics/` | [Azure Synapse Analytics](https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is) |
 | Azure Databricks | data | ? implemented | `data/azure-databricks/` | [Azure Databricks](https://learn.microsoft.com/en-us/azure/databricks/introduction/) |
+| Azure Data Factory | data | ? implemented | `data/azure-data-factory/` | [Azure Data Factory](https://learn.microsoft.com/en-us/azure/data-factory/introduction) |
 
 ## Per-Solution Documentation Standard
 

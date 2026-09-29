@@ -592,3 +592,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Databricks Workspace (Premium)
+
+## Pattern #186 - Azure Data Factory
+- **Path**: data/azure-data-factory/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Data Factory (system identity)
