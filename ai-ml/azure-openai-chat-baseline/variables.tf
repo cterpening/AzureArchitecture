@@ -68,15 +68,15 @@ variable "gpt_deployment_capacity" {
 }
 
 variable "embedding_model_name" {
-  description = "Embedding model name"
+  description = "Embedding model name (rev B: default updated from text-embedding-ada-002 to text-embedding-3-large)"
   type        = string
-  default     = "text-embedding-ada-002"
+  default     = "text-embedding-3-large"
 }
 
 variable "embedding_model_version" {
   description = "Embedding model version"
   type        = string
-  default     = "2"
+  default     = "1"
 }
 
 variable "embedding_deployment_capacity" {
