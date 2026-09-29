@@ -640,3 +640,10 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Batch Account (system identity), Storage Account
+
+## Pattern #194 - Azure Communication Services
+- **Path**: integration/azure-communication-services/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Communication Services (global resource)
+- **Notes**: location must be 'global'; data_location controls residency

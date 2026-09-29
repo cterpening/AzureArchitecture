@@ -1,72 +1,28 @@
-@description('Project name used in resource naming')
-@minLength(2)
-@maxLength(12)
-param projectName string
-
-@description('Deployment environment')
-@allowed(['dev', 'staging', 'prod'])
+@description('Location')
+param location string = 'eastus'
+@description('Environment')
 param environment string = 'dev'
+@description('Owner')
+param owner string = 'comms-team@example.com'
+@description('Cost center')
+param costCenter string = 'CC-COMMS-001'
 
-@description('Azure region for supporting resources')
-param location string = resourceGroup().location
-
-@description('Resource suffix for uniqueness')
-param resourceSuffix string = uniqueString(resourceGroup().id)
-
-@description('Log retention in days')
-param logRetentionDays int = 30
-
-@description('Owner tag value')
-param owner string = 'App-Team'
-
-@description('Cost center tag value')
-param costCenter string = 'Engineering'
-
-var acsName = 'acs-${projectName}-${environment}-${resourceSuffix}'
-var emailServiceName = 'acsemail-${projectName}-${resourceSuffix}'
-var logAnalyticsName = 'log-${projectName}-${environment}-${resourceSuffix}'
-
-var commonTags = {
+var tags = {
   Environment: environment
-  Workload: projectName
-  ManagedBy: 'Bicep'
+  Workload: 'acs'
+  ManagedBy: 'bicep'
   Owner: owner
   CostCenter: costCenter
-  DataClassification: 'Internal'
+  DataClassification: 'internal'
 }
 
-resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
-  name: logAnalyticsName
-  location: location
-  tags: commonTags
-  properties: {
-    sku: {
-      name: 'PerGB2018'
-    }
-    retentionInDays: logRetentionDays
-  }
-}
-
-// ACS is a global resource — location is always 'global'
-resource communicationService 'Microsoft.Communication/communicationServices@2023-04-01' = {
-  name: acsName
+resource communicationService 'Microsoft.Communication/communicationServices@2023-03-31' = {
+  name: 'acs-${environment}'
   location: 'global'
-  tags: commonTags
-  properties: {
-    dataLocation: 'United States'
-  }
-}
-
-resource emailCommunicationService 'Microsoft.Communication/emailServices@2023-04-01' = {
-  name: emailServiceName
-  location: 'global'
-  tags: commonTags
+  tags: tags
   properties: {
     dataLocation: 'United States'
   }
 }
 
 output communicationServiceId string = communicationService.id
-output communicationServiceName string = communicationService.name
-output emailServiceId string = emailCommunicationService.id
-output logAnalyticsWorkspaceId string = logAnalytics.id

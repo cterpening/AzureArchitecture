@@ -4349,4 +4349,20 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-communication-services
+  name: Azure Communication Services
+  category: integration
+  path: integration/azure-communication-services/
+  status: implemented
+  description: Multi-channel communications platform (SMS, email, voice, chat) embedded in apps
+  source: https://learn.microsoft.com/en-us/azure/communication-services/overview
+  tags:
+    - communication-services
+    - sms
+    - email
+    - chat
+    - integration
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

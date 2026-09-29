@@ -255,6 +255,7 @@ Catalog entries should use one of these statuses:
 | Azure API Management Developer Portal | web | ? implemented | `web/api-management-developer-portal/` | [Azure API Management](https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts) |
 | Azure Event Grid | integration | ? implemented | `integration/azure-event-grid/` | [Azure Event Grid](https://learn.microsoft.com/en-us/azure/event-grid/overview) |
 | Azure Batch | compute | ? implemented | `compute/azure-batch/` | [Azure Batch](https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview) |
+| Azure Communication Services | integration | ? implemented | `integration/azure-communication-services/` | [Azure Communication Services](https://learn.microsoft.com/en-us/azure/communication-services/overview) |
 
 ## Per-Solution Documentation Standard
 
