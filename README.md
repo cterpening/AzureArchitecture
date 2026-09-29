@@ -302,6 +302,8 @@ Catalog entries should use one of these statuses:
 | Azure Elastic SAN | storage | ✅ implemented | `storage/azure-elastic-san/` | [Elastic SAN](https://learn.microsoft.com/en-us/azure/storage/elastic-san/elastic-san-introduction) |
 | Azure Payment HSM | security | ✅ implemented | `security/azure-payment-hsm/` | [Payment HSM](https://learn.microsoft.com/en-us/azure/payment-hsm/overview) |
 | Azure Backup for VMs | disaster-recovery | ✅ implemented | `disaster-recovery/backup-vms/` | [VM Backup](https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-introduction) |
+| Azure Site Recovery for AVS | disaster-recovery | ✅ implemented | `disaster-recovery/site-recovery-avs/` | [ASR for AVS](https://learn.microsoft.com/en-us/azure/site-recovery/avs-tutorial-prepare-azure) |
+
 
 
 

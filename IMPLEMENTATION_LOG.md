@@ -925,3 +925,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Resource Group, Recovery Services Vault, VM Backup Policy (daily/weekly/monthly)
+
+## Pattern #241 - Azure Site Recovery for AVS
+- **Path**: disaster-recovery/site-recovery-avs/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: 2× Resource Groups, Recovery Services Vault, Replication Policy, 2× Fabrics, 2× Protection Containers, Container Mapping
