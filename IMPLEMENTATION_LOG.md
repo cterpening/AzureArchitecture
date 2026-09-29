@@ -604,3 +604,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Purview Account (system identity)
+
+## Pattern #188 - Azure HDInsight
+- **Path**: data/azure-hdinsight/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: ADLS Gen2, HDInsight Hadoop Cluster

@@ -4259,4 +4259,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-hdinsight
+  name: Azure HDInsight
+  category: data
+  path: data/azure-hdinsight/
+  status: implemented
+  description: Managed Hadoop/Spark clusters for big data processing with ADLS Gen2 storage
+  source: https://learn.microsoft.com/en-us/azure/hdinsight/hdinsight-overview
+  tags:
+    - hdinsight
+    - hadoop
+    - spark
+    - big-data
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
