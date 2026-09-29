@@ -106,3 +106,14 @@
 | Medium | No RI guidance | Add cost section to README with RI recommendation |
 | Medium | No CMK for disks | Add `disk_encryption_set_id` option for HANA data disks |
 | Low | No ASR | Document ASR configuration for DR in ARCHITECTURE.md |
+
+
+---
+
+## Revision History
+
+| Rev | Date | Author | Score | Changes |
+|---|---|---|---|---|
+| A | 2026-09-29 | IBM Bob | ~69% | Initial assessment. No IaC changes — gaps documented in remediation plan. |
+
+_Add a new row each time the assessment is updated. Do not edit previous rows._

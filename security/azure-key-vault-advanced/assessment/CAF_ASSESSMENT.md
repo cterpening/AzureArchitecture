@@ -977,3 +977,14 @@ az keyvault purge --name kv-basicweb-prod --location eastus
 3. Enable audit logging and monitoring
 4. Document secret rotation procedures
 5. Set up compliance scanning
+
+
+---
+
+## Revision History
+
+| Rev | Date | Author | Score | Changes |
+|---|---|---|---|---|
+| A | 2026-05-08 | IBM Bob | ~70% | Migrated from CAF_ASSESSMENTS/KEY_VAULT_ASSESSMENT (May 2026). Original Phase 5 audit. |
+
+_Add a new row each time the assessment is updated. Do not edit previous rows._

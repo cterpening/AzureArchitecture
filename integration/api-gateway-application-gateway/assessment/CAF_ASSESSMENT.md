@@ -821,3 +821,14 @@ The **API Gateway with Application Gateway reference architecture** provides a s
 **Status**: ðŸŸ¡ **APPROVED FOR PRODUCTION WITH CONDITIONS**
 
 **Next Refinement**: Plan multi-region deployment for production HA requirements (separate architecture design).
+
+
+---
+
+## Revision History
+
+| Rev | Date | Author | Score | Changes |
+|---|---|---|---|---|
+| A | 2026-05-08 | IBM Bob | ~70% | Migrated from CAF_ASSESSMENTS/API_GATEWAY_APPLICATION_GATEWAY_ASSESSMENT (May 2026). Original Phase 5 audit. |
+
+_Add a new row each time the assessment is updated. Do not edit previous rows._

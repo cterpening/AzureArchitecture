@@ -362,3 +362,14 @@ AzureDiagnostics
 **Remediation Effort**: Medium (2-3 weeks)  
 **Risk Level**: Medium - visibility gaps could delay incident response  
 **Business Impact**: Improved security posture, faster troubleshooting, compliance ready
+
+
+---
+
+## Revision History
+
+| Rev | Date | Author | Score | Changes |
+|---|---|---|---|---|
+| A | 2026-05-08 | IBM Bob | 80% | Migrated from CAF_ASSESSMENTS/HUB_SPOKE_TOPOLOGY_ASSESSMENT (May 2026). Original Phase 5 audit. |
+
+_Add a new row each time the assessment is updated. Do not edit previous rows._

@@ -106,3 +106,14 @@
 | High | No data exfiltration | Add `data_exfiltration_protection_enabled = true` on workspace |
 | Medium | No auto-pause | Document dedicated pool auto-pause configuration |
 | Medium | GRS storage | Change `account_replication_type` to `"GRS"` for production |
+
+
+---
+
+## Revision History
+
+| Rev | Date | Author | Score | Changes |
+|---|---|---|---|---|
+| A | 2026-09-29 | IBM Bob | ~36% (stub — real IaC not at this path) | Assessment written against wrong path (empty stub). See data/synapse-analytics-end-to-end/ for the corrected assessment. |
+
+_Add a new row each time the assessment is updated. Do not edit previous rows._

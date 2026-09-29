@@ -105,3 +105,14 @@
 | Medium | No autoscale | Add `azurerm_monitor_autoscale_setting` for App Service Plan |
 | Medium | No CMK | Document CMK path in README; add optional `azurerm_key_vault_key` block |
 | Low | No AZ config | Add `zone_redundant = true` on App Service Plan (Premium SKU required) |
+
+
+---
+
+## Revision History
+
+| Rev | Date | Author | Score | Changes |
+|---|---|---|---|---|
+| A | 2026-09-29 | IBM Bob | ~72% | Initial assessment. No IaC changes — gaps documented in remediation plan. |
+
+_Add a new row each time the assessment is updated. Do not edit previous rows._

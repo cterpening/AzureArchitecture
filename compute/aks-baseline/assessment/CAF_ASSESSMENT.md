@@ -1285,3 +1285,14 @@ az monitor metrics alert list -g rg-aks-prod -o table
 3. Enforce pod security standards
 4. Deploy monitoring alerts
 5. Validate cost savings in Azure Cost Management
+
+
+---
+
+## Revision History
+
+| Rev | Date | Author | Score | Changes |
+|---|---|---|---|---|
+| A | 2026-05-08 | IBM Bob | 85% | Migrated from CAF_ASSESSMENTS/AKS_CLUSTER_ASSESSMENT (May 2026). Original Phase 5 audit. |
+
+_Add a new row each time the assessment is updated. Do not edit previous rows._

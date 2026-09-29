@@ -107,3 +107,14 @@
 | Medium | No private cluster | Add `private_cluster_enabled = var.enable_private_cluster` variable |
 | Medium | No node health alerts | Add `azurerm_monitor_metric_alert` for node NotReady |
 | Low | No spot pool | Document spot node pool pattern for non-critical Istio workloads |
+
+
+---
+
+## Revision History
+
+| Rev | Date | Author | Score | Changes |
+|---|---|---|---|---|
+| A | 2026-09-29 | IBM Bob | ~72% | Initial assessment. No IaC changes — gaps documented in remediation plan. |
+
+_Add a new row each time the assessment is updated. Do not edit previous rows._

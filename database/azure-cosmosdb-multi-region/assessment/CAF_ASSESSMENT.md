@@ -105,3 +105,14 @@
 | High | No budget alert | Add `azurerm_consumption_budget_resource_group` |
 | Medium | No backup policy | Add `backup` block with `type = "Continuous"` |
 | Medium | No network ACLs | Add `ip_range_filter` and `virtual_network_rule` blocks |
+
+
+---
+
+## Revision History
+
+| Rev | Date | Author | Score | Changes |
+|---|---|---|---|---|
+| A | 2026-09-29 | IBM Bob | ~36% (stub — real IaC not at this path) | Assessment written against wrong path (empty stub). See data/cosmos-db-multi-region/ for the corrected assessment. |
+
+_Add a new row each time the assessment is updated. Do not edit previous rows._

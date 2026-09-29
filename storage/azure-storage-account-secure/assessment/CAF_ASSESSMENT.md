@@ -138,3 +138,14 @@ resource blobServices 'Microsoft.Storage/storageAccounts/blobServices@2021-04-01
 4. Test changes in dev environment
 5. Document managed identity usage patterns
 6. Move to "In Review" status once code updated
+
+
+---
+
+## Revision History
+
+| Rev | Date | Author | Score | Changes |
+|---|---|---|---|---|
+| A | 2026-05-08 | IBM Bob | ~65% | Migrated from CAF_ASSESSMENTS/STORAGE_ACCOUNT_ASSESSMENT (May 2026). Original Phase 5 audit. |
+
+_Add a new row each time the assessment is updated. Do not edit previous rows._

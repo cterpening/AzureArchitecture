@@ -103,3 +103,14 @@
 | Medium | No AZ on Firewall/VPN | Add `zones = ["1","2","3"]` on Firewall; use `VpnGw1AZ` SKU |
 | Medium | No active-active VPN | Add `active_active = true` variable with documentation |
 | Low | No RBAC docs | Add least-privilege RBAC guidance in README |
+
+
+---
+
+## Revision History
+
+| Rev | Date | Author | Score | Changes |
+|---|---|---|---|---|
+| A | 2026-09-29 | IBM Bob | ~64% | Initial assessment. No IaC changes — gaps documented in remediation plan. |
+
+_Add a new row each time the assessment is updated. Do not edit previous rows._
