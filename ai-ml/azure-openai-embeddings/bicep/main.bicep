@@ -29,9 +29,10 @@ resource openAiAccount 'Microsoft.CognitiveServices/accounts@2023-05-01' = {
   }
 }
 
+// rev B: upgraded from text-embedding-ada-002 v2
 resource embeddingDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAiAccount
-  name: 'text-embedding-ada-002'
+  name: 'text-embedding-3-large'
   sku: {
     name: 'Standard'
     capacity: 10
@@ -39,8 +40,8 @@ resource embeddingDeployment 'Microsoft.CognitiveServices/accounts/deployments@2
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'text-embedding-ada-002'
-      version: '2'
+      name: 'text-embedding-3-large'
+      version: '1'
     }
   }
 }
