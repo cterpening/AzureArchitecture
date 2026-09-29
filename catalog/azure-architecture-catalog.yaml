@@ -4748,4 +4748,11 @@ entries:
   path: security/entra-external-id
   description: Azure AD B2C tenant (PremiumP1) for CIAM with user flows, MFA, and social identity providers.
   tags: [b2c, entra, ciam, identity, security, terraform, bicep, caf]
+- id: azure-ai-foundry
+  pattern: 236
+  name: Azure AI Foundry
+  category: ai-ml
+  path: ai-ml/azure-ai-foundry
+  description: AI Foundry Hub + Project with Storage, Key Vault, and Application Insights for enterprise AI development.
+  tags: [ai-foundry, ai-studio, hub, project, ai-ml, terraform, bicep, caf]
 # Made with Bob
