@@ -4839,4 +4839,11 @@ entries:
   path: integration/apim-event-grid-fanout
   description: APIM gateway publishing events to Event Grid topic with multi-subscriber fanout via webhooks.
   tags: [apim, event-grid, fanout, integration, event-driven, terraform, bicep, caf]
+- id: apim-internal-vnet
+  pattern: 249
+  name: Azure API Management Internal VNet
+  category: networking
+  path: networking/apim-internal-vnet
+  description: APIM Developer in Internal VNet mode with private-only gateway, no public endpoint.
+  tags: [apim, internal-vnet, api-gateway, networking, terraform, bicep, caf]
 # Made with Bob

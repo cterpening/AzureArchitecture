@@ -973,3 +973,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Resource Group, APIM (Developer), Event Grid Topic, 2× Event Subscriptions (webhook)
+
+## Pattern #249 - Azure API Management Internal VNet
+- **Path**: networking/apim-internal-vnet/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, VNet, APIM Subnet, APIM (Internal VNet mode)

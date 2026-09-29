@@ -310,6 +310,8 @@ Catalog entries should use one of these statuses:
 | Azure Well-Architected Governance | governance | ✅ implemented | `governance/waf-governance/` | [WAF](https://learn.microsoft.com/en-us/azure/well-architected/) |
 | Azure Sovereign Landing Zone | governance | ✅ implemented | `governance/sovereign-landing-zone/` | [Sovereign LZ](https://learn.microsoft.com/en-us/azure/governance/landing-zones/sovereign-landing-zone-overview) |
 | Multi-region APIM + Event Grid Fanout | integration | ✅ implemented | `integration/apim-event-grid-fanout/` | [APIM + Event Grid](https://learn.microsoft.com/en-us/azure/api-management/api-management-event-grid-integration) |
+| Azure API Management Internal VNet | networking | ✅ implemented | `networking/apim-internal-vnet/` | [APIM Internal VNet](https://learn.microsoft.com/en-us/azure/api-management/api-management-using-with-internal-vnet) |
+
 
 
 
