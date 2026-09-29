@@ -4440,4 +4440,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-private-dns-resolver
+  name: Azure Private DNS Resolver
+  category: networking
+  path: networking/azure-private-dns-resolver/
+  status: implemented
+  description: Conditional DNS forwarding for hybrid DNS resolution without custom DNS VMs
+  source: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview
+  tags:
+    - private-dns-resolver
+    - dns
+    - networking
+    - hybrid
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
