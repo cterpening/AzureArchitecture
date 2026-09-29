@@ -1,0 +1,114 @@
+@description('Azure region for all resources')
+param location string = resourceGroup().location
+
+@description('Environment tag value')
+param environment string = 'dev'
+
+@description('Workload name')
+param workload string = 'confidential-computing'
+
+@description('Owner tag value')
+param owner string = 'platform-team'
+
+@description('Cost center tag value')
+param costCenter string = 'CC-001'
+
+@description('Data classification tag value')
+param dataClassification string = 'Confidential'
+
+var tags = {
+  Environment: environment
+  Workload: workload
+  ManagedBy: 'Bicep'
+  Owner: owner
+  CostCenter: costCenter
+  DataClassification: dataClassification
+}
+
+var vnetName = 'vnet-${workload}-${environment}'
+var nicName = 'nic-sgx-${environment}'
+var vmName = 'vm-sgx-${environment}'
+
+resource vnet 'Microsoft.Network/virtualNetworks@2023-04-01' = {
+  name: vnetName
+  location: location
+  tags: tags
+  properties: {
+    addressSpace: {
+      addressPrefixes: [
+        '10.0.0.0/16'
+      ]
+    }
+    subnets: [
+      {
+        name: 'snet-confidential'
+        properties: {
+          addressPrefix: '10.0.1.0/24'
+        }
+      }
+    ]
+  }
+}
+
+resource nic 'Microsoft.Network/networkInterfaces@2023-04-01' = {
+  name: nicName
+  location: location
+  tags: tags
+  properties: {
+    ipConfigurations: [
+      {
+        name: 'internal'
+        properties: {
+          subnet: {
+            id: '${vnet.id}/subnets/snet-confidential'
+          }
+          privateIPAllocationMethod: 'Dynamic'
+        }
+      }
+    ]
+  }
+}
+
+resource sgxVm 'Microsoft.Compute/virtualMachines@2023-03-01' = {
+  name: vmName
+  location: location
+  tags: tags
+  identity: {
+    type: 'SystemAssigned'
+  }
+  properties: {
+    hardwareProfile: {
+      vmSize: 'Standard_DC2s_v3'
+    }
+    osProfile: {
+      computerName: vmName
+      adminUsername: 'azureadmin'
+      adminPassword: 'P@ssw0rd1234!'
+      linuxConfiguration: {
+        disablePasswordAuthentication: false
+      }
+    }
+    storageProfile: {
+      imageReference: {
+        publisher: 'Canonical'
+        offer: '0001-com-ubuntu-confidential-vm-focal'
+        sku: '20_04-lts-cvm'
+        version: 'latest'
+      }
+      osDisk: {
+        createOption: 'FromImage'
+        managedDisk: {
+          storageAccountType: 'Premium_LRS'
+        }
+        caching: 'ReadWrite'
+      }
+    }
+    networkProfile: {
+      networkInterfaces: [
+        {
+          id: nic.id
+        }
+      ]
+    }
+  }
+}
