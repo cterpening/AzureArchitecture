@@ -218,6 +218,7 @@ Catalog entries should use one of these statuses:
 | Azure Storage Lifecycle Management | storage | ✅ implemented | `storage/storage-lifecycle-mgmt/` | [Storage lifecycle management](https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview) |
 | Azure Service Fabric Managed Cluster | compute | ✅ implemented | `compute/service-fabric-managed/` | [SF Managed Cluster overview](https://learn.microsoft.com/en-us/azure/service-fabric/overview-managed-cluster) |
 | Azure Orbital Ground Station | industry | ✅ implemented | `industry/azure-orbital/` | [Azure Orbital overview](https://learn.microsoft.com/en-us/azure/orbital/overview) |
+| Azure IoT Hub Device Provisioning Service | industry | ✅ implemented | `industry/iot-hub-dps/` | [IoT Hub DPS overview](https://learn.microsoft.com/en-us/azure/iot-dps/about-iot-dps) |
 
 ## Per-Solution Documentation Standard
 

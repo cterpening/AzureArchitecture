@@ -386,3 +386,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: Orbital Spacecraft (NORAD 25544/ISS, TLE, S-band downlink), Log Analytics
 - **Notes**: Requires Orbital enabled in subscription + spacecraft approval
 
+
+## Pattern #157 — Azure IoT Hub Device Provisioning Service
+- **Path**: industry/iot-hub-dps/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: IoT Hub S1, DPS (S1, hashed allocation), linked hub, Log Analytics
+- **Notes**: Zero-touch provisioning, X.509/TPM attestation support
+
