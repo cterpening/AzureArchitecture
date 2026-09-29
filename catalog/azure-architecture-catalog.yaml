@@ -4186,4 +4186,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-key-vault-advanced
+  name: Azure Key Vault Advanced
+  category: security
+  path: security/azure-key-vault-advanced/
+  status: implemented
+  description: Production-grade Key Vault Premium with HSM, purge protection, RBAC, and private access
+  source: https://learn.microsoft.com/en-us/azure/key-vault/general/security-features
+  tags:
+    - key-vault
+    - security
+    - hsm
+    - private-endpoint
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

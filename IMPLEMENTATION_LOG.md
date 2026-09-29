@@ -574,3 +574,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Status**: implemented
 - **Resources**: Video Indexer (ARM deployment)
 - **Notes**: ARM template; BCP073 tenantId read-only warning is non-blocking
+
+## Pattern #183 - Azure Key Vault Advanced
+- **Path**: security/azure-key-vault-advanced/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Key Vault Premium (no public access, RBAC, purge protection)
