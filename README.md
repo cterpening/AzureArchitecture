@@ -259,6 +259,7 @@ Catalog entries should use one of these statuses:
 | Azure CycleCloud | compute | ? implemented | `compute/azure-cyclecloud/` | [Azure CycleCloud](https://learn.microsoft.com/en-us/azure/cyclecloud/overview) |
 | Azure VMSS Autoscale | compute | ? implemented | `compute/azure-vmss-autoscale/` | [Azure VMSS](https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview) |
 | Azure HPC Cache | compute | ? implemented | `compute/azure-hpc-cache/` | [Azure HPC Cache](https://learn.microsoft.com/en-us/azure/hpc-cache/hpc-cache-overview) |
+| Azure Route Server | networking | ? implemented | `networking/azure-route-server/` | [Azure Route Server](https://learn.microsoft.com/en-us/azure/route-server/overview) |
 
 ## Per-Solution Documentation Standard
 
