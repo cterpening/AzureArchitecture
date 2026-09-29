@@ -29,9 +29,9 @@ resource "azurerm_cognitive_account" "openai" {
   tags = local.common_tags
 }
 
-# GPT-4 Deployment for chat
+# gpt-4o Deployment for chat (rev B: upgraded from gpt-4 — deployment name kept generic)
 resource "azurerm_cognitive_deployment" "gpt4" {
-  name                 = "gpt-4"
+  name                 = "gpt-4o"
   cognitive_account_id = azurerm_cognitive_account.openai.id
 
   model {
@@ -46,9 +46,9 @@ resource "azurerm_cognitive_deployment" "gpt4" {
   }
 }
 
-# Text Embedding Deployment for RAG
+# text-embedding-3-large Deployment for RAG (rev B: upgraded from ada-002)
 resource "azurerm_cognitive_deployment" "embedding" {
-  name                 = "text-embedding-ada-002"
+  name                 = "text-embedding-3-large"
   cognitive_account_id = azurerm_cognitive_account.openai.id
 
   model {
