@@ -1,0 +1,8 @@
+location            = "eastus2"
+environment         = "dev"
+workload            = "sfmanaged"
+owner               = "platform-team"
+cost_center         = "CC-000"
+data_classification = "Internal"
+admin_username      = "sfadmin"
+admin_password      = "Password1234!"

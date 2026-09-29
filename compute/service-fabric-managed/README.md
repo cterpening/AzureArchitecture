@@ -1,0 +1,38 @@
+# Azure Service Fabric Managed Cluster
+
+## Summary
+Azure Service Fabric Managed Cluster (Basic SKU) with a single primary node type (3× Standard_D2s_v3). Managed cluster simplifies the Service Fabric experience by managing the underlying VMs, network, and storage.
+
+## Source
+[Service Fabric managed clusters overview](https://learn.microsoft.com/en-us/azure/service-fabric/overview-managed-cluster)
+
+## Category
+compute
+
+## Status
+✅ implemented
+
+## Architecture Overview
+A Service Fabric Managed Cluster is provisioned with a primary node type. The Basic SKU requires a single node type with 3 or more nodes. A load balancer rule exposes port 443. Node VMs run Windows Server 2022 Datacenter.
+
+## Deployed Resources
+| Resource | Description |
+|---|---|
+| `azurerm_service_fabric_managed_cluster` | Managed cluster (Basic SKU) |
+| Primary node type | 3× Standard_D2s_v3, 128 GB data disk |
+
+## Prerequisites
+- Terraform ≥ 1.3 / Azure CLI with Bicep
+- Change `admin_password` to a strong value before deployment
+
+## Usage
+```bash
+cd compute/service-fabric-managed
+cp terraform.tfvars.example terraform.tfvars
+terraform init && terraform validate && terraform plan
+```
+
+## Customisation
+- Upgrade to Standard SKU for multiple node types and zone redundancy
+- Add additional node types for stateless services
+- Configure custom certificates for cluster security
