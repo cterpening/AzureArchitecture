@@ -622,3 +622,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Container Group (public IP, system identity)
+
+## Pattern #191 - Azure API Management Developer Portal
+- **Path**: web/api-management-developer-portal/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: APIM Developer SKU (system identity)

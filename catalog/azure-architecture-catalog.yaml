@@ -4304,4 +4304,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-apim-developer-portal
+  name: Azure API Management Developer Portal
+  category: web
+  path: web/api-management-developer-portal/
+  status: implemented
+  description: API gateway with developer portal for API discovery, testing, and subscription
+  source: https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts
+  tags:
+    - api-management
+    - developer-portal
+    - web
+    - gateway
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
