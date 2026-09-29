@@ -4783,4 +4783,11 @@ entries:
   path: disaster-recovery/backup-vms
   description: Recovery Services Vault with daily VM backup policy, tiered retention, soft delete, and MSI.
   tags: [backup, rsv, vm-backup, disaster-recovery, terraform, bicep, caf]
+- id: site-recovery-avs
+  pattern: 241
+  name: Azure Site Recovery for AVS
+  category: disaster-recovery
+  path: disaster-recovery/site-recovery-avs
+  description: ASR infrastructure (RSV, fabrics, replication policy, container mapping) for AVS cross-region DR.
+  tags: [asr, site-recovery, avs, dr, disaster-recovery, terraform, bicep, caf]
 # Made with Bob
