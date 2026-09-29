@@ -418,3 +418,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: Firewall Premium, Premium Policy (IDPS Alert), VNet, 2x PIPs, 2x Subnets, Log Analytics (90d)
 - **Notes**: Management subnet for forced-tunnel, 4 log categories
 
+
+## Pattern #161 — Azure Private Link Service
+- **Path**: networking/private-link-service/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: VNet, Subnet (PLS policies disabled), Standard ILB, Private Link Service
+- **Notes**: Service alias for consumer connections, auto-approval/visibility configurable
+
