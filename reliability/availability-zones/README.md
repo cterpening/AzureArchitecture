@@ -1,0 +1,41 @@
+# Availability Zones Pattern
+
+Pattern #243 — Deploy zone-redundant resources across Availability Zones 1, 2, and 3: Standard Load Balancer with zone-redundant public IP, zone-balanced VMSS, and Premium Redis Cache.
+
+## Resources
+
+| Resource | Purpose |
+|---|---|
+| `azurerm_resource_group` | Container for all resources |
+| `azurerm_virtual_network` | VNet spanning all zones |
+| `azurerm_subnet` × 2 | App and LB subnets |
+| `azurerm_public_ip` | Standard SKU, zones [1,2,3] |
+| `azurerm_lb` | Standard LB, zone-redundant frontend |
+| `azurerm_linux_virtual_machine_scale_set` | VMSS across zones 1,2,3 with `zone_balance = true` |
+| `azurerm_redis_cache` | Premium Redis, zones [1,2] |
+
+## Usage
+
+```bash
+terraform init -backend=false
+terraform validate
+terraform plan
+```
+
+## CAF Tags
+
+| Tag | Default |
+|---|---|
+| Environment | dev |
+| Workload | az-pattern |
+| ManagedBy | Terraform |
+| Owner | platform-team |
+| CostCenter | CC-001 |
+| DataClassification | Internal |
+
+## Notes
+
+- Region must support Availability Zones (East US, West Europe, etc.)
+- Standard SKU LB and PIPs are required — Basic SKU does not support zones
+- VMSS `zone_balance = true` distributes VMs evenly across zones 1, 2, 3
+- Redis Premium tier required for zone pinning

@@ -4797,4 +4797,11 @@ entries:
   path: reliability/multi-region-active-active
   description: Azure Front Door + 2x App Service in separate regions with equal weight active-active traffic routing.
   tags: [multi-region, active-active, front-door, app-service, reliability, terraform, bicep, caf]
+- id: availability-zones
+  pattern: 243
+  name: Availability Zones Pattern
+  category: reliability
+  path: reliability/availability-zones
+  description: Zone-redundant Standard LB, zone-balanced VMSS (zones 1-3), and Premium Redis across 3 AZs.
+  tags: [availability-zones, vmss, load-balancer, redis, reliability, terraform, bicep, caf]
 # Made with Bob
