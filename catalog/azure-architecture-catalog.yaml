@@ -4319,4 +4319,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-event-grid
+  name: Azure Event Grid
+  category: integration
+  path: integration/azure-event-grid/
+  status: implemented
+  description: Event-driven publish-subscribe messaging with custom topics and queue subscriptions
+  source: https://learn.microsoft.com/en-us/azure/event-grid/overview
+  tags:
+    - event-grid
+    - integration
+    - pub-sub
+    - event-driven
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
