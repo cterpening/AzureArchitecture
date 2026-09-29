@@ -101,15 +101,15 @@ resource "azurerm_cognitive_account" "openai" {
   }
 }
 
-# text-embedding-ada-002 deployment
+# text-embedding-3-large deployment (rev B: upgraded from text-embedding-ada-002 v2)
 resource "azurerm_cognitive_deployment" "embeddings" {
-  name                 = "text-embedding-ada-002"
+  name                 = "text-embedding-3-large"
   cognitive_account_id = azurerm_cognitive_account.openai.id
 
   model {
     format  = "OpenAI"
-    name    = "text-embedding-ada-002"
-    version = "2"
+    name    = "text-embedding-3-large"
+    version = "1"
   }
 
   scale {
@@ -118,15 +118,15 @@ resource "azurerm_cognitive_deployment" "embeddings" {
   }
 }
 
-# GPT-4 for completion
+# gpt-4o deployment (rev B: upgraded from gpt-4 0613 — retired Nov 2025)
 resource "azurerm_cognitive_deployment" "gpt4" {
-  name                 = "gpt-4"
+  name                 = "gpt-4o"
   cognitive_account_id = azurerm_cognitive_account.openai.id
 
   model {
     format  = "OpenAI"
-    name    = "gpt-4"
-    version = "0613"
+    name    = "gpt-4o"
+    version = "2024-11-20"
   }
 
   scale {
