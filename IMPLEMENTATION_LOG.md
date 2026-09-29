@@ -691,3 +691,39 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Firewall Policy (Premium), Log Analytics Workspace
+
+## Pattern #202 - Azure DDoS IP Protection
+- **Path**: security/azure-ddos-ip-protection/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: DDoS Protection Plan, VNet, Log Analytics Workspace
+
+## Pattern #203 - Microsoft Defender for Cloud
+- **Path**: security/microsoft-defender-for-cloud/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Security Center Workspace, Security Contact, Log Analytics Workspace
+
+## Pattern #204 - Azure Attestation
+- **Path**: security/azure-attestation/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Attestation Provider
+
+## Pattern #205 - Azure SQL Managed Instance Auto-failover
+- **Path**: database/azure-sql-managed-instance-auto/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: SQL Managed Instance, VNet, NSG, Route Table
+
+## Pattern #206 - Azure CosmosDB Cassandra API
+- **Path**: database/azure-cosmosdb-cassandra/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Cosmos DB Account, Cassandra Keyspace
+
+## Pattern #207 - Azure PostgreSQL Geo-Redundant
+- **Path**: database/azure-postgresql-geo-redundant/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: PostgreSQL Flexible Server, Log Analytics Workspace
