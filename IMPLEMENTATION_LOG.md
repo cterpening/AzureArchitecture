@@ -547,3 +547,10 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: VNet, Internal Standard LB, Backend Pool, Health Probe, LB Rule
+
+## Pattern #179 - Azure Application Gateway v2
+- **Path**: networking/application-gateway-v2/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: VNet, Public IP, App Gateway WAF_v2
+- **Notes**: WAF OWASP 3.2 Prevention mode; capacity=2 fixed

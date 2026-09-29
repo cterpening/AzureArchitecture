@@ -240,6 +240,7 @@ Catalog entries should use one of these statuses:
 | Azure Backup Vault | disaster-recovery | ? implemented | `disaster-recovery/backup-vault/` | [Azure Backup Vault](https://learn.microsoft.com/en-us/azure/backup/backup-vault-overview) |
 | Azure VPN Gateway | networking | ? implemented | `networking/vpn-gateway/` | [Azure VPN Gateway](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways) |
 | Azure Load Balancer Internal | networking | ? implemented | `networking/load-balancer-internal/` | [Azure Load Balancer](https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview) |
+| Azure Application Gateway v2 (WAF) | networking | ? implemented | `networking/application-gateway-v2/` | [Application Gateway](https://learn.microsoft.com/en-us/azure/application-gateway/overview) |
 
 ## Per-Solution Documentation Standard
 
