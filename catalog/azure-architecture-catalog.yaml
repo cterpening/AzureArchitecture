@@ -4776,4 +4776,11 @@ entries:
   path: security/azure-payment-hsm
   description: Thales payShield 10K dedicated HSM for PCI-DSS payment key management in an isolated delegated subnet.
   tags: [payment-hsm, hsm, pci-dss, thales, security, terraform, bicep, caf]
+- id: backup-vms
+  pattern: 240
+  name: Azure Backup for VMs
+  category: disaster-recovery
+  path: disaster-recovery/backup-vms
+  description: Recovery Services Vault with daily VM backup policy, tiered retention, soft delete, and MSI.
+  tags: [backup, rsv, vm-backup, disaster-recovery, terraform, bicep, caf]
 # Made with Bob
