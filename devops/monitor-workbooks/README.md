@@ -1,0 +1,37 @@
+# Azure Monitor Workbooks
+
+## Summary
+Azure Monitor Workbooks provide rich, interactive dashboards combining Log Analytics KQL queries, metrics, parameters, and markdown into a single pane. This pattern provisions a Log Analytics workspace and a shared workbook template.
+
+## Source
+[Azure Monitor Workbooks overview](https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/workbooks-overview)
+
+## Category
+devops
+
+## Status
+✅ implemented
+
+## Architecture Overview
+A Log Analytics workspace is provisioned as the data source. An Application Insights Workbook resource is created with a starter template including a time range parameter and a health overview text section. Teams extend the template with their KQL queries.
+
+## Deployed Resources
+| Resource | Description |
+|---|---|
+| `azurerm_log_analytics_workspace` | Primary data source for KQL queries |
+| `azurerm_application_insights_workbook` | Shared workbook template |
+
+## Prerequisites
+- Terraform ≥ 1.3 / Azure CLI with Bicep
+
+## Usage
+```bash
+cd devops/monitor-workbooks
+cp terraform.tfvars.example terraform.tfvars
+terraform init && terraform validate && terraform plan
+```
+
+## Customisation
+- Edit `data_json` to add KQL query tiles, metric charts, and grid visualisations
+- Set `source_id` to an Application Insights resource to link AI telemetry
+- Share the workbook with specific resource groups using RBAC `Monitoring Reader` role

@@ -3594,4 +3594,21 @@ entries:
     - terraform
     - bicep
     - caf
+- id: devops-monitor-workbooks
+  title: Azure Monitor Workbooks
+  category: devops
+  status: implemented
+  path: devops/monitor-workbooks/
+  source: https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/workbooks-overview
+  description: >
+    Azure Monitor Workbooks with Log Analytics workspace. Shared workbook template with KQL
+    parameter tiles and health overview section.
+  tags:
+    - monitor
+    - workbooks
+    - log-analytics
+    - devops
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

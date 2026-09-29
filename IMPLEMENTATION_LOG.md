@@ -298,3 +298,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: Service Bus Namespace (Standard), orders queue, dlq-processor queue, Log Analytics
 - **Notes**: DLQ on expiration + max delivery count, system identity, no partitioning
 
+
+## Pattern #146 — Azure Monitor Workbooks
+- **Path**: devops/monitor-workbooks/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Log Analytics Workspace, Application Insights Workbook (shared)
+- **Notes**: Starter template with time-range parameter, extensible KQL tiles
+
