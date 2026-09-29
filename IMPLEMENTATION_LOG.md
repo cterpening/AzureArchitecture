@@ -943,3 +943,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Resource Group, VNet, 2× Subnets, Zone-redundant Public IP, Standard LB, VMSS (zone-balanced), Premium Redis
+
+## Pattern #244 - Azure Operator Nexus
+- **Path**: industry/azure-operator-nexus/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, Network Fabric Controller (ARM template), Nexus Cluster (ARM template)

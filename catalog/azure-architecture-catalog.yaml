@@ -4804,4 +4804,11 @@ entries:
   path: reliability/availability-zones
   description: Zone-redundant Standard LB, zone-balanced VMSS (zones 1-3), and Premium Redis across 3 AZs.
   tags: [availability-zones, vmss, load-balancer, redis, reliability, terraform, bicep, caf]
+- id: azure-operator-nexus
+  pattern: 244
+  name: Azure Operator Nexus
+  category: industry
+  path: industry/azure-operator-nexus
+  description: Telco-grade on-premises bare-metal cluster with Network Fabric Controller for 5G and RAN workloads.
+  tags: [operator-nexus, telco, 5g, network-cloud, industry, terraform, bicep, caf]
 # Made with Bob
