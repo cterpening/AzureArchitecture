@@ -667,3 +667,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: VNet, HPC Cache (Standard_2G, 3TB)
+
+## Pattern #198 - Azure Route Server
+- **Path**: networking/azure-route-server/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: VNet, Public IP, Route Server (BGP)

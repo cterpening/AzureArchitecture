@@ -4410,4 +4410,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-route-server
+  name: Azure Route Server
+  category: networking
+  path: networking/azure-route-server/
+  status: implemented
+  description: Dynamic BGP routing between NVAs and Azure VNets via Route Server
+  source: https://learn.microsoft.com/en-us/azure/route-server/overview
+  tags:
+    - route-server
+    - bgp
+    - networking
+    - nva
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
