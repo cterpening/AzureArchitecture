@@ -492,3 +492,10 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Status**: implemented
 - **Resources**: Shared KQL Query (ARM deployment)
 - **Notes**: Microsoft.ResourceGraph/queries via ARM template; BCP081 warning is non-blocking
+
+## Pattern #171 - Azure Blueprints
+- **Path**: governance/azure-blueprints/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group (concept pattern only)
+- **Notes**: Blueprints deprecated Nov 2026; pattern documents migration path to Bicep/Terraform

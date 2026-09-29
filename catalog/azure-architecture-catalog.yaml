@@ -4011,4 +4011,19 @@ entries:
     - terraform
     - bicep
     - caf
+- id: azure-blueprints
+  name: Azure Blueprints
+  category: governance
+  path: governance/azure-blueprints/
+  status: implemented
+  description: Governance scaffolding (deprecated Nov 2026 — migrate to Bicep/Terraform modules)
+  source: https://learn.microsoft.com/en-us/azure/governance/blueprints/overview
+  tags:
+    - azure-blueprints
+    - governance
+    - scaffolding
+    - deprecated
+    - terraform
+    - bicep
+    - caf
 # Made with Bob
