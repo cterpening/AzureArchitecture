@@ -1,74 +1,75 @@
-// =============================================================================
-// Azure Red Hat OpenShift
-// =============================================================================
-
-@minLength(2)
-@maxLength(12)
-param projectName string
-@allowed(['dev', 'staging', 'prod'])
-param environment string = 'dev'
+@description('Azure region for all resources')
 param location string = resourceGroup().location
-param resourceSuffix string = ''
-param owner string = 'Platform-Team'
-param costCenter string = 'Platform'
-@minValue(30)
-@maxValue(730)
-param logRetentionDays int = 30
-param vnetAddressSpace string = '10.50.0.0/16'
-param masterSubnetPrefix string = '10.50.0.0/23'
-param workerSubnetPrefix string = '10.50.2.0/23'
-param workerVmSize string = 'Standard_D4s_v3'
-param workerCount int = 3
+
+@description('Environment tag value')
+param environment string = 'dev'
+
+@description('Workload name')
+param workload string = 'aro'
+
+@description('Owner tag value')
+param owner string = 'platform-team'
+
+@description('Cost center tag value')
+param costCenter string = 'CC-001'
+
+@description('Data classification tag value')
+param dataClassification string = 'Internal'
+
+@description('ARO cluster domain prefix')
+param domain string = 'arodev'
+
+@description('Service principal client ID for ARO')
+param spClientId string = '00000000-0000-0000-0000-000000000001'
+
 @secure()
-param aroPullSecret string = '{}'
+@description('Service principal client secret for ARO')
+param spClientSecret string = 'placeholder-secret'
 
-var suffix = resourceSuffix != '' ? resourceSuffix : uniqueString(resourceGroup().id)
-var shortSuffix = take(suffix, 6)
-var aroName = 'aro-${projectName}-${environment}-${shortSuffix}'
-var vnetName = 'vnet-${projectName}-${environment}-${shortSuffix}'
-var logName = 'log-${projectName}-${environment}-${shortSuffix}'
-
-var commonTags = {
+var tags = {
   Environment: environment
-  Workload: projectName
+  Workload: workload
   ManagedBy: 'Bicep'
   Owner: owner
   CostCenter: costCenter
-  DataClassification: 'Confidential'
+  DataClassification: dataClassification
 }
 
-resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
-  name: logName
-  location: location
-  tags: commonTags
-  properties: {
-    sku: {
-      name: 'PerGB2018'
-    }
-    retentionInDays: logRetentionDays
-  }
-}
+var vnetName = 'vnet-${workload}-${environment}'
+var aroName = 'aro-${workload}-${environment}'
 
-resource vnet 'Microsoft.Network/virtualNetworks@2023-09-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2023-04-01' = {
   name: vnetName
   location: location
-  tags: commonTags
+  tags: tags
   properties: {
     addressSpace: {
-      addressPrefixes: [vnetAddressSpace]
+      addressPrefixes: [
+        '10.0.0.0/8'
+      ]
     }
     subnets: [
       {
         name: 'snet-master'
         properties: {
-          addressPrefix: masterSubnetPrefix
+          addressPrefix: '10.0.0.0/23'
+          serviceEndpoints: [
+            {
+              service: 'Microsoft.ContainerRegistry'
+            }
+          ]
           privateLinkServiceNetworkPolicies: 'Disabled'
         }
       }
       {
         name: 'snet-worker'
         properties: {
-          addressPrefix: workerSubnetPrefix
+          addressPrefix: '10.0.2.0/23'
+          serviceEndpoints: [
+            {
+              service: 'Microsoft.ContainerRegistry'
+            }
+          ]
         }
       }
     ]
@@ -78,12 +79,12 @@ resource vnet 'Microsoft.Network/virtualNetworks@2023-09-01' = {
 resource aroCluster 'Microsoft.RedHatOpenShift/openShiftClusters@2023-09-04' = {
   name: aroName
   location: location
-  tags: commonTags
+  tags: tags
   properties: {
     clusterProfile: {
-      domain: '${projectName}${shortSuffix}'
+      domain: domain
       version: '4.13.40'
-      pullSecret: aroPullSecret
+      fipsValidatedModules: 'Disabled'
     }
     networkProfile: {
       podCidr: '10.128.0.0/14'
@@ -96,10 +97,10 @@ resource aroCluster 'Microsoft.RedHatOpenShift/openShiftClusters@2023-09-04' = {
     workerProfiles: [
       {
         name: 'worker'
-        vmSize: workerVmSize
-        subnetId: '${vnet.id}/subnets/snet-worker'
+        vmSize: 'Standard_D4s_v3'
         diskSizeGB: 128
-        count: workerCount
+        count: 3
+        subnetId: '${vnet.id}/subnets/snet-worker'
       }
     ]
     apiserverProfile: {
@@ -111,8 +112,9 @@ resource aroCluster 'Microsoft.RedHatOpenShift/openShiftClusters@2023-09-04' = {
         visibility: 'Public'
       }
     ]
+    servicePrincipalProfile: {
+      clientId: spClientId
+      clientSecret: spClientSecret
+    }
   }
 }
-
-output aroConsoleUrl string = aroCluster.properties.consoleProfile.url
-output aroApiServerUrl string = aroCluster.properties.apiserverProfile.url

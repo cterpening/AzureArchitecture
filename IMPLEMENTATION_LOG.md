@@ -871,3 +871,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Resource Group, VNet, Subnet, NIC, Linux VM (Standard_DC2s_v3 SGX)
+
+## Pattern #232 - Azure Red Hat OpenShift (ARO)
+- **Path**: compute/azure-red-hat-openshift/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: Resource Group, VNet, Master Subnet, Worker Subnet, ARO Cluster (OpenShift 4.13)

@@ -1,65 +1,14 @@
 terraform {
-  required_version = ">= 1.0"
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 3.0"
-    }
-    random = {
-      source  = "hashicorp/random"
       version = "~> 3.0"
     }
   }
 }
 
 provider "azurerm" {
-  features {
-    resource_group {
-      prevent_deletion_if_contains_resources = false
-    }
-  }
-}
-
-data "azurerm_client_config" "current" {}
-
-resource "random_string" "suffix" {
-  length  = 6
-  special = false
-  upper   = false
-}
-
-locals {
-  resource_suffix     = var.resource_suffix != "" ? var.resource_suffix : random_string.suffix.result
-  resource_group_name = "rg-${var.project_name}-${var.environment}-${local.resource_suffix}"
-  aro_name            = "aro-${var.project_name}-${var.environment}-${local.resource_suffix}"
-  vnet_name           = "vnet-${var.project_name}-${var.environment}-${local.resource_suffix}"
-  log_analytics_name  = "log-${var.project_name}-${var.environment}-${local.resource_suffix}"
-
-  common_tags = merge({
-    Environment        = var.environment
-    Workload           = var.project_name
-    ManagedBy          = "Terraform"
-    Owner              = var.owner
-    CostCenter         = var.cost_center
-    DataClassification = "Confidential"
-  }, var.tags)
-}
-
-variable "project_name" {
-  type = string
-  validation {
-    condition     = length(var.project_name) <= 12 && can(regex("^[a-z0-9]+$", var.project_name))
-    error_message = "Lowercase alphanumeric, max 12 chars."
-  }
-}
-
-variable "environment" {
-  type    = string
-  default = "dev"
-  validation {
-    condition     = contains(["dev", "staging", "prod"], var.environment)
-    error_message = "Must be dev, staging, or prod."
-  }
+  features {}
 }
 
 variable "location" {
@@ -67,125 +16,84 @@ variable "location" {
   default = "eastus"
 }
 
-variable "resource_suffix" {
+variable "environment" {
   type    = string
-  default = ""
+  default = "dev"
 }
 
-variable "tags" {
-  type    = map(string)
-  default = {}
+variable "workload" {
+  type    = string
+  default = "aro"
 }
 
 variable "owner" {
   type    = string
-  default = "Platform-Team"
+  default = "platform-team"
 }
 
 variable "cost_center" {
   type    = string
-  default = "Platform"
+  default = "CC-001"
 }
 
-variable "log_retention_days" {
-  type    = number
-  default = 30
-}
-
-variable "vnet_address_space" {
+variable "data_classification" {
   type    = string
-  default = "10.50.0.0/16"
+  default = "Internal"
 }
 
-variable "master_subnet_prefix" {
-  type    = string
-  default = "10.50.0.0/23"
+locals {
+  tags = {
+    Environment        = var.environment
+    Workload           = var.workload
+    ManagedBy          = "Terraform"
+    Owner              = var.owner
+    CostCenter         = var.cost_center
+    DataClassification = var.data_classification
+  }
 }
 
-variable "worker_subnet_prefix" {
-  type    = string
-  default = "10.50.2.0/23"
-}
-
-variable "aro_pull_secret" {
-  description = "Red Hat pull secret (JSON string from cloud.redhat.com)"
-  type        = string
-  sensitive   = true
-  default     = "{}"
-}
-
-variable "worker_vm_size" {
-  type    = string
-  default = "Standard_D4s_v3"
-}
-
-variable "worker_count" {
-  type    = number
-  default = 3
-}
-
-variable "aro_client_id" {
-  description = "Service principal client ID for ARO cluster"
-  type        = string
-  default     = "00000000-0000-0000-0000-000000000000"
-}
-
-variable "aro_client_secret" {
-  description = "Service principal client secret for ARO cluster"
-  type        = string
-  sensitive   = true
-  default     = "placeholder"
-}
-
-resource "azurerm_resource_group" "main" {
-  name     = local.resource_group_name
+resource "azurerm_resource_group" "this" {
+  name     = "rg-${var.workload}-${var.environment}"
   location = var.location
-  tags     = local.common_tags
+  tags     = local.tags
 }
 
-resource "azurerm_log_analytics_workspace" "main" {
-  name                = local.log_analytics_name
-  resource_group_name = azurerm_resource_group.main.name
-  location            = azurerm_resource_group.main.location
-  sku                 = "PerGB2018"
-  retention_in_days   = var.log_retention_days
-  tags                = local.common_tags
-}
-
-resource "azurerm_virtual_network" "main" {
-  name                = local.vnet_name
-  resource_group_name = azurerm_resource_group.main.name
-  location            = azurerm_resource_group.main.location
-  address_space       = [var.vnet_address_space]
-  tags                = local.common_tags
+resource "azurerm_virtual_network" "this" {
+  name                = "vnet-${var.workload}-${var.environment}"
+  location            = azurerm_resource_group.this.location
+  resource_group_name = azurerm_resource_group.this.name
+  address_space       = ["10.0.0.0/8"]
+  tags                = local.tags
 }
 
 resource "azurerm_subnet" "master" {
   name                 = "snet-master"
-  resource_group_name  = azurerm_resource_group.main.name
-  virtual_network_name = azurerm_virtual_network.main.name
-  address_prefixes     = [var.master_subnet_prefix]
+  resource_group_name  = azurerm_resource_group.this.name
+  virtual_network_name = azurerm_virtual_network.this.name
+  address_prefixes     = ["10.0.0.0/23"]
 
-  private_link_service_network_policies_enabled = false
+  service_endpoints = ["Microsoft.ContainerRegistry"]
 }
 
 resource "azurerm_subnet" "worker" {
   name                 = "snet-worker"
-  resource_group_name  = azurerm_resource_group.main.name
-  virtual_network_name = azurerm_virtual_network.main.name
-  address_prefixes     = [var.worker_subnet_prefix]
+  resource_group_name  = azurerm_resource_group.this.name
+  virtual_network_name = azurerm_virtual_network.this.name
+  address_prefixes     = ["10.0.2.0/23"]
+
+  service_endpoints = ["Microsoft.ContainerRegistry"]
 }
 
-resource "azurerm_redhat_openshift_cluster" "main" {
-  name                = local.aro_name
-  resource_group_name = azurerm_resource_group.main.name
-  location            = azurerm_resource_group.main.location
-  tags                = local.common_tags
+resource "azurerm_redhat_openshift_cluster" "this" {
+  name                = "aro-${var.workload}-${var.environment}"
+  location            = azurerm_resource_group.this.location
+  resource_group_name = azurerm_resource_group.this.name
+  tags                = local.tags
 
   cluster_profile {
-    domain      = "${var.project_name}${local.resource_suffix}"
-    version     = "4.13.40"
-    pull_secret = var.aro_pull_secret
+    domain       = "aro${var.environment}"
+    version      = "4.13.40"
+    fips_enabled = false
   }
 
   network_profile {
@@ -199,34 +107,22 @@ resource "azurerm_redhat_openshift_cluster" "main" {
   }
 
   worker_profile {
-    vm_size      = var.worker_vm_size
-    subnet_id    = azurerm_subnet.worker.id
+    vm_size      = "Standard_D4s_v3"
     disk_size_gb = 128
-    node_count   = var.worker_count
+    node_count   = 3
+    subnet_id    = azurerm_subnet.worker.id
   }
 
   api_server_profile {
     visibility = "Public"
   }
 
-  service_principal {
-    client_id     = var.aro_client_id
-    client_secret = var.aro_client_secret
-  }
-
   ingress_profile {
     visibility = "Public"
   }
-}
 
-output "resource_group_name" {
-  value = azurerm_resource_group.main.name
-}
-
-output "aro_console_url" {
-  value = azurerm_redhat_openshift_cluster.main.console_url
-}
-
-output "aro_api_server_url" {
-  value = "https://${azurerm_redhat_openshift_cluster.main.cluster_profile[0].domain}.${var.location}.aroapp.io:6443"
+  service_principal {
+    client_id     = "00000000-0000-0000-0000-000000000001"
+    client_secret = "placeholder-secret"
+  }
 }
