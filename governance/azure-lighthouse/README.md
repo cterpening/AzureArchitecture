@@ -1,0 +1,40 @@
+# Azure Lighthouse (CSP Delegation)
+
+## Summary
+Azure Lighthouse enables cross-tenant delegated access for Managed Service Providers (MSPs) and Cloud Solution Providers (CSPs). This pattern creates a Lighthouse definition granting scoped Reader and Contributor access, then assigns it to the customer subscription.
+
+## Source
+[Azure Lighthouse overview](https://learn.microsoft.com/en-us/azure/lighthouse/overview)
+
+## Category
+governance
+
+## Status
+✅ implemented
+
+## Architecture Overview
+A Lighthouse definition specifies the managing tenant ID and authorisation entries (principal + role). The definition is then assigned to the customer subscription, creating the cross-tenant delegation. MSP engineers see the customer subscription in their Azure portal under delegated access.
+
+## Deployed Resources
+| Resource | Description |
+|---|---|
+| `azurerm_lighthouse_definition` | Delegation definition with RBAC authorisations |
+| `azurerm_lighthouse_assignment` | Assignment activating the delegation |
+
+## Prerequisites
+- Terraform ≥ 1.3 / Azure CLI with Bicep
+- `Owner` role on the customer subscription
+- Managing tenant ID and principal (group/user) object IDs from the MSP
+
+## Usage
+```bash
+cd governance/azure-lighthouse
+cp terraform.tfvars.example terraform.tfvars
+# Set managing_tenant_id and managing_principal_id to real values
+terraform init && terraform validate && terraform plan
+```
+
+## Customisation
+- Replace Reader/Contributor roles with least-privilege custom roles
+- Scope the definition to a resource group instead of subscription
+- Add `eligible_authorization` blocks for JIT (just-in-time) elevated access

@@ -1,0 +1,8 @@
+location              = "eastus2"
+environment           = "dev"
+workload              = "lighthouse"
+owner                 = "governance-team"
+cost_center           = "CC-000"
+data_classification   = "Internal"
+managing_tenant_id    = "00000000-0000-0000-0000-000000000000"
+managing_principal_id = "00000000-0000-0000-0000-000000000001"
