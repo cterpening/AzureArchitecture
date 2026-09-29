@@ -3747,4 +3747,22 @@ entries:
     - terraform
     - bicep
     - caf
+- id: compute-service-fabric-managed
+  title: Azure Service Fabric Managed Cluster
+  category: compute
+  status: implemented
+  path: compute/service-fabric-managed/
+  source: https://learn.microsoft.com/en-us/azure/service-fabric/overview-managed-cluster
+  description: >
+    Service Fabric Managed Cluster (Basic SKU) with primary node type (3x Standard_D2s_v3).
+    Windows Server 2022, 128GB data disk, LB rule on port 443.
+  tags:
+    - service-fabric
+    - managed-cluster
+    - microservices
+    - stateful
+    - compute
+    - terraform
+    - bicep
+    - caf
 # Made with Bob

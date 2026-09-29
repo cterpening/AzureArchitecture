@@ -370,3 +370,11 @@ Patterns 22â€“46 in progress (25 new patterns requested). Maintenance backlog be
 - **Resources**: Storage Account (GRS, versioning, change feed), Management Policy (2 rules)
 - **Notes**: Cool 30d, Archive 90d, Delete 365d; logs/ prefix 180d delete
 
+
+## Pattern #155 — Azure Service Fabric Managed Cluster
+- **Path**: compute/service-fabric-managed/
+- **Date**: 2026-09-29
+- **Status**: implemented
+- **Resources**: SF Managed Cluster (Basic), Primary node type (3x D2s_v3)
+- **Notes**: Windows Server 2022, 128GB data disk, LB port 443, Note: SF Mesh is deprecated
+

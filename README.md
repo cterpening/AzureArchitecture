@@ -216,6 +216,7 @@ Catalog entries should use one of these statuses:
 | Azure Functions Flex Consumption Plan | compute | ✅ implemented | `compute/functions-flex-consumption/` | [Flex Consumption plan](https://learn.microsoft.com/en-us/azure/azure-functions/flex-consumption-plan) |
 | Azure SQL Ledger | database | ✅ implemented | `database/sql-ledger/` | [Azure SQL Ledger overview](https://learn.microsoft.com/en-us/azure/azure-sql/database/ledger-overview) |
 | Azure Storage Lifecycle Management | storage | ✅ implemented | `storage/storage-lifecycle-mgmt/` | [Storage lifecycle management](https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview) |
+| Azure Service Fabric Managed Cluster | compute | ✅ implemented | `compute/service-fabric-managed/` | [SF Managed Cluster overview](https://learn.microsoft.com/en-us/azure/service-fabric/overview-managed-cluster) |
 
 ## Per-Solution Documentation Standard
 
