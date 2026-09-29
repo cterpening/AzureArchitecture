@@ -119,15 +119,15 @@ resource "azurerm_cognitive_account" "openai" {
   }
 }
 
-# GPT-4 deployment
+# gpt-4o deployment (rev B: upgraded from gpt-4 0613 — retired Nov 2025)
 resource "azurerm_cognitive_deployment" "gpt4" {
-  name                 = "gpt-4"
+  name                 = "gpt-4o"
   cognitive_account_id = azurerm_cognitive_account.openai.id
 
   model {
     format  = "OpenAI"
-    name    = "gpt-4"
-    version = "0613"
+    name    = "gpt-4o"
+    version = "2024-11-20"
   }
 
   scale {
