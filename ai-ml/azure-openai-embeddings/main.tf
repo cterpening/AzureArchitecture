@@ -62,14 +62,15 @@ resource "azurerm_cognitive_account" "openai" {
   }
 }
 
+# rev B: upgraded from text-embedding-ada-002 v2
 resource "azurerm_cognitive_deployment" "embeddings" {
-  name                 = "text-embedding-ada-002"
+  name                 = "text-embedding-3-large"
   cognitive_account_id = azurerm_cognitive_account.openai.id
 
   model {
     format  = "OpenAI"
-    name    = "text-embedding-ada-002"
-    version = "2"
+    name    = "text-embedding-3-large"
+    version = "1"
   }
 
   scale {
