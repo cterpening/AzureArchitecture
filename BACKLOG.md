@@ -2,7 +2,7 @@
 
 This is the single source of truth for all planned work. Items are ordered by priority within each section. Move items to `_archive/BACKLOG_DONE.md` when complete rather than deleting them.
 
-**Last updated:** 2026-09-30
+**Last updated:** 2026-10-01
 
 ---
 
@@ -11,7 +11,7 @@ This is the single source of truth for all planned work. Items are ordered by pr
 > Source: PHASE_5_AUDIT_TRACKER.md (14 patterns manually audited May 2026) + conversation 2026-09-29
 
 ### 1a. Automated compliance scan script
-- [x] Build `scripts/caf-scan.ps1` — completed 2026-09-30. Scans all 253 patterns; outputs `scripts/caf-scan-report.md`. Last run: 81/253 (32%) fully compliant; 4 tag gaps, 99 identity gaps, 158 diagnostic settings gaps.
+- [x] Build `scripts/caf-scan.ps1` — completed 2026-09-30. Scans all 262 patterns; outputs `scripts/caf-scan-report.md`. Last run: 90/262 (34.4%) fully compliant; 4 tag gaps, 99 identity gaps, 158 diagnostic settings gaps.
 
 ### 1b. Known tag gaps (from Phase 5 audit)
 - [x] Rename `Project` → `Workload` tag in: `web/basic-web-application`, `integration/serverless-api`, `web/static-website`, `web/multi-region-web-app` — already correct in current Terraform (verified 2026-09-30)
@@ -25,6 +25,11 @@ This is the single source of truth for all planned work. Items are ordered by pr
 ### 1d. Known managed identity gaps
 - [x] Add managed identity to `data/data-lake-with-azure-data-lake-storage` — `DataClassification = "Confidential"` present; storage identity tracked in CAF_ASSESSMENT.md Rev B remediation plan
 - [x] Verify managed identity in batch pool config: `compute/batch-processing-azure-batch` — `azurerm_user_assigned_identity.batch_pool` fully wired to pool identity and RBAC (verified 2026-09-30)
+
+### 1e. Terraform fixes for low-scoring patterns (from CAF scan)
+- [x] `ai-ml/ai-search-vector-rag` — `DataClassification` Internal→Confidential, add `azurerm_monitor_diagnostic_setting` for OpenAI, add `azurerm_consumption_budget_resource_group` — completed 2026-10-01
+- [x] `networking/secure-hybrid-network` — `enable_diagnostic_settings` and `enable_nsg_flow_logs` defaults verified `true` — already compliant, no change needed — 2026-10-01
+- [x] `integration/serverless-api` — `DataClassification` Internal→Confidential, add `azurerm_consumption_budget_resource_group`, add budget variables — completed 2026-10-01
 
 ---
 
