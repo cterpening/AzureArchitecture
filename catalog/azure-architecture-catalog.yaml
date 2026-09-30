@@ -5211,4 +5211,13 @@ entries:
   source: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/aks-multi-region
   description: Active-passive cross-region AKS DR with ACR geo-replication and Traffic Manager priority routing for DNS-level failover.
   tags: [aks, disaster-recovery, cross-region, acr, traffic-manager, geo-replication, terraform, bicep, caf]
+- id: zero-trust-access
+  pattern: 268
+  name: Zero Trust Network Access
+  category: security
+  origin: azure-architecture-center
+  path: security/zero-trust-access
+  source: https://learn.microsoft.com/en-us/azure/architecture/guide/security/security-start-here
+  description: Zero Trust network access with Azure Firewall Premium (IDPS/TLS inspection), NSG deny-all policy, Key Vault (no public access), and user-assigned managed identity.
+  tags: [zero-trust, firewall, nsg, key-vault, managed-identity, security, terraform, bicep, caf]
 # Made with Bob
