@@ -216,3 +216,26 @@ output "recovery_vault_id" {
 output "replication_policy_id" {
   value = azurerm_site_recovery_replication_policy.policy.id
 }
+
+resource "azurerm_user_assigned_identity" "main" {
+  name                = "id-site-recovery"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-site-recovery"
+  target_resource_id         = azurerm_recovery_services_vault.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

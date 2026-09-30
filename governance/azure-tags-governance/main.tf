@@ -81,3 +81,35 @@ resource "azurerm_policy_definition" "inherit_rg_tags" {
 output "policy_id" {
   value = azurerm_policy_definition.inherit_rg_tags.id
 }
+
+resource "azurerm_user_assigned_identity" "main" {
+  name                = "id-azure-tags-governance"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  tags                = local.tags
+}
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-azure-tags-governance"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-azure-tags-governance"
+  target_resource_id         = azurerm_policy_assignment.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

@@ -81,3 +81,35 @@ resource "azurerm_policy_set_definition" "caf_initiative" {
 output "initiative_id" {
   value = azurerm_policy_set_definition.caf_initiative.id
 }
+
+resource "azurerm_user_assigned_identity" "main" {
+  name                = "id-azure-policy-initiatives"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  tags                = local.tags
+}
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-azure-policy-initiatives"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-azure-policy-initiatives"
+  target_resource_id         = azurerm_policy_set_definition.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

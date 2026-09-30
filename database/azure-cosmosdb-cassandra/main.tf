@@ -87,3 +87,35 @@ resource "azurerm_cosmosdb_cassandra_keyspace" "this" {
 output "cosmos_endpoint" {
   value = azurerm_cosmosdb_account.this.endpoint
 }
+
+resource "azurerm_user_assigned_identity" "main" {
+  name                = "id-azure-cosmosdb-cassandra"
+  resource_group_name = azurerm_resource_group.this.name
+  location            = azurerm_resource_group.this.location
+  tags                = local.tags
+}
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-azure-cosmosdb-cassandra"
+  resource_group_name = azurerm_resource_group.this.name
+  location            = azurerm_resource_group.this.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-azure-cosmosdb-cassandra"
+  target_resource_id         = azurerm_cosmosdb_account.this.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

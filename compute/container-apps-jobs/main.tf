@@ -336,3 +336,19 @@ output "trigger_queue_name" {
 output "log_analytics_workspace_id" {
   value = azurerm_log_analytics_workspace.main.id
 }
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-container-apps-jobs"
+  target_resource_id         = azurerm_container_app_job.scheduled.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

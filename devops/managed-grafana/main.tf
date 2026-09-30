@@ -158,3 +158,19 @@ output "log_analytics_workspace_id" {
   description = "Resource ID of the Log Analytics workspace"
   value       = azurerm_log_analytics_workspace.main.id
 }
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-managed-grafana"
+  target_resource_id         = azurerm_dashboard_grafana.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

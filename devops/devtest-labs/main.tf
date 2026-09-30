@@ -84,3 +84,35 @@ resource "azurerm_dev_test_policy" "vm_size" {
   evaluator_type      = "AllowedValuesPolicy"
   fact_data           = "LabVmSize"
 }
+
+resource "azurerm_user_assigned_identity" "main" {
+  name                = "id-devtest-labs"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  tags                = local.tags
+}
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-devtest-labs"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-devtest-labs"
+  target_resource_id         = azurerm_dev_test_lab.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

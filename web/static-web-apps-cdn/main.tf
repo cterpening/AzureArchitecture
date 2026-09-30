@@ -307,3 +307,10 @@ output "cdn_endpoint_hostname" {
 output "log_analytics_workspace_id" {
   value = azurerm_log_analytics_workspace.main.id
 }
+
+resource "azurerm_user_assigned_identity" "main" {
+  name                = "id-static-cdn"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  tags                = local.common_tags
+}

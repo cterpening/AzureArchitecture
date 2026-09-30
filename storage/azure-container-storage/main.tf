@@ -110,3 +110,28 @@ resource "azurerm_resource_group_template_deployment" "container_storage_ext" {
 
   depends_on = [azurerm_kubernetes_cluster.this]
 }
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-azure-container-storage"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-azure-container-storage"
+  target_resource_id         = azurerm_kubernetes_cluster.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

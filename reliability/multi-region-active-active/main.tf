@@ -193,3 +193,28 @@ resource "azurerm_cdn_frontdoor_route" "this" {
   patterns_to_match             = ["/*"]
   supported_protocols           = ["Http", "Https"]
 }
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-multi-region-active-active"
+  resource_group_name = azurerm_resource_group.primary.name
+  location            = azurerm_resource_group.primary.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-multi-region-active-active"
+  target_resource_id         = azurerm_storage_account.primary.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

@@ -136,3 +136,28 @@ resource "azurerm_site_recovery_protection_container_mapping" "this" {
   recovery_target_protection_container_id   = azurerm_site_recovery_protection_container.secondary.id
   recovery_replication_policy_id            = azurerm_site_recovery_replication_policy.this.id
 }
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-site-recovery-avs"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-site-recovery-avs"
+  target_resource_id         = azurerm_recovery_services_vault.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

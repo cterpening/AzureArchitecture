@@ -258,3 +258,11 @@ output "service_bus_namespace_name" {
 output "log_analytics_workspace_id" {
   value = azurerm_log_analytics_workspace.main.id
 }
+
+resource "azurerm_user_assigned_identity" "main" {
+  name                = "id-notification-hubs-mobile-push"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  tags                = local.tags
+}
+

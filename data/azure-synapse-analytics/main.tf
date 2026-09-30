@@ -88,3 +88,28 @@ output "synapse_workspace_id" {
 output "synapse_principal_id" {
   value = azurerm_synapse_workspace.this.identity[0].principal_id
 }
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-azure-synapse-analytics"
+  resource_group_name = azurerm_resource_group.this.name
+  location            = azurerm_resource_group.this.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-azure-synapse-analytics"
+  target_resource_id         = azurerm_synapse_workspace.this.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

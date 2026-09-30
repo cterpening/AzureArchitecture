@@ -94,6 +94,32 @@ resource "azurerm_machine_learning_workspace" "this" {
   }
 }
 
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-ml-studio-${var.environment}"
+  resource_group_name = azurerm_resource_group.this.name
+  location            = azurerm_resource_group.this.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-main"
+  target_resource_id         = azurerm_machine_learning_workspace.this.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+
+
+
 output "workspace_id" {
   value = azurerm_machine_learning_workspace.this.id
 }

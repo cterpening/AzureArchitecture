@@ -89,3 +89,26 @@ resource "azurerm_dashboard" "this" {
 output "dashboard_id" {
   value = azurerm_dashboard.this.id
 }
+
+resource "azurerm_user_assigned_identity" "main" {
+  name                = "id-azure-dashboard"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-azure-dashboard"
+  target_resource_id         = azurerm_portal_dashboard.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

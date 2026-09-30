@@ -246,3 +246,19 @@ output "app_insights_connection_string" {
 output "log_analytics_workspace_id" {
   value = azurerm_log_analytics_workspace.main.id
 }
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-entra-external-id-b2c"
+  target_resource_id         = azurerm_aadb2c_directory.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

@@ -223,3 +223,10 @@ output "log_analytics_workspace_id" {
   description = "Resource ID of the Log Analytics workspace"
   value       = azurerm_log_analytics_workspace.main.id
 }
+
+resource "azurerm_user_assigned_identity" "main" {
+  name                = "id-front-door-pl"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  tags                = local.common_tags
+}

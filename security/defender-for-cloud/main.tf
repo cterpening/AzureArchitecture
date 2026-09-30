@@ -184,3 +184,19 @@ output "log_analytics_workspace_id" {
 output "security_center_workspace_id" {
   value = azurerm_security_center_workspace.sc_workspace.id
 }
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-defender-for-cloud"
+  target_resource_id         = azurerm_security_center_subscription_pricing.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

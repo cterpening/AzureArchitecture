@@ -236,9 +236,12 @@ variable "tags" {
   description = "Tags to apply to all resources"
   type        = map(string)
   default = {
-    Environment = "Production"
-    ManagedBy   = "Terraform"
-    Pattern     = "AKS-Baseline"
+    Environment        = "Production"
+    Workload           = "AKS-Baseline"
+    ManagedBy          = "Terraform"
+    Owner              = "Platform-Team"
+    CostCenter         = "Engineering"
+    DataClassification = "Internal"
   }
 }
 

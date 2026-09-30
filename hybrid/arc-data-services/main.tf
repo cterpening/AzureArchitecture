@@ -105,3 +105,26 @@ resource "azurerm_resource_group_template_deployment" "arc_data_controller" {
     outputs = {}
   })
 }
+
+resource "azurerm_user_assigned_identity" "main" {
+  name                = "id-arc-data-services"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-arc-data-services"
+  target_resource_id         = azurerm_arc_machine.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

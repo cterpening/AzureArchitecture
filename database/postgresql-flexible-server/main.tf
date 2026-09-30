@@ -380,3 +380,11 @@ output "log_analytics_workspace_id" {
 output "vnet_id" {
   value = azurerm_virtual_network.main.id
 }
+
+resource "azurerm_user_assigned_identity" "main" {
+  name                = "id-postgresql-flexible-server"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  tags                = local.common_tags
+}
+
