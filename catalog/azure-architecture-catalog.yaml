@@ -5184,4 +5184,13 @@ entries:
   source: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro
   description: Active-active multi-region web baseline with Front Door Premium, zone-redundant AKS in two regions, and Cosmos DB multi-write replication.
   tags: [mission-critical, aks, front-door, cosmos-db, active-active, multi-region, reliability, terraform, bicep, caf]
+- id: deployment-stamps
+  pattern: 265
+  name: Deployment Stamps Pattern
+  category: reliability
+  origin: azure-architecture-center
+  path: reliability/deployment-stamps
+  source: https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp
+  description: Multi-stamp App Service deployment with Traffic Manager weighted routing; stamps are independently deployable for blast-radius isolation and canary releases.
+  tags: [deployment-stamps, traffic-manager, app-service, multi-stamp, reliability, terraform, bicep, caf]
 # Made with Bob
