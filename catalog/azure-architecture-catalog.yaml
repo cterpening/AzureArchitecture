@@ -5193,4 +5193,13 @@ entries:
   source: https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp
   description: Multi-stamp App Service deployment with Traffic Manager weighted routing; stamps are independently deployable for blast-radius isolation and canary releases.
   tags: [deployment-stamps, traffic-manager, app-service, multi-stamp, reliability, terraform, bicep, caf]
+- id: sql-auto-failover
+  pattern: 266
+  name: DR for Azure SQL with Auto-Failover Groups
+  category: disaster-recovery
+  origin: azure-architecture-center
+  path: disaster-recovery/sql-auto-failover
+  source: https://learn.microsoft.com/en-us/azure/architecture/solutions/sql-failover-group
+  description: Azure SQL Database disaster recovery using auto-failover groups with primary/secondary servers in different regions and automatic failover.
+  tags: [sql-database, failover-group, disaster-recovery, geo-replication, multi-region, terraform, bicep, caf]
 # Made with Bob

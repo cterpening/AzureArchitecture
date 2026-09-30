@@ -1075,3 +1075,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-30
 - **Status**: implemented
 - **Resources**: Resource Group (global + per-stamp), Traffic Manager (weighted routing), App Service Plan P1v3 (per stamp), Linux Web App (SystemAssigned MSI, per stamp), Log Analytics
+
+## Pattern #266 - DR for Azure SQL with Auto-Failover Groups
+- **Path**: disaster-recovery/sql-auto-failover/
+- **Date**: 2026-09-30
+- **Status**: implemented
+- **Resources**: Resource Group (primary+secondary), SQL Server primary+secondary (SystemAssigned MSI), SQL Database (GP Gen5 2vCores), Auto-Failover Group (Automatic, 60-min grace), Log Analytics (90-day)
