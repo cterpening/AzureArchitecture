@@ -1045,3 +1045,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-29
 - **Status**: implemented
 - **Resources**: Resource Group, ADLS Gen2 Storage, Synapse Workspace, Cosmos DB (analytical store), SQL Container
+
+## Pattern #261 - Real-time Analytics with Microsoft Fabric
+- **Path**: data/fabric-real-time-analytics/
+- **Date**: 2026-09-30
+- **Status**: implemented
+- **Resources**: Resource Group, Event Hubs Namespace (SystemAssigned MSI), Event Hub, ADLS Gen2 Storage (HNS), Log Analytics, Microsoft Fabric Capacity (F2, via ARM template)
