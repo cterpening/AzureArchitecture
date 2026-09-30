@@ -1063,3 +1063,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-30
 - **Status**: implemented
 - **Resources**: Resource Group, ADLS Gen2 Storage (bronze/silver/gold filesystems, SystemAssigned MSI), Databricks Workspace (Premium SKU), Key Vault, Log Analytics
+
+## Pattern #264 - Mission-Critical Baseline (Web Tier)
+- **Path**: reliability/mission-critical-web/
+- **Date**: 2026-09-30
+- **Status**: implemented
+- **Resources**: Resource Group (primary+secondary), Azure Front Door Premium, AKS (zone-redundant, both regions), User-Assigned Identity, Cosmos DB (active-active multi-write, zone-redundant), Log Analytics (90-day)
