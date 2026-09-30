@@ -1069,3 +1069,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-30
 - **Status**: implemented
 - **Resources**: Resource Group (primary+secondary), Azure Front Door Premium, AKS (zone-redundant, both regions), User-Assigned Identity, Cosmos DB (active-active multi-write, zone-redundant), Log Analytics (90-day)
+
+## Pattern #265 - Deployment Stamps Pattern
+- **Path**: reliability/deployment-stamps/
+- **Date**: 2026-09-30
+- **Status**: implemented
+- **Resources**: Resource Group (global + per-stamp), Traffic Manager (weighted routing), App Service Plan P1v3 (per stamp), Linux Web App (SystemAssigned MSI, per stamp), Log Analytics

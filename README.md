@@ -337,6 +337,7 @@ Catalog entries should use one of these statuses:
 | ETL/ELT with Azure Data Factory + Synapse | data | ✅ implemented | `data/etl-data-factory-synapse/` | [ETL/ELT guide](https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl) |
 | Modern Analytics with Azure Databricks | data | ✅ implemented | `data/databricks-modern-analytics/` | [Databricks Modern Analytics](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture) |
 | Mission-Critical Baseline (Web Tier) | reliability | ✅ implemented | `reliability/mission-critical-web/` | [Mission-Critical AKS](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro) |
+| Deployment Stamps Pattern | reliability | ✅ implemented | `reliability/deployment-stamps/` | [Deployment Stamps](https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp) |
 
 
 
