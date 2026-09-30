@@ -5157,4 +5157,13 @@ entries:
   source: https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start
   description: Real-time analytics pipeline with Microsoft Fabric capacity, Event Hubs ingestion, and ADLS Gen2 OneLake landing zone.
   tags: [fabric, microsoft-fabric, real-time, event-hubs, onelake, adls, data, terraform, bicep, caf]
+- id: etl-data-factory-synapse
+  pattern: 262
+  name: ETL/ELT with Azure Data Factory + Synapse Analytics
+  category: data
+  origin: azure-architecture-center
+  path: data/etl-data-factory-synapse
+  source: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl
+  description: ETL/ELT pipeline with ADF orchestration, Synapse Spark transformations, and ADLS Gen2 medallion data lake.
+  tags: [data-factory, synapse, etl, elt, adls, data-lake, medallion, data, terraform, bicep, caf]
 # Made with Bob
