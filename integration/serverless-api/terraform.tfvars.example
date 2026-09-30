@@ -12,7 +12,7 @@ tags = {
   ManagedBy          = "Terraform"
   Owner              = "YourName"
   CostCenter         = "Engineering"
-  DataClassification = "Internal"
+  DataClassification = "Confidential"
 }
 
 # Function App Configuration

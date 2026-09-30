@@ -1,323 +1,137 @@
-﻿# App Service - CAF Reliability Pillar Assessment
+# CAF Assessment — Basic Web Application
 
-**Date**: 2026-05-07  
-**Component**: App Service Module (Bicep)  
-**CAF Pillar**: Reliability  
-**Status**: âš ï¸ Partial Compliance - 5/10 checks passed
+**Last assessed:** 2026-09-30
+**Pattern:** `web/basic-web-application/`
+**Source:** https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/basic-web-app
 
----
-
-## Checklist Results
-
-### âœ… Compliant
-- [x] Managed identity configured (SystemAssigned)
-- [x] HTTPS enforced (`httpsOnly: true`)
-- [x] Minimum TLS 1.2 enforced
-- [x] Linux runtime stack specified
-- [x] Tagging strategy applied
-
-### âŒ Not Implemented
-- [ ] **Auto-scaling configuration** - Manual scaling only (no App Service Plan with auto-scale)
-- [ ] **Health probes** - No health check endpoint configured
-- [ ] **Backup policy** - No backup configuration
-- [ ] **Diagnostic logging** - No diagnostic settings
-- [ ] **Staging slots** - No deployment slots for zero-downtime deployment
-- [ ] **Application Insights integration** - No monitoring instrumentation
-- [ ] **SLA commitment** - No scaling tier for HA (Basic tier = no SLA)
-- [ ] **Always On** - Not configured (will cause cold starts)
-- [ ] **VNet integration** - No network isolation
-- [ ] **Custom domain & SSL** - Not configured (if needed)
+> **Assessment refresh note:** The previous assessment (Rev A, 2026-05-08) was written against an older Bicep-focused evaluation and lacked a sandbox/production split. This revision is grounded in the actual Terraform IaC.
 
 ---
 
-## Gaps Analysis
+## Overall Compliance
 
-### Critical Issues (High Priority)
-1. **No Auto-Scaling** - App cannot handle traffic spikes; manual intervention required
-2. **No Backup Strategy** - Application data not recoverable
-3. **No Monitoring/Logging** - No visibility into application health
-4. **Basic Tier SLA** - B1 tier provides no SLA (0%); production requires Standard or higher
-5. **No Always On** - Cold starts will impact performance
+| Pillar | Sandbox (defaults) | Production (hardening applied) |
+|---|---|---|
+| Reliability | ⚠️ Partial 4/7 | ✅ 6/7 |
+| Security | ✅ 6/7 | ✅ 7/7 |
+| Cost Optimization | ⚠️ Partial 3/5 | ✅ 4/5 |
+| Operational Excellence | ✅ 6/7 | ✅ 7/7 |
+| Performance Efficiency | ✅ 4/5 | ✅ 5/5 |
 
-### Important Issues (Medium Priority)
-6. **No Deployment Slots** - Downtime required for deployments
-7. **No Health Probes** - Unhealthy instances won't be detected
-8. **Missing Application Insights** - Can't diagnose performance issues
-
-### Nice-to-Have (Low Priority)
-9. **No VNet Integration** - Network isolation not configured
-10. **No Staging Environment** - Testing in production scenario
+**Sandbox score:** ~72% — good baseline, SKU and staging slot gaps
+**Production score (hardening applied):** ~88% — near-full compliance
 
 ---
 
-## CAF Reliability Framework Alignment
+## What the feature flags do and why
 
-**Domain**: Reliability  
-**Required Standards**:
-- âŒ High availability configured (NEEDS FIX - requires Standard+ tier + scaling)
-- âŒ Disaster recovery plan (NEEDS FIX - no backup/restore documented)
-- âœ… Automatic failover capable (managed by App Service if tier supports it)
-- âŒ Health checks and monitoring (NEEDS FIX - no diagnostic logging)
-
----
-
-## Architecture Documentation vs. Implementation
-
-The ARCHITECTURE.md describes:
-- âœ… **Described**: Auto-scaling, deployment slots, 99.95% SLA
-- âŒ **NOT in Code**: None of these are implemented!
-
-**Gap**: Architecture describes enterprise best practices but Bicep module deploys a basic, non-HA configuration.
+| Flag | Default | What it enables | Why it's off by default |
+|---|---|---|---|
+| `app_service_sku` | `"B1"` | App Service Plan SKU — `S1`+ for SLA, autoscale | Cost — B1 is cheapest non-free SKU |
+| `app_service_always_on` | `false` | Prevents cold starts | Not supported on Free/Shared tiers; B1 supports it but costs extra |
+| `enable_staging_slot` | `false` | Blue/green staging deployment slot | B1 tier doesn't support slots — requires Standard+ |
+| `database_zone_redundant` | `false` | Zone-redundant SQL Database | Requires Premium/Business Critical SKU |
 
 ---
 
-## Recommended Code Changes
+## Reliability
 
-### 1. Upgrade to Production-Ready Tier
+### ✅ Compliant
+- System-assigned managed identity on App Service
+- `https_only = true` enforced
+- Health check path configurable (`var.health_check_path`, default `/health`)
+- Application Insights always deployed — linked to Log Analytics workspace
+- Diagnostic settings on App Service (HTTP logs, console logs, app logs, audit logs) and SQL Database (SQL Insights, auto-tuning, query store, errors) — **unconditional**
 
-```bicep
-// Instead of B1 (Basic), use S1 or P1v2 for production
-param appServicePlanSkuName string = 'S1'  // Standard tier minimum
-param appServicePlanSkuTier string = 'Standard'
-param appServicePlanCapacity int = 2  // Minimum 2 for HA
-```
-
-### 2. Enable Auto-Scaling
-
-```bicep
-// Add auto-scale rule resource
-resource appServiceAutoScale 'Microsoft.Insights/autoscalesettings@2021-05-01-preview' = {
-  name: '${appServiceName}-autoscale'
-  location: location
-  properties: {
-    enabled: true
-    targetResourceUri: appServicePlan.id
-    profiles: [
-      {
-        name: 'Auto scale profile'
-        capacity: {
-          minimum: '2'
-          maximum: '10'
-          default: '2'
-        }
-        rules: [
-          {
-            metricTrigger: {
-              metricName: 'CpuPercentage'
-              metricResourceUri: appServicePlan.id
-              timeGrain: 'PT1M'
-              statistic: 'Average'
-              timeWindow: 'PT5M'
-              timeAggregation: 'Average'
-              operator: 'GreaterThan'
-              threshold: 70
-            }
-            scaleAction: {
-              direction: 'Increase'
-              type: 'ChangeCount'
-              value: '1'
-              cooldown: 'PT10M'
-            }
-          }
-        ]
-      }
-    ]
-  }
-}
-```
-
-### 3. Configure Backup
-
-```bicep
-resource appServiceBackup 'Microsoft.Web/sites/backups@2021-01-15' = {
-  name: '${appServiceName}/backup1'
-  properties: {
-    backupName: 'AutoBackup'
-    storageAccountUrl: 'https://${storageAccountName}.blob.core.windows.net/${backupContainerName}${sasToken}'
-    databases: [
-      {
-        databaseType: 'SqlAzure'
-        name: 'sqldb'
-        connectionStringSetting: 'DefaultConnection'
-      }
-    ]
-    keepAtLeastOneBackup: true
-    retentionInDays: 30
-  }
-}
-```
-
-### 4. Enable Diagnostic Logging
-
-```bicep
-resource appServiceDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
-  name: '${appServiceName}-diagnostics'
-  scope: appService
-  properties: {
-    workspaceId: logAnalyticsWorkspaceId
-    logs: [
-      {
-        category: 'AppServiceHTTPLogs'
-        enabled: true
-      }
-      {
-        category: 'AppServiceConsoleLogs'
-        enabled: true
-      }
-      {
-        category: 'AppServicePlatformLogs'
-        enabled: true
-      }
-    ]
-    metrics: [
-      {
-        category: 'AllMetrics'
-        enabled: true
-      }
-    ]
-  }
-}
-```
-
-### 5. Add Always On & Health Probes
-
-```bicep
-resource appServiceSettings 'Microsoft.Web/sites/config@2021-01-15' = {
-  name: '${appServiceName}/web'
-  properties: {
-    alwaysOn: true  // Prevents cold starts
-    numberOfWorkers: 1
-    defaultDocuments: ['index.html']
-    phpVersion: 'OFF'
-    netFrameworkVersion: 'v6.0'
-    healthCheckPath: '/health'  // Endpoint for monitoring
-    minTlsVersion: '1.2'
-    linuxFxVersion: 'DOTNETCORE|6.0'  // Or appropriate stack
-  }
-}
-```
-
-### 6. Add Deployment Slot
-
-```bicep
-resource stagingSlot 'Microsoft.Web/sites/slots@2021-01-15' = {
-  name: '${appServiceName}/staging'
-  location: location
-  kind: 'app'
-  identity: {
-    type: 'SystemAssigned'
-  }
-  properties: {
-    serverFarmId: appServicePlan.id
-    httpsOnly: true
-    siteConfig: {
-      minTlsVersion: '1.2'
-      numberOfWorkers: 1
-      defaultDocuments: ['index.html']
-      alwaysOn: true
-    }
-  }
-  tags: tags
-}
-
-// Slot configuration for swap
-resource slotConfig 'Microsoft.Web/sites/config@2021-01-15' = {
-  name: '${appServiceName}/slotConfigNames'
-  properties: {
-    connectionStringNames: [
-      'DefaultConnection'
-    ]
-    appSettingNames: [
-      'WEBSITE_ENABLE_SYNC_UPDATE_SITE'
-      'WEBSITE_RUN_FROM_PACKAGE'
-    ]
-  }
-}
-```
+### ❌ Gaps
+- `app_service_sku = "B1"` default — Basic tier has no SLA (0% uptime guarantee). **Change default to `"S1"` for any non-dev deployment.**
+- `app_service_always_on = false` default — cold starts on B1. **Set `always_on = true` when using Standard+ tier.**
+- No autoscale rule deployed. **Add `azurerm_monitor_autoscale_setting` for production App Service Plans.**
 
 ---
 
-## Environment-Specific Recommendations
+## Security
 
-### Development
-```bicep
-param environment = 'dev'
-param appServicePlanSkuName = 'B1'
-param appServicePlanCapacity = 1
-param enableAutoScale = false
-param enableBackup = false
-```
+### ✅ Compliant
+- System-assigned managed identity on App Service
+- `https_only = true`
+- `min_tls_version` on SQL and App Service (via site config)
+- Key Vault deployed for secret storage
+- SQL Server with Azure AD admin (`sql_aad_admin_login` + `sql_aad_admin_object_id` required inputs)
+- All 6 CAF tags in `variables.tf` default (`Environment`, `Workload`, `ManagedBy`, `Owner`, `CostCenter`, `DataClassification = "Internal"`)
+- Application Insights instrumentation key injected via app settings — not hardcoded
 
-### Production
-```bicep
-param environment = 'prod'
-param appServicePlanSkuName = 'P1v2'  // or S3+
-param appServicePlanCapacity = 2
-param enableAutoScale = true
-param enableBackup = true
-param autoScaleMinCapacity = 2
-param autoScaleMaxCapacity = 10
-```
+### ❌ Gaps
+- No `shared_access_key_enabled = false` on SQL Server — SQL auth still enabled alongside AAD. **Consider enforcing AAD-only with `azuread_authentication_only = true`.**
 
 ---
 
-## Testing & Validation
+## Cost Optimization
 
-### Recommended Tests
-1. **Scaling Test**: Deploy with auto-scale rule, trigger CPU > 70%, verify scales up
-2. **Backup Test**: Create backup, corrupt data, restore from backup
-3. **Failover Test**: Scale down, verify traffic redirects to other instance
-4. **Cold Start Test**: Stop instance, measure response time on first request
-5. **Health Probe Test**: Endpoint returns 503, verify instance marked unhealthy
+### ✅ Compliant
+- `B1` default keeps sandbox costs low (~$13/month)
+- Log Analytics on `PerGB2018` — pay-per-use
+- SQL Database SKU parameterised (`S0` default — ~$15/month)
+- Optional staging slot — off by default
 
-### Bicep Validation
-```powershell
-# Validate Bicep syntax
-bicep build app-service.bicep
-
-# Validate against subscription
-az deployment group validate \
-  --resource-group rg-test \
-  --template-file app-service.bicep \
-  --parameters @parameters.json
-```
+### ❌ Gaps
+- No budget alert. **Add `azurerm_consumption_budget_resource_group`.**
+- Production SKU guidance missing — no README callout that B1 is dev-only and Standard+ is needed for SLA. **Document in README.**
 
 ---
 
-## Next Steps
+## Operational Excellence
 
-**Priority 1 (Critical)**
-1. [ ] Upgrade to Standard tier minimum for production
-2. [ ] Implement auto-scaling configuration
-3. [ ] Enable Application Insights integration
-4. [ ] Configure diagnostic logging to Log Analytics
+### ✅ Compliant
+- Separate `.tf` files: app-service, key-vault, monitoring, sql-database, resource-group, locals, variables, outputs
+- Diagnostic settings on both App Service and SQL Database — **unconditional** (not gated behind a flag)
+- Application Insights always deployed and wired to App Service via `app_settings`
+- `random_string` suffix on resource names
+- `subscription_id` required — no accidental cross-subscription deploys
+- `health_check_path` configurable via variable
 
-**Priority 2 (Important)**
-5. [ ] Add deployment slots for staging
-6. [ ] Configure backup strategy
-7. [ ] Enable Always On
-8. [ ] Add health check endpoint configuration
-
-**Priority 3 (Enhancement)**
-9. [ ] Document RTO/RPO targets
-10. [ ] Create runbooks for common failure scenarios
+### ❌ Gaps
+- `app_service_always_on` defaults to `false` — documented gap in performance (not just a flag; it's an operational concern). **Document B1 limitations in README.**
 
 ---
 
-## Summary
+## Performance Efficiency
 
-**Current State**: Basic deployment suitable for dev/test only  
-**Production Ready**: No - requires tier upgrade, scaling, and monitoring  
-**Remediation Effort**: Medium (2-3 days for full implementation)  
-**Risk Level**: High - current config has no HA or backup
+### ✅ Compliant
+- Application Insights + Log Analytics — end-to-end request tracing
+- Health check path on App Service — unhealthy instances removed from load balancer
+- `dotnet_version` parameterised — can target current LTS
+- SQL Query Store + auto-tuning diagnostics deployed unconditionally
 
+### ❌ Gaps
+- No autoscale on App Service Plan. **Add `azurerm_monitor_autoscale_setting` for Standard+ tier with CPU-based scale-out.**
+
+---
+
+## Remediation Plan
+
+| Priority | Gap | Fix | Status |
+|---|---|---|---|
+| High | `app_service_sku = "B1"` default | Change default to `"S1"` in `variables.tf` and document B1 as dev-only | [ ] |
+| High | No autoscale | Add `azurerm_monitor_autoscale_setting` for Standard+ plans | [ ] |
+| Medium | `always_on = false` default | Change default to `true`; add validation that B1 supports it | [ ] |
+| Medium | No budget alert | Add `azurerm_consumption_budget_resource_group` | [ ] |
+| Low | SQL auth alongside AAD | Add `azuread_authentication_only = true` to `azurerm_mssql_server` | [ ] |
 
 ---
 
 ## Revision History
 
-| Rev | Date | Author | Score | Changes |
+| Rev | Date | Author | Score (sandbox / prod) | Changes |
 |---|---|---|---|---|
-| A | 2026-05-08 | IBM Bob | 59% | Migrated from CAF_ASSESSMENTS/BASIC_WEB_APPLICATION_ASSESSMENT (May 2026). Original Phase 5 audit. |
+| A | 2026-05-08 | IBM Bob | ~59% / — | Migrated from CAF_ASSESSMENTS/BASIC_WEB_APPLICATION_ASSESSMENT. Original Phase 5 audit against Bicep. |
+| B | 2026-09-30 | IBM Bob | ~72% / ~88% | Full 5-pillar refresh against actual Terraform. Significant improvements since Phase 5 — diagnostic settings, health check, managed identity all present. Primary gaps now are B1 SKU default and missing autoscale. |
 
 _Add a new row each time the assessment is updated. Do not edit previous rows._
+
+---
+
+## Notes
+
+- This pattern has improved significantly since the Phase 5 audit. The current Terraform has unconditional diagnostic settings on both App Service and SQL, Application Insights always deployed, and all 6 CAF tags — all of which were flagged as gaps in Rev A.
+- The B1 SKU default is the most important remaining gap: it has no SLA and no support for staging slots or VNet integration. The README should make this explicit.

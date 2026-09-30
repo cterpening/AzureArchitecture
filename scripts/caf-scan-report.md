@@ -1,8 +1,8 @@
 # CAF Compliance Scan Report
 
 **Generated:** 2026-09-30  
-**Patterns scanned:** 253  
-**Fully compliant:** 81 / 253 (32%)  
+**Patterns scanned:** 262  
+**Fully compliant:** 90 / 262 (34.4%)  
 
 ---
 
@@ -10,9 +10,9 @@
 
 | Check | Passing | Failing |
 |---|---|---|
-| All 6 CAF tags | 249 | 4 |
-| Managed identity | 154 | 99 |
-| Diagnostic settings | 95 | 158 |
+| All 6 CAF tags | 258 | 4 |
+| Managed identity | 163 | 99 |
+| Diagnostic settings | 104 | 158 |
 
 ---
 
@@ -88,9 +88,12 @@
 | `data/data-factory-etl` | ✅ | ✅ | ✅ | ✅ |
 | `data/data-lake-with-azure-data-lake-storage` | ⚠️ | ✅ | ⚠️ none | ✅ |
 | `data/databricks-delta-lake` | ✅ | ✅ | ✅ | ✅ |
+| `data/databricks-modern-analytics` | ✅ | ✅ | ✅ | ✅ |
 | `data/databricks-unity-catalog` | ⚠️ | ✅ | ⚠️ none | ⚠️ none |
+| `data/etl-data-factory-synapse` | ✅ | ✅ | ✅ | ✅ |
 | `data/event-hubs-capture` | ✅ | ✅ | ✅ | ✅ |
 | `data/event-hubs-kafka` | ✅ | ✅ | ✅ | ✅ |
+| `data/fabric-real-time-analytics` | ✅ | ✅ | ✅ | ✅ |
 | `data/microsoft-fabric-analytics` | ⚠️ | ✅ | ✅ | ⚠️ none |
 | `data/purview-data-governance` | ✅ | ✅ | ✅ | ✅ |
 | `data/real-time-analytics-stream-analytics` | ✅ | ✅ | ✅ | ✅ |
@@ -137,10 +140,12 @@
 | `devops/monitor-workbooks` | ⚠️ | ✅ | ⚠️ none | ⚠️ none |
 | `devops/service-health-alerts` | ⚠️ | ✅ | ⚠️ none | ⚠️ none |
 | `devops/site-recovery` | ⚠️ | ✅ | ⚠️ none | ⚠️ none |
+| `disaster-recovery/aks-cross-region` | ✅ | ✅ | ✅ | ✅ |
 | `disaster-recovery/backup-vault` | ⚠️ | ✅ | ✅ | ⚠️ none |
 | `disaster-recovery/backup-vms` | ⚠️ | ✅ | ✅ | ⚠️ none |
 | `disaster-recovery/site-recovery` | ⚠️ | ✅ | ✅ | ⚠️ none |
 | `disaster-recovery/site-recovery-avs` | ⚠️ | ✅ | ✅ | ⚠️ none |
+| `disaster-recovery/sql-auto-failover` | ✅ | ✅ | ✅ | ✅ |
 | `governance/azure-advisor` | ⚠️ | ✅ | ⚠️ none | ⚠️ none |
 | `governance/azure-blueprints` | ⚠️ | ✅ | ⚠️ none | ⚠️ none |
 | `governance/azure-lighthouse` | ⚠️ | ✅ | ⚠️ none | ⚠️ none |
@@ -227,7 +232,9 @@
 | `networking/virtual-wan-hub-spoke` | ⚠️ | ✅ | ⚠️ none | ⚠️ none |
 | `networking/vpn-gateway` | ⚠️ | ✅ | ⚠️ none | ⚠️ none |
 | `reliability/availability-zones` | ⚠️ | ✅ | ✅ | ⚠️ none |
+| `reliability/deployment-stamps` | ✅ | ✅ | ✅ | ✅ |
 | `reliability/mission-critical-baseline` | ✅ | ✅ | ✅ | ✅ |
+| `reliability/mission-critical-web` | ✅ | ✅ | ✅ | ✅ |
 | `reliability/multi-region-active-active` | ⚠️ | ✅ | ✅ | ⚠️ none |
 | `security/azure-attestation` | ⚠️ | ✅ | ⚠️ none | ⚠️ none |
 | `security/azure-confidential-computing` | ⚠️ | ✅ | ✅ | ⚠️ none |
@@ -245,8 +252,10 @@
 | `security/key-vault-managed-hsm` | ✅ | ✅ | ✅ | ✅ |
 | `security/managed-identity-federation` | ⚠️ | ✅ | ✅ | ⚠️ none |
 | `security/microsoft-defender-for-cloud` | ⚠️ | ✅ | ⚠️ none | ⚠️ none |
+| `security/pim` | ✅ | ✅ | ✅ | ✅ |
 | `security/pim-conditional-access` | ⚠️ | ✅ | ⚠️ none | ✅ |
 | `security/policy-governance-landing-zone` | ⚠️ | ✅ | ⚠️ none | ⚠️ none |
+| `security/zero-trust-access` | ✅ | ✅ | ✅ | ✅ |
 | `security/zero-trust-network-firewall` | ✅ | ✅ | ✅ | ✅ |
 | `storage/azure-backup-blobs` | ⚠️ | ✅ | ✅ | ⚠️ none |
 | `storage/azure-container-storage` | ⚠️ | ✅ | ✅ | ⚠️ none |
