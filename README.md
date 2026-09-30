@@ -341,6 +341,7 @@ Catalog entries should use one of these statuses:
 | DR for Azure SQL with Auto-Failover Groups | disaster-recovery | ✅ implemented | `disaster-recovery/sql-auto-failover/` | [SQL Failover Groups](https://learn.microsoft.com/en-us/azure/architecture/solutions/sql-failover-group) |
 | Cross-Region AKS Disaster Recovery | disaster-recovery | ✅ implemented | `disaster-recovery/aks-cross-region/` | [AKS Multi-Region](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/aks-multi-region) |
 | Zero Trust Network Access | security | ✅ implemented | `security/zero-trust-access/` | [Zero Trust security](https://learn.microsoft.com/en-us/azure/architecture/guide/security/security-start-here) |
+| Privileged Identity Management (PIM) | security | ✅ implemented | `security/pim/` | [PIM documentation](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-configure) |
 
 
 

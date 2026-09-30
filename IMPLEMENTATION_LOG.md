@@ -1093,3 +1093,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-30
 - **Status**: implemented
 - **Resources**: Resource Group, VNet (3 subnets), NSG (deny-all inbound), Azure Firewall Premium (zone-redundant, IDPS), Firewall Policy (Premium), Key Vault (public access disabled, purge-protected), User-Assigned Identity, Log Analytics (90-day)
+
+## Pattern #269 - Privileged Identity Management (PIM)
+- **Path**: security/pim/
+- **Date**: 2026-09-30
+- **Status**: implemented
+- **Resources**: Resource Group, Log Analytics (365-day retention), Storage (GRS, audit archival, SystemAssigned MSI), Key Vault (public access disabled, purge-protected), User-Assigned Identity (break-glass)

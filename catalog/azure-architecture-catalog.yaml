@@ -5220,4 +5220,13 @@ entries:
   source: https://learn.microsoft.com/en-us/azure/architecture/guide/security/security-start-here
   description: Zero Trust network access with Azure Firewall Premium (IDPS/TLS inspection), NSG deny-all policy, Key Vault (no public access), and user-assigned managed identity.
   tags: [zero-trust, firewall, nsg, key-vault, managed-identity, security, terraform, bicep, caf]
+- id: pim-privileged-identity-management
+  pattern: 269
+  name: Privileged Identity Management (PIM)
+  category: security
+  origin: azure-architecture-center
+  path: security/pim
+  source: https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-configure
+  description: Supporting infrastructure for Microsoft Entra PIM — audit log workspace (365-day), GRS storage for compliance archival, Key Vault (purge-protected), and break-glass identity.
+  tags: [pim, privileged-identity-management, entra-id, jit-access, break-glass, security, terraform, bicep, caf]
 # Made with Bob
