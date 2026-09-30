@@ -40,7 +40,7 @@ locals {
     ManagedBy          = "Terraform"
     Owner              = var.owner
     CostCenter         = var.cost_center
-    DataClassification = "Internal"
+    DataClassification = "Confidential"
   }, var.tags)
 }
 
@@ -220,6 +220,52 @@ resource "azurerm_monitor_diagnostic_setting" "search_diag" {
   }
 }
 
+resource "azurerm_monitor_diagnostic_setting" "openai_diag" {
+  name                       = "diag-openai-${local.resource_suffix}"
+  target_resource_id         = azurerm_cognitive_account.openai.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category = "Audit"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+
+resource "azurerm_consumption_budget_resource_group" "main" {
+  name              = "budget-${var.project_name}-${var.environment}"
+  resource_group_id = azurerm_resource_group.main.id
+  amount            = var.monthly_budget_amount
+  time_grain        = "Monthly"
+
+  time_period {
+    start_date = formatdate("YYYY-MM-01", timestamp())
+  }
+
+  notification {
+    enabled        = true
+    threshold      = 80
+    operator       = "GreaterThan"
+    threshold_type = "Actual"
+    contact_emails = [var.budget_alert_email]
+  }
+
+  notification {
+    enabled        = true
+    threshold      = 100
+    operator       = "GreaterThan"
+    threshold_type = "Forecasted"
+    contact_emails = [var.budget_alert_email]
+  }
+
+  lifecycle {
+    ignore_changes = [time_period]
+  }
+}
+
 # ---------------------------------------------------------------------------
 # Variables
 # ---------------------------------------------------------------------------
@@ -274,6 +320,18 @@ variable "cost_center" {
 variable "tags" {
   type    = map(string)
   default = {}
+}
+
+variable "monthly_budget_amount" {
+  type        = number
+  default     = 500
+  description = "Monthly budget cap in USD for the resource group."
+}
+
+variable "budget_alert_email" {
+  type        = string
+  default     = "ai-team@example.com"
+  description = "Email address to receive budget alert notifications."
 }
 
 variable "search_sku" {

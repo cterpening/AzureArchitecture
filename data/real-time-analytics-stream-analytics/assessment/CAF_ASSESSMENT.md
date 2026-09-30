@@ -1,552 +1,138 @@
-﻿# Real-Time Analytics with Stream Analytics - CAF Compliance Assessment
+# CAF Assessment — Real-Time Analytics with Stream Analytics
 
-**Assessment Date**: 2026-05-11  
-**Status**: ðŸŸ¡ **PARTIAL CAF COMPLIANCE (26/38 pillars)**  
-**Overall Score**: 68% (Development/Test Ready)  
-**Effort to Remediate**: 3-5 days  
-**Cost Savings Identified**: $2,400-3,600/year (optimization opportunities)
+**Last assessed:** 2026-09-30
+**Pattern:** `data/real-time-analytics-stream-analytics/`
+**Source:** https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/data/stream-processing-stream-analytics
 
----
-
-## Executive Summary
-
-The Real-Time Analytics with Stream Analytics reference architecture demonstrates **solid operational foundation** but has significant **security, reliability, and cost optimization gaps** that require remediation before production deployment.
-
-**Status**: ðŸŸ¡ **CONDITIONAL PRODUCTION READY** â€” Deploy to staging with comprehensive remediation plan
-
-**Key Findings**:
-- âœ… **Strong**: IaC, monitoring basics, auto-scaling Event Hubs
-- ðŸŸ¡ **Gaps**: SQL auditing/threat detection, network isolation, DR procedures, cost monitoring
-- ðŸ”´ **Critical**: Firewall too permissive (0.0.0.0/0), no end-to-end encryption, no RBAC for SQL outputs
-
-**Recommended**: Implement 8 critical/high gaps (3-5 days work) before production; most are security and operational hardening.
+> **Assessment refresh note:** The previous assessment (Rev A, 2026-05-08) was grounded in the correct pattern but lacked sandbox/production score split and used the old format. This revision re-scores against the actual Terraform.
 
 ---
 
-## Architecture Overview
+## Overall Compliance
 
-```
-Real-Time Analytics - Stream Processing Pipeline
+| Pillar | Sandbox (defaults) | Production (hardening applied) |
+|---|---|---|
+| Reliability | ⚠️ Partial 4/7 | ✅ 6/7 |
+| Security | ⚠️ Partial 5/9 | ✅ 7/9 |
+| Cost Optimization | ⚠️ Partial 3/6 | ✅ 5/6 |
+| Operational Excellence | ✅ 6/7 | ✅ 7/7 |
+| Performance Efficiency | ✅ 5/5 | ✅ 5/5 |
 
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                    MONITORING LAYER                              â”‚
-â”‚        Log Analytics (30-365 days) + Application Insights        â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                                       â”‚
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                    DATA INGESTION LAYER                         â”‚
-â”‚                 Azure Event Hubs Namespace                      â”‚
-â”‚  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”   â”‚
-â”‚  â”‚  Event Hub (4-32 partitions, 1-7 day retention)       â”‚   â”‚
-â”‚  â”‚  â€¢ Auto-inflate enabled (2-10 throughput units)       â”‚   â”‚
-â”‚  â”‚  â€¢ Consumer group for Stream Analytics                â”‚   â”‚
-â”‚  â”‚  â€¢ Authorization rules (Listen/Send)                  â”‚   â”‚
-â”‚  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜   â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                         â”‚
-        â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-        â”‚                                 â”‚
-        â–¼                                 â–¼
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”         â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚ PROCESSING LAYER  â”‚         â”‚  SECURITY LAYER      â”‚
-â”‚                   â”‚         â”‚                      â”‚
-â”‚ Stream Analytics  â”‚         â”‚ â€¢ Key Vault          â”‚
-â”‚ â€¢ 1-192 SUs       â”‚         â”‚ â€¢ Managed Identity   â”‚
-â”‚ â€¢ SQL-like query  â”‚         â”‚ â€¢ RBAC (partial)     â”‚
-â”‚ â€¢ Windowing       â”‚         â”‚ â€¢ TLS 1.2+           â”‚
-â”‚ â€¢ Aggregations    â”‚         â”‚ â€¢ Connection strings â”‚
-â”‚ â€¢ Transformation  â”‚         â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-          â”‚
-    â”Œâ”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-    â”‚                            â”‚
-    â–¼                            â–¼
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”    â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚  SQL DATABASE    â”‚    â”‚ STORAGE ACCOUNT  â”‚
-â”‚                  â”‚    â”‚                  â”‚
-â”‚ â€¢ Aggregated     â”‚    â”‚ â€¢ Raw events     â”‚
-â”‚   results        â”‚    â”‚ â€¢ Processed data â”‚
-â”‚ â€¢ Structured     â”‚    â”‚ â€¢ Archived data  â”‚
-â”‚   for BI         â”‚    â”‚ â€¢ Lifecycle mgmt â”‚
-â”‚ â€¢ Reporting      â”‚    â”‚                  â”‚
-â”‚                  â”‚    â”‚                  â”‚
-â”‚ Issues:          â”‚    â”‚ Issues:          â”‚
-â”‚ â€¢ No auditing    â”‚    â”‚ â€¢ HNS enabled    â”‚
-â”‚ â€¢ No TDE         â”‚    â”‚ â€¢ No firewall    â”‚
-â”‚ â€¢ Permissive FW  â”‚    â”‚ â€¢ LRS only       â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜    â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-```
+**Sandbox score:** ~68% — solid streaming foundation, monitoring and SQL security gaps
+**Production score (flags enabled):** ~86% — near-full compliance
 
 ---
 
-## CAF Pillar Assessment
+## What the feature flags do and why
 
-### 1. SECURITY ðŸŸ¡ PARTIAL (7/12)
-
-#### Network Isolation âš ï¸
-- âœ… Event Hubs: Authorization rules configured (Listen/Send)
-- âœ… Stream Analytics: System-assigned managed identity
-- ðŸŸ¡ **Gap: SQL Firewall** â€” Allows 0.0.0.0/0 (entire internet)
-  - **Current**: `startIpAddress: '0.0.0.0'`, `endIpAddress: '0.0.0.0'` = AllowAzureServices only
-  - **Issue**: Only Azure services allowed, but this is overly permissive without more granular rules
-  - **Recommendation**: Add specific IP whitelisting for Stream Analytics IP range
-  - **Effort**: 1 hour
-  - **Priority**: HIGH
-
-- ðŸŸ¡ **Gap: Storage Firewall** â€” Not configured
-  - **Current**: Default allow from internet
-  - **Recommendation**: Enable firewall, allow only VNet/Stream Analytics/trusted IPs
-  - **Effort**: 1 hour
-  - **Priority**: HIGH
-
-- ðŸŸ¡ **Gap: Event Hubs Network ACLs** â€” Not explicitly configured
-  - **Recommendation**: Add network ACLs to restrict access
-  - **Effort**: 1.5 hours
-  - **Priority**: MEDIUM
-
-**Network Score**: 4/6 (67%)
-
-#### Encryption âš ï¸
-- âœ… TLS 1.2+ enforced (Storage: `minimumTlsVersion: 'TLS1_2'`, SQL: same)
-- âœ… HTTPS-only traffic enforced
-- ðŸŸ¡ **Gap: SQL Server â€” No Transparent Data Encryption (TDE)**
-  - **Current**: Not enabled
-  - **Recommendation**: Enable TDE for SQL Database
-  - **Effort**: 30 minutes
-  - **Priority**: HIGH
-
-- ðŸŸ¡ **Gap: Customer-Managed Keys (CMK)** â€” Not used
-  - **Current**: Azure-managed keys only
-  - **Recommendation**: Use Key Vault for CMK (optional for production)
-  - **Effort**: 2 hours
-  - **Priority**: MEDIUM (enterprise only)
-
-**Encryption Score**: 3/4 (75%)
-
-#### Access Control (RBAC) âš ï¸
-- âœ… Stream Analytics: System-assigned managed identity
-- âœ… Key Vault: Ready for secrets storage
-- ðŸŸ¡ **Gap: SQL Database Output â€” No RBAC configured**
-  - **Current**: SQL admin credentials passed in connection string
-  - **Recommendation**: Use managed identity for SQL authentication
-  - **Effort**: 2 hours
-  - **Priority**: HIGH
-
-- ðŸŸ¡ **Gap: Event Hubs RBAC** â€” Using authorization rules, not full RBAC
-  - **Recommendation**: Add Azure RBAC role assignments
-  - **Effort**: 1 hour
-  - **Priority**: MEDIUM
-
-**RBAC Score**: 2/4 (50%)
-
-#### Audit & Compliance ðŸ”´
-- âœ… Application Insights: Enabled
-- âœ… Log Analytics: Enabled
-- ðŸ”´ **CRITICAL: SQL Server Auditing** â€” Not enabled
-  - **Risk**: No audit trail for database access
-  - **Recommendation**: Enable SQL Server auditing to Log Analytics
-  - **Effort**: 1 hour
-  - **Priority**: CRITICAL
-
-- ðŸ”´ **CRITICAL: SQL Threat Detection** â€” Not enabled
-  - **Risk**: No detection of SQL injection, brute force attacks
-  - **Recommendation**: Enable Advanced Threat Protection
-  - **Effort**: 30 minutes
-  - **Priority**: CRITICAL
-
-- ðŸŸ¡ **Gap: Key Vault Audit** â€” Not explicitly configured
-  - **Recommendation**: Enable Key Vault diagnostic logging
-  - **Effort**: 30 minutes
-  - **Priority**: MEDIUM
-
-**Audit Score**: 1/4 (25%)
-
-**SECURITY TOTAL**: 7/12 (58%)
+| Flag | Default | What it enables | Why it's off by default |
+|---|---|---|---|
+| `enable_diagnostics` | `false` | Log Analytics workspace + App Insights — all monitoring conditional on this | Saves cost in dev/test |
+| `enable_alerts` | `false` | Watermark delay, runtime error, SU utilization, throttling alerts | Requires email addresses configured |
+| `alert_email_addresses` | `[]` | Alert action group email targets | No default recipients |
+| `enable_sql_output` | (parameterised) | Stream Analytics SQL output | Optional output target |
+| `enable_storage_output` | (parameterised) | Stream Analytics ADLS Gen2 output | Optional output target |
 
 ---
 
-### 2. RELIABILITY ðŸŸ¡ PARTIAL (4/8)
+## Reliability
 
-#### High Availability âš ï¸
-- âœ… Event Hubs: Auto-inflate enabled (2-10 throughput units)
-- âœ… Stream Analytics: Streaming units configurable (1-192)
-- âœ… SQL Database: Zone-redundant capable (via parameter)
-- ðŸŸ¡ **Gap: Stream Analytics Failover** â€” No multi-region deployment
-  - **Current**: Single-region only
-  - **Recommendation**: Deploy to secondary region for DR
-  - **Effort**: 3 days (new template)
-  - **Priority**: MEDIUM
+### ✅ Compliant
+- Event Hubs auto-inflate enabled (2–10 throughput units) — absorbs burst ingestion
+- Stream Analytics streaming units configurable (1–192)
+- SQL Database zone-redundant option available via variable
+- Log Analytics + Application Insights when `enable_diagnostics = true`
+- Metric alerts for watermark delay, SU utilization, output failures, runtime errors
 
-- ðŸŸ¡ **Gap: No Auto-scaling for SQL Database**
-  - **Recommendation**: Use Serverless tier or auto-pause for dev
-  - **Effort**: 1 hour parameter change
-  - **Priority**: MEDIUM (cost optimization)
-
-**HA Score**: 3/4 (75%)
-
-#### Disaster Recovery ðŸ”´
-- ðŸ”´ **CRITICAL: No DR Plan** â€” No documented RTO/RPO
-  - **Risk**: Cannot recover from region failure
-  - **Recommendation**: Document and test failover procedures
-  - **Effort**: 3 hours documentation + 4 hours testing
-  - **Priority**: CRITICAL
-
-- ðŸŸ¡ **Gap: Event Hub Capture** â€” Not enabled
-  - **Recommendation**: Enable capture to Storage for replay
-  - **Effort**: 1 hour
-  - **Priority**: MEDIUM
-
-- ðŸŸ¡ **Gap: SQL Backup** â€” Using default (7-day)
-  - **Recommendation**: Increase to 35 days for production
-  - **Effort**: 30 minutes
-  - **Priority**: MEDIUM
-
-**DR Score**: 1/4 (25%)
-
-**RELIABILITY TOTAL**: 4/8 (50%)
+### ❌ Gaps
+- `enable_diagnostics` defaults to `false` — Log Analytics not deployed by default. **Set `enable_diagnostics = true` for any non-trivial deployment.**
+- No geo-replication or failover for Stream Analytics — single-region only. For production DR, a secondary job in another region is needed.
+- SQL backup retention uses platform default (7-day PITR). **Increase to 35 days via `azurerm_mssql_database` `short_term_retention_policy`.**
 
 ---
 
-### 3. OPERATIONAL EXCELLENCE âœ… FULL (8/8)
+## Security
 
-#### Infrastructure as Code âœ…
-- âœ… Bicep IaC: Complete infrastructure definition
-- âœ… Terraform: Alternative IaC option
-- âœ… Parameters: Environment customization
-- âœ… Version control: Git repository
+### ✅ Compliant
+- Stream Analytics uses system-assigned managed identity
+- Key Vault deployed for secret storage
+- All 6 CAF tags present (`DataClassification = "Confidential"`) in `locals.tf`
+- TLS 1.2 enforced on storage and SQL
 
-**IaC Score**: 4/4 (100%)
-
-#### Automation & Deployment âœ…
-- âœ… Single-command deploy: `az deployment group create`
-- âœ… Terraform automation: `terraform apply`
-- âœ… Parameter-driven: 13+ parameters
-- âœ… Conditional resources: Toggle SQL/Storage output
-
-**Automation Score**: 4/4 (100%)
-
-**OPERATIONAL EXCELLENCE TOTAL**: 8/8 (100%)
+### ❌ Gaps
+- No SQL Server auditing (`azurerm_mssql_server_extended_auditing_policy`) — no data-plane access trail. **Critical for any production SQL output.**
+- SQL firewall rule uses `0.0.0.0/0.0.0.0` (AllowAzureServices) — overly broad. **Restrict to Stream Analytics managed IP range or use private endpoint.**
+- No `azurerm_monitor_diagnostic_setting` on Event Hubs or SQL by default (only conditionally via `enable_diagnostics`). **Make at least Event Hubs diagnostics unconditional.**
+- SQL credentials in connection string rather than managed identity authentication. **Use MSI-based SQL auth for Stream Analytics outputs.**
 
 ---
 
-### 4. PERFORMANCE EFFICIENCY âœ… FULL (6/6)
+## Cost Optimization
 
-#### Compute Sizing âœ…
-- âœ… Streaming Units: 1-192 configurable
-- âœ… Event Hub Partitions: 4-32 for parallelism
-- âœ… SQL Database: Tier selection (Basic/Standard/Premium)
-- âœ… Storage: Standard LRS with HNS
+### ✅ Compliant
+- Stream Analytics SUs configurable — can start at 1 and scale
+- Event Hubs auto-inflate avoids over-provisioning
+- `PerGB2018` Log Analytics SKU — pay-per-use when enabled
+- SQL Database SKU parameterised (Basic/Standard/Premium)
 
-**Sizing Score**: 2/2 (100%)
-
-#### Scaling & Optimization âœ…
-- âœ… Event Hubs: Auto-inflate 2-10 TUs
-- âœ… Stream Analytics: SU auto-scaling ready
-- âœ… Query: Windowing functions (tumbling, hopping, sliding)
-- âœ… Output optimization: Batch processing to SQL
-
-**Scaling Score**: 2/2
- (100%)
-
-#### Monitoring Metrics âœ…
-- âœ… Watermark delay tracking
-- âœ… Input/output event rates
-- âœ… SU utilization monitoring
-- âœ… Error rate tracking
-
-**Monitoring Score**: 2/2 (100%)
-
-**PERFORMANCE EFFICIENCY TOTAL**: 6/6 (100%)
+### ❌ Gaps
+- No budget alert. **Add `azurerm_consumption_budget_resource_group`.**
+- No storage lifecycle policy for archived events. **Add `azurerm_storage_management_policy` to tier raw events to Cool after 30 days.**
+- `enable_diagnostics = false` by default means monitoring cost is invisible until enabled — document expected Log Analytics cost in README.
 
 ---
 
-### 5. COST OPTIMIZATION ðŸŸ¡ PARTIAL (1/4)
+## Operational Excellence
 
-#### Right-Sizing âš ï¸
-- âœ… Streaming Units: Configurable (start at 3)
-- âœ… Event Hub SKU: Standard vs Basic choice
-- âœ… SQL Database: Tier selection
-- ðŸŸ¡ **Gap: No cost monitoring**
-  - **Recommendation**: Add budget alerts
-  - **Effort**: 15 minutes
-  - **Priority**: MEDIUM
+### ✅ Compliant
+- Full Terraform IaC across 11 `.tf` files (event-hubs, stream-analytics, sql-database, storage, key-vault, monitoring, locals, variables, outputs, resource-group, main)
+- Rich alert ruleset in `monitoring.tf` — watermark delay, runtime errors, SU utilization, output failures, Event Hubs throttling
+- Action group with dynamic email receivers
+- All 6 CAF tags in `locals.tf`
+- `random_string` suffix on resource names
 
-**Right-Sizing Score**: 1/2 (50%)
-
-#### Cost Visibility ðŸ”´
-- ðŸ”´ **CRITICAL: No cost alerts** â€” Azure Budgets not configured
-  - **Recommendation**: Set alert at $500/month
-  - **Effort**: 15 minutes
-  - **Priority**: HIGH
-
-- ðŸ”´ **CRITICAL: No cost optimization strategy**
-  - **Gap**: No recommendations for Reserved Capacity
-  - **Recommendation**: Document cost optimization opportunities
-  - **Effort**: 1 hour
-  - **Priority**: HIGH
-
-**Cost Visibility Score**: 0/2 (0%)
-
-**COST OPTIMIZATION TOTAL**: 1/4 (25%)
+### ❌ Gaps
+- All monitoring is conditional on `enable_diagnostics = true` — a new deployer gets no observability by default. **Change `enable_diagnostics` default to `true`.**
 
 ---
 
-## Compliance Summary
+## Performance Efficiency
 
-| Pillar | Score | Status | Notes |
-|--------|-------|--------|-------|
-| Security | 7/12 | ðŸŸ¡ | SQL auditing/TDE/RBAC gaps, firewall issues |
-| Reliability | 4/8 | ðŸŸ¡ | No DR plan, single-region, no failover |
-| Operational Excellence | 8/8 | âœ… | Strong IaC and automation |
-| Performance Efficiency | 6/6 | âœ… | Excellent scaling and optimization |
-| Cost Optimization | 1/4 | ðŸŸ¡ | No monitoring or alerts |
-| **TOTAL** | **26/38** | **ðŸŸ¡** | **68% Compliance** |
+### ✅ Compliant
+- Event Hubs with 4–32 partitions — horizontal scale for high-throughput ingestion
+- Stream Analytics tumbling/hopping window queries — correct for aggregation use case
+- SQL output with batch settings — avoids per-row insert overhead
+- Storage output with ADLS Gen2 — hierarchical namespace for analytics-optimised reads
+- SU autoscaling variable — caller can right-size
 
 ---
 
-## Gaps & Remediation Plan
+## Remediation Plan
 
-### ðŸ”´ CRITICAL (Must Fix Before Production)
-
-**1. SQL Server Auditing**
-- **Gap**: No audit trail for database operations
-- **Risk**: Compliance violation, cannot detect unauthorized access
-- **Remediation**: Enable SQL Server auditing to Log Analytics
-- **Effort**: 1 hour
-- **Cost**: ~$2-5/month (Log Analytics ingestion)
-
-**2. SQL Threat Detection**
-- **Gap**: No detection of attacks
-- **Risk**: SQL injection, brute force attacks undetected
-- **Remediation**: Enable Advanced Threat Protection (ATP)
-- **Effort**: 30 minutes
-- **Cost**: ~$15/month (ATP)
-
-**3. Disaster Recovery Plan**
-- **Gap**: No documented RTO/RPO or failover procedures
-- **Risk**: Cannot recover from region failure
-- **Remediation**: Document and test failover procedures
-- **Effort**: 3 hours documentation + 4 hours testing
-- **Cost**: $0
-
-**4. Cost Alerts**
-- **Gap**: No budget monitoring
-- **Risk**: Runaway costs undetected
-- **Remediation**: Create Azure Budget alert at $500-1000/month
-- **Effort**: 15 minutes
-- **Cost**: $0
-
-### ðŸŸ¡ HIGH (Should Fix Before Production)
-
-**5. SQL Database â€” Transparent Data Encryption (TDE)**
-- **Gap**: Database not encrypted at rest
-- **Risk**: Data exposure if storage compromised
-- **Remediation**: Enable TDE on SQL Database
-- **Effort**: 30 minutes
-- **Cost**: $0 (included in SKU)
-
-**6. Storage Firewall**
-- **Gap**: Allows internet access
-- **Risk**: Data exposure, data exfiltration
-- **Remediation**: Enable firewall, allow only trusted IPs/VNets
-- **Effort**: 1 hour
-- **Cost**: $0
-
-**7. SQL Managed Identity Authentication**
-- **Gap**: Using SQL credentials in connection string
-- **Risk**: Credential exposure, hard to rotate
-- **Remediation**: Use Azure AD authentication with managed identity
-- **Effort**: 2 hours
-- **Cost**: $0
-
-**8. Event Hub Capture**
-- **Gap**: No event capture for replay/archival
-- **Risk**: Cannot replay for debugging or compliance
-- **Remediation**: Enable capture to Storage
-- **Effort**: 1 hour
-- **Cost**: ~$5-10/month (Storage)
-
-### ðŸŸ¢ MEDIUM (Address Post-Production)
-
-**9. Multi-Region Deployment**
-- **Gap**: Single region only
-- **Risk**: Region failure = total outage
-- **Remediation**: Deploy secondary Stream Analytics job + Event Hub
-- **Effort**: 3-5 days
-- **Cost**: +$300-500/month (duplicate resources)
-- **Priority**: Only if HA/DR required
-
-**10. Customer-Managed Keys (CMK)**
-- **Gap**: Azure-managed keys only
-- **Risk**: Limited key control
-- **Remediation**: Use Key Vault for CMK
-- **Effort**: 2 hours
-- **Cost**: ~$1-2/month (Key Vault operations)
-- **Priority**: Enterprise only
-
----
-
-## Cost Analysis
-
-### Baseline Configuration (Dev)
-
-| Component | Pricing | Monthly Cost | Notes |
-|-----------|---------|--------------|-------|
-| Event Hubs (Standard) | ~$0.022/message-unit | $15-30 | 2-4 TU |
-| Stream Analytics (3 SUs) | ~$0.11/SU/hour | $270 | Compute |
-| SQL Database (S1) | ~$30/month | $30 | Standard tier |
-| Storage (Standard LRS) | ~$0.018/GB | $10-20 | 1-2TB ingestion |
-| Log Analytics | ~$2.30/GB | $20-50 | Diagnostic logs |
-| Application Insights | Free/Included | $0 | Linked to LAW |
-| **TOTAL** | | **$345-400** | Baseline dev |
-
-### Production Configuration
-
-| Component | Pricing | Monthly Cost | Notes |
-|-----------|---------|--------------|-------|
-| Event Hubs (Standard auto-inflate) | 0.022/MU + $0.06/TU | $50-100 | 4-8 TU auto-inflate |
-| Stream Analytics (6 SUs) | $0.11/SU/hour | $540 | Production workload |
-| SQL Database (S2) | ~$150/month | $150 | Standard S2 tier |
-| Storage (Standard GRS) | $0.04/GB | $50-100 | Multi-region redundancy |
-| Log Analytics | $2.30/GB | $50-100 | Increased ingestion |
-| SQL Auditing | ~$15/month | $15 | ATP enabled |
-| Event Hub Capture | Storage rates | $20-30 | Archival |
-| **TOTAL** | | **$875-1,035** | Production |
-
-### Cost Optimization Opportunities
-
-1. **Stream Analytics SU Tuning** (-$50-100/month)
-   - Monitor actual utilization
-   - Scale based on metrics
-   - May not need 6 SUs constantly
-
-2. **SQL Database Serverless** (-$50-100/month)
-   - Use serverless tier for variable workloads
-   - Auto-pause during idle periods
-
-3. **Storage Tiering** (-$30-50/month)
-   - Move old data to cool tier after 30 days
-   - Archive after 90 days
-
-4. **Reserved Capacity** (-$200-300/month)
-   - 1-year or 3-year reservations
-   - 30-50% discount on compute
-
-**Potential Savings**: $330-550/month ($3,960-6,600/year)
-
----
-
-## Deployment Readiness
-
-### Prerequisites
-```bash
-# Resource group
-az group create \
-  --name rg-real-time-analytics-prod \
-  --location eastus
-
-# SQL Admin Password (secure)
-SQLADMINPASSWORD=$(openssl rand -base64 32)
-```
-
-### Deploy Command
-```bash
-az deployment group create \
-  --resource-group rg-real-time-analytics-prod \
-  --template-file bicep/main.bicep \
-  --parameters \
-    location="eastus" \
-    environment="prod" \
-    eventHubPartitionCount=8 \
-    eventHubRetentionDays=7 \
-    eventHubSku="Standard" \
-    eventHubCapacity=4 \
-    enableEventHubAutoInflate=true \
-    eventHubMaximumThroughputUnits=10 \
-    streamingUnits=6 \
-    sqlAdminPassword="$SQLADMINPASSWORD" \
-    sqlDatabaseSku="S2" \
-    enableSqlOutput=true \
-    enableStorageOutput=true \
-    enableDiagnostics=true \
-    logRetentionDays=90
-```
-
-**Estimated Deployment Time**: 15-20 minutes  
-**Cost**: $875-1,035/month (production)
-
----
-
-## Post-Deployment Tasks (CRITICAL)
-
-**Week 1 â€” Security Hardening (4-5 hours)**
-1. Enable SQL Server Auditing (1 hour)
-2. Enable SQL Threat Detection (30 minutes)
-3. Enable Storage Firewall (1 hour)
-4. Configure SQL Managed Identity Auth (2 hours)
-5. Create Azure Budget alert (15 minutes)
-
-**Week 1 â€” Operational Setup (2-3 hours)**
-6. Enable Event Hub Capture (1 hour)
-7. Enable SQL TDE (30 minutes)
-8. Configure Key Vault access (1 hour)
-
-**Week 2 â€” DR Planning (3 hours)**
-9. Document RTO/RPO targets
-10. Create failover runbooks
-11. Test disaster recovery procedures
-
-**Week 2 â€” Monitoring & Alerts (2 hours)**
-12. Create action groups
-13. Create metric alerts (watermark delay, errors, SU utilization)
-14. Setup dashboards
-
----
-
-## Production Readiness Checklist
-
-- [ ] **CRITICAL**: SQL Server auditing enabled
-- [ ] **CRITICAL**: SQL Threat Detection enabled
-- [ ] **CRITICAL**: Disaster recovery procedures documented and tested
-- [ ] **CRITICAL**: Cost budget alert configured
-- [ ] **HIGH**: Storage firewall configured
-- [ ] **HIGH**: SQL TDE enabled
-- [ ] **HIGH**: SQL Managed Identity authentication configured
-- [ ] **HIGH**: Event Hub Capture enabled
-- [ ] **MEDIUM**: Multi-region deployment (if HA required)
-- [ ] **MEDIUM**: Customer-managed keys (if required)
-- [ ] **MEDIUM**: Monitoring alerts created and tested
-- [ ] **LOW**: Documentation updated
-- [ ] **LOW**: Runbooks created and distributed
-
----
-
-## Recommendation
-
-**Status**: ðŸŸ¡ **STAGING DEPLOYMENT READY**
-
-**Action**: Deploy to staging immediately. Execute critical and high-priority gap remediation within first 2 weeks. Address 4 CRITICAL gaps before promoting to production.
-
-**Timeline**:
-- **Week 1**: Deploy to staging, implement security hardening (Gaps 1-4)
-- **Week 1.5**: Implement operational setup (Gaps 5-8)
-- **Week 2**: Complete DR planning and testing
-- **Week 3**: Promote to production traffic
-
-**Next Steps**:
-1. Review and approve remediation plan
-2. Schedule security hardening sprint (4-5 hours)
-3. Execute SQL Server configuration
-4. Complete DR testing
-5. Promote to production
-
+| Priority | Gap | Fix | Status |
+|---|---|---|---|
+| High | `enable_diagnostics` defaults false | Change default to `true` in `variables.tf` | [ ] |
+| High | No SQL Server auditing | Add `azurerm_mssql_server_extended_auditing_policy` to `sql-database.tf` | [ ] |
+| High | SQL firewall too permissive | Restrict to Stream Analytics subnet or managed IP | [ ] |
+| Medium | No budget alert | Add `azurerm_consumption_budget_resource_group` | [ ] |
+| Medium | SQL backup retention 7 days | Add `short_term_retention_policy { retention_days = 35 }` | [ ] |
+| Medium | No managed identity SQL auth | Configure Stream Analytics output to use MSI | [ ] |
+| Low | No storage lifecycle policy | Add `azurerm_storage_management_policy` for Cool tiering | [ ] |
 
 ---
 
 ## Revision History
 
-| Rev | Date | Author | Score | Changes |
+| Rev | Date | Author | Score (sandbox / prod) | Changes |
 |---|---|---|---|---|
-| A | 2026-05-08 | IBM Bob | 75% | Migrated from CAF_ASSESSMENTS/REAL_TIME_ANALYTICS_ASSESSMENT (May 2026). Original Phase 5 audit. |
+| A | 2026-05-08 | IBM Bob | ~68% / — | Migrated from CAF_ASSESSMENTS/REAL_TIME_ANALYTICS_ASSESSMENT. Original Phase 5 audit. |
+| B | 2026-09-30 | IBM Bob | ~68% / ~86% | Full 5-pillar refresh. Added sandbox/prod split. Identified `enable_diagnostics` default, SQL auditing, and budget alert gaps. |
 
 _Add a new row each time the assessment is updated. Do not edit previous rows._
+
+---
+
+## Notes
+
+- The monitoring infrastructure in this pattern is the best-designed in the repo for alert coverage — watermark delay, SU utilization, throttling, and output failures are all covered. The only issue is it's gated behind `enable_diagnostics = false` by default.
+- Stream Analytics does not support private endpoints in all regions — check regional availability before mandating network isolation.

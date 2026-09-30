@@ -19,7 +19,7 @@ variable "tags" {
     ManagedBy          = "Terraform"
     Owner              = "Platform-Team"
     CostCenter         = "Engineering"
-    DataClassification = "Internal"
+    DataClassification = "Confidential"
   }
 }
 
@@ -115,4 +115,16 @@ variable "cosmos_throughput" {
   description = "Cosmos DB throughput (RU/s)"
   type        = number
   default     = 400
+}
+
+variable "monthly_budget_amount" {
+  description = "Monthly budget cap in USD for the resource group."
+  type        = number
+  default     = 200
+}
+
+variable "budget_alert_email" {
+  description = "Email address to receive budget alert notifications."
+  type        = string
+  default     = "platform-team@example.com"
 }
