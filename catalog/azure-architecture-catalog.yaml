@@ -1,4 +1,4 @@
-catalog_version: 1
+﻿catalog_version: 1
 generated_at_utc: 2026-04-24T20:35:00Z
 source_index:
   browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
@@ -72,7 +72,7 @@ categories:
   - slug: custom
     name: Custom
     description: >
-      Patterns authored independently for this repository — not direct mappings of
+      Patterns authored independently for this repository â€” not direct mappings of
       an Azure Architecture Center article. New entries go under custom/<category>/
       to keep them clearly separated from site-sourced content.
 
@@ -674,7 +674,7 @@ entries:
       article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/iot
       origin: azure-architecture-center
       article_title: Azure IoT reference architecture
-      note: Full hot/warm/cold telemetry pipeline â€” IoT Hub â†’ Event Hubs â†’ Stream Analytics â†’ Cosmos DB / Blob / Functions
+      note: Full hot/warm/cold telemetry pipeline Ã¢â‚¬â€ IoT Hub Ã¢â€ â€™ Event Hubs Ã¢â€ â€™ Stream Analytics Ã¢â€ â€™ Cosmos DB / Blob / Functions
     implementation:
       type: terraform,bicep
       has_architecture_doc: false
@@ -978,7 +978,7 @@ entries:
       - DataClassification=Restricted
 
   - id: ai-ml-aks-azure-ai-foundry
-    title: AKS with Azure AI Foundry â€” GenAI Workloads on Kubernetes
+    title: AKS with Azure AI Foundry Ã¢â‚¬â€ GenAI Workloads on Kubernetes
     category: ai-ml
     status: implemented
     path: ai-ml/aks-azure-ai-foundry/
@@ -1111,7 +1111,7 @@ entries:
       - All 6 mandatory CAF tags
 
   - id: networking-private-endpoint-hub
-    title: Private Endpoint Hub â€” Landing Zone Connectivity
+    title: Private Endpoint Hub Ã¢â‚¬â€ Landing Zone Connectivity
     category: networking
     status: implemented
     path: networking/private-endpoint-hub/
@@ -2063,7 +2063,7 @@ entries:
     source: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/enterprise-scale/architecture
     origin: custom
     description: >
-      Management group hierarchy (LZ â†’ Platform + Workloads), hub-and-spoke with Azure Firewall
+      Management group hierarchy (LZ Ã¢â€ â€™ Platform + Workloads), hub-and-spoke with Azure Firewall
       Standard, centralized Log Analytics, built-in policy assignment for tag governance,
       and 3-spoke resource group taxonomy (connectivity, identity, management).
     tags:
@@ -2336,7 +2336,7 @@ entries:
       - caf
 
   - id: ai-ml-multimodal-vision-language
-    name: Multi-Modal AI â€” Vision + Language
+    name: Multi-Modal AI Ã¢â‚¬â€ Vision + Language
     category: ai-ml
     status: implemented
     path: ai-ml/multimodal-vision-language
@@ -2380,7 +2380,7 @@ entries:
       - caf
 
   - id: compute-functions-premium-event-driven
-    name: Azure Functions Premium â€” Event-Driven Serverless
+    name: Azure Functions Premium Ã¢â‚¬â€ Event-Driven Serverless
     category: compute
     status: implemented
     path: compute/functions-premium-event-driven
@@ -2471,7 +2471,7 @@ entries:
       - caf
 
   - id: data-event-hubs-kafka
-    name: Event Hubs Kafka Endpoint â€” Kafka-Compatible Streaming
+    name: Event Hubs Kafka Endpoint Ã¢â‚¬â€ Kafka-Compatible Streaming
     category: data
     status: implemented
     path: data/event-hubs-kafka/
@@ -2481,7 +2481,7 @@ entries:
       Azure Event Hubs Standard with Kafka-compatible endpoint. Telemetry and
       orders hubs with Avro capture to Blob Storage, schema registry, consumer
       groups, and Log Analytics diagnostics. Drop-in replacement for Kafka
-      brokers â€” same producer/consumer code, just update bootstrap.servers.
+      brokers Ã¢â‚¬â€ same producer/consumer code, just update bootstrap.servers.
     tags:
       - event-hubs
       - kafka
@@ -2645,7 +2645,7 @@ entries:
       - caf
 
   - id: web-api-center
-    name: Azure API Center â€” API Governance Catalog
+    name: Azure API Center Ã¢â‚¬â€ API Governance Catalog
     category: web
     status: implemented
     path: web/api-center/
@@ -2666,7 +2666,7 @@ entries:
       - caf
 
   - id: web-signalr-realtime
-    name: Azure SignalR Service â€” Real-Time Web
+    name: Azure SignalR Service Ã¢â‚¬â€ Real-Time Web
     category: web
     status: implemented
     path: web/signalr-realtime/
@@ -2685,7 +2685,7 @@ entries:
       - caf
 
   - id: web-app-gateway-waf-v2
-    name: App Gateway WAF v2 â€” Web Application Firewall
+    name: App Gateway WAF v2 Ã¢â‚¬â€ Web Application Firewall
     category: web
     status: implemented
     path: web/app-gateway-waf-v2/
@@ -2744,7 +2744,7 @@ entries:
       - caf
 
   - id: database-managed-redis
-    name: Azure Managed Redis â€” Premium with Private Endpoint
+    name: Azure Managed Redis Ã¢â‚¬â€ Premium with Private Endpoint
     category: database
     status: implemented
     path: database/managed-redis/
@@ -2765,7 +2765,7 @@ entries:
       - caf
 
   - id: integration-data-share
-    name: Azure Data Share â€” Cross-Tenant Data Sharing
+    name: Azure Data Share Ã¢â‚¬â€ Cross-Tenant Data Sharing
     category: integration
     status: implemented
     path: integration/data-share/
@@ -2827,7 +2827,7 @@ entries:
       - caf
 
   - id: industry-finance-payment-fraud
-    name: Finance â€” Payment Processing and Fraud Detection
+    name: Finance Ã¢â‚¬â€ Payment Processing and Fraud Detection
     category: industry
     status: implemented
     path: industry/finance-payment-fraud/
@@ -3565,7 +3565,7 @@ entries:
   source: https://learn.microsoft.com/en-us/azure/cosmos-db/serverless
   origin: custom
   description: >
-    Azure Cosmos DB for NoSQL in Serverless capacity mode ï¿½ pay per RU consumed, no provisioned
+    Azure Cosmos DB for NoSQL in Serverless capacity mode Ã¯Â¿Â½ pay per RU consumed, no provisioned
     throughput. Deploys a Cosmos DB account with EnableServerless capability, SQL database,
     and items container with /id partition key and consistent indexing.
   tags:
@@ -3586,7 +3586,7 @@ entries:
   description: >
     Azure Database for MariaDB (Basic B_Gen5_1, v10.3) with SSL enforcement, TLS 1.2 minimum,
     public network access disabled, auto-grow storage, and 7-day backup retention.
-    NOTE: Azure Database for MariaDB retires September 19, 2025 ï¿½ migrate to MySQL Flexible Server.
+    NOTE: Azure Database for MariaDB retires September 19, 2025 Ã¯Â¿Â½ migrate to MySQL Flexible Server.
   tags:
     - mariadb
     - mysql-compatible
@@ -3602,7 +3602,7 @@ entries:
   source: https://learn.microsoft.com/en-us/azure/iot-central/core/overview-iot-central
   origin: custom
   description: >
-    Azure IoT Central (ST1 SKU) ï¿½ fully managed IoT SaaS with built-in device management,
+    Azure IoT Central (ST1 SKU) Ã¯Â¿Â½ fully managed IoT SaaS with built-in device management,
     dashboards, rules engine, and data export. System-assigned identity for credential-less
     data export to Event Hubs or Storage. No IoT Hub or Stream Analytics required.
   tags:
@@ -4211,7 +4211,7 @@ entries:
   category: governance
   path: governance/azure-blueprints/
   status: implemented
-  description: Governance scaffolding (deprecated Nov 2026 ï¿½ migrate to Bicep/Terraform modules)
+  description: Governance scaffolding (deprecated Nov 2026 Ã¯Â¿Â½ migrate to Bicep/Terraform modules)
   source: https://learn.microsoft.com/en-us/azure/governance/blueprints/overview
   origin: custom
   tags:
@@ -4922,7 +4922,7 @@ entries:
   name: Azure Spring Apps
   category: compute
   path: compute/azure-spring-apps
-  description: Azure Spring Apps (Basic B0) for Java microservices hosting â€” retiring March 2028.
+  description: Azure Spring Apps (Basic B0) for Java microservices hosting Ã¢â‚¬â€ retiring March 2028.
   tags: [spring-apps, java, microservices, compute, terraform, bicep, caf]
 - id: azure-container-apps-jobs
   pattern: 229
@@ -5106,127 +5106,67 @@ entries:
   path: devops/devtest-labs
   description: DevTest Lab with cost-control policies for max VM count and allowed VM sizes.
   tags: [devtest-labs, cost-control, dev, devops, terraform, bicep, caf]
-- id: managed-disks-zrs
-  pattern: 255
-  name: Azure Managed Disks ZRS
-  category: storage
-  path: storage/managed-disks-zrs
-  description: Premium_ZRS OS (128 GiB) and data (512 GiB) managed disks for zone-redundant VM deployments.
-  tags: [managed-disks, zrs, zone-redundant, storage, terraform, bicep, caf]
-- id: netapp-cross-region
-  pattern: 256
-  name: Azure NetApp Files Cross-Region Replication
-  category: storage
-  path: storage/netapp-cross-region
-  description: ANF Premium capacity pools in two regions for cross-region replication of NFS volumes.
-  tags: [netapp, anf, crr, cross-region, storage, terraform, bicep, caf]
-- id: mysql-flexible-ha
-  pattern: 257
-  name: Azure Database for MySQL HA
-  category: database
-  path: database/mysql-flexible-ha
-  description: MySQL Flexible Server 8.0 with Zone-Redundant HA (zone 1+2) and geo-redundant backup.
-  tags: [mysql, flexible-server, ha, zone-redundant, database, terraform, bicep, caf]
-- id: sql-hyperscale
-  pattern: 258
-  name: Azure SQL Hyperscale
-  category: database
-  path: database/sql-hyperscale
-  description: Azure SQL Database Hyperscale tier (HS_Gen5_2) for unlimited storage scaling up to 100 TiB.
-  tags: [sql, hyperscale, database, terraform, bicep, caf]
-- id: cosmos-mongodb
-  pattern: 259
-  name: Azure Cosmos DB for MongoDB
-  category: database
-  path: database/cosmos-mongodb
-  description: Cosmos DB MongoDB API v4.2 with Session consistency and a collection with unique _id index.
-  tags: [cosmos-db, mongodb, nosql, database, terraform, bicep, caf]
-- id: synapse-link-cosmos
-  pattern: 260
-  name: Azure Synapse Link for Cosmos DB
-  category: data
-  path: data/synapse-link-cosmos
-  description: Synapse workspace + Cosmos DB with analytical store enabled for zero-ETL HTAP analytics.
-  tags: [synapse, synapse-link, cosmos-db, htap, data, terraform, bicep, caf]
-- id: fabric-real-time-analytics
-  pattern: 261
-  name: Real-time Analytics with Microsoft Fabric
-  category: data
+- id: ai-search-semantic
+  pattern: 270
+  name: Azure AI Search with Semantic Ranking
+  category: ai-ml
   origin: azure-architecture-center
-  path: data/fabric-real-time-analytics
-  source: https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start
-  description: Real-time analytics pipeline with Microsoft Fabric capacity, Event Hubs ingestion, and ADLS Gen2 OneLake landing zone.
-  tags: [fabric, microsoft-fabric, real-time, event-hubs, onelake, adls, data, terraform, bicep, caf]
-- id: etl-data-factory-synapse
-  pattern: 262
-  name: ETL/ELT with Azure Data Factory + Synapse Analytics
-  category: data
+  path: ai-ml/ai-search-semantic
+  source: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/rag-solution-design-and-evaluation-guide
+  description: Azure AI Search with semantic ranker enabled for improved natural-language query relevance via SystemAssigned managed identity and credential-less blob storage indexing.
+  tags: [azure-ai-search, semantic-ranking, search-service, blob-indexing, rbac, ai-ml, terraform, caf]
+- id: responsible-ai-dashboard
+  pattern: 271
+  name: Responsible AI Dashboard Infrastructure
+  category: ai-ml
   origin: azure-architecture-center
-  path: data/etl-data-factory-synapse
-  source: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl
-  description: ETL/ELT pipeline with ADF orchestration, Synapse Spark transformations, and ADLS Gen2 medallion data lake.
-  tags: [data-factory, synapse, etl, elt, adls, data-lake, medallion, data, terraform, bicep, caf]
-- id: databricks-modern-analytics
-  pattern: 263
-  name: Modern Analytics with Azure Databricks
-  category: data
-  origin: azure-architecture-center
-  path: data/databricks-modern-analytics
-  source: https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture
-  description: Databricks lakehouse with medallion architecture (Bronze/Silver/Gold) on ADLS Gen2, Premium SKU for Unity Catalog, and Key Vault secret backend.
-  tags: [databricks, lakehouse, medallion, adls, delta-lake, unity-catalog, data, terraform, bicep, caf]
-- id: mission-critical-web
-  pattern: 264
-  name: Mission-Critical Baseline (Web Tier)
+  path: ai-ml/responsible-ai-dashboard
+  source: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard
+  description: Azure Machine Learning workspace with Application Insights, Key Vault, Container Registry, and RBAC wiring for Responsible AI Dashboard fairness and interpretability analysis.
+  tags: [azure-ml, responsible-ai, rai-dashboard, model-governance, fairness, ai-ml, terraform, caf]
+- id: health-endpoint-monitoring
+  pattern: 272
+  name: Health Endpoint Monitoring
   category: reliability
   origin: azure-architecture-center
-  path: reliability/mission-critical-web
-  source: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro
-  description: Active-active multi-region web baseline with Front Door Premium, zone-redundant AKS in two regions, and Cosmos DB multi-write replication.
-  tags: [mission-critical, aks, front-door, cosmos-db, active-active, multi-region, reliability, terraform, bicep, caf]
-- id: deployment-stamps
-  pattern: 265
-  name: Deployment Stamps Pattern
-  category: reliability
+  path: reliability/health-endpoint-monitoring
+  source: https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring
+  description: App Service with a dedicated /health endpoint, Application Insights standard web test pinging from 3 global locations, and metric alerts for availability drops below 100%.
+  tags: [health-endpoint, monitoring, app-service, application-insights, availability, reliability, terraform, caf]
+- id: virtual-wan
+  pattern: 273
+  name: Azure Virtual WAN Hub-Spoke
+  category: networking
   origin: azure-architecture-center
-  path: reliability/deployment-stamps
-  source: https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp
-  description: Multi-stamp App Service deployment with Traffic Manager weighted routing; stamps are independently deployable for blast-radius isolation and canary releases.
-  tags: [deployment-stamps, traffic-manager, app-service, multi-stamp, reliability, terraform, bicep, caf]
-- id: sql-auto-failover
-  pattern: 266
-  name: DR for Azure SQL with Auto-Failover Groups
+  path: networking/virtual-wan
+  source: https://learn.microsoft.com/en-us/azure/architecture/networking/hub-spoke-vwan-architecture
+  description: Azure Virtual WAN Standard hub with VPN Gateway, optional ExpressRoute Gateway, and two spoke VNets connected via Virtual Hub connections for simplified any-to-any routing.
+  tags: [virtual-wan, hub-spoke, vpn-gateway, expressroute, networking, terraform, caf]
+- id: expressroute-vpn-coexist
+  pattern: 274
+  name: ExpressRoute and VPN Coexistence
+  category: networking
+  origin: azure-architecture-center
+  path: networking/expressroute-vpn-coexist
+  source: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/expressroute-vpn-failover
+  description: Coexisting ExpressRoute and site-to-site VPN gateways in the same VNet for redundant hybrid connectivity with VPN as encrypted failover path when ExpressRoute is unavailable.
+  tags: [expressroute, vpn, coexistence, failover, hybrid-networking, networking, terraform, caf]
+- id: backup-policy-vms
+  pattern: 275
+  name: Azure Backup for VMs (Policy-Driven)
   category: disaster-recovery
   origin: azure-architecture-center
-  path: disaster-recovery/sql-auto-failover
-  source: https://learn.microsoft.com/en-us/azure/architecture/solutions/sql-failover-group
-  description: Azure SQL Database disaster recovery using auto-failover groups with primary/secondary servers in different regions and automatic failover.
-  tags: [sql-database, failover-group, disaster-recovery, geo-replication, multi-region, terraform, bicep, caf]
-- id: aks-cross-region-dr
-  pattern: 267
-  name: Cross-Region AKS Disaster Recovery
-  category: disaster-recovery
+  path: disaster-recovery/backup-policy-vms
+  source: https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-backup-vms
+  description: Recovery Services Vault with a policy-driven VM backup policy (daily schedule, tiered retention) and dynamic enrollment of VM IDs, with full diagnostic logging to Log Analytics.
+  tags: [backup, vm, recovery-services-vault, backup-policy, disaster-recovery, terraform, caf]
+- id: document-intelligence-pipeline
+  pattern: 276
+  name: Document Intelligence Ingestion Pipeline
+  category: ai-ml
   origin: azure-architecture-center
-  path: disaster-recovery/aks-cross-region
-  source: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/aks-multi-region
-  description: Active-passive cross-region AKS DR with ACR geo-replication and Traffic Manager priority routing for DNS-level failover.
-  tags: [aks, disaster-recovery, cross-region, acr, traffic-manager, geo-replication, terraform, bicep, caf]
-- id: zero-trust-access
-  pattern: 268
-  name: Zero Trust Network Access
-  category: security
-  origin: azure-architecture-center
-  path: security/zero-trust-access
-  source: https://learn.microsoft.com/en-us/azure/architecture/guide/security/security-start-here
-  description: Zero Trust network access with Azure Firewall Premium (IDPS/TLS inspection), NSG deny-all policy, Key Vault (no public access), and user-assigned managed identity.
-  tags: [zero-trust, firewall, nsg, key-vault, managed-identity, security, terraform, bicep, caf]
-- id: pim-privileged-identity-management
-  pattern: 269
-  name: Privileged Identity Management (PIM)
-  category: security
-  origin: azure-architecture-center
-  path: security/pim
-  source: https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-configure
-  description: Supporting infrastructure for Microsoft Entra PIM � audit log workspace (365-day), GRS storage for compliance archival, Key Vault (purge-protected), and break-glass identity.
-  tags: [pim, privileged-identity-management, entra-id, jit-access, break-glass, security, terraform, bicep, caf]
+  path: ai-ml/document-intelligence-pipeline
+  source: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/doc-intelligence-ingestion
+  description: End-to-end document ingestion pipeline using Azure AI Document Intelligence (Form Recognizer), Azure OpenAI (GPT-4o), Azure AI Search, and Key Vault with RBAC wiring and full diagnostic telemetry.
+  tags: [document-intelligence, form-recognizer, openai, ai-search, pipeline, ai-ml, terraform, caf]
 # Made with Bob
