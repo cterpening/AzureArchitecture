@@ -85,3 +85,28 @@ resource "azurerm_data_protection_backup_policy_blob_storage" "this" {
 output "backup_vault_id" {
   value = azurerm_data_protection_backup_vault.this.id
 }
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-azure-backup-blobs"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-azure-backup-blobs"
+  target_resource_id         = azurerm_storage_account.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

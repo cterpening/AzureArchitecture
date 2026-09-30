@@ -77,3 +77,35 @@ resource "azurerm_mysql_flexible_server" "this" {
   backup_retention_days        = 7
   geo_redundant_backup_enabled = true
 }
+
+resource "azurerm_user_assigned_identity" "main" {
+  name                = "id-mysql-flexible-ha"
+  resource_group_name = azurerm_resource_group.this.name
+  location            = azurerm_resource_group.this.location
+  tags                = local.tags
+}
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-mysql-flexible-ha"
+  resource_group_name = azurerm_resource_group.this.name
+  location            = azurerm_resource_group.this.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-mysql-flexible-ha"
+  target_resource_id         = azurerm_mysql_flexible_server.this.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

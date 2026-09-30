@@ -77,3 +77,28 @@ resource "azurerm_kusto_database" "this" {
 output "kusto_uri" {
   value = azurerm_kusto_cluster.this.uri
 }
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-azure-data-explorer"
+  resource_group_name = azurerm_resource_group.this.name
+  location            = azurerm_resource_group.this.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-azure-data-explorer"
+  target_resource_id         = azurerm_kusto_cluster.this.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

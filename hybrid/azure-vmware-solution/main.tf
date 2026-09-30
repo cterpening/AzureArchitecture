@@ -72,3 +72,35 @@ resource "azurerm_vmware_private_cloud" "this" {
   network_subnet_cidr         = "192.168.48.0/22"
   internet_connection_enabled = false
 }
+
+resource "azurerm_user_assigned_identity" "main" {
+  name                = "id-azure-vmware-solution"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  tags                = local.tags
+}
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-azure-vmware-solution"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-azure-vmware-solution"
+  target_resource_id         = azurerm_vmware_private_cloud.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

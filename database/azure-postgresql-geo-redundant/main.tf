@@ -88,3 +88,26 @@ resource "azurerm_log_analytics_workspace" "this" {
 output "pg_primary_fqdn" {
   value = azurerm_postgresql_flexible_server.primary.fqdn
 }
+
+resource "azurerm_user_assigned_identity" "main" {
+  name                = "id-azure-postgresql-geo-redundant"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-azure-postgresql-geo-redundant"
+  target_resource_id         = azurerm_postgresql_flexible_server.primary.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

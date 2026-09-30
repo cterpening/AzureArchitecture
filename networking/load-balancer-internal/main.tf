@@ -108,3 +108,35 @@ output "lb_id" {
 output "lb_frontend_ip" {
   value = azurerm_lb.this.frontend_ip_configuration[0].private_ip_address
 }
+
+resource "azurerm_user_assigned_identity" "main" {
+  name                = "id-load-balancer-internal"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  tags                = local.tags
+}
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-load-balancer-internal"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-load-balancer-internal"
+  target_resource_id         = azurerm_lb.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

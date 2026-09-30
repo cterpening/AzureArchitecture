@@ -67,3 +67,26 @@ resource "azurerm_log_analytics_workspace" "this" {
 output "fleet_id" {
   value = azurerm_kubernetes_fleet_manager.this.id
 }
+
+resource "azurerm_user_assigned_identity" "main" {
+  name                = "id-azure-kubernetes-fleet"
+  resource_group_name = azurerm_resource_group.this.name
+  location            = azurerm_resource_group.this.location
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-azure-kubernetes-fleet"
+  target_resource_id         = azurerm_kubernetes_fleet_manager.this.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

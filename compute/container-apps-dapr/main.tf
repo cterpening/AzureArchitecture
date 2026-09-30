@@ -255,3 +255,19 @@ output "order_processor_fqdn" {
 output "order_publisher_fqdn" {
   value = azurerm_container_app.order_publisher.latest_revision_fqdn
 }
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-container-apps-dapr"
+  target_resource_id         = azurerm_container_app.order_processor.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

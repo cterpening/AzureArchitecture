@@ -62,3 +62,28 @@ resource "azurerm_load_test" "this" {
 output "load_test_id" {
   value = azurerm_load_test.this.id
 }
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-azure-load-testing-new"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-azure-load-testing-new"
+  target_resource_id         = azurerm_load_test.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

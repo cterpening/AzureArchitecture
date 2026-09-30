@@ -181,3 +181,19 @@ output "sentinel_workspace_name" {
 output "automation_account_id" {
   value = azurerm_automation_account.main.id
 }
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-azure-sentinel-siem"
+  target_resource_id         = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

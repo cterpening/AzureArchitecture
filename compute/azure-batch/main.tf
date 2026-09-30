@@ -84,3 +84,28 @@ output "batch_account_endpoint" {
 output "batch_principal_id" {
   value = azurerm_batch_account.this.identity[0].principal_id
 }
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-azure-batch"
+  resource_group_name = azurerm_resource_group.this.name
+  location            = azurerm_resource_group.this.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-azure-batch"
+  target_resource_id         = azurerm_batch_account.this.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

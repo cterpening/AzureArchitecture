@@ -72,3 +72,28 @@ resource "azurerm_monitor_workspace" "this" {
 output "grafana_endpoint" {
   value = azurerm_dashboard_grafana.this.endpoint
 }
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-azure-managed-grafana"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-azure-managed-grafana"
+  target_resource_id         = azurerm_dashboard_grafana.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

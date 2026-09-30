@@ -72,3 +72,28 @@ output "purview_account_id" {
 output "purview_principal_id" {
   value = azurerm_purview_account.this.identity[0].principal_id
 }
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-azure-purview"
+  resource_group_name = azurerm_resource_group.this.name
+  location            = azurerm_resource_group.this.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-azure-purview"
+  target_resource_id         = azurerm_purview_account.this.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

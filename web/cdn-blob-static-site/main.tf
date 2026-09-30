@@ -167,3 +167,26 @@ output "cdn_endpoint_hostname" {
 output "storage_account_name" {
   value = azurerm_storage_account.static.name
 }
+
+resource "azurerm_user_assigned_identity" "main" {
+  name                = "id-cdn-blob-static-site"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-cdn-blob-static-site"
+  target_resource_id         = azurerm_storage_account.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

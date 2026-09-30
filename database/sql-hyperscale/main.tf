@@ -80,3 +80,28 @@ resource "azurerm_mssql_database" "hyperscale" {
   sku_name     = "HS_Gen5_2"
   tags         = local.tags
 }
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-sql-hyperscale"
+  resource_group_name = azurerm_resource_group.this.name
+  location            = azurerm_resource_group.this.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-sql-hyperscale"
+  target_resource_id         = azurerm_mssql_database.hyperscale.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

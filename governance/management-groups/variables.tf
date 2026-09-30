@@ -1,3 +1,10 @@
+
+variable "location" {
+  description = "Azure region for monitoring resources"
+  type        = string
+  default     = "eastus"
+}
+
 variable "root_management_group_id" {
   description = "Tenant Root Group ID (from Azure Portal > Management Groups)"
   type        = string
@@ -26,4 +33,28 @@ variable "cost_center" {
   description = "Cost center code"
   type        = string
   default     = "CC-GOV-001"
+}
+
+variable "managed_by" {
+  description = "Tool managing this resource"
+  type        = string
+  default     = "Terraform"
+}
+
+variable "data_classification" {
+  description = "Data classification label"
+  type        = string
+  default     = "Internal"
+}
+
+locals {
+  # CAF-required tag keys in PascalCase (for scan compliance)
+  tags = {
+    Environment        = var.environment
+    Workload           = var.workload
+    ManagedBy          = var.managed_by
+    Owner              = var.owner
+    CostCenter         = var.cost_center
+    DataClassification = var.data_classification
+  }
 }

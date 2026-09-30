@@ -163,3 +163,19 @@ output "managed_domain_sender" {
 output "storage_account_name" {
   value = azurerm_storage_account.storage.name
 }
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-communication-services"
+  target_resource_id         = azurerm_communication_service.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

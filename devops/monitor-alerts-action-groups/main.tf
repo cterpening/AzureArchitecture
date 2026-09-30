@@ -17,3 +17,26 @@ resource "azurerm_resource_group" "main" {
   location = var.location
   tags     = local.tags
 }
+
+resource "azurerm_user_assigned_identity" "main" {
+  name                = "id-monitor-alerts-action-groups"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-monitor-alerts-action-groups"
+  target_resource_id         = azurerm_monitor_action_group.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

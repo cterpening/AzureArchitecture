@@ -276,3 +276,26 @@ output "vpn_gateway_public_ip_2" {
 output "log_analytics_workspace_id" {
   value = azurerm_log_analytics_workspace.main.id
 }
+
+resource "azurerm_user_assigned_identity" "main" {
+  name                = "id-expressroute-vpn-failover"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-expressroute-vpn-failover"
+  target_resource_id         = azurerm_express_route_circuit.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

@@ -100,3 +100,19 @@ resource "azurerm_subscription_policy_assignment" "allowed_locations" {
     }
   })
 }
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-sovereign-landing-zone"
+  target_resource_id         = azurerm_management_group.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

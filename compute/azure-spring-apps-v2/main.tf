@@ -175,3 +175,19 @@ output "api_app_url" {
 output "key_vault_uri" {
   value = azurerm_key_vault.kv.vault_uri
 }
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-azure-spring-apps-v2"
+  target_resource_id         = azurerm_spring_cloud_service.spring.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

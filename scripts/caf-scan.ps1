@@ -156,11 +156,11 @@ Write-Progress -Activity "Scanning patterns" -Completed
 # ---------------------------------------------------------------------------
 # Build summary stats
 # ---------------------------------------------------------------------------
-$totalCount    = $Results.Count
-$passCount     = ($Results | Where-Object { $_.Overall -eq "✅" }).Count
-$tagFailCount  = ($Results | Where-Object { $_.MissingTagsList.Count -gt 0 }).Count
-$idFailCount   = ($Results | Where-Object { $_.ManagedIdentity -ne "✅" }).Count
-$diagFailCount = ($Results | Where-Object { $_.DiagSettings -ne "✅" }).Count
+$totalCount    = @($Results).Count
+$passCount     = @($Results | Where-Object { $_.Overall -eq "✅" }).Count
+$tagFailCount  = @($Results | Where-Object { $_.Tags -like "❌*" }).Count
+$idFailCount   = @($Results | Where-Object { $_.ManagedIdentity -ne "✅" }).Count
+$diagFailCount = @($Results | Where-Object { $_.DiagSettings -ne "✅" }).Count
 
 $passPercent = [math]::Round(($passCount / $totalCount) * 100, 1)
 
@@ -202,26 +202,26 @@ $lines += ""
 $lines += "## Gaps Detail"
 $lines += ""
 
-$gaps = $Results | Where-Object { $_.Overall -ne "✅" }
+$gaps = @($Results | Where-Object { $_.Overall -ne "✅" })
 if ($gaps.Count -eq 0) {
     $lines += "_No gaps found — all patterns fully compliant._"
 } else {
     $lines += "### Tag Gaps"
     $lines += ""
-    $tagGaps = $Results | Where-Object { $_.MissingTagsList.Count -gt 0 }
+    $tagGaps = @($Results | Where-Object { $_.Tags -like "❌*" })
     if ($tagGaps.Count -eq 0) {
         $lines += "_None._"
     } else {
         $lines += "| Pattern | Missing Tags |"
         $lines += "|---|---|"
         foreach ($r in $tagGaps) {
-            $lines += "| ``$($r.Pattern)`` | $($r.MissingTagsList -join ', ') |"
+            $lines += "| ``$($r.Pattern)`` | $($r.Tags -replace '^❌ missing: ', '') |"
         }
     }
     $lines += ""
     $lines += "### No Managed Identity"
     $lines += ""
-    $idGaps = $Results | Where-Object { $_.ManagedIdentity -ne "✅" }
+    $idGaps = @($Results | Where-Object { $_.ManagedIdentity -ne "✅" })
     if ($idGaps.Count -eq 0) {
         $lines += "_None._"
     } else {
@@ -230,7 +230,7 @@ if ($gaps.Count -eq 0) {
     $lines += ""
     $lines += "### No Diagnostic Settings"
     $lines += ""
-    $diagGaps = $Results | Where-Object { $_.DiagSettings -ne "✅" }
+    $diagGaps = @($Results | Where-Object { $_.DiagSettings -ne "✅" })
     if ($diagGaps.Count -eq 0) {
         $lines += "_None._"
     } else {

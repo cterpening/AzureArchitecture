@@ -134,3 +134,34 @@ resource "azurerm_resource_group_template_deployment" "ai_foundry_hub" {
     outputs = {}
   })
 }
+
+resource "azurerm_user_assigned_identity" "main" {
+  name                = "id-${var.workload}-${var.environment}"
+  resource_group_name = azurerm_resource_group.this.name
+  location            = azurerm_resource_group.this.location
+  tags                = local.tags
+}
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-${var.workload}-${var.environment}"
+  resource_group_name = azurerm_resource_group.this.name
+  location            = azurerm_resource_group.this.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "storage" {
+  name                       = "diag-storage"
+  target_resource_id         = azurerm_storage_account.this.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "Transaction"
+    enabled  = true
+  }
+}

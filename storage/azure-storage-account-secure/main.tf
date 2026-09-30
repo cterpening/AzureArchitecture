@@ -94,3 +94,19 @@ resource "azurerm_log_analytics_workspace" "this" {
 output "storage_account_id" {
   value = azurerm_storage_account.this.id
 }
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-azure-storage-account-secure"
+  target_resource_id         = azurerm_storage_account.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

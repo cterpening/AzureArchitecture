@@ -127,3 +127,28 @@ resource "azurerm_cosmosdb_sql_container" "this" {
   partition_key_path     = "/id"
   analytical_storage_ttl = -1
 }
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-synapse-link-cosmos"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-synapse-link-cosmos"
+  target_resource_id         = azurerm_cosmosdb_account.this.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

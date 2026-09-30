@@ -270,3 +270,26 @@ output "cluster_endpoint" {
 output "key_vault_uri" {
   value = azurerm_key_vault.main.vault_uri
 }
+
+resource "azurerm_user_assigned_identity" "main" {
+  name                = "id-service-fabric-stateful"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  tags                = local.common_tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-service-fabric-stateful"
+  target_resource_id         = azurerm_service_fabric_cluster.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

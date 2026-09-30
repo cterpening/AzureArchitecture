@@ -163,3 +163,28 @@ output "vmss_id" {
 output "vmss_principal_id" {
   value = azurerm_linux_virtual_machine_scale_set.this.identity[0].principal_id
 }
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-azure-vmss-autoscale"
+  resource_group_name = azurerm_resource_group.this.name
+  location            = azurerm_resource_group.this.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-azure-vmss-autoscale"
+  target_resource_id         = azurerm_linux_virtual_machine_scale_set.this.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+

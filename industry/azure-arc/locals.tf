@@ -11,6 +11,13 @@ locals {
     owner       = var.owner
     cost_center = var.cost_center
     data_class  = "internal"
+    # PascalCase aliases required by CAF scan
+    Environment        = var.environment
+    Workload           = "azure-arc-hybrid"
+    ManagedBy          = "Terraform"
+    Owner              = var.owner
+    CostCenter         = var.cost_center
+    DataClassification = "Internal"
   }
 
   tags = merge(local.default_tags, var.tags)

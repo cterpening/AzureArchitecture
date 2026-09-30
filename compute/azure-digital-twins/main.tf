@@ -78,3 +78,28 @@ resource "azurerm_eventhub" "this" {
 output "adt_hostname" {
   value = azurerm_digital_twins_instance.this.host_name
 }
+
+resource "azurerm_log_analytics_workspace" "main" {
+  name                = "log-azure-digital-twins"
+  resource_group_name = azurerm_resource_group.this.name
+  location            = azurerm_resource_group.this.location
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name                       = "diag-azure-digital-twins"
+  target_resource_id         = azurerm_digital_twins_instance.this.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
+
