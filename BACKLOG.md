@@ -74,12 +74,12 @@ Patterns still needing assessment (prioritised by likely usage):
 **Reliability / Mission-Critical**
 - [x] Mission-critical baseline (web tier) — `reliability/mission-critical-web/` — [source](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro) — completed 2026-09-30 (#264)
 - [x] Deployment stamps pattern — `reliability/deployment-stamps/` — [source](https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp) — completed 2026-09-30 (#265)
-- [ ] Health endpoint monitoring — `reliability/health-endpoint-monitoring/` — [source](https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring)
+- [x] Health endpoint monitoring — `reliability/health-endpoint-monitoring/` — [source](https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring) — completed 2026-10-01 (#272)
 
 **AI / ML**
-- [ ] Azure AI Search + semantic ranking — `ai-ml/ai-search-semantic/` — [source](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/rag-solution-design-and-evaluation-guide)
-- [ ] Document intelligence pipeline — `ai-ml/document-intelligence-pipeline/`
-- [ ] Responsible AI dashboard — `ai-ml/responsible-ai/`
+- [x] Azure AI Search + semantic ranking — `ai-ml/ai-search-semantic/` — already implemented; registered in catalog 2026-10-01 (#270)
+- [x] Document intelligence pipeline — `ai-ml/document-intelligence-pipeline/` — completed 2026-10-01 (#276)
+- [x] Responsible AI dashboard — `ai-ml/responsible-ai-dashboard/` — already implemented; registered in catalog 2026-10-01 (#271)
 
 **Data**
 - [x] Real-time analytics with Microsoft Fabric — `data/fabric-real-time-analytics/` — [source](https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start) — completed 2026-09-30 (#261)
@@ -87,8 +87,8 @@ Patterns still needing assessment (prioritised by likely usage):
 - [x] Modern analytics with Databricks — `data/databricks-modern-analytics/` — [source](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture) — completed 2026-09-30 (#263)
 
 **Networking**
-- [ ] Azure Virtual WAN — `networking/virtual-wan/`
-- [ ] ExpressRoute + VPN coexistence — `networking/expressroute-vpn-coexist/`
+- [x] Azure Virtual WAN — `networking/virtual-wan/` — completed 2026-10-01 (#273)
+- [x] ExpressRoute + VPN coexistence — `networking/expressroute-vpn-coexist/` — completed 2026-10-01 (#274)
 
 **Security**
 - [x] Zero Trust network access — `security/zero-trust-access/` — completed 2026-09-30 (#268)
@@ -97,7 +97,7 @@ Patterns still needing assessment (prioritised by likely usage):
 **Disaster Recovery**
 - [x] DR for Azure SQL with auto-failover — `disaster-recovery/sql-auto-failover/` — completed 2026-09-30 (#266)
 - [x] Cross-region AKS DR — `disaster-recovery/aks-cross-region/` — completed 2026-09-30 (#267)
-- [ ] Azure Backup for VMs (policy-driven) — `disaster-recovery/backup-policy-vms/`
+- [x] Azure Backup for VMs (policy-driven) — `disaster-recovery/backup-policy-vms/` — completed 2026-10-01 (#275)
 
 ### Process for adding new patterns
 1. Check [Architecture Center changelog](https://learn.microsoft.com/en-us/azure/architecture/changelog) for new articles
@@ -111,10 +111,7 @@ Patterns still needing assessment (prioritised by likely usage):
 > Mechanism to detect new/updated Architecture Center articles.
 
 - [x] Build `scripts/check-catalog-coverage.ps1` — completed 2026-10-01. Reads all `source:` URLs, checks HTTP 200, outputs `scripts/catalog-coverage-report.md`. Run quarterly or after catalog changes.
-- [ ] Set up GitHub Actions scheduled workflow (weekly):
-  - Poll Architecture Center RSS feed for new articles
-  - Compare against catalog source URLs
-  - Open a GitHub issue for any new article not yet in catalog
+- [x] Set up GitHub Actions scheduled workflow — completed 2026-10-01. `.github/workflows/catalog-coverage.yml` runs weekly (Mon 07:00 UTC): checks URL health + opens issues for broken links; polls RSS feed and opens issues for new Architecture Center articles not yet in catalog.
 - [ ] Add quarterly manual step: review [Architecture Center changelog](https://learn.microsoft.com/en-us/azure/architecture/changelog), add new articles to backlog section 3 above
 
 ---

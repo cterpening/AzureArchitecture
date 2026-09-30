@@ -1,8 +1,8 @@
 # CAF Compliance Scan Report
 
 **Generated:** 2026-09-30  
-**Patterns scanned:** 262  
-**Fully compliant:** 262 / 262 (100%)  
+**Patterns scanned:** 267  
+**Fully compliant:** 267 / 267 (100%)  
 
 ---
 
@@ -10,9 +10,9 @@
 
 | Check | Passing | Failing |
 |---|---|---|
-| All 6 CAF tags | 262 | 0 |
-| Managed identity | 262 | 0 |
-| Diagnostic settings | 262 | 0 |
+| All 6 CAF tags | 267 | 0 |
+| Managed identity | 267 | 0 |
+| Diagnostic settings | 267 | 0 |
 
 ---
 
@@ -39,6 +39,7 @@
 | `ai-ml/azure-search` | ✅ | ✅ | ✅ | ✅ |
 | `ai-ml/azure-video-indexer` | ✅ | ✅ | ✅ | ✅ |
 | `ai-ml/cognitive-services` | ✅ | ✅ | ✅ | ✅ |
+| `ai-ml/document-intelligence-pipeline` | ✅ | ✅ | ✅ | ✅ |
 | `ai-ml/mlops-v2` | ✅ | ✅ | ✅ | ✅ |
 | `ai-ml/multimodal-vision-language` | ✅ | ✅ | ✅ | ✅ |
 | `ai-ml/openai-apim-gateway` | ✅ | ✅ | ✅ | ✅ |
@@ -141,6 +142,7 @@
 | `devops/service-health-alerts` | ✅ | ✅ | ✅ | ✅ |
 | `devops/site-recovery` | ✅ | ✅ | ✅ | ✅ |
 | `disaster-recovery/aks-cross-region` | ✅ | ✅ | ✅ | ✅ |
+| `disaster-recovery/backup-policy-vms` | ✅ | ✅ | ✅ | ✅ |
 | `disaster-recovery/backup-vault` | ✅ | ✅ | ✅ | ✅ |
 | `disaster-recovery/backup-vms` | ✅ | ✅ | ✅ | ✅ |
 | `disaster-recovery/site-recovery` | ✅ | ✅ | ✅ | ✅ |
@@ -216,6 +218,7 @@
 | `networking/azure-virtual-network-manager` | ✅ | ✅ | ✅ | ✅ |
 | `networking/ddos-protection` | ✅ | ✅ | ✅ | ✅ |
 | `networking/dns-private-resolver` | ✅ | ✅ | ✅ | ✅ |
+| `networking/expressroute-vpn-coexist` | ✅ | ✅ | ✅ | ✅ |
 | `networking/expressroute-vpn-failover` | ✅ | ✅ | ✅ | ✅ |
 | `networking/firewall-premium` | ✅ | ✅ | ✅ | ✅ |
 | `networking/front-door-private-link` | ✅ | ✅ | ✅ | ✅ |
@@ -229,10 +232,12 @@
 | `networking/private-link-service` | ✅ | ✅ | ✅ | ✅ |
 | `networking/secure-hybrid-network` | ✅ | ✅ | ✅ | ✅ |
 | `networking/traffic-manager` | ✅ | ✅ | ✅ | ✅ |
+| `networking/virtual-wan` | ✅ | ✅ | ✅ | ✅ |
 | `networking/virtual-wan-hub-spoke` | ✅ | ✅ | ✅ | ✅ |
 | `networking/vpn-gateway` | ✅ | ✅ | ✅ | ✅ |
 | `reliability/availability-zones` | ✅ | ✅ | ✅ | ✅ |
 | `reliability/deployment-stamps` | ✅ | ✅ | ✅ | ✅ |
+| `reliability/health-endpoint-monitoring` | ✅ | ✅ | ✅ | ✅ |
 | `reliability/mission-critical-baseline` | ✅ | ✅ | ✅ | ✅ |
 | `reliability/mission-critical-web` | ✅ | ✅ | ✅ | ✅ |
 | `reliability/multi-region-active-active` | ✅ | ✅ | ✅ | ✅ |

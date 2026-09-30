@@ -1,0 +1,91 @@
+# Azure Virtual WAN — Hub-Spoke with vWAN
+
+## Summary
+This pattern deploys an Azure Virtual WAN with a Standard-tier hub, VPN Gateway, optional ExpressRoute Gateway, and two spoke virtual networks connected to the hub. It implements the Microsoft Azure Architecture Center hub-spoke-vWAN reference architecture, providing fully managed transit routing between spokes and into on-premises networks.
+
+## Source
+- Architecture Reference: https://learn.microsoft.com/en-us/azure/architecture/networking/hub-spoke-vwan-architecture
+- Implementation Status: Implemented
+
+## Classification
+- Category: networking
+- Solution Slug: `virtual-wan`
+- Tags: virtual-wan, hub-spoke, vpn, expressroute, networking, terraform, caf
+
+## Architecture Overview
+
+Virtual WAN simplifies hub-spoke networking by offloading transit routing to the Microsoft-managed backbone:
+
+- **Virtual WAN (Standard)**: Global network fabric — supports any-to-any transit between branches, spokes, and hubs
+- **Virtual Hub**: Regional hub providing managed routing; replaces manually peered hub VNets
+- **VPN Gateway**: Always-deployed site-to-site gateway attached to the hub
+- **ExpressRoute Gateway**: Optional managed gateway for private circuit peering
+- **Spoke VNets**: Workload networks connected to the hub via `azurerm_virtual_hub_connection`
+- **Log Analytics + Diagnostics**: Hub diagnostic logs routed to Log Analytics for traffic visibility
+
+## Deployed Azure Resources
+
+| Resource | Name Pattern | Notes |
+|---|---|---|
+| Resource Group | `rg-virtual-wan-<env>` | Container for all resources |
+| User Assigned Identity | `id-virtual-wan-<env>` | CAF-compliant managed identity |
+| Virtual WAN | `vwan-virtual-wan-<env>` | Standard tier |
+| Virtual Hub | `vhub-virtual-wan-<env>` | Managed hub with `10.0.0.0/23` prefix |
+| VPN Gateway | `vpngw-virtual-wan-<env>` | Always deployed |
+| ExpressRoute Gateway | `ergw-virtual-wan-<env>` | Optional (`enable_expressroute_gateway = true`) |
+| Spoke VNet 1 | `vnet-spoke1-<env>` | `10.10.0.0/16` default |
+| Spoke VNet 2 | `vnet-spoke2-<env>` | `10.20.0.0/16` default |
+| Hub Connection (spoke1) | `conn-spoke1` | Attaches spoke1 to hub |
+| Hub Connection (spoke2) | `conn-spoke2` | Attaches spoke2 to hub |
+| Log Analytics Workspace | `log-virtual-wan-<env>` | Diagnostic sink |
+| Diagnostic Setting | `diag-virtual-wan-<env>` | allLogs from Virtual Hub |
+
+## Prerequisites
+- Azure subscription with Contributor or Network Contributor permissions
+- Terraform >= 1.5.0
+- Non-overlapping address spaces for hub prefix and both spoke VNets
+- If enabling ExpressRoute Gateway: an active ExpressRoute circuit available for connection
+
+## Variables
+
+| Variable | Default | Description |
+|---|---|---|
+| `location` | `eastus` | Azure region |
+| `hub_address_prefix` | `10.0.0.0/23` | Virtual Hub address prefix (min /23) |
+| `spoke1_address_space` | `10.10.0.0/16` | Spoke 1 address space |
+| `spoke2_address_space` | `10.20.0.0/16` | Spoke 2 address space |
+| `enable_expressroute_gateway` | `false` | Deploy ExpressRoute Gateway |
+| `environment` | `prod` | Environment tag value |
+| `workload` | `virtual-wan` | Workload tag value |
+| `owner` | `network-team@example.com` | Owner tag |
+| `cost_center` | `CC-NET-001` | Cost center tag |
+
+## Deployment
+
+```bash
+cd networking/virtual-wan
+terraform init
+terraform plan -out=tfplan
+terraform apply tfplan
+```
+
+## Cost Considerations
+- **VPN Gateway**: ~$140–280/month depending on scale units and active connections
+- **Virtual Hub**: Hourly charge per hub (~$1.25/hour = ~$900/month) plus data processing
+- **ExpressRoute Gateway** (if enabled): Additional ~$110–550/month depending on scale units
+- Spoke VNet connections to the hub incur per-GB data processing charges
+- Use `enable_expressroute_gateway = false` (default) unless an active ER circuit is available
+
+## Known Gaps
+- VPN site-to-site connections (`azurerm_vpn_site`, `azurerm_vpn_gateway_connection`) not deployed — add after configuring on-premises VPN device
+- ExpressRoute circuit connection (`azurerm_express_route_connection`) not deployed — add after circuit is provisioned
+- Spoke subnets not created — add `azurerm_subnet` blocks inside spoke VNets after spoke workload design is finalized
+- No Azure Firewall in hub — for egress inspection, add `azurerm_firewall` with `azurerm_virtual_hub_routing_intent`
+- No budget alert — add `azurerm_consumption_budget_resource_group` for cost governance
+
+## Next Steps
+- Add VPN sites and connections for on-premises branch connectivity
+- Enable ExpressRoute Gateway and connect an active circuit for private WAN connectivity
+- Add spoke subnets and workload resources
+- Introduce `azurerm_virtual_hub_routing_intent` with Azure Firewall for centralized traffic inspection
+- Add NSGs to spoke workload subnets
