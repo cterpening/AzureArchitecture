@@ -336,6 +336,7 @@ Catalog entries should use one of these statuses:
 | Real-time Analytics with Microsoft Fabric | data | ✅ implemented | `data/fabric-real-time-analytics/` | [Fabric Real-Time Analytics](https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start) |
 | ETL/ELT with Azure Data Factory + Synapse | data | ✅ implemented | `data/etl-data-factory-synapse/` | [ETL/ELT guide](https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl) |
 | Modern Analytics with Azure Databricks | data | ✅ implemented | `data/databricks-modern-analytics/` | [Databricks Modern Analytics](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture) |
+| Mission-Critical Baseline (Web Tier) | reliability | ✅ implemented | `reliability/mission-critical-web/` | [Mission-Critical AKS](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro) |
 
 
 

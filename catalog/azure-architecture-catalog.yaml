@@ -5175,4 +5175,13 @@ entries:
   source: https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture
   description: Databricks lakehouse with medallion architecture (Bronze/Silver/Gold) on ADLS Gen2, Premium SKU for Unity Catalog, and Key Vault secret backend.
   tags: [databricks, lakehouse, medallion, adls, delta-lake, unity-catalog, data, terraform, bicep, caf]
+- id: mission-critical-web
+  pattern: 264
+  name: Mission-Critical Baseline (Web Tier)
+  category: reliability
+  origin: azure-architecture-center
+  path: reliability/mission-critical-web
+  source: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro
+  description: Active-active multi-region web baseline with Front Door Premium, zone-redundant AKS in two regions, and Cosmos DB multi-write replication.
+  tags: [mission-critical, aks, front-door, cosmos-db, active-active, multi-region, reliability, terraform, bicep, caf]
 # Made with Bob
