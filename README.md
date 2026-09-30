@@ -339,6 +339,7 @@ Catalog entries should use one of these statuses:
 | Mission-Critical Baseline (Web Tier) | reliability | ✅ implemented | `reliability/mission-critical-web/` | [Mission-Critical AKS](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro) |
 | Deployment Stamps Pattern | reliability | ✅ implemented | `reliability/deployment-stamps/` | [Deployment Stamps](https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp) |
 | DR for Azure SQL with Auto-Failover Groups | disaster-recovery | ✅ implemented | `disaster-recovery/sql-auto-failover/` | [SQL Failover Groups](https://learn.microsoft.com/en-us/azure/architecture/solutions/sql-failover-group) |
+| Cross-Region AKS Disaster Recovery | disaster-recovery | ✅ implemented | `disaster-recovery/aks-cross-region/` | [AKS Multi-Region](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/aks-multi-region) |
 
 
 
