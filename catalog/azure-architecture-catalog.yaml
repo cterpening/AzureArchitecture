@@ -5166,4 +5166,13 @@ entries:
   source: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl
   description: ETL/ELT pipeline with ADF orchestration, Synapse Spark transformations, and ADLS Gen2 medallion data lake.
   tags: [data-factory, synapse, etl, elt, adls, data-lake, medallion, data, terraform, bicep, caf]
+- id: databricks-modern-analytics
+  pattern: 263
+  name: Modern Analytics with Azure Databricks
+  category: data
+  origin: azure-architecture-center
+  path: data/databricks-modern-analytics
+  source: https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture
+  description: Databricks lakehouse with medallion architecture (Bronze/Silver/Gold) on ADLS Gen2, Premium SKU for Unity Catalog, and Key Vault secret backend.
+  tags: [databricks, lakehouse, medallion, adls, delta-lake, unity-catalog, data, terraform, bicep, caf]
 # Made with Bob

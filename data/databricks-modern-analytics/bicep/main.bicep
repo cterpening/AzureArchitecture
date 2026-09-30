@@ -1,0 +1,123 @@
+@description('Azure region for all resources')
+param location string = resourceGroup().location
+param environment string = 'dev'
+param workload string = 'dbx-analytics'
+param owner string = 'platform-team'
+param costCenter string = 'CC-001'
+param tenantId string = subscription().tenantId
+
+var tags = {
+  Environment: environment
+  Workload: workload
+  ManagedBy: 'Bicep'
+  Owner: owner
+  CostCenter: costCenter
+  DataClassification: 'Confidential'
+}
+var storageName = 'stdbx${environment}'
+var databricksName = 'dbw-${workload}-${environment}'
+var lawName = 'law-${workload}-${environment}'
+var kvName = 'kv-${workload}-${environment}'
+
+resource storage 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+  name: storageName
+  location: location
+  tags: tags
+  kind: 'StorageV2'
+  sku: {
+    name: 'Standard_LRS'
+  }
+  identity: {
+    type: 'SystemAssigned'
+  }
+  properties: {
+    isHnsEnabled: true
+    supportsHttpsTrafficOnly: true
+  }
+}
+
+resource databricks 'Microsoft.Databricks/workspaces@2023-02-01' = {
+  name: databricksName
+  location: location
+  tags: tags
+  sku: {
+    name: 'premium'
+  }
+  properties: {
+    managedResourceGroupId: '${subscription().id}/resourceGroups/mrg-${workload}-${environment}'
+  }
+}
+
+resource law 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
+  name: lawName
+  location: location
+  tags: tags
+  properties: {
+    sku: {
+      name: 'PerGB2018'
+    }
+    retentionInDays: 30
+  }
+}
+
+resource kv 'Microsoft.KeyVault/vaults@2023-07-01' = {
+  name: kvName
+  location: location
+  tags: tags
+  properties: {
+    tenantId: tenantId
+    sku: {
+      family: 'A'
+      name: 'standard'
+    }
+    softDeleteRetentionInDays: 7
+    enableRbacAuthorization: true
+  }
+}
+
+resource diagStorage 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
+  name: 'diag-storage'
+  scope: storage
+  properties: {
+    workspaceId: law.id
+    logs: [
+      {
+        category: 'StorageRead'
+        enabled: true
+      }
+      {
+        category: 'StorageWrite'
+        enabled: true
+      }
+    ]
+    metrics: [
+      {
+        category: 'AllMetrics'
+        enabled: true
+      }
+    ]
+  }
+}
+
+resource diagKv 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
+  name: 'diag-kv'
+  scope: kv
+  properties: {
+    workspaceId: law.id
+    logs: [
+      {
+        category: 'AuditEvent'
+        enabled: true
+      }
+    ]
+    metrics: [
+      {
+        category: 'AllMetrics'
+        enabled: true
+      }
+    ]
+  }
+}
+
+output databricksWorkspaceUrl string = databricks.properties.workspaceUrl
+output storageAccountId string = storage.id
