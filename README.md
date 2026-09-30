@@ -333,6 +333,7 @@ Catalog entries should use one of these statuses:
 | Azure SQL Hyperscale | database | ✅ implemented | `database/sql-hyperscale/` | [SQL Hyperscale](https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hyperscale-frequently-asked-questions-faq) |
 | Azure Cosmos DB for MongoDB | database | ✅ implemented | `database/cosmos-mongodb/` | [Cosmos MongoDB](https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/introduction) |
 | Azure Synapse Link for Cosmos DB | data | ✅ implemented | `data/synapse-link-cosmos/` | [Synapse Link](https://learn.microsoft.com/en-us/azure/cosmos-db/synapse-link) |
+| Real-time Analytics with Microsoft Fabric | data | ✅ implemented | `data/fabric-real-time-analytics/` | [Fabric Real-Time Analytics](https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start) |
 
 
 

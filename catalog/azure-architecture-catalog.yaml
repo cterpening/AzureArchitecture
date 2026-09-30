@@ -5148,4 +5148,13 @@ entries:
   path: data/synapse-link-cosmos
   description: Synapse workspace + Cosmos DB with analytical store enabled for zero-ETL HTAP analytics.
   tags: [synapse, synapse-link, cosmos-db, htap, data, terraform, bicep, caf]
+- id: fabric-real-time-analytics
+  pattern: 261
+  name: Real-time Analytics with Microsoft Fabric
+  category: data
+  origin: azure-architecture-center
+  path: data/fabric-real-time-analytics
+  source: https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start
+  description: Real-time analytics pipeline with Microsoft Fabric capacity, Event Hubs ingestion, and ADLS Gen2 OneLake landing zone.
+  tags: [fabric, microsoft-fabric, real-time, event-hubs, onelake, adls, data, terraform, bicep, caf]
 # Made with Bob
