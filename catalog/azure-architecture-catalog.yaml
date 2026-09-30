@@ -5202,4 +5202,13 @@ entries:
   source: https://learn.microsoft.com/en-us/azure/architecture/solutions/sql-failover-group
   description: Azure SQL Database disaster recovery using auto-failover groups with primary/secondary servers in different regions and automatic failover.
   tags: [sql-database, failover-group, disaster-recovery, geo-replication, multi-region, terraform, bicep, caf]
+- id: aks-cross-region-dr
+  pattern: 267
+  name: Cross-Region AKS Disaster Recovery
+  category: disaster-recovery
+  origin: azure-architecture-center
+  path: disaster-recovery/aks-cross-region
+  source: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/aks-multi-region
+  description: Active-passive cross-region AKS DR with ACR geo-replication and Traffic Manager priority routing for DNS-level failover.
+  tags: [aks, disaster-recovery, cross-region, acr, traffic-manager, geo-replication, terraform, bicep, caf]
 # Made with Bob

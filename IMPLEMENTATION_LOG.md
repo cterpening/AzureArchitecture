@@ -1081,3 +1081,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-30
 - **Status**: implemented
 - **Resources**: Resource Group (primary+secondary), SQL Server primary+secondary (SystemAssigned MSI), SQL Database (GP Gen5 2vCores), Auto-Failover Group (Automatic, 60-min grace), Log Analytics (90-day)
+
+## Pattern #267 - Cross-Region AKS Disaster Recovery
+- **Path**: disaster-recovery/aks-cross-region/
+- **Date**: 2026-09-30
+- **Status**: implemented
+- **Resources**: Resource Group (primary+secondary), ACR Premium (geo-replicated), User-Assigned Identity, AKS primary (zone-redundant, eastus), AKS secondary (zone-redundant, westus2), Traffic Manager (priority routing), Log Analytics (90-day)
