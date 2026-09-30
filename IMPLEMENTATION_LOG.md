@@ -1057,3 +1057,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-30
 - **Status**: implemented
 - **Resources**: Resource Group, ADLS Gen2 Storage (raw + curated FS), Azure Data Factory (SystemAssigned MSI), Synapse Workspace (SystemAssigned MSI), Synapse Spark Pool (MemoryOptimized Small, auto-scale 3-5), Log Analytics
+
+## Pattern #263 - Modern Analytics with Azure Databricks
+- **Path**: data/databricks-modern-analytics/
+- **Date**: 2026-09-30
+- **Status**: implemented
+- **Resources**: Resource Group, ADLS Gen2 Storage (bronze/silver/gold filesystems, SystemAssigned MSI), Databricks Workspace (Premium SKU), Key Vault, Log Analytics
