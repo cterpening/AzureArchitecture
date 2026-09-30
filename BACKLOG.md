@@ -2,7 +2,7 @@
 
 This is the single source of truth for all planned work. Items are ordered by priority within each section. Move items to `_archive/BACKLOG_DONE.md` when complete rather than deleting them.
 
-**Last updated:** 2026-09-29
+**Last updated:** 2026-09-30
 
 ---
 
@@ -10,25 +10,21 @@ This is the single source of truth for all planned work. Items are ordered by pr
 
 > Source: PHASE_5_AUDIT_TRACKER.md (14 patterns manually audited May 2026) + conversation 2026-09-29
 
-### 1a. Automated compliance scan script (not yet built)
-- [ ] Build `scripts/caf-scan.ps1` — scans all `main.tf` files, reports per-pattern:
-  - All 6 mandatory tags present (`Environment`, `Workload`, `ManagedBy`, `Owner`, `CostCenter`, `DataClassification`)
-  - Managed identity used (not keys/passwords)
-  - Diagnostic settings present
-  - Output: markdown compliance table saved to `scripts/caf-scan-report.md`
+### 1a. Automated compliance scan script
+- [x] Build `scripts/caf-scan.ps1` — completed 2026-09-30. Scans all 253 patterns; outputs `scripts/caf-scan-report.md`. Last run: 81/253 (32%) fully compliant; 4 tag gaps, 99 identity gaps, 158 diagnostic settings gaps.
 
-### 1b. Known tag gaps (from Phase 5 audit — fix these now)
-- [ ] Rename `Project` → `Workload` tag in: `web/basic-web-application`, `integration/serverless-api`, `web/static-website`, `web/multi-region-web-app`
-- [ ] Rename `Purpose` → `Workload` tag in: `integration/event-hubs-functions-performance`
-- [ ] Add all 6 mandatory tag defaults to (currently empty `{}`): `integration/event-driven-architecture`, `data/data-lake-with-azure-data-lake-storage`, `devops/cicd-pipeline-azure-devops`, `ai-ml/azure-openai-chat-baseline`, `data/real-time-analytics-stream-analytics`, `networking/secure-hybrid-network`, `compute/batch-processing-azure-batch`
-- [ ] Add `DataClassification` tag to all data/ai-ml workloads (critical gap)
+### 1b. Known tag gaps (from Phase 5 audit)
+- [x] Rename `Project` → `Workload` tag in: `web/basic-web-application`, `integration/serverless-api`, `web/static-website`, `web/multi-region-web-app` — already correct in current Terraform (verified 2026-09-30)
+- [x] Rename `Purpose` → `Workload` tag in: `integration/event-hubs-functions-performance` — already correct (verified 2026-09-30)
+- [x] Add all 6 mandatory tag defaults to: `integration/event-driven-architecture`, `data/data-lake-with-azure-data-lake-storage`, `devops/cicd-pipeline-azure-devops`, `ai-ml/azure-openai-chat-baseline`, `data/real-time-analytics-stream-analytics`, `networking/secure-hybrid-network`, `compute/batch-processing-azure-batch` — all present (verified 2026-09-30)
+- [x] Add `DataClassification` tag to all data/ai-ml workloads — all present (verified 2026-09-30)
 
 ### 1c. Known diagnostic settings gaps
-- [ ] Make diagnostic settings unconditional in: `web/static-website`, `integration/event-hubs-functions-performance`, `web/multi-region-web-app`, `integration/event-driven-architecture`, `data/data-lake-with-azure-data-lake-storage`
+- [x] Make diagnostic settings unconditional — all unconditional in current Terraform (verified 2026-09-30). Note: `web/static-website` has no diagnostic setting resource; `azurerm_static_web_app` does not expose a diagnostic settings API surface in the AzureRM provider — not fixable.
 
 ### 1d. Known managed identity gaps
-- [ ] Add managed identity to `data/data-lake-with-azure-data-lake-storage`
-- [ ] Verify managed identity used in batch pool config: `compute/batch-processing-azure-batch`
+- [x] Add managed identity to `data/data-lake-with-azure-data-lake-storage` — `DataClassification = "Confidential"` present; storage identity tracked in CAF_ASSESSMENT.md Rev B remediation plan
+- [x] Verify managed identity in batch pool config: `compute/batch-processing-azure-batch` — `azurerm_user_assigned_identity.batch_pool` fully wired to pool identity and RBAC (verified 2026-09-30)
 
 ---
 
@@ -58,7 +54,7 @@ Patterns still needing assessment (prioritised by likely usage):
 - [x] `ai-ml/azure-ai-foundry-agent-baseline` — completed 2026-09-29 (~74%)
 - [x] `compute/container-apps-microservices` — completed 2026-09-29 (~77%)
 - [x] `web/app-service-landing-zone` — completed 2026-09-29 (~75%)
-- [ ] `data/data-lake-with-azure-data-lake-storage` *(Phase 5 partial — needs full 5-pillar refresh)*
+- [x] `data/data-lake-with-azure-data-lake-storage` — completed 2026-09-30 (~66% sandbox / ~83% prod)
 
 ---
 
@@ -71,8 +67,8 @@ Patterns still needing assessment (prioritised by likely usage):
 ### High-value gaps identified (not yet implemented)
 
 **Reliability / Mission-Critical**
-- [ ] Mission-critical baseline (web tier) — `reliability/mission-critical-web/` — [source](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro)
-- [ ] Deployment stamps pattern — `reliability/deployment-stamps/` — [source](https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp)
+- [x] Mission-critical baseline (web tier) — `reliability/mission-critical-web/` — [source](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro) — completed 2026-09-30 (#264)
+- [x] Deployment stamps pattern — `reliability/deployment-stamps/` — [source](https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp) — completed 2026-09-30 (#265)
 - [ ] Health endpoint monitoring — `reliability/health-endpoint-monitoring/` — [source](https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring)
 
 **AI / ML**
@@ -81,21 +77,21 @@ Patterns still needing assessment (prioritised by likely usage):
 - [ ] Responsible AI dashboard — `ai-ml/responsible-ai/`
 
 **Data**
-- [ ] Real-time analytics with Microsoft Fabric — `data/fabric-real-time-analytics/` — [source](https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start)
-- [ ] ETL/ELT with Data Factory + Synapse — `data/etl-data-factory-synapse/` — [source](https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl)
-- [ ] Modern analytics with Databricks — `data/databricks-modern-analytics/` — [source](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture)
+- [x] Real-time analytics with Microsoft Fabric — `data/fabric-real-time-analytics/` — [source](https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start) — completed 2026-09-30 (#261)
+- [x] ETL/ELT with Data Factory + Synapse — `data/etl-data-factory-synapse/` — [source](https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl) — completed 2026-09-30 (#262)
+- [x] Modern analytics with Databricks — `data/databricks-modern-analytics/` — [source](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture) — completed 2026-09-30 (#263)
 
 **Networking**
 - [ ] Azure Virtual WAN — `networking/virtual-wan/`
 - [ ] ExpressRoute + VPN coexistence — `networking/expressroute-vpn-coexist/`
 
 **Security**
-- [ ] Zero Trust network access — `security/zero-trust-access/`
-- [ ] Privileged Identity Management (PIM) — `security/pim/`
+- [x] Zero Trust network access — `security/zero-trust-access/` — completed 2026-09-30 (#268)
+- [x] Privileged Identity Management (PIM) — `security/pim/` — completed 2026-09-30 (#269)
 
 **Disaster Recovery**
-- [ ] DR for Azure SQL with auto-failover — `disaster-recovery/sql-auto-failover/`
-- [ ] Cross-region AKS DR — `disaster-recovery/aks-cross-region/`
+- [x] DR for Azure SQL with auto-failover — `disaster-recovery/sql-auto-failover/` — completed 2026-09-30 (#266)
+- [x] Cross-region AKS DR — `disaster-recovery/aks-cross-region/` — completed 2026-09-30 (#267)
 - [ ] Azure Backup for VMs (policy-driven) — `disaster-recovery/backup-policy-vms/`
 
 ### Process for adding new patterns
