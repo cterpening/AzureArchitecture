@@ -1051,3 +1051,9 @@ Patterns 22–46 in progress (25 new patterns requested). Maintenance backlog be
 - **Date**: 2026-09-30
 - **Status**: implemented
 - **Resources**: Resource Group, Event Hubs Namespace (SystemAssigned MSI), Event Hub, ADLS Gen2 Storage (HNS), Log Analytics, Microsoft Fabric Capacity (F2, via ARM template)
+
+## Pattern #262 - ETL/ELT with Azure Data Factory + Synapse Analytics
+- **Path**: data/etl-data-factory-synapse/
+- **Date**: 2026-09-30
+- **Status**: implemented
+- **Resources**: Resource Group, ADLS Gen2 Storage (raw + curated FS), Azure Data Factory (SystemAssigned MSI), Synapse Workspace (SystemAssigned MSI), Synapse Spark Pool (MemoryOptimized Small, auto-scale 3-5), Log Analytics
