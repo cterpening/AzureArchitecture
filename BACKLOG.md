@@ -110,10 +110,7 @@ Patterns still needing assessment (prioritised by likely usage):
 
 > Mechanism to detect new/updated Architecture Center articles.
 
-- [ ] Build `scripts/check-catalog-coverage.ps1`:
-  - Reads all `source:` URLs from `catalog/azure-architecture-catalog.yaml`
-  - Checks each URL still returns HTTP 200 (no 404s / retired articles)
-  - Outputs: broken links report + count of catalog entries vs known article count
+- [x] Build `scripts/check-catalog-coverage.ps1` — completed 2026-10-01. Reads all `source:` URLs, checks HTTP 200, outputs `scripts/catalog-coverage-report.md`. Run quarterly or after catalog changes.
 - [ ] Set up GitHub Actions scheduled workflow (weekly):
   - Poll Architecture Center RSS feed for new articles
   - Compare against catalog source URLs
@@ -137,11 +134,13 @@ Patterns still needing assessment (prioritised by likely usage):
 
 ## 6. Repo Health / Infrastructure
 
-- [ ] Move `PHASE_5_AUDIT_TRACKER.md` to `_archive/` once 1b/1c/1d above are complete
-- [ ] Add `.github/ISSUE_TEMPLATE/new-pattern.md` — standard template for proposing a new pattern
-- [ ] Add `.github/ISSUE_TEMPLATE/model-update.md` — standard template for flagging a model retirement
-- [ ] Add `CONTRIBUTING.md` — how to add a pattern, CAF requirements, commit conventions
-- [ ] Consider adding a CI GitHub Actions workflow that runs `terraform validate` on PR for changed patterns
+- [x] Move `PHASE_5_AUDIT_TRACKER.md` to `_archive/` — completed 2026-10-01
+- [x] Move `PHASE_5_FASTTRACK_VERIFICATION.md` to `_archive/` — completed 2026-10-01
+- [x] Add `.github/ISSUE_TEMPLATE/new-pattern.md` — completed 2026-10-01
+- [x] Add `.github/ISSUE_TEMPLATE/model-update.md` — completed 2026-10-01
+- [x] Add `CONTRIBUTING.md` — completed 2026-10-01 (pattern conventions, CAF requirements, commit style, PR checklist)
+- [x] Add CI GitHub Actions workflow `.github/workflows/caf-compliance.yml` — completed 2026-10-01 (CAF scan + terraform validate on PR)
+- [x] Build `scripts/check-catalog-coverage.ps1` — completed 2026-10-01 (HTTP 200 check for all catalog source URLs)
 
 ---
 

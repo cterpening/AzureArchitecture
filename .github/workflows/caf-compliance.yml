@@ -1,0 +1,127 @@
+name: CAF Compliance Check
+
+on:
+  pull_request:
+    paths:
+      - "**/*.tf"
+      - "catalog/azure-architecture-catalog.yaml"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  caf-scan:
+    name: CAF compliance scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~> 1.7"
+
+      - name: Run CAF scan
+        id: scan
+        shell: pwsh
+        run: |
+          ./scripts/caf-scan.ps1 -RootPath "${{ github.workspace }}" `
+            -OutputPath "${{ github.workspace }}/scripts/caf-scan-report.md"
+
+          $report = Get-Content "./scripts/caf-scan-report.md" -Raw
+          $passLine = ($report -split "`n" | Where-Object { $_ -match "Fully compliant:" }) | Select-Object -First 1
+          Write-Host $passLine
+
+          if ($report -match "Fully compliant:\s*(\d+)\s*/\s*(\d+)") {
+            $pass  = [int]$Matches[1]
+            $total = [int]$Matches[2]
+            if ($pass -lt $total) {
+              Write-Error "CAF scan failed: $pass / $total patterns compliant. See caf-scan-report.md for details."
+              exit 1
+            }
+          }
+
+      - name: Upload scan report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: caf-scan-report
+          path: scripts/caf-scan-report.md
+
+      - name: Comment scan results on PR
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = fs.readFileSync('scripts/caf-scan-report.md', 'utf8');
+            const summary = report.split('\n').slice(0, 20).join('\n');
+            const body = `## CAF Compliance Scan\n\n<details><summary>Full report</summary>\n\n\`\`\`\n${summary}\n\`\`\`\n\n</details>`;
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body
+            });
+
+  terraform-validate:
+    name: terraform validate (changed patterns)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~> 1.7"
+
+      - name: Find changed pattern directories
+        id: changed
+        shell: pwsh
+        run: |
+          $base = "${{ github.event.pull_request.base.sha }}"
+          $head = "${{ github.event.pull_request.head.sha }}"
+          $changedFiles = git diff --name-only $base $head
+          $patterns = $changedFiles |
+            Where-Object { $_ -match "^[^/]+/[^/]+/.*\.tf$" } |
+            ForEach-Object { ($_ -split "/")[0..1] -join "/" } |
+            Where-Object { Test-Path "$_/main.tf" } |
+            Sort-Object -Unique
+          Write-Host "Changed patterns: $($patterns -join ', ')"
+          $patternsJson = ($patterns | ConvertTo-Json -Compress) -replace '"', '\"'
+          "patterns=$patternsJson" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+      - name: terraform validate (each changed pattern)
+        shell: pwsh
+        run: |
+          $patterns = '${{ steps.changed.outputs.patterns }}' | ConvertFrom-Json
+          if (-not $patterns) {
+            Write-Host "No changed patterns to validate."
+            exit 0
+          }
+          $failed = @()
+          foreach ($pattern in $patterns) {
+            Write-Host "Validating $pattern..."
+            Push-Location $pattern
+            terraform init -backend=false -input=false | Out-Null
+            $result = terraform validate -json | ConvertFrom-Json
+            Pop-Location
+            if (-not $result.valid) {
+              Write-Host "  FAILED: $pattern"
+              $result.diagnostics | ForEach-Object { Write-Host "    $_" }
+              $failed += $pattern
+            } else {
+              Write-Host "  OK: $pattern"
+            }
+          }
+          if ($failed.Count -gt 0) {
+            Write-Error "terraform validate failed for: $($failed -join ', ')"
+            exit 1
+          }
