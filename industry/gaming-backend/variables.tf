@@ -288,3 +288,9 @@ variable "key_vault_sku" {
     error_message = "key_vault_sku must be 'standard' or 'premium'."
   }
 }
+
+variable "enable_monitoring" {
+  description = "Enable Log Analytics workspace, diagnostic settings, and monitoring resources (CAF optional)."
+  type        = bool
+  default     = true
+}

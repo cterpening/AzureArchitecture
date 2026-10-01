@@ -59,7 +59,7 @@ resource "azurerm_storage_container" "telemetry_archive" {
 resource "azurerm_monitor_diagnostic_setting" "storage_blob" {
   name                       = "diag-storage-blob"
   target_resource_id         = "${azurerm_storage_account.assets.id}/blobServices/default"
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
 
   enabled_log {
     category = "StorageRead"

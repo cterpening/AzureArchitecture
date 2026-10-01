@@ -1,4 +1,5 @@
 resource "azurerm_log_analytics_workspace" "main" {
+  count = var.enable_monitoring ? 1 : 0
   name                = local.log_analytics_name
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
@@ -8,10 +9,11 @@ resource "azurerm_log_analytics_workspace" "main" {
 }
 
 resource "azurerm_application_insights" "main" {
+  count = var.enable_monitoring ? 1 : 0
   name                = local.app_insights_name
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
-  workspace_id        = azurerm_log_analytics_workspace.main.id
+  workspace_id        = azurerm_log_analytics_workspace.main[0].id
   application_type    = "web"
   tags                = local.tags
 }
@@ -21,9 +23,10 @@ resource "azurerm_application_insights" "main" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_monitor_diagnostic_setting" "aks" {
+  count = var.enable_monitoring ? 1 : 0
   name                       = "diag-aks"
   target_resource_id         = azurerm_kubernetes_cluster.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
     category = "kube-apiserver"
@@ -56,9 +59,10 @@ resource "azurerm_monitor_diagnostic_setting" "aks" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_monitor_diagnostic_setting" "cosmos" {
+  count = var.enable_monitoring ? 1 : 0
   name                       = "diag-cosmos"
   target_resource_id         = azurerm_cosmosdb_account.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
     category = "DataPlaneRequests"
@@ -83,9 +87,10 @@ resource "azurerm_monitor_diagnostic_setting" "cosmos" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_monitor_diagnostic_setting" "redis" {
+  count = var.enable_monitoring ? 1 : 0
   name                       = "diag-redis"
   target_resource_id         = azurerm_redis_cache.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   metric {
     category = "AllMetrics"
@@ -98,6 +103,7 @@ resource "azurerm_monitor_diagnostic_setting" "redis" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_monitor_action_group" "ops" {
+  count = var.enable_monitoring ? 1 : 0
   name                = "ag-ops-${local.name_prefix}"
   resource_group_name = azurerm_resource_group.main.name
   short_name          = "ops"
@@ -105,6 +111,7 @@ resource "azurerm_monitor_action_group" "ops" {
 }
 
 resource "azurerm_monitor_metric_alert" "cosmos_request_units" {
+  count = var.enable_monitoring ? 1 : 0
   name                = "alert-cosmos-ru-high-${local.name_prefix}"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = [azurerm_cosmosdb_account.main.id]
@@ -129,6 +136,7 @@ resource "azurerm_monitor_metric_alert" "cosmos_request_units" {
 }
 
 resource "azurerm_monitor_metric_alert" "redis_memory" {
+  count = var.enable_monitoring ? 1 : 0
   name                = "alert-redis-memory-${local.name_prefix}"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = [azurerm_redis_cache.main.id]

@@ -87,7 +87,7 @@ resource "azurerm_eventhub_namespace_authorization_rule" "analytics_listen" {
 resource "azurerm_monitor_diagnostic_setting" "eventhub_ns" {
   name                       = "diag-evhns"
   target_resource_id         = azurerm_eventhub_namespace.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
 
   enabled_log {
     category = "ArchiveLogs"
