@@ -6,14 +6,14 @@ data "azurerm_client_config" "current" {}
 
 resource "azurerm_resource_group" "rg" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
 resource "azurerm_spring_cloud_service" "spring" {
   name                = "asa-${local.prefix}"
   resource_group_name = azurerm_resource_group.rg.name
-  location            = var.location
+  location            = local.location
   sku_name            = "S0"
 
   log_stream_public_endpoint_enabled = false
@@ -53,7 +53,7 @@ resource "azurerm_spring_cloud_active_deployment" "api_active" {
 
 resource "azurerm_key_vault" "kv" {
   name                       = "kv-${local.prefix}"
-  location                   = var.location
+  location                   = local.location
   resource_group_name        = azurerm_resource_group.rg.name
   tenant_id                  = data.azurerm_client_config.current.tenant_id
   sku_name                   = "standard"
