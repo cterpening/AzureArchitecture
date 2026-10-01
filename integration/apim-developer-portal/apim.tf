@@ -1,4 +1,4 @@
-# ---------------------------------------------------------------------------
+﻿# ---------------------------------------------------------------------------
 # Azure API Management Instance
 # ---------------------------------------------------------------------------
 
@@ -23,7 +23,7 @@ resource "azurerm_api_management" "main" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_monitor_diagnostic_setting" "apim" {
-  name                       = "diag-apim-${var.project_name}-${var.environment}"
+  name                       = "diag-apim-${var.project_name}-${local.environment}"
   target_resource_id         = azurerm_api_management.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
 
