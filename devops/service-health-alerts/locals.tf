@@ -1,4 +1,6 @@
-locals {
+﻿locals {
+  log_retention_days = var.log_retention_days
+  location           = var.location
   resource_group_name = "rg-${var.workload}-${var.environment}"
   action_group_name   = "ag-svchealth-${var.environment}"
 
