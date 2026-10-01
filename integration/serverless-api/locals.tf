@@ -1,3 +1,8 @@
+﻿locals {
+  environment        = var.environment
+  location           = var.location
+  log_retention_days = var.log_retention_days
+}
 # Data source for current Azure client configuration
 data "azurerm_client_config" "current" {}
 
