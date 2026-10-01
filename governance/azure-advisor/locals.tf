@@ -1,15 +1,17 @@
-locals {
-  resource_group_name = "rg-${var.workload}-${var.environment}"
-  action_group_name   = "ag-${var.workload}-${var.environment}"
-  advisor_alert_name  = "alert-advisor-${var.workload}-${var.environment}"
-  log_workspace_name  = "log-${var.workload}-${var.environment}"
+﻿locals {
+  # ---------------------------------------------------------------------------
+  # CAF resource naming — change names here only, not in resource files
+  # ---------------------------------------------------------------------------
+  resource_group_name = "rg-azure-advisor-${var.environment}"
+  log_analytics_name  = "log-azure-advisor-${var.environment}"
+  identity_name       = "id-azure-advisor-${var.environment}"
 
   tags = {
     Environment        = var.environment
-    Workload           = var.workload
-    ManagedBy          = "terraform"
+    Workload           = "azure-advisor"
+    ManagedBy          = "Terraform"
     Owner              = var.owner
     CostCenter         = var.cost_center
-    DataClassification = "internal"
+    DataClassification = "Internal"
   }
 }
