@@ -1,4 +1,4 @@
-# ---------------------------------------------------------------------------
+﻿# ---------------------------------------------------------------------------
 # AVD Host Pool
 # ---------------------------------------------------------------------------
 
@@ -104,7 +104,7 @@ resource "azurerm_windows_virtual_machine" "session_hosts" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_monitor_diagnostic_setting" "host_pool" {
-  name                       = "diag-hostpool-${var.project_name}-${var.environment}"
+  name                       = "diag-hostpool-${var.project_name}-${local.environment}"
   target_resource_id         = azurerm_virtual_desktop_host_pool.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
 
@@ -126,7 +126,7 @@ resource "azurerm_monitor_diagnostic_setting" "host_pool" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "workspace" {
-  name                       = "diag-avdws-${var.project_name}-${var.environment}"
+  name                       = "diag-avdws-${var.project_name}-${local.environment}"
   target_resource_id         = azurerm_virtual_desktop_workspace.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
 
