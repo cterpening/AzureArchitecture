@@ -1,4 +1,6 @@
 resource "azurerm_log_analytics_workspace" "main" {
+  count = var.enable_monitoring ? 1 : 0
+
   name                = local.log_analytics_name
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
@@ -8,19 +10,23 @@ resource "azurerm_log_analytics_workspace" "main" {
 }
 
 resource "azurerm_application_insights" "main" {
+  count = var.enable_monitoring ? 1 : 0
+
   name                = local.application_insights_name
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
-  workspace_id        = azurerm_log_analytics_workspace.main.id
+  workspace_id        = azurerm_log_analytics_workspace.main[0].id
   application_type    = "web"
   tags                = local.common_tags
 }
 
 # Diagnostic Settings - Storage Account
 resource "azurerm_monitor_diagnostic_setting" "storage" {
+  count = var.enable_monitoring ? 1 : 0
+
   name                       = "diag-storage-${var.project_name}-${var.environment}"
   target_resource_id         = "${azurerm_storage_account.main.id}/blobServices/default"
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
     category = "StorageRead"
@@ -40,12 +46,13 @@ resource "azurerm_monitor_diagnostic_setting" "storage" {
   }
 }
 
-# Diagnostic Settings - Key Vault
+# Diagnostic Settings - Key Vault (only when KV is enabled)
 resource "azurerm_monitor_diagnostic_setting" "key_vault" {
-  count                      = var.enable_key_vault ? 1 : 0
+  count = var.enable_monitoring && var.enable_key_vault ? 1 : 0
+
   name                       = "diag-kv-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_key_vault.main[0].id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
     category = "AuditEvent"
@@ -58,6 +65,8 @@ resource "azurerm_monitor_diagnostic_setting" "key_vault" {
 }
 
 resource "azurerm_user_assigned_identity" "main" {
+  count = var.enable_monitoring ? 1 : 0
+
   name                = "id-data-lake"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
