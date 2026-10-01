@@ -1,4 +1,4 @@
-# ---------------------------------------------------------------------------
+﻿# ---------------------------------------------------------------------------
 # VNet for Container Apps Environment (VNet injection)
 # ---------------------------------------------------------------------------
 
@@ -36,7 +36,7 @@ resource "azurerm_log_analytics_workspace" "main" {
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "PerGB2018"
-  retention_in_days   = var.log_retention_days
+  retention_in_days   = local.log_retention_days
   tags                = local.common_tags
 }
 
@@ -68,7 +68,7 @@ resource "azurerm_container_app_environment" "main" {
 
 resource "azurerm_container_app" "apps" {
   for_each                     = var.container_apps
-  name                         = "ca-${each.key}-${var.project_name}-${var.environment}"
+  name                         = "ca-${each.key}-${var.project_name}-${local.environment}"
   resource_group_name          = azurerm_resource_group.main.name
   container_app_environment_id = azurerm_container_app_environment.main.id
   revision_mode                = "Single"
