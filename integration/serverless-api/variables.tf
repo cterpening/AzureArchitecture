@@ -128,3 +128,9 @@ variable "budget_alert_email" {
   type        = string
   default     = "platform-team@example.com"
 }
+
+variable "enable_monitoring" {
+  description = "Enable Log Analytics workspace, diagnostic settings, and monitoring resources (CAF optional)."
+  type        = bool
+  default     = true
+}
