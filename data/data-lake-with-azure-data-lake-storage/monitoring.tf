@@ -1,11 +1,11 @@
-resource "azurerm_log_analytics_workspace" "main" {
+﻿resource "azurerm_log_analytics_workspace" "main" {
   count = var.enable_monitoring ? 1 : 0
 
   name                = local.log_analytics_name
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   sku                 = "PerGB2018"
-  retention_in_days   = var.log_retention_days
+  retention_in_days   = local.log_retention_days
   tags                = local.common_tags
 }
 
@@ -24,7 +24,7 @@ resource "azurerm_application_insights" "main" {
 resource "azurerm_monitor_diagnostic_setting" "storage" {
   count = var.enable_monitoring ? 1 : 0
 
-  name                       = "diag-storage-${var.project_name}-${var.environment}"
+  name                       = "diag-storage-${var.project_name}-${local.environment}"
   target_resource_id         = "${azurerm_storage_account.main.id}/blobServices/default"
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
@@ -50,7 +50,7 @@ resource "azurerm_monitor_diagnostic_setting" "storage" {
 resource "azurerm_monitor_diagnostic_setting" "key_vault" {
   count = var.enable_monitoring && var.enable_key_vault ? 1 : 0
 
-  name                       = "diag-kv-${var.project_name}-${var.environment}"
+  name                       = "diag-kv-${var.project_name}-${local.environment}"
   target_resource_id         = azurerm_key_vault.main[0].id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 

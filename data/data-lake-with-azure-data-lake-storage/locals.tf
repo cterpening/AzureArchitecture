@@ -1,4 +1,6 @@
-locals {
+﻿locals {
+  log_retention_days = var.log_retention_days
+  location           = var.location
   normalized_project_name = lower(replace(var.project_name, "-", ""))
   resource_suffix         = random_string.resource_suffix.result
 
