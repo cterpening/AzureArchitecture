@@ -1,4 +1,4 @@
-# ---------------------------------------------------------------------------
+﻿# ---------------------------------------------------------------------------
 # HANA Availability Set
 # ---------------------------------------------------------------------------
 
@@ -71,7 +71,7 @@ resource "azurerm_lb_rule" "hana" {
 resource "azurerm_network_interface" "hana" {
   count = var.enable_ha ? 2 : 1
 
-  name                = "nic-hana-${local.sap_sid_lower}-${count.index}-${var.environment}"
+  name                = "nic-hana-${local.sap_sid_lower}-${count.index}-${local.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   tags                = local.common_tags
@@ -98,7 +98,7 @@ resource "azurerm_network_interface_backend_address_pool_association" "hana" {
 resource "azurerm_linux_virtual_machine" "hana" {
   count = var.enable_ha ? 2 : 1
 
-  name                         = "vm-hana-${local.sap_sid_lower}-${count.index}-${var.environment}"
+  name                         = "vm-hana-${local.sap_sid_lower}-${count.index}-${local.environment}"
   location                     = azurerm_resource_group.main.location
   resource_group_name          = azurerm_resource_group.main.name
   size                         = var.hana_vm_size
@@ -115,7 +115,7 @@ resource "azurerm_linux_virtual_machine" "hana" {
   }
 
   os_disk {
-    name                 = "osdisk-hana-${local.sap_sid_lower}-${count.index}-${var.environment}"
+    name                 = "osdisk-hana-${local.sap_sid_lower}-${count.index}-${local.environment}"
     caching              = "ReadWrite"
     storage_account_type = "Premium_LRS"
     disk_size_gb         = var.hana_os_disk_size_gb
@@ -140,7 +140,7 @@ resource "azurerm_linux_virtual_machine" "hana" {
 resource "azurerm_managed_disk" "hana_data" {
   count = var.enable_ha ? 2 : 1
 
-  name                 = "disk-hana-data-${local.sap_sid_lower}-${count.index}-${var.environment}"
+  name                 = "disk-hana-data-${local.sap_sid_lower}-${count.index}-${local.environment}"
   location             = azurerm_resource_group.main.location
   resource_group_name  = azurerm_resource_group.main.name
   storage_account_type = "Premium_LRS"
@@ -161,7 +161,7 @@ resource "azurerm_virtual_machine_data_disk_attachment" "hana_data" {
 resource "azurerm_managed_disk" "hana_log" {
   count = var.enable_ha ? 2 : 1
 
-  name                 = "disk-hana-log-${local.sap_sid_lower}-${count.index}-${var.environment}"
+  name                 = "disk-hana-log-${local.sap_sid_lower}-${count.index}-${local.environment}"
   location             = azurerm_resource_group.main.location
   resource_group_name  = azurerm_resource_group.main.name
   storage_account_type = "Premium_LRS"
@@ -182,7 +182,7 @@ resource "azurerm_virtual_machine_data_disk_attachment" "hana_log" {
 resource "azurerm_managed_disk" "hana_shared" {
   count = var.enable_ha ? 2 : 1
 
-  name                 = "disk-hana-shared-${local.sap_sid_lower}-${count.index}-${var.environment}"
+  name                 = "disk-hana-shared-${local.sap_sid_lower}-${count.index}-${local.environment}"
   location             = azurerm_resource_group.main.location
   resource_group_name  = azurerm_resource_group.main.name
   storage_account_type = "Premium_LRS"
@@ -203,7 +203,7 @@ resource "azurerm_virtual_machine_data_disk_attachment" "hana_shared" {
 resource "azurerm_managed_disk" "hana_backup" {
   count = var.enable_ha ? 2 : 1
 
-  name                 = "disk-hana-backup-${local.sap_sid_lower}-${count.index}-${var.environment}"
+  name                 = "disk-hana-backup-${local.sap_sid_lower}-${count.index}-${local.environment}"
   location             = azurerm_resource_group.main.location
   resource_group_name  = azurerm_resource_group.main.name
   storage_account_type = "Standard_LRS"
