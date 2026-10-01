@@ -1,10 +1,12 @@
-resource "random_string" "suffix" {
+﻿resource "random_string" "suffix" {
   length  = 6
   special = false
   upper   = false
 }
 
 locals {
+  log_retention_days = var.log_retention_days
+  location           = var.location
   resource_suffix = random_string.suffix.result
 
   resource_group_name  = "rg-${var.project_name}-${var.environment}-${local.resource_suffix}"
