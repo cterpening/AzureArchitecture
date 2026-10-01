@@ -177,3 +177,9 @@ variable "functions_sku" {
     error_message = "functions_sku must be Y1 (consumption) or EP1/EP2/EP3 (elastic premium)."
   }
 }
+
+variable "enable_monitoring" {
+  description = "Enable Log Analytics workspace, diagnostic settings, and monitoring resources (CAF optional)."
+  type        = bool
+  default     = true
+}

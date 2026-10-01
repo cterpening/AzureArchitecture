@@ -116,7 +116,7 @@ resource "azurerm_stream_analytics_output_cosmosdb" "device_state" {
 resource "azurerm_monitor_diagnostic_setting" "stream_analytics" {
   name                       = "diag-asa-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_stream_analytics_job.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
 
   enabled_log { category = "Execution" }
   enabled_log { category = "Authoring" }

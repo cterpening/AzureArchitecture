@@ -73,7 +73,7 @@ resource "azurerm_eventhub_authorization_rule" "streamanalytics_listen" {
 resource "azurerm_monitor_diagnostic_setting" "eventhub_namespace" {
   name                       = "diag-evhns-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_eventhub_namespace.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
 
   enabled_log { category = "ArchiveLogs" }
   enabled_log { category = "OperationalLogs" }

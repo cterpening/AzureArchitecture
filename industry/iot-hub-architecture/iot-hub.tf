@@ -74,7 +74,7 @@ resource "azurerm_iothub" "main" {
 resource "azurerm_monitor_diagnostic_setting" "iothub" {
   name                       = "diag-iothub-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_iothub.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
 
   enabled_log { category = "Connections" }
   enabled_log { category = "DeviceTelemetry" }
