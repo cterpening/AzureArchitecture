@@ -1,4 +1,4 @@
-# Regional App Service Plans
+﻿# Regional App Service Plans
 resource "azurerm_service_plan" "regional" {
   for_each            = local.regions
   name                = "${var.resource_prefix}-${each.key}-asp-${random_string.suffix.result}"
@@ -32,7 +32,7 @@ resource "azurerm_linux_web_app" "regional" {
     "APPINSIGHTS_INSTRUMENTATIONKEY"             = azurerm_application_insights.regional[each.key].instrumentation_key
     "APPLICATIONINSIGHTS_CONNECTION_STRING"      = azurerm_application_insights.regional[each.key].connection_string
     "ApplicationInsightsAgent_EXTENSION_VERSION" = "~3"
-    "ASPNETCORE_ENVIRONMENT"                     = var.environment
+    "ASPNETCORE_ENVIRONMENT"                     = local.environment
     "REGION_ROLE"                                = each.key
     "KEY_VAULT_URI"                              = azurerm_key_vault.regional[each.key].vault_uri
   }
