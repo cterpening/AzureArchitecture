@@ -1,8 +1,8 @@
-resource "azurerm_kubernetes_cluster" "main" {
+﻿resource "azurerm_kubernetes_cluster" "main" {
   name                    = local.aks_cluster_name
   location                = azurerm_resource_group.main.location
   resource_group_name     = azurerm_resource_group.main.name
-  dns_prefix              = "${var.project_name}-${var.environment}"
+  dns_prefix              = "${var.project_name}-${local.environment}"
   kubernetes_version      = var.kubernetes_version
   private_cluster_enabled = true
   tags                    = local.common_tags
