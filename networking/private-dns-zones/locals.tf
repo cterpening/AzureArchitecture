@@ -1,4 +1,6 @@
-locals {
+﻿locals {
+  log_retention_days = var.log_retention_days
+  location           = var.location
   resource_group_name = "rg-${var.workload}-${var.environment}"
   hub_vnet_name       = "vnet-hub-${var.workload}-${var.environment}"
   spoke_vnet_name     = "vnet-spoke-${var.workload}-${var.environment}"
