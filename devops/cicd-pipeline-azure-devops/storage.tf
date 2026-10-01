@@ -1,10 +1,10 @@
-# Storage Account for pipeline artifacts and logs
+﻿# Storage Account for pipeline artifacts and logs
 resource "azurerm_storage_account" "main" {
   name                     = local.storage_account_name
   location                 = azurerm_resource_group.main.location
   resource_group_name      = azurerm_resource_group.main.name
   account_tier             = "Standard"
-  account_replication_type = var.environment == "prod" ? "GRS" : "LRS"
+  account_replication_type = local.environment == "prod" ? "GRS" : "LRS"
   account_kind             = "StorageV2"
   min_tls_version          = "TLS1_2"
 

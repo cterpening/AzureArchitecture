@@ -1,4 +1,4 @@
-# SQL Server
+﻿# SQL Server
 resource "azurerm_mssql_server" "main" {
   name                         = local.sql_server_name
   location                     = azurerm_resource_group.main.location
@@ -23,16 +23,16 @@ resource "azurerm_mssql_database" "main" {
   collation      = "SQL_Latin1_General_CP1_CI_AS"
   license_type   = "LicenseIncluded"
   sku_name       = var.sql_database_sku.name
-  zone_redundant = var.environment == "prod" ? true : false
+  zone_redundant = local.environment == "prod" ? true : false
 
   short_term_retention_policy {
     retention_days = 7
   }
 
   long_term_retention_policy {
-    weekly_retention  = var.environment == "prod" ? "P4W" : "P1W"
-    monthly_retention = var.environment == "prod" ? "P12M" : "P1M"
-    yearly_retention  = var.environment == "prod" ? "P5Y" : "P1Y"
+    weekly_retention  = local.environment == "prod" ? "P4W" : "P1W"
+    monthly_retention = local.environment == "prod" ? "P12M" : "P1M"
+    yearly_retention  = local.environment == "prod" ? "P5Y" : "P1Y"
     week_of_year      = 1
   }
 
