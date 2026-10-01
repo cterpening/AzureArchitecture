@@ -6,7 +6,7 @@ data "azurerm_client_config" "current" {}
 
 resource "azurerm_resource_group" "rg" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
@@ -22,7 +22,7 @@ resource "azurerm_resource_group_template_deployment" "arc_sql_policy" {
       {
         type       = "Microsoft.Authorization/policyAssignments"
         apiVersion = "2022-06-01"
-        name       = "arc-sql-assessment-${var.environment}"
+        name       = "arc-sql-assessment-${local.environment}"
         properties = {
           displayName        = "Arc SQL Server - Enable SQL Assessment"
           policyDefinitionId = "/providers/Microsoft.Authorization/policyDefinitions/f91991d1-5383-4c95-8ee5-5ac423dd8bb1"
@@ -55,7 +55,7 @@ resource "azurerm_resource_group_template_deployment" "defender_sql" {
 resource "azurerm_storage_account" "assessment" {
   name                     = "st${replace(local.prefix, "-", "")}assess"
   resource_group_name      = azurerm_resource_group.rg.name
-  location                 = var.location
+  location                 = local.location
   account_tier             = "Standard"
   account_replication_type = "LRS"
 
@@ -74,7 +74,7 @@ resource "azurerm_storage_container" "results" {
 
 resource "azurerm_key_vault" "kv" {
   name                       = "kv-${local.prefix}"
-  location                   = var.location
+  location                   = local.location
   resource_group_name        = azurerm_resource_group.rg.name
   tenant_id                  = data.azurerm_client_config.current.tenant_id
   sku_name                   = "standard"
