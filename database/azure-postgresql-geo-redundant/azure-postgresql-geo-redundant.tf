@@ -4,7 +4,7 @@
 
 resource "azurerm_resource_group" "primary" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
@@ -15,7 +15,7 @@ resource "azurerm_resource_group" "secondary" {
 }
 
 resource "azurerm_postgresql_flexible_server" "primary" {
-  name                   = "pg-primary-${var.environment}"
+  name                   = "pg-primary-${local.environment}"
   resource_group_name    = azurerm_resource_group.primary.name
   location               = azurerm_resource_group.primary.location
   version                = "14"
