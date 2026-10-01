@@ -1,4 +1,4 @@
-# ---------------------------------------------------------------------------
+﻿# ---------------------------------------------------------------------------
 # Arc-enabled Kubernetes clusters
 #
 # Each cluster must first be connected via the Arc agent:
@@ -15,7 +15,7 @@ resource "azurerm_arc_kubernetes_cluster" "clusters" {
 
   name                         = each.value.name
   resource_group_name          = azurerm_resource_group.main.name
-  location                     = coalesce(each.value.location, var.location)
+  location                     = coalesce(each.value.location, local.location)
   agent_public_key_certificate = "Cg==" # placeholder; actual cert is set by az connectedk8s connect and ignored via lifecycle
 
   identity {
