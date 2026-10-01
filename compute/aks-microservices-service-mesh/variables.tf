@@ -138,3 +138,9 @@ variable "pod_subnet_prefix" {
   type        = string
   default     = "10.10.2.0/24"
 }
+
+variable "enable_monitoring" {
+  description = "Enable Log Analytics workspace, diagnostic settings, and monitoring resources (CAF optional)."
+  type        = bool
+  default     = true
+}

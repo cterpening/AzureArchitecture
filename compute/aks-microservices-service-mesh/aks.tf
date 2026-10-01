@@ -34,7 +34,7 @@ resource "azurerm_kubernetes_cluster" "main" {
   }
 
   oms_agent {
-    log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+    log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
   }
 
   azure_policy_enabled              = true
