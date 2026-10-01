@@ -78,25 +78,31 @@ foreach ($p in $dirs) {
     # ── 1. ensure local keys exist in locals.tf ──────────────────────────────
     $localsNew = $localsRaw
 
-    # local.environment
-    if ($localsNew -notmatch '\benvironment\s*=\s*var\.environment') {
-        $inject = "`$1`n  environment        = var.environment"
-        $localsNew = $localsNew -replace '(locals\s*\{)', $inject
+    # If there is no locals{} block at all, prepend one
+    if ($localsNew -notmatch '(?m)^locals\s*\{') {
+        $localsNew = "locals {`n  environment        = var.environment`n  location           = var.location`n  log_retention_days = var.log_retention_days`n}`n`n" + $localsNew
         $patternDirty = $true
-    }
+    } else {
+        # local.environment
+        if ($localsNew -notmatch '\benvironment\s*=\s*var\.environment') {
+            $inject = "`$1`n  environment        = var.environment"
+            $localsNew = $localsNew -replace '(locals\s*\{)', $inject
+            $patternDirty = $true
+        }
 
-    # local.location
-    if ($localsNew -notmatch '\blocation\s*=\s*var\.location') {
-        $inject = "`$1`n  location           = var.location"
-        $localsNew = $localsNew -replace '(locals\s*\{)', $inject
-        $patternDirty = $true
-    }
+        # local.location
+        if ($localsNew -notmatch '\blocation\s*=\s*var\.location') {
+            $inject = "`$1`n  location           = var.location"
+            $localsNew = $localsNew -replace '(locals\s*\{)', $inject
+            $patternDirty = $true
+        }
 
-    # local.log_retention_days
-    if ($localsNew -notmatch '\blog_retention_days\s*=\s*var\.log_retention_days') {
-        $inject = "`$1`n  log_retention_days = var.log_retention_days"
-        $localsNew = $localsNew -replace '(locals\s*\{)', $inject
-        $patternDirty = $true
+        # local.log_retention_days
+        if ($localsNew -notmatch '\blog_retention_days\s*=\s*var\.log_retention_days') {
+            $inject = "`$1`n  log_retention_days = var.log_retention_days"
+            $localsNew = $localsNew -replace '(locals\s*\{)', $inject
+            $patternDirty = $true
+        }
     }
 
     # ── 2. replace var.* in every resource file ──────────────────────────────
