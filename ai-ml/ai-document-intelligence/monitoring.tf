@@ -1,0 +1,37 @@
+﻿# ---------------------------------------------------------------------------
+# Optional CAF monitoring — set enable_monitoring = false to skip
+# ---------------------------------------------------------------------------
+
+resource "azurerm_user_assigned_identity" "main" {
+  count = var.enable_monitoring ? 1 : 0
+  name                = local.identity_name
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  tags                = local.common_tags
+}
+
+resource "azurerm_log_analytics_workspace" "main" {
+  count = var.enable_monitoring ? 1 : 0
+  name                = local.log_name
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  sku                 = "PerGB2018"
+  retention_in_days   = var.log_retention_days
+  tags                = local.common_tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "docintel" {
+  count = var.enable_monitoring ? 1 : 0
+  name                       = "diag-docintel"
+  target_resource_id         = azurerm_cognitive_account.docintel.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+
+  enabled_log {
+    category = "Audit"
+  }
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}
