@@ -1,9 +1,9 @@
-# ---------------------------------------------------------------------------
+﻿# ---------------------------------------------------------------------------
 # IoT Hub
 # ---------------------------------------------------------------------------
 
 resource "azurerm_iothub" "main" {
-  name                = "iot-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "iot-${var.project_name}-${local.environment}-${local.resource_suffix}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
 
@@ -72,7 +72,7 @@ resource "azurerm_iothub" "main" {
 
 # Diagnostic settings — IoT Hub
 resource "azurerm_monitor_diagnostic_setting" "iothub" {
-  name                       = "diag-iothub-${var.project_name}-${var.environment}"
+  name                       = "diag-iothub-${var.project_name}-${local.environment}"
   target_resource_id         = azurerm_iothub.main.id
   log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
 
@@ -99,7 +99,7 @@ resource "azurerm_monitor_diagnostic_setting" "iothub" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_iothub_dps" "main" {
-  name                = "provs-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "provs-${var.project_name}-${local.environment}-${local.resource_suffix}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   allocation_policy   = "Hashed"

@@ -1,9 +1,9 @@
-# ---------------------------------------------------------------------------
+﻿# ---------------------------------------------------------------------------
 # Key Vault — secrets and certificates for IoT Hub architecture
 # ---------------------------------------------------------------------------
 
 resource "azurerm_key_vault" "main" {
-  name                       = "kv-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                       = "kv-${var.project_name}-${local.environment}-${local.resource_suffix}"
   location                   = azurerm_resource_group.main.location
   resource_group_name        = azurerm_resource_group.main.name
   tenant_id                  = data.azurerm_client_config.current.tenant_id
@@ -22,7 +22,7 @@ resource "azurerm_key_vault" "main" {
 
 # Diagnostic settings — Key Vault
 resource "azurerm_monitor_diagnostic_setting" "key_vault" {
-  name                       = "diag-kv-${var.project_name}-${var.environment}"
+  name                       = "diag-kv-${var.project_name}-${local.environment}"
   target_resource_id         = azurerm_key_vault.main.id
   log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
 
