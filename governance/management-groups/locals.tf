@@ -1,6 +1,17 @@
-locals {
-  platform_mg_name    = "mg-${var.workload}-platform"
-  workloads_mg_name   = "mg-${var.workload}-workloads"
-  sandbox_mg_name     = "mg-${var.workload}-sandbox"
-  decommissioned_name = "mg-${var.workload}-decommissioned"
+﻿locals {
+  # ---------------------------------------------------------------------------
+  # CAF resource naming — change names here only, not in resource files
+  # ---------------------------------------------------------------------------
+  resource_group_name = "rg-management-groups-${var.environment}"
+  log_analytics_name  = "log-management-groups-${var.environment}"
+  identity_name       = "id-management-groups-${var.environment}"
+
+  tags = {
+    Environment        = var.environment
+    Workload           = "management-groups"
+    ManagedBy          = "Terraform"
+    Owner              = var.owner
+    CostCenter         = var.cost_center
+    DataClassification = "Internal"
+  }
 }
