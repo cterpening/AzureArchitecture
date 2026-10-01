@@ -103,7 +103,7 @@ resource "azurerm_monitor_diagnostic_setting" "apim" {
 
   name                       = "diag-apim"
   target_resource_id         = azurerm_api_management.main[0].id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
 
   enabled_log {
     category = "GatewayLogs"

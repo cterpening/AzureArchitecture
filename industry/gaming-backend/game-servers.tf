@@ -31,7 +31,7 @@ resource "azurerm_kubernetes_cluster" "main" {
   }
 
   oms_agent {
-    log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+    log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
   }
 
   azure_policy_enabled = true
@@ -74,7 +74,7 @@ resource "azurerm_kubernetes_cluster_node_pool" "game_servers" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_role_assignment" "aks_law_monitoring" {
-  scope                = azurerm_log_analytics_workspace.main.id
+  scope                = try(azurerm_log_analytics_workspace.main[0].id, null)
   role_definition_name = "Log Analytics Contributor"
   principal_id         = azurerm_kubernetes_cluster.main.oms_agent[0].oms_agent_identity[0].object_id
 }

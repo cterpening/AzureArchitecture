@@ -82,7 +82,7 @@ output "apim_gateway_url" {
 
 output "log_analytics_workspace_id" {
   description = "Resource ID of the Log Analytics workspace"
-  value       = azurerm_log_analytics_workspace.main.id
+  value       = try(azurerm_log_analytics_workspace.main[0].id, null)
 }
 
 output "application_insights_connection_string" {
