@@ -4,12 +4,12 @@
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = "stfilesync${var.environment}"
+  name                     = "stfilesync${local.environment}"
   resource_group_name      = azurerm_resource_group.main.name
   location                 = azurerm_resource_group.main.location
   account_tier             = "Standard"
@@ -29,7 +29,7 @@ resource "azurerm_storage_share" "main" {
 }
 
 resource "azurerm_storage_sync" "main" {
-  name                = "storagesync-${var.environment}"
+  name                = "storagesync-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   tags                = local.tags
