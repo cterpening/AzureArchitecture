@@ -4,12 +4,12 @@
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
 resource "azurerm_container_app_environment" "main" {
-  name                       = "cae-${var.environment}"
+  name                       = "cae-${local.environment}"
   location                   = azurerm_resource_group.main.location
   resource_group_name        = azurerm_resource_group.main.name
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
@@ -17,7 +17,7 @@ resource "azurerm_container_app_environment" "main" {
 }
 
 resource "azurerm_container_app_job" "main" {
-  name                         = "job-processor-${var.environment}"
+  name                         = "job-processor-${local.environment}"
   location                     = azurerm_resource_group.main.location
   resource_group_name          = azurerm_resource_group.main.name
   container_app_environment_id = azurerm_container_app_environment.main.id
