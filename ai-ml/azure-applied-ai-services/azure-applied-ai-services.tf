@@ -4,17 +4,17 @@
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
 resource "azurerm_cognitive_account" "language" {
-  name                  = "lang-${var.environment}"
+  name                  = "lang-${local.environment}"
   location              = azurerm_resource_group.main.location
   resource_group_name   = azurerm_resource_group.main.name
   kind                  = "TextAnalytics"
   sku_name              = "S"
-  custom_subdomain_name = "lang-${var.environment}"
+  custom_subdomain_name = "lang-${local.environment}"
   tags                  = local.tags
 
   identity {
@@ -23,12 +23,12 @@ resource "azurerm_cognitive_account" "language" {
 }
 
 resource "azurerm_cognitive_account" "vision" {
-  name                  = "vision-${var.environment}"
+  name                  = "vision-${local.environment}"
   location              = azurerm_resource_group.main.location
   resource_group_name   = azurerm_resource_group.main.name
   kind                  = "ComputerVision"
   sku_name              = "S1"
-  custom_subdomain_name = "vision-${var.environment}"
+  custom_subdomain_name = "vision-${local.environment}"
   tags                  = local.tags
 
   identity {
