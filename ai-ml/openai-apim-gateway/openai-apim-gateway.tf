@@ -12,7 +12,7 @@ resource "random_string" "suffix" {
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.common_tags
 }
 
@@ -34,12 +34,12 @@ resource "azurerm_role_assignment" "deployer_kv" {
 }
 
 resource "azurerm_cognitive_account" "openai" {
-  name                  = "oai-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                  = "oai-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name   = azurerm_resource_group.main.name
   location              = var.openai_location
   kind                  = "OpenAI"
   sku_name              = "S0"
-  custom_subdomain_name = "oai-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  custom_subdomain_name = "oai-${var.project_name}-${local.environment}-${local.resource_suffix}"
   tags                  = local.common_tags
 
   identity {
@@ -68,7 +68,7 @@ resource "azurerm_cognitive_deployment" "gpt4" {
 }
 
 resource "azurerm_api_management" "main" {
-  name                = "apim-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "apim-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   publisher_name      = var.apim_publisher_name
