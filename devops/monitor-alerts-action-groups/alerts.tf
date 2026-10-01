@@ -1,4 +1,4 @@
-###############################################################################
+﻿###############################################################################
 # Log Analytics Workspace
 ###############################################################################
 resource "azurerm_log_analytics_workspace" "main" {
@@ -6,7 +6,7 @@ resource "azurerm_log_analytics_workspace" "main" {
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   sku                 = var.log_analytics_sku
-  retention_in_days   = var.log_retention_days
+  retention_in_days   = local.log_retention_days
   tags                = local.tags
 }
 
@@ -30,7 +30,7 @@ resource "azurerm_monitor_action_group" "main" {
 # Metric Alert — CPU > 85% on any VM in the resource group
 ###############################################################################
 resource "azurerm_monitor_metric_alert" "cpu_high" {
-  name                = "alert-cpu-high-${var.environment}"
+  name                = "alert-cpu-high-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = [azurerm_resource_group.main.id]
   description         = "Alert when average CPU > 85% for 5 minutes"
@@ -56,7 +56,7 @@ resource "azurerm_monitor_metric_alert" "cpu_high" {
 # Activity Log Alert — resource deletion in the resource group
 ###############################################################################
 resource "azurerm_monitor_activity_log_alert" "resource_delete" {
-  name                = "alert-resource-delete-${var.environment}"
+  name                = "alert-resource-delete-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = [azurerm_resource_group.main.id]
   description         = "Alert when any resource in the resource group is deleted"
@@ -76,7 +76,7 @@ resource "azurerm_monitor_activity_log_alert" "resource_delete" {
 # Log Query Alert — detect error-level log entries in workspace
 ###############################################################################
 resource "azurerm_monitor_scheduled_query_rules_alert_v2" "error_logs" {
-  name                 = "alert-error-logs-${var.environment}"
+  name                 = "alert-error-logs-${local.environment}"
   resource_group_name  = azurerm_resource_group.main.name
   location             = azurerm_resource_group.main.location
   description          = "Alert when > 10 error-level log entries in 5 minutes"
