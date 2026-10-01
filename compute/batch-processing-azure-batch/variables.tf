@@ -294,3 +294,8 @@ variable "start_task_max_retries" {
     error_message = "Start task max retries must be >= 0."
   }
 }
+variable "enable_monitoring" {
+  description = "Enable Log Analytics workspace, diagnostic settings, and monitoring resources (CAF optional)."
+  type        = bool
+  default     = true
+}

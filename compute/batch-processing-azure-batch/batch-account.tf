@@ -20,7 +20,7 @@ resource "azurerm_monitor_diagnostic_setting" "batch" {
 
   name                       = "diag-batch"
   target_resource_id         = azurerm_batch_account.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
 
   dynamic "enabled_log" {
     for_each = local.batch_log_categories
