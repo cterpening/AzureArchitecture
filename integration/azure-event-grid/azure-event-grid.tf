@@ -4,19 +4,19 @@
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
 resource "azurerm_eventgrid_topic" "main" {
-  name                = "egt-${var.environment}"
+  name                = "egt-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   tags                = local.tags
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = "stevtgrid${var.environment}${substr(md5(var.environment), 0, 6)}"
+  name                     = "stevtgrid${local.environment}${substr(md5(local.environment), 0, 6)}"
   resource_group_name      = azurerm_resource_group.main.name
   location                 = azurerm_resource_group.main.location
   account_tier             = "Standard"
