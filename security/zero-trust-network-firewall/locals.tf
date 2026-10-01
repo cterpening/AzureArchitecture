@@ -1,4 +1,4 @@
-data "azurerm_client_config" "current" {}
+﻿data "azurerm_client_config" "current" {}
 
 resource "random_string" "suffix" {
   length  = 6
@@ -7,6 +7,8 @@ resource "random_string" "suffix" {
 }
 
 locals {
+  log_retention_days = var.log_retention_days
+  location           = var.location
   resource_suffix = var.resource_suffix != "" ? var.resource_suffix : random_string.suffix.result
 
   # CAF naming locals
