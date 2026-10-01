@@ -1,0 +1,17 @@
+﻿locals {
+  # ---------------------------------------------------------------------------
+  # CAF resource naming — change names here only, not in resource files
+  # ---------------------------------------------------------------------------
+  resource_group_name = "rg-azure-elastic-san-${var.environment}"
+  log_analytics_name  = "log-azure-elastic-san-${var.environment}"
+  identity_name       = "id-azure-elastic-san-${var.environment}"
+
+  tags = {
+    Environment        = var.environment
+    Workload           = var.workload
+    ManagedBy          = "Terraform"
+    Owner              = var.owner
+    CostCenter         = var.cost_center
+    DataClassification = var.data_classification
+  }
+}
