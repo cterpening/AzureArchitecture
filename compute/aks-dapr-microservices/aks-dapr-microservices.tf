@@ -12,7 +12,7 @@ resource "random_string" "suffix" {
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.common_tags
 }
 
@@ -30,10 +30,10 @@ resource "azurerm_container_registry" "main" {
 }
 
 resource "azurerm_kubernetes_cluster" "main" {
-  name                = "aks-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "aks-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
-  dns_prefix          = "${var.project_name}-${var.environment}"
+  dns_prefix          = "${var.project_name}-${local.environment}"
   tags                = local.common_tags
 
   default_node_pool {
@@ -73,7 +73,7 @@ resource "azurerm_role_assignment" "aks_acr_pull" {
 }
 
 resource "azurerm_servicebus_namespace" "main" {
-  name                = "sb-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "sb-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "Standard"
@@ -114,7 +114,7 @@ resource "azurerm_cosmosdb_account" "main" {
   }
 
   geo_location {
-    location          = var.location
+    location          = local.location
     failover_priority = 0
   }
 
