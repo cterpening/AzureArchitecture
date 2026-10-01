@@ -121,3 +121,9 @@ variable "function_app_sku" {
   type        = string
   default     = "Y1"
 }
+
+variable "enable_monitoring" {
+  description = "Enable Log Analytics workspace, diagnostic settings, and monitoring resources (CAF optional)."
+  type        = bool
+  default     = true
+}
