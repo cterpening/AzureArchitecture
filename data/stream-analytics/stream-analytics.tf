@@ -4,12 +4,12 @@
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
 resource "azurerm_stream_analytics_job" "main" {
-  name                                     = "asa-${var.environment}"
+  name                                     = "asa-${local.environment}"
   resource_group_name                      = azurerm_resource_group.main.name
   location                                 = azurerm_resource_group.main.location
   compatibility_level                      = "1.2"
