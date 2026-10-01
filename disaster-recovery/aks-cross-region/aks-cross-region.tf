@@ -4,7 +4,7 @@
 
 resource "azurerm_resource_group" "primary" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
@@ -15,7 +15,7 @@ resource "azurerm_resource_group" "secondary" {
 }
 
 resource "azurerm_container_registry" "main" {
-  name                = "acr${var.workload}${var.environment}"
+  name                = "acr${var.workload}${local.environment}"
   resource_group_name = azurerm_resource_group.primary.name
   location            = azurerm_resource_group.primary.location
   sku                 = "Premium"
@@ -32,7 +32,7 @@ resource "azurerm_container_registry" "main" {
 }
 
 resource "azurerm_kubernetes_cluster" "primary" {
-  name                = "aks-${var.workload}-primary-${var.environment}"
+  name                = "aks-${var.workload}-primary-${local.environment}"
   location            = azurerm_resource_group.primary.location
   resource_group_name = azurerm_resource_group.primary.name
   dns_prefix          = "${var.workload}-primary"
@@ -52,7 +52,7 @@ resource "azurerm_kubernetes_cluster" "primary" {
 }
 
 resource "azurerm_kubernetes_cluster" "secondary" {
-  name                = "aks-${var.workload}-secondary-${var.environment}"
+  name                = "aks-${var.workload}-secondary-${local.environment}"
   location            = azurerm_resource_group.secondary.location
   resource_group_name = azurerm_resource_group.secondary.name
   dns_prefix          = "${var.workload}-secondary"
@@ -72,13 +72,13 @@ resource "azurerm_kubernetes_cluster" "secondary" {
 }
 
 resource "azurerm_traffic_manager_profile" "main" {
-  name                   = "tm-${var.workload}-${var.environment}"
+  name                   = "tm-${var.workload}-${local.environment}"
   resource_group_name    = azurerm_resource_group.primary.name
   traffic_routing_method = "Priority"
   tags                   = local.tags
 
   dns_config {
-    relative_name = "${var.workload}-${var.environment}"
+    relative_name = "${var.workload}-${local.environment}"
     ttl           = 30
   }
 
