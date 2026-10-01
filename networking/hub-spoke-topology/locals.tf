@@ -1,5 +1,8 @@
-# Local values for hub-spoke topology
+﻿# Local values for hub-spoke topology
 locals {
+  log_retention_days = var.log_retention_days
+  location           = var.location
+  environment        = var.environment
   # Convert spokes list to map for easier iteration
   spokes_by_name = {
     for spoke in var.spokes : spoke.name => spoke
