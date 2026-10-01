@@ -1,4 +1,6 @@
 ﻿locals {
+  log_retention_days = var.log_retention_days
+  location           = var.location
   # ---------------------------------------------------------------------------
   # CAF resource naming — change names here only, not in resource files
   # ---------------------------------------------------------------------------

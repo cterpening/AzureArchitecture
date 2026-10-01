@@ -4,7 +4,7 @@
 
 resource "azurerm_resource_group" "rg" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
@@ -32,7 +32,7 @@ resource "azurerm_email_communication_service_domain" "domain" {
 resource "azurerm_storage_account" "storage" {
   name                     = "st${replace(local.prefix, "-", "")}acs"
   resource_group_name      = azurerm_resource_group.rg.name
-  location                 = var.location
+  location                 = local.location
   account_tier             = "Standard"
   account_replication_type = "LRS"
 
