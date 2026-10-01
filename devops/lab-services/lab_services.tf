@@ -1,4 +1,4 @@
-# Azure Lab Services — Lab Plan + Lab
+﻿# Azure Lab Services — Lab Plan + Lab
 # azurerm_lab_service_plan and azurerm_lab_service_lab are available in azurerm 3.x
 
 resource "azurerm_lab_service_plan" "this" {
@@ -6,7 +6,7 @@ resource "azurerm_lab_service_plan" "this" {
   resource_group_name = azurerm_resource_group.this.name
   location            = azurerm_resource_group.this.location
 
-  allowed_regions = [var.location]
+  allowed_regions = [local.location]
 
   default_auto_shutdown {
     disconnect_delay = "PT30M"
@@ -26,12 +26,12 @@ resource "azurerm_lab_service_plan" "this" {
 }
 
 resource "azurerm_lab_service_lab" "this" {
-  name                = "lab-${var.workload}-${var.environment}"
+  name                = "lab-${var.workload}-${local.environment}"
   resource_group_name = azurerm_resource_group.this.name
   location            = azurerm_resource_group.this.location
   lab_plan_id         = azurerm_lab_service_plan.this.id
   title               = "Lab for ${var.workload}"
-  description         = "Azure Lab Services lab for ${var.workload} (${var.environment})"
+  description         = "Azure Lab Services lab for ${var.workload} (${local.environment})"
 
   security {
     open_access_enabled = false
