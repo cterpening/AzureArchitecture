@@ -94,3 +94,9 @@ variable "enable_dns_resolver" {
   type        = bool
   default     = true
 }
+
+variable "enable_monitoring" {
+  description = "Enable Log Analytics workspace, diagnostic settings, and monitoring resources (CAF optional)."
+  type        = bool
+  default     = true
+}

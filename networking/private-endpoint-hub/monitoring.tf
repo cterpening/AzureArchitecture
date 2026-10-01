@@ -3,6 +3,7 @@
 # ---------------------------------------------------------------------------
 
 resource "azurerm_log_analytics_workspace" "main" {
+  count = var.enable_monitoring ? 1 : 0
   name                = local.log_analytics_name
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
@@ -16,9 +17,10 @@ resource "azurerm_log_analytics_workspace" "main" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_monitor_diagnostic_setting" "storage" {
+  count = var.enable_monitoring ? 1 : 0
   name                       = "diag-st-${var.project_name}-${var.environment}"
   target_resource_id         = "${azurerm_storage_account.main.id}/blobServices/default"
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
     category = "StorageRead"

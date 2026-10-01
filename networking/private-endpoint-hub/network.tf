@@ -80,7 +80,7 @@ resource "azurerm_subnet_network_security_group_association" "pe" {
 resource "azurerm_monitor_diagnostic_setting" "nsg_pe" {
   name                       = "diag-nsg-pe-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_network_security_group.pe.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
 
   enabled_log {
     category = "NetworkSecurityGroupEvent"
