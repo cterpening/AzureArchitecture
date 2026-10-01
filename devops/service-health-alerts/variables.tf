@@ -51,3 +51,9 @@ variable "monitored_regions" {
   type        = list(string)
   default     = ["eastus2", "westus2", "Global"]
 }
+
+variable "enable_monitoring" {
+  description = "Monitoring is the core function of this pattern and is always enabled. This variable exists for interface consistency with other patterns."
+  type        = bool
+  default     = true
+}
