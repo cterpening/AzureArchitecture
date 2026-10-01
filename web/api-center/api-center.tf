@@ -12,7 +12,7 @@ resource "random_string" "suffix" {
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.common_tags
 }
 
@@ -44,7 +44,7 @@ resource "azurerm_resource_group_template_deployment" "api_center" {
         type       = "Microsoft.ApiCenter/services"
         apiVersion = "2024-03-01"
         name       = "apic-${var.project_name}-${local.resource_suffix}"
-        location   = var.location
+        location   = local.location
         tags       = local.common_tags
         identity   = { type = "SystemAssigned" }
         properties = {}
