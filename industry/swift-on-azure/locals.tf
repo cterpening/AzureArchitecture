@@ -1,0 +1,19 @@
+﻿locals {
+  # ---------------------------------------------------------------------------
+  # CAF resource naming — change names here only, not in resource files
+  # ---------------------------------------------------------------------------
+  resource_group_name = "rg-swift-on-azure-${var.environment}"
+  log_analytics_name  = "log-swift-on-azure-${var.environment}"
+  identity_name       = "id-swift-on-azure-${var.environment}"
+
+  resource_suffix = var.resource_suffix != "" ? var.resource_suffix : random_string.suffix.result
+
+  common_tags = merge({
+    Environment        = var.environment
+    Workload           = var.project_name
+    ManagedBy          = "Terraform"
+    Owner              = var.owner
+    CostCenter         = var.cost_center
+    DataClassification = "Confidential"
+  }, var.tags)
+}
