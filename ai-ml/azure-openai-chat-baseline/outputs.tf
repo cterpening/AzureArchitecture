@@ -121,7 +121,7 @@ output "application_insights_connection_string" {
 # Log Analytics
 output "log_analytics_workspace_id" {
   description = "Log Analytics workspace ID"
-  value       = azurerm_log_analytics_workspace.main.id
+  value       = try(azurerm_log_analytics_workspace.main[0].id, null)
 }
 
 output "log_analytics_workspace_name" {
