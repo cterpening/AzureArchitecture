@@ -12,12 +12,12 @@ resource "random_string" "suffix" {
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.common_tags
 }
 
 resource "azurerm_redis_cache" "main" {
-  name                = "redis-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "redis-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   capacity            = var.redis_capacity
@@ -42,7 +42,7 @@ resource "azurerm_redis_cache" "main" {
 
 resource "azurerm_redis_cache" "secondary" {
   count               = var.redis_sku == "Premium" && var.enable_geo_replication ? 1 : 0
-  name                = "redis-${var.project_name}-${var.environment}-sec-${local.resource_suffix}"
+  name                = "redis-${var.project_name}-${local.environment}-sec-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = var.secondary_location
   capacity            = var.redis_capacity
@@ -75,7 +75,7 @@ resource "azurerm_storage_account" "backup" {
 }
 
 resource "azurerm_service_plan" "main" {
-  name                = "asp-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "asp-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   os_type             = "Linux"
@@ -84,7 +84,7 @@ resource "azurerm_service_plan" "main" {
 }
 
 resource "azurerm_linux_web_app" "main" {
-  name                = "app-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "app-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   service_plan_id     = azurerm_service_plan.main.id
