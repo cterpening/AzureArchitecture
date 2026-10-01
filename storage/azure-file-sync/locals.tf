@@ -1,0 +1,17 @@
+﻿locals {
+  # ---------------------------------------------------------------------------
+  # CAF resource naming — change names here only, not in resource files
+  # ---------------------------------------------------------------------------
+  resource_group_name = "rg-azure-file-sync-${var.environment}"
+  log_analytics_name  = "log-azure-file-sync-${var.environment}"
+  identity_name       = "id-azure-file-sync-${var.environment}"
+
+  tags = {
+    Environment        = var.environment
+    Workload           = "file-sync"
+    ManagedBy          = "terraform"
+    Owner              = var.owner
+    CostCenter         = var.cost_center
+    DataClassification = "internal"
+  }
+}
