@@ -4,12 +4,12 @@
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
 resource "azurerm_key_vault" "main" {
-  name                        = "kv-${var.workload}-${var.environment}"
+  name                        = "kv-${var.workload}-${local.environment}"
   resource_group_name         = azurerm_resource_group.main.name
   location                    = azurerm_resource_group.main.location
   sku_name                    = "premium"
@@ -25,7 +25,7 @@ resource "azurerm_subscription_policy_assignment" "allowed_locations" {
   policy_definition_id = "/providers/Microsoft.Authorization/policyDefinitions/e56962a6-4747-49cd-b67b-bf8b01975c4c"
   subscription_id      = "/subscriptions/00000000-0000-0000-0000-000000000000"
   display_name         = "Sovereign — Allowed locations"
-  location             = var.location
+  location             = local.location
 
   identity {
     type = "SystemAssigned"
