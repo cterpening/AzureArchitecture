@@ -39,3 +39,15 @@ variable "managing_principal_id" {
   type        = string
   default     = "00000000-0000-0000-0000-000000000001"
 }
+
+variable "enable_monitoring" {
+  description = "Enable monitoring resources (Log Analytics, UAMI, diagnostic settings)"
+  type        = bool
+  default     = true
+}
+
+variable "log_retention_days" {
+  description = "Number of days to retain logs in Log Analytics"
+  type        = number
+  default     = 30
+}
