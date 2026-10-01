@@ -1,4 +1,4 @@
-###############################################################################
+﻿###############################################################################
 # Log Analytics + App Insights for bot telemetry
 ###############################################################################
 resource "azurerm_log_analytics_workspace" "main" {
@@ -39,7 +39,7 @@ resource "azurerm_bot_channels_registration" "main" {
 }
 
 resource "azurerm_user_assigned_identity" "main" {
-  name                = "id-bot-${var.workload}-${var.environment}"
+  name                = "id-bot-${var.workload}-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   tags                = local.tags
