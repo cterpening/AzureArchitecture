@@ -139,7 +139,7 @@ output "internal_route_table_id" {
 # Monitoring
 output "log_analytics_workspace_id" {
   description = "ID of the Log Analytics Workspace"
-  value       = azurerm_log_analytics_workspace.main.id
+  value       = try(azurerm_log_analytics_workspace.main[0].id, null)
 }
 
 output "log_analytics_workspace_name" {
