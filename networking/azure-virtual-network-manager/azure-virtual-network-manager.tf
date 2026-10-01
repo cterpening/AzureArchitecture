@@ -6,12 +6,12 @@ data "azurerm_client_config" "current" {}
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
 resource "azurerm_network_manager" "main" {
-  name                = "vnm-${var.environment}"
+  name                = "vnm-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
 
@@ -20,7 +20,7 @@ resource "azurerm_network_manager" "main" {
   }
 
   scope_accesses = ["Connectivity", "SecurityAdmin"]
-  description    = "Virtual Network Manager for ${var.environment}"
+  description    = "Virtual Network Manager for ${local.environment}"
 
   tags = local.tags
 }
