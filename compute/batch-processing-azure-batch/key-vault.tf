@@ -95,7 +95,7 @@ resource "azurerm_monitor_diagnostic_setting" "key_vault" {
 
   name                       = "diag-keyvault"
   target_resource_id         = azurerm_key_vault.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
 
   enabled_log {
     category = "AuditEvent"

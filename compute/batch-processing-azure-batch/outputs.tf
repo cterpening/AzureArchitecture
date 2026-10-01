@@ -108,7 +108,7 @@ output "container_registry_login_server" {
 # Monitoring
 output "log_analytics_workspace_id" {
   description = "ID of the Log Analytics workspace"
-  value       = azurerm_log_analytics_workspace.main.id
+  value       = try(azurerm_log_analytics_workspace.main[0].id, null)
 }
 
 output "log_analytics_workspace_name" {
@@ -118,7 +118,7 @@ output "log_analytics_workspace_name" {
 
 output "application_insights_id" {
   description = "ID of Application Insights"
-  value       = azurerm_application_insights.main.id
+  value       = try(azurerm_application_insights.main[0].id, null)
 }
 
 output "application_insights_instrumentation_key" {
