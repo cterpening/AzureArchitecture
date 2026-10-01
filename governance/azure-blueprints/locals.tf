@@ -1,13 +1,17 @@
-locals {
-  resource_group_name = "rg-${var.workload}-${var.environment}"
-  blueprint_name      = "bp-${var.workload}-${var.environment}"
+﻿locals {
+  # ---------------------------------------------------------------------------
+  # CAF resource naming — change names here only, not in resource files
+  # ---------------------------------------------------------------------------
+  resource_group_name = "rg-azure-blueprints-${var.environment}"
+  log_analytics_name  = "log-azure-blueprints-${var.environment}"
+  identity_name       = "id-azure-blueprints-${var.environment}"
 
   tags = {
     Environment        = var.environment
-    Workload           = var.workload
-    ManagedBy          = "terraform"
+    Workload           = "azure-blueprints"
+    ManagedBy          = "Terraform"
     Owner              = var.owner
     CostCenter         = var.cost_center
-    DataClassification = "internal"
+    DataClassification = "Internal"
   }
 }
