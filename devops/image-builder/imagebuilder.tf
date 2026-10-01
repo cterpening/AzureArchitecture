@@ -1,4 +1,4 @@
-data "azurerm_subscription" "current" {}
+﻿data "azurerm_subscription" "current" {}
 
 resource "azurerm_user_assigned_identity" "builder" {
   name                = local.identity_name
@@ -53,7 +53,7 @@ resource "azurerm_resource_group_template_deployment" "image_template" {
         type       = "Microsoft.VirtualMachineImages/imageTemplates"
         apiVersion = "2023-07-01"
         name       = local.template_name
-        location   = var.location
+        location   = local.location
         tags       = local.tags
         identity = {
           type = "UserAssigned"
@@ -81,7 +81,7 @@ resource "azurerm_resource_group_template_deployment" "image_template" {
               type               = "SharedImage"
               galleryImageId     = azurerm_shared_image.ubuntu.id
               runOutputName      = "ubuntu-output"
-              replicationRegions = [var.location]
+              replicationRegions = [local.location]
             }
           ]
         }
