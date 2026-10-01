@@ -1,0 +1,78 @@
+﻿# ---------------------------------------------------------------------------
+# Core workload resources
+# ---------------------------------------------------------------------------
+
+resource "azurerm_resource_group" "main" {
+  name     = local.resource_group_name
+  location = var.location
+  tags     = local.tags
+}
+
+resource "azurerm_virtual_network" "main" {
+  name                = "vnet-${var.workload}-${var.environment}"
+  location            = azurerm_resource_group.main.location
+  resource_group_name = azurerm_resource_group.main.name
+  address_space       = ["10.0.0.0/8"]
+  tags                = local.tags
+}
+
+resource "azurerm_subnet" "master" {
+  name                 = "snet-master"
+  resource_group_name  = azurerm_resource_group.main.name
+  virtual_network_name = azurerm_virtual_network.main.name
+  address_prefixes     = ["10.0.0.0/23"]
+
+  service_endpoints = ["Microsoft.ContainerRegistry"]
+}
+
+resource "azurerm_subnet" "worker" {
+  name                 = "snet-worker"
+  resource_group_name  = azurerm_resource_group.main.name
+  virtual_network_name = azurerm_virtual_network.main.name
+  address_prefixes     = ["10.0.2.0/23"]
+
+  service_endpoints = ["Microsoft.ContainerRegistry"]
+}
+
+resource "azurerm_redhat_openshift_cluster" "main" {
+  name                = "aro-${var.workload}-${var.environment}"
+  location            = azurerm_resource_group.main.location
+  resource_group_name = azurerm_resource_group.main.name
+  tags                = local.tags
+
+  cluster_profile {
+    domain       = "aro${var.environment}"
+    version      = "4.13.40"
+    fips_enabled = false
+  }
+
+  network_profile {
+    pod_cidr     = "10.128.0.0/14"
+    service_cidr = "172.30.0.0/16"
+  }
+
+  main_profile {
+    vm_size   = "Standard_D8s_v3"
+    subnet_id = azurerm_subnet.master.id
+  }
+
+  worker_profile {
+    vm_size      = "Standard_D4s_v3"
+    disk_size_gb = 128
+    node_count   = 3
+    subnet_id    = azurerm_subnet.worker.id
+  }
+
+  api_server_profile {
+    visibility = "Public"
+  }
+
+  ingress_profile {
+    visibility = "Public"
+  }
+
+  service_principal {
+    client_id     = "00000000-0000-0000-0000-000000000001"
+    client_secret = "placeholder-secret"
+  }
+}
