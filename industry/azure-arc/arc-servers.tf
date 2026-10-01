@@ -1,4 +1,4 @@
-# ---------------------------------------------------------------------------
+﻿# ---------------------------------------------------------------------------
 # Managed identity used by the Arc onboarding workflow
 # ---------------------------------------------------------------------------
 
@@ -49,7 +49,7 @@ resource "azurerm_arc_machine_extension" "mma" {
 
   name           = "MicrosoftMonitoringAgent"
   arc_machine_id = data.azurerm_arc_machine.servers[each.key].id
-  location       = coalesce(each.value.location, var.location)
+  location       = coalesce(each.value.location, local.location)
   publisher      = "Microsoft.EnterpriseCloud.Monitoring"
   type           = each.value.os_type == "windows" ? "MicrosoftMonitoringAgent" : "OmsAgentForLinux"
 
@@ -75,7 +75,7 @@ resource "azurerm_arc_machine_extension" "dependency_agent" {
 
   name           = "DependencyAgentLinux"
   arc_machine_id = data.azurerm_arc_machine.servers[each.key].id
-  location       = coalesce(each.value.location, var.location)
+  location       = coalesce(each.value.location, local.location)
   publisher      = "Microsoft.Azure.Monitoring.DependencyAgent"
   type           = each.value.os_type == "windows" ? "DependencyAgentWindows" : "DependencyAgentLinux"
 
