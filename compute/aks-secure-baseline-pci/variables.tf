@@ -122,3 +122,9 @@ variable "fw_mgmt_subnet_prefix" {
   type        = string
   default     = "10.20.3.64/26"
 }
+
+variable "enable_monitoring" {
+  description = "Enable Log Analytics workspace, diagnostic settings, and monitoring resources (CAF optional)."
+  type        = bool
+  default     = true
+}
