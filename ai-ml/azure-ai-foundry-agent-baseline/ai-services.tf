@@ -1,4 +1,4 @@
-# ---------------------------------------------------------------------------
+﻿# ---------------------------------------------------------------------------
 # Azure OpenAI — model deployments for agents
 # ---------------------------------------------------------------------------
 
@@ -36,7 +36,7 @@ resource "azurerm_role_assignment" "identity_openai" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "openai" {
-  name                       = "diag-oai-${var.project_name}-${var.environment}"
+  name                       = "diag-oai-${var.project_name}-${local.environment}"
   target_resource_id         = azurerm_cognitive_account.openai.id
   log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
 
