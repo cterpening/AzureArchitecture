@@ -33,3 +33,15 @@ variable "exemption_expiry_date" {
   type        = string
   default     = "2026-12-31T00:00:00Z"
 }
+
+variable "enable_monitoring" {
+  description = "Enable monitoring resources (Log Analytics, UAMI, diagnostic settings)"
+  type        = bool
+  default     = true
+}
+
+variable "log_retention_days" {
+  description = "Number of days to retain logs in Log Analytics"
+  type        = number
+  default     = 30
+}
