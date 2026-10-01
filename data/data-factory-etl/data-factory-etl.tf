@@ -12,7 +12,7 @@ resource "random_string" "suffix" {
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.common_tags
 }
 
@@ -59,7 +59,7 @@ resource "azurerm_storage_container" "curated" {
 }
 
 resource "azurerm_mssql_server" "main" {
-  name                         = "sql-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                         = "sql-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name          = azurerm_resource_group.main.name
   location                     = azurerm_resource_group.main.location
   version                      = "12.0"
@@ -79,7 +79,7 @@ resource "azurerm_mssql_server" "main" {
 }
 
 resource "azurerm_mssql_database" "main" {
-  name      = "sqldb-${var.project_name}-${var.environment}"
+  name      = "sqldb-${var.project_name}-${local.environment}"
   server_id = azurerm_mssql_server.main.id
   sku_name  = var.sql_sku
   tags      = local.common_tags
@@ -105,7 +105,7 @@ resource "azurerm_key_vault" "main" {
 }
 
 resource "azurerm_data_factory" "main" {
-  name                = "adf-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "adf-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   tags                = local.common_tags
@@ -117,7 +117,7 @@ resource "azurerm_data_factory" "main" {
   global_parameter {
     name  = "environment"
     type  = "String"
-    value = var.environment
+    value = local.environment
   }
 }
 
