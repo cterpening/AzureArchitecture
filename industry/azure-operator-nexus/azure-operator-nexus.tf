@@ -4,7 +4,7 @@
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
@@ -22,15 +22,15 @@ resource "azurerm_resource_group_template_deployment" "nexus_network_fabric_cont
       {
         type       = "Microsoft.ManagedNetworkFabric/networkFabricControllers"
         apiVersion = "2023-06-15"
-        name       = "nfc-${var.workload}-${var.environment}"
-        location   = var.location
+        name       = "nfc-${var.workload}-${local.environment}"
+        location   = local.location
         tags       = local.tags
         properties = {
           infrastructureExpressRouteConnections = []
           workloadExpressRouteConnections       = []
           managedResourceGroupConfiguration = {
-            name     = "mrg-${var.workload}-${var.environment}"
-            location = var.location
+            name     = "mrg-${var.workload}-${local.environment}"
+            location = local.location
           }
         }
       }
@@ -53,8 +53,8 @@ resource "azurerm_resource_group_template_deployment" "nexus_cluster" {
       {
         type       = "Microsoft.NetworkCloud/clusters"
         apiVersion = "2023-07-01"
-        name       = "nexus-cluster-${var.environment}"
-        location   = var.location
+        name       = "nexus-cluster-${local.environment}"
+        location   = local.location
         tags       = local.tags
         extendedLocation = {
           name = "placeholder-custom-location"
@@ -63,7 +63,7 @@ resource "azurerm_resource_group_template_deployment" "nexus_cluster" {
         properties = {
           clusterType     = "SingleRack"
           clusterVersion  = "3.12.0"
-          networkFabricId = "[resourceId('Microsoft.ManagedNetworkFabric/networkFabricControllers', 'nfc-${var.workload}-${var.environment}')]"
+          networkFabricId = "[resourceId('Microsoft.ManagedNetworkFabric/networkFabricControllers', 'nfc-${var.workload}-${local.environment}')]"
           aggregatorOrSingleRackDefinition = {
             networkRackId                     = "placeholder-rack-id"
             rackSerialNumber                  = "AA1234"
