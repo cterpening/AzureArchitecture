@@ -1,23 +1,19 @@
-data "azurerm_client_config" "current" {}
+﻿locals {
+  # ---------------------------------------------------------------------------
+  # CAF resource naming — change names here only, not in resource files
+  # ---------------------------------------------------------------------------
+  resource_group_name = "rg-backup-policy-vms-${var.environment}"
+  log_analytics_name  = "log-backup-policy-vms-${var.environment}"
+  identity_name       = "id-backup-policy-vms-${var.environment}"
 
-resource "random_string" "suffix" {
-  length  = 6
-  special = false
-  upper   = false
-}
+  name_prefix = "${var.workload}-${var.environment}-${random_string.suffix.result}"
 
-locals {
-  resource_suffix = var.resource_suffix != "" ? var.resource_suffix : random_string.suffix.result
-
-  common_tags = merge(
-    {
-      Environment        = var.environment
-      Workload           = var.project_name
-      ManagedBy          = "Terraform"
-      Owner              = var.owner
-      CostCenter         = var.cost_center
-      DataClassification = var.data_classification
-    },
-    var.tags
-  )
+  common_tags = {
+    Environment        = var.environment
+    Workload           = var.workload
+    ManagedBy          = "Terraform"
+    Owner              = var.owner
+    CostCenter         = var.cost_center
+    DataClassification = var.data_classification
+  }
 }
