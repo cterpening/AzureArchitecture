@@ -1,4 +1,4 @@
-# Azure Resource Graph — Shared KQL query
+﻿# Azure Resource Graph — Shared KQL query
 
 # Resource Graph shared queries are stored as Microsoft.ResourceGraph/queries
 resource "azurerm_resource_group_template_deployment" "resource_graph_query" {
@@ -14,7 +14,7 @@ resource "azurerm_resource_group_template_deployment" "resource_graph_query" {
         type       = "Microsoft.ResourceGraph/queries"
         apiVersion = "2020-04-01-preview"
         name       = local.shared_query_name
-        location   = var.location
+        location   = local.location
         tags       = local.tags
         properties = {
           query       = "Resources | where type =~ 'microsoft.compute/virtualmachines' | project name, location, resourceGroup, tags | order by name asc"
