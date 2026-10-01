@@ -1,25 +1,36 @@
-# Monitoring and Diagnostics for AKS
-# Log Analytics Workspace
-resource "azurerm_log_analytics_workspace" "aks" {
-  name                = local.naming.log_analytics
-  location            = azurerm_resource_group.aks.location
-  resource_group_name = azurerm_resource_group.aks.name
-  sku                 = var.log_analytics_workspace_sku
-  retention_in_days   = var.log_analytics_retention_days
-  tags                = var.tags
+﻿# ---------------------------------------------------------------------------
+# Optional CAF monitoring — set enable_monitoring = false to skip
+# ---------------------------------------------------------------------------
+
+resource "azurerm_log_analytics_workspace" "main" {
+  count = var.enable_monitoring ? 1 : 0
+
+  name                = local.log_analytics_name
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  sku                 = "PerGB2018"
+  retention_in_days   = var.log_retention_days
+  tags                = local.tags
 }
 
-# Diagnostic Settings for AKS
-resource "azurerm_monitor_diagnostic_setting" "aks" {
-  name                       = local.naming.diagnostics
-  target_resource_id         = azurerm_kubernetes_cluster.aks.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.aks.id
+resource "azurerm_user_assigned_identity" "main" {
+  count = var.enable_monitoring ? 1 : 0
 
-  dynamic "enabled_log" {
-    for_each = local.diagnostic_logs
-    content {
-      category = enabled_log.value
-    }
+  name                = local.identity_name
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  tags                = local.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  count = var.enable_monitoring ? 1 : 0
+
+  name                       = "diag-aks-baseline-${var.environment}"
+  target_resource_id         = azurerm_resource_group.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+
+  enabled_log {
+    category_group = "allLogs"
   }
 
   metric {
