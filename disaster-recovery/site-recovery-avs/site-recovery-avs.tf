@@ -4,7 +4,7 @@
 
 resource "azurerm_resource_group" "primary" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
@@ -15,7 +15,7 @@ resource "azurerm_resource_group" "secondary" {
 }
 
 resource "azurerm_recovery_services_vault" "main" {
-  name                = "rsv-${var.workload}-${var.environment}"
+  name                = "rsv-${var.workload}-${local.environment}"
   resource_group_name = azurerm_resource_group.secondary.name
   location            = azurerm_resource_group.secondary.location
   sku                 = "Standard"
@@ -28,7 +28,7 @@ resource "azurerm_recovery_services_vault" "main" {
 }
 
 resource "azurerm_site_recovery_replication_policy" "main" {
-  name                                                 = "asr-policy-vmware-${var.environment}"
+  name                                                 = "asr-policy-vmware-${local.environment}"
   resource_group_name                                  = azurerm_resource_group.secondary.name
   recovery_vault_name                                  = azurerm_recovery_services_vault.main.name
   recovery_point_retention_in_minutes                  = 1440
@@ -36,35 +36,35 @@ resource "azurerm_site_recovery_replication_policy" "main" {
 }
 
 resource "azurerm_site_recovery_fabric" "primary" {
-  name                = "fabric-primary-${var.environment}"
+  name                = "fabric-primary-${local.environment}"
   resource_group_name = azurerm_resource_group.secondary.name
   recovery_vault_name = azurerm_recovery_services_vault.main.name
-  location            = var.location
+  location            = local.location
 }
 
 resource "azurerm_site_recovery_fabric" "secondary" {
-  name                = "fabric-secondary-${var.environment}"
+  name                = "fabric-secondary-${local.environment}"
   resource_group_name = azurerm_resource_group.secondary.name
   recovery_vault_name = azurerm_recovery_services_vault.main.name
   location            = var.secondary_location
 }
 
 resource "azurerm_site_recovery_protection_container" "primary" {
-  name                 = "pc-primary-${var.environment}"
+  name                 = "pc-primary-${local.environment}"
   resource_group_name  = azurerm_resource_group.secondary.name
   recovery_vault_name  = azurerm_recovery_services_vault.main.name
   recovery_fabric_name = azurerm_site_recovery_fabric.primary.name
 }
 
 resource "azurerm_site_recovery_protection_container" "secondary" {
-  name                 = "pc-secondary-${var.environment}"
+  name                 = "pc-secondary-${local.environment}"
   resource_group_name  = azurerm_resource_group.secondary.name
   recovery_vault_name  = azurerm_recovery_services_vault.main.name
   recovery_fabric_name = azurerm_site_recovery_fabric.secondary.name
 }
 
 resource "azurerm_site_recovery_protection_container_mapping" "main" {
-  name                                      = "pcm-${var.environment}"
+  name                                      = "pcm-${local.environment}"
   resource_group_name                       = azurerm_resource_group.secondary.name
   recovery_vault_name                       = azurerm_recovery_services_vault.main.name
   recovery_fabric_name                      = azurerm_site_recovery_fabric.primary.name
