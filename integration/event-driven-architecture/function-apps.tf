@@ -1,10 +1,10 @@
-# ============================================================================
+﻿# ============================================================================
 # Function Apps Resources
 # ============================================================================
 
 # App Service Plan for Function Apps
 resource "azurerm_service_plan" "main" {
-  name                = "asp-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "asp-${var.project_name}-${local.environment}-${local.resource_suffix}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   os_type             = "Linux"
@@ -15,7 +15,7 @@ resource "azurerm_service_plan" "main" {
 
 # Function App - Event Grid Processor
 resource "azurerm_linux_function_app" "eventgrid_processor" {
-  name                       = "func-eg-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                       = "func-eg-${var.project_name}-${local.environment}-${local.resource_suffix}"
   location                   = azurerm_resource_group.main.location
   resource_group_name        = azurerm_resource_group.main.name
   service_plan_id            = azurerm_service_plan.main.id
@@ -47,7 +47,7 @@ resource "azurerm_linux_function_app" "eventgrid_processor" {
 
 # Function App - Service Bus Processor
 resource "azurerm_linux_function_app" "servicebus_processor" {
-  name                       = "func-sb-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                       = "func-sb-${var.project_name}-${local.environment}-${local.resource_suffix}"
   location                   = azurerm_resource_group.main.location
   resource_group_name        = azurerm_resource_group.main.name
   service_plan_id            = azurerm_service_plan.main.id
