@@ -1,4 +1,4 @@
-# Azure Migrate — Migration project infrastructure
+﻿# Azure Migrate — Migration project infrastructure
 # azurerm_migrate_project does not exist in 3.x — use ARM template deployment
 
 resource "azurerm_log_analytics_workspace" "this" {
@@ -33,7 +33,7 @@ resource "azurerm_resource_group_template_deployment" "migrate_project" {
         type       = "Microsoft.Migrate/MigrateProjects"
         apiVersion = "2020-05-01"
         name       = local.migrate_project_name
-        location   = var.location
+        location   = local.location
         properties = {
           publicNetworkAccess = "Enabled"
         }
