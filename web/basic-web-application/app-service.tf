@@ -1,4 +1,4 @@
-# App Service Plan
+﻿# App Service Plan
 resource "azurerm_service_plan" "main" {
   name                = "${var.resource_prefix}-asp-${random_string.suffix.result}"
   location            = azurerm_resource_group.main.location
@@ -31,7 +31,7 @@ resource "azurerm_linux_web_app" "main" {
     "APPINSIGHTS_INSTRUMENTATIONKEY"             = azurerm_application_insights.main.instrumentation_key
     "APPLICATIONINSIGHTS_CONNECTION_STRING"      = azurerm_application_insights.main.connection_string
     "ApplicationInsightsAgent_EXTENSION_VERSION" = "~3"
-    "ASPNETCORE_ENVIRONMENT"                     = var.environment
+    "ASPNETCORE_ENVIRONMENT"                     = local.environment
   }
 
   identity {
