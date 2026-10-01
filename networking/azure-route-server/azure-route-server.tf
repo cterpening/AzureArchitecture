@@ -4,12 +4,12 @@
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-routeserver-${var.environment}"
+  name                = "vnet-routeserver-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   address_space       = ["10.0.0.0/16"]
@@ -24,7 +24,7 @@ resource "azurerm_subnet" "routeserver" {
 }
 
 resource "azurerm_public_ip" "routeserver" {
-  name                = "pip-routeserver-${var.environment}"
+  name                = "pip-routeserver-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   allocation_method   = "Static"
@@ -33,7 +33,7 @@ resource "azurerm_public_ip" "routeserver" {
 }
 
 resource "azurerm_route_server" "main" {
-  name                             = "rs-${var.environment}"
+  name                             = "rs-${local.environment}"
   resource_group_name              = azurerm_resource_group.main.name
   location                         = azurerm_resource_group.main.location
   sku                              = "Standard"
