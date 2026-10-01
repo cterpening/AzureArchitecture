@@ -1,8 +1,8 @@
-# Azure Batch Account
+﻿# Azure Batch Account
 resource "azurerm_batch_account" "main" {
   name                                = local.batch_account_name
   resource_group_name                 = azurerm_resource_group.main.name
-  location                            = var.location
+  location                            = local.location
   pool_allocation_mode                = var.batch_pool_allocation_mode
   storage_account_id                  = azurerm_storage_account.main.id
   storage_account_authentication_mode = "StorageKeys"

@@ -1,8 +1,8 @@
-# Storage Account for Batch data
+﻿# Storage Account for Batch data
 resource "azurerm_storage_account" "main" {
   name                     = local.storage_account_name
   resource_group_name      = azurerm_resource_group.main.name
-  location                 = var.location
+  location                 = local.location
   account_tier             = var.storage_account_tier
   account_replication_type = var.storage_account_replication_type
   account_kind             = "StorageV2"
