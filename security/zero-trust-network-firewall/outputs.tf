@@ -55,7 +55,7 @@ output "key_vault_uri" {
 
 output "log_analytics_workspace_id" {
   description = "Resource ID of the Log Analytics Workspace"
-  value       = azurerm_log_analytics_workspace.main.id
+  value       = try(azurerm_log_analytics_workspace.main[0].id, null)
 }
 
 output "log_analytics_workspace_name" {

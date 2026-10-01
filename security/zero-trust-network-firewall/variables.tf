@@ -180,3 +180,9 @@ variable "bastion_sku" {
     error_message = "bastion_sku must be Basic or Standard."
   }
 }
+
+variable "enable_monitoring" {
+  description = "Enable Log Analytics workspace, diagnostic settings, and monitoring resources (CAF optional)."
+  type        = bool
+  default     = true
+}
