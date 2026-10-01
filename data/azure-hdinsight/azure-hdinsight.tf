@@ -4,7 +4,7 @@
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
@@ -26,7 +26,7 @@ resource "azurerm_storage_container" "main" {
 }
 
 resource "azurerm_hdinsight_hadoop_cluster" "main" {
-  name                = "hdi-${var.environment}"
+  name                = "hdi-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   cluster_version     = "4.0"
