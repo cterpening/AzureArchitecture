@@ -12,12 +12,12 @@ resource "random_string" "suffix" {
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.common_tags
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "vnet-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   address_space       = ["10.0.0.0/16"]
@@ -52,7 +52,7 @@ resource "azurerm_storage_account" "main" {
 }
 
 resource "azurerm_servicebus_namespace" "main" {
-  name                = "sb-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "sb-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "Standard"
@@ -72,7 +72,7 @@ resource "azurerm_servicebus_queue" "work" {
 }
 
 resource "azurerm_service_plan" "main" {
-  name                = "asp-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "asp-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   os_type             = "Linux"
@@ -81,7 +81,7 @@ resource "azurerm_service_plan" "main" {
 }
 
 resource "azurerm_linux_function_app" "main" {
-  name                       = "func-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                       = "func-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name        = azurerm_resource_group.main.name
   location                   = azurerm_resource_group.main.location
   service_plan_id            = azurerm_service_plan.main.id
