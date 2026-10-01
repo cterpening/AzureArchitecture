@@ -4,17 +4,17 @@
 
 resource "azurerm_log_analytics_workspace" "main" {
   count = var.enable_monitoring ? 1 : 0
-  name                = "log-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "log-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "PerGB2018"
-  retention_in_days   = var.log_retention_days
+  retention_in_days   = local.log_retention_days
   tags                = local.common_tags
 }
 
 resource "azurerm_application_insights" "main" {
   count = var.enable_monitoring ? 1 : 0
-  name                = "appi-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "appi-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   workspace_id        = azurerm_log_analytics_workspace.main[0].id

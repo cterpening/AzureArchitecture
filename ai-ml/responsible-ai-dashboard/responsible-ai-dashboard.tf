@@ -12,7 +12,7 @@ resource "random_string" "suffix" {
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.common_tags
 }
 
@@ -55,7 +55,7 @@ resource "azurerm_container_registry" "main" {
 }
 
 resource "azurerm_machine_learning_workspace" "main" {
-  name                    = "aml-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                    = "aml-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name     = azurerm_resource_group.main.name
   location                = azurerm_resource_group.main.location
   application_insights_id = azurerm_application_insights.main.id
