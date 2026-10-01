@@ -4,7 +4,7 @@
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
@@ -26,7 +26,7 @@ resource "azurerm_storage_data_lake_gen2_filesystem" "main" {
 }
 
 resource "azurerm_synapse_workspace" "main" {
-  name                                 = "synw-${var.environment}"
+  name                                 = "synw-${local.environment}"
   resource_group_name                  = azurerm_resource_group.main.name
   location                             = azurerm_resource_group.main.location
   storage_data_lake_gen2_filesystem_id = azurerm_storage_data_lake_gen2_filesystem.main.id
