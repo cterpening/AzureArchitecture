@@ -6,12 +6,12 @@ data "azurerm_client_config" "current" {}
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-${var.workload}-${var.environment}"
+  name                = "vnet-${var.workload}-${local.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   address_space       = ["10.0.0.0/16"]
@@ -33,7 +33,7 @@ resource "azurerm_subnet" "private_endpoints" {
 }
 
 resource "azurerm_network_security_group" "workload" {
-  name                = "nsg-workload-${var.environment}"
+  name                = "nsg-workload-${local.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   tags                = local.tags
@@ -76,7 +76,7 @@ resource "azurerm_subnet" "firewall" {
 }
 
 resource "azurerm_public_ip" "firewall" {
-  name                = "pip-afw-${var.workload}-${var.environment}"
+  name                = "pip-afw-${var.workload}-${local.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   allocation_method   = "Static"
@@ -86,7 +86,7 @@ resource "azurerm_public_ip" "firewall" {
 }
 
 resource "azurerm_firewall_policy" "main" {
-  name                = "afwp-${var.workload}-${var.environment}"
+  name                = "afwp-${var.workload}-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "Premium"
@@ -99,7 +99,7 @@ resource "azurerm_firewall_policy" "main" {
 }
 
 resource "azurerm_firewall" "main" {
-  name                = "afw-${var.workload}-${var.environment}"
+  name                = "afw-${var.workload}-${local.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   sku_name            = "AZFW_VNet"
@@ -116,7 +116,7 @@ resource "azurerm_firewall" "main" {
 }
 
 resource "azurerm_key_vault" "main" {
-  name                          = "kv-${var.workload}-${var.environment}"
+  name                          = "kv-${var.workload}-${local.environment}"
   location                      = azurerm_resource_group.main.location
   resource_group_name           = azurerm_resource_group.main.name
   tenant_id                     = data.azurerm_client_config.current.tenant_id
