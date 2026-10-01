@@ -12,7 +12,7 @@ resource "random_string" "suffix" {
 
 resource "azurerm_resource_group" "primary" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.common_tags
 }
 
@@ -78,7 +78,7 @@ resource "azurerm_site_recovery_fabric" "primary" {
   name                = "fabric-primary-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.dr.name
   recovery_vault_name = azurerm_recovery_services_vault.dr.name
-  location            = var.location
+  location            = local.location
 }
 
 resource "azurerm_site_recovery_fabric" "dr" {

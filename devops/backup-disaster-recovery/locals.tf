@@ -1,4 +1,6 @@
 ﻿locals {
+  log_retention_days = var.log_retention_days
+  location           = var.location
   resource_suffix     = var.resource_suffix != "" ? var.resource_suffix : random_string.suffix.result
   resource_group_name = "rg-${var.project_name}-${var.environment}-${local.resource_suffix}"
   # Primary region resources
