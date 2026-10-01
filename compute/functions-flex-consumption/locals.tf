@@ -1,4 +1,6 @@
-locals {
+﻿locals {
+  log_retention_days = var.log_retention_days
+  location           = var.location
   resource_group_name = "rg-${var.workload}-${var.environment}"
   plan_name           = "asp-flex-${var.workload}-${var.environment}"
   func_name           = "func-${var.workload}-${var.environment}"
