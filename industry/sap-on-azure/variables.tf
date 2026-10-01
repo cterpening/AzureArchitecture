@@ -253,3 +253,9 @@ variable "log_retention_days" {
     error_message = "log_retention_days must be between 30 and 730."
   }
 }
+
+variable "enable_monitoring" {
+  description = "Enable Log Analytics workspace, diagnostic settings, and monitoring resources (CAF optional)."
+  type        = bool
+  default     = true
+}
