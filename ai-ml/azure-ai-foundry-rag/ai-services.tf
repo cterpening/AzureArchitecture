@@ -47,7 +47,7 @@ resource "azurerm_search_service" "main" {
 resource "azurerm_monitor_diagnostic_setting" "search" {
   name                       = "diag-srch-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_search_service.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
 
   enabled_log {
     category = "OperationLogs"
