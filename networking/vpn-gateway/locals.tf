@@ -1,0 +1,17 @@
+﻿locals {
+  # ---------------------------------------------------------------------------
+  # CAF resource naming — change names here only, not in resource files
+  # ---------------------------------------------------------------------------
+  resource_group_name = "rg-vpn-gateway-${var.environment}"
+  log_analytics_name  = "log-vpn-gateway-${var.environment}"
+  identity_name       = "id-vpn-gateway-${var.environment}"
+
+  tags = {
+    Environment        = var.environment
+    Workload           = "vpngw"
+    ManagedBy          = "terraform"
+    Owner              = var.owner
+    CostCenter         = var.cost_center
+    DataClassification = "internal"
+  }
+}
