@@ -1,4 +1,5 @@
 resource "azurerm_log_analytics_workspace" "main" {
+  count = var.enable_monitoring ? 1 : 0
   name                = "log-${local.name_prefix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
@@ -8,20 +9,22 @@ resource "azurerm_log_analytics_workspace" "main" {
 }
 
 resource "azurerm_application_insights" "main" {
+  count = var.enable_monitoring ? 1 : 0
   name                = "appi-${local.name_prefix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
-  workspace_id        = azurerm_log_analytics_workspace.main.id
+  workspace_id        = azurerm_log_analytics_workspace.main[0].id
   application_type    = "web"
   tags                = merge(local.common_tags, var.tags)
 }
 
 # Standard web test — pings the health endpoint every 5 min from 3 locations
 resource "azurerm_application_insights_standard_web_test" "health" {
+  count = var.enable_monitoring ? 1 : 0
   name                    = "webtest-health-${local.name_prefix}"
   resource_group_name     = azurerm_resource_group.main.name
   location                = azurerm_resource_group.main.location
-  application_insights_id = azurerm_application_insights.main.id
+  application_insights_id = azurerm_application_insights.main[0].id
   geo_locations           = ["us-ca-sjc-azr", "us-va-ash-azr", "emea-nl-ams-azr"]
   frequency               = 300 # seconds
   timeout                 = 30
@@ -41,9 +44,10 @@ resource "azurerm_application_insights_standard_web_test" "health" {
 
 # Alert fires when availability drops below threshold
 resource "azurerm_monitor_metric_alert" "availability" {
+  count = var.enable_monitoring ? 1 : 0
   name                = "alert-availability-${local.name_prefix}"
   resource_group_name = azurerm_resource_group.main.name
-  scopes              = [azurerm_application_insights.main.id]
+  scopes              = [azurerm_application_insights.main[0].id]
   description         = "Fires when health endpoint availability drops below ${var.availability_threshold}%"
   severity            = 1
   frequency           = "PT5M"
@@ -64,6 +68,7 @@ resource "azurerm_monitor_metric_alert" "availability" {
 }
 
 resource "azurerm_monitor_action_group" "main" {
+  count = var.enable_monitoring ? 1 : 0
   name                = "ag-${local.name_prefix}"
   resource_group_name = azurerm_resource_group.main.name
   short_name          = "healthalert"
@@ -76,9 +81,10 @@ resource "azurerm_monitor_action_group" "main" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "app_service" {
+  count = var.enable_monitoring ? 1 : 0
   name                       = "diag-app-service"
   target_resource_id         = azurerm_linux_web_app.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
     category_group = "allLogs"

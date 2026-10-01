@@ -20,7 +20,7 @@ output "app_service_principal_id" {
 
 output "log_analytics_workspace_id" {
   description = "Log Analytics workspace resource ID"
-  value       = azurerm_log_analytics_workspace.main.id
+  value       = try(azurerm_log_analytics_workspace.main[0].id, null)
 }
 
 output "application_insights_instrumentation_key" {
