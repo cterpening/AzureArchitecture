@@ -51,3 +51,15 @@ variable "profile_name" {
   type        = string
   default     = "tm-profile-dev-sandbox"
 }
+
+variable "enable_monitoring" {
+  description = "Enable Log Analytics workspace, diagnostic settings, and monitoring resources (CAF optional)."
+  type        = bool
+  default     = true
+}
+
+variable "log_retention_days" {
+  description = "Log Analytics workspace retention in days."
+  type        = number
+  default     = 30
+}
