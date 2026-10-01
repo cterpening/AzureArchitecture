@@ -1,4 +1,4 @@
-# ---------------------------------------------------------------------------
+﻿# ---------------------------------------------------------------------------
 # Log Analytics Workspace
 # ---------------------------------------------------------------------------
 
@@ -8,7 +8,7 @@ resource "azurerm_log_analytics_workspace" "main" {
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "PerGB2018"
-  retention_in_days   = var.log_retention_days
+  retention_in_days   = local.log_retention_days
   tags                = local.common_tags
 }
 
@@ -32,7 +32,7 @@ resource "azurerm_application_insights" "main" {
 
 resource "azurerm_monitor_diagnostic_setting" "openai" {
   count = var.enable_monitoring ? 1 : 0
-  name                       = "diag-oai-${var.project_name}-${var.environment}"
+  name                       = "diag-oai-${var.project_name}-${local.environment}"
   target_resource_id         = azurerm_cognitive_account.openai.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
@@ -56,7 +56,7 @@ resource "azurerm_monitor_diagnostic_setting" "openai" {
 
 resource "azurerm_monitor_diagnostic_setting" "storage" {
   count = var.enable_monitoring ? 1 : 0
-  name                       = "diag-st-${var.project_name}-${var.environment}"
+  name                       = "diag-st-${var.project_name}-${local.environment}"
   target_resource_id         = "${azurerm_storage_account.main.id}/blobServices/default"
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
