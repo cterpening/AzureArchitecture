@@ -46,8 +46,8 @@ resource "azurerm_arc_kubernetes_cluster_extension" "container_insights" {
   }
 
   configuration_settings = {
-    "logAnalyticsWorkspaceResourceID" = azurerm_log_analytics_workspace.main.id
-    "omsagent.secret.wsid"            = azurerm_log_analytics_workspace.main.workspace_id
+    "logAnalyticsWorkspaceResourceID" = try(azurerm_log_analytics_workspace.main[0].id, null)
+    "omsagent.secret.wsid"            = try(azurerm_log_analytics_workspace.main[0].workspace_id, null)
   }
 
   depends_on = [azurerm_arc_kubernetes_cluster.clusters]

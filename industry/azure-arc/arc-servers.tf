@@ -16,7 +16,7 @@ resource "azurerm_role_assignment" "arc_onboarding_role" {
 }
 
 resource "azurerm_role_assignment" "arc_law_contributor" {
-  scope                = azurerm_log_analytics_workspace.main.id
+  scope                = try(azurerm_log_analytics_workspace.main[0].id, null)
   role_definition_name = "Log Analytics Contributor"
   principal_id         = azurerm_user_assigned_identity.arc_onboarding.principal_id
 }
@@ -54,11 +54,11 @@ resource "azurerm_arc_machine_extension" "mma" {
   type           = each.value.os_type == "windows" ? "MicrosoftMonitoringAgent" : "OmsAgentForLinux"
 
   settings = jsonencode({
-    workspaceId = azurerm_log_analytics_workspace.main.workspace_id
+    workspaceId = try(azurerm_log_analytics_workspace.main[0].workspace_id, null)
   })
 
   protected_settings = jsonencode({
-    workspaceKey = azurerm_log_analytics_workspace.main.primary_shared_key
+    workspaceKey = try(azurerm_log_analytics_workspace.main[0].primary_shared_key, null)
   })
 
   tags = local.tags

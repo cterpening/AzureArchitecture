@@ -10,7 +10,7 @@ output "resource_group_id" {
 
 output "log_analytics_workspace_id" {
   description = "Resource ID of the Log Analytics workspace"
-  value       = azurerm_log_analytics_workspace.main.id
+  value       = try(azurerm_log_analytics_workspace.main[0].id, null)
 }
 
 output "log_analytics_workspace_key" {

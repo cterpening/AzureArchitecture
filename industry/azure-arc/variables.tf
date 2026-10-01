@@ -147,3 +147,9 @@ variable "cost_center" {
   type        = string
   default     = "shared"
 }
+
+variable "enable_monitoring" {
+  description = "Enable Log Analytics workspace, diagnostic settings, and monitoring resources (CAF optional)."
+  type        = bool
+  default     = true
+}
