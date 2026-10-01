@@ -1,0 +1,13 @@
+﻿# ---------------------------------------------------------------------------
+# Core workload resources
+# ---------------------------------------------------------------------------
+
+resource "azurerm_resource_group" "main" {
+  name     = local.resource_group_name
+  location = var.location
+  tags     = local.tags
+}
+
+resource "azurerm_sentinel_log_analytics_workspace_onboarding" "main" {
+  workspace_id = azurerm_log_analytics_workspace.main.id
+}
