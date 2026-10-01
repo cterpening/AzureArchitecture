@@ -1,9 +1,9 @@
-###############################################################################
+﻿###############################################################################
 # Primary App Service (eastus2)
 ###############################################################################
 resource "azurerm_service_plan" "primary" {
   name                = local.primary_plan_name
-  location            = var.location
+  location            = local.location
   resource_group_name = azurerm_resource_group.main.name
   os_type             = "Linux"
   sku_name            = "B1"
@@ -12,7 +12,7 @@ resource "azurerm_service_plan" "primary" {
 
 resource "azurerm_linux_web_app" "primary" {
   name                = local.primary_app_name
-  location            = var.location
+  location            = local.location
   resource_group_name = azurerm_resource_group.main.name
   service_plan_id     = azurerm_service_plan.primary.id
   https_only          = true
