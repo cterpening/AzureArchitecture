@@ -12,7 +12,7 @@ resource "random_string" "suffix" {
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.common_tags
 }
 
@@ -51,7 +51,7 @@ resource "azurerm_storage_container" "gold" {
 }
 
 resource "azurerm_databricks_workspace" "main" {
-  name                        = "dbw-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                        = "dbw-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name         = azurerm_resource_group.main.name
   location                    = azurerm_resource_group.main.location
   sku                         = var.databricks_sku
@@ -69,7 +69,7 @@ resource "azurerm_databricks_workspace" "main" {
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "vnet-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   address_space       = ["10.10.0.0/16"]
@@ -115,7 +115,7 @@ resource "azurerm_subnet" "private" {
 }
 
 resource "azurerm_network_security_group" "main" {
-  name                = "nsg-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "nsg-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   tags                = local.common_tags
