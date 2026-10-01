@@ -4,12 +4,12 @@
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = "stoaml${var.environment}"
+  name                     = "stoaml${local.environment}"
   resource_group_name      = azurerm_resource_group.main.name
   location                 = azurerm_resource_group.main.location
   account_tier             = "Standard"
@@ -19,7 +19,7 @@ resource "azurerm_storage_account" "main" {
 }
 
 resource "azurerm_key_vault" "main" {
-  name                     = "kv-aml-${var.environment}"
+  name                     = "kv-aml-${local.environment}"
   location                 = azurerm_resource_group.main.location
   resource_group_name      = azurerm_resource_group.main.name
   tenant_id                = "00000000-0000-0000-0000-000000000000"
@@ -29,7 +29,7 @@ resource "azurerm_key_vault" "main" {
 }
 
 resource "azurerm_machine_learning_workspace" "main" {
-  name                    = "aml-${var.environment}"
+  name                    = "aml-${local.environment}"
   location                = azurerm_resource_group.main.location
   resource_group_name     = azurerm_resource_group.main.name
   application_insights_id = azurerm_application_insights.main.id

@@ -4,7 +4,7 @@
 
 resource "azurerm_application_insights" "main" {
   count = var.enable_monitoring ? 1 : 0
-  name                = "appi-aml-${var.environment}"
+  name                = "appi-aml-${local.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   application_type    = "web"
@@ -13,7 +13,7 @@ resource "azurerm_application_insights" "main" {
 
 resource "azurerm_log_analytics_workspace" "main" {
   count = var.enable_monitoring ? 1 : 0
-  name                = "log-ml-studio-${var.environment}"
+  name                = "log-ml-studio-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "PerGB2018"
