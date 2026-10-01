@@ -12,7 +12,7 @@ resource "random_string" "suffix" {
 
 resource "azurerm_resource_group" "main" {
   name     = local.rg_name
-  location = var.location
+  location = local.location
   tags     = local.common_tags
 }
 
