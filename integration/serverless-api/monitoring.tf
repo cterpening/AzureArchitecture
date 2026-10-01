@@ -1,5 +1,7 @@
 # Log Analytics Workspace
 resource "azurerm_log_analytics_workspace" "main" {
+  count = var.enable_monitoring ? 1 : 0
+
   name                = "${var.resource_prefix}-law-${random_string.suffix.result}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
@@ -10,19 +12,23 @@ resource "azurerm_log_analytics_workspace" "main" {
 
 # Application Insights
 resource "azurerm_application_insights" "main" {
+  count = var.enable_monitoring ? 1 : 0
+
   name                = "${var.resource_prefix}-ai-${random_string.suffix.result}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
-  workspace_id        = azurerm_log_analytics_workspace.main.id
+  workspace_id        = azurerm_log_analytics_workspace.main[0].id
   application_type    = "web"
   tags                = var.tags
 }
 
 # Diagnostic Settings - Function App
 resource "azurerm_monitor_diagnostic_setting" "function_app" {
+  count = var.enable_monitoring ? 1 : 0
+
   name                       = "${var.resource_prefix}-func-diag"
   target_resource_id         = azurerm_linux_function_app.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
     category = "FunctionAppLogs"
@@ -36,9 +42,11 @@ resource "azurerm_monitor_diagnostic_setting" "function_app" {
 
 # Diagnostic Settings - API Management
 resource "azurerm_monitor_diagnostic_setting" "apim" {
+  count = var.enable_monitoring ? 1 : 0
+
   name                       = "${var.resource_prefix}-apim-diag"
   target_resource_id         = azurerm_api_management.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
     category = "GatewayLogs"
@@ -52,6 +60,8 @@ resource "azurerm_monitor_diagnostic_setting" "apim" {
 
 # Budget Alert
 resource "azurerm_consumption_budget_resource_group" "main" {
+  count = var.enable_monitoring ? 1 : 0
+
   name              = "${var.resource_prefix}-budget"
   resource_group_id = azurerm_resource_group.main.id
   amount            = var.monthly_budget_amount
