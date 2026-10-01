@@ -4,7 +4,7 @@
 
 resource "azurerm_resource_group" "rg" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
@@ -21,7 +21,7 @@ resource "azurerm_resource_group_template_deployment" "eventgrid_namespace" {
         type       = "Microsoft.EventGrid/namespaces"
         apiVersion = "2023-12-15-preview"
         name       = "evgns-${local.prefix}"
-        location   = var.location
+        location   = local.location
         identity = {
           type = "SystemAssigned"
         }
@@ -105,7 +105,7 @@ resource "azurerm_resource_group_template_deployment" "eventgrid_namespace" {
 
 resource "azurerm_eventhub_namespace" "ehn" {
   name                = "evhns-${local.prefix}"
-  location            = var.location
+  location            = local.location
   resource_group_name = azurerm_resource_group.rg.name
   sku                 = "Standard"
   capacity            = 1
