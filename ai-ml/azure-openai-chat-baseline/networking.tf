@@ -1,8 +1,8 @@
-# Virtual Network (only created if private endpoints are enabled)
+﻿# Virtual Network (only created if private endpoints are enabled)
 resource "azurerm_virtual_network" "main" {
   count               = var.enable_private_endpoints ? 1 : 0
   name                = local.vnet_name
-  location            = var.location
+  location            = local.location
   resource_group_name = azurerm_resource_group.main.name
   address_space       = [var.vnet_address_space]
 
@@ -86,7 +86,7 @@ resource "azurerm_subnet" "key_vault" {
 resource "azurerm_network_security_group" "private_endpoints" {
   count               = var.enable_private_endpoints ? 1 : 0
   name                = "${local.vnet_name}-private-endpoints-nsg"
-  location            = var.location
+  location            = local.location
   resource_group_name = azurerm_resource_group.main.name
 
   security_rule {
@@ -127,7 +127,7 @@ resource "azurerm_subnet_network_security_group_association" "private_endpoints"
 resource "azurerm_network_security_group" "app_service" {
   count               = var.enable_private_endpoints ? 1 : 0
   name                = "${local.vnet_name}-app-service-nsg"
-  location            = var.location
+  location            = local.location
   resource_group_name = azurerm_resource_group.main.name
 
   security_rule {

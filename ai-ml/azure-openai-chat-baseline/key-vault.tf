@@ -1,10 +1,10 @@
-# Get current client configuration
+﻿# Get current client configuration
 data "azurerm_client_config" "current" {}
 
 # Azure Key Vault
 resource "azurerm_key_vault" "main" {
   name                       = local.key_vault_name
-  location                   = var.location
+  location                   = local.location
   resource_group_name        = azurerm_resource_group.main.name
   tenant_id                  = data.azurerm_client_config.current.tenant_id
   sku_name                   = "standard"
@@ -107,7 +107,7 @@ resource "azurerm_key_vault_secret" "content_safety_key" {
 resource "azurerm_private_endpoint" "key_vault" {
   count               = var.enable_private_endpoints ? 1 : 0
   name                = "${local.key_vault_name}-pe"
-  location            = var.location
+  location            = local.location
   resource_group_name = azurerm_resource_group.main.name
   subnet_id           = azurerm_subnet.private_endpoints[0].id
 

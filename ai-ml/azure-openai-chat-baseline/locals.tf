@@ -1,4 +1,6 @@
-locals {
+﻿locals {
+  log_retention_days = var.log_retention_days
+  location           = var.location
   # Common naming convention
   name_prefix = "${var.project_name}-${var.environment}"
 

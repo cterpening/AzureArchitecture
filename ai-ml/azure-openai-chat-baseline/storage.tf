@@ -1,8 +1,8 @@
-# Storage Account for documents and application data
+﻿# Storage Account for documents and application data
 resource "azurerm_storage_account" "main" {
   name                     = local.storage_name
   resource_group_name      = azurerm_resource_group.main.name
-  location                 = var.location
+  location                 = local.location
   account_tier             = "Standard"
   account_replication_type = var.storage_replication_type
   account_kind             = "StorageV2"
@@ -70,7 +70,7 @@ resource "azurerm_storage_container" "embeddings" {
 resource "azurerm_private_endpoint" "storage_blob" {
   count               = var.enable_private_endpoints ? 1 : 0
   name                = "${local.storage_name}-blob-pe"
-  location            = var.location
+  location            = local.location
   resource_group_name = azurerm_resource_group.main.name
   subnet_id           = azurerm_subnet.private_endpoints[0].id
 
