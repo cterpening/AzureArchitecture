@@ -17,7 +17,7 @@ resource "azurerm_log_analytics_linked_service" "automation" {
   count = var.enable_update_management ? 1 : 0
 
   resource_group_name = azurerm_resource_group.main.name
-  workspace_id        = azurerm_log_analytics_workspace.main.id
+  workspace_id        = try(azurerm_log_analytics_workspace.main[0].id, null)
   read_access_id      = azurerm_automation_account.main[0].id
 }
 
