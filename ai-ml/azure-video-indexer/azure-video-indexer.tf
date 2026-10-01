@@ -4,7 +4,7 @@
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
@@ -20,8 +20,8 @@ resource "azurerm_resource_group_template_deployment" "video_indexer" {
       {
         type       = "Microsoft.VideoIndexer/accounts"
         apiVersion = "2024-01-01"
-        name       = "vi-${var.environment}"
-        location   = var.location
+        name       = "vi-${local.environment}"
+        location   = local.location
         identity = {
           type = "SystemAssigned"
         }
