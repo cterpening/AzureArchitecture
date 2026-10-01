@@ -10,7 +10,7 @@ resource "random_string" "suffix" {
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.common_tags
 }
 
@@ -50,7 +50,7 @@ resource "azurerm_storage_container" "media" {
 }
 
 resource "azurerm_static_web_app" "main" {
-  name                = "swa-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "swa-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = var.static_web_app_location
   sku_tier            = var.swa_sku_tier
@@ -59,7 +59,7 @@ resource "azurerm_static_web_app" "main" {
 }
 
 resource "azurerm_cdn_profile" "main" {
-  name                = "cdn-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "cdn-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = "global"
   sku                 = var.cdn_sku
