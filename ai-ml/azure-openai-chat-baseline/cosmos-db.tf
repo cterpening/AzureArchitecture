@@ -1,7 +1,7 @@
-# Azure Cosmos DB Account
+﻿# Azure Cosmos DB Account
 resource "azurerm_cosmosdb_account" "main" {
   name                = local.cosmos_name
-  location            = var.location
+  location            = local.location
   resource_group_name = azurerm_resource_group.main.name
   offer_type          = "Standard"
   kind                = "GlobalDocumentDB"
@@ -13,7 +13,7 @@ resource "azurerm_cosmosdb_account" "main" {
   }
 
   geo_location {
-    location          = var.location
+    location          = local.location
     failover_priority = 0
   }
 
@@ -109,7 +109,7 @@ resource "azurerm_cosmosdb_sql_container" "messages" {
 resource "azurerm_private_endpoint" "cosmos" {
   count               = var.enable_private_endpoints ? 1 : 0
   name                = "${local.cosmos_name}-pe"
-  location            = var.location
+  location            = local.location
   resource_group_name = azurerm_resource_group.main.name
   subnet_id           = azurerm_subnet.private_endpoints[0].id
 

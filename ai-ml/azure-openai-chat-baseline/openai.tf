@@ -1,7 +1,7 @@
-# Azure OpenAI Service
+﻿# Azure OpenAI Service
 resource "azurerm_cognitive_account" "openai" {
   name                = local.openai_name
-  location            = var.location
+  location            = local.location
   resource_group_name = azurerm_resource_group.main.name
   kind                = "OpenAI"
   sku_name            = var.openai_sku_name
@@ -69,7 +69,7 @@ resource "azurerm_cognitive_deployment" "embedding" {
 resource "azurerm_private_endpoint" "openai" {
   count               = var.enable_private_endpoints ? 1 : 0
   name                = "${local.openai_name}-pe"
-  location            = var.location
+  location            = local.location
   resource_group_name = azurerm_resource_group.main.name
   subnet_id           = azurerm_subnet.private_endpoints[0].id
 

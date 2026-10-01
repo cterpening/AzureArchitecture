@@ -1,8 +1,8 @@
-# Azure Cognitive Search Service
+﻿# Azure Cognitive Search Service
 resource "azurerm_search_service" "main" {
   name                = local.search_name
   resource_group_name = azurerm_resource_group.main.name
-  location            = var.location
+  location            = local.location
   sku                 = var.search_sku
 
   # Enable semantic search for better relevance
@@ -26,7 +26,7 @@ resource "azurerm_search_service" "main" {
 resource "azurerm_private_endpoint" "search" {
   count               = var.enable_private_endpoints ? 1 : 0
   name                = "${local.search_name}-pe"
-  location            = var.location
+  location            = local.location
   resource_group_name = azurerm_resource_group.main.name
   subnet_id           = azurerm_subnet.private_endpoints[0].id
 

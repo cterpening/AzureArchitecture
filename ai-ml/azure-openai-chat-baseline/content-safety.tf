@@ -1,8 +1,8 @@
-# Azure Content Safety Service (optional)
+﻿# Azure Content Safety Service (optional)
 resource "azurerm_cognitive_account" "content_safety" {
   count               = var.enable_content_safety ? 1 : 0
   name                = local.content_safety_name
-  location            = var.location
+  location            = local.location
   resource_group_name = azurerm_resource_group.main.name
   kind                = "ContentSafety"
   sku_name            = "S0"
@@ -34,7 +34,7 @@ resource "azurerm_cognitive_account" "content_safety" {
 resource "azurerm_private_endpoint" "content_safety" {
   count               = var.enable_content_safety && var.enable_private_endpoints ? 1 : 0
   name                = "${local.content_safety_name}-pe"
-  location            = var.location
+  location            = local.location
   resource_group_name = azurerm_resource_group.main.name
   subnet_id           = azurerm_subnet.private_endpoints[0].id
 
