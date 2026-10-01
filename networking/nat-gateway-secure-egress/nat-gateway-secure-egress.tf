@@ -10,12 +10,12 @@ resource "random_string" "suffix" {
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.common_tags
 }
 
 resource "azurerm_public_ip_prefix" "nat" {
-  name                = "pip-prefix-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "pip-prefix-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   prefix_length       = var.public_ip_prefix_length
@@ -25,7 +25,7 @@ resource "azurerm_public_ip_prefix" "nat" {
 }
 
 resource "azurerm_public_ip" "nat" {
-  name                = "pip-nat-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "pip-nat-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   allocation_method   = "Static"
@@ -35,7 +35,7 @@ resource "azurerm_public_ip" "nat" {
 }
 
 resource "azurerm_nat_gateway" "main" {
-  name                    = "ng-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                    = "ng-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name     = azurerm_resource_group.main.name
   location                = azurerm_resource_group.main.location
   sku_name                = "Standard"
@@ -55,7 +55,7 @@ resource "azurerm_nat_gateway_public_ip_prefix_association" "main" {
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "vnet-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   address_space       = [var.vnet_address_space]
@@ -118,7 +118,7 @@ resource "azurerm_subnet_network_security_group_association" "workload" {
 }
 
 resource "azurerm_public_ip" "bastion" {
-  name                = "pip-bastion-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "pip-bastion-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   allocation_method   = "Static"
@@ -128,7 +128,7 @@ resource "azurerm_public_ip" "bastion" {
 }
 
 resource "azurerm_bastion_host" "main" {
-  name                = "bas-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "bas-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   tags                = local.common_tags
@@ -141,7 +141,7 @@ resource "azurerm_bastion_host" "main" {
 }
 
 resource "azurerm_network_watcher" "main" {
-  name                = "nw-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "nw-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   tags                = local.common_tags
