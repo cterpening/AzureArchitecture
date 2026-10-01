@@ -18,7 +18,7 @@ resource "random_password" "pg_admin" {
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.common_tags
 }
 
@@ -48,7 +48,7 @@ resource "azurerm_key_vault_secret" "pg_admin_password" {
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "vnet-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   address_space       = [var.vnet_address_space]
@@ -87,7 +87,7 @@ resource "azurerm_private_dns_zone_virtual_network_link" "pg" {
 }
 
 resource "azurerm_postgresql_flexible_server" "main" {
-  name                   = "psql-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                   = "psql-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name    = azurerm_resource_group.main.name
   location               = azurerm_resource_group.main.location
   version                = var.pg_version
