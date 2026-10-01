@@ -4,13 +4,13 @@
 
 resource "azurerm_resource_group" "rg" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
 resource "azurerm_cognitive_account" "content_safety" {
   name                          = "cogs-${local.prefix}"
-  location                      = var.location
+  location                      = local.location
   resource_group_name           = azurerm_resource_group.rg.name
   kind                          = "ContentSafety"
   sku_name                      = "S0"
@@ -25,7 +25,7 @@ resource "azurerm_cognitive_account" "content_safety" {
 
 resource "azurerm_virtual_network" "vnet" {
   name                = "vnet-${local.prefix}"
-  location            = var.location
+  location            = local.location
   resource_group_name = azurerm_resource_group.rg.name
   address_space       = ["10.0.0.0/16"]
   tags                = local.tags
@@ -40,7 +40,7 @@ resource "azurerm_subnet" "private_endpoint_subnet" {
 
 resource "azurerm_private_endpoint" "cs_pe" {
   name                = "pe-${local.prefix}-cs"
-  location            = var.location
+  location            = local.location
   resource_group_name = azurerm_resource_group.rg.name
   subnet_id           = azurerm_subnet.private_endpoint_subnet.id
 
@@ -56,7 +56,7 @@ resource "azurerm_private_endpoint" "cs_pe" {
 
 resource "azurerm_cognitive_account" "openai" {
   name                          = "oai-${local.prefix}"
-  location                      = var.location
+  location                      = local.location
   resource_group_name           = azurerm_resource_group.rg.name
   kind                          = "OpenAI"
   sku_name                      = "S0"
