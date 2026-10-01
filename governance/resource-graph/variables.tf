@@ -1,41 +1,35 @@
-variable "location" {
-  description = "Azure region"
+﻿variable "location" {
+  description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
 }
 
 variable "environment" {
-  description = "Deployment environment"
+  description = "Deployment environment (dev, staging, prod)."
   type        = string
   default     = "dev"
 }
 
-variable "workload" {
-  description = "Workload name"
-  type        = string
-  default     = "resgraph"
-}
-
 variable "owner" {
-  description = "Owner email / team"
+  description = "Owner or team responsible for this workload (CAF tag)."
   type        = string
-  default     = "governance-team@example.com"
+  default     = "platform-team@example.com"
 }
 
 variable "cost_center" {
-  description = "Cost center code"
+  description = "Cost center code for billing attribution (CAF tag)."
   type        = string
-  default     = "CC-GOV-001"
+  default     = "CC-000"
 }
 
 variable "enable_monitoring" {
-  description = "Enable monitoring resources (Log Analytics, UAMI, diagnostic settings)"
+  description = "Enable Log Analytics workspace, diagnostics, and monitoring resources (CAF optional)."
   type        = bool
   default     = true
 }
 
 variable "log_retention_days" {
-  description = "Number of days to retain logs in Log Analytics"
+  description = "Log Analytics workspace retention in days."
   type        = number
   default     = 30
 }
