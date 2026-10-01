@@ -12,12 +12,12 @@ resource "random_string" "suffix" {
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.common_tags
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "vnet-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   address_space       = ["10.0.0.0/16"]
@@ -61,7 +61,7 @@ resource "azurerm_role_assignment" "aci_acr_pull" {
 }
 
 resource "azurerm_container_group" "web" {
-  name                = "aci-web-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "aci-web-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   ip_address_type     = "Private"
@@ -94,7 +94,7 @@ resource "azurerm_container_group" "web" {
     }
 
     environment_variables = {
-      ENVIRONMENT = var.environment
+      ENVIRONMENT = local.environment
     }
   }
 
@@ -107,7 +107,7 @@ resource "azurerm_container_group" "web" {
 }
 
 resource "azurerm_container_group" "init" {
-  name                = "aci-init-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "aci-init-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   ip_address_type     = "None"
@@ -124,7 +124,7 @@ resource "azurerm_container_group" "init" {
     commands = ["/bin/sh", "-c", "echo 'init completed'"]
 
     environment_variables = {
-      ENVIRONMENT = var.environment
+      ENVIRONMENT = local.environment
     }
   }
 }
