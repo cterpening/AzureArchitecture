@@ -87,7 +87,7 @@ resource "azurerm_cosmosdb_sql_container" "device_events" {
 resource "azurerm_monitor_diagnostic_setting" "cosmosdb" {
   name                       = "diag-cosmos-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_cosmosdb_account.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
 
   enabled_log { category = "DataPlaneRequests" }
   enabled_log { category = "QueryRuntimeStatistics" }

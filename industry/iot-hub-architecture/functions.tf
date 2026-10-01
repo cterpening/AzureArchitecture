@@ -43,14 +43,14 @@ resource "azurerm_linux_function_app" "main" {
     "KeyVaultUri" = azurerm_key_vault.main.vault_uri
 
     # Application Insights
-    "APPLICATIONINSIGHTS_CONNECTION_STRING" = azurerm_application_insights.main.connection_string
+    "APPLICATIONINSIGHTS_CONNECTION_STRING" = try(azurerm_application_insights.main[0].connection_string, null)
     "FUNCTIONS_WORKER_RUNTIME"              = "python"
     "AzureWebJobsStorage"                   = azurerm_storage_account.main.primary_connection_string
   }
 
   site_config {
-    application_insights_connection_string = azurerm_application_insights.main.connection_string
-    application_insights_key               = azurerm_application_insights.main.instrumentation_key
+    application_insights_connection_string = try(azurerm_application_insights.main[0].connection_string, null)
+    application_insights_key               = try(azurerm_application_insights.main[0].instrumentation_key, null)
 
     application_stack {
       python_version = "3.11"
@@ -64,7 +64,7 @@ resource "azurerm_linux_function_app" "main" {
 resource "azurerm_monitor_diagnostic_setting" "functions" {
   name                       = "diag-func-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_linux_function_app.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
 
   enabled_log { category = "FunctionAppLogs" }
 
