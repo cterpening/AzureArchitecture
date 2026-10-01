@@ -4,7 +4,7 @@
 
 resource "azurerm_log_analytics_workspace" "main" {
   count = var.enable_monitoring ? 1 : 0
-  name                = "log-fwmgr-${var.environment}"
+  name                = "log-fwmgr-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "PerGB2018"
