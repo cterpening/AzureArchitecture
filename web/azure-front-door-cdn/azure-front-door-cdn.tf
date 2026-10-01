@@ -4,19 +4,19 @@
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
 resource "azurerm_cdn_frontdoor_profile" "main" {
-  name                = "afd-cdn-${var.environment}"
+  name                = "afd-cdn-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
   sku_name            = "Standard_AzureFrontDoor"
   tags                = local.tags
 }
 
 resource "azurerm_cdn_frontdoor_endpoint" "main" {
-  name                     = "ep-${var.environment}"
+  name                     = "ep-${local.environment}"
   cdn_frontdoor_profile_id = azurerm_cdn_frontdoor_profile.main.id
   tags                     = local.tags
 }
