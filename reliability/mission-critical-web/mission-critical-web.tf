@@ -4,7 +4,7 @@
 
 resource "azurerm_resource_group" "primary" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
@@ -15,14 +15,14 @@ resource "azurerm_resource_group" "secondary" {
 }
 
 resource "azurerm_cdn_frontdoor_profile" "main" {
-  name                = "afd-${var.workload}-${var.environment}"
+  name                = "afd-${var.workload}-${local.environment}"
   resource_group_name = azurerm_resource_group.primary.name
   sku_name            = "Premium_AzureFrontDoor"
   tags                = local.tags
 }
 
 resource "azurerm_kubernetes_cluster" "primary" {
-  name                = "aks-${var.workload}-primary-${var.environment}"
+  name                = "aks-${var.workload}-primary-${local.environment}"
   location            = azurerm_resource_group.primary.location
   resource_group_name = azurerm_resource_group.primary.name
   dns_prefix          = "${var.workload}-primary"
@@ -42,7 +42,7 @@ resource "azurerm_kubernetes_cluster" "primary" {
 }
 
 resource "azurerm_kubernetes_cluster" "secondary" {
-  name                = "aks-${var.workload}-secondary-${var.environment}"
+  name                = "aks-${var.workload}-secondary-${local.environment}"
   location            = azurerm_resource_group.secondary.location
   resource_group_name = azurerm_resource_group.secondary.name
   dns_prefix          = "${var.workload}-secondary"
@@ -62,7 +62,7 @@ resource "azurerm_kubernetes_cluster" "secondary" {
 }
 
 resource "azurerm_cosmosdb_account" "main" {
-  name                = "cosmos-${var.workload}-${var.environment}"
+  name                = "cosmos-${var.workload}-${local.environment}"
   location            = azurerm_resource_group.primary.location
   resource_group_name = azurerm_resource_group.primary.name
   offer_type          = "Standard"
@@ -78,7 +78,7 @@ resource "azurerm_cosmosdb_account" "main" {
   }
 
   geo_location {
-    location          = var.location
+    location          = local.location
     failover_priority = 0
     zone_redundant    = true
   }
