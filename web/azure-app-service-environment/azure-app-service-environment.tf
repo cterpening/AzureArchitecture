@@ -4,12 +4,12 @@
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-ase-${var.environment}"
+  name                = "vnet-ase-${local.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   address_space       = ["10.30.0.0/16"]
@@ -34,7 +34,7 @@ resource "azurerm_subnet" "ase" {
 }
 
 resource "azurerm_app_service_environment_v3" "main" {
-  name                = "ase-${var.environment}"
+  name                = "ase-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
   subnet_id           = azurerm_subnet.ase.id
   tags                = local.tags
@@ -43,7 +43,7 @@ resource "azurerm_app_service_environment_v3" "main" {
 }
 
 resource "azurerm_service_plan" "main" {
-  name                       = "asp-ase-${var.environment}"
+  name                       = "asp-ase-${local.environment}"
   resource_group_name        = azurerm_resource_group.main.name
   location                   = azurerm_resource_group.main.location
   os_type                    = "Linux"
