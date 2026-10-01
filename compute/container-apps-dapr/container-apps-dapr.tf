@@ -4,13 +4,13 @@
 
 resource "azurerm_resource_group" "rg" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
 resource "azurerm_container_app_environment" "env" {
   name                       = "cae-${local.prefix}"
-  location                   = var.location
+  location                   = local.location
   resource_group_name        = azurerm_resource_group.rg.name
   log_analytics_workspace_id = azurerm_log_analytics_workspace.law.id
   tags                       = local.tags
@@ -18,7 +18,7 @@ resource "azurerm_container_app_environment" "env" {
 
 resource "azurerm_servicebus_namespace" "sb" {
   name                = "sb-${local.prefix}"
-  location            = var.location
+  location            = local.location
   resource_group_name = azurerm_resource_group.rg.name
   sku                 = "Standard"
   tags                = local.tags
@@ -38,7 +38,7 @@ resource "azurerm_servicebus_subscription" "processor" {
 resource "azurerm_container_registry" "acr" {
   name                = "acr${replace(local.prefix, "-", "")}"
   resource_group_name = azurerm_resource_group.rg.name
-  location            = var.location
+  location            = local.location
   sku                 = "Basic"
   admin_enabled       = false
   tags                = local.tags
