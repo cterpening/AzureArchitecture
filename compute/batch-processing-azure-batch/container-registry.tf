@@ -1,10 +1,10 @@
-# Azure Container Registry (optional, for containerized workloads)
+﻿# Azure Container Registry (optional, for containerized workloads)
 resource "azurerm_container_registry" "main" {
   count = var.enable_container_registry ? 1 : 0
 
   name                = local.container_registry_name
   resource_group_name = azurerm_resource_group.main.name
-  location            = var.location
+  location            = local.location
   sku                 = var.container_registry_sku
   admin_enabled       = true
 

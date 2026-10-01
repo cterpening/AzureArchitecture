@@ -1,8 +1,8 @@
-# Key Vault for secrets management
+﻿# Key Vault for secrets management
 resource "azurerm_key_vault" "main" {
   name                       = local.key_vault_name
   resource_group_name        = azurerm_resource_group.main.name
-  location                   = var.location
+  location                   = local.location
   tenant_id                  = data.azurerm_client_config.current.tenant_id
   sku_name                   = var.key_vault_sku
   soft_delete_retention_days = var.key_vault_soft_delete_retention_days

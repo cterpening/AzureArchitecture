@@ -1,9 +1,9 @@
-# Azure Batch Pool
+﻿# Azure Batch Pool
 resource "azurerm_batch_pool" "main" {
   name                = local.batch_pool_name
   resource_group_name = azurerm_resource_group.main.name
   account_name        = azurerm_batch_account.main.name
-  display_name        = "Batch Pool - ${var.environment}"
+  display_name        = "Batch Pool - ${local.environment}"
   vm_size             = var.batch_pool_vm_size
   node_agent_sku_id   = var.batch_pool_node_agent_sku
 
@@ -100,8 +100,8 @@ resource "azurerm_batch_pool" "main" {
 
 # User Assigned Identity for Batch Pool
 resource "azurerm_user_assigned_identity" "batch_pool" {
-  name                = "id-batch-pool-${var.environment}"
+  name                = "id-batch-pool-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
-  location            = var.location
+  location            = local.location
   tags                = local.common_tags
 }

@@ -1,10 +1,10 @@
-# Virtual Network
+﻿# Virtual Network
 resource "azurerm_virtual_network" "main" {
   count = var.enable_vnet_integration ? 1 : 0
 
   name                = local.vnet_name
   resource_group_name = azurerm_resource_group.main.name
-  location            = var.location
+  location            = local.location
   address_space       = var.vnet_address_space
 
   tags = local.common_tags
@@ -42,7 +42,7 @@ resource "azurerm_network_security_group" "batch" {
 
   name                = local.nsg_name
   resource_group_name = azurerm_resource_group.main.name
-  location            = var.location
+  location            = local.location
 
   # Allow outbound to Storage
   security_rule {
