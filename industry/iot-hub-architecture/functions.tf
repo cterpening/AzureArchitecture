@@ -1,9 +1,9 @@
-# ---------------------------------------------------------------------------
+﻿# ---------------------------------------------------------------------------
 # Azure Functions — event-driven processing of telemetry and alerts
 # ---------------------------------------------------------------------------
 
 resource "azurerm_service_plan" "functions" {
-  name                = "asp-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = "asp-${var.project_name}-${local.environment}-${local.resource_suffix}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   os_type             = "Linux"
@@ -13,7 +13,7 @@ resource "azurerm_service_plan" "functions" {
 }
 
 resource "azurerm_linux_function_app" "main" {
-  name                       = "func-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                       = "func-${var.project_name}-${local.environment}-${local.resource_suffix}"
   location                   = azurerm_resource_group.main.location
   resource_group_name        = azurerm_resource_group.main.name
   service_plan_id            = azurerm_service_plan.functions.id
@@ -62,7 +62,7 @@ resource "azurerm_linux_function_app" "main" {
 
 # Diagnostic settings — Function App
 resource "azurerm_monitor_diagnostic_setting" "functions" {
-  name                       = "diag-func-${var.project_name}-${var.environment}"
+  name                       = "diag-func-${var.project_name}-${local.environment}"
   target_resource_id         = azurerm_linux_function_app.main.id
   log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
 
