@@ -51,3 +51,9 @@ variable "prometheus_retention_days" {
   type        = number
   default     = 8
 }
+
+variable "enable_monitoring" {
+  description = "Monitoring is the core function of this pattern and is always enabled. This variable exists for interface consistency with other patterns."
+  type        = bool
+  default     = true
+}
