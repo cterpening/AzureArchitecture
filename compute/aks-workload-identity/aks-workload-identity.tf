@@ -6,15 +6,15 @@ data "azurerm_client_config" "current" {}
 
 resource "azurerm_resource_group" "rg" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
 resource "azurerm_kubernetes_cluster" "aks" {
   name                = "aks-${local.prefix}"
-  location            = var.location
+  location            = local.location
   resource_group_name = azurerm_resource_group.rg.name
-  dns_prefix          = "aks-wi-${var.environment}"
+  dns_prefix          = "aks-wi-${local.environment}"
   kubernetes_version  = var.kubernetes_version
 
   # Enable OIDC issuer for Workload Identity
@@ -49,7 +49,7 @@ resource "azurerm_kubernetes_cluster" "aks" {
 
 resource "azurerm_key_vault" "kv" {
   name                       = "kv-${local.prefix}"
-  location                   = var.location
+  location                   = local.location
   resource_group_name        = azurerm_resource_group.rg.name
   tenant_id                  = data.azurerm_client_config.current.tenant_id
   sku_name                   = "standard"

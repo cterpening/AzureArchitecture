@@ -5,7 +5,7 @@
 resource "azurerm_log_analytics_workspace" "law" {
   count = var.enable_monitoring ? 1 : 0
   name                = "law-${local.prefix}"
-  location            = var.location
+  location            = local.location
   resource_group_name = azurerm_resource_group.rg.name
   sku                 = "PerGB2018"
   retention_in_days   = 30
@@ -15,7 +15,7 @@ resource "azurerm_log_analytics_workspace" "law" {
 resource "azurerm_user_assigned_identity" "workload" {
   count = var.enable_monitoring ? 1 : 0
   name                = "id-${local.prefix}-workload"
-  location            = var.location
+  location            = local.location
   resource_group_name = azurerm_resource_group.rg.name
   tags                = local.tags
 }
