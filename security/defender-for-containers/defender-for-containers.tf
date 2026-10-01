@@ -4,7 +4,7 @@
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
@@ -14,7 +14,7 @@ resource "azurerm_security_center_subscription_pricing" "containers" {
 }
 
 resource "azurerm_kubernetes_cluster" "main" {
-  name                = "aks-${var.workload}-${var.environment}"
+  name                = "aks-${var.workload}-${local.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   dns_prefix          = "aks-${var.workload}"
