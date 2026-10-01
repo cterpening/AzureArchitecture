@@ -1,0 +1,17 @@
+﻿locals {
+  # ---------------------------------------------------------------------------
+  # CAF resource naming — change names here only, not in resource files
+  # ---------------------------------------------------------------------------
+  resource_group_name = "rg-entra-external-id-${var.environment}"
+  log_analytics_name  = "log-entra-external-id-${var.environment}"
+  identity_name       = "id-entra-external-id-${var.environment}"
+
+  tags = {
+    Environment        = var.environment
+    Workload           = var.workload
+    ManagedBy          = "Terraform"
+    Owner              = var.owner
+    CostCenter         = var.cost_center
+    DataClassification = var.data_classification
+  }
+}
