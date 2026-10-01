@@ -4,12 +4,12 @@
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
 resource "azurerm_policy_definition" "inherit_rg_tags" {
-  name         = "inherit-rg-tags-${var.environment}"
+  name         = "inherit-rg-tags-${local.environment}"
   policy_type  = "Custom"
   mode         = "Indexed"
   display_name = "Inherit Resource Group Tags"
