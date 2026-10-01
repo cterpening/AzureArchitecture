@@ -4,12 +4,12 @@
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
 resource "azurerm_api_management" "main" {
-  name                = "apim-${var.workload}-${var.environment}"
+  name                = "apim-${var.workload}-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   publisher_name      = "Platform Team"
@@ -23,7 +23,7 @@ resource "azurerm_api_management" "main" {
 }
 
 resource "azurerm_eventgrid_topic" "main" {
-  name                = "egt-${var.workload}-${var.environment}"
+  name                = "egt-${var.workload}-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   tags                = local.tags
@@ -34,7 +34,7 @@ resource "azurerm_eventgrid_topic" "main" {
 }
 
 resource "azurerm_eventgrid_event_subscription" "sub1" {
-  name  = "sub-handler-1-${var.environment}"
+  name  = "sub-handler-1-${local.environment}"
   scope = azurerm_eventgrid_topic.main.id
 
   webhook_endpoint {
@@ -43,7 +43,7 @@ resource "azurerm_eventgrid_event_subscription" "sub1" {
 }
 
 resource "azurerm_eventgrid_event_subscription" "sub2" {
-  name  = "sub-handler-2-${var.environment}"
+  name  = "sub-handler-2-${local.environment}"
   scope = azurerm_eventgrid_topic.main.id
 
   webhook_endpoint {
