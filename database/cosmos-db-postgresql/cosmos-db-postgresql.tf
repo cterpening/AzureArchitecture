@@ -12,12 +12,12 @@ resource "random_string" "suffix" {
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.common_tags
 }
 
 resource "azurerm_cosmosdb_postgresql_cluster" "main" {
-  name                            = "citus-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                            = "citus-${var.project_name}-${local.environment}-${local.resource_suffix}"
   resource_group_name             = azurerm_resource_group.main.name
   location                        = azurerm_resource_group.main.location
   administrator_login_password    = var.admin_password
