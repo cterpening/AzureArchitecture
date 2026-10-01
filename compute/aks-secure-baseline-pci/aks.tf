@@ -34,7 +34,7 @@ resource "azurerm_kubernetes_cluster" "main" {
     outbound_type       = "userDefinedRouting"
   }
 
-  oms_agent { log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id }
+  oms_agent { log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null) }
   azure_policy_enabled              = true
   role_based_access_control_enabled = true
 
