@@ -1,4 +1,5 @@
 resource "azurerm_log_analytics_workspace" "main" {
+  count = var.enable_monitoring ? 1 : 0
   name                = local.log_analytics_name
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
@@ -12,9 +13,10 @@ resource "azurerm_log_analytics_workspace" "main" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_monitor_diagnostic_setting" "key_vault" {
+  count = var.enable_monitoring ? 1 : 0
   name                       = "diag-kv-${var.environment}"
   target_resource_id         = azurerm_key_vault.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
     category = "AuditEvent"
@@ -31,11 +33,12 @@ resource "azurerm_monitor_diagnostic_setting" "key_vault" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_monitor_diagnostic_setting" "ilb_ascs" {
+  count = var.enable_monitoring ? 1 : 0
   count = var.enable_ha ? 1 : 0
 
   name                       = "diag-ilb-ascs-${var.environment}"
   target_resource_id         = azurerm_lb.ascs[0].id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   metric {
     category = "AllMetrics"
@@ -48,11 +51,12 @@ resource "azurerm_monitor_diagnostic_setting" "ilb_ascs" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_monitor_diagnostic_setting" "ilb_hana" {
+  count = var.enable_monitoring ? 1 : 0
   count = var.enable_ha ? 1 : 0
 
   name                       = "diag-ilb-hana-${var.environment}"
   target_resource_id         = azurerm_lb.hana[0].id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   metric {
     category = "AllMetrics"
