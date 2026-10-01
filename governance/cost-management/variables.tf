@@ -39,3 +39,9 @@ variable "budget_alert_email" {
   type        = string
   default     = "finops@contoso.com"
 }
+
+variable "enable_monitoring" {
+  description = "Monitoring is the core function of this pattern and is always enabled. This variable exists for interface consistency with other patterns."
+  type        = bool
+  default     = true
+}
