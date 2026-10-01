@@ -207,9 +207,9 @@ resource "azurerm_network_watcher_flow_log" "workload" {
 
   traffic_analytics {
     enabled               = true
-    workspace_id          = azurerm_log_analytics_workspace.main.workspace_id
+    workspace_id          = try(azurerm_log_analytics_workspace.main[0].workspace_id, null)
     workspace_region      = azurerm_resource_group.main.location
-    workspace_resource_id = azurerm_log_analytics_workspace.main.id
+    workspace_resource_id = try(azurerm_log_analytics_workspace.main[0].id, null)
     interval_in_minutes   = 10
   }
 }
