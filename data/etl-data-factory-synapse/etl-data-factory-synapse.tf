@@ -4,12 +4,12 @@
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = "stadl${var.environment}"
+  name                     = "stadl${local.environment}"
   resource_group_name      = azurerm_resource_group.main.name
   location                 = azurerm_resource_group.main.location
   account_tier             = "Standard"
@@ -34,7 +34,7 @@ resource "azurerm_storage_data_lake_gen2_filesystem" "curated" {
 }
 
 resource "azurerm_data_factory" "main" {
-  name                = "adf-${var.workload}-${var.environment}"
+  name                = "adf-${var.workload}-${local.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   tags                = local.tags
@@ -45,7 +45,7 @@ resource "azurerm_data_factory" "main" {
 }
 
 resource "azurerm_synapse_workspace" "main" {
-  name                                 = "syn-${var.workload}-${var.environment}"
+  name                                 = "syn-${var.workload}-${local.environment}"
   resource_group_name                  = azurerm_resource_group.main.name
   location                             = azurerm_resource_group.main.location
   storage_data_lake_gen2_filesystem_id = azurerm_storage_data_lake_gen2_filesystem.curated.id
