@@ -4,12 +4,12 @@
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
 resource "azurerm_cosmosdb_account" "main" {
-  name                = "cosmos-${var.workload}-${var.environment}"
+  name                = "cosmos-${var.workload}-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   offer_type          = "Standard"
@@ -29,7 +29,7 @@ resource "azurerm_cosmosdb_account" "main" {
   }
 
   geo_location {
-    location          = var.location
+    location          = local.location
     failover_priority = 0
   }
 
