@@ -4,7 +4,7 @@
 
 resource "azurerm_application_insights" "main" {
   count = var.enable_monitoring ? 1 : 0
-  name                = "appi-ai-foundry-${var.environment}"
+  name                = "appi-ai-foundry-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   application_type    = "web"
@@ -13,7 +13,7 @@ resource "azurerm_application_insights" "main" {
 
 resource "azurerm_user_assigned_identity" "main" {
   count = var.enable_monitoring ? 1 : 0
-  name                = "id-${var.workload}-${var.environment}"
+  name                = "id-${var.workload}-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   tags                = local.tags
@@ -21,7 +21,7 @@ resource "azurerm_user_assigned_identity" "main" {
 
 resource "azurerm_log_analytics_workspace" "main" {
   count = var.enable_monitoring ? 1 : 0
-  name                = "log-${var.workload}-${var.environment}"
+  name                = "log-${var.workload}-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "PerGB2018"

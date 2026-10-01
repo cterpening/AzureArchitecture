@@ -4,12 +4,12 @@
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
-  location = var.location
+  location = local.location
   tags     = local.tags
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = "staifoundry${var.environment}"
+  name                     = "staifoundry${local.environment}"
   resource_group_name      = azurerm_resource_group.main.name
   location                 = azurerm_resource_group.main.location
   account_tier             = "Standard"
@@ -18,7 +18,7 @@ resource "azurerm_storage_account" "main" {
 }
 
 resource "azurerm_key_vault" "main" {
-  name                = "kv-ai-foundry-${var.environment}"
+  name                = "kv-ai-foundry-${local.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku_name            = "standard"
@@ -40,8 +40,8 @@ resource "azurerm_resource_group_template_deployment" "ai_foundry_hub" {
       {
         type       = "Microsoft.MachineLearningServices/workspaces"
         apiVersion = "2024-01-01-preview"
-        name       = "mlw-hub-${var.workload}-${var.environment}"
-        location   = var.location
+        name       = "mlw-hub-${var.workload}-${local.environment}"
+        location   = local.location
         tags       = local.tags
         kind       = "Hub"
         identity = {
@@ -56,18 +56,18 @@ resource "azurerm_resource_group_template_deployment" "ai_foundry_hub" {
       {
         type       = "Microsoft.MachineLearningServices/workspaces"
         apiVersion = "2024-01-01-preview"
-        name       = "mlw-proj-${var.workload}-${var.environment}"
-        location   = var.location
+        name       = "mlw-proj-${var.workload}-${local.environment}"
+        location   = local.location
         tags       = local.tags
         kind       = "Project"
         identity = {
           type = "SystemAssigned"
         }
         dependsOn = [
-          "[resourceId('Microsoft.MachineLearningServices/workspaces', 'mlw-hub-${var.workload}-${var.environment}')]"
+          "[resourceId('Microsoft.MachineLearningServices/workspaces', 'mlw-hub-${var.workload}-${local.environment}')]"
         ]
         properties = {
-          hubResourceId = "[resourceId('Microsoft.MachineLearningServices/workspaces', 'mlw-hub-${var.workload}-${var.environment}')]"
+          hubResourceId = "[resourceId('Microsoft.MachineLearningServices/workspaces', 'mlw-hub-${var.workload}-${local.environment}')]"
         }
       }
     ]
