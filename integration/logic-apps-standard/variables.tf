@@ -45,3 +45,15 @@ variable "logic_app_subnet_prefix" {
   type        = string
   default     = "10.40.1.0/24"
 }
+
+variable "enable_monitoring" {
+  description = "Enable Log Analytics workspace, diagnostic settings, and monitoring resources (CAF optional)."
+  type        = bool
+  default     = true
+}
+
+variable "log_retention_days" {
+  description = "Log Analytics workspace retention in days."
+  type        = number
+  default     = 30
+}
