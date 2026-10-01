@@ -1,4 +1,4 @@
-# App Service Plan for Functions
+﻿# App Service Plan for Functions
 resource "azurerm_service_plan" "main" {
   name                = "${var.resource_prefix}-asp-${random_string.suffix.result}"
   location            = azurerm_resource_group.main.location
@@ -41,7 +41,7 @@ resource "azurerm_linux_function_app" "main" {
   app_settings = {
     "FUNCTIONS_WORKER_RUNTIME" = "dotnet-isolated"
     "WEBSITE_RUN_FROM_PACKAGE" = "1"
-    "ASPNETCORE_ENVIRONMENT"   = var.environment
+    "ASPNETCORE_ENVIRONMENT"   = local.environment
     "CosmosDbEndpoint"         = var.enable_cosmos_db ? azurerm_cosmosdb_account.main[0].endpoint : ""
     "CosmosDbDatabaseName"     = var.cosmos_database_name
     "CosmosDbContainerName"    = var.cosmos_container_name
