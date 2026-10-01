@@ -30,7 +30,7 @@ output "key_vault_uri" {
 
 output "log_analytics_workspace_id" {
   description = "Log Analytics workspace ID"
-  value       = azurerm_log_analytics_workspace.main.id
+  value       = try(azurerm_log_analytics_workspace.main[0].id, null)
 }
 
 output "managed_identity_principal_id" {
