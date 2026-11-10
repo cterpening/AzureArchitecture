@@ -1,0 +1,50 @@
+{
+  "iconMap": {
+    "azure-openai": {
+      "path": "assets/icons/4859f2c78b6b81acbbaf94e7348cb7dcbe97955a038be903de01cf46a7206aad.svg",
+      "sha256": "4859f2c78b6b81acbbaf94e7348cb7dcbe97955a038be903de01cf46a7206aad",
+      "sourcePath": "Icons/ai + machine learning/03438-icon-service-Azure-OpenAI.svg"
+    },
+    "azurerm_application_insights": {
+      "path": "assets/icons/36c73dea8b1598fbfff84890a2b409600f1339eec8c1bf1a896439e9da8f9dca.svg",
+      "sha256": "36c73dea8b1598fbfff84890a2b409600f1339eec8c1bf1a896439e9da8f9dca",
+      "sourcePath": "Icons/monitor/00012-icon-service-Application-Insights.svg"
+    },
+    "azurerm_key_vault": {
+      "path": "assets/icons/712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97.svg",
+      "sha256": "712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97",
+      "sourcePath": "Icons/security/10245-icon-service-Key-Vaults.svg"
+    },
+    "azurerm_linux_function_app": {
+      "path": "assets/icons/1a6c9c108d5f63f7b78bc6fbc464059acd2eaa8c1d111e9bcd28a8b2cdf470b9.svg",
+      "sha256": "1a6c9c108d5f63f7b78bc6fbc464059acd2eaa8c1d111e9bcd28a8b2cdf470b9",
+      "sourcePath": "Icons/compute/10029-icon-service-Function-Apps.svg"
+    },
+    "azurerm_log_analytics_workspace": {
+      "path": "assets/icons/7a244a8d7260e84be5c904185db7b04994fe6ed345e2b224163bc5f7e3d97ce0.svg",
+      "sha256": "7a244a8d7260e84be5c904185db7b04994fe6ed345e2b224163bc5f7e3d97ce0",
+      "sourcePath": "Icons/monitor/00009-icon-service-Log-Analytics-Workspaces.svg"
+    },
+    "azurerm_search_service": {
+      "path": "assets/icons/f7af1213ce089236593835cb5564d6d3f01358cba6488fe562aa8bbc8adc3b38.svg",
+      "sha256": "f7af1213ce089236593835cb5564d6d3f01358cba6488fe562aa8bbc8adc3b38",
+      "sourcePath": "Icons/ai + machine learning/10044-icon-service-Cognitive-Search.svg"
+    },
+    "azurerm_service_plan": {
+      "path": "assets/icons/76763e2d29dc7315305c578af6f7ca19310670805749ca3b332a1e8cfe45ddd3.svg",
+      "sha256": "76763e2d29dc7315305c578af6f7ca19310670805749ca3b332a1e8cfe45ddd3",
+      "sourcePath": "Icons/app services/00046-icon-service-App-Service-Plans.svg"
+    },
+    "azurerm_storage_account": {
+      "path": "assets/icons/7190d3bb14ce30ce74bd0af873915830fe821e8c5f6ef6f3149e6f7cfb2aa4f7.svg",
+      "sha256": "7190d3bb14ce30ce74bd0af873915830fe821e8c5f6ef6f3149e6f7cfb2aa4f7",
+      "sourcePath": "Icons/storage/10086-icon-service-Storage-Accounts.svg"
+    },
+    "azurerm_user_assigned_identity": {
+      "path": "assets/icons/fa2e0fb863e81d7923b5708bed196e19310867a194d23bea96dddc42e302693c.svg",
+      "sha256": "fa2e0fb863e81d7923b5708bed196e19310867a194d23bea96dddc42e302693c",
+      "sourcePath": "Icons/identity/10227-icon-service-Managed-Identities.svg"
+    }
+  },
+  "version": "1.0.0"
+}

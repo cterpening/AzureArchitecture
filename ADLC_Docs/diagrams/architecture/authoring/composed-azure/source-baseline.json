@@ -1,0 +1,72 @@
+{
+  "ai-chat-baseline": {
+    "ai-ml/azure-openai-chat-baseline/app-service.tf": "4a8cfeb7aaf6b43a8e4bc0cc8aa210a2c8e7d4ae0cb837010ee1a9a039831327",
+    "ai-ml/azure-openai-chat-baseline/content-safety.tf": "81531ab21c7ad12191d9ff88db0bdb92fce578186b68acb325ab88307577e5d2",
+    "ai-ml/azure-openai-chat-baseline/cosmos-db.tf": "e77b7ac78c7f2952ad3cc0e16a2dfc9edfb120a2581e538c24aabcaf052dd778",
+    "ai-ml/azure-openai-chat-baseline/key-vault.tf": "a32b1f692748aac553b21320598113af603254285000f797bb4734558472f740",
+    "ai-ml/azure-openai-chat-baseline/locals.tf": "ab7d7d3761c06fd190afe959434be3268207871e25b4dd1fe68a5839311c8225",
+    "ai-ml/azure-openai-chat-baseline/main.tf": "c665dc6ff2d5d162bc548528e4d23c0e3409ce4d2db41d44360dae4ca4c126e5",
+    "ai-ml/azure-openai-chat-baseline/monitoring.tf": "f9e2582c1f9c8d2c10b20efa443cbee62a952aa17b99405286c4d24e0bc67374",
+    "ai-ml/azure-openai-chat-baseline/networking.tf": "0a26eb5bad564b7f3b1b6021422331305e63f87ff943f125fe1d4272ec3a8ddc",
+    "ai-ml/azure-openai-chat-baseline/openai.tf": "309f9b0ba7cbc7af89e7783996180c46ae9400f89451b4ed87eb292c298ac7a4",
+    "ai-ml/azure-openai-chat-baseline/outputs.tf": "11c144c1e0cde4acc48fc8f35caf320ab22a3f1dbab08482408f41286495af4e",
+    "ai-ml/azure-openai-chat-baseline/rbac.tf": "7ee278d7c724fd3739771a5d62aae4404330c2f115f1e09c00fbad509e7140a6",
+    "ai-ml/azure-openai-chat-baseline/resource-group.tf": "2ce407f56a579a7b06c8f71bce215f5223454c4946b1e3bcf0acdfb02bab83a0",
+    "ai-ml/azure-openai-chat-baseline/search.tf": "a6af13a2a67138008747585657f37326053c2c2a1ccbfea709bd940bfe316e2e",
+    "ai-ml/azure-openai-chat-baseline/storage.tf": "e55b901cbe75b41bf45c3569ef2322e1eb46965975cabffd88499d37a60db22b",
+    "ai-ml/azure-openai-chat-baseline/variables.tf": "6e860f404a9126edc77885cd5fc3dce1dd840c5c8781a4a53891726ec65996ee"
+  },
+  "aks-secure-baseline": {
+    "compute/aks-secure-baseline-pci/acr.tf": "cc5fdeeb37e7cdccfb6b917cc7b36824c6a8bcc2ee7b2123b6c2e3f54ec1141c",
+    "compute/aks-secure-baseline-pci/aks.tf": "196e2c207de0fda3fc6e69ca36d9249c2801e6c0d829b2a5a51901987ca1f5b7",
+    "compute/aks-secure-baseline-pci/identity.tf": "efedc571e6d84662dce0d929710bb47a70d439cbb123b111b9909acdc061662f",
+    "compute/aks-secure-baseline-pci/key-vault.tf": "3a3a2a5399afdbb8d8a45800f085efa84581c6f310a94d270b90ac3b7fe77b8d",
+    "compute/aks-secure-baseline-pci/locals.tf": "b52ff6f30e304fd2d2967f344e4b521b49a2510ece2298538f7885e3d9a2cd16",
+    "compute/aks-secure-baseline-pci/main.tf": "2af319dc62dbe9d7c6e612ca227b5aa9189e5d5e30b7ce0e8b904ee4c03a4fb3",
+    "compute/aks-secure-baseline-pci/monitoring.tf": "5f90e17249c8c43b0c687372525c1b9744e0628380f3189bf0c714ba36942665",
+    "compute/aks-secure-baseline-pci/networking.tf": "9275c330a7e2e4ede1f551fca0226d6fddf8e762b8723ceaf6b7d59dd9cc562b",
+    "compute/aks-secure-baseline-pci/outputs.tf": "04b940fc4919cd50569dd1ce062229eab2d44f2b7734a744bd2530b21aca1cb2",
+    "compute/aks-secure-baseline-pci/resource-group.tf": "1fd1934524b937385ebf98475738cede946b15e46bc2d3d1fe4aff3f3e4f22e8",
+    "compute/aks-secure-baseline-pci/variables.tf": "47fca9dbb4a3f3b6734d49f193b1eeb7df6641a9dffaf20008fcd0baa3d8470a"
+  },
+  "hub-spoke": {
+    "networking/hub-spoke-topology/firewall.tf": "12d76fb2265e4e7ed38a13f04445dfb650c6e0f8050abbefd8cf87700f3a0f85",
+    "networking/hub-spoke-topology/hub-vnet.tf": "cbe425403261f039110a417fc7dceadfd97d63c575fac7c7afefc7cae677a728",
+    "networking/hub-spoke-topology/locals.tf": "8fa635a0fc18029d20925c60f7ce08892fa5a85b38914f3d19ba9d5e2d086ba5",
+    "networking/hub-spoke-topology/main.tf": "8cbb2f491b0a8993d98fa0979a7003687eb30e556b2daffe273964a96d9b2b8d",
+    "networking/hub-spoke-topology/management-lock.tf": "a1344268c1157e9da507129e2a3eff6618531fd3e51a4e4f937caf630c31601c",
+    "networking/hub-spoke-topology/monitoring.tf": "bdb043c8a18b3b936bdf275930adc475d2088c8ccbfbb09803bd5f2138016ae2",
+    "networking/hub-spoke-topology/outputs.tf": "6161446756fca3bb8001a4c5e45a6b226a3ea38b4b2eed4a7283663b32f020a6",
+    "networking/hub-spoke-topology/peering.tf": "95cebc910973b521f7fb7c2403cf2191d122a574a334ac4f2d15a247c7c92626",
+    "networking/hub-spoke-topology/resource-group.tf": "bad9649f67ea657120b8c198412d6a911e864eda8057f4e92713dd27f9e08838",
+    "networking/hub-spoke-topology/spokes.tf": "43e3e24bd2add7dc0a1d728b591f65d8397ddfab54baf55edcce46e12f259339",
+    "networking/hub-spoke-topology/variables.tf": "9255efb73abb6cafca9ef9b56a26f45ed45f3a0349ff7864361a15e4487b090c"
+  },
+  "secure-hybrid": {
+    "networking/secure-hybrid-network/bastion.tf": "ed839f05a6923a73d53ad9f19c4f26a9a21384d6a01d59be04bca8fd315ea87e",
+    "networking/secure-hybrid-network/firewall.tf": "c0e7407c9cd33a5a4d665fe5c6d9073f0a9b456e3086b30e1998ced538906e70",
+    "networking/secure-hybrid-network/locals.tf": "1577e98f22108966c1cf08e7def8141cfcd9982b5a5089e1fb4d2e43bd2aa143",
+    "networking/secure-hybrid-network/main.tf": "41ee247dc7d680b6b551c5f0f28f5d24947c0a78bbe24d3eb9c850e2f72a1c2d",
+    "networking/secure-hybrid-network/monitoring.tf": "ca67770afb1af7dc2599486e91d593a0dedc8d7fd8579a56c63a95a4d015d9e4",
+    "networking/secure-hybrid-network/networking.tf": "f6d92d061290aa8e793f3e86619b367e28ee6f12a772b9ba6a3007f7d067d4fe",
+    "networking/secure-hybrid-network/outputs.tf": "4232403d100604e60bf8a9e4c569561e803b65c0ee9368ee25075a41bff92627",
+    "networking/secure-hybrid-network/resource-group.tf": "2444604bcf85e529161975d59966afda506be2fab25634a13d2d24f60e462115",
+    "networking/secure-hybrid-network/variables.tf": "a6d1cd385550cb3cd430744d5adb49f2415c68d30f1428059368637cc6f88842",
+    "networking/secure-hybrid-network/vpn-gateway.tf": "0bfe7ba4be11bd57fd7cc33ca77313b338786ded910f4b41c23bb9e09be54901"
+  },
+  "zero-trust-firewall": {
+    "security/zero-trust-network-firewall/bastion.tf": "1f1320a55cce69503954e0d9d5f7ea8a25b29ccadbefbc58de964ff040b41818",
+    "security/zero-trust-network-firewall/ddos.tf": "e7a54e5361549b1f561dfdb48582a741541ed70e2b7dfa756c439e3f5fac28bb",
+    "security/zero-trust-network-firewall/firewall.tf": "a7c97b119c7fd22f9cae5adf52ea17474ae1d926cac0897497a8d81bde3ff6cb",
+    "security/zero-trust-network-firewall/identity.tf": "e00f87da401022eaad2dfb6170265571164200b2f2278142bd763718cc8cbd54",
+    "security/zero-trust-network-firewall/key-vault.tf": "2337ebd7fd73b1393031083ae059a1acec77a865242242c31dd3bc63c672bdad",
+    "security/zero-trust-network-firewall/locals.tf": "e98621b8e5bd0f25d0ec0f9dca1df0ad05b93a56b99ac94e42b9c3b518403490",
+    "security/zero-trust-network-firewall/main.tf": "d7112e66c71b7bbe05ec3792e42d49638f48c264c79af0942a8f129958b084ac",
+    "security/zero-trust-network-firewall/monitoring.tf": "d8e233146ec4d372d707c33f765b664cb77cef264930637e54805f1730db3b01",
+    "security/zero-trust-network-firewall/networking.tf": "9234fd4d1a86599c787666a8f234e3177a1f7fab6bee6cdfe309e260860524bb",
+    "security/zero-trust-network-firewall/outputs.tf": "ba99b89775265d66bfd71f9b92d3c0c08e950174dee87e034c4b1a89b5f6c46d",
+    "security/zero-trust-network-firewall/rbac.tf": "5f3205671e5dc0bab5ecb54c87024d21662eda12fa2d193f479d00e68e75166d",
+    "security/zero-trust-network-firewall/resource-group.tf": "780b8e249a8cb914bd697c6f319d7ff911d61c88fb12c04d2eb10e8083ad5b11",
+    "security/zero-trust-network-firewall/variables.tf": "f0f49a16fc14af2f42a82c0317327244eae38abc411c8ab0d83fefae0effd028"
+  }
+}

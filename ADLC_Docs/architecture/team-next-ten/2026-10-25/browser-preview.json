@@ -1,0 +1,52 @@
+[
+  {
+    "case": "devops-delivery-platform",
+    "sheetImagesLoaded": 14,
+    "failures": []
+  },
+  {
+    "case": "batch-compute-platform",
+    "sheetImagesLoaded": 17,
+    "failures": []
+  },
+  {
+    "case": "private-endpoint-hub",
+    "sheetImagesLoaded": 10,
+    "failures": []
+  },
+  {
+    "case": "virtual-desktop-platform",
+    "sheetImagesLoaded": 11,
+    "failures": []
+  },
+  {
+    "case": "arc-hybrid-platform",
+    "sheetImagesLoaded": 9,
+    "failures": []
+  },
+  {
+    "case": "foundry-rag-platform",
+    "sheetImagesLoaded": 11,
+    "failures": []
+  },
+  {
+    "case": "container-apps-platform",
+    "sheetImagesLoaded": 11,
+    "failures": []
+  },
+  {
+    "case": "nat-egress-platform",
+    "sheetImagesLoaded": 11,
+    "failures": []
+  },
+  {
+    "case": "foundry-agent-platform",
+    "sheetImagesLoaded": 11,
+    "failures": []
+  },
+  {
+    "case": "serverless-api-platform",
+    "sheetImagesLoaded": 10,
+    "failures": []
+  }
+]

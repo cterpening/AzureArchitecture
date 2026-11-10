@@ -1,0 +1,180 @@
+{
+  "format": "azure-iac-visual-review",
+  "version": "1.0.0",
+  "runtimeVersion": "2.3.0",
+  "reviewedOn": "2026-10-24",
+  "browser": "Microsoft Edge / Playwright, local SVG previews and file URLs",
+  "reviewer": "Codex; not independent human approval",
+  "cases": [
+    {
+      "case": "zero-trust-firewall",
+      "package": "ADLC_Docs/diagrams/architecture/zero-trust-firewall/v2",
+      "htmlImages": [
+        {
+          "src": "overview.svg",
+          "loaded": true
+        },
+        {
+          "src": "network-connectivity.svg",
+          "loaded": true
+        }
+      ],
+      "localLinksChecked": 267,
+      "brokenLocalLinks": [],
+      "packageDigestsVerified": true,
+      "views": [
+        {
+          "view": "overview",
+          "resourceCards": 11,
+          "svgIcons": 11,
+          "editableDrawioIcons": 11,
+          "sha256": "09a32b52205ef6a648e7e62244423dd334564a7c0e80f106fa32d5bed87e1463"
+        },
+        {
+          "view": "network-connectivity",
+          "resourceCards": 15,
+          "svgIcons": 15,
+          "editableDrawioIcons": 15,
+          "sha256": "244a7a3c8ee44373e23bad1c5049faaf5ef6753a08f91afe5070b3c024ced6f0"
+        }
+      ],
+      "icons": {
+        "embeddedAssets": 7,
+        "mappedTypes": [
+          "azurerm_firewall",
+          "azurerm_firewall_policy",
+          "azurerm_firewall_policy_rule_collection_group",
+          "azurerm_network_security_group",
+          "azurerm_public_ip",
+          "azurerm_route_table",
+          "azurerm_subnet",
+          "azurerm_virtual_network"
+        ],
+        "status": "complete"
+      },
+      "rulesNavigationAndExpansion": "passed",
+      "factsCoverageAndCompositionUnchangedFromV1": true,
+      "bundledIconReplayByteIdentical": true,
+      "svgReview": "Both views inspected: Azure icons visible and clear of labels; Policy rule group label explicit where present; source qualifications retained.",
+      "drawioReview": "Two XML sheets, semantic records and editable icon cells verified; desktop Draw.io interaction not exercised.",
+      "customerLayoutApproval": "pending user review"
+    },
+    {
+      "case": "hub-spoke",
+      "package": "ADLC_Docs/diagrams/architecture/hub-spoke/v2",
+      "htmlImages": [
+        {
+          "src": "overview.svg",
+          "loaded": true
+        },
+        {
+          "src": "network-connectivity.svg",
+          "loaded": true
+        }
+      ],
+      "localLinksChecked": 219,
+      "brokenLocalLinks": [],
+      "packageDigestsVerified": true,
+      "views": [
+        {
+          "view": "overview",
+          "resourceCards": 11,
+          "svgIcons": 11,
+          "editableDrawioIcons": 11,
+          "sha256": "d448e5e3c64bb9ac9a45bbf549a769ce124a8ef557d220e653043b65bcb08860"
+        },
+        {
+          "view": "network-connectivity",
+          "resourceCards": 12,
+          "svgIcons": 12,
+          "editableDrawioIcons": 12,
+          "sha256": "9c95c4f08ba2fdb3275d70da891de4d618d897db8bd220ab085312bc4c4177c8"
+        }
+      ],
+      "icons": {
+        "embeddedAssets": 6,
+        "mappedTypes": [
+          "azurerm_firewall",
+          "azurerm_network_security_group",
+          "azurerm_public_ip",
+          "azurerm_route_table",
+          "azurerm_subnet",
+          "azurerm_virtual_network"
+        ],
+        "status": "complete"
+      },
+      "rulesNavigationAndExpansion": "passed",
+      "factsCoverageAndCompositionUnchangedFromV1": true,
+      "bundledIconReplayByteIdentical": true,
+      "svgReview": "Both views inspected: Azure icons visible and clear of labels; Policy rule group label explicit where present; source qualifications retained.",
+      "drawioReview": "Two XML sheets, semantic records and editable icon cells verified; desktop Draw.io interaction not exercised.",
+      "customerLayoutApproval": "pending user review"
+    },
+    {
+      "case": "secure-hybrid",
+      "package": "ADLC_Docs/diagrams/architecture/secure-hybrid/v2",
+      "htmlImages": [
+        {
+          "src": "overview.svg",
+          "loaded": true
+        },
+        {
+          "src": "network-connectivity.svg",
+          "loaded": true
+        }
+      ],
+      "localLinksChecked": 292,
+      "brokenLocalLinks": [],
+      "packageDigestsVerified": true,
+      "views": [
+        {
+          "view": "overview",
+          "resourceCards": 12,
+          "svgIcons": 12,
+          "editableDrawioIcons": 12,
+          "sha256": "6ba7db5d2602ddace1ead91c110cc5a92ac7dcd24438c297885e570c31ec613e"
+        },
+        {
+          "view": "network-connectivity",
+          "resourceCards": 18,
+          "svgIcons": 18,
+          "editableDrawioIcons": 18,
+          "sha256": "5c5784dedc23f74cc7dc82d8ccec20312de7dee4eb9c4cd80b9428cf074bb242"
+        }
+      ],
+      "icons": {
+        "embeddedAssets": 7,
+        "mappedTypes": [
+          "azurerm_firewall",
+          "azurerm_firewall_policy",
+          "azurerm_firewall_policy_rule_collection_group",
+          "azurerm_network_security_group",
+          "azurerm_public_ip",
+          "azurerm_route_table",
+          "azurerm_subnet",
+          "azurerm_virtual_network"
+        ],
+        "status": "complete"
+      },
+      "rulesNavigationAndExpansion": "passed",
+      "factsCoverageAndCompositionUnchangedFromV1": true,
+      "bundledIconReplayByteIdentical": true,
+      "svgReview": "Both views inspected: Azure icons visible and clear of labels; Policy rule group label explicit where present; source qualifications retained.",
+      "drawioReview": "Two XML sheets, semantic records and editable icon cells verified; desktop Draw.io interaction not exercised.",
+      "customerLayoutApproval": "pending user review"
+    }
+  ],
+  "screenshots": {
+    "hub-spoke-landing.png": "54adb5504510098bfae2d6c5032799965624efed7a6c8983a64f8b46f75767eb",
+    "hub-spoke-network-connectivity.png": "9ec735748a7bc7e01d2c5a72f8a79be9af00796ae4aecaf6c3a56a2075fc9b58",
+    "hub-spoke-overview.png": "84039a192d28b488292e01802e64936e401b4cb23e471c9137e8bd6dce1e5552",
+    "secure-hybrid-landing.png": "7acc4968e45ea1ddf8fe1762e24af7c4df8abcfbf1ffbe5545f864d1230d7940",
+    "secure-hybrid-network-connectivity.png": "a63d203aeac0bd39e8130268390bbd33f4dbcfa9b4cb6bfb5136b6c247e1ecff",
+    "secure-hybrid-overview.png": "1d01b689c81c0203fc324bbb0e146af809ab73fec7265532e95757dc79c128c3",
+    "zero-trust-firewall-landing.png": "5982810608049b9982067609e431e03e6f31c2f3085fbcc74c1f4fbcb9bd83fd",
+    "zero-trust-firewall-network-connectivity.png": "f6524fbc3942441477f05a5c6c13c6f1497fd688e6fe900e7cf49876a27e1dd0",
+    "zero-trust-firewall-overview.png": "43204465ada963d16f3ae7f593a5e88797f31e119c077d5aee9d240c73ee70c8"
+  },
+  "approvedIconReuse": "User approved Azure Firewall Policy icon for rule collection groups with explicit Policy rule group label.",
+  "assessment": "Icon-bearing engineering baseline. Customer composition approval and larger-scope layouts remain future work. All packages retain diagnostic-draft source status."
+}

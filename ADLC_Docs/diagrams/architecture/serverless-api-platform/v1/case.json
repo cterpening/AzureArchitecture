@@ -1,0 +1,18 @@
+{
+  "id": "serverless-api-platform",
+  "notes": [
+    "Configured backend, not a tested API: The code provides an APIM backend/API URL. Deployment of function code, route behavior, API authentication and Cosmos queries were not executed. APIM XML policy content remains in the omission ledger.",
+    "Companion sheets: Review Cosmos partition keys/indexing, Function runtime and CORS, APIM API subscription setting, budgets, diagnostics and Key Vault permissions on their source-linked sheets.",
+    "The original Microsoft URL redirects to https://learn.microsoft.com/en-us/azure/azure-functions/functions-get-started. The local Terraform remains the diagram evidence."
+  ],
+  "reference": {
+    "current": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-get-started",
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/serverless/web-app",
+    "reviewStatus": "article-read",
+    "reviewedOn": "2026-10-25"
+  },
+  "source": "integration/serverless-api",
+  "summary": "Serverless API and data platform with configured relationships and detailed source sheets.",
+  "teamVersion": "v1",
+  "title": "Serverless API and data platform"
+}

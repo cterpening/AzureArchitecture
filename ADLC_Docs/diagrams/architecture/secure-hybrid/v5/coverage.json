@@ -1,0 +1,2032 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_bastion_host.main",
+      "resourceType": "azurerm_bastion_host",
+      "source": {
+        "endLine": 26,
+        "line": 13,
+        "path": "networking/secure-hybrid-network/bastion.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_firewall.main",
+      "resourceType": "azurerm_firewall",
+      "source": {
+        "endLine": 27,
+        "line": 12,
+        "path": "networking/secure-hybrid-network/firewall.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_firewall_policy.main",
+      "resourceType": "azurerm_firewall_policy",
+      "source": {
+        "endLine": 42,
+        "line": 30,
+        "path": "networking/secure-hybrid-network/firewall.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_firewall_policy_rule_collection_group.firewall_association",
+      "resourceType": "azurerm_firewall_policy_rule_collection_group",
+      "source": {
+        "endLine": 157,
+        "line": 148,
+        "path": "networking/secure-hybrid-network/firewall.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_firewall_policy_rule_collection_group.main",
+      "resourceType": "azurerm_firewall_policy_rule_collection_group",
+      "source": {
+        "endLine": 145,
+        "line": 45,
+        "path": "networking/secure-hybrid-network/firewall.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_local_network_gateway.onpremises",
+      "resourceType": "azurerm_local_network_gateway",
+      "source": {
+        "endLine": 68,
+        "line": 61,
+        "path": "networking/secure-hybrid-network/vpn-gateway.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 10,
+        "line": 2,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.bastion",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 156,
+        "line": 141,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.firewall",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 138,
+        "line": 115,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.vnet",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 174,
+        "line": 159,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.vpn_gateway",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 112,
+        "line": 91,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.firewall_health",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 218,
+        "line": 199,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.snat_port_utilization",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 240,
+        "line": 221,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.vpn_tunnel_down",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 196,
+        "line": 177,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_ddos_protection_plan.main",
+      "resourceType": "azurerm_network_ddos_protection_plan",
+      "source": {
+        "endLine": 25,
+        "line": 19,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.dmz",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 126,
+        "line": 69,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.internal",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 186,
+        "line": 129,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_watcher.main",
+      "resourceType": "azurerm_network_watcher",
+      "source": {
+        "endLine": 20,
+        "line": 13,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_network_watcher_flow_log.dmz",
+      "resourceType": "azurerm_network_watcher_flow_log",
+      "source": {
+        "endLine": 60,
+        "line": 35,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_network_watcher_flow_log.internal",
+      "resourceType": "azurerm_network_watcher_flow_log",
+      "source": {
+        "endLine": 88,
+        "line": 63,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_public_ip.bastion",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 10,
+        "line": 2,
+        "path": "networking/secure-hybrid-network/bastion.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_public_ip.firewall",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 9,
+        "line": 2,
+        "path": "networking/secure-hybrid-network/firewall.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_public_ip.vpn_gateway",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 9,
+        "line": 2,
+        "path": "networking/secure-hybrid-network/vpn-gateway.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_public_ip.vpn_gateway_secondary",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 20,
+        "line": 12,
+        "path": "networking/secure-hybrid-network/vpn-gateway.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "networking/secure-hybrid-network/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_route_table.dmz",
+      "resourceType": "azurerm_route_table",
+      "source": {
+        "endLine": 223,
+        "line": 201,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_route_table.internal",
+      "resourceType": "azurerm_route_table",
+      "source": {
+        "endLine": 247,
+        "line": 226,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_account.flow_logs",
+      "resourceType": "azurerm_storage_account",
+      "source": {
+        "endLine": 32,
+        "line": 23,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_subnet.bastion",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 66,
+        "line": 60,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.dmz",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 49,
+        "line": 44,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.firewall",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 41,
+        "line": 36,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.gateway",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 33,
+        "line": 28,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.internal",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 57,
+        "line": 52,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.dmz",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 192,
+        "line": 189,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.internal",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 198,
+        "line": 195,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_route_table_association.dmz",
+      "resourceType": "azurerm_subnet_route_table_association",
+      "source": {
+        "endLine": 253,
+        "line": 250,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_route_table_association.internal",
+      "resourceType": "azurerm_subnet_route_table_association",
+      "source": {
+        "endLine": 259,
+        "line": 256,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 40,
+        "line": 35,
+        "path": "networking/secure-hybrid-network/main.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network.main",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 16,
+        "line": 2,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network_gateway.vpn",
+      "resourceType": "azurerm_virtual_network_gateway",
+      "source": {
+        "endLine": 58,
+        "line": 23,
+        "path": "networking/secure-hybrid-network/vpn-gateway.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network_gateway_connection.onpremises",
+      "resourceType": "azurerm_virtual_network_gateway_connection",
+      "source": {
+        "endLine": 95,
+        "line": 71,
+        "path": "networking/secure-hybrid-network/vpn-gateway.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "fieldsUnprojected": [
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_bastion_host.main",
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "networking/secure-hybrid-network/bastion.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_firewall.main",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "networking/secure-hybrid-network/firewall.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_firewall_policy.main",
+      "source": {
+        "endLine": 35,
+        "line": 35,
+        "path": "networking/secure-hybrid-network/firewall.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_local_network_gateway.onpremises",
+      "source": {
+        "endLine": 67,
+        "line": 67,
+        "path": "networking/secure-hybrid-network/vpn-gateway.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "description",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.firewall_health",
+      "source": {
+        "endLine": 204,
+        "line": 204,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.firewall_health",
+      "source": {
+        "endLine": 217,
+        "line": 217,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "description",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.snat_port_utilization",
+      "source": {
+        "endLine": 226,
+        "line": 226,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.snat_port_utilization",
+      "source": {
+        "endLine": 239,
+        "line": 239,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "description",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.vpn_tunnel_down",
+      "source": {
+        "endLine": 182,
+        "line": 182,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.vpn_tunnel_down",
+      "source": {
+        "endLine": 195,
+        "line": 195,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_network_ddos_protection_plan.main",
+      "source": {
+        "endLine": 24,
+        "line": 24,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_network_security_group.dmz",
+      "source": {
+        "endLine": 73,
+        "line": 73,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_network_security_group.internal",
+      "source": {
+        "endLine": 133,
+        "line": 133,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_public_ip.bastion",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "networking/secure-hybrid-network/bastion.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_public_ip.firewall",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "networking/secure-hybrid-network/firewall.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_public_ip.vpn_gateway",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "networking/secure-hybrid-network/vpn-gateway.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_public_ip.vpn_gateway_secondary",
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "networking/secure-hybrid-network/vpn-gateway.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "networking/secure-hybrid-network/resource-group.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_route_table.dmz",
+      "source": {
+        "endLine": 206,
+        "line": 206,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_route_table.internal",
+      "source": {
+        "endLine": 231,
+        "line": 231,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 39,
+        "line": 39,
+        "path": "networking/secure-hybrid-network/main.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/dynamic[ddos_protection_plan]/content[@L11]",
+      "field": "id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_network_gateway.vpn",
+      "source": {
+        "endLine": 33,
+        "line": 33,
+        "path": "networking/secure-hybrid-network/vpn-gateway.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "shared_key",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_network_gateway_connection.onpremises",
+      "source": {
+        "endLine": 80,
+        "line": 80,
+        "path": "networking/secure-hybrid-network/vpn-gateway.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_network_gateway_connection.onpremises",
+      "source": {
+        "endLine": 82,
+        "line": 82,
+        "path": "networking/secure-hybrid-network/vpn-gateway.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_monitor_metric_alert.snat_port_utilization",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.dmz",
+        "azurerm_network_security_group.internal",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.vpn_gateway",
+        "azurerm_public_ip.vpn_gateway_secondary",
+        "azurerm_resource_group.main",
+        "azurerm_route_table.dmz",
+        "azurerm_route_table.internal",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet_network_security_group_association.dmz",
+        "azurerm_subnet_network_security_group_association.internal",
+        "azurerm_subnet_route_table_association.dmz",
+        "azurerm_subnet_route_table_association.internal",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network_gateway_connection.onpremises"
+      ],
+      "page": "map-overview",
+      "resources": [
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association",
+        "azurerm_firewall_policy_rule_collection_group.main",
+        "azurerm_local_network_gateway.onpremises",
+        "azurerm_subnet.dmz",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.internal",
+        "azurerm_virtual_network.main",
+        "azurerm_virtual_network_gateway.vpn"
+      ],
+      "settings": [
+        "azurerm_firewall.main|resource|sku_name|16",
+        "azurerm_firewall.main|resource|sku_tier|17",
+        "azurerm_firewall.main|resource|threat_intel_mode|18",
+        "azurerm_firewall_policy.main|resource|sku|34",
+        "azurerm_firewall_policy.main|resource|threat_intelligence_mode|37",
+        "azurerm_local_network_gateway.onpremises|resource|address_space|66",
+        "azurerm_local_network_gateway.onpremises|resource|gateway_address|65",
+        "azurerm_subnet.dmz|resource|address_prefixes|48",
+        "azurerm_subnet.firewall|resource|address_prefixes|40",
+        "azurerm_subnet.gateway|resource|address_prefixes|32",
+        "azurerm_subnet.internal|resource|address_prefixes|56",
+        "azurerm_virtual_network.main|resource|address_space|6",
+        "azurerm_virtual_network_gateway.vpn|resource|active_active|29",
+        "azurerm_virtual_network_gateway.vpn|resource|enable_bgp|30",
+        "azurerm_virtual_network_gateway.vpn|resource|sku|31",
+        "azurerm_virtual_network_gateway.vpn|resource|type|27"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_local_network_gateway.onpremises",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_monitor_metric_alert.snat_port_utilization",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.vpn_gateway",
+        "azurerm_public_ip.vpn_gateway_secondary",
+        "azurerm_resource_group.main",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet_network_security_group_association.dmz",
+        "azurerm_subnet_network_security_group_association.internal",
+        "azurerm_subnet_route_table_association.dmz",
+        "azurerm_subnet_route_table_association.internal",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "azurerm_virtual_network_gateway.vpn",
+        "azurerm_virtual_network_gateway_connection.onpremises"
+      ],
+      "page": "map-engineering",
+      "resources": [
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association",
+        "azurerm_firewall_policy_rule_collection_group.main",
+        "azurerm_network_security_group.dmz",
+        "azurerm_network_security_group.internal",
+        "azurerm_route_table.dmz",
+        "azurerm_route_table.internal",
+        "azurerm_subnet.dmz",
+        "azurerm_subnet.internal"
+      ],
+      "settings": [
+        "azurerm_firewall.main|resource|sku_name|16",
+        "azurerm_firewall.main|resource|sku_tier|17",
+        "azurerm_firewall.main|resource|threat_intel_mode|18",
+        "azurerm_firewall_policy.main|resource/dns[@L39]|proxy_enabled|40",
+        "azurerm_firewall_policy.main|resource|sku|34",
+        "azurerm_firewall_policy.main|resource|threat_intelligence_mode|37",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association|resource|priority|151",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowMicrosoft]/protocols[@L105]|port|107",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowMicrosoft]|source_addresses|115",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]|action|100",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]|priority|99",
+        "azurerm_firewall_policy_rule_collection_group.main|resource|priority|48",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|access|93",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|destination_address_prefix|98",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|destination_port_range|96",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|direction|92",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|access|140",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|destination_address_prefix|145",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|destination_port_range|143",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|direction|139",
+        "azurerm_route_table.dmz|resource/route[InternalViaFirewall]|address_prefix|219",
+        "azurerm_route_table.dmz|resource/route[InternalViaFirewall]|next_hop_type|220",
+        "azurerm_route_table.dmz|resource|disable_bgp_route_propagation|205",
+        "azurerm_route_table.internal|resource/route[InternetViaFirewall]|address_prefix|236",
+        "azurerm_route_table.internal|resource/route[InternetViaFirewall]|next_hop_type|237",
+        "azurerm_route_table.internal|resource|disable_bgp_route_propagation|230",
+        "azurerm_subnet.dmz|resource|address_prefixes|48",
+        "azurerm_subnet.internal|resource|address_prefixes|56"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association",
+        "azurerm_firewall_policy_rule_collection_group.main",
+        "azurerm_local_network_gateway.onpremises",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_monitor_metric_alert.snat_port_utilization",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.vpn_gateway",
+        "azurerm_public_ip.vpn_gateway_secondary",
+        "azurerm_resource_group.main",
+        "azurerm_route_table.dmz",
+        "azurerm_route_table.internal",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.dmz",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.internal",
+        "azurerm_subnet_network_security_group_association.dmz",
+        "azurerm_subnet_network_security_group_association.internal",
+        "azurerm_subnet_route_table_association.dmz",
+        "azurerm_subnet_route_table_association.internal",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "azurerm_virtual_network_gateway.vpn",
+        "azurerm_virtual_network_gateway_connection.onpremises"
+      ],
+      "page": "rules-01",
+      "resources": [
+        "azurerm_network_security_group.dmz",
+        "azurerm_network_security_group.internal"
+      ],
+      "settings": [
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|access|93",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|destination_address_prefix|98",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|destination_port_range|96",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|direction|92",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|name|90",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|priority|91",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|protocol|94",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|source_address_prefix|97",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|source_port_range|95",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternalOutbound]|access|106",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternalOutbound]|destination_address_prefix|111",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternalOutbound]|destination_port_range|109",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternalOutbound]|direction|105",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternalOutbound]|name|103",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternalOutbound]|priority|104",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternalOutbound]|protocol|107",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternalOutbound]|source_address_prefix|110",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternalOutbound]|source_port_range|108",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternetOutbound]|access|119",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternetOutbound]|destination_address_prefix|124",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternetOutbound]|destination_port_range|122",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternetOutbound]|direction|118",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternetOutbound]|name|116",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternetOutbound]|priority|117",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternetOutbound]|protocol|120",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternetOutbound]|source_address_prefix|123",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternetOutbound]|source_port_range|121",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowVpnGatewayInbound]|access|80",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowVpnGatewayInbound]|destination_address_prefix|85",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowVpnGatewayInbound]|destination_port_range|83",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowVpnGatewayInbound]|direction|79",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowVpnGatewayInbound]|name|77",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowVpnGatewayInbound]|priority|78",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowVpnGatewayInbound]|protocol|81",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowVpnGatewayInbound]|source_address_prefix|84",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowVpnGatewayInbound]|source_port_range|82",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|access|140",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|destination_address_prefix|145",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|destination_port_range|143",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|direction|139",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|name|137",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|priority|138",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|protocol|141",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|source_address_prefix|144",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|source_port_range|142",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzOutbound]|access|166",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzOutbound]|destination_address_prefix|171",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzOutbound]|destination_port_range|169",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzOutbound]|direction|165",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzOutbound]|name|163",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzOutbound]|priority|164",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzOutbound]|protocol|167",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzOutbound]|source_address_prefix|170",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzOutbound]|source_port_range|168",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowInternetOutbound]|access|179",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowInternetOutbound]|destination_address_prefix|184",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowInternetOutbound]|destination_port_range|182",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowInternetOutbound]|direction|178",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowInternetOutbound]|name|176",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowInternetOutbound]|priority|177",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowInternetOutbound]|protocol|180",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowInternetOutbound]|source_address_prefix|183",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowInternetOutbound]|source_port_range|181",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowVpnGatewayInbound]|access|153",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowVpnGatewayInbound]|destination_address_prefix|158",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowVpnGatewayInbound]|destination_port_range|156",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowVpnGatewayInbound]|direction|152",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowVpnGatewayInbound]|name|150",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowVpnGatewayInbound]|priority|151",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowVpnGatewayInbound]|protocol|154",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowVpnGatewayInbound]|source_address_prefix|157",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowVpnGatewayInbound]|source_port_range|155"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association",
+        "azurerm_local_network_gateway.onpremises",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_monitor_metric_alert.snat_port_utilization",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.dmz",
+        "azurerm_network_security_group.internal",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.vpn_gateway",
+        "azurerm_public_ip.vpn_gateway_secondary",
+        "azurerm_resource_group.main",
+        "azurerm_route_table.dmz",
+        "azurerm_route_table.internal",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.dmz",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.internal",
+        "azurerm_subnet_network_security_group_association.dmz",
+        "azurerm_subnet_network_security_group_association.internal",
+        "azurerm_subnet_route_table_association.dmz",
+        "azurerm_subnet_route_table_association.internal",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "azurerm_virtual_network_gateway.vpn",
+        "azurerm_virtual_network_gateway_connection.onpremises"
+      ],
+      "page": "firewall-rules-01",
+      "resources": [
+        "azurerm_firewall_policy_rule_collection_group.main"
+      ],
+      "settings": [
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowMicrosoft]/protocols[@L105]|port|107",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowMicrosoft]/protocols[@L105]|type|106",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowMicrosoft]/protocols[@L110]|port|112",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowMicrosoft]/protocols[@L110]|type|111",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowMicrosoft]|destination_fqdns|117",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowMicrosoft]|name|103",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowMicrosoft]|source_addresses|115",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowWindowsUpdate]/protocols[@L128]|port|130",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowWindowsUpdate]/protocols[@L128]|type|129",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowWindowsUpdate]/protocols[@L133]|port|135",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowWindowsUpdate]/protocols[@L133]|type|134",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowWindowsUpdate]|name|126",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowWindowsUpdate]|source_addresses|138",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]|action|100",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]|priority|99",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowDNS]|destination_addresses|76",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowDNS]|destination_ports|77",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowDNS]|name|73",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowDNS]|protocols|74",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowDNS]|source_addresses|75",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowHTTPS]|destination_addresses|68",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowHTTPS]|destination_ports|69",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowHTTPS]|name|65",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowHTTPS]|protocols|66",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowHTTPS]|source_addresses|67",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowHTTP]|destination_addresses|60",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowHTTP]|destination_ports|61",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowHTTP]|name|57",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowHTTP]|protocols|58",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowHTTP]|source_addresses|59",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]|action|54",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]|priority|53",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowVpnToInternal]/rule[AllowAllVpnToInternal]|destination_addresses|91",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowVpnToInternal]/rule[AllowAllVpnToInternal]|destination_ports|92",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowVpnToInternal]/rule[AllowAllVpnToInternal]|name|88",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowVpnToInternal]/rule[AllowAllVpnToInternal]|protocols|89",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowVpnToInternal]/rule[AllowAllVpnToInternal]|source_addresses|90",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowVpnToInternal]|action|85",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowVpnToInternal]|priority|84"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association",
+        "azurerm_firewall_policy_rule_collection_group.main",
+        "azurerm_local_network_gateway.onpremises",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_monitor_metric_alert.snat_port_utilization",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.dmz",
+        "azurerm_network_security_group.internal",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.vpn_gateway",
+        "azurerm_public_ip.vpn_gateway_secondary",
+        "azurerm_resource_group.main",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.dmz",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.internal",
+        "azurerm_subnet_network_security_group_association.dmz",
+        "azurerm_subnet_network_security_group_association.internal",
+        "azurerm_subnet_route_table_association.dmz",
+        "azurerm_subnet_route_table_association.internal",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "azurerm_virtual_network_gateway.vpn",
+        "azurerm_virtual_network_gateway_connection.onpremises"
+      ],
+      "page": "routes-01",
+      "resources": [
+        "azurerm_route_table.dmz",
+        "azurerm_route_table.internal"
+      ],
+      "settings": [
+        "azurerm_route_table.dmz|resource/route[InternalViaFirewall]|address_prefix|219",
+        "azurerm_route_table.dmz|resource/route[InternalViaFirewall]|name|218",
+        "azurerm_route_table.dmz|resource/route[InternalViaFirewall]|next_hop_in_ip_address|221",
+        "azurerm_route_table.dmz|resource/route[InternalViaFirewall]|next_hop_type|220",
+        "azurerm_route_table.dmz|resource/route[InternetViaFirewall]|address_prefix|211",
+        "azurerm_route_table.dmz|resource/route[InternetViaFirewall]|name|210",
+        "azurerm_route_table.dmz|resource/route[InternetViaFirewall]|next_hop_in_ip_address|213",
+        "azurerm_route_table.dmz|resource/route[InternetViaFirewall]|next_hop_type|212",
+        "azurerm_route_table.internal|resource/route[InternetViaFirewall]|address_prefix|236",
+        "azurerm_route_table.internal|resource/route[InternetViaFirewall]|name|235",
+        "azurerm_route_table.internal|resource/route[InternetViaFirewall]|next_hop_in_ip_address|238",
+        "azurerm_route_table.internal|resource/route[InternetViaFirewall]|next_hop_type|237",
+        "azurerm_route_table.internal|resource/route[OnPremisesViaVpn]|address_prefix|244",
+        "azurerm_route_table.internal|resource/route[OnPremisesViaVpn]|name|243",
+        "azurerm_route_table.internal|resource/route[OnPremisesViaVpn]|next_hop_type|245"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_local_network_gateway.onpremises",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_monitor_metric_alert.snat_port_utilization",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.dmz",
+        "azurerm_network_security_group.internal",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.vpn_gateway",
+        "azurerm_public_ip.vpn_gateway_secondary",
+        "azurerm_resource_group.main",
+        "azurerm_route_table.dmz",
+        "azurerm_route_table.internal",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.dmz",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.internal",
+        "azurerm_subnet_network_security_group_association.dmz",
+        "azurerm_subnet_network_security_group_association.internal",
+        "azurerm_subnet_route_table_association.dmz",
+        "azurerm_subnet_route_table_association.internal",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "azurerm_virtual_network_gateway.vpn",
+        "azurerm_virtual_network_gateway_connection.onpremises"
+      ],
+      "page": "network-01",
+      "resources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association",
+        "azurerm_firewall_policy_rule_collection_group.main"
+      ],
+      "settings": [
+        "azurerm_bastion_host.main|resource/ip_configuration[configuration]|name|22",
+        "azurerm_bastion_host.main|resource/ip_configuration[configuration]|public_ip_address_id|24",
+        "azurerm_bastion_host.main|resource/ip_configuration[configuration]|subnet_id|23",
+        "azurerm_bastion_host.main|resource|count|14",
+        "azurerm_bastion_host.main|resource|location|16",
+        "azurerm_bastion_host.main|resource|name|15",
+        "azurerm_bastion_host.main|resource|resource_group_name|17",
+        "azurerm_bastion_host.main|resource|sku|18",
+        "azurerm_firewall.main|resource/ip_configuration[configuration]|name|23",
+        "azurerm_firewall.main|resource/ip_configuration[configuration]|public_ip_address_id|25",
+        "azurerm_firewall.main|resource/ip_configuration[configuration]|subnet_id|24",
+        "azurerm_firewall.main|resource|dns_servers|19",
+        "azurerm_firewall.main|resource|location|14",
+        "azurerm_firewall.main|resource|name|13",
+        "azurerm_firewall.main|resource|resource_group_name|15",
+        "azurerm_firewall.main|resource|sku_name|16",
+        "azurerm_firewall.main|resource|sku_tier|17",
+        "azurerm_firewall.main|resource|threat_intel_mode|18",
+        "azurerm_firewall_policy.main|resource/dns[@L39]|proxy_enabled|40",
+        "azurerm_firewall_policy.main|resource|location|32",
+        "azurerm_firewall_policy.main|resource|name|31",
+        "azurerm_firewall_policy.main|resource|resource_group_name|33",
+        "azurerm_firewall_policy.main|resource|sku|34",
+        "azurerm_firewall_policy.main|resource|threat_intelligence_mode|37",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association|resource|depends_on|153",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association|resource|firewall_policy_id|150",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association|resource|name|149",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association|resource|priority|151"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association",
+        "azurerm_local_network_gateway.onpremises",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_monitor_metric_alert.snat_port_utilization",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.dmz",
+        "azurerm_network_security_group.internal",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.vpn_gateway",
+        "azurerm_public_ip.vpn_gateway_secondary",
+        "azurerm_resource_group.main",
+        "azurerm_route_table.dmz",
+        "azurerm_route_table.internal",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.dmz",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.internal",
+        "azurerm_subnet_network_security_group_association.dmz",
+        "azurerm_subnet_network_security_group_association.internal",
+        "azurerm_subnet_route_table_association.dmz",
+        "azurerm_subnet_route_table_association.internal",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "azurerm_virtual_network_gateway.vpn",
+        "azurerm_virtual_network_gateway_connection.onpremises"
+      ],
+      "page": "network-02",
+      "resources": [
+        "azurerm_firewall_policy_rule_collection_group.main"
+      ],
+      "settings": [
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowMicrosoft]/protocols[@L105]|port|107",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowMicrosoft]/protocols[@L105]|type|106",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowMicrosoft]/protocols[@L110]|port|112",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowMicrosoft]|destination_fqdns|117",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowMicrosoft]|name|103",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowMicrosoft]|source_addresses|115",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]|action|100",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]|name|98",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]|priority|99",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowDNS]|destination_addresses|76",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowDNS]|destination_ports|77",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowDNS]|name|73",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowDNS]|protocols|74",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowDNS]|source_addresses|75",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowHTTPS]|destination_addresses|68",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowHTTPS]|destination_ports|69",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowHTTPS]|name|65",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowHTTPS]|protocols|66",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowHTTPS]|source_addresses|67",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowHTTP]|destination_addresses|60",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowHTTP]|destination_ports|61",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowHTTP]|name|57",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowHTTP]|protocols|58",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]/rule[AllowHTTP]|source_addresses|59",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]|action|54",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]|name|52",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowInternetOutbound]|priority|53",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowVpnToInternal]/rule[AllowAllVpnToInternal]|destination_addresses|91",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowVpnToInternal]/rule[AllowAllVpnToInternal]|destination_ports|92",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowVpnToInternal]/rule[AllowAllVpnToInternal]|name|88",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowVpnToInternal]/rule[AllowAllVpnToInternal]|protocols|89",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowVpnToInternal]/rule[AllowAllVpnToInternal]|source_addresses|90",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowVpnToInternal]|action|85",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowVpnToInternal]|name|83",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/network_rule_collection[AllowVpnToInternal]|priority|84",
+        "azurerm_firewall_policy_rule_collection_group.main|resource|firewall_policy_id|47",
+        "azurerm_firewall_policy_rule_collection_group.main|resource|name|46",
+        "azurerm_firewall_policy_rule_collection_group.main|resource|priority|48"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_monitor_metric_alert.snat_port_utilization",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.internal",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.vpn_gateway",
+        "azurerm_public_ip.vpn_gateway_secondary",
+        "azurerm_resource_group.main",
+        "azurerm_route_table.dmz",
+        "azurerm_route_table.internal",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.dmz",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.internal",
+        "azurerm_subnet_network_security_group_association.dmz",
+        "azurerm_subnet_network_security_group_association.internal",
+        "azurerm_subnet_route_table_association.dmz",
+        "azurerm_subnet_route_table_association.internal",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "azurerm_virtual_network_gateway.vpn",
+        "azurerm_virtual_network_gateway_connection.onpremises"
+      ],
+      "page": "network-03",
+      "resources": [
+        "azurerm_firewall_policy_rule_collection_group.main",
+        "azurerm_local_network_gateway.onpremises",
+        "azurerm_network_security_group.dmz"
+      ],
+      "settings": [
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowMicrosoft]/protocols[@L110]|type|111",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowWindowsUpdate]/protocols[@L128]|port|130",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowWindowsUpdate]/protocols[@L128]|type|129",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowWindowsUpdate]/protocols[@L133]|port|135",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowWindowsUpdate]/protocols[@L133]|type|134",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowWindowsUpdate]|destination_fqdn_tags|140",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowWindowsUpdate]|name|126",
+        "azurerm_firewall_policy_rule_collection_group.main|resource/application_rule_collection[AllowSpecificFQDNs]/rule[AllowWindowsUpdate]|source_addresses|138",
+        "azurerm_local_network_gateway.onpremises|resource|address_space|66",
+        "azurerm_local_network_gateway.onpremises|resource|gateway_address|65",
+        "azurerm_local_network_gateway.onpremises|resource|location|63",
+        "azurerm_local_network_gateway.onpremises|resource|name|62",
+        "azurerm_local_network_gateway.onpremises|resource|resource_group_name|64",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|access|93",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|destination_address_prefix|98",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|destination_port_range|96",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|direction|92",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|name|90",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|priority|91",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|protocol|94",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|source_address_prefix|97",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowFirewallInbound]|source_port_range|95",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowVpnGatewayInbound]|access|80",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowVpnGatewayInbound]|destination_address_prefix|85",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowVpnGatewayInbound]|destination_port_range|83",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowVpnGatewayInbound]|direction|79",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowVpnGatewayInbound]|name|77",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowVpnGatewayInbound]|priority|78",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowVpnGatewayInbound]|protocol|81",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowVpnGatewayInbound]|source_address_prefix|84",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowVpnGatewayInbound]|source_port_range|82",
+        "azurerm_network_security_group.dmz|resource|location|71",
+        "azurerm_network_security_group.dmz|resource|name|70",
+        "azurerm_network_security_group.dmz|resource|resource_group_name|72"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association",
+        "azurerm_firewall_policy_rule_collection_group.main",
+        "azurerm_local_network_gateway.onpremises",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_monitor_metric_alert.snat_port_utilization",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.vpn_gateway",
+        "azurerm_public_ip.vpn_gateway_secondary",
+        "azurerm_resource_group.main",
+        "azurerm_route_table.dmz",
+        "azurerm_route_table.internal",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.dmz",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.internal",
+        "azurerm_subnet_network_security_group_association.internal",
+        "azurerm_subnet_route_table_association.dmz",
+        "azurerm_subnet_route_table_association.internal",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "azurerm_virtual_network_gateway.vpn",
+        "azurerm_virtual_network_gateway_connection.onpremises"
+      ],
+      "page": "network-04",
+      "resources": [
+        "azurerm_network_security_group.dmz",
+        "azurerm_network_security_group.internal",
+        "azurerm_subnet_network_security_group_association.dmz"
+      ],
+      "settings": [
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternalOutbound]|access|106",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternalOutbound]|destination_address_prefix|111",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternalOutbound]|destination_port_range|109",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternalOutbound]|direction|105",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternalOutbound]|name|103",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternalOutbound]|priority|104",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternalOutbound]|protocol|107",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternalOutbound]|source_address_prefix|110",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternalOutbound]|source_port_range|108",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternetOutbound]|access|119",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternetOutbound]|destination_address_prefix|124",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternetOutbound]|destination_port_range|122",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternetOutbound]|direction|118",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternetOutbound]|name|116",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternetOutbound]|priority|117",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternetOutbound]|protocol|120",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternetOutbound]|source_address_prefix|123",
+        "azurerm_network_security_group.dmz|resource/security_rule[AllowInternetOutbound]|source_port_range|121",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|access|140",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|destination_address_prefix|145",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|destination_port_range|143",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|direction|139",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|name|137",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|priority|138",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|protocol|141",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|source_address_prefix|144",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzInbound]|source_port_range|142",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowVpnGatewayInbound]|access|153",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowVpnGatewayInbound]|destination_address_prefix|158",
+        "azurerm_network_security_group.internal|resource|location|131",
+        "azurerm_network_security_group.internal|resource|name|130",
+        "azurerm_network_security_group.internal|resource|resource_group_name|132",
+        "azurerm_subnet_network_security_group_association.dmz|resource|network_security_group_id|191",
+        "azurerm_subnet_network_security_group_association.dmz|resource|subnet_id|190"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association",
+        "azurerm_firewall_policy_rule_collection_group.main",
+        "azurerm_local_network_gateway.onpremises",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_monitor_metric_alert.snat_port_utilization",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.dmz",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.vpn_gateway",
+        "azurerm_public_ip.vpn_gateway_secondary",
+        "azurerm_resource_group.main",
+        "azurerm_route_table.internal",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.dmz",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.internal",
+        "azurerm_subnet_network_security_group_association.dmz",
+        "azurerm_subnet_route_table_association.dmz",
+        "azurerm_subnet_route_table_association.internal",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "azurerm_virtual_network_gateway.vpn",
+        "azurerm_virtual_network_gateway_connection.onpremises"
+      ],
+      "page": "network-05",
+      "resources": [
+        "azurerm_network_security_group.internal",
+        "azurerm_route_table.dmz",
+        "azurerm_subnet_network_security_group_association.internal"
+      ],
+      "settings": [
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzOutbound]|access|166",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzOutbound]|destination_address_prefix|171",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzOutbound]|destination_port_range|169",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzOutbound]|direction|165",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzOutbound]|name|163",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzOutbound]|priority|164",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzOutbound]|protocol|167",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzOutbound]|source_address_prefix|170",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowDmzOutbound]|source_port_range|168",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowInternetOutbound]|access|179",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowInternetOutbound]|destination_address_prefix|184",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowInternetOutbound]|destination_port_range|182",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowInternetOutbound]|direction|178",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowInternetOutbound]|name|176",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowInternetOutbound]|priority|177",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowInternetOutbound]|protocol|180",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowInternetOutbound]|source_address_prefix|183",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowInternetOutbound]|source_port_range|181",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowVpnGatewayInbound]|destination_port_range|156",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowVpnGatewayInbound]|direction|152",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowVpnGatewayInbound]|name|150",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowVpnGatewayInbound]|priority|151",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowVpnGatewayInbound]|protocol|154",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowVpnGatewayInbound]|source_address_prefix|157",
+        "azurerm_network_security_group.internal|resource/security_rule[AllowVpnGatewayInbound]|source_port_range|155",
+        "azurerm_route_table.dmz|resource/route[InternetViaFirewall]|address_prefix|211",
+        "azurerm_route_table.dmz|resource/route[InternetViaFirewall]|name|210",
+        "azurerm_route_table.dmz|resource|disable_bgp_route_propagation|205",
+        "azurerm_route_table.dmz|resource|location|203",
+        "azurerm_route_table.dmz|resource|name|202",
+        "azurerm_route_table.dmz|resource|resource_group_name|204",
+        "azurerm_subnet_network_security_group_association.internal|resource|network_security_group_id|197",
+        "azurerm_subnet_network_security_group_association.internal|resource|subnet_id|196"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association",
+        "azurerm_firewall_policy_rule_collection_group.main",
+        "azurerm_local_network_gateway.onpremises",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_monitor_metric_alert.snat_port_utilization",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.dmz",
+        "azurerm_network_security_group.internal",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.vpn_gateway",
+        "azurerm_public_ip.vpn_gateway_secondary",
+        "azurerm_resource_group.main",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.internal",
+        "azurerm_subnet_network_security_group_association.dmz",
+        "azurerm_subnet_network_security_group_association.internal",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "azurerm_virtual_network_gateway.vpn",
+        "azurerm_virtual_network_gateway_connection.onpremises"
+      ],
+      "page": "network-06",
+      "resources": [
+        "azurerm_route_table.dmz",
+        "azurerm_route_table.internal",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.dmz",
+        "azurerm_subnet_route_table_association.dmz",
+        "azurerm_subnet_route_table_association.internal"
+      ],
+      "settings": [
+        "azurerm_route_table.dmz|resource/route[InternalViaFirewall]|address_prefix|219",
+        "azurerm_route_table.dmz|resource/route[InternalViaFirewall]|name|218",
+        "azurerm_route_table.dmz|resource/route[InternalViaFirewall]|next_hop_in_ip_address|221",
+        "azurerm_route_table.dmz|resource/route[InternalViaFirewall]|next_hop_type|220",
+        "azurerm_route_table.dmz|resource/route[InternetViaFirewall]|next_hop_in_ip_address|213",
+        "azurerm_route_table.dmz|resource/route[InternetViaFirewall]|next_hop_type|212",
+        "azurerm_route_table.internal|resource/route[InternetViaFirewall]|address_prefix|236",
+        "azurerm_route_table.internal|resource/route[InternetViaFirewall]|name|235",
+        "azurerm_route_table.internal|resource/route[InternetViaFirewall]|next_hop_in_ip_address|238",
+        "azurerm_route_table.internal|resource/route[InternetViaFirewall]|next_hop_type|237",
+        "azurerm_route_table.internal|resource/route[OnPremisesViaVpn]|address_prefix|244",
+        "azurerm_route_table.internal|resource/route[OnPremisesViaVpn]|name|243",
+        "azurerm_route_table.internal|resource/route[OnPremisesViaVpn]|next_hop_type|245",
+        "azurerm_route_table.internal|resource|disable_bgp_route_propagation|230",
+        "azurerm_route_table.internal|resource|location|228",
+        "azurerm_route_table.internal|resource|name|227",
+        "azurerm_route_table.internal|resource|resource_group_name|229",
+        "azurerm_subnet.bastion|resource|address_prefixes|65",
+        "azurerm_subnet.bastion|resource|count|61",
+        "azurerm_subnet.bastion|resource|name|62",
+        "azurerm_subnet.bastion|resource|resource_group_name|63",
+        "azurerm_subnet.bastion|resource|virtual_network_name|64",
+        "azurerm_subnet_route_table_association.dmz|resource|route_table_id|252",
+        "azurerm_subnet_route_table_association.dmz|resource|subnet_id|251",
+        "azurerm_subnet_route_table_association.internal|resource|route_table_id|258",
+        "azurerm_subnet_route_table_association.internal|resource|subnet_id|257"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association",
+        "azurerm_firewall_policy_rule_collection_group.main",
+        "azurerm_local_network_gateway.onpremises",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_monitor_metric_alert.snat_port_utilization",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.dmz",
+        "azurerm_network_security_group.internal",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.vpn_gateway",
+        "azurerm_public_ip.vpn_gateway_secondary",
+        "azurerm_resource_group.main",
+        "azurerm_route_table.dmz",
+        "azurerm_route_table.internal",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet_network_security_group_association.dmz",
+        "azurerm_subnet_network_security_group_association.internal",
+        "azurerm_subnet_route_table_association.dmz",
+        "azurerm_subnet_route_table_association.internal",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network_gateway_connection.onpremises"
+      ],
+      "page": "network-07",
+      "resources": [
+        "azurerm_subnet.dmz",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.internal",
+        "azurerm_virtual_network.main",
+        "azurerm_virtual_network_gateway.vpn"
+      ],
+      "settings": [
+        "azurerm_subnet.dmz|resource|address_prefixes|48",
+        "azurerm_subnet.dmz|resource|name|45",
+        "azurerm_subnet.dmz|resource|resource_group_name|46",
+        "azurerm_subnet.dmz|resource|virtual_network_name|47",
+        "azurerm_subnet.firewall|resource|address_prefixes|40",
+        "azurerm_subnet.firewall|resource|name|37",
+        "azurerm_subnet.firewall|resource|resource_group_name|38",
+        "azurerm_subnet.firewall|resource|virtual_network_name|39",
+        "azurerm_subnet.gateway|resource|address_prefixes|32",
+        "azurerm_subnet.gateway|resource|name|29",
+        "azurerm_subnet.gateway|resource|resource_group_name|30",
+        "azurerm_subnet.gateway|resource|virtual_network_name|31",
+        "azurerm_subnet.internal|resource|address_prefixes|56",
+        "azurerm_subnet.internal|resource|name|53",
+        "azurerm_subnet.internal|resource|resource_group_name|54",
+        "azurerm_subnet.internal|resource|virtual_network_name|55",
+        "azurerm_virtual_network.main|resource/dynamic[ddos_protection_plan]/content[@L11]|enable|13",
+        "azurerm_virtual_network.main|resource/dynamic[ddos_protection_plan]|for_each|10",
+        "azurerm_virtual_network.main|resource|address_space|6",
+        "azurerm_virtual_network.main|resource|location|4",
+        "azurerm_virtual_network.main|resource|name|3",
+        "azurerm_virtual_network.main|resource|resource_group_name|5",
+        "azurerm_virtual_network_gateway.vpn|resource|active_active|29",
+        "azurerm_virtual_network_gateway.vpn|resource|enable_bgp|30",
+        "azurerm_virtual_network_gateway.vpn|resource|generation|32"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association",
+        "azurerm_firewall_policy_rule_collection_group.main",
+        "azurerm_local_network_gateway.onpremises",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_monitor_metric_alert.snat_port_utilization",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.dmz",
+        "azurerm_network_security_group.internal",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.vpn_gateway",
+        "azurerm_public_ip.vpn_gateway_secondary",
+        "azurerm_resource_group.main",
+        "azurerm_route_table.dmz",
+        "azurerm_route_table.internal",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.dmz",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.internal",
+        "azurerm_subnet_network_security_group_association.dmz",
+        "azurerm_subnet_network_security_group_association.internal",
+        "azurerm_subnet_route_table_association.dmz",
+        "azurerm_subnet_route_table_association.internal",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "azurerm_virtual_network_gateway_connection.onpremises"
+      ],
+      "page": "network-08",
+      "resources": [
+        "azurerm_virtual_network_gateway.vpn"
+      ],
+      "settings": [
+        "azurerm_virtual_network_gateway.vpn|resource/dynamic[bgp_settings]/content[@L54]|asn|55",
+        "azurerm_virtual_network_gateway.vpn|resource/dynamic[bgp_settings]|for_each|53",
+        "azurerm_virtual_network_gateway.vpn|resource/dynamic[ip_configuration]/content[vnetGatewayConfig2]|name|45",
+        "azurerm_virtual_network_gateway.vpn|resource/dynamic[ip_configuration]/content[vnetGatewayConfig2]|private_ip_address_allocation|47",
+        "azurerm_virtual_network_gateway.vpn|resource/dynamic[ip_configuration]/content[vnetGatewayConfig2]|public_ip_address_id|46",
+        "azurerm_virtual_network_gateway.vpn|resource/dynamic[ip_configuration]/content[vnetGatewayConfig2]|subnet_id|48",
+        "azurerm_virtual_network_gateway.vpn|resource/dynamic[ip_configuration]|for_each|43",
+        "azurerm_virtual_network_gateway.vpn|resource/ip_configuration[vnetGatewayConfig]|name|36",
+        "azurerm_virtual_network_gateway.vpn|resource/ip_configuration[vnetGatewayConfig]|private_ip_address_allocation|38",
+        "azurerm_virtual_network_gateway.vpn|resource/ip_configuration[vnetGatewayConfig]|public_ip_address_id|37",
+        "azurerm_virtual_network_gateway.vpn|resource/ip_configuration[vnetGatewayConfig]|subnet_id|39",
+        "azurerm_virtual_network_gateway.vpn|resource|location|25",
+        "azurerm_virtual_network_gateway.vpn|resource|name|24",
+        "azurerm_virtual_network_gateway.vpn|resource|resource_group_name|26",
+        "azurerm_virtual_network_gateway.vpn|resource|sku|31",
+        "azurerm_virtual_network_gateway.vpn|resource|type|27",
+        "azurerm_virtual_network_gateway.vpn|resource|vpn_type|28"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association",
+        "azurerm_firewall_policy_rule_collection_group.main",
+        "azurerm_local_network_gateway.onpremises",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_monitor_metric_alert.snat_port_utilization",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.dmz",
+        "azurerm_network_security_group.internal",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.vpn_gateway",
+        "azurerm_public_ip.vpn_gateway_secondary",
+        "azurerm_resource_group.main",
+        "azurerm_route_table.dmz",
+        "azurerm_route_table.internal",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.dmz",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.internal",
+        "azurerm_subnet_network_security_group_association.dmz",
+        "azurerm_subnet_network_security_group_association.internal",
+        "azurerm_subnet_route_table_association.dmz",
+        "azurerm_subnet_route_table_association.internal",
+        "azurerm_virtual_network.main",
+        "azurerm_virtual_network_gateway.vpn",
+        "azurerm_virtual_network_gateway_connection.onpremises"
+      ],
+      "page": "identity-01",
+      "resources": [
+        "azurerm_user_assigned_identity.main"
+      ],
+      "settings": [
+        "azurerm_user_assigned_identity.main|resource|location|38",
+        "azurerm_user_assigned_identity.main|resource|name|36",
+        "azurerm_user_assigned_identity.main|resource|resource_group_name|37"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association",
+        "azurerm_firewall_policy_rule_collection_group.main",
+        "azurerm_local_network_gateway.onpremises",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_monitor_metric_alert.snat_port_utilization",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.dmz",
+        "azurerm_network_security_group.internal",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.vpn_gateway",
+        "azurerm_public_ip.vpn_gateway_secondary",
+        "azurerm_resource_group.main",
+        "azurerm_route_table.dmz",
+        "azurerm_route_table.internal",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.dmz",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.internal",
+        "azurerm_subnet_network_security_group_association.dmz",
+        "azurerm_subnet_network_security_group_association.internal",
+        "azurerm_subnet_route_table_association.dmz",
+        "azurerm_subnet_route_table_association.internal",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "azurerm_virtual_network_gateway.vpn",
+        "azurerm_virtual_network_gateway_connection.onpremises"
+      ],
+      "page": "operations-01",
+      "resources": [
+        "azurerm_log_analytics_workspace.main"
+      ],
+      "settings": [
+        "azurerm_log_analytics_workspace.main|resource|count|3",
+        "azurerm_log_analytics_workspace.main|resource|location|5",
+        "azurerm_log_analytics_workspace.main|resource|name|4",
+        "azurerm_log_analytics_workspace.main|resource|resource_group_name|6",
+        "azurerm_log_analytics_workspace.main|resource|retention_in_days|8",
+        "azurerm_log_analytics_workspace.main|resource|sku|7"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association",
+        "azurerm_firewall_policy_rule_collection_group.main",
+        "azurerm_local_network_gateway.onpremises",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.dmz",
+        "azurerm_network_security_group.internal",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.vpn_gateway",
+        "azurerm_public_ip.vpn_gateway_secondary",
+        "azurerm_resource_group.main",
+        "azurerm_route_table.dmz",
+        "azurerm_route_table.internal",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.dmz",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.internal",
+        "azurerm_subnet_network_security_group_association.dmz",
+        "azurerm_subnet_network_security_group_association.internal",
+        "azurerm_subnet_route_table_association.dmz",
+        "azurerm_subnet_route_table_association.internal",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "azurerm_virtual_network_gateway.vpn",
+        "azurerm_virtual_network_gateway_connection.onpremises"
+      ],
+      "page": "supporting-01",
+      "resources": [
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_monitor_metric_alert.snat_port_utilization",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down"
+      ],
+      "settings": [
+        "azurerm_monitor_metric_alert.firewall_health|resource/criteria[@L209]|aggregation|212",
+        "azurerm_monitor_metric_alert.firewall_health|resource/criteria[@L209]|metric_namespace|210",
+        "azurerm_monitor_metric_alert.firewall_health|resource/criteria[@L209]|metric_name|211",
+        "azurerm_monitor_metric_alert.firewall_health|resource/criteria[@L209]|operator|213",
+        "azurerm_monitor_metric_alert.firewall_health|resource/criteria[@L209]|threshold|214",
+        "azurerm_monitor_metric_alert.firewall_health|resource|count|200",
+        "azurerm_monitor_metric_alert.firewall_health|resource|frequency|206",
+        "azurerm_monitor_metric_alert.firewall_health|resource|name|201",
+        "azurerm_monitor_metric_alert.firewall_health|resource|resource_group_name|202",
+        "azurerm_monitor_metric_alert.firewall_health|resource|scopes|203",
+        "azurerm_monitor_metric_alert.firewall_health|resource|severity|205",
+        "azurerm_monitor_metric_alert.firewall_health|resource|window_size|207",
+        "azurerm_monitor_metric_alert.snat_port_utilization|resource/criteria[@L231]|aggregation|234",
+        "azurerm_monitor_metric_alert.snat_port_utilization|resource/criteria[@L231]|metric_namespace|232",
+        "azurerm_monitor_metric_alert.snat_port_utilization|resource/criteria[@L231]|metric_name|233",
+        "azurerm_monitor_metric_alert.snat_port_utilization|resource/criteria[@L231]|operator|235",
+        "azurerm_monitor_metric_alert.snat_port_utilization|resource/criteria[@L231]|threshold|236",
+        "azurerm_monitor_metric_alert.snat_port_utilization|resource|count|222",
+        "azurerm_monitor_metric_alert.snat_port_utilization|resource|frequency|228",
+        "azurerm_monitor_metric_alert.snat_port_utilization|resource|name|223",
+        "azurerm_monitor_metric_alert.snat_port_utilization|resource|resource_group_name|224",
+        "azurerm_monitor_metric_alert.snat_port_utilization|resource|scopes|225",
+        "azurerm_monitor_metric_alert.snat_port_utilization|resource|severity|227",
+        "azurerm_monitor_metric_alert.snat_port_utilization|resource|window_size|229",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down|resource/criteria[@L187]|aggregation|190",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down|resource/criteria[@L187]|metric_name|189",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down|resource|count|178",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down|resource|frequency|184",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down|resource|name|179",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down|resource|resource_group_name|180",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down|resource|scopes|181",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down|resource|severity|183",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down|resource|window_size|185"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association",
+        "azurerm_firewall_policy_rule_collection_group.main",
+        "azurerm_local_network_gateway.onpremises",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_monitor_metric_alert.snat_port_utilization",
+        "azurerm_network_security_group.dmz",
+        "azurerm_network_security_group.internal",
+        "azurerm_resource_group.main",
+        "azurerm_route_table.dmz",
+        "azurerm_route_table.internal",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.dmz",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.internal",
+        "azurerm_subnet_network_security_group_association.dmz",
+        "azurerm_subnet_network_security_group_association.internal",
+        "azurerm_subnet_route_table_association.dmz",
+        "azurerm_subnet_route_table_association.internal",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "azurerm_virtual_network_gateway.vpn",
+        "azurerm_virtual_network_gateway_connection.onpremises"
+      ],
+      "page": "supporting-02",
+      "resources": [
+        "azurerm_monitor_metric_alert.vpn_tunnel_down",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.vpn_gateway",
+        "azurerm_public_ip.vpn_gateway_secondary"
+      ],
+      "settings": [
+        "azurerm_monitor_metric_alert.vpn_tunnel_down|resource/criteria[@L187]|metric_namespace|188",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down|resource/criteria[@L187]|operator|191",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down|resource/criteria[@L187]|threshold|192",
+        "azurerm_network_ddos_protection_plan.main|resource|count|20",
+        "azurerm_network_ddos_protection_plan.main|resource|location|22",
+        "azurerm_network_ddos_protection_plan.main|resource|name|21",
+        "azurerm_network_ddos_protection_plan.main|resource|resource_group_name|23",
+        "azurerm_public_ip.bastion|resource|allocation_method|7",
+        "azurerm_public_ip.bastion|resource|count|3",
+        "azurerm_public_ip.bastion|resource|location|5",
+        "azurerm_public_ip.bastion|resource|name|4",
+        "azurerm_public_ip.bastion|resource|resource_group_name|6",
+        "azurerm_public_ip.bastion|resource|sku|8",
+        "azurerm_public_ip.firewall|resource|allocation_method|6",
+        "azurerm_public_ip.firewall|resource|location|4",
+        "azurerm_public_ip.firewall|resource|name|3",
+        "azurerm_public_ip.firewall|resource|resource_group_name|5",
+        "azurerm_public_ip.firewall|resource|sku|7",
+        "azurerm_public_ip.vpn_gateway_secondary|resource|allocation_method|17",
+        "azurerm_public_ip.vpn_gateway_secondary|resource|count|13",
+        "azurerm_public_ip.vpn_gateway_secondary|resource|location|15",
+        "azurerm_public_ip.vpn_gateway_secondary|resource|name|14",
+        "azurerm_public_ip.vpn_gateway_secondary|resource|resource_group_name|16",
+        "azurerm_public_ip.vpn_gateway|resource|allocation_method|6",
+        "azurerm_public_ip.vpn_gateway|resource|location|4",
+        "azurerm_public_ip.vpn_gateway|resource|name|3",
+        "azurerm_public_ip.vpn_gateway|resource|resource_group_name|5",
+        "azurerm_public_ip.vpn_gateway|resource|sku|7"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association",
+        "azurerm_firewall_policy_rule_collection_group.main",
+        "azurerm_local_network_gateway.onpremises",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_monitor_metric_alert.snat_port_utilization",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.dmz",
+        "azurerm_network_security_group.internal",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.vpn_gateway",
+        "azurerm_route_table.dmz",
+        "azurerm_route_table.internal",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.dmz",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.internal",
+        "azurerm_subnet_network_security_group_association.dmz",
+        "azurerm_subnet_network_security_group_association.internal",
+        "azurerm_subnet_route_table_association.dmz",
+        "azurerm_subnet_route_table_association.internal",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "azurerm_virtual_network_gateway.vpn"
+      ],
+      "page": "supporting-03",
+      "resources": [
+        "azurerm_public_ip.vpn_gateway_secondary",
+        "azurerm_resource_group.main",
+        "azurerm_virtual_network_gateway_connection.onpremises"
+      ],
+      "settings": [
+        "azurerm_public_ip.vpn_gateway_secondary|resource|sku|18",
+        "azurerm_resource_group.main|resource|location|3",
+        "azurerm_resource_group.main|resource|name|2",
+        "azurerm_virtual_network_gateway_connection.onpremises|resource/ipsec_policy[@L85]|dh_group|86",
+        "azurerm_virtual_network_gateway_connection.onpremises|resource/ipsec_policy[@L85]|ike_encryption|87",
+        "azurerm_virtual_network_gateway_connection.onpremises|resource/ipsec_policy[@L85]|ike_integrity|88",
+        "azurerm_virtual_network_gateway_connection.onpremises|resource/ipsec_policy[@L85]|ipsec_encryption|89",
+        "azurerm_virtual_network_gateway_connection.onpremises|resource/ipsec_policy[@L85]|ipsec_integrity|90",
+        "azurerm_virtual_network_gateway_connection.onpremises|resource/ipsec_policy[@L85]|pfs_group|91",
+        "azurerm_virtual_network_gateway_connection.onpremises|resource/ipsec_policy[@L85]|sa_datasize|92",
+        "azurerm_virtual_network_gateway_connection.onpremises|resource/ipsec_policy[@L85]|sa_lifetime|93",
+        "azurerm_virtual_network_gateway_connection.onpremises|resource|local_network_gateway_id|78",
+        "azurerm_virtual_network_gateway_connection.onpremises|resource|location|73",
+        "azurerm_virtual_network_gateway_connection.onpremises|resource|name|72",
+        "azurerm_virtual_network_gateway_connection.onpremises|resource|resource_group_name|74",
+        "azurerm_virtual_network_gateway_connection.onpremises|resource|type|75",
+        "azurerm_virtual_network_gateway_connection.onpremises|resource|virtual_network_gateway_id|77"
+      ]
+    }
+  ],
+  "settingsProjected": 322
+}

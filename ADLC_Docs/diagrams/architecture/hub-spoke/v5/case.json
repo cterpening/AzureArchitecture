@@ -1,0 +1,17 @@
+{
+  "id": "hub-spoke",
+  "notes": [
+    "The spoke VNet and workload subnet use for_each. One symbolic family is drawn; two default spoke input objects do not establish two deployed spokes.",
+    "GatewaySubnet and AzureBastionSubnet declarations do not prove that a VPN Gateway or Bastion service is deployed. No service symbol is invented for them.",
+    "Duplicate monitoring declarations and undeclared references remain source errors. They are included in the ledger and findings."
+  ],
+  "previousVersion": "v4",
+  "reference": {
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke",
+    "reviewedOn": "2026-10-24"
+  },
+  "source": "networking/hub-spoke-topology",
+  "summary": "Hub connectivity and shared services with a symbolic spoke family. Peering, NSG bindings and the configured egress route are separated from inventory detail.",
+  "teamVersion": "v5",
+  "title": "Hub and spoke network architecture"
+}

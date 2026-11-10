@@ -1,0 +1,18 @@
+{
+  "id": "foundry-agent-platform",
+  "notes": [
+    "Foundry naming is not a resource relationship: Both resources are azurerm_machine_learning_workspace with no Hub/Project kind or hub-to-project association in these blocks. No Foundry agent, tool connection, conversation store or runtime workflow is declared.",
+    "Access scope: Exact role names and conditions are on the identity sheets. A role assignment does not prove effective permissions, a running agent, retrieval quality or successful data access.",
+    "The original Microsoft URL redirects to https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-landing-zone. The local Terraform remains the diagram evidence."
+  ],
+  "reference": {
+    "current": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-landing-zone",
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-baseline-landing-zone",
+    "reviewStatus": "article-read",
+    "reviewedOn": "2026-10-25"
+  },
+  "source": "ai-ml/azure-ai-foundry-agent-baseline",
+  "summary": "Foundry agent baseline infrastructure with configured relationships and detailed source sheets.",
+  "teamVersion": "v1",
+  "title": "Foundry agent baseline infrastructure"
+}

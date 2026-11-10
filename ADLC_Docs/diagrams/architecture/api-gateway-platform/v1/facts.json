@@ -1,0 +1,5294 @@
+{
+  "basis": "declared-source",
+  "coverage": [
+    {
+      "address": "azurerm_api_management.main",
+      "resourceType": "azurerm_api_management",
+      "source": {
+        "endLine": 32,
+        "line": 11,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_api_management_diagnostic.main",
+      "resourceType": "azurerm_api_management_diagnostic",
+      "source": {
+        "endLine": 87,
+        "line": 58,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_api_management_logger.appinsights",
+      "resourceType": "azurerm_api_management_logger",
+      "source": {
+        "endLine": 55,
+        "line": 48,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_api_management_product.backend_api",
+      "resourceType": "azurerm_api_management_product",
+      "source": {
+        "endLine": 45,
+        "line": 35,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_application_gateway.main",
+      "resourceType": "azurerm_application_gateway",
+      "source": {
+        "endLine": 77,
+        "line": 2,
+        "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_application_insights.main",
+      "resourceType": "azurerm_application_insights",
+      "source": {
+        "endLine": 23,
+        "line": 14,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 20,
+        "line": 2,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_access_policy.apim",
+      "resourceType": "azurerm_key_vault_access_policy",
+      "source": {
+        "endLine": 74,
+        "line": 60,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_access_policy.current_user",
+      "resourceType": "azurerm_key_vault_access_policy",
+      "source": {
+        "endLine": 57,
+        "line": 23,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.example_backend_url",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 83,
+        "line": 77,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 11,
+        "line": 2,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.apim",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 63,
+        "line": 50,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.app_gateway",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 47,
+        "line": 26,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.key_vault",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 79,
+        "line": 66,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.apim",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 119,
+        "line": 89,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.app_gateway",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 86,
+        "line": 44,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone.apim",
+      "resourceType": "azurerm_private_dns_zone",
+      "source": {
+        "endLine": 150,
+        "line": 145,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone_virtual_network_link.apim",
+      "resourceType": "azurerm_private_dns_zone_virtual_network_link",
+      "source": {
+        "endLine": 158,
+        "line": 153,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_public_ip.app_gateway",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 142,
+        "line": 134,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 6,
+        "line": 1,
+        "path": "integration/api-gateway-application-gateway/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.apim_key_vault_secrets",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 6,
+        "line": 2,
+        "path": "integration/api-gateway-application-gateway/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.apim",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 33,
+        "line": 20,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.app_gateway",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 17,
+        "line": 12,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.backend",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 41,
+        "line": 36,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.apim",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 131,
+        "line": 128,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.app_gateway",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 125,
+        "line": 122,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.apim",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 8,
+        "line": 2,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network.main",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 9,
+        "line": 2,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 40,
+        "line": 36,
+        "path": "integration/api-gateway-application-gateway/locals.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "defaults": [
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 73,
+          "line": 73,
+          "path": "integration/api-gateway-application-gateway/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "admin@contoso.com"
+      },
+      "name": "apim_publisher_email",
+      "required": false,
+      "source": {
+        "endLine": 74,
+        "line": 70,
+        "path": "integration/api-gateway-application-gateway/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 67,
+          "line": 67,
+          "path": "integration/api-gateway-application-gateway/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "API Publisher"
+      },
+      "name": "apim_publisher_name",
+      "required": false,
+      "source": {
+        "endLine": 68,
+        "line": 64,
+        "path": "integration/api-gateway-application-gateway/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 57,
+          "line": 57,
+          "path": "integration/api-gateway-application-gateway/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Developer"
+      },
+      "name": "apim_sku_name",
+      "required": false,
+      "source": {
+        "endLine": 62,
+        "line": 54,
+        "path": "integration/api-gateway-application-gateway/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 91,
+          "line": 91,
+          "path": "integration/api-gateway-application-gateway/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.0.2.0/24"
+      },
+      "name": "apim_subnet_cidr",
+      "required": false,
+      "source": {
+        "endLine": 92,
+        "line": 88,
+        "path": "integration/api-gateway-application-gateway/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 47,
+          "line": 47,
+          "path": "integration/api-gateway-application-gateway/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 2
+      },
+      "name": "app_gateway_capacity",
+      "required": false,
+      "source": {
+        "endLine": 52,
+        "line": 44,
+        "path": "integration/api-gateway-application-gateway/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 31,
+          "line": 31,
+          "path": "integration/api-gateway-application-gateway/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "WAF_v2"
+      },
+      "name": "app_gateway_sku_name",
+      "required": false,
+      "source": {
+        "endLine": 36,
+        "line": 28,
+        "path": "integration/api-gateway-application-gateway/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 41,
+          "line": 41,
+          "path": "integration/api-gateway-application-gateway/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "WAF_v2"
+      },
+      "name": "app_gateway_sku_tier",
+      "required": false,
+      "source": {
+        "endLine": 42,
+        "line": 38,
+        "path": "integration/api-gateway-application-gateway/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 85,
+          "line": 85,
+          "path": "integration/api-gateway-application-gateway/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.0.1.0/24"
+      },
+      "name": "app_gateway_subnet_cidr",
+      "required": false,
+      "source": {
+        "endLine": 86,
+        "line": 82,
+        "path": "integration/api-gateway-application-gateway/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 97,
+          "line": 97,
+          "path": "integration/api-gateway-application-gateway/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.0.3.0/24"
+      },
+      "name": "backend_subnet_cidr",
+      "required": false,
+      "source": {
+        "endLine": 98,
+        "line": 94,
+        "path": "integration/api-gateway-application-gateway/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 113,
+          "line": 113,
+          "path": "integration/api-gateway-application-gateway/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      },
+      "name": "enable_https_only",
+      "required": false,
+      "source": {
+        "endLine": 114,
+        "line": 110,
+        "path": "integration/api-gateway-application-gateway/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 135,
+          "line": 135,
+          "path": "integration/api-gateway-application-gateway/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      },
+      "name": "enable_monitoring",
+      "required": false,
+      "source": {
+        "endLine": 136,
+        "line": 132,
+        "path": "integration/api-gateway-application-gateway/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 15,
+          "line": 15,
+          "path": "integration/api-gateway-application-gateway/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "dev"
+      },
+      "name": "environment",
+      "required": false,
+      "source": {
+        "endLine": 20,
+        "line": 12,
+        "path": "integration/api-gateway-application-gateway/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 9,
+          "line": 9,
+          "path": "integration/api-gateway-application-gateway/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "East US"
+      },
+      "name": "location",
+      "required": false,
+      "source": {
+        "endLine": 10,
+        "line": 6,
+        "path": "integration/api-gateway-application-gateway/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 119,
+          "line": 119,
+          "path": "integration/api-gateway-application-gateway/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 30
+      },
+      "name": "log_retention_days",
+      "required": false,
+      "source": {
+        "endLine": 124,
+        "line": 116,
+        "path": "integration/api-gateway-application-gateway/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 25,
+          "line": 25,
+          "path": "integration/api-gateway-application-gateway/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "api-gateway"
+      },
+      "name": "project_name",
+      "required": false,
+      "source": {
+        "endLine": 26,
+        "line": 22,
+        "path": "integration/api-gateway-application-gateway/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": null,
+      "name": "resource_group_name",
+      "required": true,
+      "source": {
+        "endLine": 4,
+        "line": 1,
+        "path": "integration/api-gateway-application-gateway/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 129,
+          "line": 129,
+          "path": "integration/api-gateway-application-gateway/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": {}
+      },
+      "name": "tags",
+      "required": false,
+      "source": {
+        "endLine": 130,
+        "line": 126,
+        "path": "integration/api-gateway-application-gateway/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 79,
+          "line": 79,
+          "path": "integration/api-gateway-application-gateway/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": [
+          "10.0.0.0/16"
+        ]
+      },
+      "name": "vnet_address_space",
+      "required": false,
+      "source": {
+        "endLine": 80,
+        "line": 76,
+        "path": "integration/api-gateway-application-gateway/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 103,
+          "line": 103,
+          "path": "integration/api-gateway-application-gateway/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Prevention"
+      },
+      "name": "waf_mode",
+      "required": false,
+      "source": {
+        "endLine": 108,
+        "line": 100,
+        "path": "integration/api-gateway-application-gateway/variables.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "unsupported-nested-block",
+      "relatedSources": [],
+      "severity": "warning",
+      "source": {
+        "endLine": 32,
+        "line": 26,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_subnet.apim/delegation"
+    }
+  ],
+  "engine": "terraform",
+  "locals": [
+    {
+      "name": "local.location",
+      "value": {
+        "display": "var.location",
+        "references": [
+          "var.location"
+        ],
+        "source": {
+          "endLine": 3,
+          "line": 3,
+          "path": "integration/api-gateway-application-gateway/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.resource_prefix",
+      "value": {
+        "display": "Unresolved expression; references: var.environment, var.project_name",
+        "references": [
+          "var.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 5,
+          "line": 5,
+          "path": "integration/api-gateway-application-gateway/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    }
+  ],
+  "modules": [],
+  "projection": "Ten-case target-owned composition pilot; safe service field projection and complete declaration ledger. No portable all-Azure adapter claim.",
+  "relationships": [
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_user_assigned_identity.apim",
+      "id": "edge.06d51624f32fb5d8f44f",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_user_assigned_identity.apim"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_private_dns_zone.apim",
+      "id": "edge.094dddace0ac7f4a76f6",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 147,
+        "line": 147,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_private_dns_zone.apim"
+    },
+    {
+      "detailId": "",
+      "field": "log_analytics_workspace_id",
+      "from": "azurerm_monitor_diagnostic_setting.apim",
+      "id": "edge.0a5f9389dd24b1eb1092",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 54,
+        "line": 54,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_monitor_diagnostic_setting.apim"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_application_gateway.main",
+      "id": "edge.10959b8c4aa2542499c8",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_application_gateway.main"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_network_security_group.apim",
+      "id": "edge.1127317dad54dce5f6a6",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 92,
+        "line": 92,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_network_security_group.apim"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.apim",
+      "id": "edge.1a753365e11507bd7dd3",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.apim"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_key_vault.main",
+      "id": "edge.1b5352cf9a529b60da2d",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_key_vault.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_api_management_product.backend_api",
+      "id": "edge.1be359a2a3b334b88165",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 38,
+        "line": 38,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_api_management_product.backend_api"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_network_security_group.apim",
+      "id": "edge.20b9a6d09f49008b6030",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 92,
+        "line": 92,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_network_security_group.apim"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_log_analytics_workspace.main",
+      "id": "edge.22b955bd5cfdfe2133f6",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_log_analytics_workspace.main"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.app_gateway",
+      "id": "edge.230b8b27980558c19613",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 29,
+        "line": 29,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_application_gateway.main",
+      "via": "azurerm_monitor_diagnostic_setting.app_gateway"
+    },
+    {
+      "detailId": "",
+      "field": "virtual_network_name",
+      "from": "azurerm_subnet.backend",
+      "id": "edge.239182ce6930af04bf8d",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 39,
+        "line": 39,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.main",
+      "via": "azurerm_subnet.backend"
+    },
+    {
+      "detailId": "",
+      "field": "resource_id",
+      "from": "azurerm_api_management_logger.appinsights",
+      "id": "edge.23f6f2661bd5041f7cd4",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 52,
+        "line": 52,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_application_insights.main",
+      "via": "azurerm_api_management_logger.appinsights"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_application_insights.main",
+      "id": "edge.24ce8ae339988eccca5f",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 17,
+        "line": 17,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_application_insights.main"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.main",
+      "id": "edge.2ab4950c2749c7078987",
+      "kind": "contains",
+      "source": {
+        "endLine": 41,
+        "line": 36,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.backend",
+      "via": "azurerm_subnet.backend"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_subnet.backend",
+      "id": "edge.2baf6eb86bb45e27751d",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 38,
+        "line": 38,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.backend"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_api_management.main",
+      "id": "edge.2e6c6eac4d3e3d879246",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_api_management.main"
+    },
+    {
+      "detailId": "",
+      "field": "subnet_id",
+      "from": "azurerm_application_gateway.main",
+      "id": "edge.3f91ac5aed9b7c3a3d23",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 15,
+        "line": 15,
+        "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.app_gateway",
+      "via": "azurerm_application_gateway.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_subnet.apim",
+      "id": "edge.434b9fd4319e01e416cd",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.apim"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_network_security_group.app_gateway",
+      "id": "edge.455534d5fdcb7756abb1",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 47,
+        "line": 47,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_network_security_group.app_gateway"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_application_gateway.main",
+      "id": "edge.51069a33d6ad5e5eaf50",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_application_gateway.main"
+    },
+    {
+      "detailId": "",
+      "field": "network_security_group_id",
+      "from": "azurerm_subnet_network_security_group_association.app_gateway",
+      "id": "edge.5b32c239ce0600c14526",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 124,
+        "line": 124,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_network_security_group.app_gateway",
+      "via": "azurerm_subnet_network_security_group_association.app_gateway"
+    },
+    {
+      "detailId": "",
+      "field": "subnet_id",
+      "from": "azurerm_api_management.main",
+      "id": "edge.5e7dba581d1a9ca110cf",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 23,
+        "line": 23,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.apim",
+      "via": "azurerm_api_management.main"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.apim",
+      "id": "edge.5f2370cd9f2ee2746818",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 53,
+        "line": 53,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_api_management.main",
+      "via": "azurerm_monitor_diagnostic_setting.apim"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_private_dns_zone_virtual_network_link.apim",
+      "id": "edge.623f08c52967d51db989",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 155,
+        "line": 155,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_private_dns_zone_virtual_network_link.apim"
+    },
+    {
+      "detailId": "",
+      "field": "workspace_id",
+      "from": "azurerm_application_insights.main",
+      "id": "edge.645aaabc68d53ec25563",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_application_insights.main"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.key_vault",
+      "id": "edge.65461b60c2c2274c25af",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 69,
+        "line": 69,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_key_vault.main",
+      "via": "azurerm_monitor_diagnostic_setting.key_vault"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_log_analytics_workspace.main",
+      "id": "edge.6694c12fe072e2854f12",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_log_analytics_workspace.main"
+    },
+    {
+      "detailId": "",
+      "field": "fqdns",
+      "from": "azurerm_application_gateway.main",
+      "id": "edge.690c440e103c4b785e6f",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 35,
+        "line": 35,
+        "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_api_management.main",
+      "via": "azurerm_application_gateway.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_virtual_network.main",
+      "id": "edge.7c24a9316ac2e8b2538d",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_virtual_network.main"
+    },
+    {
+      "detailId": "",
+      "field": "depends_on",
+      "from": "azurerm_api_management_logger.appinsights",
+      "id": "edge.7ec1bd5b244197aac368",
+      "kind": "deployment-dependency",
+      "source": {
+        "endLine": 54,
+        "line": 54,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_api_management.main",
+      "via": "azurerm_api_management_logger.appinsights"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_network_security_group.app_gateway",
+      "id": "edge.8a19190e461bb9f8970e",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 46,
+        "line": 46,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_network_security_group.app_gateway"
+    },
+    {
+      "detailId": "",
+      "field": "api_management_name",
+      "from": "azurerm_api_management_logger.appinsights",
+      "id": "edge.8e4ee452a757c1f53a98",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 50,
+        "line": 50,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_api_management.main",
+      "via": "azurerm_api_management_logger.appinsights"
+    },
+    {
+      "detailId": "",
+      "field": "virtual_network_name",
+      "from": "azurerm_subnet.app_gateway",
+      "id": "edge.8e66b6e171161fe166c2",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 15,
+        "line": 15,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.main",
+      "via": "azurerm_subnet.app_gateway"
+    },
+    {
+      "detailId": "",
+      "field": "object_id",
+      "from": "azurerm_key_vault_access_policy.apim",
+      "id": "edge.96b58728fa254f6c4f8a",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 63,
+        "line": 63,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_user_assigned_identity.apim",
+      "via": "azurerm_key_vault_access_policy.apim"
+    },
+    {
+      "detailId": "",
+      "field": "principal_id",
+      "from": "azurerm_role_assignment.apim_key_vault_secrets",
+      "id": "edge.97e88994f0cc3f66f86c",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "integration/api-gateway-application-gateway/rbac.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_user_assigned_identity.apim",
+      "via": "azurerm_role_assignment.apim_key_vault_secrets"
+    },
+    {
+      "detailId": "",
+      "field": "log_analytics_workspace_id",
+      "from": "azurerm_monitor_diagnostic_setting.app_gateway",
+      "id": "edge.99142c07902976d05810",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_monitor_diagnostic_setting.app_gateway"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_user_assigned_identity.apim",
+      "id": "edge.99cfcfd439628c005a34",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_user_assigned_identity.apim"
+    },
+    {
+      "detailId": "",
+      "field": "api_management_name",
+      "from": "azurerm_api_management_diagnostic.main",
+      "id": "edge.9b9c6bfacd6d59999296",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 61,
+        "line": 61,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_api_management.main",
+      "via": "azurerm_api_management_diagnostic.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_public_ip.app_gateway",
+      "id": "edge.9c6e8bf89a11ae4f386b",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 137,
+        "line": 137,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_public_ip.app_gateway"
+    },
+    {
+      "detailId": "",
+      "field": "api_management_logger_id",
+      "from": "azurerm_api_management_diagnostic.main",
+      "id": "edge.9db22fa7d8b3dad36330",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 62,
+        "line": 62,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_api_management_logger.appinsights",
+      "via": "azurerm_api_management_diagnostic.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_network_security_group.app_gateway",
+      "id": "edge.9f6f87d8473d6b260672",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 47,
+        "line": 47,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_network_security_group.app_gateway"
+    },
+    {
+      "detailId": "",
+      "field": "depends_on",
+      "from": "azurerm_api_management_diagnostic.main",
+      "id": "edge.9fef15f4777b17733e8f",
+      "kind": "deployment-dependency",
+      "source": {
+        "endLine": 86,
+        "line": 86,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_api_management.main",
+      "via": "azurerm_api_management_diagnostic.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_api_management_logger.appinsights",
+      "id": "edge.a0cf1651251360410876",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 51,
+        "line": 51,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_api_management_logger.appinsights"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_public_ip.app_gateway",
+      "id": "edge.a2fc040425eaf30acfcc",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 136,
+        "line": 136,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_public_ip.app_gateway"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.backend",
+      "id": "edge.a3f03bcf675908d68eec",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 38,
+        "line": 38,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.backend"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_virtual_network.main",
+      "id": "edge.a9d12966e82f8df69eaf",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_virtual_network.main"
+    },
+    {
+      "detailId": "",
+      "field": "public_ip_address_id",
+      "from": "azurerm_application_gateway.main",
+      "id": "edge.ab788b5a16ac73f9399d",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_public_ip.app_gateway",
+      "via": "azurerm_application_gateway.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_subnet.app_gateway",
+      "id": "edge.adaf08697225231a7be7",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.app_gateway"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.app_gateway",
+      "id": "edge.b126913efd0f62d27844",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.app_gateway"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_application_insights.main",
+      "id": "edge.b21b9e0b7557f18a751c",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_application_insights.main"
+    },
+    {
+      "detailId": "",
+      "field": "virtual_network_name",
+      "from": "azurerm_subnet.apim",
+      "id": "edge.b39181c1344a02989e41",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 23,
+        "line": 23,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.main",
+      "via": "azurerm_subnet.apim"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.main",
+      "id": "edge.ba97f5190b7158d4848a",
+      "kind": "contains",
+      "source": {
+        "endLine": 17,
+        "line": 12,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.app_gateway",
+      "via": "azurerm_subnet.app_gateway"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.app_gateway",
+      "id": "edge.baccdd71ab21a8bb32a4",
+      "kind": "subnet-nsg-association",
+      "source": {
+        "endLine": 125,
+        "line": 122,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_network_security_group.app_gateway",
+      "via": "azurerm_subnet_network_security_group_association.app_gateway"
+    },
+    {
+      "detailId": "",
+      "field": "subnet_id",
+      "from": "azurerm_subnet_network_security_group_association.app_gateway",
+      "id": "edge.bcc45c030c7177f8cc1d",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 123,
+        "line": 123,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.app_gateway",
+      "via": "azurerm_subnet_network_security_group_association.app_gateway"
+    },
+    {
+      "detailId": "",
+      "field": "private_dns_zone_name",
+      "from": "azurerm_private_dns_zone_virtual_network_link.apim",
+      "id": "edge.bcf66344cdfafafd4b3e",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 156,
+        "line": 156,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_private_dns_zone.apim",
+      "via": "azurerm_private_dns_zone_virtual_network_link.apim"
+    },
+    {
+      "detailId": "",
+      "field": "key_vault_id",
+      "from": "azurerm_key_vault_access_policy.apim",
+      "id": "edge.bd196c5153f84e22f515",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 61,
+        "line": 61,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_key_vault.main",
+      "via": "azurerm_key_vault_access_policy.apim"
+    },
+    {
+      "detailId": "",
+      "field": "network_security_group_id",
+      "from": "azurerm_subnet_network_security_group_association.apim",
+      "id": "edge.c563d67b962063c634ad",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 130,
+        "line": 130,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_network_security_group.apim",
+      "via": "azurerm_subnet_network_security_group_association.apim"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_api_management.main",
+      "id": "edge.c717281e828b62852c0a",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 13,
+        "line": 13,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_api_management.main"
+    },
+    {
+      "detailId": "",
+      "field": "depends_on",
+      "from": "azurerm_api_management_product.backend_api",
+      "id": "edge.c9054d0faa1278378384",
+      "kind": "deployment-dependency",
+      "source": {
+        "endLine": 44,
+        "line": 44,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_api_management.main",
+      "via": "azurerm_api_management_product.backend_api"
+    },
+    {
+      "detailId": "",
+      "field": "scope",
+      "from": "azurerm_role_assignment.apim_key_vault_secrets",
+      "id": "edge.c99082feae7e4ab2721c",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "integration/api-gateway-application-gateway/rbac.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_key_vault.main",
+      "via": "azurerm_role_assignment.apim_key_vault_secrets"
+    },
+    {
+      "detailId": "",
+      "field": "key_vault_id",
+      "from": "azurerm_key_vault_access_policy.current_user",
+      "id": "edge.c9dcd8defc05b4a5b613",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 24,
+        "line": 24,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_key_vault.main",
+      "via": "azurerm_key_vault_access_policy.current_user"
+    },
+    {
+      "detailId": "",
+      "field": "log_analytics_workspace_id",
+      "from": "azurerm_monitor_diagnostic_setting.key_vault",
+      "id": "edge.d7d7e2a1403667f2b2c7",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 70,
+        "line": 70,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_monitor_diagnostic_setting.key_vault"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.main",
+      "id": "edge.da7ef2a9972f9c03f312",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_virtual_network.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_api_management_diagnostic.main",
+      "id": "edge.dc06ca81647509e0b1b0",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 60,
+        "line": 60,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_api_management_diagnostic.main"
+    },
+    {
+      "detailId": "",
+      "field": "key_vault_id",
+      "from": "azurerm_key_vault_secret.example_backend_url",
+      "id": "edge.df92e3ef9426545ff1e3",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 80,
+        "line": 80,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_key_vault.main",
+      "via": "azurerm_key_vault_secret.example_backend_url"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_key_vault.main",
+      "id": "edge.e4d6a6568ef404608121",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_key_vault.main"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.main",
+      "id": "edge.ebee21e11068350d0f51",
+      "kind": "contains",
+      "source": {
+        "endLine": 33,
+        "line": 20,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.apim",
+      "via": "azurerm_subnet.apim"
+    },
+    {
+      "detailId": "",
+      "field": "virtual_network_id",
+      "from": "azurerm_private_dns_zone_virtual_network_link.apim",
+      "id": "edge.f39ee24a5b77584ca823",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 157,
+        "line": 157,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.main",
+      "via": "azurerm_private_dns_zone_virtual_network_link.apim"
+    },
+    {
+      "detailId": "",
+      "field": "api_management_name",
+      "from": "azurerm_api_management_product.backend_api",
+      "id": "edge.f773c52d2cb68f056f38",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 37,
+        "line": 37,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_api_management.main",
+      "via": "azurerm_api_management_product.backend_api"
+    },
+    {
+      "detailId": "",
+      "field": "identity_ids",
+      "from": "azurerm_api_management.main",
+      "id": "edge.f77e1074ceec7f3a9f5c",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 28,
+        "line": 28,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_user_assigned_identity.apim",
+      "via": "azurerm_api_management.main"
+    },
+    {
+      "detailId": "",
+      "field": "depends_on",
+      "from": "azurerm_key_vault_secret.example_backend_url",
+      "id": "edge.f7f3389df5057ac2c688",
+      "kind": "deployment-dependency",
+      "source": {
+        "endLine": 82,
+        "line": 82,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_key_vault_access_policy.current_user",
+      "via": "azurerm_key_vault_secret.example_backend_url"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_public_ip.app_gateway",
+      "id": "edge.fa3ef48970a06cc8ec4c",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 137,
+        "line": 137,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_public_ip.app_gateway"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.apim",
+      "id": "edge.fb24e299b08de7843ee7",
+      "kind": "subnet-nsg-association",
+      "source": {
+        "endLine": 131,
+        "line": 128,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_network_security_group.apim",
+      "via": "azurerm_subnet_network_security_group_association.apim"
+    },
+    {
+      "detailId": "",
+      "field": "subnet_id",
+      "from": "azurerm_subnet_network_security_group_association.apim",
+      "id": "edge.fbf630dc0b28a7bc4190",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 129,
+        "line": 129,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.apim",
+      "via": "azurerm_subnet_network_security_group_association.apim"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_network_security_group.apim",
+      "id": "edge.ffc4774e2ccee5782f21",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 91,
+        "line": 91,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_network_security_group.apim"
+    }
+  ],
+  "resources": [
+    {
+      "address": "azurerm_api_management.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.5bc25890116e9cf075db",
+          "kind": "virtual_network_configuration",
+          "source": {
+            "endLine": 24,
+            "line": 22,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "values": {
+            "subnet_id": {
+              "display": "azurerm_subnet.apim.id",
+              "references": [
+                "azurerm_subnet.apim"
+              ],
+              "source": {
+                "endLine": 23,
+                "line": 23,
+                "path": "integration/api-gateway-application-gateway/api-management.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.e416ab19149161870c37",
+          "kind": "identity",
+          "source": {
+            "endLine": 29,
+            "line": 26,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "values": {
+            "identity_ids": {
+              "display": "[azurerm_user_assigned_identity.apim.id]",
+              "references": [
+                "azurerm_user_assigned_identity.apim"
+              ],
+              "source": {
+                "endLine": 28,
+                "line": 28,
+                "path": "integration/api-gateway-application-gateway/api-management.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "type": {
+              "references": [],
+              "source": {
+                "endLine": 27,
+                "line": 27,
+                "path": "integration/api-gateway-application-gateway/api-management.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "UserAssigned"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.d5a95896094839b4e14b",
+      "localName": "main",
+      "resourceType": "azurerm_api_management",
+      "role": "service",
+      "source": {
+        "endLine": 32,
+        "line": 11,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "typeLabel": "api management",
+      "values": {
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 13,
+            "line": 13,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.apim_name",
+          "references": [
+            "local.apim_name"
+          ],
+          "source": {
+            "endLine": 12,
+            "line": 12,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 14,
+            "line": 14,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku_name": {
+          "display": "Unresolved expression; references: var.apim_sku_name",
+          "references": [
+            "var.apim_sku_name"
+          ],
+          "source": {
+            "endLine": 17,
+            "line": 17,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_type": {
+          "references": [],
+          "source": {
+            "endLine": 20,
+            "line": 20,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Internal"
+        }
+      }
+    },
+    {
+      "address": "azurerm_api_management_diagnostic.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.d9e3dc315c1f93150259",
+          "kind": "frontend_request",
+          "source": {
+            "endLine": 72,
+            "line": 70,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "values": {
+            "body_bytes": {
+              "references": [],
+              "source": {
+                "endLine": 71,
+                "line": 71,
+                "path": "integration/api-gateway-application-gateway/api-management.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 1024
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.36647622462a3a941fac",
+          "kind": "frontend_response",
+          "source": {
+            "endLine": 76,
+            "line": 74,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "values": {
+            "body_bytes": {
+              "references": [],
+              "source": {
+                "endLine": 75,
+                "line": 75,
+                "path": "integration/api-gateway-application-gateway/api-management.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 1024
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.808e23ad34b014e558b0",
+          "kind": "backend_request",
+          "source": {
+            "endLine": 80,
+            "line": 78,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "values": {
+            "body_bytes": {
+              "references": [],
+              "source": {
+                "endLine": 79,
+                "line": 79,
+                "path": "integration/api-gateway-application-gateway/api-management.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 1024
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.485e67e06be97cbdb397",
+          "kind": "backend_response",
+          "source": {
+            "endLine": 84,
+            "line": 82,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "values": {
+            "body_bytes": {
+              "references": [],
+              "source": {
+                "endLine": 83,
+                "line": 83,
+                "path": "integration/api-gateway-application-gateway/api-management.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 1024
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.230b2ae954cad95472e4",
+      "localName": "main",
+      "resourceType": "azurerm_api_management_diagnostic",
+      "role": "service",
+      "source": {
+        "endLine": 87,
+        "line": 58,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "typeLabel": "api management diagnostic",
+      "values": {
+        "always_log_errors": {
+          "references": [],
+          "source": {
+            "endLine": 65,
+            "line": 65,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "api_management_name": {
+          "display": "azurerm_api_management.main.name",
+          "references": [
+            "azurerm_api_management.main"
+          ],
+          "source": {
+            "endLine": 61,
+            "line": 61,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "depends_on": {
+          "display": "[azurerm_api_management.main]",
+          "references": [
+            "azurerm_api_management.main"
+          ],
+          "source": {
+            "endLine": 86,
+            "line": 86,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "http_correlation_protocol": {
+          "references": [],
+          "source": {
+            "endLine": 68,
+            "line": 68,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "W3C"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 60,
+            "line": 60,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sampling_percentage": {
+          "references": [],
+          "source": {
+            "endLine": 64,
+            "line": 64,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": 100
+        },
+        "verbosity": {
+          "references": [],
+          "source": {
+            "endLine": 67,
+            "line": 67,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "verbose"
+        }
+      }
+    },
+    {
+      "address": "azurerm_api_management_logger.appinsights",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.7dc5bae996377feedacf",
+      "localName": "appinsights",
+      "resourceType": "azurerm_api_management_logger",
+      "role": "service",
+      "source": {
+        "endLine": 55,
+        "line": 48,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "typeLabel": "api management logger",
+      "values": {
+        "api_management_name": {
+          "display": "azurerm_api_management.main.name",
+          "references": [
+            "azurerm_api_management.main"
+          ],
+          "source": {
+            "endLine": 50,
+            "line": 50,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "depends_on": {
+          "display": "[azurerm_api_management.main]",
+          "references": [
+            "azurerm_api_management.main"
+          ],
+          "source": {
+            "endLine": 54,
+            "line": 54,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 49,
+            "line": 49,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "app-insights-logger"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 51,
+            "line": 51,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_id": {
+          "display": "azurerm_application_insights.main.id",
+          "references": [
+            "azurerm_application_insights.main"
+          ],
+          "source": {
+            "endLine": 52,
+            "line": 52,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_api_management_product.backend_api",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.1cb0c4dad62f59c8c0ce",
+      "localName": "backend_api",
+      "resourceType": "azurerm_api_management_product",
+      "role": "service",
+      "source": {
+        "endLine": 45,
+        "line": 35,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "typeLabel": "api management product",
+      "values": {
+        "api_management_name": {
+          "display": "azurerm_api_management.main.name",
+          "references": [
+            "azurerm_api_management.main"
+          ],
+          "source": {
+            "endLine": 37,
+            "line": 37,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "approval_required": {
+          "references": [],
+          "source": {
+            "endLine": 41,
+            "line": 41,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": false
+        },
+        "depends_on": {
+          "display": "[azurerm_api_management.main]",
+          "references": [
+            "azurerm_api_management.main"
+          ],
+          "source": {
+            "endLine": 44,
+            "line": 44,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "display_name": {
+          "references": [],
+          "source": {
+            "endLine": 39,
+            "line": 39,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Backend API Product"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 38,
+            "line": 38,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "subscription_required": {
+          "references": [],
+          "source": {
+            "endLine": 40,
+            "line": 40,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        }
+      }
+    },
+    {
+      "address": "azurerm_application_gateway.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.e8e3a31f4bd9db79a057",
+          "kind": "sku",
+          "source": {
+            "endLine": 11,
+            "line": 7,
+            "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+            "precision": "block"
+          },
+          "values": {
+            "capacity": {
+              "display": "var.app_gateway_capacity",
+              "references": [
+                "var.app_gateway_capacity"
+              ],
+              "source": {
+                "endLine": 10,
+                "line": 10,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "name": {
+              "display": "var.app_gateway_sku_name",
+              "references": [
+                "var.app_gateway_sku_name"
+              ],
+              "source": {
+                "endLine": 8,
+                "line": 8,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "tier": {
+              "display": "var.app_gateway_sku_tier",
+              "references": [
+                "var.app_gateway_sku_tier"
+              ],
+              "source": {
+                "endLine": 9,
+                "line": 9,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.614cb94f05acf6ddd7c6",
+          "kind": "gateway_ip_configuration",
+          "source": {
+            "endLine": 16,
+            "line": 13,
+            "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+            "precision": "block"
+          },
+          "values": {
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 14,
+                "line": 14,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "appgw-ip-config"
+            },
+            "subnet_id": {
+              "display": "azurerm_subnet.app_gateway.id",
+              "references": [
+                "azurerm_subnet.app_gateway"
+              ],
+              "source": {
+                "endLine": 15,
+                "line": 15,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.6b0d767b072501ff55d4",
+          "kind": "frontend_port",
+          "source": {
+            "endLine": 21,
+            "line": 18,
+            "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+            "precision": "block"
+          },
+          "values": {
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 19,
+                "line": 19,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "frontend-http-port"
+            },
+            "port": {
+              "references": [],
+              "source": {
+                "endLine": 20,
+                "line": 20,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 80
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.50c35d261618779bf54b",
+          "kind": "frontend_port",
+          "source": {
+            "endLine": 26,
+            "line": 23,
+            "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+            "precision": "block"
+          },
+          "values": {
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 24,
+                "line": 24,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "frontend-https-port"
+            },
+            "port": {
+              "references": [],
+              "source": {
+                "endLine": 25,
+                "line": 25,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 443
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.f5205662a6c4a5ad75b4",
+          "kind": "frontend_ip_configuration",
+          "source": {
+            "endLine": 31,
+            "line": 28,
+            "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+            "precision": "block"
+          },
+          "values": {
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 29,
+                "line": 29,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "appgw-frontend-ip"
+            },
+            "public_ip_address_id": {
+              "display": "azurerm_public_ip.app_gateway.id",
+              "references": [
+                "azurerm_public_ip.app_gateway"
+              ],
+              "source": {
+                "endLine": 30,
+                "line": 30,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.e5cf6bb53f6a4a227e31",
+          "kind": "backend_address_pool",
+          "source": {
+            "endLine": 36,
+            "line": 33,
+            "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+            "precision": "block"
+          },
+          "values": {
+            "fqdns": {
+              "display": "[azurerm_api_management.main.gateway_url]",
+              "references": [
+                "azurerm_api_management.main"
+              ],
+              "source": {
+                "endLine": 35,
+                "line": 35,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 34,
+                "line": 34,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "apim-backend-pool"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.11bf6f1d5c8c8e1ea731",
+          "kind": "backend_http_settings",
+          "source": {
+            "endLine": 45,
+            "line": 38,
+            "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+            "precision": "block"
+          },
+          "values": {
+            "cookie_based_affinity": {
+              "references": [],
+              "source": {
+                "endLine": 40,
+                "line": 40,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Disabled"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 39,
+                "line": 39,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "apim-backend-settings"
+            },
+            "port": {
+              "references": [],
+              "source": {
+                "endLine": 41,
+                "line": 41,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 443
+            },
+            "protocol": {
+              "references": [],
+              "source": {
+                "endLine": 42,
+                "line": 42,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Https"
+            },
+            "request_timeout": {
+              "references": [],
+              "source": {
+                "endLine": 43,
+                "line": 43,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 30
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.24c41276dd02e75f534f",
+          "kind": "http_listener",
+          "source": {
+            "endLine": 56,
+            "line": 51,
+            "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+            "precision": "block"
+          },
+          "values": {
+            "frontend_ip_configuration_name": {
+              "references": [],
+              "source": {
+                "endLine": 53,
+                "line": 53,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "appgw-frontend-ip"
+            },
+            "frontend_port_name": {
+              "references": [],
+              "source": {
+                "endLine": 54,
+                "line": 54,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "frontend-http-port"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 52,
+                "line": 52,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "http-listener"
+            },
+            "protocol": {
+              "references": [],
+              "source": {
+                "endLine": 55,
+                "line": 55,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Http"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.0946b756a640f5d62d5f",
+          "kind": "request_routing_rule",
+          "source": {
+            "endLine": 65,
+            "line": 58,
+            "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+            "precision": "block"
+          },
+          "values": {
+            "backend_address_pool_name": {
+              "references": [],
+              "source": {
+                "endLine": 63,
+                "line": 63,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "apim-backend-pool"
+            },
+            "backend_http_settings_name": {
+              "references": [],
+              "source": {
+                "endLine": 64,
+                "line": 64,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "apim-backend-settings"
+            },
+            "http_listener_name": {
+              "references": [],
+              "source": {
+                "endLine": 62,
+                "line": 62,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "http-listener"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 59,
+                "line": 59,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "http-routing-rule"
+            },
+            "priority": {
+              "references": [],
+              "source": {
+                "endLine": 61,
+                "line": 61,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 100
+            },
+            "rule_type": {
+              "references": [],
+              "source": {
+                "endLine": 60,
+                "line": 60,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Basic"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.ab33728231173ea72f09",
+          "kind": "waf_configuration",
+          "source": {
+            "endLine": 74,
+            "line": 67,
+            "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+            "precision": "block"
+          },
+          "values": {
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 68,
+                "line": 68,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            },
+            "firewall_mode": {
+              "display": "var.waf_mode",
+              "references": [
+                "var.waf_mode"
+              ],
+              "source": {
+                "endLine": 69,
+                "line": 69,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "rule_set_type": {
+              "references": [],
+              "source": {
+                "endLine": 70,
+                "line": 70,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "OWASP"
+            },
+            "rule_set_version": {
+              "references": [],
+              "source": {
+                "endLine": 71,
+                "line": 71,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "3.2"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.0287f2db9ae04a86b20d",
+      "localName": "main",
+      "resourceType": "azurerm_application_gateway",
+      "role": "service",
+      "source": {
+        "endLine": 77,
+        "line": 2,
+        "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+        "precision": "block"
+      },
+      "typeLabel": "application gateway",
+      "values": {
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.app_gateway_name",
+          "references": [
+            "local.app_gateway_name"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_application_insights.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.a21586ce85e16d4d7935",
+      "localName": "main",
+      "resourceType": "azurerm_application_insights",
+      "role": "service",
+      "source": {
+        "endLine": 23,
+        "line": 14,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "application insights",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 15,
+            "line": 15,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 17,
+            "line": 17,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.app_insights_name",
+          "references": [
+            "local.app_insights_name"
+          ],
+          "source": {
+            "endLine": 16,
+            "line": 16,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 18,
+            "line": 18,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 20,
+            "line": 20,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.85981629fbea98003499",
+          "kind": "network_acls",
+          "source": {
+            "endLine": 17,
+            "line": 14,
+            "path": "integration/api-gateway-application-gateway/key-vault.tf",
+            "precision": "block"
+          },
+          "values": {
+            "bypass": {
+              "references": [],
+              "source": {
+                "endLine": 16,
+                "line": 16,
+                "path": "integration/api-gateway-application-gateway/key-vault.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AzureServices"
+            },
+            "default_action": {
+              "references": [],
+              "source": {
+                "endLine": 15,
+                "line": 15,
+                "path": "integration/api-gateway-application-gateway/key-vault.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Deny"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.29d3b64ecdcf5af210e3",
+      "localName": "main",
+      "resourceType": "azurerm_key_vault",
+      "role": "service",
+      "source": {
+        "endLine": 20,
+        "line": 2,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      },
+      "typeLabel": "key vault",
+      "values": {
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "integration/api-gateway-application-gateway/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.key_vault_name",
+          "references": [
+            "local.key_vault_name"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "integration/api-gateway-application-gateway/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "purge_protection_enabled": {
+          "references": [],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "integration/api-gateway-application-gateway/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "integration/api-gateway-application-gateway/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku_name": {
+          "references": [],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "integration/api-gateway-application-gateway/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "standard"
+        },
+        "soft_delete_retention_days": {
+          "references": [],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "integration/api-gateway-application-gateway/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": 90
+        }
+      }
+    },
+    {
+      "address": "azurerm_key_vault_access_policy.apim",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.8858a40cccca48c90ab7",
+      "localName": "apim",
+      "resourceType": "azurerm_key_vault_access_policy",
+      "role": "service",
+      "source": {
+        "endLine": 74,
+        "line": 60,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      },
+      "typeLabel": "key vault access policy",
+      "values": {
+        "certificate_permissions": {
+          "references": [],
+          "source": {
+            "endLine": 73,
+            "line": 70,
+            "path": "integration/api-gateway-application-gateway/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": [
+            "Get",
+            "List"
+          ]
+        },
+        "key_vault_id": {
+          "display": "azurerm_key_vault.main.id",
+          "references": [
+            "azurerm_key_vault.main"
+          ],
+          "source": {
+            "endLine": 61,
+            "line": 61,
+            "path": "integration/api-gateway-application-gateway/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "secret_permissions": {
+          "references": [],
+          "source": {
+            "endLine": 68,
+            "line": 65,
+            "path": "integration/api-gateway-application-gateway/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": [
+            "Get",
+            "List"
+          ]
+        }
+      }
+    },
+    {
+      "address": "azurerm_key_vault_access_policy.current_user",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.38f4f31120dd121183f6",
+      "localName": "current_user",
+      "resourceType": "azurerm_key_vault_access_policy",
+      "role": "service",
+      "source": {
+        "endLine": 57,
+        "line": 23,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      },
+      "typeLabel": "key vault access policy",
+      "values": {
+        "certificate_permissions": {
+          "references": [],
+          "source": {
+            "endLine": 56,
+            "line": 47,
+            "path": "integration/api-gateway-application-gateway/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": [
+            "Create",
+            "Delete",
+            "Get",
+            "Import",
+            "List",
+            "Purge",
+            "Recover",
+            "Update"
+          ]
+        },
+        "key_permissions": {
+          "references": [],
+          "source": {
+            "endLine": 36,
+            "line": 28,
+            "path": "integration/api-gateway-application-gateway/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": [
+            "Create",
+            "Delete",
+            "Get",
+            "List",
+            "Purge",
+            "Recover",
+            "Update"
+          ]
+        },
+        "key_vault_id": {
+          "display": "azurerm_key_vault.main.id",
+          "references": [
+            "azurerm_key_vault.main"
+          ],
+          "source": {
+            "endLine": 24,
+            "line": 24,
+            "path": "integration/api-gateway-application-gateway/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "secret_permissions": {
+          "references": [],
+          "source": {
+            "endLine": 45,
+            "line": 38,
+            "path": "integration/api-gateway-application-gateway/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": [
+            "Delete",
+            "Get",
+            "List",
+            "Purge",
+            "Recover",
+            "Set"
+          ]
+        }
+      }
+    },
+    {
+      "address": "azurerm_key_vault_secret.example_backend_url",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.c353703c044beefd8df1",
+      "localName": "example_backend_url",
+      "resourceType": "azurerm_key_vault_secret",
+      "role": "service",
+      "source": {
+        "endLine": 83,
+        "line": 77,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      },
+      "typeLabel": "key vault secret",
+      "values": {
+        "depends_on": {
+          "display": "[azurerm_key_vault_access_policy.current_user]",
+          "references": [
+            "azurerm_key_vault_access_policy.current_user"
+          ],
+          "source": {
+            "endLine": 82,
+            "line": 82,
+            "path": "integration/api-gateway-application-gateway/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "key_vault_id": {
+          "display": "azurerm_key_vault.main.id",
+          "references": [
+            "azurerm_key_vault.main"
+          ],
+          "source": {
+            "endLine": 80,
+            "line": 80,
+            "path": "integration/api-gateway-application-gateway/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 78,
+            "line": 78,
+            "path": "integration/api-gateway-application-gateway/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "backend-api-url"
+        }
+      }
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.1284bce3e0f7985b9f97",
+      "localName": "main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "role": "service",
+      "source": {
+        "endLine": 11,
+        "line": 2,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "log analytics workspace",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.log_analytics_name",
+          "references": [
+            "local.log_analytics_name"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "retention_in_days": {
+          "display": "local.log_retention_days",
+          "references": [
+            "local.log_retention_days"
+          ],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "references": [],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "PerGB2018"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.apim",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.654e195358bbf7148636",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 58,
+            "line": 56,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 57,
+                "line": 57,
+                "path": "integration/api-gateway-application-gateway/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "GatewayLogs"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.709121ddcf48a446946b",
+          "kind": "metric",
+          "source": {
+            "endLine": 62,
+            "line": 60,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 61,
+                "line": 61,
+                "path": "integration/api-gateway-application-gateway/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllMetrics"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.75fee04f747a4270ce38",
+      "localName": "apim",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 63,
+        "line": 50,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 51,
+            "line": 51,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 54,
+            "line": 54,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.apim_name",
+          "references": [
+            "local.apim_name"
+          ],
+          "source": {
+            "endLine": 52,
+            "line": 52,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "target_resource_id": {
+          "display": "azurerm_api_management.main.id",
+          "references": [
+            "azurerm_api_management.main"
+          ],
+          "source": {
+            "endLine": 53,
+            "line": 53,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.app_gateway",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.d145f74fc63210c7f231",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 34,
+            "line": 32,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 33,
+                "line": 33,
+                "path": "integration/api-gateway-application-gateway/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "ApplicationGatewayAccessLog"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.f6c4520c5071b9800d7a",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 38,
+            "line": 36,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 37,
+                "line": 37,
+                "path": "integration/api-gateway-application-gateway/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "ApplicationGatewayPerformanceLog"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.1e2a8ea65af14e187e11",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 42,
+            "line": 40,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 41,
+                "line": 41,
+                "path": "integration/api-gateway-application-gateway/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "ApplicationGatewayFirewallLog"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.0f45be732639de29385e",
+          "kind": "metric",
+          "source": {
+            "endLine": 46,
+            "line": 44,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 45,
+                "line": 45,
+                "path": "integration/api-gateway-application-gateway/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllMetrics"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.8b1288919ad0d0dfb5b2",
+      "localName": "app_gateway",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 47,
+        "line": 26,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 27,
+            "line": 27,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 30,
+            "line": 30,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.app_gateway_name",
+          "references": [
+            "local.app_gateway_name"
+          ],
+          "source": {
+            "endLine": 28,
+            "line": 28,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "target_resource_id": {
+          "display": "azurerm_application_gateway.main.id",
+          "references": [
+            "azurerm_application_gateway.main"
+          ],
+          "source": {
+            "endLine": 29,
+            "line": 29,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.key_vault",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.f22868da7aec9a2afed5",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 74,
+            "line": 72,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 73,
+                "line": 73,
+                "path": "integration/api-gateway-application-gateway/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AuditEvent"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.d976d49b3d7ab4e8a84c",
+          "kind": "metric",
+          "source": {
+            "endLine": 78,
+            "line": 76,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 77,
+                "line": 77,
+                "path": "integration/api-gateway-application-gateway/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllMetrics"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.1e5ea70e41a7743b602a",
+      "localName": "key_vault",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 79,
+        "line": 66,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 67,
+            "line": 67,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 70,
+            "line": 70,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.key_vault_name",
+          "references": [
+            "local.key_vault_name"
+          ],
+          "source": {
+            "endLine": 68,
+            "line": 68,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "target_resource_id": {
+          "display": "azurerm_key_vault.main.id",
+          "references": [
+            "azurerm_key_vault.main"
+          ],
+          "source": {
+            "endLine": 69,
+            "line": 69,
+            "path": "integration/api-gateway-application-gateway/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_network_security_group.apim",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.18b3906f429116c3de50",
+          "kind": "security_rule",
+          "source": {
+            "endLine": 104,
+            "line": 94,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "values": {
+            "access": {
+              "references": [],
+              "source": {
+                "endLine": 98,
+                "line": 98,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Allow"
+            },
+            "destination_address_prefix": {
+              "references": [],
+              "source": {
+                "endLine": 103,
+                "line": 103,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "destination_port_range": {
+              "references": [],
+              "source": {
+                "endLine": 101,
+                "line": 101,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "443"
+            },
+            "direction": {
+              "references": [],
+              "source": {
+                "endLine": 97,
+                "line": 97,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Inbound"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 95,
+                "line": 95,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllowAppGateway"
+            },
+            "priority": {
+              "references": [],
+              "source": {
+                "endLine": 96,
+                "line": 96,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 100
+            },
+            "protocol": {
+              "references": [],
+              "source": {
+                "endLine": 99,
+                "line": 99,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Tcp"
+            },
+            "source_address_prefix": {
+              "display": "var.app_gateway_subnet_cidr",
+              "references": [
+                "var.app_gateway_subnet_cidr"
+              ],
+              "source": {
+                "endLine": 102,
+                "line": 102,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "source_port_range": {
+              "references": [],
+              "source": {
+                "endLine": 100,
+                "line": 100,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.de7c072844ad2eddeb87",
+          "kind": "security_rule",
+          "source": {
+            "endLine": 116,
+            "line": 106,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "values": {
+            "access": {
+              "references": [],
+              "source": {
+                "endLine": 110,
+                "line": 110,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Allow"
+            },
+            "destination_address_prefix": {
+              "references": [],
+              "source": {
+                "endLine": 115,
+                "line": 115,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "destination_port_range": {
+              "references": [],
+              "source": {
+                "endLine": 113,
+                "line": 113,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "443"
+            },
+            "direction": {
+              "references": [],
+              "source": {
+                "endLine": 109,
+                "line": 109,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Inbound"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 107,
+                "line": 107,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllowBackend"
+            },
+            "priority": {
+              "references": [],
+              "source": {
+                "endLine": 108,
+                "line": 108,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 110
+            },
+            "protocol": {
+              "references": [],
+              "source": {
+                "endLine": 111,
+                "line": 111,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Tcp"
+            },
+            "source_address_prefix": {
+              "display": "var.backend_subnet_cidr",
+              "references": [
+                "var.backend_subnet_cidr"
+              ],
+              "source": {
+                "endLine": 114,
+                "line": 114,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "source_port_range": {
+              "references": [],
+              "source": {
+                "endLine": 112,
+                "line": 112,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.a5e527cc41b4b1b1c634",
+      "localName": "apim",
+      "resourceType": "azurerm_network_security_group",
+      "role": "control",
+      "source": {
+        "endLine": 119,
+        "line": 89,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "NSG",
+      "values": {
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 91,
+            "line": 91,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.resource_prefix",
+          "references": [
+            "local.resource_prefix"
+          ],
+          "source": {
+            "endLine": 90,
+            "line": 90,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 92,
+            "line": 92,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_network_security_group.app_gateway",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.5887e2004f55f0658219",
+          "kind": "security_rule",
+          "source": {
+            "endLine": 59,
+            "line": 49,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "values": {
+            "access": {
+              "references": [],
+              "source": {
+                "endLine": 53,
+                "line": 53,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Allow"
+            },
+            "destination_address_prefix": {
+              "references": [],
+              "source": {
+                "endLine": 58,
+                "line": 58,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "destination_port_range": {
+              "references": [],
+              "source": {
+                "endLine": 56,
+                "line": 56,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "80"
+            },
+            "direction": {
+              "references": [],
+              "source": {
+                "endLine": 52,
+                "line": 52,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Inbound"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 50,
+                "line": 50,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllowHTTP"
+            },
+            "priority": {
+              "references": [],
+              "source": {
+                "endLine": 51,
+                "line": 51,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 100
+            },
+            "protocol": {
+              "references": [],
+              "source": {
+                "endLine": 54,
+                "line": 54,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Tcp"
+            },
+            "source_address_prefix": {
+              "references": [],
+              "source": {
+                "endLine": 57,
+                "line": 57,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "source_port_range": {
+              "references": [],
+              "source": {
+                "endLine": 55,
+                "line": 55,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.201b7a6c4ca8d7f7288e",
+          "kind": "security_rule",
+          "source": {
+            "endLine": 71,
+            "line": 61,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "values": {
+            "access": {
+              "references": [],
+              "source": {
+                "endLine": 65,
+                "line": 65,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Allow"
+            },
+            "destination_address_prefix": {
+              "references": [],
+              "source": {
+                "endLine": 70,
+                "line": 70,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "destination_port_range": {
+              "references": [],
+              "source": {
+                "endLine": 68,
+                "line": 68,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "443"
+            },
+            "direction": {
+              "references": [],
+              "source": {
+                "endLine": 64,
+                "line": 64,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Inbound"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 62,
+                "line": 62,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllowHTTPS"
+            },
+            "priority": {
+              "references": [],
+              "source": {
+                "endLine": 63,
+                "line": 63,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 110
+            },
+            "protocol": {
+              "references": [],
+              "source": {
+                "endLine": 66,
+                "line": 66,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Tcp"
+            },
+            "source_address_prefix": {
+              "references": [],
+              "source": {
+                "endLine": 69,
+                "line": 69,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "source_port_range": {
+              "references": [],
+              "source": {
+                "endLine": 67,
+                "line": 67,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.853bda326dc15a5d1af2",
+          "kind": "security_rule",
+          "source": {
+            "endLine": 83,
+            "line": 73,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "values": {
+            "access": {
+              "references": [],
+              "source": {
+                "endLine": 77,
+                "line": 77,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Allow"
+            },
+            "destination_address_prefix": {
+              "references": [],
+              "source": {
+                "endLine": 82,
+                "line": 82,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "destination_port_range": {
+              "references": [],
+              "source": {
+                "endLine": 80,
+                "line": 80,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "65200-65535"
+            },
+            "direction": {
+              "references": [],
+              "source": {
+                "endLine": 76,
+                "line": 76,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Inbound"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 74,
+                "line": 74,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllowGatewayManager"
+            },
+            "priority": {
+              "references": [],
+              "source": {
+                "endLine": 75,
+                "line": 75,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 120
+            },
+            "protocol": {
+              "references": [],
+              "source": {
+                "endLine": 78,
+                "line": 78,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Tcp"
+            },
+            "source_address_prefix": {
+              "references": [],
+              "source": {
+                "endLine": 81,
+                "line": 81,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "GatewayManager"
+            },
+            "source_port_range": {
+              "references": [],
+              "source": {
+                "endLine": 79,
+                "line": 79,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.cb08111569eb7cfe8c37",
+      "localName": "app_gateway",
+      "resourceType": "azurerm_network_security_group",
+      "role": "control",
+      "source": {
+        "endLine": 86,
+        "line": 44,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "NSG",
+      "values": {
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 46,
+            "line": 46,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.resource_prefix",
+          "references": [
+            "local.resource_prefix"
+          ],
+          "source": {
+            "endLine": 45,
+            "line": 45,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 47,
+            "line": 47,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_private_dns_zone.apim",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.3b7471855bf184b2e862",
+      "localName": "apim",
+      "resourceType": "azurerm_private_dns_zone",
+      "role": "service",
+      "source": {
+        "endLine": 150,
+        "line": 145,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "private dns zone",
+      "values": {
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 146,
+            "line": 146,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "apim.internal"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 147,
+            "line": 147,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_private_dns_zone_virtual_network_link.apim",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.e8893cbd46747a8ea766",
+      "localName": "apim",
+      "resourceType": "azurerm_private_dns_zone_virtual_network_link",
+      "role": "service",
+      "source": {
+        "endLine": 158,
+        "line": 153,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "private dns zone virtual network link",
+      "values": {
+        "name": {
+          "display": "Unresolved expression; references: local.resource_prefix",
+          "references": [
+            "local.resource_prefix"
+          ],
+          "source": {
+            "endLine": 154,
+            "line": 154,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "private_dns_zone_name": {
+          "display": "azurerm_private_dns_zone.apim.name",
+          "references": [
+            "azurerm_private_dns_zone.apim"
+          ],
+          "source": {
+            "endLine": 156,
+            "line": 156,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 155,
+            "line": 155,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_id": {
+          "display": "azurerm_virtual_network.main.id",
+          "references": [
+            "azurerm_virtual_network.main"
+          ],
+          "source": {
+            "endLine": 157,
+            "line": 157,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_public_ip.app_gateway",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.f04678fc62265ab28a39",
+      "localName": "app_gateway",
+      "resourceType": "azurerm_public_ip",
+      "role": "public",
+      "source": {
+        "endLine": 142,
+        "line": 134,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Public IP",
+      "values": {
+        "allocation_method": {
+          "references": [],
+          "source": {
+            "endLine": 138,
+            "line": 138,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Static"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 136,
+            "line": 136,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.resource_prefix",
+          "references": [
+            "local.resource_prefix"
+          ],
+          "source": {
+            "endLine": 135,
+            "line": 135,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 137,
+            "line": 137,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "references": [],
+          "source": {
+            "endLine": 139,
+            "line": 139,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Standard"
+        }
+      }
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.eb674fa84a51993c2249",
+      "localName": "main",
+      "resourceType": "azurerm_resource_group",
+      "role": "scope",
+      "source": {
+        "endLine": 6,
+        "line": 1,
+        "path": "integration/api-gateway-application-gateway/resource-group.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Resource group",
+      "values": {
+        "location": {
+          "display": "local.location",
+          "references": [
+            "local.location"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "integration/api-gateway-application-gateway/resource-group.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "var.resource_group_name",
+          "references": [
+            "var.resource_group_name"
+          ],
+          "source": {
+            "endLine": 2,
+            "line": 2,
+            "path": "integration/api-gateway-application-gateway/resource-group.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_role_assignment.apim_key_vault_secrets",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.80aea48f0eeabf61bf40",
+      "localName": "apim_key_vault_secrets",
+      "resourceType": "azurerm_role_assignment",
+      "role": "service",
+      "source": {
+        "endLine": 6,
+        "line": 2,
+        "path": "integration/api-gateway-application-gateway/rbac.tf",
+        "precision": "block"
+      },
+      "typeLabel": "role assignment",
+      "values": {
+        "principal_id": {
+          "display": "azurerm_user_assigned_identity.apim.principal_id",
+          "references": [
+            "azurerm_user_assigned_identity.apim"
+          ],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "integration/api-gateway-application-gateway/rbac.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "role_definition_name": {
+          "references": [],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "integration/api-gateway-application-gateway/rbac.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Key Vault Secrets Officer"
+        },
+        "scope": {
+          "display": "azurerm_key_vault.main.id",
+          "references": [
+            "azurerm_key_vault.main"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "integration/api-gateway-application-gateway/rbac.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.apim",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.0d338fdd93bbe99b35a3",
+      "localName": "apim",
+      "resourceType": "azurerm_subnet",
+      "role": "subnet",
+      "source": {
+        "endLine": 33,
+        "line": 20,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet",
+      "values": {
+        "address_prefixes": {
+          "display": "[var.apim_subnet_cidr]",
+          "references": [
+            "var.apim_subnet_cidr"
+          ],
+          "source": {
+            "endLine": 24,
+            "line": 24,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.resource_prefix",
+          "references": [
+            "local.resource_prefix"
+          ],
+          "source": {
+            "endLine": 21,
+            "line": 21,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 22,
+            "line": 22,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.main.name",
+          "references": [
+            "azurerm_virtual_network.main"
+          ],
+          "source": {
+            "endLine": 23,
+            "line": 23,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.app_gateway",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.d0f9123fdba709eb1f28",
+      "localName": "app_gateway",
+      "resourceType": "azurerm_subnet",
+      "role": "subnet",
+      "source": {
+        "endLine": 17,
+        "line": 12,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet",
+      "values": {
+        "address_prefixes": {
+          "display": "[var.app_gateway_subnet_cidr]",
+          "references": [
+            "var.app_gateway_subnet_cidr"
+          ],
+          "source": {
+            "endLine": 16,
+            "line": 16,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.resource_prefix",
+          "references": [
+            "local.resource_prefix"
+          ],
+          "source": {
+            "endLine": 13,
+            "line": 13,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 14,
+            "line": 14,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.main.name",
+          "references": [
+            "azurerm_virtual_network.main"
+          ],
+          "source": {
+            "endLine": 15,
+            "line": 15,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.backend",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.55ccdfae3bf614b96f47",
+      "localName": "backend",
+      "resourceType": "azurerm_subnet",
+      "role": "subnet",
+      "source": {
+        "endLine": 41,
+        "line": 36,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet",
+      "values": {
+        "address_prefixes": {
+          "display": "[var.backend_subnet_cidr]",
+          "references": [
+            "var.backend_subnet_cidr"
+          ],
+          "source": {
+            "endLine": 40,
+            "line": 40,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.resource_prefix",
+          "references": [
+            "local.resource_prefix"
+          ],
+          "source": {
+            "endLine": 37,
+            "line": 37,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 38,
+            "line": 38,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.main.name",
+          "references": [
+            "azurerm_virtual_network.main"
+          ],
+          "source": {
+            "endLine": 39,
+            "line": 39,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.apim",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.3589b86a298be96e6ca1",
+      "localName": "apim",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "role": "association",
+      "source": {
+        "endLine": 131,
+        "line": 128,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet NSG association",
+      "values": {
+        "network_security_group_id": {
+          "display": "azurerm_network_security_group.apim.id",
+          "references": [
+            "azurerm_network_security_group.apim"
+          ],
+          "source": {
+            "endLine": 130,
+            "line": 130,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "subnet_id": {
+          "display": "azurerm_subnet.apim.id",
+          "references": [
+            "azurerm_subnet.apim"
+          ],
+          "source": {
+            "endLine": 129,
+            "line": 129,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.app_gateway",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.4145dc53607d654e9823",
+      "localName": "app_gateway",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "role": "association",
+      "source": {
+        "endLine": 125,
+        "line": 122,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet NSG association",
+      "values": {
+        "network_security_group_id": {
+          "display": "azurerm_network_security_group.app_gateway.id",
+          "references": [
+            "azurerm_network_security_group.app_gateway"
+          ],
+          "source": {
+            "endLine": 124,
+            "line": 124,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "subnet_id": {
+          "display": "azurerm_subnet.app_gateway.id",
+          "references": [
+            "azurerm_subnet.app_gateway"
+          ],
+          "source": {
+            "endLine": 123,
+            "line": 123,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_user_assigned_identity.apim",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.de210dc5348ad4942e1f",
+      "localName": "apim",
+      "resourceType": "azurerm_user_assigned_identity",
+      "role": "service",
+      "source": {
+        "endLine": 8,
+        "line": 2,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "typeLabel": "user assigned identity",
+      "values": {
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.resource_prefix",
+          "references": [
+            "local.resource_prefix"
+          ],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "integration/api-gateway-application-gateway/api-management.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_virtual_network.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.9896d1e7eb7ccaf3019c",
+      "localName": "main",
+      "resourceType": "azurerm_virtual_network",
+      "role": "network",
+      "source": {
+        "endLine": 9,
+        "line": 2,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Virtual network",
+      "values": {
+        "address_space": {
+          "display": "var.vnet_address_space",
+          "references": [
+            "var.vnet_address_space"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.resource_prefix",
+          "references": [
+            "local.resource_prefix"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "integration/api-gateway-application-gateway/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "random_string.suffix",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.f0f492db38704bec169b",
+      "localName": "suffix",
+      "resourceType": "random_string",
+      "role": "service",
+      "source": {
+        "endLine": 40,
+        "line": 36,
+        "path": "integration/api-gateway-application-gateway/locals.tf",
+        "precision": "block"
+      },
+      "typeLabel": "random string",
+      "values": {}
+    }
+  ],
+  "sourceDirectory": "integration/api-gateway-application-gateway",
+  "status": "source-qualified-draft",
+  "version": "1.0.0"
+}

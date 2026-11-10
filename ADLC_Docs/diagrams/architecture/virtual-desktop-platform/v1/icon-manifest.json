@@ -1,0 +1,55 @@
+{
+  "iconMap": {
+    "azurerm_key_vault": {
+      "path": "assets/icons/712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97.svg",
+      "sha256": "712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97",
+      "sourcePath": "Icons/security/10245-icon-service-Key-Vaults.svg"
+    },
+    "azurerm_network_security_group": {
+      "path": "assets/icons/cf4023ddaa11961904e1e4601864ccd20b9f60686cb38ad7f8ff8385d855c4de.svg",
+      "sha256": "cf4023ddaa11961904e1e4601864ccd20b9f60686cb38ad7f8ff8385d855c4de",
+      "sourcePath": "Icons/networking/10067-icon-service-Network-Security-Groups.svg"
+    },
+    "azurerm_storage_account": {
+      "path": "assets/icons/7190d3bb14ce30ce74bd0af873915830fe821e8c5f6ef6f3149e6f7cfb2aa4f7.svg",
+      "sha256": "7190d3bb14ce30ce74bd0af873915830fe821e8c5f6ef6f3149e6f7cfb2aa4f7",
+      "sourcePath": "Icons/storage/10086-icon-service-Storage-Accounts.svg"
+    },
+    "azurerm_subnet": {
+      "path": "assets/icons/f36f20495639268f84b6ab101949b630fc89923ed7e1b4c6242dbcca933e0e15.svg",
+      "sha256": "f36f20495639268f84b6ab101949b630fc89923ed7e1b4c6242dbcca933e0e15",
+      "sourcePath": "Icons/networking/02742-icon-service-Subnet.svg"
+    },
+    "azurerm_user_assigned_identity": {
+      "path": "assets/icons/fa2e0fb863e81d7923b5708bed196e19310867a194d23bea96dddc42e302693c.svg",
+      "sha256": "fa2e0fb863e81d7923b5708bed196e19310867a194d23bea96dddc42e302693c",
+      "sourcePath": "Icons/identity/10227-icon-service-Managed-Identities.svg"
+    },
+    "azurerm_virtual_desktop_application_group": {
+      "path": "assets/icons/194da0a9c3369d54ea708e37c6599e84eec2134266be3929ae2033c3c756a938.svg",
+      "sha256": "194da0a9c3369d54ea708e37c6599e84eec2134266be3929ae2033c3c756a938",
+      "sourcePath": "Icons/compute/00329-icon-service-Application-Group.svg"
+    },
+    "azurerm_virtual_desktop_host_pool": {
+      "path": "assets/icons/8802401b16a26bba62e9b3c11cdd9f514ce31448b65053c5c8b65ab108fc6ffb.svg",
+      "sha256": "8802401b16a26bba62e9b3c11cdd9f514ce31448b65053c5c8b65ab108fc6ffb",
+      "sourcePath": "Icons/compute/00328-icon-service-Host-Pools.svg"
+    },
+    "azurerm_virtual_desktop_workspace": {
+      "path": "assets/icons/4717e568ecfd3472135f3e5eaa9dc7f83a316730dbddb409bbe54a000bec2be5.svg",
+      "sha256": "4717e568ecfd3472135f3e5eaa9dc7f83a316730dbddb409bbe54a000bec2be5",
+      "sourcePath": "Icons/compute/00330-icon-service-Workspaces.svg"
+    },
+    "azurerm_virtual_network": {
+      "path": "assets/icons/64a5e75ecef2f9f69067faa2eb131266cb8f2858706f8ab74bfea5ad0d98b14d.svg",
+      "sha256": "64a5e75ecef2f9f69067faa2eb131266cb8f2858706f8ab74bfea5ad0d98b14d",
+      "sourcePath": "Icons/networking/10061-icon-service-Virtual-Networks.svg"
+    },
+    "azurerm_windows_virtual_machine": {
+      "path": "assets/icons/092d18ffadec9ec0e5af129186dc7bc2a80544011e55f965604ed4b13873e0fc.svg",
+      "sha256": "092d18ffadec9ec0e5af129186dc7bc2a80544011e55f965604ed4b13873e0fc",
+      "sourcePath": "Icons/compute/10021-icon-service-Virtual-Machine.svg"
+    }
+  },
+  "version": "1.0.0"
+}

@@ -1,0 +1,201 @@
+{
+  "current": [
+    {
+      "case": "zero-trust-firewall",
+      "version": "v5",
+      "byteIdentical": true,
+      "files": 40
+    },
+    {
+      "case": "hub-spoke",
+      "version": "v5",
+      "byteIdentical": true,
+      "files": 26
+    },
+    {
+      "case": "secure-hybrid",
+      "version": "v5",
+      "byteIdentical": true,
+      "files": 40
+    },
+    {
+      "case": "aks-secure-baseline",
+      "version": "v3",
+      "byteIdentical": true,
+      "files": 36
+    },
+    {
+      "case": "ai-chat-baseline",
+      "version": "v3",
+      "byteIdentical": true,
+      "files": 53
+    },
+    {
+      "case": "gaming-platform",
+      "version": "v2",
+      "byteIdentical": true,
+      "files": 50
+    },
+    {
+      "case": "sap-platform",
+      "version": "v2",
+      "byteIdentical": true,
+      "files": 43
+    },
+    {
+      "case": "iot-telemetry",
+      "version": "v2",
+      "byteIdentical": true,
+      "files": 40
+    },
+    {
+      "case": "streaming-analytics",
+      "version": "v2",
+      "byteIdentical": true,
+      "files": 33
+    },
+    {
+      "case": "event-integration",
+      "version": "v2",
+      "byteIdentical": true,
+      "files": 33
+    },
+    {
+      "case": "api-gateway-platform",
+      "version": "v2",
+      "byteIdentical": true,
+      "files": 34
+    },
+    {
+      "case": "mission-critical-platform",
+      "version": "v2",
+      "byteIdentical": true,
+      "files": 28
+    },
+    {
+      "case": "mlops-platform",
+      "version": "v2",
+      "byteIdentical": true,
+      "files": 26
+    },
+    {
+      "case": "synapse-platform",
+      "version": "v2",
+      "byteIdentical": true,
+      "files": 23
+    },
+    {
+      "case": "postgresql-platform",
+      "version": "v2",
+      "byteIdentical": true,
+      "files": 26
+    }
+  ],
+  "preservedPrevious": [
+    {
+      "case": "zero-trust-firewall",
+      "version": "v4",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"zero-trust-firewall\", \"byteIdentical\": true, \"files\": 19}",
+      "stderr": ""
+    },
+    {
+      "case": "hub-spoke",
+      "version": "v4",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"hub-spoke\", \"byteIdentical\": true, \"files\": 18}",
+      "stderr": ""
+    },
+    {
+      "case": "secure-hybrid",
+      "version": "v4",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"secure-hybrid\", \"byteIdentical\": true, \"files\": 20}",
+      "stderr": ""
+    },
+    {
+      "case": "aks-secure-baseline",
+      "version": "v2",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"aks-secure-baseline\", \"byteIdentical\": true, \"files\": 23}",
+      "stderr": ""
+    },
+    {
+      "case": "ai-chat-baseline",
+      "version": "v2",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"ai-chat-baseline\", \"byteIdentical\": true, \"files\": 25}",
+      "stderr": ""
+    },
+    {
+      "case": "gaming-platform",
+      "version": "v1",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"gaming-platform\", \"byteIdentical\": true, \"files\": 24}",
+      "stderr": ""
+    },
+    {
+      "case": "sap-platform",
+      "version": "v1",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"sap-platform\", \"byteIdentical\": true, \"files\": 21}",
+      "stderr": ""
+    },
+    {
+      "case": "iot-telemetry",
+      "version": "v1",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"iot-telemetry\", \"byteIdentical\": true, \"files\": 20}",
+      "stderr": ""
+    },
+    {
+      "case": "streaming-analytics",
+      "version": "v1",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"streaming-analytics\", \"byteIdentical\": true, \"files\": 18}",
+      "stderr": ""
+    },
+    {
+      "case": "event-integration",
+      "version": "v1",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"event-integration\", \"byteIdentical\": true, \"files\": 18}",
+      "stderr": ""
+    },
+    {
+      "case": "api-gateway-platform",
+      "version": "v1",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"api-gateway-platform\", \"byteIdentical\": true, \"files\": 21}",
+      "stderr": ""
+    },
+    {
+      "case": "mission-critical-platform",
+      "version": "v1",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"mission-critical-platform\", \"byteIdentical\": true, \"files\": 18}",
+      "stderr": ""
+    },
+    {
+      "case": "mlops-platform",
+      "version": "v1",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"mlops-platform\", \"byteIdentical\": true, \"files\": 16}",
+      "stderr": ""
+    },
+    {
+      "case": "synapse-platform",
+      "version": "v1",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"synapse-platform\", \"byteIdentical\": true, \"files\": 17}",
+      "stderr": ""
+    },
+    {
+      "case": "postgresql-platform",
+      "version": "v1",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"postgresql-platform\", \"byteIdentical\": true, \"files\": 18}",
+      "stderr": ""
+    }
+  ]
+}

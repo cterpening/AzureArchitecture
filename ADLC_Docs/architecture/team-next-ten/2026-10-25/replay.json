@@ -1,0 +1,171 @@
+{
+  "current": [
+    {
+      "case": "devops-delivery-platform",
+      "version": "v1",
+      "byteIdentical": true,
+      "files": 33
+    },
+    {
+      "case": "batch-compute-platform",
+      "version": "v1",
+      "byteIdentical": true,
+      "files": 37
+    },
+    {
+      "case": "private-endpoint-hub",
+      "version": "v1",
+      "byteIdentical": true,
+      "files": 30
+    },
+    {
+      "case": "virtual-desktop-platform",
+      "version": "v1",
+      "byteIdentical": true,
+      "files": 31
+    },
+    {
+      "case": "arc-hybrid-platform",
+      "version": "v1",
+      "byteIdentical": true,
+      "files": 25
+    },
+    {
+      "case": "foundry-rag-platform",
+      "version": "v1",
+      "byteIdentical": true,
+      "files": 30
+    },
+    {
+      "case": "container-apps-platform",
+      "version": "v1",
+      "byteIdentical": true,
+      "files": 29
+    },
+    {
+      "case": "nat-egress-platform",
+      "version": "v1",
+      "byteIdentical": true,
+      "files": 32
+    },
+    {
+      "case": "foundry-agent-platform",
+      "version": "v1",
+      "byteIdentical": true,
+      "files": 30
+    },
+    {
+      "case": "serverless-api-platform",
+      "version": "v1",
+      "byteIdentical": true,
+      "files": 28
+    }
+  ],
+  "preservedPrevious": [
+    {
+      "case": "zero-trust-firewall",
+      "version": "v5",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"zero-trust-firewall\", \"byteIdentical\": true, \"files\": 40}",
+      "stderr": ""
+    },
+    {
+      "case": "hub-spoke",
+      "version": "v5",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"hub-spoke\", \"byteIdentical\": true, \"files\": 26}",
+      "stderr": ""
+    },
+    {
+      "case": "secure-hybrid",
+      "version": "v5",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"secure-hybrid\", \"byteIdentical\": true, \"files\": 40}",
+      "stderr": ""
+    },
+    {
+      "case": "aks-secure-baseline",
+      "version": "v3",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"aks-secure-baseline\", \"byteIdentical\": true, \"files\": 36}",
+      "stderr": ""
+    },
+    {
+      "case": "ai-chat-baseline",
+      "version": "v3",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"ai-chat-baseline\", \"byteIdentical\": true, \"files\": 53}",
+      "stderr": ""
+    },
+    {
+      "case": "gaming-platform",
+      "version": "v2",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"gaming-platform\", \"byteIdentical\": true, \"files\": 50}",
+      "stderr": ""
+    },
+    {
+      "case": "sap-platform",
+      "version": "v2",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"sap-platform\", \"byteIdentical\": true, \"files\": 43}",
+      "stderr": ""
+    },
+    {
+      "case": "iot-telemetry",
+      "version": "v2",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"iot-telemetry\", \"byteIdentical\": true, \"files\": 40}",
+      "stderr": ""
+    },
+    {
+      "case": "streaming-analytics",
+      "version": "v2",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"streaming-analytics\", \"byteIdentical\": true, \"files\": 33}",
+      "stderr": ""
+    },
+    {
+      "case": "event-integration",
+      "version": "v2",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"event-integration\", \"byteIdentical\": true, \"files\": 33}",
+      "stderr": ""
+    },
+    {
+      "case": "api-gateway-platform",
+      "version": "v2",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"api-gateway-platform\", \"byteIdentical\": true, \"files\": 34}",
+      "stderr": ""
+    },
+    {
+      "case": "mission-critical-platform",
+      "version": "v2",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"mission-critical-platform\", \"byteIdentical\": true, \"files\": 28}",
+      "stderr": ""
+    },
+    {
+      "case": "mlops-platform",
+      "version": "v2",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"mlops-platform\", \"byteIdentical\": true, \"files\": 26}",
+      "stderr": ""
+    },
+    {
+      "case": "synapse-platform",
+      "version": "v2",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"synapse-platform\", \"byteIdentical\": true, \"files\": 23}",
+      "stderr": ""
+    },
+    {
+      "case": "postgresql-platform",
+      "version": "v2",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"postgresql-platform\", \"byteIdentical\": true, \"files\": 26}",
+      "stderr": ""
+    }
+  ]
+}

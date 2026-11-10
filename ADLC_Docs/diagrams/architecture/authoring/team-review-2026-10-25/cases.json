@@ -1,0 +1,330 @@
+[
+  {
+    "id": "zero-trust-firewall",
+    "title": "Zero-trust firewall architecture",
+    "source": "security/zero-trust-network-firewall",
+    "summary": "A segmented virtual network with a central firewall, a shared egress route and separate workload and management controls.",
+    "reference": {
+      "original": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/application-gateway-before-azure-firewall",
+      "reviewedOn": "2026-10-24"
+    },
+    "notes": [
+      "This source declares no Application Gateway or application workload. Those components appear in the Microsoft reference, but are not added to this drawing.",
+      "Source errors include undeclared local.environment and a duplicate count attribute. Conditional declarations remain symbolic.",
+      "The shared workload route points at the firewall's computed private address. The code does not provide that address or prove effective routing."
+    ],
+    "previousVersion": "v4",
+    "teamVersion": "v5"
+  },
+  {
+    "id": "hub-spoke",
+    "title": "Hub and spoke network architecture",
+    "source": "networking/hub-spoke-topology",
+    "summary": "Hub connectivity and shared services with a symbolic spoke family. Peering, NSG bindings and the configured egress route are separated from inventory detail.",
+    "reference": {
+      "original": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke",
+      "reviewedOn": "2026-10-24"
+    },
+    "notes": [
+      "The spoke VNet and workload subnet use for_each. One symbolic family is drawn; two default spoke input objects do not establish two deployed spokes.",
+      "GatewaySubnet and AzureBastionSubnet declarations do not prove that a VPN Gateway or Bastion service is deployed. No service symbol is invented for them.",
+      "Duplicate monitoring declarations and undeclared references remain source errors. They are included in the ledger and findings."
+    ],
+    "previousVersion": "v4",
+    "teamVersion": "v5"
+  },
+  {
+    "id": "secure-hybrid",
+    "title": "Secure hybrid network architecture",
+    "source": "networking/secure-hybrid-network",
+    "summary": "A single VNet connects a declared VPN gateway to a local network gateway, with separate DMZ/internal routing and security controls.",
+    "reference": {
+      "original": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/secure-vnet-dmz",
+      "reviewedOn": "2026-10-24"
+    },
+    "notes": [
+      "The firewall has no firewall_policy_id. The policy remains visibly separate; depends_on in a rule group is not an attachment.",
+      "Only the first on-premises address-space element appears in the internal route expression. VPN inputs remain required and unresolved.",
+      "The source uses one VNet, unlike the reference's hub/spoke design. Repeated count attributes and undeclared var.log_retention_days keep this a diagnostic draft."
+    ],
+    "previousVersion": "v4",
+    "teamVersion": "v5"
+  },
+  {
+    "id": "aks-secure-baseline",
+    "title": "Private AKS platform architecture",
+    "source": "compute/aks-secure-baseline-pci",
+    "summary": "A private AKS cluster, system and user pools, dedicated node/pod subnets, firewall egress, registry access and platform controls across three complementary views.",
+    "reference": {
+      "original": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-pci/aks-pci-intro",
+      "current": "https://learn.microsoft.com/en-us/azure/aks/pci-intro",
+      "reviewedOn": "2026-10-24"
+    },
+    "notes": [
+      "The code declares a private cluster and an AcrPull role. ACR public access is disabled, but no ACR private endpoint is declared. Image-pull reachability is not established.",
+      "No Kubernetes Deployment, Service, Ingress or application workload manifests exist in this selected Terraform module. Node pools are infrastructure configuration, not discovered workloads.",
+      "network_plugin_mode is overlay while pod_subnet_id is also supplied. Provider compatibility was not tested; preserve both declarations and validate this combination before deployment.",
+      "OIDC/workload identity are claimed in the README but are not enabled by attributes in this cluster block. The diagram only shows its declared user-assigned cluster identity.",
+      "local.environment is referenced but not declared. The repository's PCI-oriented name is not evidence of compliance."
+    ],
+    "previousVersion": "v2",
+    "teamVersion": "v3"
+  },
+  {
+    "id": "ai-chat-baseline",
+    "title": "Enterprise AI chat architecture",
+    "source": "ai-ml/azure-openai-chat-baseline",
+    "summary": "A complex AI application spanning App Service, OpenAI models, Search, Cosmos DB, document storage, identity, private endpoints and monitoring. Separate views expose application configuration, network placement and data/access settings.",
+    "reference": {
+      "original": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-openai-e2e-chat",
+      "current": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-chat",
+      "reviewedOn": "2026-10-24"
+    },
+    "notes": [
+      "The original Microsoft link now redirects to the Foundry chat baseline. This Terraform declares an OpenAI account and App Service orchestration settings, not a Foundry resource/project or Agent Service. Those services are not invented.",
+      "Connections from the app show endpoint/configuration references, not proven application behavior or an observed RAG request sequence. No search index or indexer resource is declared.",
+      "Private endpoints are inside their subnet; the PaaS services remain outside the VNet boundary. VNet integration and private access are conditional on enable_private_endpoints.",
+      "The source mixes managed-identity role assignments with Key Vault references to service keys. Secret values and connection strings are excluded from this package.",
+      "Two cognitive deployment declarations exist: gpt4 and embedding. Defaults and names are not an assertion about currently deployed or available model versions."
+    ],
+    "previousVersion": "v2",
+    "teamVersion": "v3"
+  },
+  {
+    "id": "gaming-platform",
+    "source": "industry/gaming-backend",
+    "title": "Gaming backend platform",
+    "summary": "Global asset delivery, AKS game-server infrastructure, API Management, real-time messaging and data services.",
+    "reference": {
+      "original": "https://learn.microsoft.com/en-us/gaming/azure/reference-architectures/multiplayer",
+      "current": "https://learn.microsoft.com/en-us/gaming/azure/",
+      "reviewedOn": "2026-10-25",
+      "originFile": "README.md"
+    },
+    "notes": [
+      "Front Door routes assets to the storage origin. The selected Terraform does not connect Front Door to API Management or APIs to AKS; README request-flow arrows are not source evidence.",
+      "AKS is placed in its referenced subnet. The declared APIM and data subnets do not prove APIM injection or private connectivity for Cosmos DB, Redis or Web PubSub.",
+      "The original catalog link now redirects to the Azure gaming documentation landing page. It is retained as historical provenance."
+    ],
+    "domains": [
+      "containers-kubernetes",
+      "network-edge-connectivity",
+      "nosql-storage-cache",
+      "integration-messaging-api-management"
+    ],
+    "previousVersion": "v1",
+    "teamVersion": "v2"
+  },
+  {
+    "id": "sap-platform",
+    "source": "industry/sap-on-azure",
+    "title": "SAP infrastructure and HANA storage",
+    "summary": "SAP application, central-services and HANA VM families, internal load balancers, five subnets and optional NetApp storage.",
+    "reference": {
+      "original": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/sap/sap-overview",
+      "current": "https://azure.microsoft.com/en-us/solutions/sap/",
+      "reviewedOn": "2026-10-25",
+      "originFile": "industry/sap-on-azure/README.md"
+    },
+    "notes": [
+      "VM symbols represent count-based families, not expanded instances. Placement is derived through VM-to-NIC-to-subnet references.",
+      "Optional load balancers and NetApp volumes do not establish Pacemaker configuration, HANA replication or mounted NFS volumes. Disk attachment declarations are shown separately.",
+      "The original SAP architecture URL now redirects to the SAP solution landing page. Duplicate count attributes remain source errors."
+    ],
+    "domains": [
+      "web-api-compute",
+      "network-edge-connectivity",
+      "nosql-storage-cache",
+      "reliability-bcdr"
+    ],
+    "previousVersion": "v1",
+    "teamVersion": "v2"
+  },
+  {
+    "id": "iot-telemetry",
+    "source": "industry/iot-hub-architecture",
+    "title": "IoT telemetry processing",
+    "summary": "IoT Hub routing, device provisioning, Event Hubs, Stream Analytics, Functions and warm/cold data destinations.",
+    "reference": {
+      "original": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/iot",
+      "current": "https://learn.microsoft.com/en-us/azure/iot/iot-introduction",
+      "reviewedOn": "2026-10-25",
+      "originFile": "industry/iot-hub-architecture/README.md"
+    },
+    "notes": [
+      "Connections show configured IoT endpoints, Stream Analytics bindings and Function app settings, not observed telemetry delivery or deployed function triggers.",
+      "IoT and DPS credential references are represented only by resource-reference proofs; credential values are excluded.",
+      "The original IoT architecture link now redirects to the Azure IoT introduction. No device inventory or IoT Edge deployment is inferred."
+    ],
+    "domains": [
+      "integration-messaging-api-management",
+      "serverless-event-driven",
+      "analytics-data-engineering",
+      "nosql-storage-cache"
+    ],
+    "previousVersion": "v1",
+    "teamVersion": "v2"
+  },
+  {
+    "id": "streaming-analytics",
+    "source": "data/real-time-analytics-stream-analytics",
+    "title": "Streaming analytics and SQL outputs",
+    "summary": "Event Hubs input bindings, Stream Analytics, conditional SQL and blob outputs, and declared data controls.",
+    "reference": {
+      "original": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/data/stream-processing-stream-analytics",
+      "current": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/data/stream-processing-stream-analytics",
+      "reviewedOn": "2026-10-25",
+      "originFile": "data/real-time-analytics-stream-analytics/README.md"
+    },
+    "notes": [
+      "Many variables and locals referenced by this module are undeclared, including the transformation query. A structurally connected pipeline is not a runnable deployment.",
+      "This source declares SQL and blob outputs. The Microsoft reference uses a different streaming scenario; Cosmos DB and Power BI are not invented here.",
+      "Conditional output resources remain symbolic. SQL firewall and retention settings are declarations, not effective security or retention evidence."
+    ],
+    "domains": [
+      "analytics-data-engineering",
+      "relational-data"
+    ],
+    "previousVersion": "v1",
+    "teamVersion": "v2"
+  },
+  {
+    "id": "event-integration",
+    "source": "integration/event-driven-architecture",
+    "title": "Event-driven integration",
+    "summary": "Event Grid delivery, Service Bus topics/subscriptions, two Function apps, workflow identity and dead-letter storage.",
+    "reference": {
+      "original": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven",
+      "current": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven",
+      "reviewedOn": "2026-10-25",
+      "originFile": "integration/event-driven-architecture/README.md"
+    },
+    "notes": [
+      "Event Grid subscriptions reference a Function endpoint and a Service Bus topic. Function code and trigger bindings are not included in the selected Terraform.",
+      "The Logic App workflow declaration and its role assignment do not establish an implemented business workflow.",
+      "An archive-named subscription targets a function; dead-letter destinations are storage references, not proof that archive writes occur."
+    ],
+    "domains": [
+      "serverless-event-driven",
+      "integration-messaging-api-management"
+    ],
+    "previousVersion": "v1",
+    "teamVersion": "v2"
+  },
+  {
+    "id": "api-gateway-platform",
+    "source": "integration/api-gateway-application-gateway",
+    "title": "Application Gateway and API Management",
+    "summary": "Public application ingress, APIM subnet placement, WAF settings, private DNS, NSGs and identity dependencies.",
+    "reference": {
+      "original": "https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway",
+      "current": "https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway",
+      "reviewedOn": "2026-10-25",
+      "originFile": "integration/api-gateway-application-gateway/README.md"
+    },
+    "notes": [
+      "Application Gateway backend FQDNs reference API Management. Provider validation, DNS resolution, certificates and request reachability have not been checked.",
+      "The backend subnet has no workload resource in this source. API products and logging are not a deployed backend API implementation."
+    ],
+    "domains": [
+      "network-edge-connectivity",
+      "integration-messaging-api-management"
+    ],
+    "previousVersion": "v1",
+    "teamVersion": "v2"
+  },
+  {
+    "id": "mission-critical-platform",
+    "source": "reliability/mission-critical-baseline",
+    "title": "Mission-critical regional platform",
+    "summary": "Two regional AKS declarations with global Front Door/WAF, Cosmos DB and Event Hubs; missing origin routing remains explicit.",
+    "reference": {
+      "original": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro",
+      "current": "https://learn.microsoft.com/en-us/azure/well-architected/mission-critical/mission-critical-overview",
+      "reviewedOn": "2026-10-25",
+      "originFile": "reliability/mission-critical-baseline/README.md"
+    },
+    "notes": [
+      "Front Door profile, endpoint and WAF exist, but there are no origin groups, origins or routes. No frontend-to-AKS connection is drawn.",
+      "Two AKS resource blocks and Cosmos geo-location configuration are declarations, not demonstrated regional failover. No application workload objects are supplied.",
+      "Undeclared resource-group references and duplicate Log Analytics declarations remain source errors. The duplicate workspace is not selected by guessing a winner."
+    ],
+    "domains": [
+      "reliability-bcdr",
+      "containers-kubernetes",
+      "network-edge-connectivity"
+    ],
+    "previousVersion": "v1",
+    "teamVersion": "v2"
+  },
+  {
+    "id": "mlops-platform",
+    "source": "ai-ml/mlops-v2",
+    "title": "MLOps workspace and compute",
+    "summary": "Azure Machine Learning workspace, training and development compute, container registry, data containers and identity grants.",
+    "reference": {
+      "original": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2",
+      "current": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2",
+      "reviewedOn": "2026-10-25",
+      "originFile": "ai-ml/mlops-v2/README.md"
+    },
+    "notes": [
+      "This scope supplies ML infrastructure. It does not declare a training pipeline, model registration, serving endpoint or CI/CD execution.",
+      "Workspace and compute identities have separate role assignments. Grants do not establish network access, executed jobs or successful artifact publishing.",
+      "The development compute instance is conditional; autoscaling inputs and idle timeout are configuration, not observed capacity."
+    ],
+    "domains": [
+      "ai-ml-search",
+      "identity-secrets"
+    ],
+    "previousVersion": "v1",
+    "teamVersion": "v2"
+  },
+  {
+    "id": "synapse-platform",
+    "source": "data/synapse-analytics-end-to-end",
+    "title": "Synapse analytics platform",
+    "summary": "Synapse workspace, ADLS Gen2 filesystems, SQL and Spark pools, identity and network configuration.",
+    "reference": {
+      "original": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end",
+      "current": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end",
+      "reviewedOn": "2026-10-25",
+      "originFile": "data/synapse-analytics-end-to-end/README.md"
+    },
+    "notes": [
+      "The original article now describes Microsoft Fabric. This source remains Synapse and ADLS Gen2; no Fabric resources are added.",
+      "The private-endpoint toggle changes public-access settings, but no private endpoint resource is declared. A flag name does not create a private path.",
+      "Duplicate Log Analytics and variable declarations remain source conflicts. Raw and curated filesystems are provisioned; no ETL pipeline or notebook is declared."
+    ],
+    "domains": [
+      "analytics-data-engineering",
+      "nosql-storage-cache"
+    ],
+    "previousVersion": "v1",
+    "teamVersion": "v2"
+  },
+  {
+    "id": "postgresql-platform",
+    "source": "database/postgresql-flexible-server",
+    "title": "PostgreSQL private database platform",
+    "summary": "Delegated database subnet, private DNS, high-availability/backup inputs, authentication and PostgreSQL tuning.",
+    "reference": {
+      "original": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/overview",
+      "current": "https://learn.microsoft.com/en-us/azure/postgresql/overview",
+      "reviewedOn": "2026-10-25",
+      "originFile": "database/postgresql-flexible-server/README.md"
+    },
+    "notes": [
+      "The server references a delegated subnet and private DNS zone. Database names and tunables come from IaC; schemas, tables and data were not queried.",
+      "High availability, backup retention and geo-redundant backup are declared inputs, not tested recovery capabilities.",
+      "The original source reference is PostgreSQL product documentation, not a specific Architecture Center blueprint. Both Entra and password authentication are declared; no Entra administrator resource is present."
+    ],
+    "domains": [
+      "relational-data",
+      "network-edge-connectivity",
+      "reliability-bcdr"
+    ],
+    "previousVersion": "v1",
+    "teamVersion": "v2"
+  }
+]

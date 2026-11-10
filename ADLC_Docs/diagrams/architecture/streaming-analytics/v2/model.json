@@ -1,0 +1,1636 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.dc18b9dca99c49d12cd3",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/sql-database.tf:63"
+      ],
+      "from": "node.d29a390d0fcaea3396c8",
+      "id": "edge.066a1c38cb56586dc775",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.5d6d6a6dc0b6431d66c1",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:47"
+      ],
+      "from": "node.70e1bd0abef57b3ece64",
+      "id": "edge.0d8da0e05a0df32a5e4e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c5b7690cb3e363bf70b5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:58"
+      ],
+      "from": "node.132964a1a017d4bb57a5",
+      "id": "edge.106b9704481a82241eab",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9dffcd72e8f2f0c8bde6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/event-hubs.tf:28"
+      ],
+      "from": "node.6ef17365b82e7b259a06",
+      "id": "edge.111567c63308afd50dc4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/event-hubs.tf:5"
+      ],
+      "from": "node.735f1a07ad2bede71c8b",
+      "id": "edge.1e8ca5616ae5f96f1b42",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:54"
+      ],
+      "from": "node.bb2350c8885f987bbd6e",
+      "id": "edge.295dbd5b0a615d686e2b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f25dfc49d714f09f985f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/storage.tf:30"
+      ],
+      "from": "node.2a823d91e1ed3d58207a",
+      "id": "edge.2ab5fdc00eb04fafc712",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3af507c5d1e72095d0f3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/sql-database.tf:73"
+      ],
+      "from": "node.e640ecb4252dacfe79e2",
+      "id": "edge.2ac6e202868b69afe238",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c5b7690cb3e363bf70b5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:6"
+      ],
+      "from": "node.f25dfc49d714f09f985f",
+      "id": "edge.31fa43f6c5a3fb4113fb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:81"
+      ],
+      "from": "node.9c3e9998a46799ea46fa",
+      "id": "edge.3306d55d9f1ae55ca215",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.646f4a35abe54b11241b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:72"
+      ],
+      "from": "node.426ad0b7ee222d22ab95",
+      "id": "edge.386f28bf0c7727c64afd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f25dfc49d714f09f985f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:62"
+      ],
+      "from": "node.132964a1a017d4bb57a5",
+      "id": "edge.396566eab2817ab0fb51",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8c62be0dc0276e30eedd",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:46"
+      ],
+      "from": "node.70e1bd0abef57b3ece64",
+      "id": "edge.3994de2de66dea86088d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.5d6d6a6dc0b6431d66c1",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:36"
+      ],
+      "from": "node.40771d8e47252c856669",
+      "id": "edge.3c2c907d1fe298fb3670",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f25dfc49d714f09f985f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:80"
+      ],
+      "from": "node.9c3e9998a46799ea46fa",
+      "id": "edge.3c551d7b0f77a5603bb8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f25dfc49d714f09f985f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:25"
+      ],
+      "from": "node.a07926e33ce2ba4b2f90",
+      "id": "edge.408ca9436318da95c9c7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9dffcd72e8f2f0c8bde6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:62"
+      ],
+      "from": "node.93887d856f30a6c6e746",
+      "id": "edge.4444c48538c9dce46159",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3af507c5d1e72095d0f3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:50"
+      ],
+      "from": "node.70e1bd0abef57b3ece64",
+      "id": "edge.460ace005377cf335f43",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.190341678413a0ee1b5c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/monitoring.tf:21"
+      ],
+      "from": "node.c66f59da500a3ed79cc6",
+      "id": "edge.4b72fa4ea167b60d2f91",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/storage.tf:50"
+      ],
+      "from": "node.ba72cedbe270ec3bba65",
+      "id": "edge.4dfe06aa29e54aeb7b24",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3af507c5d1e72095d0f3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/monitoring.tf:20"
+      ],
+      "from": "node.c66f59da500a3ed79cc6",
+      "id": "edge.4eaf84ae163a9adbbcd5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/storage.tf:5"
+      ],
+      "from": "node.3af507c5d1e72095d0f3",
+      "id": "edge.58d75872ac04a36d419a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:45"
+      ],
+      "from": "node.e0a7ef458ef69ccb5a26",
+      "id": "edge.5addf01cb9187cd14ebe",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f25dfc49d714f09f985f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/event-hubs.tf:48"
+      ],
+      "from": "node.546f40aa5515c27210e0",
+      "id": "edge.5d0da30e2a4845b56fd4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:45"
+      ],
+      "from": "node.70e1bd0abef57b3ece64",
+      "id": "edge.5e47ab131d03e58743fb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/storage.tf:4"
+      ],
+      "from": "node.3af507c5d1e72095d0f3",
+      "id": "edge.700718d24cc6af4403d3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/event-hubs.tf:18"
+      ],
+      "from": "node.eb270b2e0b28ba70e922",
+      "id": "edge.711cf3ac683dc0cd220c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/event-hubs.tf:46"
+      ],
+      "from": "node.546f40aa5515c27210e0",
+      "id": "edge.7afed7be2e3552194709",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.735f1a07ad2bede71c8b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/sql-database.tf:39"
+      ],
+      "from": "node.c5b7690cb3e363bf70b5",
+      "id": "edge.7c3d1656e0871d6cdc16",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.5d6d6a6dc0b6431d66c1",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:27"
+      ],
+      "from": "node.a07926e33ce2ba4b2f90",
+      "id": "edge.7d4d693c1ec20d272f0e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6ef17365b82e7b259a06",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/event-hubs.tf:60"
+      ],
+      "from": "node.7f9c999eda6604c1dfb3",
+      "id": "edge.7f5d5f2e81db4e7b9948",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.735f1a07ad2bede71c8b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:35"
+      ],
+      "from": "node.40771d8e47252c856669",
+      "id": "edge.842418c81196946ddb94",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.546f40aa5515c27210e0",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:59"
+      ],
+      "from": "node.132964a1a017d4bb57a5",
+      "id": "edge.899e827f0d3bf5d4683e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:94"
+      ],
+      "from": "node.1013af8dceeaa7434008",
+      "id": "edge.89b2d607c6e449f9c406",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.646f4a35abe54b11241b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:26"
+      ],
+      "from": "node.a07926e33ce2ba4b2f90",
+      "id": "edge.8a3deae0f2f83b616968",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/event-hubs.tf:17"
+      ],
+      "from": "node.eb270b2e0b28ba70e922",
+      "id": "edge.98a91d831c3e02dcc61a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.735f1a07ad2bede71c8b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/sql-database.tf:53"
+      ],
+      "from": "node.185f8033d5e0d6c5f5c4",
+      "id": "edge.a117ead4153158feec5b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.5d6d6a6dc0b6431d66c1",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/event-hubs.tf:4"
+      ],
+      "from": "node.735f1a07ad2bede71c8b",
+      "id": "edge.a4cc63ec4302c42dd1dc",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/storage.tf:38"
+      ],
+      "from": "node.8c62be0dc0276e30eedd",
+      "id": "edge.aa6011a52efdf7167268",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3af507c5d1e72095d0f3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:4"
+      ],
+      "from": "node.9dffcd72e8f2f0c8bde6",
+      "id": "edge.acbc866a35e2cbaa1a00",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/sql-database.tf:74"
+      ],
+      "from": "node.e640ecb4252dacfe79e2",
+      "id": "edge.b008308bec89f331b7e8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.646f4a35abe54b11241b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:5"
+      ],
+      "from": "node.9dffcd72e8f2f0c8bde6",
+      "id": "edge.b1c6eaf2a0f2ea049ad0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:44"
+      ],
+      "from": "node.e0a7ef458ef69ccb5a26",
+      "id": "edge.b2ac2860b46a6cbc85de",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.190341678413a0ee1b5c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/event-hubs.tf:26"
+      ],
+      "from": "node.6ef17365b82e7b259a06",
+      "id": "edge.b9f642b713cf69dfa32f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.735f1a07ad2bede71c8b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:60"
+      ],
+      "from": "node.132964a1a017d4bb57a5",
+      "id": "edge.bc04b3741a2cb2363740",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3af507c5d1e72095d0f3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/sql-database.tf:20"
+      ],
+      "from": "node.5d6d6a6dc0b6431d66c1",
+      "id": "edge.bdd335bf362048d6d2d0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:44"
+      ],
+      "from": "node.e0a7ef458ef69ccb5a26",
+      "id": "edge.c3fbd99744fd20ca06b1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.5d6d6a6dc0b6431d66c1",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:63"
+      ],
+      "from": "node.93887d856f30a6c6e746",
+      "id": "edge.c90b003a86d8625b3a95",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f25dfc49d714f09f985f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:30"
+      ],
+      "from": "node.a07926e33ce2ba4b2f90",
+      "id": "edge.c9c73618f5828b610fed",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.734806ed3e1ac846c418",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/storage.tf:44"
+      ],
+      "from": "node.ad7471c0ff2088967875",
+      "id": "edge.cb02c57534bb13a9fb1e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3af507c5d1e72095d0f3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/event-hubs.tf:35"
+      ],
+      "from": "node.734806ed3e1ac846c418",
+      "id": "edge.cb33c38e92f16355b9be",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb270b2e0b28ba70e922",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:28"
+      ],
+      "from": "node.a07926e33ce2ba4b2f90",
+      "id": "edge.cd14d8f1acac5aea4f28",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb270b2e0b28ba70e922",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/event-hubs.tf:47"
+      ],
+      "from": "node.546f40aa5515c27210e0",
+      "id": "edge.d1792c23cdaf7e5117a7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb270b2e0b28ba70e922",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/event-hubs.tf:61"
+      ],
+      "from": "node.7f9c999eda6604c1dfb3",
+      "id": "edge.d495b8ac86f1ac4cff31",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.646f4a35abe54b11241b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:44"
+      ],
+      "from": "node.70e1bd0abef57b3ece64",
+      "id": "edge.d735a32a0341c8cb241f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9dffcd72e8f2f0c8bde6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:44"
+      ],
+      "from": "node.e0a7ef458ef69ccb5a26",
+      "id": "edge.d770feb25b305bfa7707",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c5b7690cb3e363bf70b5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/sql-database.tf:19"
+      ],
+      "from": "node.5d6d6a6dc0b6431d66c1",
+      "id": "edge.d9069017f534ea394016",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/monitoring.tf:9"
+      ],
+      "from": "node.646f4a35abe54b11241b",
+      "id": "edge.d91d40c65efb0b4de43d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:93"
+      ],
+      "from": "node.1013af8dceeaa7434008",
+      "id": "edge.d998b3c25227284a2ac7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9dffcd72e8f2f0c8bde6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/monitoring.tf:10"
+      ],
+      "from": "node.646f4a35abe54b11241b",
+      "id": "edge.d9b146745f8ce3c3fc2b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:29"
+      ],
+      "from": "node.a07926e33ce2ba4b2f90",
+      "id": "edge.da979770b2dc15befc22",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.735f1a07ad2bede71c8b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/monitoring.tf:30"
+      ],
+      "from": "node.558b5a4049eac193496b",
+      "id": "edge.daf8097fcbe3bb35c178",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.646f4a35abe54b11241b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:53"
+      ],
+      "from": "node.bb2350c8885f987bbd6e",
+      "id": "edge.dcbacba0ef1ac3e8961e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3af507c5d1e72095d0f3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:61"
+      ],
+      "from": "node.132964a1a017d4bb57a5",
+      "id": "edge.de53429b4229477d2889",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3af507c5d1e72095d0f3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/event-hubs.tf:36"
+      ],
+      "from": "node.734806ed3e1ac846c418",
+      "id": "edge.e21ea2cb5cb26d888035",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/monitoring.tf:29"
+      ],
+      "from": "node.558b5a4049eac193496b",
+      "id": "edge.e58d37446dac22be6689",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/storage.tf:93"
+      ],
+      "from": "node.9df667a3b2fb8c3a1b44",
+      "id": "edge.e5af6fb52ef02d4f3151",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.646f4a35abe54b11241b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:7"
+      ],
+      "from": "node.f25dfc49d714f09f985f",
+      "id": "edge.e972bd3e6171aab27557",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.60f2bb2d0105f06f8207",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/storage.tf:92"
+      ],
+      "from": "node.9df667a3b2fb8c3a1b44",
+      "id": "edge.e9e56d76542eacbd7930",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3af507c5d1e72095d0f3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:31"
+      ],
+      "from": "node.a07926e33ce2ba4b2f90",
+      "id": "edge.ea6e3a44adc74b808365",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.734806ed3e1ac846c418",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/event-hubs.tf:27"
+      ],
+      "from": "node.6ef17365b82e7b259a06",
+      "id": "edge.ee15f990d77a4f86602c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb270b2e0b28ba70e922",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/sql-database.tf:23"
+      ],
+      "from": "node.5d6d6a6dc0b6431d66c1",
+      "id": "edge.f89892c800e82d5e7dfd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.190341678413a0ee1b5c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/event-hubs.tf:34"
+      ],
+      "from": "node.734806ed3e1ac846c418",
+      "id": "edge.fdc4ea18cfce6cd82ec1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.735f1a07ad2bede71c8b",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+    "Source references do not prove runtime traffic or effective permissions.",
+    "Configuration sheets are target-owned presentation; portable adapter coverage is unchanged."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/event-hubs.tf:15"
+      ],
+      "groupId": null,
+      "id": "node.eb270b2e0b28ba70e922",
+      "label": "input",
+      "metadata": {
+        "address": "azurerm_eventhub.input",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/event-hubs.tf:44"
+      ],
+      "groupId": null,
+      "id": "node.546f40aa5515c27210e0",
+      "label": "producer",
+      "metadata": {
+        "address": "azurerm_eventhub_authorization_rule.producer",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub authorization rule"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub_authorization_rule"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/event-hubs.tf:32"
+      ],
+      "groupId": null,
+      "id": "node.734806ed3e1ac846c418",
+      "label": "stream analytics",
+      "metadata": {
+        "address": "azurerm_eventhub_authorization_rule.stream_analytics",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub authorization rule"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub_authorization_rule"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/event-hubs.tf:24"
+      ],
+      "groupId": null,
+      "id": "node.6ef17365b82e7b259a06",
+      "label": "stream analytics",
+      "metadata": {
+        "address": "azurerm_eventhub_consumer_group.stream_analytics",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub consumer group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub_consumer_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/event-hubs.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.735f1a07ad2bede71c8b",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_eventhub_namespace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub namespace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub_namespace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.f25dfc49d714f09f985f",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_key_vault.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:67"
+      ],
+      "groupId": null,
+      "id": "node.426ad0b7ee222d22ab95",
+      "label": "app insights key",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.app_insights_key",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:31"
+      ],
+      "groupId": null,
+      "id": "node.40771d8e47252c856669",
+      "label": "eventhub connection string",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.eventhub_connection_string",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:40"
+      ],
+      "groupId": null,
+      "id": "node.e0a7ef458ef69ccb5a26",
+      "label": "sql connection string",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.sql_connection_string",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:49"
+      ],
+      "groupId": null,
+      "id": "node.bb2350c8885f987bbd6e",
+      "label": "storage account key",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.storage_account_key",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:58"
+      ],
+      "groupId": null,
+      "id": "node.93887d856f30a6c6e746",
+      "label": "storage connection string",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.storage_connection_string",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/monitoring.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.646f4a35abe54b11241b",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_log_analytics_workspace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "log analytics workspace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_log_analytics_workspace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/event-hubs.tf:56"
+      ],
+      "groupId": null,
+      "id": "node.7f9c999eda6604c1dfb3",
+      "label": "eventhub namespace",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/key-vault.tf:76"
+      ],
+      "groupId": null,
+      "id": "node.9c3e9998a46799ea46fa",
+      "label": "key vault",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.key_vault",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/monitoring.tf:25"
+      ],
+      "groupId": null,
+      "id": "node.558b5a4049eac193496b",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/sql-database.tf:69"
+      ],
+      "groupId": null,
+      "id": "node.e640ecb4252dacfe79e2",
+      "label": "sql database",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.sql_database",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/storage.tf:88"
+      ],
+      "groupId": null,
+      "id": "node.9df667a3b2fb8c3a1b44",
+      "label": "storage account",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.storage_account",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:89"
+      ],
+      "groupId": null,
+      "id": "node.1013af8dceeaa7434008",
+      "label": "stream analytics",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/sql-database.tf:35"
+      ],
+      "groupId": null,
+      "id": "node.c5b7690cb3e363bf70b5",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_mssql_database.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "mssql database"
+      },
+      "riskRefs": [],
+      "type": "azurerm_mssql_database"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/sql-database.tf:59"
+      ],
+      "groupId": null,
+      "id": "node.d29a390d0fcaea3396c8",
+      "label": "allowed ips",
+      "metadata": {
+        "address": "azurerm_mssql_firewall_rule.allowed_ips",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "mssql firewall rule"
+      },
+      "riskRefs": [],
+      "type": "azurerm_mssql_firewall_rule"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/sql-database.tf:49"
+      ],
+      "groupId": null,
+      "id": "node.185f8033d5e0d6c5f5c4",
+      "label": "azure services",
+      "metadata": {
+        "address": "azurerm_mssql_firewall_rule.azure_services",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "mssql firewall rule"
+      },
+      "riskRefs": [],
+      "type": "azurerm_mssql_firewall_rule"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/sql-database.tf:15"
+      ],
+      "groupId": null,
+      "id": "node.5d6d6a6dc0b6431d66c1",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_mssql_server.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "mssql server"
+      },
+      "riskRefs": [],
+      "type": "azurerm_mssql_server"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/resource-group.tf:9"
+      ],
+      "groupId": null,
+      "id": "node.60f2bb2d0105f06f8207",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/storage.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.3af507c5d1e72095d0f3",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_storage_account.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/storage.tf:42"
+      ],
+      "groupId": null,
+      "id": "node.ad7471c0ff2088967875",
+      "label": "archived",
+      "metadata": {
+        "address": "azurerm_storage_container.archived",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/storage.tf:34"
+      ],
+      "groupId": null,
+      "id": "node.8c62be0dc0276e30eedd",
+      "label": "processed",
+      "metadata": {
+        "address": "azurerm_storage_container.processed",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/storage.tf:28"
+      ],
+      "groupId": null,
+      "id": "node.2a823d91e1ed3d58207a",
+      "label": "raw",
+      "metadata": {
+        "address": "azurerm_storage_container.raw",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/storage.tf:49"
+      ],
+      "groupId": null,
+      "id": "node.ba72cedbe270ec3bba65",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_storage_management_policy.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage management policy"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_management_policy"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.9dffcd72e8f2f0c8bde6",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_stream_analytics_job.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "stream analytics job"
+      },
+      "riskRefs": [],
+      "type": "azurerm_stream_analytics_job"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:54"
+      ],
+      "groupId": null,
+      "id": "node.132964a1a017d4bb57a5",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_stream_analytics_output_blob.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "stream analytics output blob"
+      },
+      "riskRefs": [],
+      "type": "azurerm_stream_analytics_output_blob"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:40"
+      ],
+      "groupId": null,
+      "id": "node.70e1bd0abef57b3ece64",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_stream_analytics_output_mssql.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "stream analytics output mssql"
+      },
+      "riskRefs": [],
+      "type": "azurerm_stream_analytics_output_mssql"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/stream-analytics.tf:23"
+      ],
+      "groupId": null,
+      "id": "node.a07926e33ce2ba4b2f90",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_stream_analytics_stream_input_eventhub.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "stream analytics stream input eventhub"
+      },
+      "riskRefs": [],
+      "type": "azurerm_stream_analytics_stream_input_eventhub"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/monitoring.tf:16"
+      ],
+      "groupId": null,
+      "id": "node.c66f59da500a3ed79cc6",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_user_assigned_identity.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "user assigned identity"
+      },
+      "riskRefs": [],
+      "type": "azurerm_user_assigned_identity"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/sql-database.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.190341678413a0ee1b5c",
+      "label": "sql admin",
+      "metadata": {
+        "address": "random_password.sql_admin",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random password"
+      },
+      "riskRefs": [],
+      "type": "random_password"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/real-time-analytics-stream-analytics/resource-group.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.b05e8ec60ec7deb78c0e",
+      "label": "suffix",
+      "metadata": {
+        "address": "random_string.suffix",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random string"
+      },
+      "riskRefs": [],
+      "type": "random_string"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-25T20:00:00Z",
+    "generator": "team-source-documentation/1.0.0",
+    "inputRefs": [
+      "data/real-time-analytics-stream-analytics/event-hubs.tf:15",
+      "data/real-time-analytics-stream-analytics/event-hubs.tf:17",
+      "data/real-time-analytics-stream-analytics/event-hubs.tf:18",
+      "data/real-time-analytics-stream-analytics/event-hubs.tf:2",
+      "data/real-time-analytics-stream-analytics/event-hubs.tf:24",
+      "data/real-time-analytics-stream-analytics/event-hubs.tf:26",
+      "data/real-time-analytics-stream-analytics/event-hubs.tf:27",
+      "data/real-time-analytics-stream-analytics/event-hubs.tf:28",
+      "data/real-time-analytics-stream-analytics/event-hubs.tf:32",
+      "data/real-time-analytics-stream-analytics/event-hubs.tf:34",
+      "data/real-time-analytics-stream-analytics/event-hubs.tf:35",
+      "data/real-time-analytics-stream-analytics/event-hubs.tf:36",
+      "data/real-time-analytics-stream-analytics/event-hubs.tf:4",
+      "data/real-time-analytics-stream-analytics/event-hubs.tf:44",
+      "data/real-time-analytics-stream-analytics/event-hubs.tf:46",
+      "data/real-time-analytics-stream-analytics/event-hubs.tf:47",
+      "data/real-time-analytics-stream-analytics/event-hubs.tf:48",
+      "data/real-time-analytics-stream-analytics/event-hubs.tf:5",
+      "data/real-time-analytics-stream-analytics/event-hubs.tf:56",
+      "data/real-time-analytics-stream-analytics/event-hubs.tf:60",
+      "data/real-time-analytics-stream-analytics/event-hubs.tf:61",
+      "data/real-time-analytics-stream-analytics/key-vault.tf:2",
+      "data/real-time-analytics-stream-analytics/key-vault.tf:31",
+      "data/real-time-analytics-stream-analytics/key-vault.tf:35",
+      "data/real-time-analytics-stream-analytics/key-vault.tf:36",
+      "data/real-time-analytics-stream-analytics/key-vault.tf:40",
+      "data/real-time-analytics-stream-analytics/key-vault.tf:44",
+      "data/real-time-analytics-stream-analytics/key-vault.tf:45",
+      "data/real-time-analytics-stream-analytics/key-vault.tf:49",
+      "data/real-time-analytics-stream-analytics/key-vault.tf:53",
+      "data/real-time-analytics-stream-analytics/key-vault.tf:54",
+      "data/real-time-analytics-stream-analytics/key-vault.tf:58",
+      "data/real-time-analytics-stream-analytics/key-vault.tf:6",
+      "data/real-time-analytics-stream-analytics/key-vault.tf:62",
+      "data/real-time-analytics-stream-analytics/key-vault.tf:63",
+      "data/real-time-analytics-stream-analytics/key-vault.tf:67",
+      "data/real-time-analytics-stream-analytics/key-vault.tf:7",
+      "data/real-time-analytics-stream-analytics/key-vault.tf:72",
+      "data/real-time-analytics-stream-analytics/key-vault.tf:76",
+      "data/real-time-analytics-stream-analytics/key-vault.tf:80",
+      "data/real-time-analytics-stream-analytics/key-vault.tf:81",
+      "data/real-time-analytics-stream-analytics/monitoring.tf:10",
+      "data/real-time-analytics-stream-analytics/monitoring.tf:16",
+      "data/real-time-analytics-stream-analytics/monitoring.tf:20",
+      "data/real-time-analytics-stream-analytics/monitoring.tf:21",
+      "data/real-time-analytics-stream-analytics/monitoring.tf:25",
+      "data/real-time-analytics-stream-analytics/monitoring.tf:29",
+      "data/real-time-analytics-stream-analytics/monitoring.tf:30",
+      "data/real-time-analytics-stream-analytics/monitoring.tf:5",
+      "data/real-time-analytics-stream-analytics/monitoring.tf:9",
+      "data/real-time-analytics-stream-analytics/resource-group.tf:2",
+      "data/real-time-analytics-stream-analytics/resource-group.tf:9",
+      "data/real-time-analytics-stream-analytics/sql-database.tf:15",
+      "data/real-time-analytics-stream-analytics/sql-database.tf:19",
+      "data/real-time-analytics-stream-analytics/sql-database.tf:2",
+      "data/real-time-analytics-stream-analytics/sql-database.tf:20",
+      "data/real-time-analytics-stream-analytics/sql-database.tf:23",
+      "data/real-time-analytics-stream-analytics/sql-database.tf:35",
+      "data/real-time-analytics-stream-analytics/sql-database.tf:39",
+      "data/real-time-analytics-stream-analytics/sql-database.tf:49",
+      "data/real-time-analytics-stream-analytics/sql-database.tf:53",
+      "data/real-time-analytics-stream-analytics/sql-database.tf:59",
+      "data/real-time-analytics-stream-analytics/sql-database.tf:63",
+      "data/real-time-analytics-stream-analytics/sql-database.tf:69",
+      "data/real-time-analytics-stream-analytics/sql-database.tf:73",
+      "data/real-time-analytics-stream-analytics/sql-database.tf:74",
+      "data/real-time-analytics-stream-analytics/storage.tf:2",
+      "data/real-time-analytics-stream-analytics/storage.tf:28",
+      "data/real-time-analytics-stream-analytics/storage.tf:30",
+      "data/real-time-analytics-stream-analytics/storage.tf:34",
+      "data/real-time-analytics-stream-analytics/storage.tf:38",
+      "data/real-time-analytics-stream-analytics/storage.tf:4",
+      "data/real-time-analytics-stream-analytics/storage.tf:42",
+      "data/real-time-analytics-stream-analytics/storage.tf:44",
+      "data/real-time-analytics-stream-analytics/storage.tf:49",
+      "data/real-time-analytics-stream-analytics/storage.tf:5",
+      "data/real-time-analytics-stream-analytics/storage.tf:50",
+      "data/real-time-analytics-stream-analytics/storage.tf:88",
+      "data/real-time-analytics-stream-analytics/storage.tf:92",
+      "data/real-time-analytics-stream-analytics/storage.tf:93",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:2",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:23",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:25",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:26",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:27",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:28",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:29",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:30",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:31",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:4",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:40",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:44",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:45",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:46",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:47",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:5",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:50",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:54",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:58",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:59",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:60",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:61",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:62",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:89",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:93",
+      "data/real-time-analytics-stream-analytics/stream-analytics.tf:94"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "data/real-time-analytics-stream-analytics"
+  },
+  "title": "Streaming analytics and SQL outputs"
+}

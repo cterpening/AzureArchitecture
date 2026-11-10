@@ -1,0 +1,978 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.d37f1e55a258029300cb",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:26"
+      ],
+      "from": "node.74786d84ae474e555be4",
+      "id": "edge.00bb4854109e1342daac",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:16"
+      ],
+      "from": "node.bd40834541d35565141e",
+      "id": "edge.0f239e8afdb27643f8ac",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/management-lock.tf:5"
+      ],
+      "from": "node.b541c296381bc1e169cf",
+      "id": "edge.327c5117686cefad2fd1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:30"
+      ],
+      "from": "node.697444955551035eb61e",
+      "id": "edge.3a932833cfebc9bbc687",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/peering.tf:5"
+      ],
+      "from": "node.1044af2ff1ad0e94f06b",
+      "id": "edge.3ebb7770c3c8e153b277",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ef0aa53e7e7d99af78f2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:17"
+      ],
+      "from": "node.bd40834541d35565141e",
+      "id": "edge.4a7875de2ceb0cb6b308",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ef0aa53e7e7d99af78f2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:39"
+      ],
+      "from": "node.431e6bf0a9ae82770ca7",
+      "id": "edge.552d0461962549251dd2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c6051ee1ca96f58c4fa3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:14"
+      ],
+      "from": "node.ddb37339bbec37103b33",
+      "id": "edge.564e2d5712b9ef0a1774",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c6051ee1ca96f58c4fa3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:42"
+      ],
+      "from": "node.7e0b1fa7fbd57a19608b",
+      "id": "edge.5656e4937b41953d4a6a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:40"
+      ],
+      "from": "node.7e0b1fa7fbd57a19608b",
+      "id": "edge.5fb47ac8f719032cbdab",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ef0aa53e7e7d99af78f2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/firewall.tf:19"
+      ],
+      "from": "node.ba68a5d2e5be06bdcde0",
+      "id": "edge.6016e2ab27fa3cc7a8fb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/peering.tf:6"
+      ],
+      "from": "node.1044af2ff1ad0e94f06b",
+      "id": "edge.61435f063a9302f445a7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/peering.tf:17"
+      ],
+      "from": "node.0805df0aad74484f6f8b",
+      "id": "edge.62764be296be956cd5d9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ef0aa53e7e7d99af78f2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:54"
+      ],
+      "from": "node.4bfca4953799f5ffca83",
+      "id": "edge.64f571e3374ec248b562",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a7cc3bce6706f6dd9702",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:47"
+      ],
+      "from": "node.a7cc3bce6706f6dd9702",
+      "id": "edge.6926d1a646a4175ea4da",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/firewall.tf:27"
+      ],
+      "from": "node.ba68a5d2e5be06bdcde0",
+      "id": "edge.71b78bfb8775e448628a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.79398e83007c280159d5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:33"
+      ],
+      "from": "node.d348419825ab67d3e746",
+      "id": "edge.780312ffb20c0c67fb1f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.bd40834541d35565141e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:57"
+      ],
+      "from": "node.d3dcc93a1a7ba46f18b1",
+      "id": "edge.7c5e98c407c6cc8b7dae",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.bd40834541d35565141e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/firewall.tf:7"
+      ],
+      "from": "node.41a8ffddf7e93f80a0ee",
+      "id": "edge.7ce725059b12d36ffe49",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:38"
+      ],
+      "from": "node.431e6bf0a9ae82770ca7",
+      "id": "edge.83b3265aa5f50744e883",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:46"
+      ],
+      "from": "node.a7cc3bce6706f6dd9702",
+      "id": "edge.844e4d6cb57efd038268",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/peering.tf:7"
+      ],
+      "from": "node.1044af2ff1ad0e94f06b",
+      "id": "edge.86f39932d7a64acc7a49",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c6051ee1ca96f58c4fa3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:13"
+      ],
+      "from": "node.ddb37339bbec37103b33",
+      "id": "edge.91d657f1c9957f31d9e6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/firewall.tf:28"
+      ],
+      "from": "node.ba68a5d2e5be06bdcde0",
+      "id": "edge.94f8e0cb65011835840c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.41a8ffddf7e93f80a0ee",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/firewall.tf:6"
+      ],
+      "from": "node.41a8ffddf7e93f80a0ee",
+      "id": "edge.9b5a0d1a3c4f01267882",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:41"
+      ],
+      "from": "node.7e0b1fa7fbd57a19608b",
+      "id": "edge.a38ff127b0c8c07598c1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/firewall.tf:18"
+      ],
+      "from": "node.ba68a5d2e5be06bdcde0",
+      "id": "edge.a390c7945441e9fe8e22",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:4"
+      ],
+      "from": "node.c6051ee1ca96f58c4fa3",
+      "id": "edge.a56b40dc1d8121e1c2a4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/peering.tf:18"
+      ],
+      "from": "node.0805df0aad74484f6f8b",
+      "id": "edge.a8b75deb39c0b8e1109c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:34"
+      ],
+      "from": "node.d348419825ab67d3e746",
+      "id": "edge.b3ffb4cd0dad71afb34f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.74786d84ae474e555be4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:31"
+      ],
+      "from": "node.697444955551035eb61e",
+      "id": "edge.b7d07c84ee89105e45a8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c6051ee1ca96f58c4fa3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:6"
+      ],
+      "from": "node.ef0aa53e7e7d99af78f2",
+      "id": "edge.ba3eee7a4e49b23f9908",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:58"
+      ],
+      "from": "node.d3dcc93a1a7ba46f18b1",
+      "id": "edge.ba6b9a04b0a7d37437e8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7e0b1fa7fbd57a19608b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:7"
+      ],
+      "from": "node.ef0aa53e7e7d99af78f2",
+      "id": "edge.bbf195ecce06b351fadd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:50"
+      ],
+      "from": "node.7e0b1fa7fbd57a19608b",
+      "id": "edge.c2f8c19b0246b60a6f72",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ba68a5d2e5be06bdcde0",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:22"
+      ],
+      "from": "node.79398e83007c280159d5",
+      "id": "edge.d44fc4fbaa9b72aec2dd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/peering.tf:20"
+      ],
+      "from": "node.0805df0aad74484f6f8b",
+      "id": "edge.dcbc9153b41070d3e1c6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c6051ee1ca96f58c4fa3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:25"
+      ],
+      "from": "node.74786d84ae474e555be4",
+      "id": "edge.dfda313b1304d52d3c94",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:5"
+      ],
+      "from": "node.c6051ee1ca96f58c4fa3",
+      "id": "edge.e06c829b0899d5461b9f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00128f11542c9bb35182",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/peering.tf:19"
+      ],
+      "from": "node.0805df0aad74484f6f8b",
+      "id": "edge.e38a1657c7ea747f5814",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ef0aa53e7e7d99af78f2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/peering.tf:8"
+      ],
+      "from": "node.1044af2ff1ad0e94f06b",
+      "id": "edge.e3bdb173eee9011a2124",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ef0aa53e7e7d99af78f2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:23"
+      ],
+      "from": "node.79398e83007c280159d5",
+      "id": "edge.f919a55e933121f3fd7f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c6051ee1ca96f58c4fa3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:53"
+      ],
+      "from": "node.4bfca4953799f5ffca83",
+      "id": "edge.fb7fe4b6458d8a21f2df",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.431e6bf0a9ae82770ca7",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+    "Source references do not prove runtime traffic or effective permissions.",
+    "Configuration sheets are target-owned presentation; portable adapter coverage is unchanged."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/firewall.tf:15"
+      ],
+      "groupId": null,
+      "id": "node.ba68a5d2e5be06bdcde0",
+      "label": "hub",
+      "metadata": {
+        "address": "azurerm_firewall.hub",
+        "evidenceKind": "declared-source",
+        "role": "firewall",
+        "typeLabel": "Azure Firewall"
+      },
+      "riskRefs": [],
+      "type": "azurerm_firewall"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/management-lock.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.b541c296381bc1e169cf",
+      "label": "resource group",
+      "metadata": {
+        "address": "azurerm_management_lock.resource_group",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "management lock"
+      },
+      "riskRefs": [],
+      "type": "azurerm_management_lock"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:44"
+      ],
+      "groupId": null,
+      "id": "node.a7cc3bce6706f6dd9702",
+      "label": "hub shared services",
+      "metadata": {
+        "address": "azurerm_network_security_group.hub_shared_services",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:22"
+      ],
+      "groupId": null,
+      "id": "node.74786d84ae474e555be4",
+      "label": "spoke",
+      "metadata": {
+        "address": "azurerm_network_security_group.spoke",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/firewall.tf:3"
+      ],
+      "groupId": null,
+      "id": "node.41a8ffddf7e93f80a0ee",
+      "label": "firewall",
+      "metadata": {
+        "address": "azurerm_public_ip.firewall",
+        "evidenceKind": "declared-source",
+        "role": "public",
+        "typeLabel": "Public IP"
+      },
+      "riskRefs": [],
+      "type": "azurerm_public_ip"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/resource-group.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.00128f11542c9bb35182",
+      "label": "network",
+      "metadata": {
+        "address": "azurerm_resource_group.network",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:38"
+      ],
+      "groupId": null,
+      "id": "node.7e0b1fa7fbd57a19608b",
+      "label": "spoke",
+      "metadata": {
+        "address": "azurerm_route_table.spoke",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "Route table"
+      },
+      "riskRefs": [],
+      "type": "azurerm_route_table"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:28"
+      ],
+      "groupId": null,
+      "id": "node.697444955551035eb61e",
+      "label": "bastion",
+      "metadata": {
+        "address": "azurerm_subnet.bastion",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:19"
+      ],
+      "groupId": null,
+      "id": "node.79398e83007c280159d5",
+      "label": "firewall",
+      "metadata": {
+        "address": "azurerm_subnet.firewall",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:11"
+      ],
+      "groupId": null,
+      "id": "node.ddb37339bbec37103b33",
+      "label": "gateway",
+      "metadata": {
+        "address": "azurerm_subnet.gateway",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:36"
+      ],
+      "groupId": null,
+      "id": "node.431e6bf0a9ae82770ca7",
+      "label": "shared services",
+      "metadata": {
+        "address": "azurerm_subnet.shared_services",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:13"
+      ],
+      "groupId": null,
+      "id": "node.bd40834541d35565141e",
+      "label": "spoke workload",
+      "metadata": {
+        "address": "azurerm_subnet.spoke_workload",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:52"
+      ],
+      "groupId": null,
+      "id": "node.4bfca4953799f5ffca83",
+      "label": "hub shared services",
+      "metadata": {
+        "address": "azurerm_subnet_network_security_group_association.hub_shared_services",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "Subnet NSG association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_network_security_group_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:31"
+      ],
+      "groupId": null,
+      "id": "node.d348419825ab67d3e746",
+      "label": "spoke",
+      "metadata": {
+        "address": "azurerm_subnet_network_security_group_association.spoke",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "Subnet NSG association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_network_security_group_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:55"
+      ],
+      "groupId": null,
+      "id": "node.d3dcc93a1a7ba46f18b1",
+      "label": "spoke",
+      "metadata": {
+        "address": "azurerm_subnet_route_table_association.spoke",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "Subnet route association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_route_table_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/main.tf:27"
+      ],
+      "groupId": null,
+      "id": "node.d19cda3a9715e1113bfe",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_user_assigned_identity.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "user assigned identity"
+      },
+      "riskRefs": [],
+      "type": "azurerm_user_assigned_identity"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.c6051ee1ca96f58c4fa3",
+      "label": "hub",
+      "metadata": {
+        "address": "azurerm_virtual_network.hub",
+        "evidenceKind": "declared-source",
+        "role": "network",
+        "typeLabel": "Virtual network"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_network"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:3"
+      ],
+      "groupId": null,
+      "id": "node.ef0aa53e7e7d99af78f2",
+      "label": "spoke",
+      "metadata": {
+        "address": "azurerm_virtual_network.spoke",
+        "evidenceKind": "declared-source",
+        "role": "network",
+        "typeLabel": "Virtual network"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_network"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/peering.tf:3"
+      ],
+      "groupId": null,
+      "id": "node.1044af2ff1ad0e94f06b",
+      "label": "hub to spoke",
+      "metadata": {
+        "address": "azurerm_virtual_network_peering.hub_to_spoke",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "VNet peering"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_network_peering"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/peering.tf:15"
+      ],
+      "groupId": null,
+      "id": "node.0805df0aad74484f6f8b",
+      "label": "spoke to hub",
+      "metadata": {
+        "address": "azurerm_virtual_network_peering.spoke_to_hub",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "VNet peering"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_network_peering"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-25T20:00:00Z",
+    "generator": "team-source-documentation/1.0.0",
+    "inputRefs": [
+      "networking/hub-spoke-topology/firewall.tf:15",
+      "networking/hub-spoke-topology/firewall.tf:18",
+      "networking/hub-spoke-topology/firewall.tf:19",
+      "networking/hub-spoke-topology/firewall.tf:27",
+      "networking/hub-spoke-topology/firewall.tf:28",
+      "networking/hub-spoke-topology/firewall.tf:3",
+      "networking/hub-spoke-topology/firewall.tf:6",
+      "networking/hub-spoke-topology/firewall.tf:7",
+      "networking/hub-spoke-topology/hub-vnet.tf:11",
+      "networking/hub-spoke-topology/hub-vnet.tf:13",
+      "networking/hub-spoke-topology/hub-vnet.tf:14",
+      "networking/hub-spoke-topology/hub-vnet.tf:19",
+      "networking/hub-spoke-topology/hub-vnet.tf:2",
+      "networking/hub-spoke-topology/hub-vnet.tf:22",
+      "networking/hub-spoke-topology/hub-vnet.tf:23",
+      "networking/hub-spoke-topology/hub-vnet.tf:28",
+      "networking/hub-spoke-topology/hub-vnet.tf:30",
+      "networking/hub-spoke-topology/hub-vnet.tf:31",
+      "networking/hub-spoke-topology/hub-vnet.tf:36",
+      "networking/hub-spoke-topology/hub-vnet.tf:38",
+      "networking/hub-spoke-topology/hub-vnet.tf:39",
+      "networking/hub-spoke-topology/hub-vnet.tf:4",
+      "networking/hub-spoke-topology/hub-vnet.tf:44",
+      "networking/hub-spoke-topology/hub-vnet.tf:46",
+      "networking/hub-spoke-topology/hub-vnet.tf:47",
+      "networking/hub-spoke-topology/hub-vnet.tf:5",
+      "networking/hub-spoke-topology/hub-vnet.tf:52",
+      "networking/hub-spoke-topology/hub-vnet.tf:53",
+      "networking/hub-spoke-topology/hub-vnet.tf:54",
+      "networking/hub-spoke-topology/main.tf:27",
+      "networking/hub-spoke-topology/management-lock.tf:2",
+      "networking/hub-spoke-topology/management-lock.tf:5",
+      "networking/hub-spoke-topology/peering.tf:15",
+      "networking/hub-spoke-topology/peering.tf:17",
+      "networking/hub-spoke-topology/peering.tf:18",
+      "networking/hub-spoke-topology/peering.tf:19",
+      "networking/hub-spoke-topology/peering.tf:20",
+      "networking/hub-spoke-topology/peering.tf:3",
+      "networking/hub-spoke-topology/peering.tf:5",
+      "networking/hub-spoke-topology/peering.tf:6",
+      "networking/hub-spoke-topology/peering.tf:7",
+      "networking/hub-spoke-topology/peering.tf:8",
+      "networking/hub-spoke-topology/resource-group.tf:2",
+      "networking/hub-spoke-topology/spokes.tf:13",
+      "networking/hub-spoke-topology/spokes.tf:16",
+      "networking/hub-spoke-topology/spokes.tf:17",
+      "networking/hub-spoke-topology/spokes.tf:22",
+      "networking/hub-spoke-topology/spokes.tf:25",
+      "networking/hub-spoke-topology/spokes.tf:26",
+      "networking/hub-spoke-topology/spokes.tf:3",
+      "networking/hub-spoke-topology/spokes.tf:31",
+      "networking/hub-spoke-topology/spokes.tf:33",
+      "networking/hub-spoke-topology/spokes.tf:34",
+      "networking/hub-spoke-topology/spokes.tf:38",
+      "networking/hub-spoke-topology/spokes.tf:40",
+      "networking/hub-spoke-topology/spokes.tf:41",
+      "networking/hub-spoke-topology/spokes.tf:42",
+      "networking/hub-spoke-topology/spokes.tf:50",
+      "networking/hub-spoke-topology/spokes.tf:55",
+      "networking/hub-spoke-topology/spokes.tf:57",
+      "networking/hub-spoke-topology/spokes.tf:58",
+      "networking/hub-spoke-topology/spokes.tf:6",
+      "networking/hub-spoke-topology/spokes.tf:7"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "networking/hub-spoke-topology"
+  },
+  "title": "Hub and spoke network architecture"
+}

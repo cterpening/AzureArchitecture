@@ -1,0 +1,2040 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_bastion_host.main",
+      "resourceType": "azurerm_bastion_host",
+      "source": {
+        "endLine": 28,
+        "line": 15,
+        "path": "security/zero-trust-network-firewall/bastion.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_firewall.main",
+      "resourceType": "azurerm_firewall",
+      "source": {
+        "endLine": 178,
+        "line": 157,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_firewall_policy.main",
+      "resourceType": "azurerm_firewall_policy",
+      "source": {
+        "endLine": 57,
+        "line": 29,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_firewall_policy_rule_collection_group.baseline",
+      "resourceType": "azurerm_firewall_policy_rule_collection_group",
+      "source": {
+        "endLine": 151,
+        "line": 63,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 21,
+        "line": 5,
+        "path": "security/zero-trust-network-firewall/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_certificate.tls_ca",
+      "resourceType": "azurerm_key_vault_certificate",
+      "source": {
+        "endLine": 95,
+        "line": 52,
+        "path": "security/zero-trust-network-firewall/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_action_group.security",
+      "resourceType": "azurerm_monitor_action_group",
+      "source": {
+        "endLine": 142,
+        "line": 136,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.bastion",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 102,
+        "line": 87,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.firewall",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 61,
+        "line": 19,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.firewall_pip",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 130,
+        "line": 108,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.key_vault",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 44,
+        "line": 27,
+        "path": "security/zero-trust-network-firewall/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.vnet",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 81,
+        "line": 67,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.firewall_health",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 164,
+        "line": 144,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_ddos_protection_plan.main",
+      "resourceType": "azurerm_network_ddos_protection_plan",
+      "source": {
+        "endLine": 11,
+        "line": 5,
+        "path": "security/zero-trust-network-firewall/ddos.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.management",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 128,
+        "line": 98,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.workload",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 96,
+        "line": 66,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_watcher.main",
+      "resourceType": "azurerm_network_watcher",
+      "source": {
+        "endLine": 182,
+        "line": 177,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_watcher_flow_log.workload",
+      "resourceType": "azurerm_network_watcher_flow_log",
+      "source": {
+        "endLine": 215,
+        "line": 194,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_public_ip.bastion",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "security/zero-trust-network-firewall/bastion.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_public_ip.firewall",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_public_ip.firewall_mgmt",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 23,
+        "line": 15,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 6,
+        "line": 1,
+        "path": "security/zero-trust-network-firewall/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.firewall_kv_reader",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 24,
+        "line": 20,
+        "path": "security/zero-trust-network-firewall/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_kv_crypto",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 17,
+        "line": 13,
+        "path": "security/zero-trust-network-firewall/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_kv_officer",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 10,
+        "line": 6,
+        "path": "security/zero-trust-network-firewall/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_log_analytics",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 31,
+        "line": 27,
+        "path": "security/zero-trust-network-firewall/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_route_table.workload",
+      "resourceType": "azurerm_route_table",
+      "source": {
+        "endLine": 161,
+        "line": 148,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_account.flow_logs",
+      "resourceType": "azurerm_storage_account",
+      "source": {
+        "endLine": 192,
+        "line": 184,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.bastion",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 46,
+        "line": 40,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.firewall",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 31,
+        "line": 26,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.firewall_mgmt",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 38,
+        "line": 33,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.management",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 60,
+        "line": 55,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.workload",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 53,
+        "line": 48,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.management",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 142,
+        "line": 139,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.workload",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 137,
+        "line": 134,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_route_table_association.management",
+      "resourceType": "azurerm_subnet_route_table_association",
+      "source": {
+        "endLine": 171,
+        "line": 168,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_route_table_association.workload",
+      "resourceType": "azurerm_subnet_route_table_association",
+      "source": {
+        "endLine": 166,
+        "line": 163,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 10,
+        "line": 5,
+        "path": "security/zero-trust-network-firewall/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network.hub",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 20,
+        "line": 5,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 7,
+        "line": 3,
+        "path": "security/zero-trust-network-firewall/locals.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "fieldsUnprojected": [
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_bastion_host.main",
+      "source": {
+        "endLine": 21,
+        "line": 21,
+        "path": "security/zero-trust-network-firewall/bastion.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_firewall.main",
+      "source": {
+        "endLine": 165,
+        "line": 165,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_firewall_policy.main",
+      "source": {
+        "endLine": 34,
+        "line": 34,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/dynamic[tls_certificate]/content[ZeroTrustCA]",
+      "field": "key_vault_secret_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_firewall_policy.main",
+      "source": {
+        "endLine": 53,
+        "line": 53,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "security/zero-trust-network-firewall/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "security/zero-trust-network-firewall/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_action_group.security",
+      "source": {
+        "endLine": 141,
+        "line": 141,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "description",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.firewall_health",
+      "source": {
+        "endLine": 149,
+        "line": 149,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.firewall_health",
+      "source": {
+        "endLine": 151,
+        "line": 151,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_network_ddos_protection_plan.main",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "security/zero-trust-network-firewall/ddos.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_network_security_group.management",
+      "source": {
+        "endLine": 102,
+        "line": 102,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 70,
+        "line": 70,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_network_watcher.main",
+      "source": {
+        "endLine": 181,
+        "line": 181,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_public_ip.bastion",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "security/zero-trust-network-firewall/bastion.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_public_ip.firewall",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_public_ip.firewall_mgmt",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "security/zero-trust-network-firewall/resource-group.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_route_table.workload",
+      "source": {
+        "endLine": 153,
+        "line": 153,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_storage_account.flow_logs",
+      "source": {
+        "endLine": 191,
+        "line": 191,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "security/zero-trust-network-firewall/identity.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_network.hub",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/dynamic[ddos_protection_plan]/content[@L15]",
+      "field": "id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_network.hub",
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "security/zero-trust-network-firewall/locals.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_certificate.tls_ca",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.security",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_monitor_diagnostic_setting.firewall_pip",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.vnet",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.management",
+        "azurerm_network_security_group.workload",
+        "azurerm_network_watcher.main",
+        "azurerm_network_watcher_flow_log.workload",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.firewall_kv_reader",
+        "azurerm_role_assignment.identity_kv_crypto",
+        "azurerm_role_assignment.identity_kv_officer",
+        "azurerm_role_assignment.identity_log_analytics",
+        "azurerm_route_table.workload",
+        "azurerm_storage_account.flow_logs",
+        "azurerm_subnet_network_security_group_association.management",
+        "azurerm_subnet_network_security_group_association.workload",
+        "azurerm_subnet_route_table_association.management",
+        "azurerm_subnet_route_table_association.workload",
+        "azurerm_user_assigned_identity.main",
+        "random_string.suffix"
+      ],
+      "page": "map-overview",
+      "resources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.baseline",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet.management",
+        "azurerm_subnet.workload",
+        "azurerm_virtual_network.hub"
+      ],
+      "settings": [
+        "azurerm_bastion_host.main|resource|count|16",
+        "azurerm_bastion_host.main|resource|sku|20",
+        "azurerm_firewall.main|resource|sku_name|161",
+        "azurerm_firewall.main|resource|sku_tier|162",
+        "azurerm_firewall.main|resource|zones|163",
+        "azurerm_firewall_policy.main|resource/dns[@L36]|proxy_enabled|37",
+        "azurerm_firewall_policy.main|resource/dynamic[intrusion_detection]/content[@L44]|mode|45",
+        "azurerm_firewall_policy.main|resource|sku|33",
+        "azurerm_subnet.bastion|resource|address_prefixes|45",
+        "azurerm_subnet.firewall_mgmt|resource|address_prefixes|37",
+        "azurerm_subnet.firewall|resource|address_prefixes|30",
+        "azurerm_subnet.management|resource|address_prefixes|59",
+        "azurerm_subnet.workload|resource|address_prefixes|52",
+        "azurerm_virtual_network.hub|resource|address_space|9"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_certificate.tls_ca",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.security",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_monitor_diagnostic_setting.firewall_pip",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.vnet",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_watcher.main",
+        "azurerm_network_watcher_flow_log.workload",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.firewall_kv_reader",
+        "azurerm_role_assignment.identity_kv_crypto",
+        "azurerm_role_assignment.identity_kv_officer",
+        "azurerm_role_assignment.identity_log_analytics",
+        "azurerm_storage_account.flow_logs",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet_network_security_group_association.management",
+        "azurerm_subnet_network_security_group_association.workload",
+        "azurerm_subnet_route_table_association.management",
+        "azurerm_subnet_route_table_association.workload",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "random_string.suffix"
+      ],
+      "page": "map-engineering",
+      "resources": [
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.baseline",
+        "azurerm_network_security_group.management",
+        "azurerm_network_security_group.workload",
+        "azurerm_route_table.workload",
+        "azurerm_subnet.management",
+        "azurerm_subnet.workload"
+      ],
+      "settings": [
+        "azurerm_firewall.main|resource|sku_name|161",
+        "azurerm_firewall.main|resource|sku_tier|162",
+        "azurerm_firewall.main|resource|zones|163",
+        "azurerm_firewall_policy.main|resource/dns[@L36]|proxy_enabled|37",
+        "azurerm_firewall_policy.main|resource/dns[@L36]|servers|38",
+        "azurerm_firewall_policy.main|resource/dynamic[intrusion_detection]/content[@L44]|mode|45",
+        "azurerm_firewall_policy.main|resource|sku|33",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-azure-monitor]/rule[AllowAzureMonitor]/protocols[@L113]|port|114",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-azure-monitor]/rule[AllowAzureMonitor]/protocols[@L113]|type|115",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-azure-monitor]|action|102",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-azure-monitor]|priority|101",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource|priority|66",
+        "azurerm_network_security_group.management|resource/security_rule[AllowBastionInbound]|access|109",
+        "azurerm_network_security_group.management|resource/security_rule[AllowBastionInbound]|destination_address_prefix|114",
+        "azurerm_network_security_group.management|resource/security_rule[AllowBastionInbound]|destination_port_ranges|112",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|access|89",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|destination_address_prefix|94",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|destination_port_range|92",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|direction|88",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|priority|87",
+        "azurerm_route_table.workload|resource/route[DefaultToFirewall]|address_prefix|157",
+        "azurerm_route_table.workload|resource/route[DefaultToFirewall]|next_hop_type|158",
+        "azurerm_route_table.workload|resource|bgp_route_propagation_enabled|152",
+        "azurerm_subnet.management|resource|address_prefixes|59",
+        "azurerm_subnet.workload|resource|address_prefixes|52"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.baseline",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_certificate.tls_ca",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.security",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_monitor_diagnostic_setting.firewall_pip",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.vnet",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_watcher.main",
+        "azurerm_network_watcher_flow_log.workload",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.firewall_kv_reader",
+        "azurerm_role_assignment.identity_kv_crypto",
+        "azurerm_role_assignment.identity_kv_officer",
+        "azurerm_role_assignment.identity_log_analytics",
+        "azurerm_route_table.workload",
+        "azurerm_storage_account.flow_logs",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet.management",
+        "azurerm_subnet.workload",
+        "azurerm_subnet_network_security_group_association.management",
+        "azurerm_subnet_network_security_group_association.workload",
+        "azurerm_subnet_route_table_association.management",
+        "azurerm_subnet_route_table_association.workload",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "random_string.suffix"
+      ],
+      "page": "rules-01",
+      "resources": [
+        "azurerm_network_security_group.management",
+        "azurerm_network_security_group.workload"
+      ],
+      "settings": [
+        "azurerm_network_security_group.management|resource/security_rule[AllowBastionInbound]|access|109",
+        "azurerm_network_security_group.management|resource/security_rule[AllowBastionInbound]|destination_address_prefix|114",
+        "azurerm_network_security_group.management|resource/security_rule[AllowBastionInbound]|destination_port_ranges|112",
+        "azurerm_network_security_group.management|resource/security_rule[AllowBastionInbound]|direction|108",
+        "azurerm_network_security_group.management|resource/security_rule[AllowBastionInbound]|name|106",
+        "azurerm_network_security_group.management|resource/security_rule[AllowBastionInbound]|priority|107",
+        "azurerm_network_security_group.management|resource/security_rule[AllowBastionInbound]|protocol|110",
+        "azurerm_network_security_group.management|resource/security_rule[AllowBastionInbound]|source_address_prefix|113",
+        "azurerm_network_security_group.management|resource/security_rule[AllowBastionInbound]|source_port_range|111",
+        "azurerm_network_security_group.management|resource/security_rule[DenyInternetInbound]|access|121",
+        "azurerm_network_security_group.management|resource/security_rule[DenyInternetInbound]|destination_address_prefix|126",
+        "azurerm_network_security_group.management|resource/security_rule[DenyInternetInbound]|destination_port_range|124",
+        "azurerm_network_security_group.management|resource/security_rule[DenyInternetInbound]|direction|120",
+        "azurerm_network_security_group.management|resource/security_rule[DenyInternetInbound]|name|118",
+        "azurerm_network_security_group.management|resource/security_rule[DenyInternetInbound]|priority|119",
+        "azurerm_network_security_group.management|resource/security_rule[DenyInternetInbound]|protocol|122",
+        "azurerm_network_security_group.management|resource/security_rule[DenyInternetInbound]|source_address_prefix|125",
+        "azurerm_network_security_group.management|resource/security_rule[DenyInternetInbound]|source_port_range|123",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|access|89",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|destination_address_prefix|94",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|destination_port_range|92",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|direction|88",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|name|86",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|priority|87",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|protocol|90",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|source_address_prefix|93",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|source_port_range|91",
+        "azurerm_network_security_group.workload|resource/security_rule[DenyAllInbound]|access|77",
+        "azurerm_network_security_group.workload|resource/security_rule[DenyAllInbound]|destination_address_prefix|82",
+        "azurerm_network_security_group.workload|resource/security_rule[DenyAllInbound]|destination_port_range|80",
+        "azurerm_network_security_group.workload|resource/security_rule[DenyAllInbound]|direction|76",
+        "azurerm_network_security_group.workload|resource/security_rule[DenyAllInbound]|name|74",
+        "azurerm_network_security_group.workload|resource/security_rule[DenyAllInbound]|priority|75",
+        "azurerm_network_security_group.workload|resource/security_rule[DenyAllInbound]|protocol|78",
+        "azurerm_network_security_group.workload|resource/security_rule[DenyAllInbound]|source_address_prefix|81",
+        "azurerm_network_security_group.workload|resource/security_rule[DenyAllInbound]|source_port_range|79"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_certificate.tls_ca",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.security",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_monitor_diagnostic_setting.firewall_pip",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.vnet",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.management",
+        "azurerm_network_security_group.workload",
+        "azurerm_network_watcher.main",
+        "azurerm_network_watcher_flow_log.workload",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.firewall_kv_reader",
+        "azurerm_role_assignment.identity_kv_crypto",
+        "azurerm_role_assignment.identity_kv_officer",
+        "azurerm_role_assignment.identity_log_analytics",
+        "azurerm_route_table.workload",
+        "azurerm_storage_account.flow_logs",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet.management",
+        "azurerm_subnet.workload",
+        "azurerm_subnet_network_security_group_association.management",
+        "azurerm_subnet_network_security_group_association.workload",
+        "azurerm_subnet_route_table_association.management",
+        "azurerm_subnet_route_table_association.workload",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "random_string.suffix"
+      ],
+      "page": "firewall-rules-01",
+      "resources": [
+        "azurerm_firewall_policy_rule_collection_group.baseline"
+      ],
+      "settings": [
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-azure-monitor]/rule[AllowAzureMonitor]/protocols[@L113]|port|114",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-azure-monitor]/rule[AllowAzureMonitor]/protocols[@L113]|type|115",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-azure-monitor]/rule[AllowAzureMonitor]|destination_fqdns|107",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-azure-monitor]/rule[AllowAzureMonitor]|name|105",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-azure-monitor]/rule[AllowAzureMonitor]|source_addresses|106",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-azure-monitor]|action|102",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-azure-monitor]|priority|101",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-windows-update]/rule[AllowWindowsUpdate]/protocols[@L88]|port|89",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-windows-update]/rule[AllowWindowsUpdate]/protocols[@L88]|type|90",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-windows-update]/rule[AllowWindowsUpdate]/protocols[@L92]|port|93",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-windows-update]/rule[AllowWindowsUpdate]/protocols[@L92]|type|94",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-windows-update]/rule[AllowWindowsUpdate]|destination_fqdns|77",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-windows-update]/rule[AllowWindowsUpdate]|name|75",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-windows-update]/rule[AllowWindowsUpdate]|source_addresses|76",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-windows-update]|action|72",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-windows-update]|priority|71",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-dns]/rule[AllowDNS]|destination_addresses|130",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-dns]/rule[AllowDNS]|destination_ports|131",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-dns]/rule[AllowDNS]|name|127",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-dns]/rule[AllowDNS]|protocols|128",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-dns]/rule[AllowDNS]|source_addresses|129",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-dns]|action|124",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-dns]|priority|123",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-ntp]/rule[AllowNTP]|destination_fqdns|144",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-ntp]/rule[AllowNTP]|destination_ports|145",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-ntp]/rule[AllowNTP]|name|141",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-ntp]/rule[AllowNTP]|protocols|142",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-ntp]/rule[AllowNTP]|source_addresses|143",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-ntp]|action|138",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-ntp]|priority|137"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.baseline",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_certificate.tls_ca",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.security",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_monitor_diagnostic_setting.firewall_pip",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.vnet",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.management",
+        "azurerm_network_security_group.workload",
+        "azurerm_network_watcher.main",
+        "azurerm_network_watcher_flow_log.workload",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.firewall_kv_reader",
+        "azurerm_role_assignment.identity_kv_crypto",
+        "azurerm_role_assignment.identity_kv_officer",
+        "azurerm_role_assignment.identity_log_analytics",
+        "azurerm_storage_account.flow_logs",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet.management",
+        "azurerm_subnet.workload",
+        "azurerm_subnet_network_security_group_association.management",
+        "azurerm_subnet_network_security_group_association.workload",
+        "azurerm_subnet_route_table_association.management",
+        "azurerm_subnet_route_table_association.workload",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "random_string.suffix"
+      ],
+      "page": "routes-01",
+      "resources": [
+        "azurerm_route_table.workload"
+      ],
+      "settings": [
+        "azurerm_route_table.workload|resource/route[DefaultToFirewall]|address_prefix|157",
+        "azurerm_route_table.workload|resource/route[DefaultToFirewall]|name|156",
+        "azurerm_route_table.workload|resource/route[DefaultToFirewall]|next_hop_in_ip_address|159",
+        "azurerm_route_table.workload|resource/route[DefaultToFirewall]|next_hop_type|158"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.baseline",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_certificate.tls_ca",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.security",
+        "azurerm_monitor_diagnostic_setting.firewall_pip",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.vnet",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.management",
+        "azurerm_network_security_group.workload",
+        "azurerm_network_watcher.main",
+        "azurerm_network_watcher_flow_log.workload",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.firewall_kv_reader",
+        "azurerm_role_assignment.identity_kv_crypto",
+        "azurerm_role_assignment.identity_kv_officer",
+        "azurerm_role_assignment.identity_log_analytics",
+        "azurerm_route_table.workload",
+        "azurerm_storage_account.flow_logs",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet.management",
+        "azurerm_subnet.workload",
+        "azurerm_subnet_network_security_group_association.management",
+        "azurerm_subnet_network_security_group_association.workload",
+        "azurerm_subnet_route_table_association.management",
+        "azurerm_subnet_route_table_association.workload",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "random_string.suffix"
+      ],
+      "page": "network-01",
+      "resources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_monitor_diagnostic_setting.firewall"
+      ],
+      "settings": [
+        "azurerm_bastion_host.main|resource/ip_configuration[bastion-ipconfig]|name|24",
+        "azurerm_bastion_host.main|resource/ip_configuration[bastion-ipconfig]|public_ip_address_id|26",
+        "azurerm_bastion_host.main|resource/ip_configuration[bastion-ipconfig]|subnet_id|25",
+        "azurerm_bastion_host.main|resource|count|16",
+        "azurerm_bastion_host.main|resource|location|18",
+        "azurerm_bastion_host.main|resource|name|17",
+        "azurerm_bastion_host.main|resource|resource_group_name|19",
+        "azurerm_bastion_host.main|resource|sku|20",
+        "azurerm_firewall.main|resource/ip_configuration[fw-ipconfig]|name|168",
+        "azurerm_firewall.main|resource/ip_configuration[fw-ipconfig]|public_ip_address_id|170",
+        "azurerm_firewall.main|resource/ip_configuration[fw-ipconfig]|subnet_id|169",
+        "azurerm_firewall.main|resource/management_ip_configuration[fw-mgmt-ipconfig]|name|174",
+        "azurerm_firewall.main|resource/management_ip_configuration[fw-mgmt-ipconfig]|public_ip_address_id|176",
+        "azurerm_firewall.main|resource/management_ip_configuration[fw-mgmt-ipconfig]|subnet_id|175",
+        "azurerm_firewall.main|resource|firewall_policy_id|164",
+        "azurerm_firewall.main|resource|location|159",
+        "azurerm_firewall.main|resource|name|158",
+        "azurerm_firewall.main|resource|resource_group_name|160",
+        "azurerm_firewall.main|resource|sku_name|161",
+        "azurerm_firewall.main|resource|sku_tier|162",
+        "azurerm_firewall.main|resource|zones|163",
+        "azurerm_monitor_diagnostic_setting.firewall|resource/enabled_log[@L25]|category|26",
+        "azurerm_monitor_diagnostic_setting.firewall|resource/enabled_log[@L29]|category|30",
+        "azurerm_monitor_diagnostic_setting.firewall|resource/enabled_log[@L33]|category|34",
+        "azurerm_monitor_diagnostic_setting.firewall|resource/enabled_log[@L37]|category|38",
+        "azurerm_monitor_diagnostic_setting.firewall|resource/enabled_log[@L41]|category|42",
+        "azurerm_monitor_diagnostic_setting.firewall|resource/enabled_log[@L45]|category|46",
+        "azurerm_monitor_diagnostic_setting.firewall|resource|count|20",
+        "azurerm_monitor_diagnostic_setting.firewall|resource|log_analytics_workspace_id|23",
+        "azurerm_monitor_diagnostic_setting.firewall|resource|name|21",
+        "azurerm_monitor_diagnostic_setting.firewall|resource|target_resource_id|22"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_certificate.tls_ca",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.security",
+        "azurerm_monitor_diagnostic_setting.firewall_pip",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.vnet",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.management",
+        "azurerm_network_security_group.workload",
+        "azurerm_network_watcher.main",
+        "azurerm_network_watcher_flow_log.workload",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.firewall_kv_reader",
+        "azurerm_role_assignment.identity_kv_crypto",
+        "azurerm_role_assignment.identity_kv_officer",
+        "azurerm_role_assignment.identity_log_analytics",
+        "azurerm_route_table.workload",
+        "azurerm_storage_account.flow_logs",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet.management",
+        "azurerm_subnet.workload",
+        "azurerm_subnet_network_security_group_association.management",
+        "azurerm_subnet_network_security_group_association.workload",
+        "azurerm_subnet_route_table_association.management",
+        "azurerm_subnet_route_table_association.workload",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "random_string.suffix"
+      ],
+      "page": "network-02",
+      "resources": [
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.baseline",
+        "azurerm_monitor_diagnostic_setting.firewall"
+      ],
+      "settings": [
+        "azurerm_firewall_policy.main|resource/dns[@L36]|proxy_enabled|37",
+        "azurerm_firewall_policy.main|resource/dns[@L36]|servers|38",
+        "azurerm_firewall_policy.main|resource/dynamic[intrusion_detection]/content[@L44]|mode|45",
+        "azurerm_firewall_policy.main|resource/dynamic[intrusion_detection]|for_each|43",
+        "azurerm_firewall_policy.main|resource/dynamic[tls_certificate]/content[ZeroTrustCA]|name|54",
+        "azurerm_firewall_policy.main|resource/dynamic[tls_certificate]|for_each|51",
+        "azurerm_firewall_policy.main|resource|location|31",
+        "azurerm_firewall_policy.main|resource|name|30",
+        "azurerm_firewall_policy.main|resource|resource_group_name|32",
+        "azurerm_firewall_policy.main|resource|sku|33",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-azure-monitor]/rule[AllowAzureMonitor]|destination_fqdns|107",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-azure-monitor]/rule[AllowAzureMonitor]|name|105",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-azure-monitor]|action|102",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-azure-monitor]|name|100",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-azure-monitor]|priority|101",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-windows-update]/rule[AllowWindowsUpdate]/protocols[@L88]|port|89",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-windows-update]/rule[AllowWindowsUpdate]/protocols[@L88]|type|90",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-windows-update]/rule[AllowWindowsUpdate]/protocols[@L92]|port|93",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-windows-update]/rule[AllowWindowsUpdate]/protocols[@L92]|type|94",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-windows-update]/rule[AllowWindowsUpdate]|destination_fqdns|77",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-windows-update]/rule[AllowWindowsUpdate]|name|75",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-windows-update]/rule[AllowWindowsUpdate]|source_addresses|76",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-windows-update]|action|72",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-windows-update]|name|70",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-windows-update]|priority|71",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource|firewall_policy_id|65",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource|name|64",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource|priority|66",
+        "azurerm_monitor_diagnostic_setting.firewall|resource/enabled_log[@L49]|category|50",
+        "azurerm_monitor_diagnostic_setting.firewall|resource/enabled_log[@L53]|category|54",
+        "azurerm_monitor_diagnostic_setting.firewall|resource/metric[@L57]|category|58",
+        "azurerm_monitor_diagnostic_setting.firewall|resource/metric[@L57]|enabled|59"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_certificate.tls_ca",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.security",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_monitor_diagnostic_setting.firewall_pip",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.vnet",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.workload",
+        "azurerm_network_watcher.main",
+        "azurerm_network_watcher_flow_log.workload",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.firewall_kv_reader",
+        "azurerm_role_assignment.identity_kv_crypto",
+        "azurerm_role_assignment.identity_kv_officer",
+        "azurerm_role_assignment.identity_log_analytics",
+        "azurerm_route_table.workload",
+        "azurerm_storage_account.flow_logs",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet.management",
+        "azurerm_subnet.workload",
+        "azurerm_subnet_network_security_group_association.management",
+        "azurerm_subnet_network_security_group_association.workload",
+        "azurerm_subnet_route_table_association.management",
+        "azurerm_subnet_route_table_association.workload",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "random_string.suffix"
+      ],
+      "page": "network-03",
+      "resources": [
+        "azurerm_firewall_policy_rule_collection_group.baseline",
+        "azurerm_network_security_group.management"
+      ],
+      "settings": [
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-azure-monitor]/rule[AllowAzureMonitor]/protocols[@L113]|port|114",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-azure-monitor]/rule[AllowAzureMonitor]/protocols[@L113]|type|115",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/application_rule_collection[arc-allow-azure-monitor]/rule[AllowAzureMonitor]|source_addresses|106",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-dns]/rule[AllowDNS]|destination_addresses|130",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-dns]/rule[AllowDNS]|destination_ports|131",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-dns]/rule[AllowDNS]|name|127",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-dns]/rule[AllowDNS]|protocols|128",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-dns]/rule[AllowDNS]|source_addresses|129",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-dns]|action|124",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-dns]|name|122",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-dns]|priority|123",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-ntp]/rule[AllowNTP]|destination_fqdns|144",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-ntp]/rule[AllowNTP]|destination_ports|145",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-ntp]/rule[AllowNTP]|name|141",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-ntp]/rule[AllowNTP]|protocols|142",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-ntp]/rule[AllowNTP]|source_addresses|143",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-ntp]|action|138",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-ntp]|name|136",
+        "azurerm_firewall_policy_rule_collection_group.baseline|resource/network_rule_collection[nrc-allow-ntp]|priority|137",
+        "azurerm_network_security_group.management|resource/security_rule[AllowBastionInbound]|access|109",
+        "azurerm_network_security_group.management|resource/security_rule[AllowBastionInbound]|destination_address_prefix|114",
+        "azurerm_network_security_group.management|resource/security_rule[AllowBastionInbound]|destination_port_ranges|112",
+        "azurerm_network_security_group.management|resource/security_rule[AllowBastionInbound]|direction|108",
+        "azurerm_network_security_group.management|resource/security_rule[AllowBastionInbound]|name|106",
+        "azurerm_network_security_group.management|resource/security_rule[AllowBastionInbound]|priority|107",
+        "azurerm_network_security_group.management|resource/security_rule[AllowBastionInbound]|protocol|110",
+        "azurerm_network_security_group.management|resource/security_rule[AllowBastionInbound]|source_address_prefix|113",
+        "azurerm_network_security_group.management|resource/security_rule[AllowBastionInbound]|source_port_range|111",
+        "azurerm_network_security_group.management|resource/security_rule[DenyInternetInbound]|access|121",
+        "azurerm_network_security_group.management|resource/security_rule[DenyInternetInbound]|destination_address_prefix|126",
+        "azurerm_network_security_group.management|resource/security_rule[DenyInternetInbound]|destination_port_range|124",
+        "azurerm_network_security_group.management|resource|location|100",
+        "azurerm_network_security_group.management|resource|name|99",
+        "azurerm_network_security_group.management|resource|resource_group_name|101"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.baseline",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_certificate.tls_ca",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.security",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_monitor_diagnostic_setting.firewall_pip",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.vnet",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_watcher.main",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.firewall_kv_reader",
+        "azurerm_role_assignment.identity_kv_crypto",
+        "azurerm_role_assignment.identity_kv_officer",
+        "azurerm_role_assignment.identity_log_analytics",
+        "azurerm_route_table.workload",
+        "azurerm_storage_account.flow_logs",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet.management",
+        "azurerm_subnet.workload",
+        "azurerm_subnet_network_security_group_association.workload",
+        "azurerm_subnet_route_table_association.management",
+        "azurerm_subnet_route_table_association.workload",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "random_string.suffix"
+      ],
+      "page": "network-04",
+      "resources": [
+        "azurerm_network_security_group.management",
+        "azurerm_network_security_group.workload",
+        "azurerm_network_watcher_flow_log.workload",
+        "azurerm_subnet_network_security_group_association.management"
+      ],
+      "settings": [
+        "azurerm_network_security_group.management|resource/security_rule[DenyInternetInbound]|direction|120",
+        "azurerm_network_security_group.management|resource/security_rule[DenyInternetInbound]|name|118",
+        "azurerm_network_security_group.management|resource/security_rule[DenyInternetInbound]|priority|119",
+        "azurerm_network_security_group.management|resource/security_rule[DenyInternetInbound]|protocol|122",
+        "azurerm_network_security_group.management|resource/security_rule[DenyInternetInbound]|source_address_prefix|125",
+        "azurerm_network_security_group.management|resource/security_rule[DenyInternetInbound]|source_port_range|123",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|access|89",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|destination_address_prefix|94",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|destination_port_range|92",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|direction|88",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|name|86",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|priority|87",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|protocol|90",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|source_address_prefix|93",
+        "azurerm_network_security_group.workload|resource/security_rule[AllowAzureLoadBalancer]|source_port_range|91",
+        "azurerm_network_security_group.workload|resource/security_rule[DenyAllInbound]|access|77",
+        "azurerm_network_security_group.workload|resource/security_rule[DenyAllInbound]|destination_address_prefix|82",
+        "azurerm_network_security_group.workload|resource/security_rule[DenyAllInbound]|destination_port_range|80",
+        "azurerm_network_security_group.workload|resource/security_rule[DenyAllInbound]|direction|76",
+        "azurerm_network_security_group.workload|resource/security_rule[DenyAllInbound]|name|74",
+        "azurerm_network_security_group.workload|resource/security_rule[DenyAllInbound]|priority|75",
+        "azurerm_network_security_group.workload|resource/security_rule[DenyAllInbound]|protocol|78",
+        "azurerm_network_security_group.workload|resource/security_rule[DenyAllInbound]|source_address_prefix|81",
+        "azurerm_network_security_group.workload|resource/security_rule[DenyAllInbound]|source_port_range|79",
+        "azurerm_network_security_group.workload|resource|location|68",
+        "azurerm_network_security_group.workload|resource|name|67",
+        "azurerm_network_security_group.workload|resource|resource_group_name|69",
+        "azurerm_network_watcher_flow_log.workload|resource|enabled|200",
+        "azurerm_network_watcher_flow_log.workload|resource|name|195",
+        "azurerm_subnet_network_security_group_association.management|resource|network_security_group_id|141",
+        "azurerm_subnet_network_security_group_association.management|resource|subnet_id|140"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.baseline",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_certificate.tls_ca",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.security",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_monitor_diagnostic_setting.firewall_pip",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.vnet",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.management",
+        "azurerm_network_security_group.workload",
+        "azurerm_network_watcher.main",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.firewall_kv_reader",
+        "azurerm_role_assignment.identity_kv_crypto",
+        "azurerm_role_assignment.identity_kv_officer",
+        "azurerm_role_assignment.identity_log_analytics",
+        "azurerm_storage_account.flow_logs",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet.management",
+        "azurerm_subnet.workload",
+        "azurerm_subnet_network_security_group_association.management",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "random_string.suffix"
+      ],
+      "page": "network-05",
+      "resources": [
+        "azurerm_network_watcher_flow_log.workload",
+        "azurerm_route_table.workload",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet_network_security_group_association.workload",
+        "azurerm_subnet_route_table_association.management",
+        "azurerm_subnet_route_table_association.workload"
+      ],
+      "settings": [
+        "azurerm_network_watcher_flow_log.workload|resource/retention_policy[@L203]|days|205",
+        "azurerm_network_watcher_flow_log.workload|resource/retention_policy[@L203]|enabled|204",
+        "azurerm_network_watcher_flow_log.workload|resource/traffic_analytics[@L208]|enabled|209",
+        "azurerm_network_watcher_flow_log.workload|resource/traffic_analytics[@L208]|interval_in_minutes|213",
+        "azurerm_network_watcher_flow_log.workload|resource/traffic_analytics[@L208]|workspace_id|210",
+        "azurerm_network_watcher_flow_log.workload|resource/traffic_analytics[@L208]|workspace_region|211",
+        "azurerm_network_watcher_flow_log.workload|resource/traffic_analytics[@L208]|workspace_resource_id|212",
+        "azurerm_network_watcher_flow_log.workload|resource|network_security_group_id|198",
+        "azurerm_network_watcher_flow_log.workload|resource|network_watcher_name|196",
+        "azurerm_network_watcher_flow_log.workload|resource|resource_group_name|197",
+        "azurerm_network_watcher_flow_log.workload|resource|storage_account_id|199",
+        "azurerm_network_watcher_flow_log.workload|resource|version|201",
+        "azurerm_route_table.workload|resource/route[DefaultToFirewall]|address_prefix|157",
+        "azurerm_route_table.workload|resource/route[DefaultToFirewall]|name|156",
+        "azurerm_route_table.workload|resource/route[DefaultToFirewall]|next_hop_in_ip_address|159",
+        "azurerm_route_table.workload|resource/route[DefaultToFirewall]|next_hop_type|158",
+        "azurerm_route_table.workload|resource|bgp_route_propagation_enabled|152",
+        "azurerm_route_table.workload|resource|location|150",
+        "azurerm_route_table.workload|resource|name|149",
+        "azurerm_route_table.workload|resource|resource_group_name|151",
+        "azurerm_subnet_network_security_group_association.workload|resource|network_security_group_id|136",
+        "azurerm_subnet_network_security_group_association.workload|resource|subnet_id|135",
+        "azurerm_subnet_route_table_association.management|resource|route_table_id|170",
+        "azurerm_subnet_route_table_association.management|resource|subnet_id|169",
+        "azurerm_subnet_route_table_association.workload|resource|route_table_id|165",
+        "azurerm_subnet_route_table_association.workload|resource|subnet_id|164"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.baseline",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_certificate.tls_ca",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.security",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_monitor_diagnostic_setting.firewall_pip",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.vnet",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.management",
+        "azurerm_network_security_group.workload",
+        "azurerm_network_watcher.main",
+        "azurerm_network_watcher_flow_log.workload",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.firewall_kv_reader",
+        "azurerm_role_assignment.identity_kv_crypto",
+        "azurerm_role_assignment.identity_kv_officer",
+        "azurerm_role_assignment.identity_log_analytics",
+        "azurerm_route_table.workload",
+        "azurerm_storage_account.flow_logs",
+        "azurerm_subnet_network_security_group_association.management",
+        "azurerm_subnet_network_security_group_association.workload",
+        "azurerm_subnet_route_table_association.management",
+        "azurerm_subnet_route_table_association.workload",
+        "azurerm_user_assigned_identity.main",
+        "random_string.suffix"
+      ],
+      "page": "network-06",
+      "resources": [
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet.management",
+        "azurerm_subnet.workload",
+        "azurerm_virtual_network.hub"
+      ],
+      "settings": [
+        "azurerm_subnet.bastion|resource|address_prefixes|45",
+        "azurerm_subnet.bastion|resource|count|41",
+        "azurerm_subnet.bastion|resource|name|42",
+        "azurerm_subnet.bastion|resource|resource_group_name|43",
+        "azurerm_subnet.bastion|resource|virtual_network_name|44",
+        "azurerm_subnet.firewall_mgmt|resource|address_prefixes|37",
+        "azurerm_subnet.firewall_mgmt|resource|name|34",
+        "azurerm_subnet.firewall_mgmt|resource|resource_group_name|35",
+        "azurerm_subnet.firewall_mgmt|resource|virtual_network_name|36",
+        "azurerm_subnet.firewall|resource|address_prefixes|30",
+        "azurerm_subnet.firewall|resource|name|27",
+        "azurerm_subnet.firewall|resource|resource_group_name|28",
+        "azurerm_subnet.firewall|resource|virtual_network_name|29",
+        "azurerm_subnet.management|resource|address_prefixes|59",
+        "azurerm_subnet.management|resource|name|56",
+        "azurerm_subnet.management|resource|resource_group_name|57",
+        "azurerm_subnet.management|resource|virtual_network_name|58",
+        "azurerm_subnet.workload|resource|address_prefixes|52",
+        "azurerm_subnet.workload|resource|name|49",
+        "azurerm_subnet.workload|resource|resource_group_name|50",
+        "azurerm_subnet.workload|resource|virtual_network_name|51",
+        "azurerm_virtual_network.hub|resource|address_space|9",
+        "azurerm_virtual_network.hub|resource|dns_servers|10",
+        "azurerm_virtual_network.hub|resource|location|7",
+        "azurerm_virtual_network.hub|resource|name|6"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.baseline",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_certificate.tls_ca",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.security",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_monitor_diagnostic_setting.firewall_pip",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.management",
+        "azurerm_network_security_group.workload",
+        "azurerm_network_watcher.main",
+        "azurerm_network_watcher_flow_log.workload",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.firewall_kv_reader",
+        "azurerm_role_assignment.identity_kv_crypto",
+        "azurerm_role_assignment.identity_kv_officer",
+        "azurerm_role_assignment.identity_log_analytics",
+        "azurerm_route_table.workload",
+        "azurerm_storage_account.flow_logs",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet.management",
+        "azurerm_subnet.workload",
+        "azurerm_subnet_network_security_group_association.management",
+        "azurerm_subnet_network_security_group_association.workload",
+        "azurerm_subnet_route_table_association.management",
+        "azurerm_subnet_route_table_association.workload",
+        "azurerm_user_assigned_identity.main",
+        "random_string.suffix"
+      ],
+      "page": "network-07",
+      "resources": [
+        "azurerm_monitor_diagnostic_setting.vnet",
+        "azurerm_virtual_network.hub"
+      ],
+      "settings": [
+        "azurerm_monitor_diagnostic_setting.vnet|resource/enabled_log[@L73]|category|74",
+        "azurerm_monitor_diagnostic_setting.vnet|resource/metric[@L77]|category|78",
+        "azurerm_monitor_diagnostic_setting.vnet|resource/metric[@L77]|enabled|79",
+        "azurerm_monitor_diagnostic_setting.vnet|resource|count|68",
+        "azurerm_monitor_diagnostic_setting.vnet|resource|log_analytics_workspace_id|71",
+        "azurerm_monitor_diagnostic_setting.vnet|resource|name|69",
+        "azurerm_monitor_diagnostic_setting.vnet|resource|target_resource_id|70",
+        "azurerm_virtual_network.hub|resource/dynamic[ddos_protection_plan]/content[@L15]|enable|17",
+        "azurerm_virtual_network.hub|resource/dynamic[ddos_protection_plan]|for_each|14",
+        "azurerm_virtual_network.hub|resource|resource_group_name|8"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.baseline",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_certificate.tls_ca",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.security",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_monitor_diagnostic_setting.firewall_pip",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.vnet",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.management",
+        "azurerm_network_security_group.workload",
+        "azurerm_network_watcher.main",
+        "azurerm_network_watcher_flow_log.workload",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.firewall_kv_reader",
+        "azurerm_role_assignment.identity_kv_crypto",
+        "azurerm_role_assignment.identity_kv_officer",
+        "azurerm_role_assignment.identity_log_analytics",
+        "azurerm_route_table.workload",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet.management",
+        "azurerm_subnet.workload",
+        "azurerm_subnet_network_security_group_association.management",
+        "azurerm_subnet_network_security_group_association.workload",
+        "azurerm_subnet_route_table_association.management",
+        "azurerm_subnet_route_table_association.workload",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "random_string.suffix"
+      ],
+      "page": "data-01",
+      "resources": [
+        "azurerm_storage_account.flow_logs"
+      ],
+      "settings": [
+        "azurerm_storage_account.flow_logs|resource|account_replication_type|189",
+        "azurerm_storage_account.flow_logs|resource|account_tier|188",
+        "azurerm_storage_account.flow_logs|resource|location|186",
+        "azurerm_storage_account.flow_logs|resource|min_tls_version|190",
+        "azurerm_storage_account.flow_logs|resource|name|185",
+        "azurerm_storage_account.flow_logs|resource|resource_group_name|187"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.baseline",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.security",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_monitor_diagnostic_setting.firewall_pip",
+        "azurerm_monitor_diagnostic_setting.vnet",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.management",
+        "azurerm_network_security_group.workload",
+        "azurerm_network_watcher.main",
+        "azurerm_network_watcher_flow_log.workload",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.firewall_kv_reader",
+        "azurerm_role_assignment.identity_kv_crypto",
+        "azurerm_role_assignment.identity_kv_officer",
+        "azurerm_role_assignment.identity_log_analytics",
+        "azurerm_route_table.workload",
+        "azurerm_storage_account.flow_logs",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet.management",
+        "azurerm_subnet.workload",
+        "azurerm_subnet_network_security_group_association.management",
+        "azurerm_subnet_network_security_group_association.workload",
+        "azurerm_subnet_route_table_association.management",
+        "azurerm_subnet_route_table_association.workload",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "random_string.suffix"
+      ],
+      "page": "identity-01",
+      "resources": [
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_certificate.tls_ca",
+        "azurerm_monitor_diagnostic_setting.key_vault"
+      ],
+      "settings": [
+        "azurerm_key_vault.main|resource/network_acls[@L16]|bypass|18",
+        "azurerm_key_vault.main|resource/network_acls[@L16]|default_action|17",
+        "azurerm_key_vault.main|resource/network_acls[@L16]|ip_rules|19",
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|13",
+        "azurerm_key_vault.main|resource|location|7",
+        "azurerm_key_vault.main|resource|name|6",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|12",
+        "azurerm_key_vault.main|resource|resource_group_name|8",
+        "azurerm_key_vault.main|resource|sku_name|10",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|11",
+        "azurerm_key_vault_certificate.tls_ca|resource/certificate_policy[@L59]/issuer_parameters[Self]|name|61",
+        "azurerm_key_vault_certificate.tls_ca|resource/certificate_policy[@L59]/key_properties[@L64]|exportable|65",
+        "azurerm_key_vault_certificate.tls_ca|resource/certificate_policy[@L59]/key_properties[@L64]|key_size|66",
+        "azurerm_key_vault_certificate.tls_ca|resource/certificate_policy[@L59]/key_properties[@L64]|key_type|67",
+        "azurerm_key_vault_certificate.tls_ca|resource/certificate_policy[@L59]/key_properties[@L64]|reuse_key|68",
+        "azurerm_key_vault_certificate.tls_ca|resource/certificate_policy[@L59]/secret_properties[@L71]|content_type|72",
+        "azurerm_key_vault_certificate.tls_ca|resource/certificate_policy[@L59]/x509_certificate_properties[@L75]/subject_alternative_names[@L90]|dns_names|91",
+        "azurerm_key_vault_certificate.tls_ca|resource/certificate_policy[@L59]/x509_certificate_properties[@L75]|extended_key_usage|88",
+        "azurerm_key_vault_certificate.tls_ca|resource/certificate_policy[@L59]/x509_certificate_properties[@L75]|key_usage|76",
+        "azurerm_key_vault_certificate.tls_ca|resource/certificate_policy[@L59]/x509_certificate_properties[@L75]|subject|85",
+        "azurerm_key_vault_certificate.tls_ca|resource/certificate_policy[@L59]/x509_certificate_properties[@L75]|validity_in_months|86",
+        "azurerm_key_vault_certificate.tls_ca|resource|count|53",
+        "azurerm_key_vault_certificate.tls_ca|resource|depends_on|57",
+        "azurerm_key_vault_certificate.tls_ca|resource|key_vault_id|55",
+        "azurerm_key_vault_certificate.tls_ca|resource|name|54",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/enabled_log[@L32]|category|33",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/enabled_log[@L36]|category|37",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/metric[@L40]|category|41",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/metric[@L40]|enabled|42",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|log_analytics_workspace_id|30",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|name|28",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|target_resource_id|29"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.baseline",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_certificate.tls_ca",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.security",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_monitor_diagnostic_setting.firewall_pip",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.vnet",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.management",
+        "azurerm_network_security_group.workload",
+        "azurerm_network_watcher.main",
+        "azurerm_network_watcher_flow_log.workload",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_log_analytics",
+        "azurerm_route_table.workload",
+        "azurerm_storage_account.flow_logs",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet.management",
+        "azurerm_subnet.workload",
+        "azurerm_subnet_network_security_group_association.management",
+        "azurerm_subnet_network_security_group_association.workload",
+        "azurerm_subnet_route_table_association.management",
+        "azurerm_subnet_route_table_association.workload",
+        "azurerm_virtual_network.hub",
+        "random_string.suffix"
+      ],
+      "page": "identity-02",
+      "resources": [
+        "azurerm_role_assignment.firewall_kv_reader",
+        "azurerm_role_assignment.identity_kv_crypto",
+        "azurerm_role_assignment.identity_kv_officer",
+        "azurerm_user_assigned_identity.main"
+      ],
+      "settings": [
+        "azurerm_role_assignment.firewall_kv_reader|resource|principal_id|23",
+        "azurerm_role_assignment.firewall_kv_reader|resource|role_definition_name|22",
+        "azurerm_role_assignment.firewall_kv_reader|resource|scope|21",
+        "azurerm_role_assignment.identity_kv_crypto|resource|principal_id|16",
+        "azurerm_role_assignment.identity_kv_crypto|resource|role_definition_name|15",
+        "azurerm_role_assignment.identity_kv_crypto|resource|scope|14",
+        "azurerm_role_assignment.identity_kv_officer|resource|principal_id|9",
+        "azurerm_role_assignment.identity_kv_officer|resource|role_definition_name|8",
+        "azurerm_role_assignment.identity_kv_officer|resource|scope|7",
+        "azurerm_user_assigned_identity.main|resource|location|7",
+        "azurerm_user_assigned_identity.main|resource|name|6",
+        "azurerm_user_assigned_identity.main|resource|resource_group_name|8"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.baseline",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_certificate.tls_ca",
+        "azurerm_monitor_action_group.security",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_monitor_diagnostic_setting.firewall_pip",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.vnet",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.management",
+        "azurerm_network_security_group.workload",
+        "azurerm_network_watcher.main",
+        "azurerm_network_watcher_flow_log.workload",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.firewall_kv_reader",
+        "azurerm_role_assignment.identity_kv_crypto",
+        "azurerm_role_assignment.identity_kv_officer",
+        "azurerm_route_table.workload",
+        "azurerm_storage_account.flow_logs",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet.management",
+        "azurerm_subnet.workload",
+        "azurerm_subnet_network_security_group_association.management",
+        "azurerm_subnet_network_security_group_association.workload",
+        "azurerm_subnet_route_table_association.management",
+        "azurerm_subnet_route_table_association.workload",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "random_string.suffix"
+      ],
+      "page": "operations-01",
+      "resources": [
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_role_assignment.identity_log_analytics"
+      ],
+      "settings": [
+        "azurerm_log_analytics_workspace.main|resource|count|6",
+        "azurerm_log_analytics_workspace.main|resource|location|8",
+        "azurerm_log_analytics_workspace.main|resource|name|7",
+        "azurerm_log_analytics_workspace.main|resource|resource_group_name|9",
+        "azurerm_log_analytics_workspace.main|resource|retention_in_days|11",
+        "azurerm_log_analytics_workspace.main|resource|sku|10",
+        "azurerm_role_assignment.identity_log_analytics|resource|principal_id|30",
+        "azurerm_role_assignment.identity_log_analytics|resource|role_definition_name|29",
+        "azurerm_role_assignment.identity_log_analytics|resource|scope|28"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.baseline",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_certificate.tls_ca",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.vnet",
+        "azurerm_network_security_group.management",
+        "azurerm_network_security_group.workload",
+        "azurerm_network_watcher_flow_log.workload",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.firewall_kv_reader",
+        "azurerm_role_assignment.identity_kv_crypto",
+        "azurerm_role_assignment.identity_kv_officer",
+        "azurerm_role_assignment.identity_log_analytics",
+        "azurerm_route_table.workload",
+        "azurerm_storage_account.flow_logs",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet.management",
+        "azurerm_subnet.workload",
+        "azurerm_subnet_network_security_group_association.management",
+        "azurerm_subnet_network_security_group_association.workload",
+        "azurerm_subnet_route_table_association.management",
+        "azurerm_subnet_route_table_association.workload",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "random_string.suffix"
+      ],
+      "page": "supporting-01",
+      "resources": [
+        "azurerm_monitor_action_group.security",
+        "azurerm_monitor_diagnostic_setting.firewall_pip",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_watcher.main"
+      ],
+      "settings": [
+        "azurerm_monitor_action_group.security|resource|count|137",
+        "azurerm_monitor_action_group.security|resource|name|138",
+        "azurerm_monitor_action_group.security|resource|resource_group_name|139",
+        "azurerm_monitor_action_group.security|resource|short_name|140",
+        "azurerm_monitor_diagnostic_setting.firewall_pip|resource/enabled_log[@L114]|category|115",
+        "azurerm_monitor_diagnostic_setting.firewall_pip|resource/enabled_log[@L118]|category|119",
+        "azurerm_monitor_diagnostic_setting.firewall_pip|resource/enabled_log[@L122]|category|123",
+        "azurerm_monitor_diagnostic_setting.firewall_pip|resource/metric[@L126]|category|127",
+        "azurerm_monitor_diagnostic_setting.firewall_pip|resource/metric[@L126]|enabled|128",
+        "azurerm_monitor_diagnostic_setting.firewall_pip|resource|count|109",
+        "azurerm_monitor_diagnostic_setting.firewall_pip|resource|log_analytics_workspace_id|112",
+        "azurerm_monitor_diagnostic_setting.firewall_pip|resource|name|110",
+        "azurerm_monitor_diagnostic_setting.firewall_pip|resource|target_resource_id|111",
+        "azurerm_monitor_metric_alert.firewall_health|resource/action[@L161]|action_group_id|162",
+        "azurerm_monitor_metric_alert.firewall_health|resource/criteria[@L153]|aggregation|156",
+        "azurerm_monitor_metric_alert.firewall_health|resource/criteria[@L153]|metric_namespace|154",
+        "azurerm_monitor_metric_alert.firewall_health|resource/criteria[@L153]|metric_name|155",
+        "azurerm_monitor_metric_alert.firewall_health|resource/criteria[@L153]|operator|157",
+        "azurerm_monitor_metric_alert.firewall_health|resource/criteria[@L153]|threshold|158",
+        "azurerm_monitor_metric_alert.firewall_health|resource|count|145",
+        "azurerm_monitor_metric_alert.firewall_health|resource|name|146",
+        "azurerm_monitor_metric_alert.firewall_health|resource|resource_group_name|147",
+        "azurerm_monitor_metric_alert.firewall_health|resource|scopes|148",
+        "azurerm_monitor_metric_alert.firewall_health|resource|severity|150",
+        "azurerm_network_ddos_protection_plan.main|resource|count|6",
+        "azurerm_network_ddos_protection_plan.main|resource|location|8",
+        "azurerm_network_ddos_protection_plan.main|resource|name|7",
+        "azurerm_network_ddos_protection_plan.main|resource|resource_group_name|9",
+        "azurerm_network_watcher.main|resource|location|179"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.baseline",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_certificate.tls_ca",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.security",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_monitor_diagnostic_setting.firewall_pip",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.vnet",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.management",
+        "azurerm_network_security_group.workload",
+        "azurerm_network_watcher_flow_log.workload",
+        "azurerm_role_assignment.firewall_kv_reader",
+        "azurerm_role_assignment.identity_kv_crypto",
+        "azurerm_role_assignment.identity_kv_officer",
+        "azurerm_role_assignment.identity_log_analytics",
+        "azurerm_route_table.workload",
+        "azurerm_storage_account.flow_logs",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet.management",
+        "azurerm_subnet.workload",
+        "azurerm_subnet_network_security_group_association.management",
+        "azurerm_subnet_network_security_group_association.workload",
+        "azurerm_subnet_route_table_association.management",
+        "azurerm_subnet_route_table_association.workload",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub"
+      ],
+      "page": "supporting-02",
+      "resources": [
+        "azurerm_network_watcher.main",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "random_string.suffix"
+      ],
+      "settings": [
+        "azurerm_network_watcher.main|resource|name|178",
+        "azurerm_network_watcher.main|resource|resource_group_name|180",
+        "azurerm_public_ip.bastion|resource|allocation_method|10",
+        "azurerm_public_ip.bastion|resource|count|6",
+        "azurerm_public_ip.bastion|resource|location|8",
+        "azurerm_public_ip.bastion|resource|name|7",
+        "azurerm_public_ip.bastion|resource|resource_group_name|9",
+        "azurerm_public_ip.bastion|resource|sku|11",
+        "azurerm_public_ip.firewall_mgmt|resource|allocation_method|19",
+        "azurerm_public_ip.firewall_mgmt|resource|location|17",
+        "azurerm_public_ip.firewall_mgmt|resource|name|16",
+        "azurerm_public_ip.firewall_mgmt|resource|resource_group_name|18",
+        "azurerm_public_ip.firewall_mgmt|resource|sku|20",
+        "azurerm_public_ip.firewall_mgmt|resource|zones|21",
+        "azurerm_public_ip.firewall|resource|allocation_method|9",
+        "azurerm_public_ip.firewall|resource|location|7",
+        "azurerm_public_ip.firewall|resource|name|6",
+        "azurerm_public_ip.firewall|resource|resource_group_name|8",
+        "azurerm_public_ip.firewall|resource|sku|10",
+        "azurerm_public_ip.firewall|resource|zones|11",
+        "azurerm_resource_group.main|resource|location|4",
+        "azurerm_resource_group.main|resource|name|3",
+        "random_string.suffix|resource|length|4",
+        "random_string.suffix|resource|upper|6"
+      ]
+    }
+  ],
+  "settingsProjected": 301
+}

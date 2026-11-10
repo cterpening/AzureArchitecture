@@ -1,0 +1,54 @@
+{
+  "basis": "declared-source",
+  "cloudValidation": "not-run",
+  "compositionChanges": [],
+  "files": {
+    "architecture.drawio": "07467d48e212974d4f18a9ead5f79d9a62204ec68a5a0566694c548d03943530",
+    "assets/icons/154c416cc15b95b7c6c1ab61a5ecb33f14845197b7d163bd9dc6f1968c14be1e.svg": "154c416cc15b95b7c6c1ab61a5ecb33f14845197b7d163bd9dc6f1968c14be1e",
+    "assets/icons/17ba16b418d7110c555190e7265eb5441b5058132727fb83df57f6384bc0db22.svg": "17ba16b418d7110c555190e7265eb5441b5058132727fb83df57f6384bc0db22",
+    "assets/icons/549fbcf643129dd913c8aa3424a51beb6b718c412ac4c7963214f00ef839c50b.svg": "549fbcf643129dd913c8aa3424a51beb6b718c412ac4c7963214f00ef839c50b",
+    "assets/icons/64a5e75ecef2f9f69067faa2eb131266cb8f2858706f8ab74bfea5ad0d98b14d.svg": "64a5e75ecef2f9f69067faa2eb131266cb8f2858706f8ab74bfea5ad0d98b14d",
+    "assets/icons/cf4023ddaa11961904e1e4601864ccd20b9f60686cb38ad7f8ff8385d855c4de.svg": "cf4023ddaa11961904e1e4601864ccd20b9f60686cb38ad7f8ff8385d855c4de",
+    "assets/icons/f36f20495639268f84b6ab101949b630fc89923ed7e1b4c6242dbcca933e0e15.svg": "f36f20495639268f84b6ab101949b630fc89923ed7e1b4c6242dbcca933e0e15",
+    "composition.json": "e435f35e489440d0bdc15f6f9f347e56144f8b111162d077d33b29b35c2c88c5",
+    "coverage.json": "7a0190b267cedb410a8c3cf7f755aa3ab467078f5bf56b62e681593347688c9e",
+    "facts.json": "76682fae7c9adcef236161236bd27694e2c31a7ac57dc0c0ec648217ff601845",
+    "icon-manifest.json": "770095e203cca57dfad3690da8067797fae992d1d4dd945806ccd8e7354abb0a",
+    "index.html": "48ddc4ff4355febd0b7c342d781b84019ea9b42e4affa7721db9555d8c3b986f",
+    "model.json": "0a43293c9b35ad51462ac34da8e49784f51d7abdd4d23fcc4c0f73310c92cedd",
+    "network-connectivity.model.json": "e82c650f12684e2a89531b60765ab96e7533a2e4ca7902cf104d0f2f297b91ae",
+    "network-connectivity.svg": "9c95c4f08ba2fdb3275d70da891de4d618d897db8bd220ab085312bc4c4177c8",
+    "overview.model.json": "7c9ce1f521fedd807d9be45713b0cc8eb187976d1bb77cd67d7f15c17d9f62a0",
+    "overview.svg": "d448e5e3c64bb9ac9a45bbf549a769ce124a8ef557d220e653043b65bcb08860",
+    "replay.json": "d2359db410c8050f3bb306806c20bcccb7130639b7842110e3803501b2757370",
+    "source-manifest.json": "dea3b7c7d9483408c33684871e1fa98e53bc3599f0d8388e335baf4593958927"
+  },
+  "graphContract": "passed",
+  "icons": {
+    "embeddedAssets": 6,
+    "mappedTypes": [
+      "azurerm_firewall",
+      "azurerm_network_security_group",
+      "azurerm_public_ip",
+      "azurerm_route_table",
+      "azurerm_subnet",
+      "azurerm_virtual_network"
+    ],
+    "status": "complete"
+  },
+  "limitations": [
+    "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+    "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+    "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+    "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+  ],
+  "presentationGraphRecords": "passed",
+  "providerValidation": "not-run",
+  "relationships": 27,
+  "resources": 18,
+  "routesAvoidCards": "passed",
+  "sourceErrors": 13,
+  "status": "diagnostic-draft",
+  "version": "2.3.0",
+  "visualReview": "required"
+}

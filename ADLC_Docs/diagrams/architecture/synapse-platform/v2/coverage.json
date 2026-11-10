@@ -1,0 +1,688 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_consumption_budget_resource_group.main",
+      "resourceType": "azurerm_consumption_budget_resource_group",
+      "source": {
+        "endLine": 236,
+        "line": 210,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 76,
+        "line": 61,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 15,
+        "line": 6,
+        "path": "data/synapse-analytics-end-to-end/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 55,
+        "line": 48,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.main",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 32,
+        "line": 17,
+        "path": "data/synapse-analytics-end-to-end/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.synapse",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 201,
+        "line": 180,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_kv",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 99,
+        "line": 95,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_storage_blob",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 93,
+        "line": 89,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_account.main",
+      "resourceType": "azurerm_storage_account",
+      "source": {
+        "endLine": 27,
+        "line": 11,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_data_lake_gen2_filesystem.curated",
+      "resourceType": "azurerm_storage_data_lake_gen2_filesystem",
+      "source": {
+        "endLine": 37,
+        "line": 34,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_data_lake_gen2_filesystem.raw",
+      "resourceType": "azurerm_storage_data_lake_gen2_filesystem",
+      "source": {
+        "endLine": 32,
+        "line": 29,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_data_lake_gen2_filesystem.synapse",
+      "resourceType": "azurerm_storage_data_lake_gen2_filesystem",
+      "source": {
+        "endLine": 42,
+        "line": 39,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_synapse_firewall_rule.allow_azure",
+      "resourceType": "azurerm_synapse_firewall_rule",
+      "source": {
+        "endLine": 139,
+        "line": 133,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_synapse_spark_pool.main",
+      "resourceType": "azurerm_synapse_spark_pool",
+      "source": {
+        "endLine": 174,
+        "line": 159,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_synapse_sql_pool.dedicated",
+      "resourceType": "azurerm_synapse_sql_pool",
+      "source": {
+        "endLine": 153,
+        "line": 146,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_synapse_workspace.main",
+      "resourceType": "azurerm_synapse_workspace",
+      "source": {
+        "endLine": 128,
+        "line": 105,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 87,
+        "line": 82,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 7,
+        "line": 3,
+        "path": "data/synapse-analytics-end-to-end/locals.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "fieldsUnprojected": [
+    {
+      "block": "resource/notification[@L221]",
+      "field": "contact_emails",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_consumption_budget_resource_group.main",
+      "source": {
+        "endLine": 226,
+        "line": 226,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/notification[@L229]",
+      "field": "contact_emails",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_consumption_budget_resource_group.main",
+      "source": {
+        "endLine": 234,
+        "line": 234,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 70,
+        "line": 70,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 65,
+        "line": 65,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 21,
+        "line": 21,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_synapse_spark_pool.main",
+      "source": {
+        "endLine": 164,
+        "line": 164,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_synapse_sql_pool.dedicated",
+      "source": {
+        "endLine": 152,
+        "line": 152,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "sql_administrator_login_password",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_synapse_workspace.main",
+      "source": {
+        "endLine": 111,
+        "line": 111,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_synapse_workspace.main",
+      "source": {
+        "endLine": 112,
+        "line": 112,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 86,
+        "line": 86,
+        "path": "data/synapse-analytics-end-to-end/synapse.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "data/synapse-analytics-end-to-end/locals.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "omittedResources": [
+        "azurerm_consumption_budget_resource_group.main",
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.synapse",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_synapse_firewall_rule.allow_azure",
+        "azurerm_user_assigned_identity.main",
+        "random_string.suffix"
+      ],
+      "page": "map-overview",
+      "resources": [
+        "azurerm_storage_account.main",
+        "azurerm_storage_data_lake_gen2_filesystem.curated",
+        "azurerm_storage_data_lake_gen2_filesystem.raw",
+        "azurerm_storage_data_lake_gen2_filesystem.synapse",
+        "azurerm_synapse_spark_pool.main",
+        "azurerm_synapse_sql_pool.dedicated",
+        "azurerm_synapse_workspace.main"
+      ],
+      "settings": [
+        "azurerm_storage_account.main|resource|account_kind|17",
+        "azurerm_storage_account.main|resource|account_replication_type|16",
+        "azurerm_storage_account.main|resource|account_tier|15",
+        "azurerm_synapse_sql_pool.dedicated|resource|create_mode|151",
+        "azurerm_synapse_sql_pool.dedicated|resource|sku_name|150",
+        "azurerm_synapse_workspace.main|resource/identity[@L114]|type|115",
+        "azurerm_synapse_workspace.main|resource|data_exfiltration_protection_enabled|124",
+        "azurerm_synapse_workspace.main|resource|managed_virtual_network_enabled|119"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_consumption_budget_resource_group.main",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.synapse",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_storage_data_lake_gen2_filesystem.curated",
+        "azurerm_storage_data_lake_gen2_filesystem.raw",
+        "azurerm_storage_data_lake_gen2_filesystem.synapse",
+        "azurerm_synapse_firewall_rule.allow_azure",
+        "azurerm_synapse_spark_pool.main",
+        "azurerm_synapse_sql_pool.dedicated",
+        "random_string.suffix"
+      ],
+      "page": "map-engineering",
+      "resources": [
+        "azurerm_key_vault.main",
+        "azurerm_storage_account.main",
+        "azurerm_synapse_workspace.main",
+        "azurerm_user_assigned_identity.main"
+      ],
+      "settings": [
+        "azurerm_key_vault.main|resource/network_acls[@L72]|bypass|74",
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|67",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|69",
+        "azurerm_key_vault.main|resource|sku_name|66",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|68",
+        "azurerm_storage_account.main|resource|account_kind|17",
+        "azurerm_storage_account.main|resource|account_replication_type|16",
+        "azurerm_storage_account.main|resource|account_tier|15",
+        "azurerm_storage_account.main|resource|is_hns_enabled|18",
+        "azurerm_synapse_workspace.main|resource|data_exfiltration_protection_enabled|124",
+        "azurerm_synapse_workspace.main|resource|managed_virtual_network_enabled|119",
+        "azurerm_synapse_workspace.main|resource|sql_administrator_login|110"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_consumption_budget_resource_group.main",
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.synapse",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_storage_account.main",
+        "azurerm_synapse_firewall_rule.allow_azure",
+        "azurerm_synapse_spark_pool.main",
+        "azurerm_synapse_sql_pool.dedicated",
+        "azurerm_synapse_workspace.main",
+        "azurerm_user_assigned_identity.main",
+        "random_string.suffix"
+      ],
+      "page": "data-entities-01",
+      "resources": [
+        "azurerm_storage_data_lake_gen2_filesystem.curated",
+        "azurerm_storage_data_lake_gen2_filesystem.raw",
+        "azurerm_storage_data_lake_gen2_filesystem.synapse"
+      ],
+      "settings": [
+        "azurerm_storage_data_lake_gen2_filesystem.curated|resource|name|35",
+        "azurerm_storage_data_lake_gen2_filesystem.raw|resource|name|30",
+        "azurerm_storage_data_lake_gen2_filesystem.synapse|resource|name|40"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_consumption_budget_resource_group.main",
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.synapse",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv",
+        "azurerm_synapse_firewall_rule.allow_azure",
+        "azurerm_synapse_spark_pool.main",
+        "azurerm_synapse_sql_pool.dedicated",
+        "azurerm_user_assigned_identity.main",
+        "random_string.suffix"
+      ],
+      "page": "data-01",
+      "resources": [
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_storage_account.main",
+        "azurerm_storage_data_lake_gen2_filesystem.curated",
+        "azurerm_storage_data_lake_gen2_filesystem.raw",
+        "azurerm_storage_data_lake_gen2_filesystem.synapse",
+        "azurerm_synapse_workspace.main"
+      ],
+      "settings": [
+        "azurerm_role_assignment.identity_storage_blob|resource|principal_id|92",
+        "azurerm_role_assignment.identity_storage_blob|resource|role_definition_name|91",
+        "azurerm_role_assignment.identity_storage_blob|resource|scope|90",
+        "azurerm_storage_account.main|resource/network_rules[@L23]|bypass|25",
+        "azurerm_storage_account.main|resource/network_rules[@L23]|default_action|24",
+        "azurerm_storage_account.main|resource|account_kind|17",
+        "azurerm_storage_account.main|resource|account_replication_type|16",
+        "azurerm_storage_account.main|resource|account_tier|15",
+        "azurerm_storage_account.main|resource|allow_nested_items_to_be_public|20",
+        "azurerm_storage_account.main|resource|is_hns_enabled|18",
+        "azurerm_storage_account.main|resource|location|14",
+        "azurerm_storage_account.main|resource|min_tls_version|19",
+        "azurerm_storage_account.main|resource|name|12",
+        "azurerm_storage_account.main|resource|resource_group_name|13",
+        "azurerm_storage_data_lake_gen2_filesystem.curated|resource|name|35",
+        "azurerm_storage_data_lake_gen2_filesystem.curated|resource|storage_account_id|36",
+        "azurerm_storage_data_lake_gen2_filesystem.raw|resource|name|30",
+        "azurerm_storage_data_lake_gen2_filesystem.raw|resource|storage_account_id|31",
+        "azurerm_storage_data_lake_gen2_filesystem.synapse|resource|name|40",
+        "azurerm_storage_data_lake_gen2_filesystem.synapse|resource|storage_account_id|41",
+        "azurerm_synapse_workspace.main|resource|data_exfiltration_protection_enabled|124",
+        "azurerm_synapse_workspace.main|resource|location|108",
+        "azurerm_synapse_workspace.main|resource|managed_virtual_network_enabled|119",
+        "azurerm_synapse_workspace.main|resource|name|106",
+        "azurerm_synapse_workspace.main|resource|public_network_access_enabled|127"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_consumption_budget_resource_group.main",
+        "azurerm_key_vault.main",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_storage_account.main",
+        "azurerm_storage_data_lake_gen2_filesystem.curated",
+        "azurerm_storage_data_lake_gen2_filesystem.raw",
+        "azurerm_storage_data_lake_gen2_filesystem.synapse",
+        "azurerm_synapse_sql_pool.dedicated",
+        "azurerm_user_assigned_identity.main",
+        "random_string.suffix"
+      ],
+      "page": "data-02",
+      "resources": [
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.synapse",
+        "azurerm_synapse_firewall_rule.allow_azure",
+        "azurerm_synapse_spark_pool.main",
+        "azurerm_synapse_workspace.main"
+      ],
+      "settings": [
+        "azurerm_monitor_diagnostic_setting.main|resource/enabled_log[@L24]|category_group|25",
+        "azurerm_monitor_diagnostic_setting.main|resource/metric[@L28]|category|29",
+        "azurerm_monitor_diagnostic_setting.main|resource/metric[@L28]|enabled|30",
+        "azurerm_monitor_diagnostic_setting.main|resource|count|18",
+        "azurerm_monitor_diagnostic_setting.main|resource|log_analytics_workspace_id|22",
+        "azurerm_monitor_diagnostic_setting.main|resource|name|20",
+        "azurerm_monitor_diagnostic_setting.main|resource|target_resource_id|21",
+        "azurerm_monitor_diagnostic_setting.synapse|resource/enabled_log[@L185]|category|186",
+        "azurerm_monitor_diagnostic_setting.synapse|resource/enabled_log[@L189]|category|190",
+        "azurerm_monitor_diagnostic_setting.synapse|resource/enabled_log[@L193]|category|194",
+        "azurerm_monitor_diagnostic_setting.synapse|resource/metric[@L197]|category|198",
+        "azurerm_monitor_diagnostic_setting.synapse|resource/metric[@L197]|enabled|199",
+        "azurerm_monitor_diagnostic_setting.synapse|resource|log_analytics_workspace_id|183",
+        "azurerm_monitor_diagnostic_setting.synapse|resource|name|181",
+        "azurerm_monitor_diagnostic_setting.synapse|resource|target_resource_id|182",
+        "azurerm_synapse_firewall_rule.allow_azure|resource|count|134",
+        "azurerm_synapse_firewall_rule.allow_azure|resource|end_ip_address|138",
+        "azurerm_synapse_firewall_rule.allow_azure|resource|name|135",
+        "azurerm_synapse_firewall_rule.allow_azure|resource|start_ip_address|137",
+        "azurerm_synapse_firewall_rule.allow_azure|resource|synapse_workspace_id|136",
+        "azurerm_synapse_spark_pool.main|resource|name|160",
+        "azurerm_synapse_spark_pool.main|resource|node_size_family|162",
+        "azurerm_synapse_spark_pool.main|resource|node_size|163",
+        "azurerm_synapse_workspace.main|resource/identity[@L114]|identity_ids|116",
+        "azurerm_synapse_workspace.main|resource/identity[@L114]|type|115",
+        "azurerm_synapse_workspace.main|resource|resource_group_name|107",
+        "azurerm_synapse_workspace.main|resource|sql_administrator_login|110",
+        "azurerm_synapse_workspace.main|resource|storage_data_lake_gen2_filesystem_id|109"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_consumption_budget_resource_group.main",
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.synapse",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_storage_account.main",
+        "azurerm_storage_data_lake_gen2_filesystem.curated",
+        "azurerm_storage_data_lake_gen2_filesystem.raw",
+        "azurerm_storage_data_lake_gen2_filesystem.synapse",
+        "azurerm_synapse_firewall_rule.allow_azure",
+        "azurerm_synapse_workspace.main",
+        "azurerm_user_assigned_identity.main",
+        "random_string.suffix"
+      ],
+      "page": "data-03",
+      "resources": [
+        "azurerm_synapse_spark_pool.main",
+        "azurerm_synapse_sql_pool.dedicated"
+      ],
+      "settings": [
+        "azurerm_synapse_spark_pool.main|resource/auto_pause[@L171]|delay_in_minutes|172",
+        "azurerm_synapse_spark_pool.main|resource/auto_scale[@L166]|max_node_count|167",
+        "azurerm_synapse_spark_pool.main|resource/auto_scale[@L166]|min_node_count|168",
+        "azurerm_synapse_spark_pool.main|resource|synapse_workspace_id|161",
+        "azurerm_synapse_sql_pool.dedicated|resource|count|147",
+        "azurerm_synapse_sql_pool.dedicated|resource|create_mode|151",
+        "azurerm_synapse_sql_pool.dedicated|resource|name|148",
+        "azurerm_synapse_sql_pool.dedicated|resource|sku_name|150",
+        "azurerm_synapse_sql_pool.dedicated|resource|synapse_workspace_id|149"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_consumption_budget_resource_group.main",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.synapse",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_storage_account.main",
+        "azurerm_storage_data_lake_gen2_filesystem.curated",
+        "azurerm_storage_data_lake_gen2_filesystem.raw",
+        "azurerm_storage_data_lake_gen2_filesystem.synapse",
+        "azurerm_synapse_firewall_rule.allow_azure",
+        "azurerm_synapse_spark_pool.main",
+        "azurerm_synapse_sql_pool.dedicated",
+        "azurerm_synapse_workspace.main",
+        "random_string.suffix"
+      ],
+      "page": "identity-01",
+      "resources": [
+        "azurerm_key_vault.main",
+        "azurerm_role_assignment.identity_kv",
+        "azurerm_user_assigned_identity.main"
+      ],
+      "settings": [
+        "azurerm_key_vault.main|resource/network_acls[@L72]|bypass|74",
+        "azurerm_key_vault.main|resource/network_acls[@L72]|default_action|73",
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|67",
+        "azurerm_key_vault.main|resource|location|64",
+        "azurerm_key_vault.main|resource|name|62",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|69",
+        "azurerm_key_vault.main|resource|resource_group_name|63",
+        "azurerm_key_vault.main|resource|sku_name|66",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|68",
+        "azurerm_role_assignment.identity_kv|resource|principal_id|98",
+        "azurerm_role_assignment.identity_kv|resource|role_definition_name|97",
+        "azurerm_role_assignment.identity_kv|resource|scope|96",
+        "azurerm_user_assigned_identity.main|resource|location|85",
+        "azurerm_user_assigned_identity.main|resource|name|83",
+        "azurerm_user_assigned_identity.main|resource|resource_group_name|84"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.synapse",
+        "azurerm_role_assignment.identity_kv",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_storage_account.main",
+        "azurerm_storage_data_lake_gen2_filesystem.curated",
+        "azurerm_storage_data_lake_gen2_filesystem.raw",
+        "azurerm_storage_data_lake_gen2_filesystem.synapse",
+        "azurerm_synapse_firewall_rule.allow_azure",
+        "azurerm_synapse_spark_pool.main",
+        "azurerm_synapse_sql_pool.dedicated",
+        "azurerm_synapse_workspace.main",
+        "azurerm_user_assigned_identity.main"
+      ],
+      "page": "supporting-01",
+      "resources": [
+        "azurerm_consumption_budget_resource_group.main",
+        "azurerm_resource_group.main",
+        "random_string.suffix"
+      ],
+      "settings": [
+        "azurerm_consumption_budget_resource_group.main|resource/notification[@L221]|enabled|222",
+        "azurerm_consumption_budget_resource_group.main|resource/notification[@L221]|operator|224",
+        "azurerm_consumption_budget_resource_group.main|resource/notification[@L221]|threshold_type|225",
+        "azurerm_consumption_budget_resource_group.main|resource/notification[@L221]|threshold|223",
+        "azurerm_consumption_budget_resource_group.main|resource/notification[@L229]|enabled|230",
+        "azurerm_consumption_budget_resource_group.main|resource/notification[@L229]|operator|232",
+        "azurerm_consumption_budget_resource_group.main|resource/notification[@L229]|threshold_type|233",
+        "azurerm_consumption_budget_resource_group.main|resource/notification[@L229]|threshold|231",
+        "azurerm_consumption_budget_resource_group.main|resource/time_period[@L217]|start_date|218",
+        "azurerm_consumption_budget_resource_group.main|resource|amount|214",
+        "azurerm_consumption_budget_resource_group.main|resource|count|211",
+        "azurerm_consumption_budget_resource_group.main|resource|name|212",
+        "azurerm_consumption_budget_resource_group.main|resource|resource_group_id|213",
+        "azurerm_consumption_budget_resource_group.main|resource|time_grain|215",
+        "azurerm_resource_group.main|resource|location|3",
+        "azurerm_resource_group.main|resource|name|2",
+        "random_string.suffix|resource|length|4",
+        "random_string.suffix|resource|upper|6"
+      ]
+    }
+  ],
+  "settingsProjected": 95
+}

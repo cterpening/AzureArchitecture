@@ -1,0 +1,1001 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.24073e31a2d6b5b0e691",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/storage.tf:32"
+      ],
+      "from": "node.d24694cfcb8d09905ad8",
+      "id": "edge.0355de7d6db839bf8aaf",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.df600033724c11734ea8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/container-registry.tf:3"
+      ],
+      "from": "node.299a5824ce1aff1f6154",
+      "id": "edge.06556c52b43ac7d7cf29",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a38ada1dcbce2c73f5e9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/monitoring.tf:40"
+      ],
+      "from": "node.f51a8ab931cffd586e88",
+      "id": "edge.0664cab6314e60fa8595",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a6fabefbd246f3be28d0",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/rbac.tf:31"
+      ],
+      "from": "node.53b7cdd7ce25db0c4350",
+      "id": "edge.1e3932ba13a197b49b14",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c888790fa10b508a4707",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/monitoring.tf:25"
+      ],
+      "from": "node.ff4ba97cd1e2666dc610",
+      "id": "edge.1ed63e8a5950ba9a8ce6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0f4a62db297567da0eb3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/monitoring.tf:24"
+      ],
+      "from": "node.ff4ba97cd1e2666dc610",
+      "id": "edge.20ba4cb4c2c4a5e6e5b1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c888790fa10b508a4707",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/monitoring.tf:70"
+      ],
+      "from": "node.4a187882a89eff60e81b",
+      "id": "edge.281e6acc719a2a85cfd3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.299a5824ce1aff1f6154",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/rbac.tf:22"
+      ],
+      "from": "node.068d0b76db6ba52d0173",
+      "id": "edge.2a0e5c6ccd31b3c04c73",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.299a5824ce1aff1f6154",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/rbac.tf:15"
+      ],
+      "from": "node.2ed70c7ab0a92258b39d",
+      "id": "edge.336506b91415876c9809",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.df600033724c11734ea8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/machine-learning.tf:20"
+      ],
+      "from": "node.dd19db0f30a15d10910a",
+      "id": "edge.3f55def37237044332d5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c888790fa10b508a4707",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/rbac.tf:24"
+      ],
+      "from": "node.068d0b76db6ba52d0173",
+      "id": "edge.4074535dcc779114adb3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c888790fa10b508a4707",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/rbac.tf:36"
+      ],
+      "from": "node.c98c437d57b04549b13a",
+      "id": "edge.413c15364aff992e4e1f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.df600033724c11734ea8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/rbac.tf:17"
+      ],
+      "from": "node.2ed70c7ab0a92258b39d",
+      "id": "edge.45715bb1f419ea8abca8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c888790fa10b508a4707",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/monitoring.tf:5"
+      ],
+      "from": "node.0f4a62db297567da0eb3",
+      "id": "edge.4be0267b6900703f6c09",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a38ada1dcbce2c73f5e9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/rbac.tf:38"
+      ],
+      "from": "node.c98c437d57b04549b13a",
+      "id": "edge.5065a35e4a20c34c6e75",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.dd19db0f30a15d10910a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/storage.tf:4"
+      ],
+      "from": "node.df600033724c11734ea8",
+      "id": "edge.53f74d679dd938bf445c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a38ada1dcbce2c73f5e9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/storage.tf:26"
+      ],
+      "from": "node.dcc0d648ec53218faedd",
+      "id": "edge.558b864c50e281c4091c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.df600033724c11734ea8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/container-registry.tf:4"
+      ],
+      "from": "node.299a5824ce1aff1f6154",
+      "id": "edge.5ed600a4ac6ca0aeeb24",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a38ada1dcbce2c73f5e9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/storage.tf:20"
+      ],
+      "from": "node.4081183b7357852d48fe",
+      "id": "edge.608a6031d636561fbf4d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.df600033724c11734ea8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/machine-learning.tf:5"
+      ],
+      "from": "node.c888790fa10b508a4707",
+      "id": "edge.6206720b94dafaa591ec",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4a85496cc1a99f8406e3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/rbac.tf:45"
+      ],
+      "from": "node.84aba43ec50147851e1c",
+      "id": "edge.68267ef6f7b76f69832f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.dd19db0f30a15d10910a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/machine-learning.tf:7"
+      ],
+      "from": "node.c888790fa10b508a4707",
+      "id": "edge.696252f7ac234b3bb474",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.df600033724c11734ea8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/monitoring.tf:16"
+      ],
+      "from": "node.4a85496cc1a99f8406e3",
+      "id": "edge.6dda6c79f9966a8943a6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0f4a62db297567da0eb3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/machine-learning.tf:3"
+      ],
+      "from": "node.c888790fa10b508a4707",
+      "id": "edge.71dad1aaa0cf2d71c164",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a38ada1dcbce2c73f5e9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/machine-learning.tf:40"
+      ],
+      "from": "node.f1458c3560688aa9ece0",
+      "id": "edge.758d37474bde726cade6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a38ada1dcbce2c73f5e9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/key-vault.tf:6"
+      ],
+      "from": "node.a6fabefbd246f3be28d0",
+      "id": "edge.866b9b96ee99d0dbe6c7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a38ada1dcbce2c73f5e9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/machine-learning.tf:41"
+      ],
+      "from": "node.f1458c3560688aa9ece0",
+      "id": "edge.89e8769624f3dfe61976",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c888790fa10b508a4707",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/key-vault.tf:5"
+      ],
+      "from": "node.a6fabefbd246f3be28d0",
+      "id": "edge.91aa9389788804120dcc",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a38ada1dcbce2c73f5e9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/monitoring.tf:54"
+      ],
+      "from": "node.ca65841af0c67108a368",
+      "id": "edge.9b89394bf99abf91a75c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.df600033724c11734ea8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/monitoring.tf:71"
+      ],
+      "from": "node.4a187882a89eff60e81b",
+      "id": "edge.9e12311de3e6e9eeeaee",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0f4a62db297567da0eb3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/monitoring.tf:14"
+      ],
+      "from": "node.4a85496cc1a99f8406e3",
+      "id": "edge.a0f178e3e1ac77022dea",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a38ada1dcbce2c73f5e9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/machine-learning.tf:19"
+      ],
+      "from": "node.dd19db0f30a15d10910a",
+      "id": "edge.a6811787de55732d495e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a38ada1dcbce2c73f5e9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/storage.tf:3"
+      ],
+      "from": "node.df600033724c11734ea8",
+      "id": "edge.b6607c1875e7bc89e777",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a38ada1dcbce2c73f5e9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/rbac.tf:29"
+      ],
+      "from": "node.53b7cdd7ce25db0c4350",
+      "id": "edge.bc2ff789f9cd4a816101",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a6fabefbd246f3be28d0",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/monitoring.tf:15"
+      ],
+      "from": "node.4a85496cc1a99f8406e3",
+      "id": "edge.c0b1ee013b7933bb3c4d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a38ada1dcbce2c73f5e9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/machine-learning.tf:8"
+      ],
+      "from": "node.c888790fa10b508a4707",
+      "id": "edge.d6330f5bd549aa8ec2b2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.299a5824ce1aff1f6154",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/monitoring.tf:4"
+      ],
+      "from": "node.0f4a62db297567da0eb3",
+      "id": "edge.d722d306ef58772e1e58",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a38ada1dcbce2c73f5e9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/rbac.tf:43"
+      ],
+      "from": "node.84aba43ec50147851e1c",
+      "id": "edge.db6c26698c631c91afa9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.299a5824ce1aff1f6154",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/monitoring.tf:41"
+      ],
+      "from": "node.f51a8ab931cffd586e88",
+      "id": "edge.e8e27d8059f4161706f5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0f4a62db297567da0eb3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/machine-learning.tf:4"
+      ],
+      "from": "node.c888790fa10b508a4707",
+      "id": "edge.f712f859a0e179442788",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a38ada1dcbce2c73f5e9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/monitoring.tf:55"
+      ],
+      "from": "node.ca65841af0c67108a368",
+      "id": "edge.f7ae7518c0cbe4907139",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0f4a62db297567da0eb3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/machine-learning.tf:6"
+      ],
+      "from": "node.c888790fa10b508a4707",
+      "id": "edge.ff2b368b024e8c03d1d0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a6fabefbd246f3be28d0",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+    "Source references do not prove runtime traffic or effective permissions.",
+    "Configuration sheets are target-owned presentation; portable adapter coverage is unchanged."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/monitoring.tf:11"
+      ],
+      "groupId": null,
+      "id": "node.4a85496cc1a99f8406e3",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_application_insights.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "application insights"
+      },
+      "riskRefs": [],
+      "type": "azurerm_application_insights"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/container-registry.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.299a5824ce1aff1f6154",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_container_registry.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "container registry"
+      },
+      "riskRefs": [],
+      "type": "azurerm_container_registry"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/key-vault.tf:3"
+      ],
+      "groupId": null,
+      "id": "node.a6fabefbd246f3be28d0",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_key_vault.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/monitoring.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.0f4a62db297567da0eb3",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_log_analytics_workspace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "log analytics workspace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_log_analytics_workspace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/machine-learning.tf:17"
+      ],
+      "groupId": null,
+      "id": "node.dd19db0f30a15d10910a",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_machine_learning_compute_cluster.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "machine learning compute cluster"
+      },
+      "riskRefs": [],
+      "type": "azurerm_machine_learning_compute_cluster"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/machine-learning.tf:37"
+      ],
+      "groupId": null,
+      "id": "node.f1458c3560688aa9ece0",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_machine_learning_compute_instance.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "machine learning compute instance"
+      },
+      "riskRefs": [],
+      "type": "azurerm_machine_learning_compute_instance"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/machine-learning.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.c888790fa10b508a4707",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_machine_learning_workspace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "machine learning workspace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_machine_learning_workspace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/monitoring.tf:21"
+      ],
+      "groupId": null,
+      "id": "node.ff4ba97cd1e2666dc610",
+      "label": "aml workspace",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.aml_workspace",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/monitoring.tf:67"
+      ],
+      "groupId": null,
+      "id": "node.4a187882a89eff60e81b",
+      "label": "container registry",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.container_registry",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/monitoring.tf:37"
+      ],
+      "groupId": null,
+      "id": "node.f51a8ab931cffd586e88",
+      "label": "key vault",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.key_vault",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/monitoring.tf:51"
+      ],
+      "groupId": null,
+      "id": "node.ca65841af0c67108a368",
+      "label": "storage blob",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.storage_blob",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/resource-group.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.a38ada1dcbce2c73f5e9",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/rbac.tf:21"
+      ],
+      "groupId": null,
+      "id": "node.068d0b76db6ba52d0173",
+      "label": "aml workspace acr",
+      "metadata": {
+        "address": "azurerm_role_assignment.aml_workspace_acr",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/rbac.tf:28"
+      ],
+      "groupId": null,
+      "id": "node.53b7cdd7ce25db0c4350",
+      "label": "aml workspace key vault",
+      "metadata": {
+        "address": "azurerm_role_assignment.aml_workspace_key_vault",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/rbac.tf:14"
+      ],
+      "groupId": null,
+      "id": "node.2ed70c7ab0a92258b39d",
+      "label": "aml workspace storage",
+      "metadata": {
+        "address": "azurerm_role_assignment.aml_workspace_storage",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/rbac.tf:42"
+      ],
+      "groupId": null,
+      "id": "node.84aba43ec50147851e1c",
+      "label": "compute cluster acr",
+      "metadata": {
+        "address": "azurerm_role_assignment.compute_cluster_acr",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/rbac.tf:35"
+      ],
+      "groupId": null,
+      "id": "node.c98c437d57b04549b13a",
+      "label": "compute cluster storage",
+      "metadata": {
+        "address": "azurerm_role_assignment.compute_cluster_storage",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/storage.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.df600033724c11734ea8",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_storage_account.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/storage.tf:30"
+      ],
+      "groupId": null,
+      "id": "node.d24694cfcb8d09905ad8",
+      "label": "models",
+      "metadata": {
+        "address": "azurerm_storage_container.models",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/storage.tf:24"
+      ],
+      "groupId": null,
+      "id": "node.dcc0d648ec53218faedd",
+      "label": "processed data",
+      "metadata": {
+        "address": "azurerm_storage_container.processed_data",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/storage.tf:18"
+      ],
+      "groupId": null,
+      "id": "node.4081183b7357852d48fe",
+      "label": "raw data",
+      "metadata": {
+        "address": "azurerm_storage_container.raw_data",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/mlops-v2/locals.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.35871f82f87c10a2b3ce",
+      "label": "suffix",
+      "metadata": {
+        "address": "random_string.suffix",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random string"
+      },
+      "riskRefs": [],
+      "type": "random_string"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-25T20:00:00Z",
+    "generator": "team-source-documentation/1.0.0",
+    "inputRefs": [
+      "ai-ml/mlops-v2/container-registry.tf:1",
+      "ai-ml/mlops-v2/container-registry.tf:3",
+      "ai-ml/mlops-v2/container-registry.tf:4",
+      "ai-ml/mlops-v2/key-vault.tf:3",
+      "ai-ml/mlops-v2/key-vault.tf:5",
+      "ai-ml/mlops-v2/key-vault.tf:6",
+      "ai-ml/mlops-v2/locals.tf:1",
+      "ai-ml/mlops-v2/machine-learning.tf:1",
+      "ai-ml/mlops-v2/machine-learning.tf:17",
+      "ai-ml/mlops-v2/machine-learning.tf:19",
+      "ai-ml/mlops-v2/machine-learning.tf:20",
+      "ai-ml/mlops-v2/machine-learning.tf:3",
+      "ai-ml/mlops-v2/machine-learning.tf:37",
+      "ai-ml/mlops-v2/machine-learning.tf:4",
+      "ai-ml/mlops-v2/machine-learning.tf:40",
+      "ai-ml/mlops-v2/machine-learning.tf:41",
+      "ai-ml/mlops-v2/machine-learning.tf:5",
+      "ai-ml/mlops-v2/machine-learning.tf:6",
+      "ai-ml/mlops-v2/machine-learning.tf:7",
+      "ai-ml/mlops-v2/machine-learning.tf:8",
+      "ai-ml/mlops-v2/monitoring.tf:1",
+      "ai-ml/mlops-v2/monitoring.tf:11",
+      "ai-ml/mlops-v2/monitoring.tf:14",
+      "ai-ml/mlops-v2/monitoring.tf:15",
+      "ai-ml/mlops-v2/monitoring.tf:16",
+      "ai-ml/mlops-v2/monitoring.tf:21",
+      "ai-ml/mlops-v2/monitoring.tf:24",
+      "ai-ml/mlops-v2/monitoring.tf:25",
+      "ai-ml/mlops-v2/monitoring.tf:37",
+      "ai-ml/mlops-v2/monitoring.tf:4",
+      "ai-ml/mlops-v2/monitoring.tf:40",
+      "ai-ml/mlops-v2/monitoring.tf:41",
+      "ai-ml/mlops-v2/monitoring.tf:5",
+      "ai-ml/mlops-v2/monitoring.tf:51",
+      "ai-ml/mlops-v2/monitoring.tf:54",
+      "ai-ml/mlops-v2/monitoring.tf:55",
+      "ai-ml/mlops-v2/monitoring.tf:67",
+      "ai-ml/mlops-v2/monitoring.tf:70",
+      "ai-ml/mlops-v2/monitoring.tf:71",
+      "ai-ml/mlops-v2/rbac.tf:14",
+      "ai-ml/mlops-v2/rbac.tf:15",
+      "ai-ml/mlops-v2/rbac.tf:17",
+      "ai-ml/mlops-v2/rbac.tf:21",
+      "ai-ml/mlops-v2/rbac.tf:22",
+      "ai-ml/mlops-v2/rbac.tf:24",
+      "ai-ml/mlops-v2/rbac.tf:28",
+      "ai-ml/mlops-v2/rbac.tf:29",
+      "ai-ml/mlops-v2/rbac.tf:31",
+      "ai-ml/mlops-v2/rbac.tf:35",
+      "ai-ml/mlops-v2/rbac.tf:36",
+      "ai-ml/mlops-v2/rbac.tf:38",
+      "ai-ml/mlops-v2/rbac.tf:42",
+      "ai-ml/mlops-v2/rbac.tf:43",
+      "ai-ml/mlops-v2/rbac.tf:45",
+      "ai-ml/mlops-v2/resource-group.tf:1",
+      "ai-ml/mlops-v2/storage.tf:1",
+      "ai-ml/mlops-v2/storage.tf:18",
+      "ai-ml/mlops-v2/storage.tf:20",
+      "ai-ml/mlops-v2/storage.tf:24",
+      "ai-ml/mlops-v2/storage.tf:26",
+      "ai-ml/mlops-v2/storage.tf:3",
+      "ai-ml/mlops-v2/storage.tf:30",
+      "ai-ml/mlops-v2/storage.tf:32",
+      "ai-ml/mlops-v2/storage.tf:4"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "ai-ml/mlops-v2"
+  },
+  "title": "MLOps workspace and compute"
+}

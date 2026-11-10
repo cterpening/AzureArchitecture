@@ -1,0 +1,1014 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 94,
+        "line": 79,
+        "path": "compute/azure-virtual-desktop/infrastructure.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 73,
+        "line": 66,
+        "path": "compute/azure-virtual-desktop/infrastructure.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 15,
+        "line": 6,
+        "path": "compute/azure-virtual-desktop/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.host_pool",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 126,
+        "line": 106,
+        "path": "compute/azure-virtual-desktop/avd.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.main",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 32,
+        "line": 17,
+        "path": "compute/azure-virtual-desktop/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.workspace",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 144,
+        "line": 128,
+        "path": "compute/azure-virtual-desktop/avd.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_interface.session_hosts",
+      "resourceType": "azurerm_network_interface",
+      "source": {
+        "endLine": 69,
+        "line": 57,
+        "path": "compute/azure-virtual-desktop/avd.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.session_hosts",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 55,
+        "line": 26,
+        "path": "compute/azure-virtual-desktop/infrastructure.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "compute/azure-virtual-desktop/infrastructure.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_kv",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 147,
+        "line": 143,
+        "path": "compute/azure-virtual-desktop/infrastructure.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_storage",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 141,
+        "line": 137,
+        "path": "compute/azure-virtual-desktop/infrastructure.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_account.main",
+      "resourceType": "azurerm_storage_account",
+      "source": {
+        "endLine": 118,
+        "line": 100,
+        "path": "compute/azure-virtual-desktop/infrastructure.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_share.profiles",
+      "resourceType": "azurerm_storage_share",
+      "source": {
+        "endLine": 124,
+        "line": 120,
+        "path": "compute/azure-virtual-desktop/infrastructure.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.session_hosts",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 24,
+        "line": 19,
+        "path": "compute/azure-virtual-desktop/infrastructure.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.session_hosts",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 60,
+        "line": 57,
+        "path": "compute/azure-virtual-desktop/infrastructure.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 135,
+        "line": 130,
+        "path": "compute/azure-virtual-desktop/infrastructure.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_desktop_application_group.main",
+      "resourceType": "azurerm_virtual_desktop_application_group",
+      "source": {
+        "endLine": 33,
+        "line": 24,
+        "path": "compute/azure-virtual-desktop/avd.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_desktop_host_pool.main",
+      "resourceType": "azurerm_virtual_desktop_host_pool",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "compute/azure-virtual-desktop/avd.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_desktop_host_pool_registration_info.main",
+      "resourceType": "azurerm_virtual_desktop_host_pool_registration_info",
+      "source": {
+        "endLine": 18,
+        "line": 15,
+        "path": "compute/azure-virtual-desktop/avd.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_desktop_workspace.main",
+      "resourceType": "azurerm_virtual_desktop_workspace",
+      "source": {
+        "endLine": 46,
+        "line": 39,
+        "path": "compute/azure-virtual-desktop/avd.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_desktop_workspace_application_group_association.main",
+      "resourceType": "azurerm_virtual_desktop_workspace_application_group_association",
+      "source": {
+        "endLine": 51,
+        "line": 48,
+        "path": "compute/azure-virtual-desktop/avd.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network.main",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 17,
+        "line": 11,
+        "path": "compute/azure-virtual-desktop/infrastructure.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_windows_virtual_machine.session_hosts",
+      "resourceType": "azurerm_windows_virtual_machine",
+      "source": {
+        "endLine": 100,
+        "line": 71,
+        "path": "compute/azure-virtual-desktop/avd.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 7,
+        "line": 3,
+        "path": "compute/azure-virtual-desktop/locals.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "fieldsUnprojected": [
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 88,
+        "line": 88,
+        "path": "compute/azure-virtual-desktop/infrastructure.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 83,
+        "line": 83,
+        "path": "compute/azure-virtual-desktop/infrastructure.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_network_interface.session_hosts",
+      "source": {
+        "endLine": 62,
+        "line": 62,
+        "path": "compute/azure-virtual-desktop/avd.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_network_security_group.session_hosts",
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "compute/azure-virtual-desktop/infrastructure.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "compute/azure-virtual-desktop/infrastructure.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 108,
+        "line": 108,
+        "path": "compute/azure-virtual-desktop/infrastructure.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/azure_files_authentication[@L110]",
+      "field": "directory_type",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 111,
+        "line": 111,
+        "path": "compute/azure-virtual-desktop/infrastructure.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 134,
+        "line": 134,
+        "path": "compute/azure-virtual-desktop/infrastructure.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "description",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_desktop_application_group.main",
+      "source": {
+        "endLine": 31,
+        "line": 31,
+        "path": "compute/azure-virtual-desktop/avd.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_desktop_application_group.main",
+      "source": {
+        "endLine": 32,
+        "line": 32,
+        "path": "compute/azure-virtual-desktop/avd.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_desktop_host_pool.main",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "compute/azure-virtual-desktop/avd.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "description",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_desktop_workspace.main",
+      "source": {
+        "endLine": 44,
+        "line": 44,
+        "path": "compute/azure-virtual-desktop/avd.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_desktop_workspace.main",
+      "source": {
+        "endLine": 45,
+        "line": 45,
+        "path": "compute/azure-virtual-desktop/avd.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "compute/azure-virtual-desktop/infrastructure.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "admin_password",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_windows_virtual_machine.session_hosts",
+      "source": {
+        "endLine": 78,
+        "line": 78,
+        "path": "compute/azure-virtual-desktop/avd.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "admin_username",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_windows_virtual_machine.session_hosts",
+      "source": {
+        "endLine": 77,
+        "line": 77,
+        "path": "compute/azure-virtual-desktop/avd.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_windows_virtual_machine.session_hosts",
+      "source": {
+        "endLine": 79,
+        "line": 79,
+        "path": "compute/azure-virtual-desktop/avd.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "compute/azure-virtual-desktop/locals.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.host_pool",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.workspace",
+        "azurerm_network_security_group.session_hosts",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv",
+        "azurerm_role_assignment.identity_storage",
+        "azurerm_subnet_network_security_group_association.session_hosts",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_desktop_workspace_application_group_association.main",
+        "random_string.suffix"
+      ],
+      "page": "map-overview",
+      "resources": [
+        "azurerm_network_interface.session_hosts",
+        "azurerm_storage_account.main",
+        "azurerm_storage_share.profiles",
+        "azurerm_subnet.session_hosts",
+        "azurerm_virtual_desktop_application_group.main",
+        "azurerm_virtual_desktop_host_pool.main",
+        "azurerm_virtual_desktop_host_pool_registration_info.main",
+        "azurerm_virtual_desktop_workspace.main",
+        "azurerm_virtual_network.main",
+        "azurerm_windows_virtual_machine.session_hosts"
+      ],
+      "settings": [
+        "azurerm_storage_account.main|resource|account_replication_type|105",
+        "azurerm_storage_account.main|resource|account_tier|104",
+        "azurerm_storage_account.main|resource|allow_nested_items_to_be_public|107",
+        "azurerm_subnet.session_hosts|resource|address_prefixes|23",
+        "azurerm_virtual_desktop_application_group.main|resource|friendly_name|30",
+        "azurerm_virtual_desktop_application_group.main|resource|type|28",
+        "azurerm_virtual_desktop_host_pool.main|resource|load_balancer_type|10",
+        "azurerm_virtual_desktop_host_pool.main|resource|maximum_sessions_allowed|11",
+        "azurerm_virtual_desktop_host_pool.main|resource|type|9",
+        "azurerm_virtual_desktop_workspace.main|resource|friendly_name|43",
+        "azurerm_virtual_network.main|resource|address_space|15",
+        "azurerm_windows_virtual_machine.session_hosts|resource/source_image_reference[@L94]|sku|97",
+        "azurerm_windows_virtual_machine.session_hosts|resource/source_image_reference[@L94]|version|98",
+        "azurerm_windows_virtual_machine.session_hosts|resource|count|72"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_monitor_diagnostic_setting.host_pool",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.workspace",
+        "azurerm_network_interface.session_hosts",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv",
+        "azurerm_role_assignment.identity_storage",
+        "azurerm_subnet_network_security_group_association.session_hosts",
+        "azurerm_virtual_desktop_application_group.main",
+        "azurerm_virtual_desktop_host_pool.main",
+        "azurerm_virtual_desktop_host_pool_registration_info.main",
+        "azurerm_virtual_desktop_workspace.main",
+        "azurerm_virtual_desktop_workspace_application_group_association.main",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "map-engineering",
+      "resources": [
+        "azurerm_key_vault.main",
+        "azurerm_network_security_group.session_hosts",
+        "azurerm_storage_account.main",
+        "azurerm_storage_share.profiles",
+        "azurerm_subnet.session_hosts",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_windows_virtual_machine.session_hosts"
+      ],
+      "settings": [
+        "azurerm_key_vault.main|resource/network_acls[@L90]|bypass|92",
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|85",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|87",
+        "azurerm_key_vault.main|resource|sku_name|84",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|86",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|access|36",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|destination_address_prefix|41",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|destination_port_range|39",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|direction|35",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|priority|34",
+        "azurerm_storage_account.main|resource|account_replication_type|105",
+        "azurerm_storage_account.main|resource|account_tier|104",
+        "azurerm_storage_account.main|resource|allow_nested_items_to_be_public|107",
+        "azurerm_subnet.session_hosts|resource|address_prefixes|23",
+        "azurerm_windows_virtual_machine.session_hosts|resource/identity[@L81]|type|82",
+        "azurerm_windows_virtual_machine.session_hosts|resource/source_image_reference[@L94]|sku|97",
+        "azurerm_windows_virtual_machine.session_hosts|resource/source_image_reference[@L94]|version|98",
+        "azurerm_windows_virtual_machine.session_hosts|resource|count|72",
+        "azurerm_windows_virtual_machine.session_hosts|resource|size|76"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.host_pool",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.workspace",
+        "azurerm_network_interface.session_hosts",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv",
+        "azurerm_role_assignment.identity_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_share.profiles",
+        "azurerm_subnet.session_hosts",
+        "azurerm_subnet_network_security_group_association.session_hosts",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_desktop_application_group.main",
+        "azurerm_virtual_desktop_host_pool.main",
+        "azurerm_virtual_desktop_host_pool_registration_info.main",
+        "azurerm_virtual_desktop_workspace.main",
+        "azurerm_virtual_desktop_workspace_application_group_association.main",
+        "azurerm_virtual_network.main",
+        "azurerm_windows_virtual_machine.session_hosts",
+        "random_string.suffix"
+      ],
+      "page": "rules-01",
+      "resources": [
+        "azurerm_network_security_group.session_hosts"
+      ],
+      "settings": [
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|access|36",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|destination_address_prefix|41",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|destination_port_range|39",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|direction|35",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|name|33",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|priority|34",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|protocol|37",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|source_address_prefix|40",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|source_port_range|38",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[deny-direct-rdp]|access|48",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[deny-direct-rdp]|destination_address_prefix|53",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[deny-direct-rdp]|destination_port_range|51",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[deny-direct-rdp]|direction|47",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[deny-direct-rdp]|name|45",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[deny-direct-rdp]|priority|46",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[deny-direct-rdp]|protocol|49",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[deny-direct-rdp]|source_address_prefix|52",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[deny-direct-rdp]|source_port_range|50"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.host_pool",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.workspace",
+        "azurerm_network_interface.session_hosts",
+        "azurerm_network_security_group.session_hosts",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv",
+        "azurerm_role_assignment.identity_storage",
+        "azurerm_storage_account.main",
+        "azurerm_subnet.session_hosts",
+        "azurerm_subnet_network_security_group_association.session_hosts",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_desktop_application_group.main",
+        "azurerm_virtual_desktop_host_pool.main",
+        "azurerm_virtual_desktop_host_pool_registration_info.main",
+        "azurerm_virtual_desktop_workspace.main",
+        "azurerm_virtual_desktop_workspace_application_group_association.main",
+        "azurerm_virtual_network.main",
+        "azurerm_windows_virtual_machine.session_hosts",
+        "random_string.suffix"
+      ],
+      "page": "data-entities-01",
+      "resources": [
+        "azurerm_storage_share.profiles"
+      ],
+      "settings": [
+        "azurerm_storage_share.profiles|resource|name|121",
+        "azurerm_storage_share.profiles|resource|quota|123"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.host_pool",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.workspace",
+        "azurerm_network_interface.session_hosts",
+        "azurerm_network_security_group.session_hosts",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv",
+        "azurerm_role_assignment.identity_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_share.profiles",
+        "azurerm_subnet.session_hosts",
+        "azurerm_subnet_network_security_group_association.session_hosts",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_desktop_application_group.main",
+        "azurerm_virtual_desktop_host_pool_registration_info.main",
+        "azurerm_virtual_desktop_workspace.main",
+        "azurerm_virtual_desktop_workspace_application_group_association.main",
+        "azurerm_virtual_network.main",
+        "azurerm_windows_virtual_machine.session_hosts",
+        "random_string.suffix"
+      ],
+      "page": "desktop-pools-01",
+      "resources": [
+        "azurerm_virtual_desktop_host_pool.main"
+      ],
+      "settings": [
+        "azurerm_virtual_desktop_host_pool.main|resource|load_balancer_type|10",
+        "azurerm_virtual_desktop_host_pool.main|resource|maximum_sessions_allowed|11",
+        "azurerm_virtual_desktop_host_pool.main|resource|name|6",
+        "azurerm_virtual_desktop_host_pool.main|resource|type|9"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.host_pool",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.workspace",
+        "azurerm_network_interface.session_hosts",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv",
+        "azurerm_role_assignment.identity_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_share.profiles",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_desktop_application_group.main",
+        "azurerm_virtual_desktop_host_pool.main",
+        "azurerm_virtual_desktop_host_pool_registration_info.main",
+        "azurerm_virtual_desktop_workspace.main",
+        "azurerm_virtual_desktop_workspace_application_group_association.main",
+        "azurerm_windows_virtual_machine.session_hosts",
+        "random_string.suffix"
+      ],
+      "page": "network-01",
+      "resources": [
+        "azurerm_network_security_group.session_hosts",
+        "azurerm_subnet.session_hosts",
+        "azurerm_subnet_network_security_group_association.session_hosts",
+        "azurerm_virtual_network.main"
+      ],
+      "settings": [
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|access|36",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|destination_address_prefix|41",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|destination_port_range|39",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|direction|35",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|name|33",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|priority|34",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|protocol|37",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|source_address_prefix|40",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[allow-rdp-from-avd]|source_port_range|38",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[deny-direct-rdp]|access|48",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[deny-direct-rdp]|destination_address_prefix|53",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[deny-direct-rdp]|destination_port_range|51",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[deny-direct-rdp]|direction|47",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[deny-direct-rdp]|name|45",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[deny-direct-rdp]|priority|46",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[deny-direct-rdp]|protocol|49",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[deny-direct-rdp]|source_address_prefix|52",
+        "azurerm_network_security_group.session_hosts|resource/security_rule[deny-direct-rdp]|source_port_range|50",
+        "azurerm_network_security_group.session_hosts|resource|location|29",
+        "azurerm_network_security_group.session_hosts|resource|name|27",
+        "azurerm_network_security_group.session_hosts|resource|resource_group_name|28",
+        "azurerm_subnet.session_hosts|resource|address_prefixes|23",
+        "azurerm_subnet.session_hosts|resource|name|20",
+        "azurerm_subnet.session_hosts|resource|resource_group_name|21",
+        "azurerm_subnet.session_hosts|resource|virtual_network_name|22",
+        "azurerm_subnet_network_security_group_association.session_hosts|resource|network_security_group_id|59",
+        "azurerm_subnet_network_security_group_association.session_hosts|resource|subnet_id|58",
+        "azurerm_virtual_network.main|resource|address_space|15",
+        "azurerm_virtual_network.main|resource|location|14",
+        "azurerm_virtual_network.main|resource|name|12",
+        "azurerm_virtual_network.main|resource|resource_group_name|13"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.workspace",
+        "azurerm_network_interface.session_hosts",
+        "azurerm_network_security_group.session_hosts",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv",
+        "azurerm_role_assignment.identity_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_share.profiles",
+        "azurerm_subnet.session_hosts",
+        "azurerm_subnet_network_security_group_association.session_hosts",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_desktop_workspace.main",
+        "azurerm_virtual_desktop_workspace_application_group_association.main",
+        "azurerm_virtual_network.main",
+        "azurerm_windows_virtual_machine.session_hosts",
+        "random_string.suffix"
+      ],
+      "page": "compute-01",
+      "resources": [
+        "azurerm_monitor_diagnostic_setting.host_pool",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_virtual_desktop_application_group.main",
+        "azurerm_virtual_desktop_host_pool.main",
+        "azurerm_virtual_desktop_host_pool_registration_info.main"
+      ],
+      "settings": [
+        "azurerm_monitor_diagnostic_setting.host_pool|resource/enabled_log[@L111]|category|112",
+        "azurerm_monitor_diagnostic_setting.host_pool|resource/enabled_log[@L115]|category|116",
+        "azurerm_monitor_diagnostic_setting.host_pool|resource/enabled_log[@L119]|category|120",
+        "azurerm_monitor_diagnostic_setting.host_pool|resource/enabled_log[@L123]|category|124",
+        "azurerm_monitor_diagnostic_setting.host_pool|resource|log_analytics_workspace_id|109",
+        "azurerm_monitor_diagnostic_setting.host_pool|resource|name|107",
+        "azurerm_monitor_diagnostic_setting.host_pool|resource|target_resource_id|108",
+        "azurerm_monitor_diagnostic_setting.main|resource/enabled_log[@L24]|category_group|25",
+        "azurerm_monitor_diagnostic_setting.main|resource/metric[@L28]|category|29",
+        "azurerm_monitor_diagnostic_setting.main|resource/metric[@L28]|enabled|30",
+        "azurerm_monitor_diagnostic_setting.main|resource|count|18",
+        "azurerm_monitor_diagnostic_setting.main|resource|log_analytics_workspace_id|22",
+        "azurerm_monitor_diagnostic_setting.main|resource|name|20",
+        "azurerm_monitor_diagnostic_setting.main|resource|target_resource_id|21",
+        "azurerm_virtual_desktop_application_group.main|resource|friendly_name|30",
+        "azurerm_virtual_desktop_application_group.main|resource|host_pool_id|29",
+        "azurerm_virtual_desktop_application_group.main|resource|location|27",
+        "azurerm_virtual_desktop_application_group.main|resource|name|25",
+        "azurerm_virtual_desktop_application_group.main|resource|resource_group_name|26",
+        "azurerm_virtual_desktop_application_group.main|resource|type|28",
+        "azurerm_virtual_desktop_host_pool.main|resource|load_balancer_type|10",
+        "azurerm_virtual_desktop_host_pool.main|resource|location|8",
+        "azurerm_virtual_desktop_host_pool.main|resource|maximum_sessions_allowed|11",
+        "azurerm_virtual_desktop_host_pool.main|resource|name|6",
+        "azurerm_virtual_desktop_host_pool.main|resource|resource_group_name|7",
+        "azurerm_virtual_desktop_host_pool.main|resource|type|9",
+        "azurerm_virtual_desktop_host_pool_registration_info.main|resource|expiration_date|17",
+        "azurerm_virtual_desktop_host_pool_registration_info.main|resource|hostpool_id|16"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.host_pool",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_network_interface.session_hosts",
+        "azurerm_network_security_group.session_hosts",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv",
+        "azurerm_role_assignment.identity_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_share.profiles",
+        "azurerm_subnet.session_hosts",
+        "azurerm_subnet_network_security_group_association.session_hosts",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_desktop_application_group.main",
+        "azurerm_virtual_desktop_host_pool.main",
+        "azurerm_virtual_desktop_host_pool_registration_info.main",
+        "azurerm_virtual_desktop_workspace_application_group_association.main",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "compute-02",
+      "resources": [
+        "azurerm_monitor_diagnostic_setting.workspace",
+        "azurerm_virtual_desktop_workspace.main",
+        "azurerm_windows_virtual_machine.session_hosts"
+      ],
+      "settings": [
+        "azurerm_monitor_diagnostic_setting.workspace|resource/enabled_log[@L133]|category|134",
+        "azurerm_monitor_diagnostic_setting.workspace|resource/enabled_log[@L137]|category|138",
+        "azurerm_monitor_diagnostic_setting.workspace|resource/enabled_log[@L141]|category|142",
+        "azurerm_monitor_diagnostic_setting.workspace|resource|log_analytics_workspace_id|131",
+        "azurerm_monitor_diagnostic_setting.workspace|resource|name|129",
+        "azurerm_monitor_diagnostic_setting.workspace|resource|target_resource_id|130",
+        "azurerm_virtual_desktop_workspace.main|resource|friendly_name|43",
+        "azurerm_virtual_desktop_workspace.main|resource|location|42",
+        "azurerm_virtual_desktop_workspace.main|resource|name|40",
+        "azurerm_virtual_desktop_workspace.main|resource|resource_group_name|41",
+        "azurerm_windows_virtual_machine.session_hosts|resource/identity[@L81]|identity_ids|83",
+        "azurerm_windows_virtual_machine.session_hosts|resource/identity[@L81]|type|82",
+        "azurerm_windows_virtual_machine.session_hosts|resource/os_disk[@L88]|caching|90",
+        "azurerm_windows_virtual_machine.session_hosts|resource/os_disk[@L88]|name|89",
+        "azurerm_windows_virtual_machine.session_hosts|resource/os_disk[@L88]|storage_account_type|91",
+        "azurerm_windows_virtual_machine.session_hosts|resource/source_image_reference[@L94]|offer|96",
+        "azurerm_windows_virtual_machine.session_hosts|resource/source_image_reference[@L94]|publisher|95",
+        "azurerm_windows_virtual_machine.session_hosts|resource/source_image_reference[@L94]|sku|97",
+        "azurerm_windows_virtual_machine.session_hosts|resource/source_image_reference[@L94]|version|98",
+        "azurerm_windows_virtual_machine.session_hosts|resource|count|72",
+        "azurerm_windows_virtual_machine.session_hosts|resource|location|75",
+        "azurerm_windows_virtual_machine.session_hosts|resource|name|73",
+        "azurerm_windows_virtual_machine.session_hosts|resource|network_interface_ids|86",
+        "azurerm_windows_virtual_machine.session_hosts|resource|resource_group_name|74",
+        "azurerm_windows_virtual_machine.session_hosts|resource|size|76"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.host_pool",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.workspace",
+        "azurerm_network_interface.session_hosts",
+        "azurerm_network_security_group.session_hosts",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv",
+        "azurerm_subnet.session_hosts",
+        "azurerm_subnet_network_security_group_association.session_hosts",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_desktop_application_group.main",
+        "azurerm_virtual_desktop_host_pool.main",
+        "azurerm_virtual_desktop_host_pool_registration_info.main",
+        "azurerm_virtual_desktop_workspace.main",
+        "azurerm_virtual_desktop_workspace_application_group_association.main",
+        "azurerm_virtual_network.main",
+        "azurerm_windows_virtual_machine.session_hosts",
+        "random_string.suffix"
+      ],
+      "page": "data-01",
+      "resources": [
+        "azurerm_role_assignment.identity_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_share.profiles"
+      ],
+      "settings": [
+        "azurerm_role_assignment.identity_storage|resource|principal_id|140",
+        "azurerm_role_assignment.identity_storage|resource|role_definition_name|139",
+        "azurerm_role_assignment.identity_storage|resource|scope|138",
+        "azurerm_storage_account.main|resource/network_rules[@L114]|bypass|116",
+        "azurerm_storage_account.main|resource/network_rules[@L114]|default_action|115",
+        "azurerm_storage_account.main|resource|account_replication_type|105",
+        "azurerm_storage_account.main|resource|account_tier|104",
+        "azurerm_storage_account.main|resource|allow_nested_items_to_be_public|107",
+        "azurerm_storage_account.main|resource|location|103",
+        "azurerm_storage_account.main|resource|min_tls_version|106",
+        "azurerm_storage_account.main|resource|name|101",
+        "azurerm_storage_account.main|resource|resource_group_name|102",
+        "azurerm_storage_share.profiles|resource|name|121",
+        "azurerm_storage_share.profiles|resource|quota|123",
+        "azurerm_storage_share.profiles|resource|storage_account_name|122"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_monitor_diagnostic_setting.host_pool",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.workspace",
+        "azurerm_network_interface.session_hosts",
+        "azurerm_network_security_group.session_hosts",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_share.profiles",
+        "azurerm_subnet.session_hosts",
+        "azurerm_subnet_network_security_group_association.session_hosts",
+        "azurerm_virtual_desktop_application_group.main",
+        "azurerm_virtual_desktop_host_pool.main",
+        "azurerm_virtual_desktop_host_pool_registration_info.main",
+        "azurerm_virtual_desktop_workspace.main",
+        "azurerm_virtual_desktop_workspace_application_group_association.main",
+        "azurerm_virtual_network.main",
+        "azurerm_windows_virtual_machine.session_hosts",
+        "random_string.suffix"
+      ],
+      "page": "identity-01",
+      "resources": [
+        "azurerm_key_vault.main",
+        "azurerm_role_assignment.identity_kv",
+        "azurerm_user_assigned_identity.main"
+      ],
+      "settings": [
+        "azurerm_key_vault.main|resource/network_acls[@L90]|bypass|92",
+        "azurerm_key_vault.main|resource/network_acls[@L90]|default_action|91",
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|85",
+        "azurerm_key_vault.main|resource|location|82",
+        "azurerm_key_vault.main|resource|name|80",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|87",
+        "azurerm_key_vault.main|resource|resource_group_name|81",
+        "azurerm_key_vault.main|resource|sku_name|84",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|86",
+        "azurerm_role_assignment.identity_kv|resource|principal_id|146",
+        "azurerm_role_assignment.identity_kv|resource|role_definition_name|145",
+        "azurerm_role_assignment.identity_kv|resource|scope|144",
+        "azurerm_user_assigned_identity.main|resource|location|133",
+        "azurerm_user_assigned_identity.main|resource|name|131",
+        "azurerm_user_assigned_identity.main|resource|resource_group_name|132"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.host_pool",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.workspace",
+        "azurerm_network_security_group.session_hosts",
+        "azurerm_role_assignment.identity_kv",
+        "azurerm_role_assignment.identity_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_share.profiles",
+        "azurerm_subnet.session_hosts",
+        "azurerm_subnet_network_security_group_association.session_hosts",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_desktop_application_group.main",
+        "azurerm_virtual_desktop_host_pool.main",
+        "azurerm_virtual_desktop_host_pool_registration_info.main",
+        "azurerm_virtual_desktop_workspace.main",
+        "azurerm_virtual_network.main",
+        "azurerm_windows_virtual_machine.session_hosts"
+      ],
+      "page": "supporting-01",
+      "resources": [
+        "azurerm_network_interface.session_hosts",
+        "azurerm_resource_group.main",
+        "azurerm_virtual_desktop_workspace_application_group_association.main",
+        "random_string.suffix"
+      ],
+      "settings": [
+        "azurerm_network_interface.session_hosts|resource/ip_configuration[internal]|name|65",
+        "azurerm_network_interface.session_hosts|resource/ip_configuration[internal]|private_ip_address_allocation|67",
+        "azurerm_network_interface.session_hosts|resource/ip_configuration[internal]|subnet_id|66",
+        "azurerm_network_interface.session_hosts|resource|count|58",
+        "azurerm_network_interface.session_hosts|resource|location|61",
+        "azurerm_network_interface.session_hosts|resource|name|59",
+        "azurerm_network_interface.session_hosts|resource|resource_group_name|60",
+        "azurerm_resource_group.main|resource|location|3",
+        "azurerm_resource_group.main|resource|name|2",
+        "azurerm_virtual_desktop_workspace_application_group_association.main|resource|application_group_id|50",
+        "azurerm_virtual_desktop_workspace_application_group_association.main|resource|workspace_id|49",
+        "random_string.suffix|resource|length|4",
+        "random_string.suffix|resource|upper|6"
+      ]
+    }
+  ],
+  "settingsProjected": 127
+}

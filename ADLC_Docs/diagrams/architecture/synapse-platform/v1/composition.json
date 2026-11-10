@@ -1,0 +1,485 @@
+{
+  "scenes": [
+    {
+      "edges": [
+        {
+          "badge": [
+            510.0,
+            459.0
+          ],
+          "evidence": [
+            {
+              "field": "storage_data_lake_gen2_filesystem_id",
+              "owner": "azurerm_synapse_workspace.main",
+              "source": {
+                "endLine": 109,
+                "line": 109,
+                "path": "data/synapse-analytics-end-to-end/synapse.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_storage_data_lake_gen2_filesystem.synapse"
+            },
+            {
+              "field": "storage_account_id",
+              "owner": "azurerm_storage_data_lake_gen2_filesystem.synapse",
+              "source": {
+                "endLine": 41,
+                "line": 41,
+                "path": "data/synapse-analytics-end-to-end/synapse.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_storage_account.main"
+            }
+          ],
+          "from": "workspace",
+          "id": "edge.1",
+          "label": "Workspace storage filesystem reference points to this storage account",
+          "points": [
+            [
+              680,
+              459
+            ],
+            [
+              340,
+              459
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_storage_data_lake_gen2_filesystem.synapse",
+            "azurerm_synapse_workspace.main"
+          ],
+          "to": "storage",
+          "tone": "service"
+        },
+        {
+          "badge": [
+            1110.0,
+            379.0
+          ],
+          "evidence": [
+            {
+              "field": "synapse_workspace_id",
+              "owner": "azurerm_synapse_sql_pool.dedicated",
+              "source": {
+                "endLine": 149,
+                "line": 149,
+                "path": "data/synapse-analytics-end-to-end/synapse.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_synapse_workspace.main"
+            }
+          ],
+          "from": "sql",
+          "id": "edge.2",
+          "label": "Dedicated SQL pool belongs to Synapse workspace",
+          "points": [
+            [
+              1210,
+              379
+            ],
+            [
+              1010,
+              379
+            ],
+            [
+              1010,
+              440
+            ],
+            [
+              870,
+              440
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_synapse_sql_pool.dedicated"
+          ],
+          "to": "workspace",
+          "tone": "control"
+        }
+      ],
+      "height": 1110,
+      "id": "overview",
+      "items": [
+        {
+          "detail": "Logical data containers; no ETL pipeline",
+          "icon": null,
+          "id": "lake",
+          "kind": "zone",
+          "label": "ADLS Gen2 storage",
+          "parent": null,
+          "rect": [
+            45,
+            210,
+            420,
+            660
+          ],
+          "refs": [],
+          "tone": "network"
+        },
+        {
+          "detail": "Raw / curated / workspace files",
+          "icon": "azurerm_storage_account",
+          "id": "storage",
+          "kind": "symbol",
+          "label": "Data lake storage",
+          "parent": "lake",
+          "rect": [
+            150,
+            400,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_storage_account.main",
+            "azurerm_storage_data_lake_gen2_filesystem.raw",
+            "azurerm_storage_data_lake_gen2_filesystem.curated",
+            "azurerm_storage_data_lake_gen2_filesystem.synapse"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Managed VNet enabled",
+          "icon": "azurerm_synapse_workspace",
+          "id": "workspace",
+          "kind": "symbol",
+          "label": "Synapse workspace",
+          "parent": null,
+          "rect": [
+            680,
+            400,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_synapse_workspace.main",
+            "azurerm_synapse_spark_pool.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Explicit workspace references",
+          "icon": null,
+          "id": "pools",
+          "kind": "zone",
+          "label": "Analytics compute",
+          "parent": null,
+          "rect": [
+            1100,
+            210,
+            410,
+            660
+          ],
+          "refs": [],
+          "tone": "service"
+        },
+        {
+          "detail": "Conditional; SKU input",
+          "icon": "azurerm_synapse_sql_pool",
+          "id": "sql",
+          "kind": "symbol",
+          "label": "Dedicated SQL pool",
+          "parent": "pools",
+          "rect": [
+            1210,
+            320,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_synapse_sql_pool.dedicated"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "Filesystem names describe intended layers. No transformation, notebook or loading process is declared.",
+          "title": "Data lifecycle boundary",
+          "tone": "network",
+          "width": 325,
+          "x": 95,
+          "y": 670
+        },
+        {
+          "body": "Small, memory-optimized pool. Autoscale: 3 to 10 nodes; auto-pause: 15 minutes. The pool references this Synapse workspace.",
+          "title": "Workspace Spark configuration",
+          "tone": "network",
+          "width": 320,
+          "x": 1145,
+          "y": 625
+        },
+        {
+          "body": "The enable_private_endpoints input controls public access, but this module declares no private endpoint. A managed workspace VNet does not prove inbound private access. No Fabric resources are substituted.",
+          "title": "Private access is not established",
+          "tone": "control",
+          "width": 1430,
+          "x": 60,
+          "y": 990
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "Source remains Synapse; the original Microsoft article now presents Fabric",
+      "title": "Synapse: lake storage and compute pools",
+      "width": 1560
+    },
+    {
+      "edges": [
+        {
+          "badge": [
+            452.5,
+            489.0
+          ],
+          "evidence": [
+            {
+              "field": "identity_ids",
+              "owner": "azurerm_synapse_workspace.main",
+              "source": {
+                "endLine": 116,
+                "line": 116,
+                "path": "data/synapse-analytics-end-to-end/synapse.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_user_assigned_identity.main"
+            }
+          ],
+          "from": "workspace",
+          "id": "edge.1",
+          "label": "Workspace identity_ids reference",
+          "points": [
+            [
+              285,
+              489
+            ],
+            [
+              620,
+              489
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_synapse_workspace.main"
+          ],
+          "to": "identity",
+          "tone": "identity"
+        },
+        {
+          "badge": [
+            910.0,
+            460.0
+          ],
+          "evidence": [
+            {
+              "field": "principal_id",
+              "owner": "azurerm_role_assignment.identity_storage_blob",
+              "source": {
+                "endLine": 92,
+                "line": 92,
+                "path": "data/synapse-analytics-end-to-end/synapse.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_user_assigned_identity.main"
+            },
+            {
+              "field": "scope",
+              "owner": "azurerm_role_assignment.identity_storage_blob",
+              "source": {
+                "endLine": 90,
+                "line": 90,
+                "path": "data/synapse-analytics-end-to-end/synapse.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_storage_account.main"
+            }
+          ],
+          "from": "identity",
+          "id": "edge.2",
+          "label": "Managed identity role on storage",
+          "points": [
+            [
+              810,
+              460
+            ],
+            [
+              1010,
+              460
+            ],
+            [
+              1010,
+              299
+            ],
+            [
+              1210,
+              299
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_role_assignment.identity_storage_blob"
+          ],
+          "to": "storage",
+          "tone": "identity"
+        },
+        {
+          "badge": [
+            1010.0,
+            629.5
+          ],
+          "evidence": [
+            {
+              "field": "principal_id",
+              "owner": "azurerm_role_assignment.identity_kv",
+              "source": {
+                "endLine": 98,
+                "line": 98,
+                "path": "data/synapse-analytics-end-to-end/synapse.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_user_assigned_identity.main"
+            },
+            {
+              "field": "scope",
+              "owner": "azurerm_role_assignment.identity_kv",
+              "source": {
+                "endLine": 96,
+                "line": 96,
+                "path": "data/synapse-analytics-end-to-end/synapse.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_key_vault.main"
+            }
+          ],
+          "from": "identity",
+          "id": "edge.3",
+          "label": "Managed identity role on Key Vault",
+          "points": [
+            [
+              810,
+              520
+            ],
+            [
+              1010,
+              520
+            ],
+            [
+              1010,
+              739
+            ],
+            [
+              1210,
+              739
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_role_assignment.identity_kv"
+          ],
+          "to": "vault",
+          "tone": "identity"
+        }
+      ],
+      "height": 1120,
+      "id": "engineering",
+      "items": [
+        {
+          "detail": "User-assigned identity",
+          "icon": "azurerm_synapse_workspace",
+          "id": "workspace",
+          "kind": "symbol",
+          "label": "Synapse workspace",
+          "parent": null,
+          "rect": [
+            95,
+            430,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_synapse_workspace.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Workspace identity reference",
+          "icon": "azurerm_user_assigned_identity",
+          "id": "identity",
+          "kind": "symbol",
+          "label": "Managed identity",
+          "parent": null,
+          "rect": [
+            620,
+            430,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_user_assigned_identity.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Storage Blob role scope",
+          "icon": "azurerm_storage_account",
+          "id": "storage",
+          "kind": "symbol",
+          "label": "ADLS Gen2 storage",
+          "parent": null,
+          "rect": [
+            1210,
+            240,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_storage_account.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Identity role scope",
+          "icon": "azurerm_key_vault",
+          "id": "vault",
+          "kind": "symbol",
+          "label": "Key Vault",
+          "parent": null,
+          "rect": [
+            1210,
+            680,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_key_vault.main"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "Spark auto-scale range: 3 to 10 nodes; auto-pause delay: 15 minutes. Dedicated SQL pool enablement default: false. Pool SKU default: DW100c.",
+          "title": "Compute declarations",
+          "tone": "network",
+          "width": 780,
+          "x": 70,
+          "y": 735
+        },
+        {
+          "body": "Public access is the inverse of enable_private_endpoints. The allow-Azure firewall rule is conditional. Duplicate Log Analytics declarations remain conflicts; no workspace winner or private path is invented.",
+          "title": "Network and monitoring limitations",
+          "tone": "control",
+          "width": 1430,
+          "x": 70,
+          "y": 960
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "Configuration depth without inferred pipelines or private endpoints",
+      "title": "Synapse: identity, network switches and pool settings",
+      "width": 1560
+    }
+  ],
+  "version": "1.0.0"
+}

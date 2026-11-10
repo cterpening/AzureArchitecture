@@ -1,0 +1,1007 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_cdn_frontdoor_endpoint.main",
+      "resourceType": "azurerm_cdn_frontdoor_endpoint",
+      "source": {
+        "endLine": 51,
+        "line": 47,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cdn_frontdoor_firewall_policy.main",
+      "resourceType": "azurerm_cdn_frontdoor_firewall_policy",
+      "source": {
+        "endLine": 68,
+        "line": 53,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cdn_frontdoor_profile.main",
+      "resourceType": "azurerm_cdn_frontdoor_profile",
+      "source": {
+        "endLine": 45,
+        "line": 40,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cdn_frontdoor_security_policy.main",
+      "resourceType": "azurerm_cdn_frontdoor_security_policy",
+      "source": {
+        "endLine": 85,
+        "line": 70,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_account.main",
+      "resourceType": "azurerm_cosmosdb_account",
+      "source": {
+        "endLine": 238,
+        "line": 207,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_sql_container.events",
+      "resourceType": "azurerm_cosmosdb_sql_container",
+      "source": {
+        "endLine": 252,
+        "line": 246,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_sql_database.main",
+      "resourceType": "azurerm_cosmosdb_sql_database",
+      "source": {
+        "endLine": 244,
+        "line": 240,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub.health_events",
+      "resourceType": "azurerm_eventhub",
+      "source": {
+        "endLine": 277,
+        "line": 271,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub_namespace.main",
+      "resourceType": "azurerm_eventhub_namespace",
+      "source": {
+        "endLine": 269,
+        "line": 258,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 105,
+        "line": 91,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_access_policy.aks_primary",
+      "resourceType": "azurerm_key_vault_access_policy",
+      "source": {
+        "endLine": 114,
+        "line": 107,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_kubernetes_cluster.primary",
+      "resourceType": "azurerm_kubernetes_cluster",
+      "source": {
+        "endLine": 151,
+        "line": 120,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_kubernetes_cluster.secondary",
+      "resourceType": "azurerm_kubernetes_cluster",
+      "source": {
+        "endLine": 201,
+        "line": 170,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_kubernetes_cluster_node_pool.user_primary",
+      "resourceType": "azurerm_kubernetes_cluster_node_pool",
+      "source": {
+        "endLine": 164,
+        "line": 154,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 15,
+        "line": 6,
+        "path": "reliability/mission-critical-baseline/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 34,
+        "line": 27,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.aks_primary_diag",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 298,
+        "line": 283,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.cosmos_diag",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 312,
+        "line": 300,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.main",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 32,
+        "line": 17,
+        "path": "reliability/mission-critical-baseline/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.global",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 21,
+        "line": 17,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.primary",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 9,
+        "line": 5,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.secondary",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 15,
+        "line": 11,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 32,
+        "line": 28,
+        "path": "reliability/mission-critical-baseline/main.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "fieldsUnprojected": [
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_cdn_frontdoor_endpoint.main",
+      "source": {
+        "endLine": 50,
+        "line": 50,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_cdn_frontdoor_firewall_policy.main",
+      "source": {
+        "endLine": 61,
+        "line": 61,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_cdn_frontdoor_profile.main",
+      "source": {
+        "endLine": 44,
+        "line": 44,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_cosmosdb_account.main",
+      "source": {
+        "endLine": 213,
+        "line": 213,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_eventhub_namespace.main",
+      "source": {
+        "endLine": 264,
+        "line": 264,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 99,
+        "line": 99,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 95,
+        "line": 95,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "object_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_access_policy.aks_primary",
+      "source": {
+        "endLine": 110,
+        "line": 110,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_access_policy.aks_primary",
+      "source": {
+        "endLine": 109,
+        "line": 109,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_kubernetes_cluster.primary",
+      "source": {
+        "endLine": 125,
+        "line": 125,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_kubernetes_cluster.secondary",
+      "source": {
+        "endLine": 175,
+        "line": 175,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_kubernetes_cluster_node_pool.user_primary",
+      "source": {
+        "endLine": 163,
+        "line": 163,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.global",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.primary",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.secondary",
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "reliability/mission-critical-baseline/main.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.aks_primary",
+        "azurerm_monitor_diagnostic_setting.aks_primary_diag",
+        "azurerm_monitor_diagnostic_setting.cosmos_diag",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_resource_group.global",
+        "azurerm_resource_group.primary",
+        "azurerm_resource_group.secondary",
+        "random_string.suffix"
+      ],
+      "page": "map-overview",
+      "resources": [
+        "azurerm_cdn_frontdoor_endpoint.main",
+        "azurerm_cdn_frontdoor_firewall_policy.main",
+        "azurerm_cdn_frontdoor_profile.main",
+        "azurerm_cdn_frontdoor_security_policy.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.events",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_eventhub.health_events",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_kubernetes_cluster.primary",
+        "azurerm_kubernetes_cluster.secondary",
+        "azurerm_kubernetes_cluster_node_pool.user_primary"
+      ],
+      "settings": [
+        "azurerm_cdn_frontdoor_firewall_policy.main|resource/managed_rule[@L63]|version|65",
+        "azurerm_cdn_frontdoor_firewall_policy.main|resource|mode|58",
+        "azurerm_cdn_frontdoor_firewall_policy.main|resource|sku_name|56",
+        "azurerm_cdn_frontdoor_profile.main|resource|sku_name|43",
+        "azurerm_cosmosdb_account.main|resource/consistency_policy[@L215]|consistency_level|216",
+        "azurerm_cosmosdb_account.main|resource|kind|212",
+        "azurerm_cosmosdb_account.main|resource|offer_type|211",
+        "azurerm_eventhub_namespace.main|resource/identity[@L266]|type|267",
+        "azurerm_eventhub_namespace.main|resource|capacity|263",
+        "azurerm_eventhub_namespace.main|resource|sku|262",
+        "azurerm_kubernetes_cluster.primary|resource/default_node_pool[system]|vm_size|130",
+        "azurerm_kubernetes_cluster.primary|resource/network_profile[@L146]|network_plugin|147",
+        "azurerm_kubernetes_cluster.primary|resource/network_profile[@L146]|outbound_type|149",
+        "azurerm_kubernetes_cluster.secondary|resource/default_node_pool[system]|node_count|179",
+        "azurerm_kubernetes_cluster.secondary|resource/default_node_pool[system]|vm_size|180",
+        "azurerm_kubernetes_cluster.secondary|resource/network_profile[@L196]|network_plugin|197",
+        "azurerm_kubernetes_cluster.secondary|resource/network_profile[@L196]|outbound_type|199"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_cdn_frontdoor_endpoint.main",
+        "azurerm_cdn_frontdoor_firewall_policy.main",
+        "azurerm_cdn_frontdoor_profile.main",
+        "azurerm_cdn_frontdoor_security_policy.main",
+        "azurerm_cosmosdb_sql_container.events",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_eventhub.health_events",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault_access_policy.aks_primary",
+        "azurerm_kubernetes_cluster.secondary",
+        "azurerm_monitor_diagnostic_setting.aks_primary_diag",
+        "azurerm_monitor_diagnostic_setting.cosmos_diag",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_resource_group.global",
+        "azurerm_resource_group.primary",
+        "azurerm_resource_group.secondary",
+        "random_string.suffix"
+      ],
+      "page": "map-engineering",
+      "resources": [
+        "azurerm_cosmosdb_account.main",
+        "azurerm_key_vault.main",
+        "azurerm_kubernetes_cluster.primary",
+        "azurerm_kubernetes_cluster_node_pool.user_primary"
+      ],
+      "settings": [
+        "azurerm_cosmosdb_account.main|resource/consistency_policy[@L215]|consistency_level|216",
+        "azurerm_cosmosdb_account.main|resource/geo_location[@L219]|failover_priority|221",
+        "azurerm_cosmosdb_account.main|resource|kind|212",
+        "azurerm_cosmosdb_account.main|resource|offer_type|211",
+        "azurerm_key_vault.main|resource/network_acls[@L101]|bypass|103",
+        "azurerm_key_vault.main|resource/network_acls[@L101]|default_action|102",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|97",
+        "azurerm_key_vault.main|resource|sku_name|96",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|98",
+        "azurerm_kubernetes_cluster.primary|resource/default_node_pool[system]|node_count|129",
+        "azurerm_kubernetes_cluster.primary|resource/default_node_pool[system]|vm_size|130",
+        "azurerm_kubernetes_cluster.primary|resource/network_profile[@L146]|network_plugin|147",
+        "azurerm_kubernetes_cluster.primary|resource/network_profile[@L146]|outbound_type|149",
+        "azurerm_kubernetes_cluster_node_pool.user_primary|resource|enable_auto_scaling|160",
+        "azurerm_kubernetes_cluster_node_pool.user_primary|resource|min_count|161",
+        "azurerm_kubernetes_cluster_node_pool.user_primary|resource|node_count|158",
+        "azurerm_kubernetes_cluster_node_pool.user_primary|resource|vm_size|157"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_cdn_frontdoor_endpoint.main",
+        "azurerm_cdn_frontdoor_firewall_policy.main",
+        "azurerm_cdn_frontdoor_profile.main",
+        "azurerm_cdn_frontdoor_security_policy.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.events",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_eventhub.health_events",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.aks_primary",
+        "azurerm_monitor_diagnostic_setting.aks_primary_diag",
+        "azurerm_monitor_diagnostic_setting.cosmos_diag",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_resource_group.global",
+        "azurerm_resource_group.primary",
+        "azurerm_resource_group.secondary",
+        "random_string.suffix"
+      ],
+      "page": "node-pools-01",
+      "resources": [
+        "azurerm_kubernetes_cluster.primary",
+        "azurerm_kubernetes_cluster.secondary",
+        "azurerm_kubernetes_cluster_node_pool.user_primary"
+      ],
+      "settings": [
+        "azurerm_kubernetes_cluster.primary|resource/default_node_pool[system]|enable_auto_scaling|133",
+        "azurerm_kubernetes_cluster.primary|resource/default_node_pool[system]|max_count|135",
+        "azurerm_kubernetes_cluster.primary|resource/default_node_pool[system]|min_count|134",
+        "azurerm_kubernetes_cluster.primary|resource/default_node_pool[system]|name|128",
+        "azurerm_kubernetes_cluster.primary|resource/default_node_pool[system]|node_count|129",
+        "azurerm_kubernetes_cluster.primary|resource/default_node_pool[system]|vm_size|130",
+        "azurerm_kubernetes_cluster.secondary|resource/default_node_pool[system]|enable_auto_scaling|183",
+        "azurerm_kubernetes_cluster.secondary|resource/default_node_pool[system]|max_count|185",
+        "azurerm_kubernetes_cluster.secondary|resource/default_node_pool[system]|min_count|184",
+        "azurerm_kubernetes_cluster.secondary|resource/default_node_pool[system]|name|178",
+        "azurerm_kubernetes_cluster.secondary|resource/default_node_pool[system]|node_count|179",
+        "azurerm_kubernetes_cluster.secondary|resource/default_node_pool[system]|vm_size|180",
+        "azurerm_kubernetes_cluster_node_pool.user_primary|resource|enable_auto_scaling|160",
+        "azurerm_kubernetes_cluster_node_pool.user_primary|resource|max_count|162",
+        "azurerm_kubernetes_cluster_node_pool.user_primary|resource|min_count|161",
+        "azurerm_kubernetes_cluster_node_pool.user_primary|resource|name|155",
+        "azurerm_kubernetes_cluster_node_pool.user_primary|resource|node_count|158",
+        "azurerm_kubernetes_cluster_node_pool.user_primary|resource|vm_size|157"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_cdn_frontdoor_endpoint.main",
+        "azurerm_cdn_frontdoor_firewall_policy.main",
+        "azurerm_cdn_frontdoor_profile.main",
+        "azurerm_cdn_frontdoor_security_policy.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_eventhub.health_events",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.aks_primary",
+        "azurerm_kubernetes_cluster.primary",
+        "azurerm_kubernetes_cluster.secondary",
+        "azurerm_kubernetes_cluster_node_pool.user_primary",
+        "azurerm_monitor_diagnostic_setting.aks_primary_diag",
+        "azurerm_monitor_diagnostic_setting.cosmos_diag",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_resource_group.global",
+        "azurerm_resource_group.primary",
+        "azurerm_resource_group.secondary",
+        "random_string.suffix"
+      ],
+      "page": "data-entities-01",
+      "resources": [
+        "azurerm_cosmosdb_sql_container.events"
+      ],
+      "settings": [
+        "azurerm_cosmosdb_sql_container.events|resource|database_name|250",
+        "azurerm_cosmosdb_sql_container.events|resource|name|247",
+        "azurerm_cosmosdb_sql_container.events|resource|partition_key_path|251"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_cdn_frontdoor_endpoint.main",
+        "azurerm_cdn_frontdoor_firewall_policy.main",
+        "azurerm_cdn_frontdoor_profile.main",
+        "azurerm_cdn_frontdoor_security_policy.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.events",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.aks_primary",
+        "azurerm_kubernetes_cluster.primary",
+        "azurerm_kubernetes_cluster.secondary",
+        "azurerm_kubernetes_cluster_node_pool.user_primary",
+        "azurerm_monitor_diagnostic_setting.aks_primary_diag",
+        "azurerm_monitor_diagnostic_setting.cosmos_diag",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_resource_group.global",
+        "azurerm_resource_group.primary",
+        "azurerm_resource_group.secondary",
+        "random_string.suffix"
+      ],
+      "page": "message-entities-01",
+      "resources": [
+        "azurerm_eventhub.health_events"
+      ],
+      "settings": [
+        "azurerm_eventhub.health_events|resource|message_retention|276",
+        "azurerm_eventhub.health_events|resource|namespace_name|273",
+        "azurerm_eventhub.health_events|resource|name|272",
+        "azurerm_eventhub.health_events|resource|partition_count|275"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_cdn_frontdoor_endpoint.main",
+        "azurerm_cdn_frontdoor_firewall_policy.main",
+        "azurerm_cdn_frontdoor_profile.main",
+        "azurerm_cdn_frontdoor_security_policy.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.events",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_eventhub.health_events",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.aks_primary",
+        "azurerm_monitor_diagnostic_setting.cosmos_diag",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_resource_group.global",
+        "azurerm_resource_group.primary",
+        "azurerm_resource_group.secondary",
+        "random_string.suffix"
+      ],
+      "page": "compute-01",
+      "resources": [
+        "azurerm_kubernetes_cluster.primary",
+        "azurerm_kubernetes_cluster.secondary",
+        "azurerm_kubernetes_cluster_node_pool.user_primary",
+        "azurerm_monitor_diagnostic_setting.aks_primary_diag"
+      ],
+      "settings": [
+        "azurerm_kubernetes_cluster.primary|resource/default_node_pool[system]|enable_auto_scaling|133",
+        "azurerm_kubernetes_cluster.primary|resource/default_node_pool[system]|max_count|135",
+        "azurerm_kubernetes_cluster.primary|resource/default_node_pool[system]|min_count|134",
+        "azurerm_kubernetes_cluster.primary|resource/default_node_pool[system]|name|128",
+        "azurerm_kubernetes_cluster.primary|resource/default_node_pool[system]|node_count|129",
+        "azurerm_kubernetes_cluster.primary|resource/default_node_pool[system]|os_disk_size_gb|131",
+        "azurerm_kubernetes_cluster.primary|resource/default_node_pool[system]|vm_size|130",
+        "azurerm_kubernetes_cluster.primary|resource/default_node_pool[system]|zones|132",
+        "azurerm_kubernetes_cluster.primary|resource/identity[@L138]|type|139",
+        "azurerm_kubernetes_cluster.primary|resource/network_profile[@L146]|load_balancer_sku|148",
+        "azurerm_kubernetes_cluster.primary|resource/network_profile[@L146]|network_plugin|147",
+        "azurerm_kubernetes_cluster.primary|resource/network_profile[@L146]|outbound_type|149",
+        "azurerm_kubernetes_cluster.primary|resource/oms_agent[@L142]|log_analytics_workspace_id|143",
+        "azurerm_kubernetes_cluster.primary|resource|dns_prefix|124",
+        "azurerm_kubernetes_cluster.primary|resource|location|123",
+        "azurerm_kubernetes_cluster.primary|resource|name|121",
+        "azurerm_kubernetes_cluster.primary|resource|resource_group_name|122",
+        "azurerm_kubernetes_cluster_node_pool.user_primary|resource|enable_auto_scaling|160",
+        "azurerm_kubernetes_cluster_node_pool.user_primary|resource|kubernetes_cluster_id|156",
+        "azurerm_kubernetes_cluster_node_pool.user_primary|resource|max_count|162",
+        "azurerm_kubernetes_cluster_node_pool.user_primary|resource|min_count|161",
+        "azurerm_kubernetes_cluster_node_pool.user_primary|resource|name|155",
+        "azurerm_kubernetes_cluster_node_pool.user_primary|resource|node_count|158",
+        "azurerm_kubernetes_cluster_node_pool.user_primary|resource|vm_size|157",
+        "azurerm_kubernetes_cluster_node_pool.user_primary|resource|zones|159",
+        "azurerm_monitor_diagnostic_setting.aks_primary_diag|resource/enabled_log[@L288]|category|289",
+        "azurerm_monitor_diagnostic_setting.aks_primary_diag|resource/enabled_log[@L291]|category|292",
+        "azurerm_monitor_diagnostic_setting.aks_primary_diag|resource/metric[@L294]|category|295",
+        "azurerm_monitor_diagnostic_setting.aks_primary_diag|resource/metric[@L294]|enabled|296",
+        "azurerm_monitor_diagnostic_setting.aks_primary_diag|resource|log_analytics_workspace_id|286",
+        "azurerm_monitor_diagnostic_setting.aks_primary_diag|resource|name|284",
+        "azurerm_monitor_diagnostic_setting.aks_primary_diag|resource|target_resource_id|285"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_cdn_frontdoor_endpoint.main",
+        "azurerm_cdn_frontdoor_firewall_policy.main",
+        "azurerm_cdn_frontdoor_profile.main",
+        "azurerm_cdn_frontdoor_security_policy.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.events",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_eventhub.health_events",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.aks_primary",
+        "azurerm_kubernetes_cluster.primary",
+        "azurerm_kubernetes_cluster_node_pool.user_primary",
+        "azurerm_monitor_diagnostic_setting.aks_primary_diag",
+        "azurerm_monitor_diagnostic_setting.cosmos_diag",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_resource_group.global",
+        "azurerm_resource_group.primary",
+        "azurerm_resource_group.secondary",
+        "random_string.suffix"
+      ],
+      "page": "compute-02",
+      "resources": [
+        "azurerm_kubernetes_cluster.secondary"
+      ],
+      "settings": [
+        "azurerm_kubernetes_cluster.secondary|resource/default_node_pool[system]|enable_auto_scaling|183",
+        "azurerm_kubernetes_cluster.secondary|resource/default_node_pool[system]|max_count|185",
+        "azurerm_kubernetes_cluster.secondary|resource/default_node_pool[system]|min_count|184",
+        "azurerm_kubernetes_cluster.secondary|resource/default_node_pool[system]|name|178",
+        "azurerm_kubernetes_cluster.secondary|resource/default_node_pool[system]|node_count|179",
+        "azurerm_kubernetes_cluster.secondary|resource/default_node_pool[system]|os_disk_size_gb|181",
+        "azurerm_kubernetes_cluster.secondary|resource/default_node_pool[system]|vm_size|180",
+        "azurerm_kubernetes_cluster.secondary|resource/default_node_pool[system]|zones|182",
+        "azurerm_kubernetes_cluster.secondary|resource/identity[@L188]|type|189",
+        "azurerm_kubernetes_cluster.secondary|resource/network_profile[@L196]|load_balancer_sku|198",
+        "azurerm_kubernetes_cluster.secondary|resource/network_profile[@L196]|network_plugin|197",
+        "azurerm_kubernetes_cluster.secondary|resource/network_profile[@L196]|outbound_type|199",
+        "azurerm_kubernetes_cluster.secondary|resource/oms_agent[@L192]|log_analytics_workspace_id|193",
+        "azurerm_kubernetes_cluster.secondary|resource|dns_prefix|174",
+        "azurerm_kubernetes_cluster.secondary|resource|location|173",
+        "azurerm_kubernetes_cluster.secondary|resource|name|171",
+        "azurerm_kubernetes_cluster.secondary|resource|resource_group_name|172"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.events",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_eventhub.health_events",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.aks_primary",
+        "azurerm_kubernetes_cluster.primary",
+        "azurerm_kubernetes_cluster.secondary",
+        "azurerm_kubernetes_cluster_node_pool.user_primary",
+        "azurerm_monitor_diagnostic_setting.aks_primary_diag",
+        "azurerm_monitor_diagnostic_setting.cosmos_diag",
+        "azurerm_resource_group.global",
+        "azurerm_resource_group.primary",
+        "azurerm_resource_group.secondary",
+        "random_string.suffix"
+      ],
+      "page": "application-01",
+      "resources": [
+        "azurerm_cdn_frontdoor_endpoint.main",
+        "azurerm_cdn_frontdoor_firewall_policy.main",
+        "azurerm_cdn_frontdoor_profile.main",
+        "azurerm_cdn_frontdoor_security_policy.main",
+        "azurerm_monitor_diagnostic_setting.main"
+      ],
+      "settings": [
+        "azurerm_cdn_frontdoor_endpoint.main|resource|cdn_frontdoor_profile_id|49",
+        "azurerm_cdn_frontdoor_endpoint.main|resource|name|48",
+        "azurerm_cdn_frontdoor_firewall_policy.main|resource/managed_rule[@L63]|action|66",
+        "azurerm_cdn_frontdoor_firewall_policy.main|resource/managed_rule[@L63]|type|64",
+        "azurerm_cdn_frontdoor_firewall_policy.main|resource/managed_rule[@L63]|version|65",
+        "azurerm_cdn_frontdoor_firewall_policy.main|resource|custom_block_response_status_code|60",
+        "azurerm_cdn_frontdoor_firewall_policy.main|resource|enabled|57",
+        "azurerm_cdn_frontdoor_firewall_policy.main|resource|mode|58",
+        "azurerm_cdn_frontdoor_firewall_policy.main|resource|name|54",
+        "azurerm_cdn_frontdoor_firewall_policy.main|resource|redirect_url|59",
+        "azurerm_cdn_frontdoor_firewall_policy.main|resource|resource_group_name|55",
+        "azurerm_cdn_frontdoor_firewall_policy.main|resource|sku_name|56",
+        "azurerm_cdn_frontdoor_profile.main|resource|name|41",
+        "azurerm_cdn_frontdoor_profile.main|resource|resource_group_name|42",
+        "azurerm_cdn_frontdoor_profile.main|resource|sku_name|43",
+        "azurerm_cdn_frontdoor_security_policy.main|resource/security_policies[@L74]/firewall[@L75]/association[@L77]/domain[@L78]|cdn_frontdoor_domain_id|79",
+        "azurerm_cdn_frontdoor_security_policy.main|resource/security_policies[@L74]/firewall[@L75]/association[@L77]|patterns_to_match|81",
+        "azurerm_cdn_frontdoor_security_policy.main|resource/security_policies[@L74]/firewall[@L75]|cdn_frontdoor_firewall_policy_id|76",
+        "azurerm_cdn_frontdoor_security_policy.main|resource|cdn_frontdoor_profile_id|72",
+        "azurerm_cdn_frontdoor_security_policy.main|resource|name|71",
+        "azurerm_monitor_diagnostic_setting.main|resource/enabled_log[@L24]|category_group|25",
+        "azurerm_monitor_diagnostic_setting.main|resource/metric[@L28]|category|29",
+        "azurerm_monitor_diagnostic_setting.main|resource/metric[@L28]|enabled|30",
+        "azurerm_monitor_diagnostic_setting.main|resource|count|18",
+        "azurerm_monitor_diagnostic_setting.main|resource|log_analytics_workspace_id|22",
+        "azurerm_monitor_diagnostic_setting.main|resource|name|20",
+        "azurerm_monitor_diagnostic_setting.main|resource|target_resource_id|21"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_cdn_frontdoor_endpoint.main",
+        "azurerm_cdn_frontdoor_firewall_policy.main",
+        "azurerm_cdn_frontdoor_profile.main",
+        "azurerm_cdn_frontdoor_security_policy.main",
+        "azurerm_eventhub.health_events",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.aks_primary",
+        "azurerm_kubernetes_cluster.primary",
+        "azurerm_kubernetes_cluster.secondary",
+        "azurerm_kubernetes_cluster_node_pool.user_primary",
+        "azurerm_monitor_diagnostic_setting.aks_primary_diag",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_resource_group.global",
+        "azurerm_resource_group.primary",
+        "azurerm_resource_group.secondary",
+        "random_string.suffix"
+      ],
+      "page": "data-01",
+      "resources": [
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.events",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_monitor_diagnostic_setting.cosmos_diag"
+      ],
+      "settings": [
+        "azurerm_cosmosdb_account.main|resource/capabilities[EnableServerless]|name|232",
+        "azurerm_cosmosdb_account.main|resource/consistency_policy[@L215]|consistency_level|216",
+        "azurerm_cosmosdb_account.main|resource/geo_location[@L219]|failover_priority|221",
+        "azurerm_cosmosdb_account.main|resource/geo_location[@L219]|location|220",
+        "azurerm_cosmosdb_account.main|resource/geo_location[@L219]|zone_redundant|222",
+        "azurerm_cosmosdb_account.main|resource/geo_location[@L225]|failover_priority|227",
+        "azurerm_cosmosdb_account.main|resource/geo_location[@L225]|location|226",
+        "azurerm_cosmosdb_account.main|resource/geo_location[@L225]|zone_redundant|228",
+        "azurerm_cosmosdb_account.main|resource/identity[@L235]|type|236",
+        "azurerm_cosmosdb_account.main|resource|kind|212",
+        "azurerm_cosmosdb_account.main|resource|location|210",
+        "azurerm_cosmosdb_account.main|resource|name|208",
+        "azurerm_cosmosdb_account.main|resource|offer_type|211",
+        "azurerm_cosmosdb_account.main|resource|resource_group_name|209",
+        "azurerm_cosmosdb_sql_container.events|resource|account_name|249",
+        "azurerm_cosmosdb_sql_container.events|resource|database_name|250",
+        "azurerm_cosmosdb_sql_container.events|resource|name|247",
+        "azurerm_cosmosdb_sql_container.events|resource|partition_key_path|251",
+        "azurerm_cosmosdb_sql_container.events|resource|resource_group_name|248",
+        "azurerm_cosmosdb_sql_database.main|resource|account_name|243",
+        "azurerm_cosmosdb_sql_database.main|resource|name|241",
+        "azurerm_cosmosdb_sql_database.main|resource|resource_group_name|242",
+        "azurerm_monitor_diagnostic_setting.cosmos_diag|resource/enabled_log[@L305]|category|306",
+        "azurerm_monitor_diagnostic_setting.cosmos_diag|resource/metric[@L308]|category|309",
+        "azurerm_monitor_diagnostic_setting.cosmos_diag|resource/metric[@L308]|enabled|310",
+        "azurerm_monitor_diagnostic_setting.cosmos_diag|resource|log_analytics_workspace_id|303",
+        "azurerm_monitor_diagnostic_setting.cosmos_diag|resource|name|301",
+        "azurerm_monitor_diagnostic_setting.cosmos_diag|resource|target_resource_id|302"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_cdn_frontdoor_endpoint.main",
+        "azurerm_cdn_frontdoor_firewall_policy.main",
+        "azurerm_cdn_frontdoor_profile.main",
+        "azurerm_cdn_frontdoor_security_policy.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.events",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.aks_primary",
+        "azurerm_kubernetes_cluster.primary",
+        "azurerm_kubernetes_cluster.secondary",
+        "azurerm_kubernetes_cluster_node_pool.user_primary",
+        "azurerm_monitor_diagnostic_setting.aks_primary_diag",
+        "azurerm_monitor_diagnostic_setting.cosmos_diag",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_resource_group.global",
+        "azurerm_resource_group.primary",
+        "azurerm_resource_group.secondary",
+        "random_string.suffix"
+      ],
+      "page": "messaging-01",
+      "resources": [
+        "azurerm_eventhub.health_events",
+        "azurerm_eventhub_namespace.main"
+      ],
+      "settings": [
+        "azurerm_eventhub.health_events|resource|message_retention|276",
+        "azurerm_eventhub.health_events|resource|namespace_name|273",
+        "azurerm_eventhub.health_events|resource|name|272",
+        "azurerm_eventhub.health_events|resource|partition_count|275",
+        "azurerm_eventhub.health_events|resource|resource_group_name|274",
+        "azurerm_eventhub_namespace.main|resource/identity[@L266]|type|267",
+        "azurerm_eventhub_namespace.main|resource|capacity|263",
+        "azurerm_eventhub_namespace.main|resource|location|261",
+        "azurerm_eventhub_namespace.main|resource|name|259",
+        "azurerm_eventhub_namespace.main|resource|resource_group_name|260",
+        "azurerm_eventhub_namespace.main|resource|sku|262"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_cdn_frontdoor_endpoint.main",
+        "azurerm_cdn_frontdoor_firewall_policy.main",
+        "azurerm_cdn_frontdoor_profile.main",
+        "azurerm_cdn_frontdoor_security_policy.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.events",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_eventhub.health_events",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_kubernetes_cluster.primary",
+        "azurerm_kubernetes_cluster.secondary",
+        "azurerm_kubernetes_cluster_node_pool.user_primary",
+        "azurerm_monitor_diagnostic_setting.aks_primary_diag",
+        "azurerm_monitor_diagnostic_setting.cosmos_diag",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_resource_group.global",
+        "azurerm_resource_group.primary",
+        "azurerm_resource_group.secondary",
+        "random_string.suffix"
+      ],
+      "page": "identity-01",
+      "resources": [
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.aks_primary"
+      ],
+      "settings": [
+        "azurerm_key_vault.main|resource/network_acls[@L101]|bypass|103",
+        "azurerm_key_vault.main|resource/network_acls[@L101]|default_action|102",
+        "azurerm_key_vault.main|resource|location|94",
+        "azurerm_key_vault.main|resource|name|92",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|97",
+        "azurerm_key_vault.main|resource|resource_group_name|93",
+        "azurerm_key_vault.main|resource|sku_name|96",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|98",
+        "azurerm_key_vault_access_policy.aks_primary|resource|key_permissions|113",
+        "azurerm_key_vault_access_policy.aks_primary|resource|key_vault_id|108",
+        "azurerm_key_vault_access_policy.aks_primary|resource|secret_permissions|112"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_cdn_frontdoor_endpoint.main",
+        "azurerm_cdn_frontdoor_firewall_policy.main",
+        "azurerm_cdn_frontdoor_profile.main",
+        "azurerm_cdn_frontdoor_security_policy.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.events",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_eventhub.health_events",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.aks_primary",
+        "azurerm_kubernetes_cluster.primary",
+        "azurerm_kubernetes_cluster.secondary",
+        "azurerm_kubernetes_cluster_node_pool.user_primary",
+        "azurerm_monitor_diagnostic_setting.aks_primary_diag",
+        "azurerm_monitor_diagnostic_setting.cosmos_diag",
+        "azurerm_monitor_diagnostic_setting.main"
+      ],
+      "page": "supporting-01",
+      "resources": [
+        "azurerm_resource_group.global",
+        "azurerm_resource_group.primary",
+        "azurerm_resource_group.secondary",
+        "random_string.suffix"
+      ],
+      "settings": [
+        "azurerm_resource_group.global|resource|location|19",
+        "azurerm_resource_group.global|resource|name|18",
+        "azurerm_resource_group.primary|resource|location|7",
+        "azurerm_resource_group.primary|resource|name|6",
+        "azurerm_resource_group.secondary|resource|location|13",
+        "azurerm_resource_group.secondary|resource|name|12",
+        "random_string.suffix|resource|length|29",
+        "random_string.suffix|resource|upper|31"
+      ]
+    }
+  ],
+  "settingsProjected": 134
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "case": "zero-trust-firewall",
+    "sheetImagesLoaded": 18,
+    "failures": []
+  },
+  {
+    "case": "hub-spoke",
+    "sheetImagesLoaded": 9,
+    "failures": []
+  },
+  {
+    "case": "secure-hybrid",
+    "sheetImagesLoaded": 18,
+    "failures": []
+  },
+  {
+    "case": "aks-secure-baseline",
+    "sheetImagesLoaded": 15,
+    "failures": []
+  },
+  {
+    "case": "ai-chat-baseline",
+    "sheetImagesLoaded": 28,
+    "failures": []
+  },
+  {
+    "case": "gaming-platform",
+    "sheetImagesLoaded": 26,
+    "failures": []
+  },
+  {
+    "case": "sap-platform",
+    "sheetImagesLoaded": 21,
+    "failures": []
+  },
+  {
+    "case": "iot-telemetry",
+    "sheetImagesLoaded": 19,
+    "failures": []
+  },
+  {
+    "case": "streaming-analytics",
+    "sheetImagesLoaded": 15,
+    "failures": []
+  },
+  {
+    "case": "event-integration",
+    "sheetImagesLoaded": 14,
+    "failures": []
+  },
+  {
+    "case": "api-gateway-platform",
+    "sheetImagesLoaded": 13,
+    "failures": []
+  },
+  {
+    "case": "mission-critical-platform",
+    "sheetImagesLoaded": 12,
+    "failures": []
+  },
+  {
+    "case": "mlops-platform",
+    "sheetImagesLoaded": 10,
+    "failures": []
+  },
+  {
+    "case": "synapse-platform",
+    "sheetImagesLoaded": 8,
+    "failures": []
+  },
+  {
+    "case": "postgresql-platform",
+    "sheetImagesLoaded": 9,
+    "failures": []
+  }
+]

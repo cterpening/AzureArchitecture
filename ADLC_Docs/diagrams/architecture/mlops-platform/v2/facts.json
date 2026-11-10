@@ -1,0 +1,6379 @@
+{
+  "basis": "declared-source",
+  "coverage": [
+    {
+      "address": "azurerm_application_insights.main",
+      "resourceType": "azurerm_application_insights",
+      "source": {
+        "endLine": 19,
+        "line": 11,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_container_registry.main",
+      "resourceType": "azurerm_container_registry",
+      "source": {
+        "endLine": 8,
+        "line": 1,
+        "path": "ai-ml/mlops-v2/container-registry.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 13,
+        "line": 3,
+        "path": "ai-ml/mlops-v2/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 9,
+        "line": 1,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_machine_learning_compute_cluster.main",
+      "resourceType": "azurerm_machine_learning_compute_cluster",
+      "source": {
+        "endLine": 35,
+        "line": 17,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_machine_learning_compute_instance.main",
+      "resourceType": "azurerm_machine_learning_compute_instance",
+      "source": {
+        "endLine": 49,
+        "line": 37,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_machine_learning_workspace.main",
+      "resourceType": "azurerm_machine_learning_workspace",
+      "source": {
+        "endLine": 15,
+        "line": 1,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.aml_workspace",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 35,
+        "line": 21,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.container_registry",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 80,
+        "line": 67,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.key_vault",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 49,
+        "line": 37,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.storage_blob",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 65,
+        "line": 51,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "ai-ml/mlops-v2/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.aml_workspace_acr",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 25,
+        "line": 21,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.aml_workspace_key_vault",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 32,
+        "line": 28,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.aml_workspace_storage",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 18,
+        "line": 14,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.compute_cluster_acr",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 46,
+        "line": 42,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.compute_cluster_storage",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 39,
+        "line": 35,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_account.main",
+      "resourceType": "azurerm_storage_account",
+      "source": {
+        "endLine": 16,
+        "line": 1,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.models",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 34,
+        "line": 30,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.processed_data",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 28,
+        "line": 24,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.raw_data",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 22,
+        "line": 18,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "ai-ml/mlops-v2/locals.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "defaults": [
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 49,
+          "line": 49,
+          "path": "ai-ml/mlops-v2/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Standard"
+      },
+      "name": "acr_sku",
+      "required": false,
+      "source": {
+        "endLine": 55,
+        "line": 46,
+        "path": "ai-ml/mlops-v2/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 89,
+          "line": 89,
+          "path": "ai-ml/mlops-v2/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 4
+      },
+      "name": "compute_cluster_max_nodes",
+      "required": false,
+      "source": {
+        "endLine": 95,
+        "line": 86,
+        "path": "ai-ml/mlops-v2/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 78,
+          "line": 78,
+          "path": "ai-ml/mlops-v2/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 0
+      },
+      "name": "compute_cluster_min_nodes",
+      "required": false,
+      "source": {
+        "endLine": 84,
+        "line": 75,
+        "path": "ai-ml/mlops-v2/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 67,
+          "line": 67,
+          "path": "ai-ml/mlops-v2/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Dedicated"
+      },
+      "name": "compute_cluster_vm_priority",
+      "required": false,
+      "source": {
+        "endLine": 73,
+        "line": 64,
+        "path": "ai-ml/mlops-v2/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 61,
+          "line": 61,
+          "path": "ai-ml/mlops-v2/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Standard_DS3_v2"
+      },
+      "name": "compute_cluster_vm_size",
+      "required": false,
+      "source": {
+        "endLine": 62,
+        "line": 58,
+        "path": "ai-ml/mlops-v2/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 107,
+          "line": 107,
+          "path": "ai-ml/mlops-v2/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Standard_DS3_v2"
+      },
+      "name": "compute_instance_vm_size",
+      "required": false,
+      "source": {
+        "endLine": 108,
+        "line": 104,
+        "path": "ai-ml/mlops-v2/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 101,
+          "line": 101,
+          "path": "ai-ml/mlops-v2/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": false
+      },
+      "name": "enable_compute_instance",
+      "required": false,
+      "source": {
+        "endLine": 102,
+        "line": 98,
+        "path": "ai-ml/mlops-v2/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 125,
+          "line": 125,
+          "path": "ai-ml/mlops-v2/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      },
+      "name": "enable_monitoring",
+      "required": false,
+      "source": {
+        "endLine": 126,
+        "line": 122,
+        "path": "ai-ml/mlops-v2/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": null,
+      "name": "environment",
+      "required": true,
+      "source": {
+        "endLine": 19,
+        "line": 11,
+        "path": "ai-ml/mlops-v2/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 24,
+          "line": 24,
+          "path": "ai-ml/mlops-v2/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "eastus2"
+      },
+      "name": "location",
+      "required": false,
+      "source": {
+        "endLine": 25,
+        "line": 21,
+        "path": "ai-ml/mlops-v2/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 114,
+          "line": 114,
+          "path": "ai-ml/mlops-v2/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 30
+      },
+      "name": "log_retention_days",
+      "required": false,
+      "source": {
+        "endLine": 120,
+        "line": 111,
+        "path": "ai-ml/mlops-v2/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": null,
+      "name": "project_name",
+      "required": true,
+      "source": {
+        "endLine": 9,
+        "line": 1,
+        "path": "ai-ml/mlops-v2/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 37,
+          "line": 37,
+          "path": "ai-ml/mlops-v2/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "LRS"
+      },
+      "name": "storage_replication_type",
+      "required": false,
+      "source": {
+        "endLine": 43,
+        "line": 34,
+        "path": "ai-ml/mlops-v2/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 30,
+          "line": 30,
+          "path": "ai-ml/mlops-v2/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": {}
+      },
+      "name": "tags",
+      "required": false,
+      "source": {
+        "endLine": 31,
+        "line": 27,
+        "path": "ai-ml/mlops-v2/variables.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 39,
+        "line": 39,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 23,
+        "line": 23,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 39,
+        "line": 39,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 53,
+        "line": 53,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 69,
+        "line": 69,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    }
+  ],
+  "engine": "terraform",
+  "locals": [
+    {
+      "name": "local.location",
+      "value": {
+        "display": "var.location",
+        "references": [
+          "var.location"
+        ],
+        "source": {
+          "endLine": 9,
+          "line": 9,
+          "path": "ai-ml/mlops-v2/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.resource_group_name",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix, var.environment, var.project_name",
+        "references": [
+          "local.resource_suffix",
+          "var.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 12,
+          "line": 12,
+          "path": "ai-ml/mlops-v2/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.resource_suffix",
+      "value": {
+        "display": "random_string.suffix.result",
+        "references": [
+          "random_string.suffix"
+        ],
+        "source": {
+          "endLine": 10,
+          "line": 10,
+          "path": "ai-ml/mlops-v2/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    }
+  ],
+  "modules": [],
+  "projection": "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+  "relationships": [
+    {
+      "detailId": "",
+      "field": "storage_account_name",
+      "from": "azurerm_storage_container.models",
+      "id": "edge.0355de7d6db839bf8aaf",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 32,
+        "line": 32,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_storage_container.models"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_container_registry.main",
+      "id": "edge.06556c52b43ac7d7cf29",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "ai-ml/mlops-v2/container-registry.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_container_registry.main"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.key_vault",
+      "id": "edge.0664cab6314e60fa8595",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 40,
+        "line": 40,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_key_vault.main",
+      "via": "azurerm_monitor_diagnostic_setting.key_vault"
+    },
+    {
+      "detailId": "",
+      "field": "principal_id",
+      "from": "azurerm_role_assignment.aml_workspace_key_vault",
+      "id": "edge.1e3932ba13a197b49b14",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 31,
+        "line": 31,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_machine_learning_workspace.main",
+      "via": "azurerm_role_assignment.aml_workspace_key_vault"
+    },
+    {
+      "detailId": "",
+      "field": "log_analytics_workspace_id",
+      "from": "azurerm_monitor_diagnostic_setting.aml_workspace",
+      "id": "edge.1ed63e8a5950ba9a8ce6",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 25,
+        "line": 25,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_monitor_diagnostic_setting.aml_workspace"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.aml_workspace",
+      "id": "edge.20ba4cb4c2c4a5e6e5b1",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 24,
+        "line": 24,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_machine_learning_workspace.main",
+      "via": "azurerm_monitor_diagnostic_setting.aml_workspace"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.container_registry",
+      "id": "edge.281e6acc719a2a85cfd3",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 70,
+        "line": 70,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_container_registry.main",
+      "via": "azurerm_monitor_diagnostic_setting.container_registry"
+    },
+    {
+      "detailId": "",
+      "field": "scope",
+      "from": "azurerm_role_assignment.aml_workspace_acr",
+      "id": "edge.2a0e5c6ccd31b3c04c73",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_container_registry.main",
+      "via": "azurerm_role_assignment.aml_workspace_acr"
+    },
+    {
+      "detailId": "",
+      "field": "scope",
+      "from": "azurerm_role_assignment.aml_workspace_storage",
+      "id": "edge.336506b91415876c9809",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 15,
+        "line": 15,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_role_assignment.aml_workspace_storage"
+    },
+    {
+      "detailId": "",
+      "field": "machine_learning_workspace_id",
+      "from": "azurerm_machine_learning_compute_cluster.main",
+      "id": "edge.3f55def37237044332d5",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_machine_learning_workspace.main",
+      "via": "azurerm_machine_learning_compute_cluster.main"
+    },
+    {
+      "detailId": "",
+      "field": "principal_id",
+      "from": "azurerm_role_assignment.aml_workspace_acr",
+      "id": "edge.4074535dcc779114adb3",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 24,
+        "line": 24,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_machine_learning_workspace.main",
+      "via": "azurerm_role_assignment.aml_workspace_acr"
+    },
+    {
+      "detailId": "",
+      "field": "scope",
+      "from": "azurerm_role_assignment.compute_cluster_storage",
+      "id": "edge.413c15364aff992e4e1f",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 36,
+        "line": 36,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_role_assignment.compute_cluster_storage"
+    },
+    {
+      "detailId": "",
+      "field": "principal_id",
+      "from": "azurerm_role_assignment.aml_workspace_storage",
+      "id": "edge.45715bb1f419ea8abca8",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 17,
+        "line": 17,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_machine_learning_workspace.main",
+      "via": "azurerm_role_assignment.aml_workspace_storage"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_log_analytics_workspace.main",
+      "id": "edge.4be0267b6900703f6c09",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_log_analytics_workspace.main"
+    },
+    {
+      "detailId": "",
+      "field": "principal_id",
+      "from": "azurerm_role_assignment.compute_cluster_storage",
+      "id": "edge.5065a35e4a20c34c6e75",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 38,
+        "line": 38,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_machine_learning_compute_cluster.main",
+      "via": "azurerm_role_assignment.compute_cluster_storage"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_storage_account.main",
+      "id": "edge.53f74d679dd938bf445c",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_storage_account.main"
+    },
+    {
+      "detailId": "",
+      "field": "storage_account_name",
+      "from": "azurerm_storage_container.processed_data",
+      "id": "edge.558b864c50e281c4091c",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 26,
+        "line": 26,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_storage_container.processed_data"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_container_registry.main",
+      "id": "edge.5ed600a4ac6ca0aeeb24",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "ai-ml/mlops-v2/container-registry.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_container_registry.main"
+    },
+    {
+      "detailId": "",
+      "field": "storage_account_name",
+      "from": "azurerm_storage_container.raw_data",
+      "id": "edge.608a6031d636561fbf4d",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_storage_container.raw_data"
+    },
+    {
+      "detailId": "",
+      "field": "application_insights_id",
+      "from": "azurerm_machine_learning_workspace.main",
+      "id": "edge.6206720b94dafaa591ec",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_application_insights.main",
+      "via": "azurerm_machine_learning_workspace.main"
+    },
+    {
+      "detailId": "",
+      "field": "principal_id",
+      "from": "azurerm_role_assignment.compute_cluster_acr",
+      "id": "edge.68267ef6f7b76f69832f",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 45,
+        "line": 45,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_machine_learning_compute_cluster.main",
+      "via": "azurerm_role_assignment.compute_cluster_acr"
+    },
+    {
+      "detailId": "",
+      "field": "storage_account_id",
+      "from": "azurerm_machine_learning_workspace.main",
+      "id": "edge.696252f7ac234b3bb474",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_machine_learning_workspace.main"
+    },
+    {
+      "detailId": "",
+      "field": "workspace_id",
+      "from": "azurerm_application_insights.main",
+      "id": "edge.6dda6c79f9966a8943a6",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_application_insights.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_machine_learning_workspace.main",
+      "id": "edge.71dad1aaa0cf2d71c164",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_machine_learning_workspace.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_machine_learning_compute_instance.main",
+      "id": "edge.758d37474bde726cade6",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 40,
+        "line": 40,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_machine_learning_compute_instance.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_key_vault.main",
+      "id": "edge.866b9b96ee99d0dbe6c7",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "ai-ml/mlops-v2/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_key_vault.main"
+    },
+    {
+      "detailId": "",
+      "field": "machine_learning_workspace_id",
+      "from": "azurerm_machine_learning_compute_instance.main",
+      "id": "edge.89e8769624f3dfe61976",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 41,
+        "line": 41,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_machine_learning_workspace.main",
+      "via": "azurerm_machine_learning_compute_instance.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_key_vault.main",
+      "id": "edge.91aa9389788804120dcc",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "ai-ml/mlops-v2/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_key_vault.main"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.storage_blob",
+      "id": "edge.9b89394bf99abf91a75c",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 54,
+        "line": 54,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_monitor_diagnostic_setting.storage_blob"
+    },
+    {
+      "detailId": "",
+      "field": "log_analytics_workspace_id",
+      "from": "azurerm_monitor_diagnostic_setting.container_registry",
+      "id": "edge.9e12311de3e6e9eeeaee",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 71,
+        "line": 71,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_monitor_diagnostic_setting.container_registry"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_application_insights.main",
+      "id": "edge.a0f178e3e1ac77022dea",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_application_insights.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_machine_learning_compute_cluster.main",
+      "id": "edge.a6811787de55732d495e",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_machine_learning_compute_cluster.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_storage_account.main",
+      "id": "edge.b6607c1875e7bc89e777",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_storage_account.main"
+    },
+    {
+      "detailId": "",
+      "field": "scope",
+      "from": "azurerm_role_assignment.aml_workspace_key_vault",
+      "id": "edge.bc2ff789f9cd4a816101",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 29,
+        "line": 29,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_key_vault.main",
+      "via": "azurerm_role_assignment.aml_workspace_key_vault"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_application_insights.main",
+      "id": "edge.c0b1ee013b7933bb3c4d",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 15,
+        "line": 15,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_application_insights.main"
+    },
+    {
+      "detailId": "",
+      "field": "container_registry_id",
+      "from": "azurerm_machine_learning_workspace.main",
+      "id": "edge.d6330f5bd549aa8ec2b2",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_container_registry.main",
+      "via": "azurerm_machine_learning_workspace.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_log_analytics_workspace.main",
+      "id": "edge.d722d306ef58772e1e58",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_log_analytics_workspace.main"
+    },
+    {
+      "detailId": "",
+      "field": "scope",
+      "from": "azurerm_role_assignment.compute_cluster_acr",
+      "id": "edge.db6c26698c631c91afa9",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 43,
+        "line": 43,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_container_registry.main",
+      "via": "azurerm_role_assignment.compute_cluster_acr"
+    },
+    {
+      "detailId": "",
+      "field": "log_analytics_workspace_id",
+      "from": "azurerm_monitor_diagnostic_setting.key_vault",
+      "id": "edge.e8e27d8059f4161706f5",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 41,
+        "line": 41,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_monitor_diagnostic_setting.key_vault"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_machine_learning_workspace.main",
+      "id": "edge.f712f859a0e179442788",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_machine_learning_workspace.main"
+    },
+    {
+      "detailId": "",
+      "field": "log_analytics_workspace_id",
+      "from": "azurerm_monitor_diagnostic_setting.storage_blob",
+      "id": "edge.f7ae7518c0cbe4907139",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 55,
+        "line": 55,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_monitor_diagnostic_setting.storage_blob"
+    },
+    {
+      "detailId": "",
+      "field": "key_vault_id",
+      "from": "azurerm_machine_learning_workspace.main",
+      "id": "edge.ff2b368b024e8c03d1d0",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_key_vault.main",
+      "via": "azurerm_machine_learning_workspace.main"
+    }
+  ],
+  "resources": [
+    {
+      "address": "azurerm_application_insights.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.4a85496cc1a99f8406e3",
+      "localName": "main",
+      "resourceType": "azurerm_application_insights",
+      "role": "service",
+      "source": {
+        "endLine": 19,
+        "line": 11,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "application insights",
+      "values": {
+        "application_type": {
+          "references": [],
+          "source": {
+            "endLine": 17,
+            "line": 17,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "web"
+        },
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 12,
+            "line": 12,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 14,
+            "line": 14,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.app_insights_name",
+          "references": [
+            "local.app_insights_name"
+          ],
+          "source": {
+            "endLine": 13,
+            "line": 13,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 15,
+            "line": 15,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 16,
+            "line": 16,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_container_registry.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.299a5824ce1aff1f6154",
+      "localName": "main",
+      "resourceType": "azurerm_container_registry",
+      "role": "service",
+      "source": {
+        "endLine": 8,
+        "line": 1,
+        "path": "ai-ml/mlops-v2/container-registry.tf",
+        "precision": "block"
+      },
+      "typeLabel": "container registry",
+      "values": {
+        "admin_enabled": {
+          "references": [],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "ai-ml/mlops-v2/container-registry.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": false
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "ai-ml/mlops-v2/container-registry.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.acr_name",
+          "references": [
+            "local.acr_name"
+          ],
+          "source": {
+            "endLine": 2,
+            "line": 2,
+            "path": "ai-ml/mlops-v2/container-registry.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "ai-ml/mlops-v2/container-registry.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "display": "var.acr_sku",
+          "references": [
+            "var.acr_sku"
+          ],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "ai-ml/mlops-v2/container-registry.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.a6fabefbd246f3be28d0",
+      "localName": "main",
+      "resourceType": "azurerm_key_vault",
+      "role": "service",
+      "source": {
+        "endLine": 13,
+        "line": 3,
+        "path": "ai-ml/mlops-v2/key-vault.tf",
+        "precision": "block"
+      },
+      "typeLabel": "key vault",
+      "values": {
+        "enable_rbac_authorization": {
+          "references": [],
+          "source": {
+            "endLine": 11,
+            "line": 11,
+            "path": "ai-ml/mlops-v2/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "ai-ml/mlops-v2/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.key_vault_name",
+          "references": [
+            "local.key_vault_name"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "ai-ml/mlops-v2/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "purge_protection_enabled": {
+          "references": [],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "ai-ml/mlops-v2/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "ai-ml/mlops-v2/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku_name": {
+          "references": [],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "ai-ml/mlops-v2/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "standard"
+        },
+        "soft_delete_retention_days": {
+          "references": [],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "ai-ml/mlops-v2/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": 7
+        }
+      }
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.0f4a62db297567da0eb3",
+      "localName": "main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "role": "service",
+      "source": {
+        "endLine": 9,
+        "line": 1,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "log analytics workspace",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 2,
+            "line": 2,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.log_analytics_name",
+          "references": [
+            "local.log_analytics_name"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "retention_in_days": {
+          "display": "local.log_retention_days",
+          "references": [
+            "local.log_retention_days"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "references": [],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "PerGB2018"
+        }
+      }
+    },
+    {
+      "address": "azurerm_machine_learning_compute_cluster.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.da6c04bb03cb4df19fcc",
+          "kind": "scale_settings",
+          "source": {
+            "endLine": 28,
+            "line": 24,
+            "path": "ai-ml/mlops-v2/machine-learning.tf",
+            "precision": "block"
+          },
+          "values": {
+            "max_node_count": {
+              "display": "var.compute_cluster_max_nodes",
+              "references": [
+                "var.compute_cluster_max_nodes"
+              ],
+              "source": {
+                "endLine": 26,
+                "line": 26,
+                "path": "ai-ml/mlops-v2/machine-learning.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "min_node_count": {
+              "display": "var.compute_cluster_min_nodes",
+              "references": [
+                "var.compute_cluster_min_nodes"
+              ],
+              "source": {
+                "endLine": 25,
+                "line": 25,
+                "path": "ai-ml/mlops-v2/machine-learning.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "scale_down_nodes_after_idle_duration": {
+              "references": [],
+              "source": {
+                "endLine": 27,
+                "line": 27,
+                "path": "ai-ml/mlops-v2/machine-learning.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "PT15M"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.d2a91d6acab85fd68ea6",
+          "kind": "identity",
+          "source": {
+            "endLine": 32,
+            "line": 30,
+            "path": "ai-ml/mlops-v2/machine-learning.tf",
+            "precision": "block"
+          },
+          "values": {
+            "type": {
+              "references": [],
+              "source": {
+                "endLine": 31,
+                "line": 31,
+                "path": "ai-ml/mlops-v2/machine-learning.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "SystemAssigned"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.dd19db0f30a15d10910a",
+      "localName": "main",
+      "resourceType": "azurerm_machine_learning_compute_cluster",
+      "role": "service",
+      "source": {
+        "endLine": 35,
+        "line": 17,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "typeLabel": "machine learning compute cluster",
+      "values": {
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 19,
+            "line": 19,
+            "path": "ai-ml/mlops-v2/machine-learning.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "machine_learning_workspace_id": {
+          "display": "azurerm_machine_learning_workspace.main.id",
+          "references": [
+            "azurerm_machine_learning_workspace.main"
+          ],
+          "source": {
+            "endLine": 20,
+            "line": 20,
+            "path": "ai-ml/mlops-v2/machine-learning.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, var.project_name",
+          "references": [
+            "local.environment",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 18,
+            "line": 18,
+            "path": "ai-ml/mlops-v2/machine-learning.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "vm_priority": {
+          "display": "var.compute_cluster_vm_priority",
+          "references": [
+            "var.compute_cluster_vm_priority"
+          ],
+          "source": {
+            "endLine": 21,
+            "line": 21,
+            "path": "ai-ml/mlops-v2/machine-learning.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "vm_size": {
+          "display": "var.compute_cluster_vm_size",
+          "references": [
+            "var.compute_cluster_vm_size"
+          ],
+          "source": {
+            "endLine": 22,
+            "line": 22,
+            "path": "ai-ml/mlops-v2/machine-learning.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_machine_learning_compute_instance.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.ce3a9770811d453f35df",
+          "kind": "identity",
+          "source": {
+            "endLine": 46,
+            "line": 44,
+            "path": "ai-ml/mlops-v2/machine-learning.tf",
+            "precision": "block"
+          },
+          "values": {
+            "type": {
+              "references": [],
+              "source": {
+                "endLine": 45,
+                "line": 45,
+                "path": "ai-ml/mlops-v2/machine-learning.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "SystemAssigned"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.f1458c3560688aa9ece0",
+      "localName": "main",
+      "resourceType": "azurerm_machine_learning_compute_instance",
+      "role": "service",
+      "source": {
+        "endLine": 49,
+        "line": 37,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "typeLabel": "machine learning compute instance",
+      "values": {
+        "count": {
+          "display": "var.enable_compute_instance ? 1 : 0",
+          "references": [
+            "var.enable_compute_instance"
+          ],
+          "source": {
+            "endLine": 38,
+            "line": 38,
+            "path": "ai-ml/mlops-v2/machine-learning.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 40,
+            "line": 40,
+            "path": "ai-ml/mlops-v2/machine-learning.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "machine_learning_workspace_id": {
+          "display": "azurerm_machine_learning_workspace.main.id",
+          "references": [
+            "azurerm_machine_learning_workspace.main"
+          ],
+          "source": {
+            "endLine": 41,
+            "line": 41,
+            "path": "ai-ml/mlops-v2/machine-learning.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, var.project_name",
+          "references": [
+            "local.environment",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 39,
+            "line": 39,
+            "path": "ai-ml/mlops-v2/machine-learning.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_machine_size": {
+          "display": "var.compute_instance_vm_size",
+          "references": [
+            "var.compute_instance_vm_size"
+          ],
+          "source": {
+            "endLine": 42,
+            "line": 42,
+            "path": "ai-ml/mlops-v2/machine-learning.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_machine_learning_workspace.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.904f257ebd327079fd8d",
+          "kind": "identity",
+          "source": {
+            "endLine": 12,
+            "line": 10,
+            "path": "ai-ml/mlops-v2/machine-learning.tf",
+            "precision": "block"
+          },
+          "values": {
+            "type": {
+              "references": [],
+              "source": {
+                "endLine": 11,
+                "line": 11,
+                "path": "ai-ml/mlops-v2/machine-learning.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "SystemAssigned"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.c888790fa10b508a4707",
+      "localName": "main",
+      "resourceType": "azurerm_machine_learning_workspace",
+      "role": "service",
+      "source": {
+        "endLine": 15,
+        "line": 1,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "typeLabel": "machine learning workspace",
+      "values": {
+        "application_insights_id": {
+          "display": "azurerm_application_insights.main.id",
+          "references": [
+            "azurerm_application_insights.main"
+          ],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "ai-ml/mlops-v2/machine-learning.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "container_registry_id": {
+          "display": "azurerm_container_registry.main.id",
+          "references": [
+            "azurerm_container_registry.main"
+          ],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "ai-ml/mlops-v2/machine-learning.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "key_vault_id": {
+          "display": "azurerm_key_vault.main.id",
+          "references": [
+            "azurerm_key_vault.main"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "ai-ml/mlops-v2/machine-learning.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "ai-ml/mlops-v2/machine-learning.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.aml_workspace_name",
+          "references": [
+            "local.aml_workspace_name"
+          ],
+          "source": {
+            "endLine": 2,
+            "line": 2,
+            "path": "ai-ml/mlops-v2/machine-learning.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "ai-ml/mlops-v2/machine-learning.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "storage_account_id": {
+          "display": "azurerm_storage_account.main.id",
+          "references": [
+            "azurerm_storage_account.main"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "ai-ml/mlops-v2/machine-learning.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.aml_workspace",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.e448b1042a14212bef4e",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 27,
+            "line": 27,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 27,
+                "line": 27,
+                "path": "ai-ml/mlops-v2/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AmlComputeClusterEvent"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.0a172eef175028e6c45f",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 28,
+            "line": 28,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 28,
+                "line": 28,
+                "path": "ai-ml/mlops-v2/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AmlComputeJobEvent"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.2a01cf7125df19a4e070",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 29,
+            "line": 29,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 29,
+                "line": 29,
+                "path": "ai-ml/mlops-v2/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AmlRunStatusChangedEvent"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.08da1f757f6df427b3d2",
+          "kind": "metric",
+          "source": {
+            "endLine": 34,
+            "line": 31,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 32,
+                "line": 32,
+                "path": "ai-ml/mlops-v2/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllMetrics"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 33,
+                "line": 33,
+                "path": "ai-ml/mlops-v2/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.ff4ba97cd1e2666dc610",
+      "localName": "aml_workspace",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 35,
+        "line": 21,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 22,
+            "line": 22,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 25,
+            "line": 25,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, var.project_name",
+          "references": [
+            "local.environment",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 23,
+            "line": 23,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "target_resource_id": {
+          "display": "azurerm_machine_learning_workspace.main.id",
+          "references": [
+            "azurerm_machine_learning_workspace.main"
+          ],
+          "source": {
+            "endLine": 24,
+            "line": 24,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.container_registry",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.c0139d7fbd8194966b04",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 73,
+            "line": 73,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 73,
+                "line": 73,
+                "path": "ai-ml/mlops-v2/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "ContainerRegistryRepositoryEvents"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.5686cddf56026e94558d",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 74,
+            "line": 74,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 74,
+                "line": 74,
+                "path": "ai-ml/mlops-v2/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "ContainerRegistryLoginEvents"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.b0567364bbdf6d2c534e",
+          "kind": "metric",
+          "source": {
+            "endLine": 79,
+            "line": 76,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 77,
+                "line": 77,
+                "path": "ai-ml/mlops-v2/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllMetrics"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 78,
+                "line": 78,
+                "path": "ai-ml/mlops-v2/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.4a187882a89eff60e81b",
+      "localName": "container_registry",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 80,
+        "line": 67,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 68,
+            "line": 68,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 71,
+            "line": 71,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, var.project_name",
+          "references": [
+            "local.environment",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 69,
+            "line": 69,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "target_resource_id": {
+          "display": "azurerm_container_registry.main.id",
+          "references": [
+            "azurerm_container_registry.main"
+          ],
+          "source": {
+            "endLine": 70,
+            "line": 70,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.key_vault",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.8e8f473f37ba63b2a0ab",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 43,
+            "line": 43,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 43,
+                "line": 43,
+                "path": "ai-ml/mlops-v2/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AuditEvent"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.e15bad371cfcb6a0f852",
+          "kind": "metric",
+          "source": {
+            "endLine": 48,
+            "line": 45,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 46,
+                "line": 46,
+                "path": "ai-ml/mlops-v2/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllMetrics"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 47,
+                "line": 47,
+                "path": "ai-ml/mlops-v2/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.f51a8ab931cffd586e88",
+      "localName": "key_vault",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 49,
+        "line": 37,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 38,
+            "line": 38,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 41,
+            "line": 41,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, var.project_name",
+          "references": [
+            "local.environment",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 39,
+            "line": 39,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "target_resource_id": {
+          "display": "azurerm_key_vault.main.id",
+          "references": [
+            "azurerm_key_vault.main"
+          ],
+          "source": {
+            "endLine": 40,
+            "line": 40,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.storage_blob",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.8f47a7fa467ed9b8cc6c",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 57,
+            "line": 57,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 57,
+                "line": 57,
+                "path": "ai-ml/mlops-v2/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "StorageRead"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.7d74d306f0e77d7aa946",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 58,
+            "line": 58,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 58,
+                "line": 58,
+                "path": "ai-ml/mlops-v2/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "StorageWrite"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.2c65c9470f91a7d32fda",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 59,
+            "line": 59,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 59,
+                "line": 59,
+                "path": "ai-ml/mlops-v2/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "StorageDelete"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.f0e62a572f1bacdb47b3",
+          "kind": "metric",
+          "source": {
+            "endLine": 64,
+            "line": 61,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 62,
+                "line": 62,
+                "path": "ai-ml/mlops-v2/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Transaction"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 63,
+                "line": 63,
+                "path": "ai-ml/mlops-v2/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.ca65841af0c67108a368",
+      "localName": "storage_blob",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 65,
+        "line": 51,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 52,
+            "line": 52,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 55,
+            "line": 55,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, var.project_name",
+          "references": [
+            "local.environment",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 53,
+            "line": 53,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "target_resource_id": {
+          "display": "Unresolved expression; references: azurerm_storage_account.main",
+          "references": [
+            "azurerm_storage_account.main"
+          ],
+          "source": {
+            "endLine": 54,
+            "line": 54,
+            "path": "ai-ml/mlops-v2/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.a38ada1dcbce2c73f5e9",
+      "localName": "main",
+      "resourceType": "azurerm_resource_group",
+      "role": "scope",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "ai-ml/mlops-v2/resource-group.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Resource group",
+      "values": {
+        "location": {
+          "display": "local.location",
+          "references": [
+            "local.location"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "ai-ml/mlops-v2/resource-group.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.resource_group_name",
+          "references": [
+            "local.resource_group_name"
+          ],
+          "source": {
+            "endLine": 2,
+            "line": 2,
+            "path": "ai-ml/mlops-v2/resource-group.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_role_assignment.aml_workspace_acr",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.068d0b76db6ba52d0173",
+      "localName": "aml_workspace_acr",
+      "resourceType": "azurerm_role_assignment",
+      "role": "service",
+      "source": {
+        "endLine": 25,
+        "line": 21,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "typeLabel": "role assignment",
+      "values": {
+        "principal_id": {
+          "display": "azurerm_machine_learning_workspace.main.identity[0].principal_id",
+          "references": [
+            "azurerm_machine_learning_workspace.main"
+          ],
+          "source": {
+            "endLine": 24,
+            "line": 24,
+            "path": "ai-ml/mlops-v2/rbac.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "role_definition_name": {
+          "references": [],
+          "source": {
+            "endLine": 23,
+            "line": 23,
+            "path": "ai-ml/mlops-v2/rbac.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "AcrPull"
+        },
+        "scope": {
+          "display": "azurerm_container_registry.main.id",
+          "references": [
+            "azurerm_container_registry.main"
+          ],
+          "source": {
+            "endLine": 22,
+            "line": 22,
+            "path": "ai-ml/mlops-v2/rbac.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_role_assignment.aml_workspace_key_vault",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.53b7cdd7ce25db0c4350",
+      "localName": "aml_workspace_key_vault",
+      "resourceType": "azurerm_role_assignment",
+      "role": "service",
+      "source": {
+        "endLine": 32,
+        "line": 28,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "typeLabel": "role assignment",
+      "values": {
+        "principal_id": {
+          "display": "azurerm_machine_learning_workspace.main.identity[0].principal_id",
+          "references": [
+            "azurerm_machine_learning_workspace.main"
+          ],
+          "source": {
+            "endLine": 31,
+            "line": 31,
+            "path": "ai-ml/mlops-v2/rbac.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "role_definition_name": {
+          "references": [],
+          "source": {
+            "endLine": 30,
+            "line": 30,
+            "path": "ai-ml/mlops-v2/rbac.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Key Vault Secrets User"
+        },
+        "scope": {
+          "display": "azurerm_key_vault.main.id",
+          "references": [
+            "azurerm_key_vault.main"
+          ],
+          "source": {
+            "endLine": 29,
+            "line": 29,
+            "path": "ai-ml/mlops-v2/rbac.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_role_assignment.aml_workspace_storage",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.2ed70c7ab0a92258b39d",
+      "localName": "aml_workspace_storage",
+      "resourceType": "azurerm_role_assignment",
+      "role": "service",
+      "source": {
+        "endLine": 18,
+        "line": 14,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "typeLabel": "role assignment",
+      "values": {
+        "principal_id": {
+          "display": "azurerm_machine_learning_workspace.main.identity[0].principal_id",
+          "references": [
+            "azurerm_machine_learning_workspace.main"
+          ],
+          "source": {
+            "endLine": 17,
+            "line": 17,
+            "path": "ai-ml/mlops-v2/rbac.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "role_definition_name": {
+          "references": [],
+          "source": {
+            "endLine": 16,
+            "line": 16,
+            "path": "ai-ml/mlops-v2/rbac.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Storage Blob Data Contributor"
+        },
+        "scope": {
+          "display": "azurerm_storage_account.main.id",
+          "references": [
+            "azurerm_storage_account.main"
+          ],
+          "source": {
+            "endLine": 15,
+            "line": 15,
+            "path": "ai-ml/mlops-v2/rbac.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_role_assignment.compute_cluster_acr",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.84aba43ec50147851e1c",
+      "localName": "compute_cluster_acr",
+      "resourceType": "azurerm_role_assignment",
+      "role": "service",
+      "source": {
+        "endLine": 46,
+        "line": 42,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "typeLabel": "role assignment",
+      "values": {
+        "principal_id": {
+          "display": "azurerm_machine_learning_compute_cluster.main.identity[0].principal_id",
+          "references": [
+            "azurerm_machine_learning_compute_cluster.main"
+          ],
+          "source": {
+            "endLine": 45,
+            "line": 45,
+            "path": "ai-ml/mlops-v2/rbac.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "role_definition_name": {
+          "references": [],
+          "source": {
+            "endLine": 44,
+            "line": 44,
+            "path": "ai-ml/mlops-v2/rbac.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "AcrPull"
+        },
+        "scope": {
+          "display": "azurerm_container_registry.main.id",
+          "references": [
+            "azurerm_container_registry.main"
+          ],
+          "source": {
+            "endLine": 43,
+            "line": 43,
+            "path": "ai-ml/mlops-v2/rbac.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_role_assignment.compute_cluster_storage",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.c98c437d57b04549b13a",
+      "localName": "compute_cluster_storage",
+      "resourceType": "azurerm_role_assignment",
+      "role": "service",
+      "source": {
+        "endLine": 39,
+        "line": 35,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "typeLabel": "role assignment",
+      "values": {
+        "principal_id": {
+          "display": "azurerm_machine_learning_compute_cluster.main.identity[0].principal_id",
+          "references": [
+            "azurerm_machine_learning_compute_cluster.main"
+          ],
+          "source": {
+            "endLine": 38,
+            "line": 38,
+            "path": "ai-ml/mlops-v2/rbac.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "role_definition_name": {
+          "references": [],
+          "source": {
+            "endLine": 37,
+            "line": 37,
+            "path": "ai-ml/mlops-v2/rbac.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Storage Blob Data Contributor"
+        },
+        "scope": {
+          "display": "azurerm_storage_account.main.id",
+          "references": [
+            "azurerm_storage_account.main"
+          ],
+          "source": {
+            "endLine": 36,
+            "line": 36,
+            "path": "ai-ml/mlops-v2/rbac.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_account.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.f3e255c10c2a8e511e72",
+          "kind": "blob_properties",
+          "source": {
+            "endLine": 13,
+            "line": 11,
+            "path": "ai-ml/mlops-v2/storage.tf",
+            "precision": "block"
+          },
+          "values": {
+            "versioning_enabled": {
+              "references": [],
+              "source": {
+                "endLine": 12,
+                "line": 12,
+                "path": "ai-ml/mlops-v2/storage.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.df600033724c11734ea8",
+      "localName": "main",
+      "resourceType": "azurerm_storage_account",
+      "role": "service",
+      "source": {
+        "endLine": 16,
+        "line": 1,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "typeLabel": "storage account",
+      "values": {
+        "account_kind": {
+          "references": [],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "ai-ml/mlops-v2/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "StorageV2"
+        },
+        "account_replication_type": {
+          "display": "var.storage_replication_type",
+          "references": [
+            "var.storage_replication_type"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "ai-ml/mlops-v2/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "account_tier": {
+          "references": [],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "ai-ml/mlops-v2/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Standard"
+        },
+        "is_hns_enabled": {
+          "references": [],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "ai-ml/mlops-v2/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "ai-ml/mlops-v2/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "min_tls_version": {
+          "references": [],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "ai-ml/mlops-v2/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "TLS1_2"
+        },
+        "name": {
+          "display": "local.storage_account_name",
+          "references": [
+            "local.storage_account_name"
+          ],
+          "source": {
+            "endLine": 2,
+            "line": 2,
+            "path": "ai-ml/mlops-v2/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "ai-ml/mlops-v2/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_container.models",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.d24694cfcb8d09905ad8",
+      "localName": "models",
+      "resourceType": "azurerm_storage_container",
+      "role": "service",
+      "source": {
+        "endLine": 34,
+        "line": 30,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "typeLabel": "storage container",
+      "values": {
+        "container_access_type": {
+          "references": [],
+          "source": {
+            "endLine": 33,
+            "line": 33,
+            "path": "ai-ml/mlops-v2/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "private"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 31,
+            "line": 31,
+            "path": "ai-ml/mlops-v2/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "models"
+        },
+        "storage_account_name": {
+          "display": "azurerm_storage_account.main.name",
+          "references": [
+            "azurerm_storage_account.main"
+          ],
+          "source": {
+            "endLine": 32,
+            "line": 32,
+            "path": "ai-ml/mlops-v2/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_container.processed_data",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.dcc0d648ec53218faedd",
+      "localName": "processed_data",
+      "resourceType": "azurerm_storage_container",
+      "role": "service",
+      "source": {
+        "endLine": 28,
+        "line": 24,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "typeLabel": "storage container",
+      "values": {
+        "container_access_type": {
+          "references": [],
+          "source": {
+            "endLine": 27,
+            "line": 27,
+            "path": "ai-ml/mlops-v2/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "private"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 25,
+            "line": 25,
+            "path": "ai-ml/mlops-v2/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "processed-data"
+        },
+        "storage_account_name": {
+          "display": "azurerm_storage_account.main.name",
+          "references": [
+            "azurerm_storage_account.main"
+          ],
+          "source": {
+            "endLine": 26,
+            "line": 26,
+            "path": "ai-ml/mlops-v2/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_container.raw_data",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.4081183b7357852d48fe",
+      "localName": "raw_data",
+      "resourceType": "azurerm_storage_container",
+      "role": "service",
+      "source": {
+        "endLine": 22,
+        "line": 18,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "typeLabel": "storage container",
+      "values": {
+        "container_access_type": {
+          "references": [],
+          "source": {
+            "endLine": 21,
+            "line": 21,
+            "path": "ai-ml/mlops-v2/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "private"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 19,
+            "line": 19,
+            "path": "ai-ml/mlops-v2/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "raw-data"
+        },
+        "storage_account_name": {
+          "display": "azurerm_storage_account.main.name",
+          "references": [
+            "azurerm_storage_account.main"
+          ],
+          "source": {
+            "endLine": 20,
+            "line": 20,
+            "path": "ai-ml/mlops-v2/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "random_string.suffix",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.35871f82f87c10a2b3ce",
+      "localName": "suffix",
+      "resourceType": "random_string",
+      "role": "service",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "ai-ml/mlops-v2/locals.tf",
+        "precision": "block"
+      },
+      "typeLabel": "random string",
+      "values": {
+        "length": {
+          "references": [],
+          "source": {
+            "endLine": 2,
+            "line": 2,
+            "path": "ai-ml/mlops-v2/locals.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": 6
+        },
+        "upper": {
+          "references": [],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "ai-ml/mlops-v2/locals.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": false
+        }
+      }
+    }
+  ],
+  "settings": [
+    {
+      "block": "resource",
+      "field": "application_type",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 17,
+        "line": 17,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "web",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 17,
+          "line": 17,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "web"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_monitoring ? 1 : 0 [INPUT DEFAULT: var.enable_monitoring default true]",
+      "value": {
+        "display": "var.enable_monitoring ? 1 : 0",
+        "references": [
+          "var.enable_monitoring"
+        ],
+        "source": {
+          "endLine": 12,
+          "line": 12,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 14,
+          "line": 14,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 13,
+        "line": 13,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "local.app_insights_name",
+      "value": {
+        "display": "local.app_insights_name",
+        "references": [
+          "local.app_insights_name"
+        ],
+        "source": {
+          "endLine": 13,
+          "line": 13,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 15,
+        "line": 15,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 15,
+          "line": 15,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "workspace_id",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_log_analytics_workspace.main[0].id",
+      "value": {
+        "display": "azurerm_log_analytics_workspace.main[0].id",
+        "references": [
+          "azurerm_log_analytics_workspace.main"
+        ],
+        "source": {
+          "endLine": 16,
+          "line": 16,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "admin_enabled",
+      "resource": "azurerm_container_registry.main",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "ai-ml/mlops-v2/container-registry.tf",
+        "precision": "block"
+      },
+      "text": "false",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 6,
+          "line": 6,
+          "path": "ai-ml/mlops-v2/container-registry.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": false
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_container_registry.main",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "ai-ml/mlops-v2/container-registry.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 4,
+          "line": 4,
+          "path": "ai-ml/mlops-v2/container-registry.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_container_registry.main",
+      "source": {
+        "endLine": 2,
+        "line": 2,
+        "path": "ai-ml/mlops-v2/container-registry.tf",
+        "precision": "block"
+      },
+      "text": "local.acr_name",
+      "value": {
+        "display": "local.acr_name",
+        "references": [
+          "local.acr_name"
+        ],
+        "source": {
+          "endLine": 2,
+          "line": 2,
+          "path": "ai-ml/mlops-v2/container-registry.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_container_registry.main",
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "ai-ml/mlops-v2/container-registry.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 3,
+          "line": 3,
+          "path": "ai-ml/mlops-v2/container-registry.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "sku",
+      "resource": "azurerm_container_registry.main",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "ai-ml/mlops-v2/container-registry.tf",
+        "precision": "block"
+      },
+      "text": "var.acr_sku [INPUT DEFAULT: var.acr_sku default Standard]",
+      "value": {
+        "display": "var.acr_sku",
+        "references": [
+          "var.acr_sku"
+        ],
+        "source": {
+          "endLine": 5,
+          "line": 5,
+          "path": "ai-ml/mlops-v2/container-registry.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "enable_rbac_authorization",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "ai-ml/mlops-v2/key-vault.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 11,
+          "line": 11,
+          "path": "ai-ml/mlops-v2/key-vault.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "ai-ml/mlops-v2/key-vault.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 5,
+          "line": 5,
+          "path": "ai-ml/mlops-v2/key-vault.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "ai-ml/mlops-v2/key-vault.tf",
+        "precision": "block"
+      },
+      "text": "local.key_vault_name",
+      "value": {
+        "display": "local.key_vault_name",
+        "references": [
+          "local.key_vault_name"
+        ],
+        "source": {
+          "endLine": 4,
+          "line": 4,
+          "path": "ai-ml/mlops-v2/key-vault.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "purge_protection_enabled",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "ai-ml/mlops-v2/key-vault.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 9,
+          "line": 9,
+          "path": "ai-ml/mlops-v2/key-vault.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "ai-ml/mlops-v2/key-vault.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 6,
+          "line": 6,
+          "path": "ai-ml/mlops-v2/key-vault.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "sku_name",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "ai-ml/mlops-v2/key-vault.tf",
+        "precision": "block"
+      },
+      "text": "standard",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 8,
+          "line": 8,
+          "path": "ai-ml/mlops-v2/key-vault.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "standard"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "soft_delete_retention_days",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "ai-ml/mlops-v2/key-vault.tf",
+        "precision": "block"
+      },
+      "text": "7",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 10,
+          "line": 10,
+          "path": "ai-ml/mlops-v2/key-vault.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 7
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 2,
+        "line": 2,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_monitoring ? 1 : 0 [INPUT DEFAULT: var.enable_monitoring default true]",
+      "value": {
+        "display": "var.enable_monitoring ? 1 : 0",
+        "references": [
+          "var.enable_monitoring"
+        ],
+        "source": {
+          "endLine": 2,
+          "line": 2,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 4,
+          "line": 4,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "local.log_analytics_name",
+      "value": {
+        "display": "local.log_analytics_name",
+        "references": [
+          "local.log_analytics_name"
+        ],
+        "source": {
+          "endLine": 3,
+          "line": 3,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 5,
+          "line": 5,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "retention_in_days",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "local.log_retention_days",
+      "value": {
+        "display": "local.log_retention_days",
+        "references": [
+          "local.log_retention_days"
+        ],
+        "source": {
+          "endLine": 7,
+          "line": 7,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "sku",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "PerGB2018",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 6,
+          "line": 6,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "PerGB2018"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_machine_learning_compute_cluster.main",
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 19,
+          "line": 19,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "machine_learning_workspace_id",
+      "resource": "azurerm_machine_learning_compute_cluster.main",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_machine_learning_workspace.main.id",
+      "value": {
+        "display": "azurerm_machine_learning_workspace.main.id",
+        "references": [
+          "azurerm_machine_learning_workspace.main"
+        ],
+        "source": {
+          "endLine": 20,
+          "line": 20,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_machine_learning_compute_cluster.main",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, var.project_name",
+        "references": [
+          "local.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 18,
+          "line": 18,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "vm_priority",
+      "resource": "azurerm_machine_learning_compute_cluster.main",
+      "source": {
+        "endLine": 21,
+        "line": 21,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "var.compute_cluster_vm_priority [INPUT DEFAULT: var.compute_cluster_vm_priority default Dedicated]",
+      "value": {
+        "display": "var.compute_cluster_vm_priority",
+        "references": [
+          "var.compute_cluster_vm_priority"
+        ],
+        "source": {
+          "endLine": 21,
+          "line": 21,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "vm_size",
+      "resource": "azurerm_machine_learning_compute_cluster.main",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "var.compute_cluster_vm_size [INPUT DEFAULT: var.compute_cluster_vm_size default Standard_DS3_v2]",
+      "value": {
+        "display": "var.compute_cluster_vm_size",
+        "references": [
+          "var.compute_cluster_vm_size"
+        ],
+        "source": {
+          "endLine": 22,
+          "line": 22,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/scale_settings[@L24]",
+      "field": "max_node_count",
+      "resource": "azurerm_machine_learning_compute_cluster.main",
+      "source": {
+        "endLine": 26,
+        "line": 26,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "var.compute_cluster_max_nodes [INPUT DEFAULT: var.compute_cluster_max_nodes default 4]",
+      "value": {
+        "display": "var.compute_cluster_max_nodes",
+        "references": [
+          "var.compute_cluster_max_nodes"
+        ],
+        "source": {
+          "endLine": 26,
+          "line": 26,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/scale_settings[@L24]",
+      "field": "min_node_count",
+      "resource": "azurerm_machine_learning_compute_cluster.main",
+      "source": {
+        "endLine": 25,
+        "line": 25,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "var.compute_cluster_min_nodes [INPUT DEFAULT: var.compute_cluster_min_nodes default 0]",
+      "value": {
+        "display": "var.compute_cluster_min_nodes",
+        "references": [
+          "var.compute_cluster_min_nodes"
+        ],
+        "source": {
+          "endLine": 25,
+          "line": 25,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/scale_settings[@L24]",
+      "field": "scale_down_nodes_after_idle_duration",
+      "resource": "azurerm_machine_learning_compute_cluster.main",
+      "source": {
+        "endLine": 27,
+        "line": 27,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "PT15M",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 27,
+          "line": 27,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "PT15M"
+      }
+    },
+    {
+      "block": "resource/identity[@L30]",
+      "field": "type",
+      "resource": "azurerm_machine_learning_compute_cluster.main",
+      "source": {
+        "endLine": 31,
+        "line": 31,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "SystemAssigned",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 31,
+          "line": 31,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "SystemAssigned"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_machine_learning_compute_instance.main",
+      "source": {
+        "endLine": 38,
+        "line": 38,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_compute_instance ? 1 : 0 [INPUT DEFAULT: var.enable_compute_instance default false]",
+      "value": {
+        "display": "var.enable_compute_instance ? 1 : 0",
+        "references": [
+          "var.enable_compute_instance"
+        ],
+        "source": {
+          "endLine": 38,
+          "line": 38,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_machine_learning_compute_instance.main",
+      "source": {
+        "endLine": 40,
+        "line": 40,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 40,
+          "line": 40,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "machine_learning_workspace_id",
+      "resource": "azurerm_machine_learning_compute_instance.main",
+      "source": {
+        "endLine": 41,
+        "line": 41,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_machine_learning_workspace.main.id",
+      "value": {
+        "display": "azurerm_machine_learning_workspace.main.id",
+        "references": [
+          "azurerm_machine_learning_workspace.main"
+        ],
+        "source": {
+          "endLine": 41,
+          "line": 41,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_machine_learning_compute_instance.main",
+      "source": {
+        "endLine": 39,
+        "line": 39,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, var.project_name",
+        "references": [
+          "local.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 39,
+          "line": 39,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "virtual_machine_size",
+      "resource": "azurerm_machine_learning_compute_instance.main",
+      "source": {
+        "endLine": 42,
+        "line": 42,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "var.compute_instance_vm_size [INPUT DEFAULT: var.compute_instance_vm_size default Standard_DS3_v2]",
+      "value": {
+        "display": "var.compute_instance_vm_size",
+        "references": [
+          "var.compute_instance_vm_size"
+        ],
+        "source": {
+          "endLine": 42,
+          "line": 42,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/identity[@L44]",
+      "field": "type",
+      "resource": "azurerm_machine_learning_compute_instance.main",
+      "source": {
+        "endLine": 45,
+        "line": 45,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "SystemAssigned",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 45,
+          "line": 45,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "SystemAssigned"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "application_insights_id",
+      "resource": "azurerm_machine_learning_workspace.main",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_application_insights.main.id",
+      "value": {
+        "display": "azurerm_application_insights.main.id",
+        "references": [
+          "azurerm_application_insights.main"
+        ],
+        "source": {
+          "endLine": 5,
+          "line": 5,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "container_registry_id",
+      "resource": "azurerm_machine_learning_workspace.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_container_registry.main.id",
+      "value": {
+        "display": "azurerm_container_registry.main.id",
+        "references": [
+          "azurerm_container_registry.main"
+        ],
+        "source": {
+          "endLine": 8,
+          "line": 8,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "key_vault_id",
+      "resource": "azurerm_machine_learning_workspace.main",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_key_vault.main.id",
+      "value": {
+        "display": "azurerm_key_vault.main.id",
+        "references": [
+          "azurerm_key_vault.main"
+        ],
+        "source": {
+          "endLine": 6,
+          "line": 6,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_machine_learning_workspace.main",
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 3,
+          "line": 3,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_machine_learning_workspace.main",
+      "source": {
+        "endLine": 2,
+        "line": 2,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "local.aml_workspace_name",
+      "value": {
+        "display": "local.aml_workspace_name",
+        "references": [
+          "local.aml_workspace_name"
+        ],
+        "source": {
+          "endLine": 2,
+          "line": 2,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_machine_learning_workspace.main",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 4,
+          "line": 4,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "storage_account_id",
+      "resource": "azurerm_machine_learning_workspace.main",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_storage_account.main.id",
+      "value": {
+        "display": "azurerm_storage_account.main.id",
+        "references": [
+          "azurerm_storage_account.main"
+        ],
+        "source": {
+          "endLine": 7,
+          "line": 7,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/identity[@L10]",
+      "field": "type",
+      "resource": "azurerm_machine_learning_workspace.main",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "text": "SystemAssigned",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 11,
+          "line": 11,
+          "path": "ai-ml/mlops-v2/machine-learning.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "SystemAssigned"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_monitor_diagnostic_setting.aml_workspace",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_monitoring ? 1 : 0 [INPUT DEFAULT: var.enable_monitoring default true]",
+      "value": {
+        "display": "var.enable_monitoring ? 1 : 0",
+        "references": [
+          "var.enable_monitoring"
+        ],
+        "source": {
+          "endLine": 22,
+          "line": 22,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "log_analytics_workspace_id",
+      "resource": "azurerm_monitor_diagnostic_setting.aml_workspace",
+      "source": {
+        "endLine": 25,
+        "line": 25,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_log_analytics_workspace.main[0].id",
+      "value": {
+        "display": "azurerm_log_analytics_workspace.main[0].id",
+        "references": [
+          "azurerm_log_analytics_workspace.main"
+        ],
+        "source": {
+          "endLine": 25,
+          "line": 25,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_monitor_diagnostic_setting.aml_workspace",
+      "source": {
+        "endLine": 23,
+        "line": 23,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, var.project_name",
+        "references": [
+          "local.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 23,
+          "line": 23,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "target_resource_id",
+      "resource": "azurerm_monitor_diagnostic_setting.aml_workspace",
+      "source": {
+        "endLine": 24,
+        "line": 24,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_machine_learning_workspace.main.id",
+      "value": {
+        "display": "azurerm_machine_learning_workspace.main.id",
+        "references": [
+          "azurerm_machine_learning_workspace.main"
+        ],
+        "source": {
+          "endLine": 24,
+          "line": 24,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/enabled_log[@L27]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.aml_workspace",
+      "source": {
+        "endLine": 27,
+        "line": 27,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "AmlComputeClusterEvent",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 27,
+          "line": 27,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AmlComputeClusterEvent"
+      }
+    },
+    {
+      "block": "resource/enabled_log[@L28]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.aml_workspace",
+      "source": {
+        "endLine": 28,
+        "line": 28,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "AmlComputeJobEvent",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 28,
+          "line": 28,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AmlComputeJobEvent"
+      }
+    },
+    {
+      "block": "resource/enabled_log[@L29]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.aml_workspace",
+      "source": {
+        "endLine": 29,
+        "line": 29,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "AmlRunStatusChangedEvent",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 29,
+          "line": 29,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AmlRunStatusChangedEvent"
+      }
+    },
+    {
+      "block": "resource/metric[@L31]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.aml_workspace",
+      "source": {
+        "endLine": 32,
+        "line": 32,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "AllMetrics",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 32,
+          "line": 32,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AllMetrics"
+      }
+    },
+    {
+      "block": "resource/metric[@L31]",
+      "field": "enabled",
+      "resource": "azurerm_monitor_diagnostic_setting.aml_workspace",
+      "source": {
+        "endLine": 33,
+        "line": 33,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 33,
+          "line": 33,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_monitor_diagnostic_setting.container_registry",
+      "source": {
+        "endLine": 68,
+        "line": 68,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_monitoring ? 1 : 0 [INPUT DEFAULT: var.enable_monitoring default true]",
+      "value": {
+        "display": "var.enable_monitoring ? 1 : 0",
+        "references": [
+          "var.enable_monitoring"
+        ],
+        "source": {
+          "endLine": 68,
+          "line": 68,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "log_analytics_workspace_id",
+      "resource": "azurerm_monitor_diagnostic_setting.container_registry",
+      "source": {
+        "endLine": 71,
+        "line": 71,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_log_analytics_workspace.main[0].id",
+      "value": {
+        "display": "azurerm_log_analytics_workspace.main[0].id",
+        "references": [
+          "azurerm_log_analytics_workspace.main"
+        ],
+        "source": {
+          "endLine": 71,
+          "line": 71,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_monitor_diagnostic_setting.container_registry",
+      "source": {
+        "endLine": 69,
+        "line": 69,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, var.project_name",
+        "references": [
+          "local.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 69,
+          "line": 69,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "target_resource_id",
+      "resource": "azurerm_monitor_diagnostic_setting.container_registry",
+      "source": {
+        "endLine": 70,
+        "line": 70,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_container_registry.main.id",
+      "value": {
+        "display": "azurerm_container_registry.main.id",
+        "references": [
+          "azurerm_container_registry.main"
+        ],
+        "source": {
+          "endLine": 70,
+          "line": 70,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/enabled_log[@L73]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.container_registry",
+      "source": {
+        "endLine": 73,
+        "line": 73,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "ContainerRegistryRepositoryEvents",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 73,
+          "line": 73,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "ContainerRegistryRepositoryEvents"
+      }
+    },
+    {
+      "block": "resource/enabled_log[@L74]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.container_registry",
+      "source": {
+        "endLine": 74,
+        "line": 74,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "ContainerRegistryLoginEvents",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 74,
+          "line": 74,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "ContainerRegistryLoginEvents"
+      }
+    },
+    {
+      "block": "resource/metric[@L76]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.container_registry",
+      "source": {
+        "endLine": 77,
+        "line": 77,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "AllMetrics",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 77,
+          "line": 77,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AllMetrics"
+      }
+    },
+    {
+      "block": "resource/metric[@L76]",
+      "field": "enabled",
+      "resource": "azurerm_monitor_diagnostic_setting.container_registry",
+      "source": {
+        "endLine": 78,
+        "line": 78,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 78,
+          "line": 78,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_monitor_diagnostic_setting.key_vault",
+      "source": {
+        "endLine": 38,
+        "line": 38,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_monitoring ? 1 : 0 [INPUT DEFAULT: var.enable_monitoring default true]",
+      "value": {
+        "display": "var.enable_monitoring ? 1 : 0",
+        "references": [
+          "var.enable_monitoring"
+        ],
+        "source": {
+          "endLine": 38,
+          "line": 38,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "log_analytics_workspace_id",
+      "resource": "azurerm_monitor_diagnostic_setting.key_vault",
+      "source": {
+        "endLine": 41,
+        "line": 41,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_log_analytics_workspace.main[0].id",
+      "value": {
+        "display": "azurerm_log_analytics_workspace.main[0].id",
+        "references": [
+          "azurerm_log_analytics_workspace.main"
+        ],
+        "source": {
+          "endLine": 41,
+          "line": 41,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_monitor_diagnostic_setting.key_vault",
+      "source": {
+        "endLine": 39,
+        "line": 39,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, var.project_name",
+        "references": [
+          "local.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 39,
+          "line": 39,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "target_resource_id",
+      "resource": "azurerm_monitor_diagnostic_setting.key_vault",
+      "source": {
+        "endLine": 40,
+        "line": 40,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_key_vault.main.id",
+      "value": {
+        "display": "azurerm_key_vault.main.id",
+        "references": [
+          "azurerm_key_vault.main"
+        ],
+        "source": {
+          "endLine": 40,
+          "line": 40,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/enabled_log[@L43]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.key_vault",
+      "source": {
+        "endLine": 43,
+        "line": 43,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "AuditEvent",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 43,
+          "line": 43,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AuditEvent"
+      }
+    },
+    {
+      "block": "resource/metric[@L45]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.key_vault",
+      "source": {
+        "endLine": 46,
+        "line": 46,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "AllMetrics",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 46,
+          "line": 46,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AllMetrics"
+      }
+    },
+    {
+      "block": "resource/metric[@L45]",
+      "field": "enabled",
+      "resource": "azurerm_monitor_diagnostic_setting.key_vault",
+      "source": {
+        "endLine": 47,
+        "line": 47,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 47,
+          "line": 47,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_monitor_diagnostic_setting.storage_blob",
+      "source": {
+        "endLine": 52,
+        "line": 52,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_monitoring ? 1 : 0 [INPUT DEFAULT: var.enable_monitoring default true]",
+      "value": {
+        "display": "var.enable_monitoring ? 1 : 0",
+        "references": [
+          "var.enable_monitoring"
+        ],
+        "source": {
+          "endLine": 52,
+          "line": 52,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "log_analytics_workspace_id",
+      "resource": "azurerm_monitor_diagnostic_setting.storage_blob",
+      "source": {
+        "endLine": 55,
+        "line": 55,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_log_analytics_workspace.main[0].id",
+      "value": {
+        "display": "azurerm_log_analytics_workspace.main[0].id",
+        "references": [
+          "azurerm_log_analytics_workspace.main"
+        ],
+        "source": {
+          "endLine": 55,
+          "line": 55,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_monitor_diagnostic_setting.storage_blob",
+      "source": {
+        "endLine": 53,
+        "line": 53,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, var.project_name",
+        "references": [
+          "local.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 53,
+          "line": 53,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "target_resource_id",
+      "resource": "azurerm_monitor_diagnostic_setting.storage_blob",
+      "source": {
+        "endLine": 54,
+        "line": 54,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: azurerm_storage_account.main",
+      "value": {
+        "display": "Unresolved expression; references: azurerm_storage_account.main",
+        "references": [
+          "azurerm_storage_account.main"
+        ],
+        "source": {
+          "endLine": 54,
+          "line": 54,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/enabled_log[@L57]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.storage_blob",
+      "source": {
+        "endLine": 57,
+        "line": 57,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "StorageRead",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 57,
+          "line": 57,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "StorageRead"
+      }
+    },
+    {
+      "block": "resource/enabled_log[@L58]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.storage_blob",
+      "source": {
+        "endLine": 58,
+        "line": 58,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "StorageWrite",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 58,
+          "line": 58,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "StorageWrite"
+      }
+    },
+    {
+      "block": "resource/enabled_log[@L59]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.storage_blob",
+      "source": {
+        "endLine": 59,
+        "line": 59,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "StorageDelete",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 59,
+          "line": 59,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "StorageDelete"
+      }
+    },
+    {
+      "block": "resource/metric[@L61]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.storage_blob",
+      "source": {
+        "endLine": 62,
+        "line": 62,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "Transaction",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 62,
+          "line": 62,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Transaction"
+      }
+    },
+    {
+      "block": "resource/metric[@L61]",
+      "field": "enabled",
+      "resource": "azurerm_monitor_diagnostic_setting.storage_blob",
+      "source": {
+        "endLine": 63,
+        "line": 63,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 63,
+          "line": 63,
+          "path": "ai-ml/mlops-v2/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "ai-ml/mlops-v2/resource-group.tf",
+        "precision": "block"
+      },
+      "text": "local.location",
+      "value": {
+        "display": "local.location",
+        "references": [
+          "local.location"
+        ],
+        "source": {
+          "endLine": 3,
+          "line": 3,
+          "path": "ai-ml/mlops-v2/resource-group.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 2,
+        "line": 2,
+        "path": "ai-ml/mlops-v2/resource-group.tf",
+        "precision": "block"
+      },
+      "text": "local.resource_group_name",
+      "value": {
+        "display": "local.resource_group_name",
+        "references": [
+          "local.resource_group_name"
+        ],
+        "source": {
+          "endLine": 2,
+          "line": 2,
+          "path": "ai-ml/mlops-v2/resource-group.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "principal_id",
+      "resource": "azurerm_role_assignment.aml_workspace_acr",
+      "source": {
+        "endLine": 24,
+        "line": 24,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_machine_learning_workspace.main.identity[0].principal_id",
+      "value": {
+        "display": "azurerm_machine_learning_workspace.main.identity[0].principal_id",
+        "references": [
+          "azurerm_machine_learning_workspace.main"
+        ],
+        "source": {
+          "endLine": 24,
+          "line": 24,
+          "path": "ai-ml/mlops-v2/rbac.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "role_definition_name",
+      "resource": "azurerm_role_assignment.aml_workspace_acr",
+      "source": {
+        "endLine": 23,
+        "line": 23,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "text": "AcrPull",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 23,
+          "line": 23,
+          "path": "ai-ml/mlops-v2/rbac.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AcrPull"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "scope",
+      "resource": "azurerm_role_assignment.aml_workspace_acr",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_container_registry.main.id",
+      "value": {
+        "display": "azurerm_container_registry.main.id",
+        "references": [
+          "azurerm_container_registry.main"
+        ],
+        "source": {
+          "endLine": 22,
+          "line": 22,
+          "path": "ai-ml/mlops-v2/rbac.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "principal_id",
+      "resource": "azurerm_role_assignment.aml_workspace_key_vault",
+      "source": {
+        "endLine": 31,
+        "line": 31,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_machine_learning_workspace.main.identity[0].principal_id",
+      "value": {
+        "display": "azurerm_machine_learning_workspace.main.identity[0].principal_id",
+        "references": [
+          "azurerm_machine_learning_workspace.main"
+        ],
+        "source": {
+          "endLine": 31,
+          "line": 31,
+          "path": "ai-ml/mlops-v2/rbac.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "role_definition_name",
+      "resource": "azurerm_role_assignment.aml_workspace_key_vault",
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "text": "Key Vault Secrets User",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 30,
+          "line": 30,
+          "path": "ai-ml/mlops-v2/rbac.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Key Vault Secrets User"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "scope",
+      "resource": "azurerm_role_assignment.aml_workspace_key_vault",
+      "source": {
+        "endLine": 29,
+        "line": 29,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_key_vault.main.id",
+      "value": {
+        "display": "azurerm_key_vault.main.id",
+        "references": [
+          "azurerm_key_vault.main"
+        ],
+        "source": {
+          "endLine": 29,
+          "line": 29,
+          "path": "ai-ml/mlops-v2/rbac.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "principal_id",
+      "resource": "azurerm_role_assignment.aml_workspace_storage",
+      "source": {
+        "endLine": 17,
+        "line": 17,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_machine_learning_workspace.main.identity[0].principal_id",
+      "value": {
+        "display": "azurerm_machine_learning_workspace.main.identity[0].principal_id",
+        "references": [
+          "azurerm_machine_learning_workspace.main"
+        ],
+        "source": {
+          "endLine": 17,
+          "line": 17,
+          "path": "ai-ml/mlops-v2/rbac.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "role_definition_name",
+      "resource": "azurerm_role_assignment.aml_workspace_storage",
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "text": "Storage Blob Data Contributor",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 16,
+          "line": 16,
+          "path": "ai-ml/mlops-v2/rbac.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Storage Blob Data Contributor"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "scope",
+      "resource": "azurerm_role_assignment.aml_workspace_storage",
+      "source": {
+        "endLine": 15,
+        "line": 15,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_storage_account.main.id",
+      "value": {
+        "display": "azurerm_storage_account.main.id",
+        "references": [
+          "azurerm_storage_account.main"
+        ],
+        "source": {
+          "endLine": 15,
+          "line": 15,
+          "path": "ai-ml/mlops-v2/rbac.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "principal_id",
+      "resource": "azurerm_role_assignment.compute_cluster_acr",
+      "source": {
+        "endLine": 45,
+        "line": 45,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_machine_learning_compute_cluster.main.identity[0].principal_id",
+      "value": {
+        "display": "azurerm_machine_learning_compute_cluster.main.identity[0].principal_id",
+        "references": [
+          "azurerm_machine_learning_compute_cluster.main"
+        ],
+        "source": {
+          "endLine": 45,
+          "line": 45,
+          "path": "ai-ml/mlops-v2/rbac.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "role_definition_name",
+      "resource": "azurerm_role_assignment.compute_cluster_acr",
+      "source": {
+        "endLine": 44,
+        "line": 44,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "text": "AcrPull",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 44,
+          "line": 44,
+          "path": "ai-ml/mlops-v2/rbac.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AcrPull"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "scope",
+      "resource": "azurerm_role_assignment.compute_cluster_acr",
+      "source": {
+        "endLine": 43,
+        "line": 43,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_container_registry.main.id",
+      "value": {
+        "display": "azurerm_container_registry.main.id",
+        "references": [
+          "azurerm_container_registry.main"
+        ],
+        "source": {
+          "endLine": 43,
+          "line": 43,
+          "path": "ai-ml/mlops-v2/rbac.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "principal_id",
+      "resource": "azurerm_role_assignment.compute_cluster_storage",
+      "source": {
+        "endLine": 38,
+        "line": 38,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_machine_learning_compute_cluster.main.identity[0].principal_id",
+      "value": {
+        "display": "azurerm_machine_learning_compute_cluster.main.identity[0].principal_id",
+        "references": [
+          "azurerm_machine_learning_compute_cluster.main"
+        ],
+        "source": {
+          "endLine": 38,
+          "line": 38,
+          "path": "ai-ml/mlops-v2/rbac.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "role_definition_name",
+      "resource": "azurerm_role_assignment.compute_cluster_storage",
+      "source": {
+        "endLine": 37,
+        "line": 37,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "text": "Storage Blob Data Contributor",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 37,
+          "line": 37,
+          "path": "ai-ml/mlops-v2/rbac.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Storage Blob Data Contributor"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "scope",
+      "resource": "azurerm_role_assignment.compute_cluster_storage",
+      "source": {
+        "endLine": 36,
+        "line": 36,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_storage_account.main.id",
+      "value": {
+        "display": "azurerm_storage_account.main.id",
+        "references": [
+          "azurerm_storage_account.main"
+        ],
+        "source": {
+          "endLine": 36,
+          "line": 36,
+          "path": "ai-ml/mlops-v2/rbac.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "account_kind",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "text": "StorageV2",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 7,
+          "line": 7,
+          "path": "ai-ml/mlops-v2/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "StorageV2"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "account_replication_type",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "text": "var.storage_replication_type [INPUT DEFAULT: var.storage_replication_type default LRS]",
+      "value": {
+        "display": "var.storage_replication_type",
+        "references": [
+          "var.storage_replication_type"
+        ],
+        "source": {
+          "endLine": 6,
+          "line": 6,
+          "path": "ai-ml/mlops-v2/storage.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "account_tier",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "text": "Standard",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 5,
+          "line": 5,
+          "path": "ai-ml/mlops-v2/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Standard"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "is_hns_enabled",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 8,
+          "line": 8,
+          "path": "ai-ml/mlops-v2/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 4,
+          "line": 4,
+          "path": "ai-ml/mlops-v2/storage.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "min_tls_version",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "text": "TLS1_2",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 9,
+          "line": 9,
+          "path": "ai-ml/mlops-v2/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "TLS1_2"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 2,
+        "line": 2,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "text": "local.storage_account_name",
+      "value": {
+        "display": "local.storage_account_name",
+        "references": [
+          "local.storage_account_name"
+        ],
+        "source": {
+          "endLine": 2,
+          "line": 2,
+          "path": "ai-ml/mlops-v2/storage.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 3,
+          "line": 3,
+          "path": "ai-ml/mlops-v2/storage.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/blob_properties[@L11]",
+      "field": "versioning_enabled",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 12,
+          "line": 12,
+          "path": "ai-ml/mlops-v2/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "container_access_type",
+      "resource": "azurerm_storage_container.models",
+      "source": {
+        "endLine": 33,
+        "line": 33,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "text": "private",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 33,
+          "line": 33,
+          "path": "ai-ml/mlops-v2/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "private"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_storage_container.models",
+      "source": {
+        "endLine": 31,
+        "line": 31,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "text": "models",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 31,
+          "line": 31,
+          "path": "ai-ml/mlops-v2/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "models"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "storage_account_name",
+      "resource": "azurerm_storage_container.models",
+      "source": {
+        "endLine": 32,
+        "line": 32,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_storage_account.main.name",
+      "value": {
+        "display": "azurerm_storage_account.main.name",
+        "references": [
+          "azurerm_storage_account.main"
+        ],
+        "source": {
+          "endLine": 32,
+          "line": 32,
+          "path": "ai-ml/mlops-v2/storage.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "container_access_type",
+      "resource": "azurerm_storage_container.processed_data",
+      "source": {
+        "endLine": 27,
+        "line": 27,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "text": "private",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 27,
+          "line": 27,
+          "path": "ai-ml/mlops-v2/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "private"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_storage_container.processed_data",
+      "source": {
+        "endLine": 25,
+        "line": 25,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "text": "processed-data",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 25,
+          "line": 25,
+          "path": "ai-ml/mlops-v2/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "processed-data"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "storage_account_name",
+      "resource": "azurerm_storage_container.processed_data",
+      "source": {
+        "endLine": 26,
+        "line": 26,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_storage_account.main.name",
+      "value": {
+        "display": "azurerm_storage_account.main.name",
+        "references": [
+          "azurerm_storage_account.main"
+        ],
+        "source": {
+          "endLine": 26,
+          "line": 26,
+          "path": "ai-ml/mlops-v2/storage.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "container_access_type",
+      "resource": "azurerm_storage_container.raw_data",
+      "source": {
+        "endLine": 21,
+        "line": 21,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "text": "private",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 21,
+          "line": 21,
+          "path": "ai-ml/mlops-v2/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "private"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_storage_container.raw_data",
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "text": "raw-data",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 19,
+          "line": 19,
+          "path": "ai-ml/mlops-v2/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "raw-data"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "storage_account_name",
+      "resource": "azurerm_storage_container.raw_data",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_storage_account.main.name",
+      "value": {
+        "display": "azurerm_storage_account.main.name",
+        "references": [
+          "azurerm_storage_account.main"
+        ],
+        "source": {
+          "endLine": 20,
+          "line": 20,
+          "path": "ai-ml/mlops-v2/storage.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "length",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 2,
+        "line": 2,
+        "path": "ai-ml/mlops-v2/locals.tf",
+        "precision": "block"
+      },
+      "text": "6",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 2,
+          "line": 2,
+          "path": "ai-ml/mlops-v2/locals.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 6
+      }
+    },
+    {
+      "block": "resource",
+      "field": "upper",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "ai-ml/mlops-v2/locals.tf",
+        "precision": "block"
+      },
+      "text": "false",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 4,
+          "line": 4,
+          "path": "ai-ml/mlops-v2/locals.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": false
+      }
+    }
+  ],
+  "sourceDirectory": "ai-ml/mlops-v2",
+  "status": "diagnostic-draft",
+  "unprojectedFields": [
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_container_registry.main",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "ai-ml/mlops-v2/container-registry.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "ai-ml/mlops-v2/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "ai-ml/mlops-v2/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_machine_learning_compute_cluster.main",
+      "source": {
+        "endLine": 34,
+        "line": 34,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_machine_learning_compute_instance.main",
+      "source": {
+        "endLine": 48,
+        "line": 48,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_machine_learning_workspace.main",
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "ai-ml/mlops-v2/resource-group.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 15,
+        "line": 15,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "ai-ml/mlops-v2/locals.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,1189 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_container_registry.main",
+      "resourceType": "azurerm_container_registry",
+      "source": {
+        "endLine": 9,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/acr.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_firewall.main",
+      "resourceType": "azurerm_firewall",
+      "source": {
+        "endLine": 142,
+        "line": 121,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_firewall_policy.main",
+      "resourceType": "azurerm_firewall_policy",
+      "source": {
+        "endLine": 70,
+        "line": 63,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_firewall_policy_rule_collection_group.aks",
+      "resourceType": "azurerm_firewall_policy_rule_collection_group",
+      "source": {
+        "endLine": 119,
+        "line": 72,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 16,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_kubernetes_cluster.main",
+      "resourceType": "azurerm_kubernetes_cluster",
+      "source": {
+        "endLine": 63,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/aks.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_kubernetes_cluster_node_pool.user",
+      "resourceType": "azurerm_kubernetes_cluster_node_pool",
+      "source": {
+        "endLine": 78,
+        "line": 65,
+        "path": "compute/aks-secure-baseline-pci/aks.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 9,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.aks",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 28,
+        "line": 11,
+        "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.firewall",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 44,
+        "line": 30,
+        "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_public_ip.firewall",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 52,
+        "line": 44,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_public_ip.firewall_mgmt",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 61,
+        "line": 54,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.aks_acr_pull",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 15,
+        "line": 11,
+        "path": "compute/aks-secure-baseline-pci/acr.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_route_table.aks",
+      "resourceType": "azurerm_route_table",
+      "source": {
+        "endLine": 157,
+        "line": 144,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.aks_nodes",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 14,
+        "line": 9,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.aks_pods",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 28,
+        "line": 16,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.firewall",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 35,
+        "line": 30,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.firewall_mgmt",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 42,
+        "line": 37,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_route_table_association.aks_nodes",
+      "resourceType": "azurerm_subnet_route_table_association",
+      "source": {
+        "endLine": 162,
+        "line": 159,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.aks",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 6,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network.main",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 7,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 7,
+        "line": 3,
+        "path": "compute/aks-secure-baseline-pci/locals.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "fieldsUnprojected": [
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_container_registry.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "compute/aks-secure-baseline-pci/acr.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_firewall.main",
+      "source": {
+        "endLine": 129,
+        "line": 129,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_firewall_policy.main",
+      "source": {
+        "endLine": 68,
+        "line": 68,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "compute/aks-secure-baseline-pci/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "compute/aks-secure-baseline-pci/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_kubernetes_cluster.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "compute/aks-secure-baseline-pci/aks.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_kubernetes_cluster_node_pool.user",
+      "source": {
+        "endLine": 77,
+        "line": 77,
+        "path": "compute/aks-secure-baseline-pci/aks.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_public_ip.firewall",
+      "source": {
+        "endLine": 51,
+        "line": 51,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_public_ip.firewall_mgmt",
+      "source": {
+        "endLine": 60,
+        "line": 60,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "compute/aks-secure-baseline-pci/resource-group.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_route_table.aks",
+      "source": {
+        "endLine": 149,
+        "line": 149,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_user_assigned_identity.aks",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "compute/aks-secure-baseline-pci/identity.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "compute/aks-secure-baseline-pci/locals.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "omittedResources": [
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.aks",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.aks",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aks_acr_pull",
+        "azurerm_route_table.aks",
+        "azurerm_subnet_route_table_association.aks_nodes",
+        "random_string.suffix"
+      ],
+      "page": "map-overview",
+      "resources": [
+        "azurerm_container_registry.main",
+        "azurerm_firewall.main",
+        "azurerm_key_vault.main",
+        "azurerm_kubernetes_cluster.main",
+        "azurerm_kubernetes_cluster_node_pool.user",
+        "azurerm_subnet.aks_nodes",
+        "azurerm_subnet.aks_pods",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_user_assigned_identity.aks",
+        "azurerm_virtual_network.main"
+      ],
+      "settings": [
+        "azurerm_container_registry.main|resource|admin_enabled|6",
+        "azurerm_container_registry.main|resource|public_network_access_enabled|7",
+        "azurerm_container_registry.main|resource|sku|5",
+        "azurerm_firewall.main|resource|sku_name|125",
+        "azurerm_firewall.main|resource|sku_tier|126",
+        "azurerm_firewall.main|resource|zones|127",
+        "azurerm_key_vault.main|resource/network_acls[@L12]|bypass|14",
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|9",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|8",
+        "azurerm_key_vault.main|resource|sku_name|6",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|7",
+        "azurerm_kubernetes_cluster.main|resource/network_profile[@L29]|network_plugin_mode|31",
+        "azurerm_kubernetes_cluster.main|resource/network_profile[@L29]|network_plugin|30",
+        "azurerm_kubernetes_cluster.main|resource|private_cluster_enabled|7",
+        "azurerm_subnet.aks_nodes|resource|address_prefixes|13",
+        "azurerm_subnet.aks_pods|resource|address_prefixes|20",
+        "azurerm_subnet.firewall_mgmt|resource|address_prefixes|41",
+        "azurerm_subnet.firewall|resource|address_prefixes|34",
+        "azurerm_virtual_network.main|resource|address_space|5"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_kubernetes_cluster.main",
+        "azurerm_kubernetes_cluster_node_pool.user",
+        "azurerm_monitor_diagnostic_setting.aks",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aks_acr_pull",
+        "azurerm_subnet.aks_pods",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet_route_table_association.aks_nodes",
+        "azurerm_user_assigned_identity.aks",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "map-engineering",
+      "resources": [
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.aks",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_route_table.aks",
+        "azurerm_subnet.aks_nodes"
+      ],
+      "settings": [
+        "azurerm_firewall.main|resource|sku_name|125",
+        "azurerm_firewall.main|resource|sku_tier|126",
+        "azurerm_firewall.main|resource|zones|127",
+        "azurerm_firewall_policy.main|resource/dns[@L69]|proxy_enabled|69",
+        "azurerm_firewall_policy.main|resource|sku|67",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]/rule[AllowAKSRequired]/protocols[@L100]|port|101",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]/rule[AllowAKSRequired]/protocols[@L100]|type|102",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]|action|80",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]|priority|79",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource|priority|75",
+        "azurerm_log_analytics_workspace.main|resource|retention_in_days|7",
+        "azurerm_log_analytics_workspace.main|resource|sku|6",
+        "azurerm_route_table.aks|resource/route[EgressToFirewall]|address_prefix|153",
+        "azurerm_route_table.aks|resource/route[EgressToFirewall]|next_hop_type|154",
+        "azurerm_route_table.aks|resource|bgp_route_propagation_enabled|148",
+        "azurerm_subnet.aks_nodes|resource|address_prefixes|13"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_container_registry.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.aks",
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.aks",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aks_acr_pull",
+        "azurerm_route_table.aks",
+        "azurerm_subnet.aks_nodes",
+        "azurerm_subnet.aks_pods",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet_route_table_association.aks_nodes",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "map-cluster-detail",
+      "resources": [
+        "azurerm_kubernetes_cluster.main",
+        "azurerm_kubernetes_cluster_node_pool.user",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_user_assigned_identity.aks"
+      ],
+      "settings": [
+        "azurerm_kubernetes_cluster.main|resource/default_node_pool[system]|vm_size|16",
+        "azurerm_kubernetes_cluster.main|resource/network_profile[@L29]|network_plugin_mode|31",
+        "azurerm_kubernetes_cluster.main|resource/network_profile[@L29]|network_plugin|30",
+        "azurerm_kubernetes_cluster.main|resource/network_profile[@L29]|outbound_type|34",
+        "azurerm_kubernetes_cluster.main|resource|private_cluster_enabled|7",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|enable_auto_scaling|72",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|os_disk_size_gb|75",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|vm_size|68",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|zones|76",
+        "azurerm_log_analytics_workspace.main|resource|retention_in_days|7",
+        "azurerm_log_analytics_workspace.main|resource|sku|6"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_container_registry.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_key_vault.main",
+        "azurerm_kubernetes_cluster.main",
+        "azurerm_kubernetes_cluster_node_pool.user",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.aks",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aks_acr_pull",
+        "azurerm_route_table.aks",
+        "azurerm_subnet.aks_nodes",
+        "azurerm_subnet.aks_pods",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet_route_table_association.aks_nodes",
+        "azurerm_user_assigned_identity.aks",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "firewall-rules-01",
+      "resources": [
+        "azurerm_firewall_policy_rule_collection_group.aks"
+      ],
+      "settings": [
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]/rule[AllowAKSRequired]/protocols[@L100]|port|101",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]/rule[AllowAKSRequired]/protocols[@L100]|type|102",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]/rule[AllowAKSRequired]/protocols[@L96]|port|97",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]/rule[AllowAKSRequired]/protocols[@L96]|type|98",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]/rule[AllowAKSRequired]|destination_fqdns|84",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]/rule[AllowAKSRequired]|name|82",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]/rule[AllowAKSRequired]|source_addresses|83",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]|action|80",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]|priority|79",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/network_rule_collection[nrc-aks-udp]/rule[AllowNTP]|destination_fqdns|115",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/network_rule_collection[nrc-aks-udp]/rule[AllowNTP]|destination_ports|116",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/network_rule_collection[nrc-aks-udp]/rule[AllowNTP]|name|112",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/network_rule_collection[nrc-aks-udp]/rule[AllowNTP]|protocols|113",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/network_rule_collection[nrc-aks-udp]/rule[AllowNTP]|source_addresses|114",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/network_rule_collection[nrc-aks-udp]|action|110",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/network_rule_collection[nrc-aks-udp]|priority|109"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_container_registry.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.aks",
+        "azurerm_key_vault.main",
+        "azurerm_kubernetes_cluster.main",
+        "azurerm_kubernetes_cluster_node_pool.user",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.aks",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aks_acr_pull",
+        "azurerm_subnet.aks_nodes",
+        "azurerm_subnet.aks_pods",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet_route_table_association.aks_nodes",
+        "azurerm_user_assigned_identity.aks",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "routes-01",
+      "resources": [
+        "azurerm_route_table.aks"
+      ],
+      "settings": [
+        "azurerm_route_table.aks|resource/route[EgressToFirewall]|address_prefix|153",
+        "azurerm_route_table.aks|resource/route[EgressToFirewall]|name|152",
+        "azurerm_route_table.aks|resource/route[EgressToFirewall]|next_hop_in_ip_address|155",
+        "azurerm_route_table.aks|resource/route[EgressToFirewall]|next_hop_type|154"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_container_registry.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.aks",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.aks",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aks_acr_pull",
+        "azurerm_route_table.aks",
+        "azurerm_subnet.aks_nodes",
+        "azurerm_subnet.aks_pods",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet_route_table_association.aks_nodes",
+        "azurerm_user_assigned_identity.aks",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "node-pools-01",
+      "resources": [
+        "azurerm_kubernetes_cluster.main",
+        "azurerm_kubernetes_cluster_node_pool.user"
+      ],
+      "settings": [
+        "azurerm_kubernetes_cluster.main|resource/default_node_pool[system]|enable_auto_scaling|15",
+        "azurerm_kubernetes_cluster.main|resource/default_node_pool[system]|max_count|14",
+        "azurerm_kubernetes_cluster.main|resource/default_node_pool[system]|min_count|13",
+        "azurerm_kubernetes_cluster.main|resource/default_node_pool[system]|name|11",
+        "azurerm_kubernetes_cluster.main|resource/default_node_pool[system]|node_count|12",
+        "azurerm_kubernetes_cluster.main|resource/default_node_pool[system]|pod_subnet_id|19",
+        "azurerm_kubernetes_cluster.main|resource/default_node_pool[system]|vm_size|16",
+        "azurerm_kubernetes_cluster.main|resource/default_node_pool[system]|vnet_subnet_id|18",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|enable_auto_scaling|72",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|max_count|71",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|min_count|70",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|name|66",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|node_count|69",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|pod_subnet_id|74",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|vm_size|68",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|vnet_subnet_id|73"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_kubernetes_cluster.main",
+        "azurerm_kubernetes_cluster_node_pool.user",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.aks",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aks_acr_pull",
+        "azurerm_route_table.aks",
+        "azurerm_subnet.aks_nodes",
+        "azurerm_subnet.aks_pods",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet_route_table_association.aks_nodes",
+        "azurerm_user_assigned_identity.aks",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "network-01",
+      "resources": [
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.aks",
+        "azurerm_monitor_diagnostic_setting.firewall"
+      ],
+      "settings": [
+        "azurerm_firewall.main|resource/ip_configuration[fw-ipconfig]|name|132",
+        "azurerm_firewall.main|resource/ip_configuration[fw-ipconfig]|public_ip_address_id|134",
+        "azurerm_firewall.main|resource/ip_configuration[fw-ipconfig]|subnet_id|133",
+        "azurerm_firewall.main|resource/management_ip_configuration[fw-mgmt-ipconfig]|name|138",
+        "azurerm_firewall.main|resource/management_ip_configuration[fw-mgmt-ipconfig]|public_ip_address_id|140",
+        "azurerm_firewall.main|resource/management_ip_configuration[fw-mgmt-ipconfig]|subnet_id|139",
+        "azurerm_firewall.main|resource|firewall_policy_id|128",
+        "azurerm_firewall.main|resource|location|123",
+        "azurerm_firewall.main|resource|name|122",
+        "azurerm_firewall.main|resource|resource_group_name|124",
+        "azurerm_firewall.main|resource|sku_name|125",
+        "azurerm_firewall.main|resource|sku_tier|126",
+        "azurerm_firewall.main|resource|zones|127",
+        "azurerm_firewall_policy.main|resource/dns[@L69]|proxy_enabled|69",
+        "azurerm_firewall_policy.main|resource|location|65",
+        "azurerm_firewall_policy.main|resource|name|64",
+        "azurerm_firewall_policy.main|resource|resource_group_name|66",
+        "azurerm_firewall_policy.main|resource|sku|67",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource|firewall_policy_id|74",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource|name|73",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource|priority|75",
+        "azurerm_monitor_diagnostic_setting.firewall|resource/enabled_log[@L36]|category|36",
+        "azurerm_monitor_diagnostic_setting.firewall|resource/enabled_log[@L37]|category|37",
+        "azurerm_monitor_diagnostic_setting.firewall|resource/enabled_log[@L38]|category|38",
+        "azurerm_monitor_diagnostic_setting.firewall|resource/metric[@L40]|category|41",
+        "azurerm_monitor_diagnostic_setting.firewall|resource/metric[@L40]|enabled|42",
+        "azurerm_monitor_diagnostic_setting.firewall|resource|count|31",
+        "azurerm_monitor_diagnostic_setting.firewall|resource|log_analytics_workspace_id|34",
+        "azurerm_monitor_diagnostic_setting.firewall|resource|name|32",
+        "azurerm_monitor_diagnostic_setting.firewall|resource|target_resource_id|33"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_container_registry.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_key_vault.main",
+        "azurerm_kubernetes_cluster.main",
+        "azurerm_kubernetes_cluster_node_pool.user",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.aks",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aks_acr_pull",
+        "azurerm_subnet.aks_pods",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_user_assigned_identity.aks",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "network-02",
+      "resources": [
+        "azurerm_firewall_policy_rule_collection_group.aks",
+        "azurerm_route_table.aks",
+        "azurerm_subnet.aks_nodes",
+        "azurerm_subnet_route_table_association.aks_nodes"
+      ],
+      "settings": [
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]/rule[AllowAKSRequired]/protocols[@L100]|port|101",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]/rule[AllowAKSRequired]/protocols[@L100]|type|102",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]/rule[AllowAKSRequired]/protocols[@L96]|port|97",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]/rule[AllowAKSRequired]/protocols[@L96]|type|98",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]/rule[AllowAKSRequired]|destination_fqdns|84",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]/rule[AllowAKSRequired]|name|82",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]/rule[AllowAKSRequired]|source_addresses|83",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]|action|80",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]|name|78",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/application_rule_collection[arc-aks-required]|priority|79",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/network_rule_collection[nrc-aks-udp]/rule[AllowNTP]|destination_fqdns|115",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/network_rule_collection[nrc-aks-udp]/rule[AllowNTP]|destination_ports|116",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/network_rule_collection[nrc-aks-udp]/rule[AllowNTP]|name|112",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/network_rule_collection[nrc-aks-udp]/rule[AllowNTP]|protocols|113",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/network_rule_collection[nrc-aks-udp]/rule[AllowNTP]|source_addresses|114",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/network_rule_collection[nrc-aks-udp]|action|110",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/network_rule_collection[nrc-aks-udp]|name|108",
+        "azurerm_firewall_policy_rule_collection_group.aks|resource/network_rule_collection[nrc-aks-udp]|priority|109",
+        "azurerm_route_table.aks|resource/route[EgressToFirewall]|address_prefix|153",
+        "azurerm_route_table.aks|resource/route[EgressToFirewall]|name|152",
+        "azurerm_route_table.aks|resource/route[EgressToFirewall]|next_hop_in_ip_address|155",
+        "azurerm_route_table.aks|resource/route[EgressToFirewall]|next_hop_type|154",
+        "azurerm_route_table.aks|resource|bgp_route_propagation_enabled|148",
+        "azurerm_route_table.aks|resource|location|146",
+        "azurerm_route_table.aks|resource|name|145",
+        "azurerm_route_table.aks|resource|resource_group_name|147",
+        "azurerm_subnet.aks_nodes|resource|address_prefixes|13",
+        "azurerm_subnet.aks_nodes|resource|name|10",
+        "azurerm_subnet.aks_nodes|resource|resource_group_name|11",
+        "azurerm_subnet.aks_nodes|resource|virtual_network_name|12",
+        "azurerm_subnet_route_table_association.aks_nodes|resource|route_table_id|161",
+        "azurerm_subnet_route_table_association.aks_nodes|resource|subnet_id|160"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_container_registry.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.aks",
+        "azurerm_key_vault.main",
+        "azurerm_kubernetes_cluster.main",
+        "azurerm_kubernetes_cluster_node_pool.user",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.aks",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aks_acr_pull",
+        "azurerm_route_table.aks",
+        "azurerm_subnet.aks_nodes",
+        "azurerm_subnet_route_table_association.aks_nodes",
+        "azurerm_user_assigned_identity.aks",
+        "random_string.suffix"
+      ],
+      "page": "network-03",
+      "resources": [
+        "azurerm_subnet.aks_pods",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_virtual_network.main"
+      ],
+      "settings": [
+        "azurerm_subnet.aks_pods|resource/delegation[aks-pod-delegation]/service_delegation[Microsoft.ContainerService/managedClusters]|actions|25",
+        "azurerm_subnet.aks_pods|resource/delegation[aks-pod-delegation]/service_delegation[Microsoft.ContainerService/managedClusters]|name|24",
+        "azurerm_subnet.aks_pods|resource/delegation[aks-pod-delegation]|name|22",
+        "azurerm_subnet.aks_pods|resource|address_prefixes|20",
+        "azurerm_subnet.aks_pods|resource|name|17",
+        "azurerm_subnet.aks_pods|resource|resource_group_name|18",
+        "azurerm_subnet.aks_pods|resource|virtual_network_name|19",
+        "azurerm_subnet.firewall_mgmt|resource|address_prefixes|41",
+        "azurerm_subnet.firewall_mgmt|resource|name|38",
+        "azurerm_subnet.firewall_mgmt|resource|resource_group_name|39",
+        "azurerm_subnet.firewall_mgmt|resource|virtual_network_name|40",
+        "azurerm_subnet.firewall|resource|address_prefixes|34",
+        "azurerm_subnet.firewall|resource|name|31",
+        "azurerm_subnet.firewall|resource|resource_group_name|32",
+        "azurerm_subnet.firewall|resource|virtual_network_name|33",
+        "azurerm_virtual_network.main|resource|address_space|5",
+        "azurerm_virtual_network.main|resource|location|3",
+        "azurerm_virtual_network.main|resource|name|2",
+        "azurerm_virtual_network.main|resource|resource_group_name|4"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_container_registry.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.aks",
+        "azurerm_key_vault.main",
+        "azurerm_kubernetes_cluster_node_pool.user",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.aks",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aks_acr_pull",
+        "azurerm_route_table.aks",
+        "azurerm_subnet.aks_nodes",
+        "azurerm_subnet.aks_pods",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet_route_table_association.aks_nodes",
+        "azurerm_user_assigned_identity.aks",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "compute-01",
+      "resources": [
+        "azurerm_kubernetes_cluster.main"
+      ],
+      "settings": [
+        "azurerm_kubernetes_cluster.main|resource/azure_active_directory_role_based_access_control[@L41]|azure_rbac_enabled|43",
+        "azurerm_kubernetes_cluster.main|resource/azure_active_directory_role_based_access_control[@L41]|managed|42",
+        "azurerm_kubernetes_cluster.main|resource/default_node_pool[system]|enable_auto_scaling|15",
+        "azurerm_kubernetes_cluster.main|resource/default_node_pool[system]|max_count|14",
+        "azurerm_kubernetes_cluster.main|resource/default_node_pool[system]|min_count|13",
+        "azurerm_kubernetes_cluster.main|resource/default_node_pool[system]|name|11",
+        "azurerm_kubernetes_cluster.main|resource/default_node_pool[system]|node_count|12",
+        "azurerm_kubernetes_cluster.main|resource/default_node_pool[system]|only_critical_addons_enabled|20",
+        "azurerm_kubernetes_cluster.main|resource/default_node_pool[system]|os_disk_size_gb|17",
+        "azurerm_kubernetes_cluster.main|resource/default_node_pool[system]|pod_subnet_id|19",
+        "azurerm_kubernetes_cluster.main|resource/default_node_pool[system]|vm_size|16",
+        "azurerm_kubernetes_cluster.main|resource/default_node_pool[system]|vnet_subnet_id|18",
+        "azurerm_kubernetes_cluster.main|resource/default_node_pool[system]|zones|21",
+        "azurerm_kubernetes_cluster.main|resource/identity[@L24]|identity_ids|26",
+        "azurerm_kubernetes_cluster.main|resource/identity[@L24]|type|25",
+        "azurerm_kubernetes_cluster.main|resource/key_vault_secrets_provider[@L46]|secret_rotation_enabled|47",
+        "azurerm_kubernetes_cluster.main|resource/key_vault_secrets_provider[@L46]|secret_rotation_interval|48",
+        "azurerm_kubernetes_cluster.main|resource/maintenance_window_auto_upgrade[@L53]|day_of_week|57",
+        "azurerm_kubernetes_cluster.main|resource/maintenance_window_auto_upgrade[@L53]|duration|56",
+        "azurerm_kubernetes_cluster.main|resource/network_profile[@L29]|load_balancer_sku|33",
+        "azurerm_kubernetes_cluster.main|resource/network_profile[@L29]|network_plugin_mode|31",
+        "azurerm_kubernetes_cluster.main|resource/network_profile[@L29]|network_plugin|30",
+        "azurerm_kubernetes_cluster.main|resource/network_profile[@L29]|network_policy|32",
+        "azurerm_kubernetes_cluster.main|resource/network_profile[@L29]|outbound_type|34",
+        "azurerm_kubernetes_cluster.main|resource/oms_agent[@L37]|log_analytics_workspace_id|37",
+        "azurerm_kubernetes_cluster.main|resource|azure_policy_enabled|38",
+        "azurerm_kubernetes_cluster.main|resource|depends_on|62",
+        "azurerm_kubernetes_cluster.main|resource|dns_prefix|5",
+        "azurerm_kubernetes_cluster.main|resource|http_application_routing_enabled|51",
+        "azurerm_kubernetes_cluster.main|resource|kubernetes_version|6",
+        "azurerm_kubernetes_cluster.main|resource|location|3",
+        "azurerm_kubernetes_cluster.main|resource|name|2",
+        "azurerm_kubernetes_cluster.main|resource|private_cluster_enabled|7",
+        "azurerm_kubernetes_cluster.main|resource|resource_group_name|4",
+        "azurerm_kubernetes_cluster.main|resource|role_based_access_control_enabled|39"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_container_registry.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.aks",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aks_acr_pull",
+        "azurerm_route_table.aks",
+        "azurerm_subnet.aks_nodes",
+        "azurerm_subnet.aks_pods",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet_route_table_association.aks_nodes",
+        "azurerm_user_assigned_identity.aks",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "compute-02",
+      "resources": [
+        "azurerm_kubernetes_cluster.main",
+        "azurerm_kubernetes_cluster_node_pool.user",
+        "azurerm_monitor_diagnostic_setting.aks"
+      ],
+      "settings": [
+        "azurerm_kubernetes_cluster.main|resource/maintenance_window_auto_upgrade[@L53]|frequency|54",
+        "azurerm_kubernetes_cluster.main|resource/maintenance_window_auto_upgrade[@L53]|interval|55",
+        "azurerm_kubernetes_cluster.main|resource/maintenance_window_auto_upgrade[@L53]|start_time|58",
+        "azurerm_kubernetes_cluster.main|resource/maintenance_window_auto_upgrade[@L53]|utc_offset|59",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|enable_auto_scaling|72",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|kubernetes_cluster_id|67",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|max_count|71",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|min_count|70",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|name|66",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|node_count|69",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|os_disk_size_gb|75",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|pod_subnet_id|74",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|vm_size|68",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|vnet_subnet_id|73",
+        "azurerm_kubernetes_cluster_node_pool.user|resource|zones|76",
+        "azurerm_monitor_diagnostic_setting.aks|resource/enabled_log[@L17]|category|17",
+        "azurerm_monitor_diagnostic_setting.aks|resource/enabled_log[@L18]|category|18",
+        "azurerm_monitor_diagnostic_setting.aks|resource/enabled_log[@L19]|category|19",
+        "azurerm_monitor_diagnostic_setting.aks|resource/enabled_log[@L20]|category|20",
+        "azurerm_monitor_diagnostic_setting.aks|resource/enabled_log[@L21]|category|21",
+        "azurerm_monitor_diagnostic_setting.aks|resource/enabled_log[@L22]|category|22",
+        "azurerm_monitor_diagnostic_setting.aks|resource/metric[@L24]|category|25",
+        "azurerm_monitor_diagnostic_setting.aks|resource/metric[@L24]|enabled|26",
+        "azurerm_monitor_diagnostic_setting.aks|resource|count|12",
+        "azurerm_monitor_diagnostic_setting.aks|resource|log_analytics_workspace_id|15",
+        "azurerm_monitor_diagnostic_setting.aks|resource|name|13",
+        "azurerm_monitor_diagnostic_setting.aks|resource|target_resource_id|14"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.aks",
+        "azurerm_key_vault.main",
+        "azurerm_kubernetes_cluster.main",
+        "azurerm_kubernetes_cluster_node_pool.user",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.aks",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_route_table.aks",
+        "azurerm_subnet.aks_nodes",
+        "azurerm_subnet.aks_pods",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet_route_table_association.aks_nodes",
+        "azurerm_user_assigned_identity.aks",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "application-01",
+      "resources": [
+        "azurerm_container_registry.main",
+        "azurerm_role_assignment.aks_acr_pull"
+      ],
+      "settings": [
+        "azurerm_container_registry.main|resource|admin_enabled|6",
+        "azurerm_container_registry.main|resource|location|4",
+        "azurerm_container_registry.main|resource|name|2",
+        "azurerm_container_registry.main|resource|public_network_access_enabled|7",
+        "azurerm_container_registry.main|resource|resource_group_name|3",
+        "azurerm_container_registry.main|resource|sku|5",
+        "azurerm_role_assignment.aks_acr_pull|resource|principal_id|14",
+        "azurerm_role_assignment.aks_acr_pull|resource|role_definition_name|13",
+        "azurerm_role_assignment.aks_acr_pull|resource|scope|12"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_container_registry.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.aks",
+        "azurerm_kubernetes_cluster.main",
+        "azurerm_kubernetes_cluster_node_pool.user",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.aks",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aks_acr_pull",
+        "azurerm_route_table.aks",
+        "azurerm_subnet.aks_nodes",
+        "azurerm_subnet.aks_pods",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet_route_table_association.aks_nodes",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "identity-01",
+      "resources": [
+        "azurerm_key_vault.main",
+        "azurerm_user_assigned_identity.aks"
+      ],
+      "settings": [
+        "azurerm_key_vault.main|resource/network_acls[@L12]|bypass|14",
+        "azurerm_key_vault.main|resource/network_acls[@L12]|default_action|13",
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|9",
+        "azurerm_key_vault.main|resource|location|3",
+        "azurerm_key_vault.main|resource|name|2",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|8",
+        "azurerm_key_vault.main|resource|resource_group_name|4",
+        "azurerm_key_vault.main|resource|sku_name|6",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|7",
+        "azurerm_user_assigned_identity.aks|resource|location|3",
+        "azurerm_user_assigned_identity.aks|resource|name|2",
+        "azurerm_user_assigned_identity.aks|resource|resource_group_name|4"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_container_registry.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.aks",
+        "azurerm_key_vault.main",
+        "azurerm_kubernetes_cluster.main",
+        "azurerm_kubernetes_cluster_node_pool.user",
+        "azurerm_monitor_diagnostic_setting.aks",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aks_acr_pull",
+        "azurerm_route_table.aks",
+        "azurerm_subnet.aks_nodes",
+        "azurerm_subnet.aks_pods",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet_route_table_association.aks_nodes",
+        "azurerm_user_assigned_identity.aks",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "operations-01",
+      "resources": [
+        "azurerm_log_analytics_workspace.main"
+      ],
+      "settings": [
+        "azurerm_log_analytics_workspace.main|resource|count|2",
+        "azurerm_log_analytics_workspace.main|resource|location|4",
+        "azurerm_log_analytics_workspace.main|resource|name|3",
+        "azurerm_log_analytics_workspace.main|resource|resource_group_name|5",
+        "azurerm_log_analytics_workspace.main|resource|retention_in_days|7",
+        "azurerm_log_analytics_workspace.main|resource|sku|6"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_container_registry.main",
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.aks",
+        "azurerm_key_vault.main",
+        "azurerm_kubernetes_cluster.main",
+        "azurerm_kubernetes_cluster_node_pool.user",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.aks",
+        "azurerm_monitor_diagnostic_setting.firewall",
+        "azurerm_role_assignment.aks_acr_pull",
+        "azurerm_route_table.aks",
+        "azurerm_subnet.aks_nodes",
+        "azurerm_subnet.aks_pods",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.firewall_mgmt",
+        "azurerm_subnet_route_table_association.aks_nodes",
+        "azurerm_user_assigned_identity.aks",
+        "azurerm_virtual_network.main"
+      ],
+      "page": "supporting-01",
+      "resources": [
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.firewall_mgmt",
+        "azurerm_resource_group.main",
+        "random_string.suffix"
+      ],
+      "settings": [
+        "azurerm_public_ip.firewall_mgmt|resource|allocation_method|58",
+        "azurerm_public_ip.firewall_mgmt|resource|location|56",
+        "azurerm_public_ip.firewall_mgmt|resource|name|55",
+        "azurerm_public_ip.firewall_mgmt|resource|resource_group_name|57",
+        "azurerm_public_ip.firewall_mgmt|resource|sku|59",
+        "azurerm_public_ip.firewall|resource|allocation_method|48",
+        "azurerm_public_ip.firewall|resource|location|46",
+        "azurerm_public_ip.firewall|resource|name|45",
+        "azurerm_public_ip.firewall|resource|resource_group_name|47",
+        "azurerm_public_ip.firewall|resource|sku|49",
+        "azurerm_public_ip.firewall|resource|zones|50",
+        "azurerm_resource_group.main|resource|location|3",
+        "azurerm_resource_group.main|resource|name|2",
+        "random_string.suffix|resource|length|4",
+        "random_string.suffix|resource|upper|6"
+      ]
+    }
+  ],
+  "settingsProjected": 185
+}

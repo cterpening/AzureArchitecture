@@ -1,0 +1,204 @@
+{
+  "date": "2026-10-25",
+  "views": [
+    {
+      "case": "gaming-platform",
+      "view": "overview",
+      "preview": "review/gaming-platform-overview.png",
+      "pngSha256": "3a1bb733aa4bda0ae24cef95cea26c17c02ca9cb3bddfd617e7808e36114203b",
+      "svgSha256": "8cbfe0d015109447270f44634e0958b6741eee5c5e0296f03a8f7b31522aa167",
+      "agentVisualReview": "reviewed",
+      "customerAcceptance": "pending"
+    },
+    {
+      "case": "gaming-platform",
+      "view": "engineering",
+      "preview": "review/gaming-platform-engineering.png",
+      "pngSha256": "f539f960e096e2f12625abcd55b9c353ba0044787856a7112c0b7d49bff7c9f0",
+      "svgSha256": "5a93214462ca06360a717584cc0b6351dc7dc28c80a44552ba7b2a2aceddca7f",
+      "agentVisualReview": "reviewed",
+      "customerAcceptance": "pending"
+    },
+    {
+      "case": "sap-platform",
+      "view": "overview",
+      "preview": "review/sap-platform-overview.png",
+      "pngSha256": "c83bc0f191ec511e3ab2ff11e5cec8cd0de1f5dda17a60bb1c3c96838b732719",
+      "svgSha256": "9b587d81609848a4b959957b8570c0ef7dafbd37a616cdcd91e953354fc25754",
+      "agentVisualReview": "reviewed",
+      "customerAcceptance": "pending"
+    },
+    {
+      "case": "sap-platform",
+      "view": "engineering",
+      "preview": "review/sap-platform-engineering.png",
+      "pngSha256": "b4a343be6a720d99e4dd790b7ea71893e391aa880fe8f93d98d5f6fc2d173cb7",
+      "svgSha256": "ee0ccf42e428bc2c3c6739b90a077ef6399adcd9d22c24278e3314336963edb1",
+      "agentVisualReview": "reviewed",
+      "customerAcceptance": "pending"
+    },
+    {
+      "case": "iot-telemetry",
+      "view": "overview",
+      "preview": "review/iot-telemetry-overview.png",
+      "pngSha256": "379fffe3d24ad621c733f3b34f7989f18c95056a8b6452eb63aace8f28828650",
+      "svgSha256": "b6d890cc2570cd546dd805d063eb3af6430f443ccb131109a19823f1683c3799",
+      "agentVisualReview": "reviewed",
+      "customerAcceptance": "pending"
+    },
+    {
+      "case": "iot-telemetry",
+      "view": "engineering",
+      "preview": "review/iot-telemetry-engineering.png",
+      "pngSha256": "156fb96f4b5db953c3c3b8ef600bda3d045f56c8fb3fb31a983789a566677d23",
+      "svgSha256": "98eab69aae120f05640507f81687600c21dc168e11b2e2b6976ba50cf1dd6c78",
+      "agentVisualReview": "reviewed",
+      "customerAcceptance": "pending"
+    },
+    {
+      "case": "streaming-analytics",
+      "view": "overview",
+      "preview": "review/streaming-analytics-overview.png",
+      "pngSha256": "b0b41b7cab6c7e1219fad5cb0ccb3b307ac5f6ebb2c5224f1b1241af1b69bc5b",
+      "svgSha256": "1ac1f1580753411fbe45f7115de93b6ee5f6e2f256485d3178899ab01d89a148",
+      "agentVisualReview": "reviewed",
+      "customerAcceptance": "pending"
+    },
+    {
+      "case": "streaming-analytics",
+      "view": "engineering",
+      "preview": "review/streaming-analytics-engineering.png",
+      "pngSha256": "c273cfb18e3dfd3961c9dfd0f152406cce63f91e2c4281a3d1639564eefb2065",
+      "svgSha256": "3ec04686e26cc09bf5966a229e808065f23ce13b9cfdbd50eebcd50e9174a8ce",
+      "agentVisualReview": "reviewed",
+      "customerAcceptance": "pending"
+    },
+    {
+      "case": "event-integration",
+      "view": "overview",
+      "preview": "review/event-integration-overview.png",
+      "pngSha256": "07977e55422c03b2115d0cf9be42dcfe5f19368e4ea236312a93b64448678b42",
+      "svgSha256": "9a3705acb079188be959a648b511fddb026bf9d4b6ae06eee9b6330e802b8c9d",
+      "agentVisualReview": "reviewed",
+      "customerAcceptance": "pending"
+    },
+    {
+      "case": "event-integration",
+      "view": "engineering",
+      "preview": "review/event-integration-engineering.png",
+      "pngSha256": "7a5234e5bfb53d31bb85a53cc93b89e14cff32bf28648a1390ce1b1405351881",
+      "svgSha256": "986d8c9c9a1f673e7ac1035134d9036554b7fe96c2f6c83dbe00dd8af6932ab2",
+      "agentVisualReview": "reviewed",
+      "customerAcceptance": "pending"
+    },
+    {
+      "case": "api-gateway-platform",
+      "view": "overview",
+      "preview": "review/api-gateway-platform-overview.png",
+      "pngSha256": "55fc6faf9c6a9e15cb482c93c624557200e8aa775fb4f295629036703ae256d1",
+      "svgSha256": "4eb1c9a5228911095bf09f89ce5c8e1ef82ae25745407b6e730f975f7fa593a0",
+      "agentVisualReview": "reviewed",
+      "customerAcceptance": "pending"
+    },
+    {
+      "case": "api-gateway-platform",
+      "view": "engineering",
+      "preview": "review/api-gateway-platform-engineering.png",
+      "pngSha256": "efdb280dbf5af808c310a9ab6c42b83d201ab5dc1b2d710b8b149da498c357f2",
+      "svgSha256": "65df2bb56406e2ec83d542d37e7b59789197d0355a21f7268cede29b7ff386ec",
+      "agentVisualReview": "reviewed",
+      "customerAcceptance": "pending"
+    },
+    {
+      "case": "mission-critical-platform",
+      "view": "overview",
+      "preview": "review/mission-critical-platform-overview.png",
+      "pngSha256": "1eb01fae4e4d649ecdb2711778a333c863868eaf7789b79dbe1588d1b5ec38ae",
+      "svgSha256": "5626fe12237ad7fccf63c7fa14c0c7fcda1a5e4600743217046faa2df71c1cad",
+      "agentVisualReview": "reviewed",
+      "customerAcceptance": "pending"
+    },
+    {
+      "case": "mission-critical-platform",
+      "view": "engineering",
+      "preview": "review/mission-critical-platform-engineering.png",
+      "pngSha256": "a425ec758b2bd6fa680e636e8c45370c6dc1e8926b5a60bc1fd95073ec906999",
+      "svgSha256": "efd41af6d7c5dcd1ad5ad050ca5e4ece704bb733f5761cdd0230969d36c09f37",
+      "agentVisualReview": "reviewed",
+      "customerAcceptance": "pending"
+    },
+    {
+      "case": "mlops-platform",
+      "view": "overview",
+      "preview": "review/mlops-platform-overview.png",
+      "pngSha256": "1bb9d3b782c48508cddf7d29dd7f68a8d6017c44523646fe51943d2a6012fd9c",
+      "svgSha256": "214d1361058c096a1f2b64c3f237d32a257bf81c1b258bfc2235876d4ca501b9",
+      "agentVisualReview": "reviewed",
+      "customerAcceptance": "pending"
+    },
+    {
+      "case": "mlops-platform",
+      "view": "engineering",
+      "preview": "review/mlops-platform-engineering.png",
+      "pngSha256": "78bfebe4109c94735baa1667886c422b2551201fec5658b523de34a3ed7fc577",
+      "svgSha256": "3ea606a18b9380bd697d24b2484e22d4ea4c420e698fe8fc57fa23db609cb62e",
+      "agentVisualReview": "reviewed",
+      "customerAcceptance": "pending"
+    },
+    {
+      "case": "synapse-platform",
+      "view": "overview",
+      "preview": "review/synapse-platform-overview.png",
+      "pngSha256": "edba0e4417e173840f5f77605f7b97cdab33a506231fd489a1fd3910b70c4a54",
+      "svgSha256": "a71189e9be57d9a0061b93dd43c2263eebd21c85c43712d8ebe3966a67578413",
+      "agentVisualReview": "reviewed",
+      "customerAcceptance": "pending"
+    },
+    {
+      "case": "synapse-platform",
+      "view": "engineering",
+      "preview": "review/synapse-platform-engineering.png",
+      "pngSha256": "fed9297054b779f110c2d32e21ba2459c220c320cf55fa21ecd170ee8bf36e35",
+      "svgSha256": "045e5fac92dc4fcd40d47d33c9ff3da926c35d740eb8a19f8d773329788356e8",
+      "agentVisualReview": "reviewed",
+      "customerAcceptance": "pending"
+    },
+    {
+      "case": "postgresql-platform",
+      "view": "overview",
+      "preview": "review/postgresql-platform-overview.png",
+      "pngSha256": "50048f39392e02da9b57538fd03e7d9e936395c7e59e54bd86548da5b80cbc52",
+      "svgSha256": "03d6e4364f34f6b321559ae20ba94074ad84a5c8f9528bc6e5ba5ef707e38ebb",
+      "agentVisualReview": "reviewed",
+      "customerAcceptance": "pending"
+    },
+    {
+      "case": "postgresql-platform",
+      "view": "engineering",
+      "preview": "review/postgresql-platform-engineering.png",
+      "pngSha256": "ed0c4d2aec85ff30380029f134daeb2fc9b581e95e5fde2b1194462c129ebeb2",
+      "svgSha256": "bcf093b48e65013065bed6e255b64a62b662350a18cbfa432d4fe1ea7d50bea2",
+      "agentVisualReview": "reviewed",
+      "customerAcceptance": "pending"
+    }
+  ],
+  "checks": [
+    "Labels, icons and legends readable at desktop review scale",
+    "Service symbols do not overlap unrelated resource or network containers",
+    "Visible relationships match reviewed source bindings",
+    "No invented connections added to fill empty space"
+  ],
+  "corrections": [
+    "Rerouted gaming role connector and data NSG binding",
+    "Added SAP internal-load-balancer backend bindings",
+    "Bound Event Grid dead-letter arrow to subscription owner rather than Function app",
+    "Moved gateway ingress line clear of boundary labels",
+    "Separated regional AKS pool and identity connectors"
+  ],
+  "limits": [
+    "No customer visual acceptance claimed",
+    "Subtle edge-to-edge crossings may remain",
+    "Sparse engineering layouts need user evaluation",
+    "No desktop Draw.io or PDF rendering review"
+  ]
+}

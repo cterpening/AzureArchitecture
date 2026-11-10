@@ -1,0 +1,50 @@
+{
+  "iconMap": {
+    "azurerm_api_management": {
+      "path": "assets/icons/cf794288575f2f7b080c50aa8319d42b02a2f2ae5351e4712c574353fc801f9a.svg",
+      "sha256": "cf794288575f2f7b080c50aa8319d42b02a2f2ae5351e4712c574353fc801f9a",
+      "sourcePath": "Icons/integration/10042-icon-service-API-Management-Services.svg"
+    },
+    "azurerm_application_gateway": {
+      "path": "assets/icons/531e668e47cf61872b2811ec67dcc103cee2ecc1d272f07132d6196d68ba6c19.svg",
+      "sha256": "531e668e47cf61872b2811ec67dcc103cee2ecc1d272f07132d6196d68ba6c19",
+      "sourcePath": "Icons/networking/10076-icon-service-Application-Gateways.svg"
+    },
+    "azurerm_key_vault": {
+      "path": "assets/icons/712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97.svg",
+      "sha256": "712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97",
+      "sourcePath": "Icons/security/10245-icon-service-Key-Vaults.svg"
+    },
+    "azurerm_network_security_group": {
+      "path": "assets/icons/cf4023ddaa11961904e1e4601864ccd20b9f60686cb38ad7f8ff8385d855c4de.svg",
+      "sha256": "cf4023ddaa11961904e1e4601864ccd20b9f60686cb38ad7f8ff8385d855c4de",
+      "sourcePath": "Icons/networking/10067-icon-service-Network-Security-Groups.svg"
+    },
+    "azurerm_private_dns_zone": {
+      "path": "assets/icons/e6aaa1380e974af7d0aba1bb8380ecfab3f95182a595a28692aa3f963bcf9fac.svg",
+      "sha256": "e6aaa1380e974af7d0aba1bb8380ecfab3f95182a595a28692aa3f963bcf9fac",
+      "sourcePath": "Icons/networking/10064-icon-service-DNS-Zones.svg"
+    },
+    "azurerm_public_ip": {
+      "path": "assets/icons/549fbcf643129dd913c8aa3424a51beb6b718c412ac4c7963214f00ef839c50b.svg",
+      "sha256": "549fbcf643129dd913c8aa3424a51beb6b718c412ac4c7963214f00ef839c50b",
+      "sourcePath": "Icons/networking/10069-icon-service-Public-IP-Addresses.svg"
+    },
+    "azurerm_subnet": {
+      "path": "assets/icons/f36f20495639268f84b6ab101949b630fc89923ed7e1b4c6242dbcca933e0e15.svg",
+      "sha256": "f36f20495639268f84b6ab101949b630fc89923ed7e1b4c6242dbcca933e0e15",
+      "sourcePath": "Icons/networking/02742-icon-service-Subnet.svg"
+    },
+    "azurerm_user_assigned_identity": {
+      "path": "assets/icons/fa2e0fb863e81d7923b5708bed196e19310867a194d23bea96dddc42e302693c.svg",
+      "sha256": "fa2e0fb863e81d7923b5708bed196e19310867a194d23bea96dddc42e302693c",
+      "sourcePath": "Icons/identity/10227-icon-service-Managed-Identities.svg"
+    },
+    "azurerm_virtual_network": {
+      "path": "assets/icons/64a5e75ecef2f9f69067faa2eb131266cb8f2858706f8ab74bfea5ad0d98b14d.svg",
+      "sha256": "64a5e75ecef2f9f69067faa2eb131266cb8f2858706f8ab74bfea5ad0d98b14d",
+      "sourcePath": "Icons/networking/10061-icon-service-Virtual-Networks.svg"
+    }
+  },
+  "version": "1.0.0"
+}

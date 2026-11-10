@@ -1,0 +1,35 @@
+{
+  "basis": "declared-source",
+  "cloudValidation": "not-run",
+  "compositionChanges": [],
+  "files": {
+    "architecture.drawio": "97a27396e63024e92075644d67f29f7d5e923e592ba576ae960e018ae9b83280",
+    "composition.json": "750c3110f72113747bf41e48f13c74444e85bf4cda248822d4010bcc3cc47634",
+    "coverage.json": "9bde60f74f8daaffe3659147e9def3ce6da0ee3480ad968bfcbc02742c21f487",
+    "facts.json": "fdfff1e664c7a9cc8df42139f8919f07f41c4744351076e72251e72aa1d930c4",
+    "index.html": "d4123558232a35902d358f332adaa8cc2eb2690db79b5c78a9d191066e6f8b72",
+    "model.json": "86af2e749b2f7ec75c4661c9b0f2049044011eabebf1d24ee96a950244417496",
+    "network-connectivity.model.json": "770bad53fe33dce96baf60c7e7ea151df3c5007ff90b92553db83ff559a1a6e7",
+    "network-connectivity.svg": "3fd0993cbde458ea8602d5e25874415286a4fb630ef4adbf6fa9654ae6b87867",
+    "overview.model.json": "e27ade0e2a22efa6f168604ac4402c3d8246bcc4c0f808b8630c43c3c75ba12a",
+    "overview.svg": "d51658d1a6b6ac5b3d63c25af13a7f0e927480d78f1042eec50a66cd5929ff58",
+    "replay.json": "602bff0c166497a014f7225bd2ea79485020c8e9226d6d0c47480de457d10bb2",
+    "source-manifest.json": "6cbea73e004cea279855045a88dabc24c08d5f5ac6ce2c46bc98cb531841bf93"
+  },
+  "graphContract": "passed",
+  "limitations": [
+    "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+    "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+    "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+    "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+  ],
+  "presentationGraphRecords": "passed",
+  "providerValidation": "not-run",
+  "relationships": 34,
+  "resources": 23,
+  "routesAvoidCards": "passed",
+  "sourceErrors": 9,
+  "status": "diagnostic-draft",
+  "version": "2.2.0",
+  "visualReview": "required"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "devops-delivery-platform",
+  "notes": [
+    "Scope: The selected Terraform provisions application hosting and dependencies. Pipeline YAML, release execution, slot swaps and a working SQL connection are outside this source document.",
+    "Configuration depth: Companion sheets include SQL firewall ranges, retention policies, web runtime/TLS, autoscale rules and alert thresholds. Undeclared local.environment remains a source error.",
+    "The original Microsoft URL redirects to https://learn.microsoft.com/en-us/azure/devops/pipelines/architectures/devops-pipelines-baseline-architecture?view=azure-devops. The local Terraform remains the diagram evidence."
+  ],
+  "reference": {
+    "current": "https://learn.microsoft.com/en-us/azure/devops/pipelines/architectures/devops-pipelines-baseline-architecture?view=azure-devops",
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/devops-dotnet-baseline",
+    "reviewStatus": "article-read",
+    "reviewedOn": "2026-10-25"
+  },
+  "source": "devops/cicd-pipeline-azure-devops",
+  "summary": "CI/CD application hosting and data platform with configured relationships and detailed source sheets.",
+  "teamVersion": "v1",
+  "title": "CI/CD application hosting and data platform"
+}

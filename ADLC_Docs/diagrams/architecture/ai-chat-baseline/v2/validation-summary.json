@@ -1,0 +1,42 @@
+{
+  "cloudValidation": "not-run",
+  "declarations": 78,
+  "files": {
+    "architecture.drawio": "f606d0788ed9879c6e4521810df4ce3e12cea2ba2a8bb34056da7d12b478c9c7",
+    "assets/icons/36c73dea8b1598fbfff84890a2b409600f1339eec8c1bf1a896439e9da8f9dca.svg": "36c73dea8b1598fbfff84890a2b409600f1339eec8c1bf1a896439e9da8f9dca",
+    "assets/icons/4859f2c78b6b81acbbaf94e7348cb7dcbe97955a038be903de01cf46a7206aad.svg": "4859f2c78b6b81acbbaf94e7348cb7dcbe97955a038be903de01cf46a7206aad",
+    "assets/icons/529d83fc80637a96b6d27f6cfac7536e1c5f9b1b67f58aef4e2e3d6f47fd4925.svg": "529d83fc80637a96b6d27f6cfac7536e1c5f9b1b67f58aef4e2e3d6f47fd4925",
+    "assets/icons/64a5e75ecef2f9f69067faa2eb131266cb8f2858706f8ab74bfea5ad0d98b14d.svg": "64a5e75ecef2f9f69067faa2eb131266cb8f2858706f8ab74bfea5ad0d98b14d",
+    "assets/icons/712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97.svg": "712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97",
+    "assets/icons/7190d3bb14ce30ce74bd0af873915830fe821e8c5f6ef6f3149e6f7cfb2aa4f7.svg": "7190d3bb14ce30ce74bd0af873915830fe821e8c5f6ef6f3149e6f7cfb2aa4f7",
+    "assets/icons/96de0bb7f0aeb1220d0fd6d337578d5e93dca017d6ea7d42d887aa329b2fd90d.svg": "96de0bb7f0aeb1220d0fd6d337578d5e93dca017d6ea7d42d887aa329b2fd90d",
+    "assets/icons/b684188aefa0eaacc079d7f428f32edcf560fd48bb0b572774910a5f8ff81f20.svg": "b684188aefa0eaacc079d7f428f32edcf560fd48bb0b572774910a5f8ff81f20",
+    "assets/icons/b6f1f2afac15762d1de44366d34984c5a3e6e58f94d9e81407ac01565212e8e3.svg": "b6f1f2afac15762d1de44366d34984c5a3e6e58f94d9e81407ac01565212e8e3",
+    "assets/icons/e6aaa1380e974af7d0aba1bb8380ecfab3f95182a595a28692aa3f963bcf9fac.svg": "e6aaa1380e974af7d0aba1bb8380ecfab3f95182a595a28692aa3f963bcf9fac",
+    "assets/icons/f36f20495639268f84b6ab101949b630fc89923ed7e1b4c6242dbcca933e0e15.svg": "f36f20495639268f84b6ab101949b630fc89923ed7e1b4c6242dbcca933e0e15",
+    "assets/icons/f7af1213ce089236593835cb5564d6d3f01358cba6488fe562aa8bbc8adc3b38.svg": "f7af1213ce089236593835cb5564d6d3f01358cba6488fe562aa8bbc8adc3b38",
+    "case.json": "6e9e7722b5975e0d6c3d42fc58db78d9ba4d6e87cfedad8ce074a32b7dedc580",
+    "composition.json": "bf66ff897774cafd6fbb5fc14f529b01a61d1966b97e1d40bf162d4d07b4117e",
+    "coverage.json": "f14fbba3cbdacbef92f3ee83ff5d9ed3822dc9fa3cc15ad829c7357bb98f41a3",
+    "data-access.svg": "cb6043195fb9826f30b6df12fb31f744c890908e84e2792dfbb5adfc7d634ac2",
+    "engineering.svg": "66f27f6d6393149a98e25b9ea40054fe27f366531e67b909ef236a497c422972",
+    "facts.json": "b2de4b8199b88518b1ce2a5bed9ee826bbfa584e90c0186200ea749e391d6180",
+    "icon-manifest.json": "d2fbaaafa80310c3aa930aefb68a61bae2a5a99d1502c51b777373348b9c7e87",
+    "index.html": "12c9d8239e96513e357f8ef6c4dfbf7022537bd62c4dbcca63db1025efd5becb",
+    "model.json": "2cd47a45db6ccd0a97c775baad0aa02c65735bb2e7630a469727c9bf2a574276",
+    "overview.svg": "9cf611bcc323f25c89032c776ece39cf06f867c1d3b6219ef7b3345c9a1e628f",
+    "source-manifest.json": "3903c960e05f46c793b5595c169988e2e797a846da6c6c7bd25c0a483710317b"
+  },
+  "generator": "target-composition-pilot/1.0.0",
+  "graphContract": "passed",
+  "icons": "complete",
+  "providerValidation": "not-run",
+  "resources": 78,
+  "status": "source-qualified-draft",
+  "views": [
+    "overview",
+    "engineering",
+    "data-access"
+  ],
+  "visualReview": "separate receipt"
+}

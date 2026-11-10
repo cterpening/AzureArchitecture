@@ -1,0 +1,866 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_application_insights.main",
+      "resourceType": "azurerm_application_insights",
+      "source": {
+        "endLine": 19,
+        "line": 11,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cognitive_account.openai",
+      "resourceType": "azurerm_cognitive_account",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/ai-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cognitive_deployment.models",
+      "resourceType": "azurerm_cognitive_deployment",
+      "source": {
+        "endLine": 30,
+        "line": 15,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/ai-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_container_registry.main",
+      "resourceType": "azurerm_container_registry",
+      "source": {
+        "endLine": 93,
+        "line": 85,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/ai-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 15,
+        "line": 5,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 9,
+        "line": 1,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_machine_learning_workspace.hub",
+      "resourceType": "azurerm_machine_learning_workspace",
+      "source": {
+        "endLine": 20,
+        "line": 5,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/ai-hub.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_machine_learning_workspace.project",
+      "resourceType": "azurerm_machine_learning_workspace",
+      "source": {
+        "endLine": 41,
+        "line": 26,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/ai-hub.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.key_vault",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 36,
+        "line": 23,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.openai",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 55,
+        "line": 38,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/ai-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_kv_secrets",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 21,
+        "line": 17,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_openai",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 36,
+        "line": 32,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/ai-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_search_index",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 73,
+        "line": 69,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/ai-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_search_service",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 79,
+        "line": 75,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/ai-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_storage_blob",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 26,
+        "line": 22,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_search_service.main",
+      "resourceType": "azurerm_search_service",
+      "source": {
+        "endLine": 67,
+        "line": 61,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/ai-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_account.main",
+      "resourceType": "azurerm_storage_account",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.agent_artifacts",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 19,
+        "line": 15,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 10,
+        "line": 5,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 7,
+        "line": 3,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/locals.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "fieldsUnprojected": [
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_cognitive_account.openai",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/ai-services.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_container_registry.main",
+      "source": {
+        "endLine": 92,
+        "line": 92,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/ai-services.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_machine_learning_workspace.hub",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/ai-hub.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_machine_learning_workspace.project",
+      "source": {
+        "endLine": 33,
+        "line": 33,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/ai-hub.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/resource-group.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_search_service.main",
+      "source": {
+        "endLine": 66,
+        "line": 66,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/ai-services.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/storage.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/identity.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "ai-ml/azure-ai-foundry-agent-baseline/locals.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_container_registry.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.openai",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_openai",
+        "azurerm_role_assignment.identity_search_index",
+        "azurerm_role_assignment.identity_search_service",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_user_assigned_identity.main",
+        "random_string.suffix"
+      ],
+      "page": "map-overview",
+      "resources": [
+        "azurerm_cognitive_account.openai",
+        "azurerm_cognitive_deployment.models",
+        "azurerm_key_vault.main",
+        "azurerm_machine_learning_workspace.hub",
+        "azurerm_machine_learning_workspace.project",
+        "azurerm_search_service.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.agent_artifacts"
+      ],
+      "settings": [
+        "azurerm_cognitive_account.openai|resource|custom_subdomain_name|11",
+        "azurerm_cognitive_account.openai|resource|kind|9",
+        "azurerm_cognitive_account.openai|resource|sku_name|10",
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|13",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|12",
+        "azurerm_key_vault.main|resource|sku_name|10",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|11",
+        "azurerm_machine_learning_workspace.hub|resource/identity[@L14]|type|15",
+        "azurerm_machine_learning_workspace.hub|resource|primary_user_assigned_identity|19",
+        "azurerm_machine_learning_workspace.project|resource/identity[@L35]|type|36",
+        "azurerm_machine_learning_workspace.project|resource|primary_user_assigned_identity|40",
+        "azurerm_search_service.main|resource|sku|65",
+        "azurerm_storage_account.main|resource|account_replication_type|10",
+        "azurerm_storage_account.main|resource|account_tier|9",
+        "azurerm_storage_account.main|resource|min_tls_version|11"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cognitive_deployment.models",
+        "azurerm_container_registry.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_machine_learning_workspace.hub",
+        "azurerm_machine_learning_workspace.project",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.openai",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_openai",
+        "azurerm_role_assignment.identity_search_index",
+        "azurerm_role_assignment.identity_search_service",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_storage_container.agent_artifacts",
+        "random_string.suffix"
+      ],
+      "page": "map-engineering",
+      "resources": [
+        "azurerm_cognitive_account.openai",
+        "azurerm_key_vault.main",
+        "azurerm_search_service.main",
+        "azurerm_storage_account.main",
+        "azurerm_user_assigned_identity.main"
+      ],
+      "settings": [
+        "azurerm_cognitive_account.openai|resource|custom_subdomain_name|11",
+        "azurerm_cognitive_account.openai|resource|kind|9",
+        "azurerm_cognitive_account.openai|resource|sku_name|10",
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|13",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|12",
+        "azurerm_key_vault.main|resource|sku_name|10",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|11",
+        "azurerm_search_service.main|resource|sku|65",
+        "azurerm_storage_account.main|resource|account_replication_type|10",
+        "azurerm_storage_account.main|resource|account_tier|9",
+        "azurerm_storage_account.main|resource|min_tls_version|11"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cognitive_account.openai",
+        "azurerm_cognitive_deployment.models",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_machine_learning_workspace.hub",
+        "azurerm_machine_learning_workspace.project",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.openai",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_openai",
+        "azurerm_role_assignment.identity_search_index",
+        "azurerm_role_assignment.identity_search_service",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_search_service.main",
+        "azurerm_storage_account.main",
+        "azurerm_user_assigned_identity.main",
+        "random_string.suffix"
+      ],
+      "page": "data-entities-01",
+      "resources": [
+        "azurerm_storage_container.agent_artifacts"
+      ],
+      "settings": [
+        "azurerm_storage_container.agent_artifacts|resource|container_access_type|18",
+        "azurerm_storage_container.agent_artifacts|resource|name|16"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cognitive_account.openai",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_machine_learning_workspace.hub",
+        "azurerm_machine_learning_workspace.project",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.openai",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_openai",
+        "azurerm_role_assignment.identity_search_index",
+        "azurerm_role_assignment.identity_search_service",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_search_service.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.agent_artifacts",
+        "azurerm_user_assigned_identity.main",
+        "random_string.suffix"
+      ],
+      "page": "model-deployments-01",
+      "resources": [
+        "azurerm_cognitive_deployment.models"
+      ],
+      "settings": [
+        "azurerm_cognitive_deployment.models|resource/model[@L20]|format|21",
+        "azurerm_cognitive_deployment.models|resource/model[@L20]|name|22",
+        "azurerm_cognitive_deployment.models|resource/model[@L20]|version|23",
+        "azurerm_cognitive_deployment.models|resource/scale[@L26]|capacity|28",
+        "azurerm_cognitive_deployment.models|resource/scale[@L26]|type|27",
+        "azurerm_cognitive_deployment.models|resource|for_each|16",
+        "azurerm_cognitive_deployment.models|resource|name|17"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_machine_learning_workspace.hub",
+        "azurerm_machine_learning_workspace.project",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_search_index",
+        "azurerm_role_assignment.identity_search_service",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_search_service.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.agent_artifacts",
+        "azurerm_user_assigned_identity.main",
+        "random_string.suffix"
+      ],
+      "page": "application-01",
+      "resources": [
+        "azurerm_cognitive_account.openai",
+        "azurerm_cognitive_deployment.models",
+        "azurerm_container_registry.main",
+        "azurerm_monitor_diagnostic_setting.openai",
+        "azurerm_role_assignment.identity_openai"
+      ],
+      "settings": [
+        "azurerm_cognitive_account.openai|resource|custom_subdomain_name|11",
+        "azurerm_cognitive_account.openai|resource|kind|9",
+        "azurerm_cognitive_account.openai|resource|location|7",
+        "azurerm_cognitive_account.openai|resource|name|6",
+        "azurerm_cognitive_account.openai|resource|resource_group_name|8",
+        "azurerm_cognitive_account.openai|resource|sku_name|10",
+        "azurerm_cognitive_deployment.models|resource/model[@L20]|format|21",
+        "azurerm_cognitive_deployment.models|resource/model[@L20]|name|22",
+        "azurerm_cognitive_deployment.models|resource/model[@L20]|version|23",
+        "azurerm_cognitive_deployment.models|resource/scale[@L26]|capacity|28",
+        "azurerm_cognitive_deployment.models|resource/scale[@L26]|type|27",
+        "azurerm_cognitive_deployment.models|resource|cognitive_account_id|18",
+        "azurerm_cognitive_deployment.models|resource|for_each|16",
+        "azurerm_cognitive_deployment.models|resource|name|17",
+        "azurerm_container_registry.main|resource|admin_enabled|91",
+        "azurerm_container_registry.main|resource|count|86",
+        "azurerm_container_registry.main|resource|location|89",
+        "azurerm_container_registry.main|resource|name|87",
+        "azurerm_monitor_diagnostic_setting.openai|resource/enabled_log[@L43]|category|44",
+        "azurerm_monitor_diagnostic_setting.openai|resource/enabled_log[@L47]|category|48",
+        "azurerm_monitor_diagnostic_setting.openai|resource/metric[@L51]|category|52",
+        "azurerm_monitor_diagnostic_setting.openai|resource/metric[@L51]|enabled|53",
+        "azurerm_monitor_diagnostic_setting.openai|resource|log_analytics_workspace_id|41",
+        "azurerm_monitor_diagnostic_setting.openai|resource|name|39",
+        "azurerm_monitor_diagnostic_setting.openai|resource|target_resource_id|40",
+        "azurerm_role_assignment.identity_openai|resource|principal_id|35",
+        "azurerm_role_assignment.identity_openai|resource|role_definition_name|34",
+        "azurerm_role_assignment.identity_openai|resource|scope|33"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cognitive_account.openai",
+        "azurerm_cognitive_deployment.models",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.openai",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_openai",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.agent_artifacts",
+        "azurerm_user_assigned_identity.main",
+        "random_string.suffix"
+      ],
+      "page": "application-02",
+      "resources": [
+        "azurerm_container_registry.main",
+        "azurerm_machine_learning_workspace.hub",
+        "azurerm_machine_learning_workspace.project",
+        "azurerm_role_assignment.identity_search_index",
+        "azurerm_role_assignment.identity_search_service",
+        "azurerm_search_service.main"
+      ],
+      "settings": [
+        "azurerm_container_registry.main|resource|resource_group_name|88",
+        "azurerm_container_registry.main|resource|sku|90",
+        "azurerm_machine_learning_workspace.hub|resource/identity[@L14]|identity_ids|16",
+        "azurerm_machine_learning_workspace.hub|resource/identity[@L14]|type|15",
+        "azurerm_machine_learning_workspace.hub|resource|application_insights_id|9",
+        "azurerm_machine_learning_workspace.hub|resource|key_vault_id|10",
+        "azurerm_machine_learning_workspace.hub|resource|location|8",
+        "azurerm_machine_learning_workspace.hub|resource|name|6",
+        "azurerm_machine_learning_workspace.hub|resource|primary_user_assigned_identity|19",
+        "azurerm_machine_learning_workspace.hub|resource|resource_group_name|7",
+        "azurerm_machine_learning_workspace.hub|resource|storage_account_id|11",
+        "azurerm_machine_learning_workspace.project|resource/identity[@L35]|identity_ids|37",
+        "azurerm_machine_learning_workspace.project|resource/identity[@L35]|type|36",
+        "azurerm_machine_learning_workspace.project|resource|application_insights_id|30",
+        "azurerm_machine_learning_workspace.project|resource|key_vault_id|31",
+        "azurerm_machine_learning_workspace.project|resource|location|29",
+        "azurerm_machine_learning_workspace.project|resource|name|27",
+        "azurerm_machine_learning_workspace.project|resource|primary_user_assigned_identity|40",
+        "azurerm_machine_learning_workspace.project|resource|resource_group_name|28",
+        "azurerm_machine_learning_workspace.project|resource|storage_account_id|32",
+        "azurerm_role_assignment.identity_search_index|resource|principal_id|72",
+        "azurerm_role_assignment.identity_search_index|resource|role_definition_name|71",
+        "azurerm_role_assignment.identity_search_index|resource|scope|70",
+        "azurerm_search_service.main|resource|location|64",
+        "azurerm_search_service.main|resource|name|62",
+        "azurerm_search_service.main|resource|resource_group_name|63",
+        "azurerm_search_service.main|resource|sku|65"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cognitive_account.openai",
+        "azurerm_cognitive_deployment.models",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_machine_learning_workspace.hub",
+        "azurerm_machine_learning_workspace.project",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.openai",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_openai",
+        "azurerm_role_assignment.identity_search_index",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_search_service.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.agent_artifacts",
+        "azurerm_user_assigned_identity.main",
+        "random_string.suffix"
+      ],
+      "page": "application-03",
+      "resources": [
+        "azurerm_role_assignment.identity_search_service"
+      ],
+      "settings": [
+        "azurerm_role_assignment.identity_search_service|resource|principal_id|78",
+        "azurerm_role_assignment.identity_search_service|resource|role_definition_name|77",
+        "azurerm_role_assignment.identity_search_service|resource|scope|76"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cognitive_account.openai",
+        "azurerm_cognitive_deployment.models",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_machine_learning_workspace.hub",
+        "azurerm_machine_learning_workspace.project",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.openai",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_openai",
+        "azurerm_role_assignment.identity_search_index",
+        "azurerm_role_assignment.identity_search_service",
+        "azurerm_search_service.main",
+        "azurerm_user_assigned_identity.main",
+        "random_string.suffix"
+      ],
+      "page": "data-01",
+      "resources": [
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.agent_artifacts"
+      ],
+      "settings": [
+        "azurerm_role_assignment.identity_storage_blob|resource|principal_id|25",
+        "azurerm_role_assignment.identity_storage_blob|resource|role_definition_name|24",
+        "azurerm_role_assignment.identity_storage_blob|resource|scope|23",
+        "azurerm_storage_account.main|resource|account_replication_type|10",
+        "azurerm_storage_account.main|resource|account_tier|9",
+        "azurerm_storage_account.main|resource|location|8",
+        "azurerm_storage_account.main|resource|min_tls_version|11",
+        "azurerm_storage_account.main|resource|name|6",
+        "azurerm_storage_account.main|resource|resource_group_name|7",
+        "azurerm_storage_container.agent_artifacts|resource|container_access_type|18",
+        "azurerm_storage_container.agent_artifacts|resource|name|16",
+        "azurerm_storage_container.agent_artifacts|resource|storage_account_name|17"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cognitive_account.openai",
+        "azurerm_cognitive_deployment.models",
+        "azurerm_container_registry.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_machine_learning_workspace.hub",
+        "azurerm_machine_learning_workspace.project",
+        "azurerm_monitor_diagnostic_setting.openai",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_openai",
+        "azurerm_role_assignment.identity_search_index",
+        "azurerm_role_assignment.identity_search_service",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_search_service.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.agent_artifacts",
+        "random_string.suffix"
+      ],
+      "page": "identity-01",
+      "resources": [
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_user_assigned_identity.main"
+      ],
+      "settings": [
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|13",
+        "azurerm_key_vault.main|resource|location|7",
+        "azurerm_key_vault.main|resource|name|6",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|12",
+        "azurerm_key_vault.main|resource|resource_group_name|8",
+        "azurerm_key_vault.main|resource|sku_name|10",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|11",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/enabled_log[@L28]|category|29",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/metric[@L32]|category|33",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/metric[@L32]|enabled|34",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|log_analytics_workspace_id|26",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|name|24",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|target_resource_id|25",
+        "azurerm_role_assignment.identity_kv_secrets|resource|principal_id|20",
+        "azurerm_role_assignment.identity_kv_secrets|resource|role_definition_name|19",
+        "azurerm_role_assignment.identity_kv_secrets|resource|scope|18",
+        "azurerm_user_assigned_identity.main|resource|location|7",
+        "azurerm_user_assigned_identity.main|resource|name|6",
+        "azurerm_user_assigned_identity.main|resource|resource_group_name|8"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_cognitive_account.openai",
+        "azurerm_cognitive_deployment.models",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_machine_learning_workspace.hub",
+        "azurerm_machine_learning_workspace.project",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.openai",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_openai",
+        "azurerm_role_assignment.identity_search_index",
+        "azurerm_role_assignment.identity_search_service",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_search_service.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.agent_artifacts",
+        "azurerm_user_assigned_identity.main",
+        "random_string.suffix"
+      ],
+      "page": "operations-01",
+      "resources": [
+        "azurerm_application_insights.main",
+        "azurerm_log_analytics_workspace.main"
+      ],
+      "settings": [
+        "azurerm_application_insights.main|resource|application_type|17",
+        "azurerm_application_insights.main|resource|count|12",
+        "azurerm_application_insights.main|resource|location|14",
+        "azurerm_application_insights.main|resource|name|13",
+        "azurerm_application_insights.main|resource|resource_group_name|15",
+        "azurerm_application_insights.main|resource|workspace_id|16",
+        "azurerm_log_analytics_workspace.main|resource|count|2",
+        "azurerm_log_analytics_workspace.main|resource|location|4",
+        "azurerm_log_analytics_workspace.main|resource|name|3",
+        "azurerm_log_analytics_workspace.main|resource|resource_group_name|5",
+        "azurerm_log_analytics_workspace.main|resource|retention_in_days|7",
+        "azurerm_log_analytics_workspace.main|resource|sku|6"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cognitive_account.openai",
+        "azurerm_cognitive_deployment.models",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_machine_learning_workspace.hub",
+        "azurerm_machine_learning_workspace.project",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.openai",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_openai",
+        "azurerm_role_assignment.identity_search_index",
+        "azurerm_role_assignment.identity_search_service",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_search_service.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.agent_artifacts",
+        "azurerm_user_assigned_identity.main"
+      ],
+      "page": "supporting-01",
+      "resources": [
+        "azurerm_resource_group.main",
+        "random_string.suffix"
+      ],
+      "settings": [
+        "azurerm_resource_group.main|resource|location|3",
+        "azurerm_resource_group.main|resource|name|2",
+        "random_string.suffix|resource|length|4",
+        "random_string.suffix|resource|upper|6"
+      ]
+    }
+  ],
+  "settingsProjected": 105
+}

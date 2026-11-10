@@ -1,0 +1,548 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_bastion_host.main",
+      "resourceType": "azurerm_bastion_host",
+      "source": {
+        "endLine": 26,
+        "line": 13,
+        "path": "networking/secure-hybrid-network/bastion.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_firewall.main",
+      "resourceType": "azurerm_firewall",
+      "source": {
+        "endLine": 27,
+        "line": 12,
+        "path": "networking/secure-hybrid-network/firewall.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_firewall_policy.main",
+      "resourceType": "azurerm_firewall_policy",
+      "source": {
+        "endLine": 42,
+        "line": 30,
+        "path": "networking/secure-hybrid-network/firewall.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_firewall_policy_rule_collection_group.firewall_association",
+      "resourceType": "azurerm_firewall_policy_rule_collection_group",
+      "source": {
+        "endLine": 157,
+        "line": 148,
+        "path": "networking/secure-hybrid-network/firewall.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_firewall_policy_rule_collection_group.main",
+      "resourceType": "azurerm_firewall_policy_rule_collection_group",
+      "source": {
+        "endLine": 145,
+        "line": 45,
+        "path": "networking/secure-hybrid-network/firewall.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_local_network_gateway.onpremises",
+      "resourceType": "azurerm_local_network_gateway",
+      "source": {
+        "endLine": 68,
+        "line": 61,
+        "path": "networking/secure-hybrid-network/vpn-gateway.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 10,
+        "line": 2,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.bastion",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 156,
+        "line": 141,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.firewall",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 138,
+        "line": 115,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.vnet",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 174,
+        "line": 159,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.vpn_gateway",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 112,
+        "line": 91,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.firewall_health",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 218,
+        "line": 199,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.snat_port_utilization",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 240,
+        "line": 221,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.vpn_tunnel_down",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 196,
+        "line": 177,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_ddos_protection_plan.main",
+      "resourceType": "azurerm_network_ddos_protection_plan",
+      "source": {
+        "endLine": 25,
+        "line": 19,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.dmz",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 126,
+        "line": 69,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.internal",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 186,
+        "line": 129,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_watcher.main",
+      "resourceType": "azurerm_network_watcher",
+      "source": {
+        "endLine": 20,
+        "line": 13,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_network_watcher_flow_log.dmz",
+      "resourceType": "azurerm_network_watcher_flow_log",
+      "source": {
+        "endLine": 60,
+        "line": 35,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_network_watcher_flow_log.internal",
+      "resourceType": "azurerm_network_watcher_flow_log",
+      "source": {
+        "endLine": 88,
+        "line": 63,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_public_ip.bastion",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 10,
+        "line": 2,
+        "path": "networking/secure-hybrid-network/bastion.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_public_ip.firewall",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 9,
+        "line": 2,
+        "path": "networking/secure-hybrid-network/firewall.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_public_ip.vpn_gateway",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 9,
+        "line": 2,
+        "path": "networking/secure-hybrid-network/vpn-gateway.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_public_ip.vpn_gateway_secondary",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 20,
+        "line": 12,
+        "path": "networking/secure-hybrid-network/vpn-gateway.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "networking/secure-hybrid-network/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_route_table.dmz",
+      "resourceType": "azurerm_route_table",
+      "source": {
+        "endLine": 223,
+        "line": 201,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_route_table.internal",
+      "resourceType": "azurerm_route_table",
+      "source": {
+        "endLine": 247,
+        "line": 226,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_account.flow_logs",
+      "resourceType": "azurerm_storage_account",
+      "source": {
+        "endLine": 32,
+        "line": 23,
+        "path": "networking/secure-hybrid-network/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_subnet.bastion",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 66,
+        "line": 60,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.dmz",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 49,
+        "line": 44,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.firewall",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 41,
+        "line": 36,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.gateway",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 33,
+        "line": 28,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.internal",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 57,
+        "line": 52,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.dmz",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 192,
+        "line": 189,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.internal",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 198,
+        "line": 195,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_route_table_association.dmz",
+      "resourceType": "azurerm_subnet_route_table_association",
+      "source": {
+        "endLine": 253,
+        "line": 250,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_route_table_association.internal",
+      "resourceType": "azurerm_subnet_route_table_association",
+      "source": {
+        "endLine": 259,
+        "line": 256,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 40,
+        "line": 35,
+        "path": "networking/secure-hybrid-network/main.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network.main",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 16,
+        "line": 2,
+        "path": "networking/secure-hybrid-network/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network_gateway.vpn",
+      "resourceType": "azurerm_virtual_network_gateway",
+      "source": {
+        "endLine": 58,
+        "line": 23,
+        "path": "networking/secure-hybrid-network/vpn-gateway.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network_gateway_connection.onpremises",
+      "resourceType": "azurerm_virtual_network_gateway_connection",
+      "source": {
+        "endLine": 95,
+        "line": 71,
+        "path": "networking/secure-hybrid-network/vpn-gateway.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "views": [
+    {
+      "aggregations": [
+        {
+          "item": "policy",
+          "resources": [
+            "azurerm_firewall_policy.main",
+            "azurerm_firewall_policy_rule_collection_group.main",
+            "azurerm_firewall_policy_rule_collection_group.firewall_association"
+          ]
+        }
+      ],
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_monitor_metric_alert.snat_port_utilization",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_network_security_group.dmz",
+        "azurerm_network_security_group.internal",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.vpn_gateway",
+        "azurerm_public_ip.vpn_gateway_secondary",
+        "azurerm_resource_group.main",
+        "azurerm_route_table.dmz",
+        "azurerm_route_table.internal",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet_network_security_group_association.dmz",
+        "azurerm_subnet_network_security_group_association.internal",
+        "azurerm_subnet_route_table_association.dmz",
+        "azurerm_subnet_route_table_association.internal",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network_gateway_connection.onpremises"
+      ],
+      "selectedResources": [
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association",
+        "azurerm_firewall_policy_rule_collection_group.main",
+        "azurerm_local_network_gateway.onpremises",
+        "azurerm_subnet.dmz",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.internal",
+        "azurerm_virtual_network.main",
+        "azurerm_virtual_network_gateway.vpn"
+      ],
+      "view": "overview"
+    },
+    {
+      "aggregations": [],
+      "omittedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_local_network_gateway.onpremises",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_metric_alert.firewall_health",
+        "azurerm_monitor_metric_alert.snat_port_utilization",
+        "azurerm_monitor_metric_alert.vpn_tunnel_down",
+        "azurerm_network_ddos_protection_plan.main",
+        "azurerm_public_ip.bastion",
+        "azurerm_public_ip.firewall",
+        "azurerm_public_ip.vpn_gateway",
+        "azurerm_public_ip.vpn_gateway_secondary",
+        "azurerm_resource_group.main",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet_network_security_group_association.dmz",
+        "azurerm_subnet_network_security_group_association.internal",
+        "azurerm_subnet_route_table_association.dmz",
+        "azurerm_subnet_route_table_association.internal",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "azurerm_virtual_network_gateway.vpn",
+        "azurerm_virtual_network_gateway_connection.onpremises"
+      ],
+      "selectedResources": [
+        "azurerm_firewall.main",
+        "azurerm_firewall_policy.main",
+        "azurerm_firewall_policy_rule_collection_group.firewall_association",
+        "azurerm_firewall_policy_rule_collection_group.main",
+        "azurerm_network_security_group.dmz",
+        "azurerm_network_security_group.internal",
+        "azurerm_route_table.dmz",
+        "azurerm_route_table.internal",
+        "azurerm_subnet.dmz",
+        "azurerm_subnet.internal"
+      ],
+      "view": "engineering"
+    }
+  ]
+}

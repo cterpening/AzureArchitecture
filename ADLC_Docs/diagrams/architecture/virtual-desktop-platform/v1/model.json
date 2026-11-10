@@ -1,0 +1,962 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.9493b5392d3085fb3e73",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:86"
+      ],
+      "from": "node.fba8a913c384dc061f14",
+      "id": "edge.0f7c1d1e95c111a2587f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.25f1ba8b965f2c90a971",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:140"
+      ],
+      "from": "node.24492d52f91b614472c3",
+      "id": "edge.11d08244d22f15b00fa8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f42b432ad140862ecf5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:29"
+      ],
+      "from": "node.bd18b77d7b664c0b5f9a",
+      "id": "edge.15d398ae038b30133e49",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ed0de070c7b8b0d527b4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:66"
+      ],
+      "from": "node.25f1ba8b965f2c90a971",
+      "id": "edge.16a1a5ed5a6e7170b7b2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a47446f2e775a568b779",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:138"
+      ],
+      "from": "node.24492d52f91b614472c3",
+      "id": "edge.1dc2b10d0f60f2e7aad5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0958d18f14da401f3770",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:58"
+      ],
+      "from": "node.cdc315ec2e6a5e515cec",
+      "id": "edge.22240821818859d3f04f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a47446f2e775a568b779",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/monitoring.tf:21"
+      ],
+      "from": "node.359d02efb4d464313ddd",
+      "id": "edge.262055dd9de49cfbdbde",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ed0de070c7b8b0d527b4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:144"
+      ],
+      "from": "node.055d2853713f997cd8d8",
+      "id": "edge.2813103dd40ddd915633",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.58f189cea1da7aa9c275",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:50"
+      ],
+      "from": "node.871209fd54438b08ed00",
+      "id": "edge.31b302d0729f7947dfee",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.bd18b77d7b664c0b5f9a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:27"
+      ],
+      "from": "node.bd18b77d7b664c0b5f9a",
+      "id": "edge.324eda6870ab601281db",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7690ef372449a8311b3a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:132"
+      ],
+      "from": "node.7f42b432ad140862ecf5",
+      "id": "edge.434ca13dc4ac40f5ae2e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7690ef372449a8311b3a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:108"
+      ],
+      "from": "node.5be8b66515cd2c07bd7f",
+      "id": "edge.4a6fdcd5ab9da5888812",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ed0de070c7b8b0d527b4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:22"
+      ],
+      "from": "node.a47446f2e775a568b779",
+      "id": "edge.4db96fc013c06fbd1093",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f73713c226464e7742f0",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:14"
+      ],
+      "from": "node.f73713c226464e7742f0",
+      "id": "edge.575c9e61a7ad5f695ea1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7690ef372449a8311b3a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:83"
+      ],
+      "from": "node.fba8a913c384dc061f14",
+      "id": "edge.610f00f224c651df7f6e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f42b432ad140862ecf5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:122"
+      ],
+      "from": "node.bd03c97d5d55045261c4",
+      "id": "edge.6b0ef775166f2db77d4e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0958d18f14da401f3770",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:42"
+      ],
+      "from": "node.3dac95efcfc60fad52a6",
+      "id": "edge.76291d5d69e15d5ad3bc",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7690ef372449a8311b3a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:61"
+      ],
+      "from": "node.25f1ba8b965f2c90a971",
+      "id": "edge.7e4cadebe87f02a5c687",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7690ef372449a8311b3a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:28"
+      ],
+      "from": "node.1da0b43000bbe2e51734",
+      "id": "edge.8372abb3f3b1b6cbbdcd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7690ef372449a8311b3a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:26"
+      ],
+      "from": "node.bd18b77d7b664c0b5f9a",
+      "id": "edge.9210cab73baaf296d444",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7690ef372449a8311b3a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:21"
+      ],
+      "from": "node.a47446f2e775a568b779",
+      "id": "edge.9cdd14bf78afc2fa94e2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7690ef372449a8311b3a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:49"
+      ],
+      "from": "node.871209fd54438b08ed00",
+      "id": "edge.a73cfff6e51c940ccae2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3dac95efcfc60fad52a6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:29"
+      ],
+      "from": "node.1da0b43000bbe2e51734",
+      "id": "edge.a82d7a07375ded074ca5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7690ef372449a8311b3a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:75"
+      ],
+      "from": "node.fba8a913c384dc061f14",
+      "id": "edge.a8a9479f403c30d66bcc",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7690ef372449a8311b3a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:7"
+      ],
+      "from": "node.ed0de070c7b8b0d527b4",
+      "id": "edge.ab6227c6a3807dfafd8c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7690ef372449a8311b3a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:103"
+      ],
+      "from": "node.0958d18f14da401f3770",
+      "id": "edge.acb79e2d7a71f8cdc722",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7690ef372449a8311b3a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:74"
+      ],
+      "from": "node.fba8a913c384dc061f14",
+      "id": "edge.afc5de5ebebb98822399",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7690ef372449a8311b3a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:8"
+      ],
+      "from": "node.ed0de070c7b8b0d527b4",
+      "id": "edge.afeb143f4119cbb34c22",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7690ef372449a8311b3a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:82"
+      ],
+      "from": "node.58f189cea1da7aa9c275",
+      "id": "edge.bbdb9bef46dc2d7c24ef",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7690ef372449a8311b3a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:13"
+      ],
+      "from": "node.f73713c226464e7742f0",
+      "id": "edge.c173d976f91af35cbe65",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7690ef372449a8311b3a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:59"
+      ],
+      "from": "node.cdc315ec2e6a5e515cec",
+      "id": "edge.c44656a965b8ac787257",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1da0b43000bbe2e51734",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:102"
+      ],
+      "from": "node.0958d18f14da401f3770",
+      "id": "edge.c665672c9587feb8393f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7690ef372449a8311b3a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:16"
+      ],
+      "from": "node.2ecdd97dc911399a9bc9",
+      "id": "edge.c9187a73fab356d53efb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ed0de070c7b8b0d527b4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:41"
+      ],
+      "from": "node.3dac95efcfc60fad52a6",
+      "id": "edge.d2c76122373e716be0c4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7690ef372449a8311b3a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:146"
+      ],
+      "from": "node.055d2853713f997cd8d8",
+      "id": "edge.d4fd9a299df534e6bb8c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f42b432ad140862ecf5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:81"
+      ],
+      "from": "node.58f189cea1da7aa9c275",
+      "id": "edge.e795e6662c992f9c0ba0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7690ef372449a8311b3a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:133"
+      ],
+      "from": "node.7f42b432ad140862ecf5",
+      "id": "edge.f408d20c9d2b602ac240",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7690ef372449a8311b3a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:60"
+      ],
+      "from": "node.25f1ba8b965f2c90a971",
+      "id": "edge.fa26bbf72724a2955195",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7690ef372449a8311b3a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:130"
+      ],
+      "from": "node.baa1b34f6306429b407a",
+      "id": "edge.fb4a16e20db55616f025",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3dac95efcfc60fad52a6",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+    "Source references do not prove runtime traffic or effective permissions.",
+    "Configuration sheets are target-owned presentation; portable adapter coverage is unchanged."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:79"
+      ],
+      "groupId": null,
+      "id": "node.58f189cea1da7aa9c275",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_key_vault.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:106"
+      ],
+      "groupId": null,
+      "id": "node.5be8b66515cd2c07bd7f",
+      "label": "host pool",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.host_pool",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/monitoring.tf:17"
+      ],
+      "groupId": null,
+      "id": "node.359d02efb4d464313ddd",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:128"
+      ],
+      "groupId": null,
+      "id": "node.baa1b34f6306429b407a",
+      "label": "workspace",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.workspace",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:57"
+      ],
+      "groupId": null,
+      "id": "node.25f1ba8b965f2c90a971",
+      "label": "session hosts",
+      "metadata": {
+        "address": "azurerm_network_interface.session_hosts",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "network interface"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_interface"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:26"
+      ],
+      "groupId": null,
+      "id": "node.1da0b43000bbe2e51734",
+      "label": "session hosts",
+      "metadata": {
+        "address": "azurerm_network_security_group.session_hosts",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.7690ef372449a8311b3a",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:143"
+      ],
+      "groupId": null,
+      "id": "node.055d2853713f997cd8d8",
+      "label": "identity kv",
+      "metadata": {
+        "address": "azurerm_role_assignment.identity_kv",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:137"
+      ],
+      "groupId": null,
+      "id": "node.24492d52f91b614472c3",
+      "label": "identity storage",
+      "metadata": {
+        "address": "azurerm_role_assignment.identity_storage",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:100"
+      ],
+      "groupId": null,
+      "id": "node.0958d18f14da401f3770",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_storage_account.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:120"
+      ],
+      "groupId": null,
+      "id": "node.bd03c97d5d55045261c4",
+      "label": "profiles",
+      "metadata": {
+        "address": "azurerm_storage_share.profiles",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage share"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_share"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:19"
+      ],
+      "groupId": null,
+      "id": "node.a47446f2e775a568b779",
+      "label": "session hosts",
+      "metadata": {
+        "address": "azurerm_subnet.session_hosts",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:57"
+      ],
+      "groupId": null,
+      "id": "node.cdc315ec2e6a5e515cec",
+      "label": "session hosts",
+      "metadata": {
+        "address": "azurerm_subnet_network_security_group_association.session_hosts",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "Subnet NSG association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_network_security_group_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:130"
+      ],
+      "groupId": null,
+      "id": "node.7f42b432ad140862ecf5",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_user_assigned_identity.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "user assigned identity"
+      },
+      "riskRefs": [],
+      "type": "azurerm_user_assigned_identity"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:24"
+      ],
+      "groupId": null,
+      "id": "node.bd18b77d7b664c0b5f9a",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_virtual_desktop_application_group.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "virtual desktop application group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_desktop_application_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.ed0de070c7b8b0d527b4",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_virtual_desktop_host_pool.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "virtual desktop host pool"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_desktop_host_pool"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:15"
+      ],
+      "groupId": null,
+      "id": "node.2ecdd97dc911399a9bc9",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_virtual_desktop_host_pool_registration_info.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "virtual desktop host pool registration info"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_desktop_host_pool_registration_info"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:39"
+      ],
+      "groupId": null,
+      "id": "node.3dac95efcfc60fad52a6",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_virtual_desktop_workspace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "virtual desktop workspace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_desktop_workspace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:48"
+      ],
+      "groupId": null,
+      "id": "node.871209fd54438b08ed00",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_virtual_desktop_workspace_application_group_association.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "virtual desktop workspace application group association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_desktop_workspace_application_group_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/infrastructure.tf:11"
+      ],
+      "groupId": null,
+      "id": "node.f73713c226464e7742f0",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_virtual_network.main",
+        "evidenceKind": "declared-source",
+        "role": "network",
+        "typeLabel": "Virtual network"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_network"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/avd.tf:71"
+      ],
+      "groupId": null,
+      "id": "node.fba8a913c384dc061f14",
+      "label": "session hosts",
+      "metadata": {
+        "address": "azurerm_windows_virtual_machine.session_hosts",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "windows virtual machine"
+      },
+      "riskRefs": [],
+      "type": "azurerm_windows_virtual_machine"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/azure-virtual-desktop/locals.tf:3"
+      ],
+      "groupId": null,
+      "id": "node.1e26ee8346175203729c",
+      "label": "suffix",
+      "metadata": {
+        "address": "random_string.suffix",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random string"
+      },
+      "riskRefs": [],
+      "type": "random_string"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-25T22:00:00Z",
+    "generator": "team-source-documentation/1.0.0",
+    "inputRefs": [
+      "compute/azure-virtual-desktop/avd.tf:106",
+      "compute/azure-virtual-desktop/avd.tf:108",
+      "compute/azure-virtual-desktop/avd.tf:128",
+      "compute/azure-virtual-desktop/avd.tf:130",
+      "compute/azure-virtual-desktop/avd.tf:15",
+      "compute/azure-virtual-desktop/avd.tf:16",
+      "compute/azure-virtual-desktop/avd.tf:24",
+      "compute/azure-virtual-desktop/avd.tf:26",
+      "compute/azure-virtual-desktop/avd.tf:27",
+      "compute/azure-virtual-desktop/avd.tf:29",
+      "compute/azure-virtual-desktop/avd.tf:39",
+      "compute/azure-virtual-desktop/avd.tf:41",
+      "compute/azure-virtual-desktop/avd.tf:42",
+      "compute/azure-virtual-desktop/avd.tf:48",
+      "compute/azure-virtual-desktop/avd.tf:49",
+      "compute/azure-virtual-desktop/avd.tf:5",
+      "compute/azure-virtual-desktop/avd.tf:50",
+      "compute/azure-virtual-desktop/avd.tf:57",
+      "compute/azure-virtual-desktop/avd.tf:60",
+      "compute/azure-virtual-desktop/avd.tf:61",
+      "compute/azure-virtual-desktop/avd.tf:66",
+      "compute/azure-virtual-desktop/avd.tf:7",
+      "compute/azure-virtual-desktop/avd.tf:71",
+      "compute/azure-virtual-desktop/avd.tf:74",
+      "compute/azure-virtual-desktop/avd.tf:75",
+      "compute/azure-virtual-desktop/avd.tf:8",
+      "compute/azure-virtual-desktop/avd.tf:83",
+      "compute/azure-virtual-desktop/avd.tf:86",
+      "compute/azure-virtual-desktop/infrastructure.tf:1",
+      "compute/azure-virtual-desktop/infrastructure.tf:100",
+      "compute/azure-virtual-desktop/infrastructure.tf:102",
+      "compute/azure-virtual-desktop/infrastructure.tf:103",
+      "compute/azure-virtual-desktop/infrastructure.tf:11",
+      "compute/azure-virtual-desktop/infrastructure.tf:120",
+      "compute/azure-virtual-desktop/infrastructure.tf:122",
+      "compute/azure-virtual-desktop/infrastructure.tf:13",
+      "compute/azure-virtual-desktop/infrastructure.tf:130",
+      "compute/azure-virtual-desktop/infrastructure.tf:132",
+      "compute/azure-virtual-desktop/infrastructure.tf:133",
+      "compute/azure-virtual-desktop/infrastructure.tf:137",
+      "compute/azure-virtual-desktop/infrastructure.tf:138",
+      "compute/azure-virtual-desktop/infrastructure.tf:14",
+      "compute/azure-virtual-desktop/infrastructure.tf:140",
+      "compute/azure-virtual-desktop/infrastructure.tf:143",
+      "compute/azure-virtual-desktop/infrastructure.tf:144",
+      "compute/azure-virtual-desktop/infrastructure.tf:146",
+      "compute/azure-virtual-desktop/infrastructure.tf:19",
+      "compute/azure-virtual-desktop/infrastructure.tf:21",
+      "compute/azure-virtual-desktop/infrastructure.tf:22",
+      "compute/azure-virtual-desktop/infrastructure.tf:26",
+      "compute/azure-virtual-desktop/infrastructure.tf:28",
+      "compute/azure-virtual-desktop/infrastructure.tf:29",
+      "compute/azure-virtual-desktop/infrastructure.tf:57",
+      "compute/azure-virtual-desktop/infrastructure.tf:58",
+      "compute/azure-virtual-desktop/infrastructure.tf:59",
+      "compute/azure-virtual-desktop/infrastructure.tf:79",
+      "compute/azure-virtual-desktop/infrastructure.tf:81",
+      "compute/azure-virtual-desktop/infrastructure.tf:82",
+      "compute/azure-virtual-desktop/locals.tf:3",
+      "compute/azure-virtual-desktop/monitoring.tf:17",
+      "compute/azure-virtual-desktop/monitoring.tf:21"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "compute/azure-virtual-desktop"
+  },
+  "title": "Virtual Desktop control plane and session hosts"
+}

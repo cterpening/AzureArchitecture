@@ -1,0 +1,2299 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.a75de7e51cd9c87a41be",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:139"
+      ],
+      "from": "node.4f206c244b42092b0f5b",
+      "id": "edge.0020a8d1a84730341f78",
+      "label": "NSG association",
+      "riskRefs": [],
+      "to": "node.313116052f8cb600b97b",
+      "type": "subnet-nsg-association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:197"
+      ],
+      "from": "node.605f6a50ac0817f6e369",
+      "id": "edge.016d08b35f64eb1172f6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:168"
+      ],
+      "from": "node.4f206c244b42092b0f5b",
+      "id": "edge.03b72a6a3e1cb7a142a1",
+      "label": "Route table association",
+      "riskRefs": [],
+      "to": "node.f5afc401f2db7234b9fe",
+      "type": "subnet-route-table-association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:210"
+      ],
+      "from": "node.605f6a50ac0817f6e369",
+      "id": "edge.0481a509fe64ef2ccde4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e474cb39739b5c3c52bb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:51"
+      ],
+      "from": "node.a125ef2c29efe0b983ac",
+      "id": "edge.05e60fd279c11f8b299d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ae1a1c3ce5942fce853c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:29"
+      ],
+      "from": "node.f6b2319c64a8d52bbf2c",
+      "id": "edge.09ba77b47a64d71df734",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ae1a1c3ce5942fce853c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:32"
+      ],
+      "from": "node.00d633766f21b414c073",
+      "id": "edge.14ab1cc7f543dbfe260d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:155"
+      ],
+      "from": "node.f5afc401f2db7234b9fe",
+      "id": "edge.15418ea6723520e9acb9",
+      "label": "Next-hop reference",
+      "riskRefs": [],
+      "to": "node.09081cb9cb75b76ed04a",
+      "type": "configured-next-hop-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:169"
+      ],
+      "from": "node.55d5fafb24d9e04fbaf3",
+      "id": "edge.1724f69ae62cfb7bf200",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4f206c244b42092b0f5b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:151"
+      ],
+      "from": "node.f5afc401f2db7234b9fe",
+      "id": "edge.18b012c50549d755f6b9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/monitoring.tf:23"
+      ],
+      "from": "node.9a7e6e7d74593bea8479",
+      "id": "edge.1a28ecae5abd5ba0fc07",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e474cb39739b5c3c52bb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/ddos.tf:9"
+      ],
+      "from": "node.25ee3c4d3baf0eb81270",
+      "id": "edge.1b7931f3c00a39107c4a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/key-vault.tf:29"
+      ],
+      "from": "node.987bdffd6ccb92f0346d",
+      "id": "edge.1f44e5098dbc5d19a85e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.78a6e3263aee9da9f00c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:8"
+      ],
+      "from": "node.ae1a1c3ce5942fce853c",
+      "id": "edge.2306e2b651ddc1de23d7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:175"
+      ],
+      "from": "node.09081cb9cb75b76ed04a",
+      "id": "edge.233a8a3f7707db12bd41",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d20d02fc56ac8dea0531",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:199"
+      ],
+      "from": "node.605f6a50ac0817f6e369",
+      "id": "edge.25bb63cdb51ec31f0d57",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a0d57544453dda5933b4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/monitoring.tf:112"
+      ],
+      "from": "node.11a7f0380e79b3333423",
+      "id": "edge.25e17b9959009fa6856e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e474cb39739b5c3c52bb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:211"
+      ],
+      "from": "node.605f6a50ac0817f6e369",
+      "id": "edge.282a3511254a53f6599c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/bastion.tf:18"
+      ],
+      "from": "node.75b32d4bbb17ad0708a3",
+      "id": "edge.28760a20d927908a2e74",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:7"
+      ],
+      "from": "node.c7183f575d0e3e09b1e7",
+      "id": "edge.29840159093562023f05",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:35"
+      ],
+      "from": "node.d20d02fc56ac8dea0531",
+      "id": "edge.2a803b6471c8f93906d8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/rbac.tf:16"
+      ],
+      "from": "node.de99bac4c750f96cd26c",
+      "id": "edge.2a855dfe840191f7a137",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a711049fdd25eae0f61a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/monitoring.tf:111"
+      ],
+      "from": "node.11a7f0380e79b3333423",
+      "id": "edge.2aa3affca4fe55bcd63c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c7183f575d0e3e09b1e7",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:160"
+      ],
+      "from": "node.09081cb9cb75b76ed04a",
+      "id": "edge.2aeec6c5ddcf944d8154",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:68"
+      ],
+      "from": "node.5b161f92fd1708e68d59",
+      "id": "edge.2d40a446e1a8045ef200",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:100"
+      ],
+      "from": "node.313116052f8cb600b97b",
+      "id": "edge.3070ce8add6274cb8233",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/rbac.tf:7"
+      ],
+      "from": "node.a68191b59bcad1c93a78",
+      "id": "edge.31166acd467f019c016e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.78a6e3263aee9da9f00c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:134"
+      ],
+      "from": "node.a125ef2c29efe0b983ac",
+      "id": "edge.31eda4c4b5637d56b588",
+      "label": "NSG association",
+      "riskRefs": [],
+      "to": "node.5b161f92fd1708e68d59",
+      "type": "subnet-nsg-association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:179"
+      ],
+      "from": "node.4d2049c7b51970309512",
+      "id": "edge.3257dd0bbcad414f7e18",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:69"
+      ],
+      "from": "node.5b161f92fd1708e68d59",
+      "id": "edge.328565f94ac17f9bf071",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:173"
+      ],
+      "from": "node.09081cb9cb75b76ed04a",
+      "id": "edge.376e98cb05d5a86ea1e9",
+      "label": "Management public IP reference",
+      "riskRefs": [],
+      "to": "node.c0d28602f7f24c0d813b",
+      "type": "management-public-ip-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/rbac.tf:9"
+      ],
+      "from": "node.a68191b59bcad1c93a78",
+      "id": "edge.39e3904d5047827b2ad0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a711049fdd25eae0f61a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/key-vault.tf:7"
+      ],
+      "from": "node.78a6e3263aee9da9f00c",
+      "id": "edge.3a182db8432790babca4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/rbac.tf:14"
+      ],
+      "from": "node.de99bac4c750f96cd26c",
+      "id": "edge.3a71bc63e6493b5f0af6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.78a6e3263aee9da9f00c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/monitoring.tf:8"
+      ],
+      "from": "node.e474cb39739b5c3c52bb",
+      "id": "edge.3a92363385e09ec5f813",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:33"
+      ],
+      "from": "node.ae1a1c3ce5942fce853c",
+      "id": "edge.3bf6b1ab5c7e4ad3d80f",
+      "label": "contains",
+      "riskRefs": [],
+      "to": "node.d20d02fc56ac8dea0531",
+      "type": "contains"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/monitoring.tf:70"
+      ],
+      "from": "node.851f75238d4ee5f59ed0",
+      "id": "edge.3c5c1efe6026d366e314",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ae1a1c3ce5942fce853c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:141"
+      ],
+      "from": "node.a22a513d645817b08175",
+      "id": "edge.3c9629c834b6382ce89d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.313116052f8cb600b97b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/monitoring.tf:22"
+      ],
+      "from": "node.9a7e6e7d74593bea8479",
+      "id": "edge.3d4d6bd9b426ce87a18d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.09081cb9cb75b76ed04a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:187"
+      ],
+      "from": "node.a0d57544453dda5933b4",
+      "id": "edge.3e80da962e8b3c8bc575",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:151"
+      ],
+      "from": "node.f5afc401f2db7234b9fe",
+      "id": "edge.3f958f6b13adb215b38e",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:40"
+      ],
+      "from": "node.ae1a1c3ce5942fce853c",
+      "id": "edge.3fbb1e424154661211e0",
+      "label": "contains",
+      "riskRefs": [],
+      "to": "node.9dbef8c30cfd6f86b82c",
+      "type": "contains"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/monitoring.tf:139"
+      ],
+      "from": "node.108b58c7f0af560ee636",
+      "id": "edge.41b56fac5b5b5204c50d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:8"
+      ],
+      "from": "node.ae1a1c3ce5942fce853c",
+      "id": "edge.43f2dea4513a0ba6af08",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/identity.tf:7"
+      ],
+      "from": "node.a711049fdd25eae0f61a",
+      "id": "edge.45a0f6a68a3780ef6765",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:31"
+      ],
+      "from": "node.00d633766f21b414c073",
+      "id": "edge.45a6c9b880448c6aa565",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:101"
+      ],
+      "from": "node.313116052f8cb600b97b",
+      "id": "edge.4753b960a1da34401231",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:35"
+      ],
+      "from": "node.d20d02fc56ac8dea0531",
+      "id": "edge.4822725df6aa3f9b8248",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/rbac.tf:28"
+      ],
+      "from": "node.32d0cc2cb2ee74fe46e3",
+      "id": "edge.4cb6aa362b0464710683",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e474cb39739b5c3c52bb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:63"
+      ],
+      "from": "node.00d633766f21b414c073",
+      "id": "edge.525a952e3ffbcb986697",
+      "label": "Rule collection group",
+      "riskRefs": [],
+      "to": "node.512b5803ffe06810d478",
+      "type": "policy-contains-group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:164"
+      ],
+      "from": "node.09081cb9cb75b76ed04a",
+      "id": "edge.54f30256198dd2d52ed8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00d633766f21b414c073",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/bastion.tf:19"
+      ],
+      "from": "node.75b32d4bbb17ad0708a3",
+      "id": "edge.56d4653c57f697a1c652",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/identity.tf:8"
+      ],
+      "from": "node.a711049fdd25eae0f61a",
+      "id": "edge.5a29d0664cda78c4c349",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:186"
+      ],
+      "from": "node.a0d57544453dda5933b4",
+      "id": "edge.5a95558440e64c5ed685",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/key-vault.tf:8"
+      ],
+      "from": "node.78a6e3263aee9da9f00c",
+      "id": "edge.611b17019a5bcc951fb3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:65"
+      ],
+      "from": "node.512b5803ffe06810d478",
+      "id": "edge.64c2f893943e9c6371d5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.00d633766f21b414c073",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:164"
+      ],
+      "from": "node.228130f6c622d081e976",
+      "id": "edge.66cd123b4e950c5b87cf",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a125ef2c29efe0b983ac",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:180"
+      ],
+      "from": "node.4d2049c7b51970309512",
+      "id": "edge.671b131716baf58dceff",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:163"
+      ],
+      "from": "node.a125ef2c29efe0b983ac",
+      "id": "edge.6f4c2e1078da0c298af0",
+      "label": "Route table association",
+      "riskRefs": [],
+      "to": "node.f5afc401f2db7234b9fe",
+      "type": "subnet-route-table-association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:198"
+      ],
+      "from": "node.605f6a50ac0817f6e369",
+      "id": "edge.70b328cf25c11e468ec0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.5b161f92fd1708e68d59",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/bastion.tf:9"
+      ],
+      "from": "node.299bdc41cedb77d74485",
+      "id": "edge.774cfb24d65468bed469",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/bastion.tf:26"
+      ],
+      "from": "node.75b32d4bbb17ad0708a3",
+      "id": "edge.79653c019ca04297ba39",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.299bdc41cedb77d74485",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:160"
+      ],
+      "from": "node.09081cb9cb75b76ed04a",
+      "id": "edge.7969a507ba311e1d6bce",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/rbac.tf:21"
+      ],
+      "from": "node.d19d45aa40113f738129",
+      "id": "edge.7b613504655f361507e7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.78a6e3263aee9da9f00c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/rbac.tf:23"
+      ],
+      "from": "node.d19d45aa40113f738129",
+      "id": "edge.7c62e8fbe4cf30889fbb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a711049fdd25eae0f61a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/key-vault.tf:30"
+      ],
+      "from": "node.987bdffd6ccb92f0346d",
+      "id": "edge.819ba6ec195fcb1fae0d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e474cb39739b5c3c52bb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:36"
+      ],
+      "from": "node.d20d02fc56ac8dea0531",
+      "id": "edge.82ee9caba3a0bbcc4e48",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ae1a1c3ce5942fce853c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:159"
+      ],
+      "from": "node.09081cb9cb75b76ed04a",
+      "id": "edge.85dcda6bc8c5bc64976c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:32"
+      ],
+      "from": "node.00d633766f21b414c073",
+      "id": "edge.8a1137e502a24a283f55",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/bastion.tf:8"
+      ],
+      "from": "node.299bdc41cedb77d74485",
+      "id": "edge.92478ce61fe7cac8d2dc",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:28"
+      ],
+      "from": "node.f6b2319c64a8d52bbf2c",
+      "id": "edge.9278591cabd2d6ede44c",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:196"
+      ],
+      "from": "node.605f6a50ac0817f6e369",
+      "id": "edge.95a1105c49b355ba56a1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4d2049c7b51970309512",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:8"
+      ],
+      "from": "node.c7183f575d0e3e09b1e7",
+      "id": "edge.9949340995da8763f32b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/monitoring.tf:9"
+      ],
+      "from": "node.e474cb39739b5c3c52bb",
+      "id": "edge.9c14306c3c48baf8c5aa",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:18"
+      ],
+      "from": "node.c0d28602f7f24c0d813b",
+      "id": "edge.a033d766915e9a2224e8",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/rbac.tf:30"
+      ],
+      "from": "node.32d0cc2cb2ee74fe46e3",
+      "id": "edge.a335055a968c40458d69",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a711049fdd25eae0f61a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:176"
+      ],
+      "from": "node.09081cb9cb75b76ed04a",
+      "id": "edge.a3970edd0a5bde2add59",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c0d28602f7f24c0d813b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:157"
+      ],
+      "from": "node.09081cb9cb75b76ed04a",
+      "id": "edge.a8305acd3e3a9fa312d0",
+      "label": "Policy attachment",
+      "riskRefs": [],
+      "to": "node.00d633766f21b414c073",
+      "type": "firewall-policy-attachment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/bastion.tf:25"
+      ],
+      "from": "node.75b32d4bbb17ad0708a3",
+      "id": "edge.ac8a873241b73ae8ccd5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9dbef8c30cfd6f86b82c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:16"
+      ],
+      "from": "node.ae1a1c3ce5942fce853c",
+      "id": "edge.ad5c4a5764eadcb832bd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.25ee3c4d3baf0eb81270",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/key-vault.tf:57"
+      ],
+      "from": "node.92cfd6a355c86799a3a6",
+      "id": "edge.b00892495e6d5a199310",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.a68191b59bcad1c93a78",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:169"
+      ],
+      "from": "node.09081cb9cb75b76ed04a",
+      "id": "edge.b1fa7fcb96bf5954bb97",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f6b2319c64a8d52bbf2c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:170"
+      ],
+      "from": "node.09081cb9cb75b76ed04a",
+      "id": "edge.b283f0bad9e7950bd7e0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c7183f575d0e3e09b1e7",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:140"
+      ],
+      "from": "node.a22a513d645817b08175",
+      "id": "edge.b3f0e64a2f34f321e7db",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4f206c244b42092b0f5b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:44"
+      ],
+      "from": "node.9dbef8c30cfd6f86b82c",
+      "id": "edge.b4944db993c46182239b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ae1a1c3ce5942fce853c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:58"
+      ],
+      "from": "node.4f206c244b42092b0f5b",
+      "id": "edge.b7f077dd12bfe707f0a3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ae1a1c3ce5942fce853c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:18"
+      ],
+      "from": "node.c0d28602f7f24c0d813b",
+      "id": "edge.bc418acc8ef9da73e25f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:8"
+      ],
+      "from": "node.c7183f575d0e3e09b1e7",
+      "id": "edge.bd6cff0be3108663e7d2",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/monitoring.tf:147"
+      ],
+      "from": "node.d44ced11ad350bb5a3a9",
+      "id": "edge.bf66e510aa6ebc90ae02",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:212"
+      ],
+      "from": "node.605f6a50ac0817f6e369",
+      "id": "edge.c17c84e059570f702dd5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e474cb39739b5c3c52bb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:50"
+      ],
+      "from": "node.a125ef2c29efe0b983ac",
+      "id": "edge.c23a48e7efc0338abf0e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/monitoring.tf:162"
+      ],
+      "from": "node.d44ced11ad350bb5a3a9",
+      "id": "edge.c3a7d53deb59aacebd6d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.108b58c7f0af560ee636",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/monitoring.tf:71"
+      ],
+      "from": "node.851f75238d4ee5f59ed0",
+      "id": "edge.c4aa87c670b31ad7d977",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e474cb39739b5c3c52bb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:135"
+      ],
+      "from": "node.de976b8dd27b21f826b6",
+      "id": "edge.c63e522fb32a0d24cb28",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a125ef2c29efe0b983ac",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:55"
+      ],
+      "from": "node.ae1a1c3ce5942fce853c",
+      "id": "edge.c8dd02a7d0fefb750f2f",
+      "label": "contains",
+      "riskRefs": [],
+      "to": "node.4f206c244b42092b0f5b",
+      "type": "contains"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/bastion.tf:9"
+      ],
+      "from": "node.299bdc41cedb77d74485",
+      "id": "edge.cc73aacaaa8afd5518d3",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:43"
+      ],
+      "from": "node.9dbef8c30cfd6f86b82c",
+      "id": "edge.d0572a658a3bdd07cf1e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/key-vault.tf:55"
+      ],
+      "from": "node.92cfd6a355c86799a3a6",
+      "id": "edge.d071aa74171179b3cfd5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.78a6e3263aee9da9f00c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/ddos.tf:8"
+      ],
+      "from": "node.25ee3c4d3baf0eb81270",
+      "id": "edge.d0e5e51c8e0c1af54666",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:17"
+      ],
+      "from": "node.c0d28602f7f24c0d813b",
+      "id": "edge.d25ea0ffbc159d5ff3dd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:69"
+      ],
+      "from": "node.5b161f92fd1708e68d59",
+      "id": "edge.d2cbd5f2ac3ba555e35a",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:150"
+      ],
+      "from": "node.f5afc401f2db7234b9fe",
+      "id": "edge.d661e62830fff6b3245a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/monitoring.tf:148"
+      ],
+      "from": "node.d44ced11ad350bb5a3a9",
+      "id": "edge.d74546acda7e1fc380d8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.09081cb9cb75b76ed04a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:167"
+      ],
+      "from": "node.09081cb9cb75b76ed04a",
+      "id": "edge.d774dc665641921a6201",
+      "label": "Subnet reference",
+      "riskRefs": [],
+      "to": "node.f6b2319c64a8d52bbf2c",
+      "type": "configured-subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:57"
+      ],
+      "from": "node.4f206c244b42092b0f5b",
+      "id": "edge.d835bd09635583f1e9e7",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:50"
+      ],
+      "from": "node.a125ef2c29efe0b983ac",
+      "id": "edge.dac8e538c3629dc35165",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:165"
+      ],
+      "from": "node.228130f6c622d081e976",
+      "id": "edge.de03894b7fb65c8aaf0b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f5afc401f2db7234b9fe",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:43"
+      ],
+      "from": "node.9dbef8c30cfd6f86b82c",
+      "id": "edge.def9451cdc0ea87a3e43",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:173"
+      ],
+      "from": "node.09081cb9cb75b76ed04a",
+      "id": "edge.df9aa4bcf88dc2851e7b",
+      "label": "Management subnet reference",
+      "riskRefs": [],
+      "to": "node.d20d02fc56ac8dea0531",
+      "type": "configured-management-subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:170"
+      ],
+      "from": "node.55d5fafb24d9e04fbaf3",
+      "id": "edge.e53082e8852d5ab56bf1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f5afc401f2db7234b9fe",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:28"
+      ],
+      "from": "node.f6b2319c64a8d52bbf2c",
+      "id": "edge.e6a06c2ae15c6da656ae",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:48"
+      ],
+      "from": "node.ae1a1c3ce5942fce853c",
+      "id": "edge.e79de00eb153a49b8fc1",
+      "label": "contains",
+      "riskRefs": [],
+      "to": "node.a125ef2c29efe0b983ac",
+      "type": "contains"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:101"
+      ],
+      "from": "node.313116052f8cb600b97b",
+      "id": "edge.ec9933509bf7b821b3ff",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:57"
+      ],
+      "from": "node.4f206c244b42092b0f5b",
+      "id": "edge.ed269254141489a8b949",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:159"
+      ],
+      "from": "node.f5afc401f2db7234b9fe",
+      "id": "edge.f1b635a42e94b5bbfec8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.09081cb9cb75b76ed04a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:26"
+      ],
+      "from": "node.ae1a1c3ce5942fce853c",
+      "id": "edge.f78afe4bef683559850a",
+      "label": "contains",
+      "riskRefs": [],
+      "to": "node.f6b2319c64a8d52bbf2c",
+      "type": "contains"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:167"
+      ],
+      "from": "node.09081cb9cb75b76ed04a",
+      "id": "edge.fad93dd21a2d32bb3d7f",
+      "label": "Public IP reference",
+      "riskRefs": [],
+      "to": "node.c7183f575d0e3e09b1e7",
+      "type": "public-ip-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:136"
+      ],
+      "from": "node.de976b8dd27b21f826b6",
+      "id": "edge.fcbca89add28bfcba61b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.5b161f92fd1708e68d59",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:7"
+      ],
+      "from": "node.ae1a1c3ce5942fce853c",
+      "id": "edge.fdc05cdce84bc84e8749",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.741bee787d4a81c3b9d3",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Target-specific reviewed composition catalog; safe field allowlist, complete declaration ledger. No general Azure adapter claim.",
+    "Source only; providers and deployment inputs were not evaluated.",
+    "Curated compositions; visual acceptance remains separate from source checks."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/bastion.tf:15"
+      ],
+      "groupId": null,
+      "id": "node.75b32d4bbb17ad0708a3",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_bastion_host.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "bastion host"
+      },
+      "riskRefs": [],
+      "type": "azurerm_bastion_host"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:157"
+      ],
+      "groupId": null,
+      "id": "node.09081cb9cb75b76ed04a",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_firewall.main",
+        "evidenceKind": "declared-source",
+        "role": "firewall",
+        "typeLabel": "Azure Firewall"
+      },
+      "riskRefs": [],
+      "type": "azurerm_firewall"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:29"
+      ],
+      "groupId": null,
+      "id": "node.00d633766f21b414c073",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_firewall_policy.main",
+        "evidenceKind": "declared-source",
+        "role": "policy",
+        "typeLabel": "Firewall policy"
+      },
+      "riskRefs": [],
+      "type": "azurerm_firewall_policy"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:63"
+      ],
+      "groupId": null,
+      "id": "node.512b5803ffe06810d478",
+      "label": "baseline",
+      "metadata": {
+        "address": "azurerm_firewall_policy_rule_collection_group.baseline",
+        "evidenceKind": "declared-source",
+        "role": "policy",
+        "typeLabel": "Policy rule group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_firewall_policy_rule_collection_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/key-vault.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.78a6e3263aee9da9f00c",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_key_vault.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/key-vault.tf:52"
+      ],
+      "groupId": null,
+      "id": "node.92cfd6a355c86799a3a6",
+      "label": "tls ca",
+      "metadata": {
+        "address": "azurerm_key_vault_certificate.tls_ca",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault certificate"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_certificate"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/monitoring.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.e474cb39739b5c3c52bb",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_log_analytics_workspace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "log analytics workspace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_log_analytics_workspace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/monitoring.tf:136"
+      ],
+      "groupId": null,
+      "id": "node.108b58c7f0af560ee636",
+      "label": "security",
+      "metadata": {
+        "address": "azurerm_monitor_action_group.security",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor action group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_action_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/monitoring.tf:19"
+      ],
+      "groupId": null,
+      "id": "node.9a7e6e7d74593bea8479",
+      "label": "firewall",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.firewall",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/monitoring.tf:108"
+      ],
+      "groupId": null,
+      "id": "node.11a7f0380e79b3333423",
+      "label": "firewall pip",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.firewall_pip",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/key-vault.tf:27"
+      ],
+      "groupId": null,
+      "id": "node.987bdffd6ccb92f0346d",
+      "label": "key vault",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.key_vault",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/monitoring.tf:67"
+      ],
+      "groupId": null,
+      "id": "node.851f75238d4ee5f59ed0",
+      "label": "vnet",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.vnet",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/monitoring.tf:144"
+      ],
+      "groupId": null,
+      "id": "node.d44ced11ad350bb5a3a9",
+      "label": "firewall health",
+      "metadata": {
+        "address": "azurerm_monitor_metric_alert.firewall_health",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor metric alert"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_metric_alert"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/ddos.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.25ee3c4d3baf0eb81270",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_network_ddos_protection_plan.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "network ddos protection plan"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_ddos_protection_plan"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:98"
+      ],
+      "groupId": null,
+      "id": "node.313116052f8cb600b97b",
+      "label": "management",
+      "metadata": {
+        "address": "azurerm_network_security_group.management",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:66"
+      ],
+      "groupId": null,
+      "id": "node.5b161f92fd1708e68d59",
+      "label": "workload",
+      "metadata": {
+        "address": "azurerm_network_security_group.workload",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:177"
+      ],
+      "groupId": null,
+      "id": "node.4d2049c7b51970309512",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_network_watcher.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "network watcher"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_watcher"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:194"
+      ],
+      "groupId": null,
+      "id": "node.605f6a50ac0817f6e369",
+      "label": "workload",
+      "metadata": {
+        "address": "azurerm_network_watcher_flow_log.workload",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "network watcher flow log"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_watcher_flow_log"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/bastion.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.299bdc41cedb77d74485",
+      "label": "bastion",
+      "metadata": {
+        "address": "azurerm_public_ip.bastion",
+        "evidenceKind": "declared-source",
+        "role": "public",
+        "typeLabel": "Public IP"
+      },
+      "riskRefs": [],
+      "type": "azurerm_public_ip"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.c7183f575d0e3e09b1e7",
+      "label": "firewall",
+      "metadata": {
+        "address": "azurerm_public_ip.firewall",
+        "evidenceKind": "declared-source",
+        "role": "public",
+        "typeLabel": "Public IP"
+      },
+      "riskRefs": [],
+      "type": "azurerm_public_ip"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:15"
+      ],
+      "groupId": null,
+      "id": "node.c0d28602f7f24c0d813b",
+      "label": "firewall mgmt",
+      "metadata": {
+        "address": "azurerm_public_ip.firewall_mgmt",
+        "evidenceKind": "declared-source",
+        "role": "public",
+        "typeLabel": "Public IP"
+      },
+      "riskRefs": [],
+      "type": "azurerm_public_ip"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/resource-group.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.741bee787d4a81c3b9d3",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/rbac.tf:20"
+      ],
+      "groupId": null,
+      "id": "node.d19d45aa40113f738129",
+      "label": "firewall kv reader",
+      "metadata": {
+        "address": "azurerm_role_assignment.firewall_kv_reader",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/rbac.tf:13"
+      ],
+      "groupId": null,
+      "id": "node.de99bac4c750f96cd26c",
+      "label": "identity kv crypto",
+      "metadata": {
+        "address": "azurerm_role_assignment.identity_kv_crypto",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/rbac.tf:6"
+      ],
+      "groupId": null,
+      "id": "node.a68191b59bcad1c93a78",
+      "label": "identity kv officer",
+      "metadata": {
+        "address": "azurerm_role_assignment.identity_kv_officer",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/rbac.tf:27"
+      ],
+      "groupId": null,
+      "id": "node.32d0cc2cb2ee74fe46e3",
+      "label": "identity log analytics",
+      "metadata": {
+        "address": "azurerm_role_assignment.identity_log_analytics",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:148"
+      ],
+      "groupId": null,
+      "id": "node.f5afc401f2db7234b9fe",
+      "label": "workload",
+      "metadata": {
+        "address": "azurerm_route_table.workload",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "Route table"
+      },
+      "riskRefs": [],
+      "type": "azurerm_route_table"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:184"
+      ],
+      "groupId": null,
+      "id": "node.a0d57544453dda5933b4",
+      "label": "flow logs",
+      "metadata": {
+        "address": "azurerm_storage_account.flow_logs",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:40"
+      ],
+      "groupId": null,
+      "id": "node.9dbef8c30cfd6f86b82c",
+      "label": "bastion",
+      "metadata": {
+        "address": "azurerm_subnet.bastion",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:26"
+      ],
+      "groupId": null,
+      "id": "node.f6b2319c64a8d52bbf2c",
+      "label": "firewall",
+      "metadata": {
+        "address": "azurerm_subnet.firewall",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:33"
+      ],
+      "groupId": null,
+      "id": "node.d20d02fc56ac8dea0531",
+      "label": "firewall mgmt",
+      "metadata": {
+        "address": "azurerm_subnet.firewall_mgmt",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:55"
+      ],
+      "groupId": null,
+      "id": "node.4f206c244b42092b0f5b",
+      "label": "management",
+      "metadata": {
+        "address": "azurerm_subnet.management",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:48"
+      ],
+      "groupId": null,
+      "id": "node.a125ef2c29efe0b983ac",
+      "label": "workload",
+      "metadata": {
+        "address": "azurerm_subnet.workload",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:139"
+      ],
+      "groupId": null,
+      "id": "node.a22a513d645817b08175",
+      "label": "management",
+      "metadata": {
+        "address": "azurerm_subnet_network_security_group_association.management",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "Subnet NSG association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_network_security_group_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:134"
+      ],
+      "groupId": null,
+      "id": "node.de976b8dd27b21f826b6",
+      "label": "workload",
+      "metadata": {
+        "address": "azurerm_subnet_network_security_group_association.workload",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "Subnet NSG association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_network_security_group_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:168"
+      ],
+      "groupId": null,
+      "id": "node.55d5fafb24d9e04fbaf3",
+      "label": "management",
+      "metadata": {
+        "address": "azurerm_subnet_route_table_association.management",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "Subnet route association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_route_table_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:163"
+      ],
+      "groupId": null,
+      "id": "node.228130f6c622d081e976",
+      "label": "workload",
+      "metadata": {
+        "address": "azurerm_subnet_route_table_association.workload",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "Subnet route association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_route_table_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/identity.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.a711049fdd25eae0f61a",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_user_assigned_identity.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "user assigned identity"
+      },
+      "riskRefs": [],
+      "type": "azurerm_user_assigned_identity"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.ae1a1c3ce5942fce853c",
+      "label": "hub",
+      "metadata": {
+        "address": "azurerm_virtual_network.hub",
+        "evidenceKind": "declared-source",
+        "role": "network",
+        "typeLabel": "Virtual network"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_network"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/locals.tf:3"
+      ],
+      "groupId": null,
+      "id": "node.5ff1400b8ed369a4e233",
+      "label": "suffix",
+      "metadata": {
+        "address": "random_string.suffix",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random string"
+      },
+      "riskRefs": [],
+      "type": "random_string"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-24T18:00:00Z",
+    "generator": "target-composition-pilot/1.0.0",
+    "inputRefs": [
+      "security/zero-trust-network-firewall/bastion.tf:15",
+      "security/zero-trust-network-firewall/bastion.tf:18",
+      "security/zero-trust-network-firewall/bastion.tf:19",
+      "security/zero-trust-network-firewall/bastion.tf:25",
+      "security/zero-trust-network-firewall/bastion.tf:26",
+      "security/zero-trust-network-firewall/bastion.tf:5",
+      "security/zero-trust-network-firewall/bastion.tf:8",
+      "security/zero-trust-network-firewall/bastion.tf:9",
+      "security/zero-trust-network-firewall/ddos.tf:5",
+      "security/zero-trust-network-firewall/ddos.tf:8",
+      "security/zero-trust-network-firewall/ddos.tf:9",
+      "security/zero-trust-network-firewall/firewall.tf:15",
+      "security/zero-trust-network-firewall/firewall.tf:157",
+      "security/zero-trust-network-firewall/firewall.tf:159",
+      "security/zero-trust-network-firewall/firewall.tf:160",
+      "security/zero-trust-network-firewall/firewall.tf:164",
+      "security/zero-trust-network-firewall/firewall.tf:167",
+      "security/zero-trust-network-firewall/firewall.tf:169",
+      "security/zero-trust-network-firewall/firewall.tf:17",
+      "security/zero-trust-network-firewall/firewall.tf:170",
+      "security/zero-trust-network-firewall/firewall.tf:173",
+      "security/zero-trust-network-firewall/firewall.tf:175",
+      "security/zero-trust-network-firewall/firewall.tf:176",
+      "security/zero-trust-network-firewall/firewall.tf:18",
+      "security/zero-trust-network-firewall/firewall.tf:29",
+      "security/zero-trust-network-firewall/firewall.tf:31",
+      "security/zero-trust-network-firewall/firewall.tf:32",
+      "security/zero-trust-network-firewall/firewall.tf:5",
+      "security/zero-trust-network-firewall/firewall.tf:63",
+      "security/zero-trust-network-firewall/firewall.tf:65",
+      "security/zero-trust-network-firewall/firewall.tf:7",
+      "security/zero-trust-network-firewall/firewall.tf:8",
+      "security/zero-trust-network-firewall/identity.tf:5",
+      "security/zero-trust-network-firewall/identity.tf:7",
+      "security/zero-trust-network-firewall/identity.tf:8",
+      "security/zero-trust-network-firewall/key-vault.tf:27",
+      "security/zero-trust-network-firewall/key-vault.tf:29",
+      "security/zero-trust-network-firewall/key-vault.tf:30",
+      "security/zero-trust-network-firewall/key-vault.tf:5",
+      "security/zero-trust-network-firewall/key-vault.tf:52",
+      "security/zero-trust-network-firewall/key-vault.tf:55",
+      "security/zero-trust-network-firewall/key-vault.tf:57",
+      "security/zero-trust-network-firewall/key-vault.tf:7",
+      "security/zero-trust-network-firewall/key-vault.tf:8",
+      "security/zero-trust-network-firewall/locals.tf:3",
+      "security/zero-trust-network-firewall/monitoring.tf:108",
+      "security/zero-trust-network-firewall/monitoring.tf:111",
+      "security/zero-trust-network-firewall/monitoring.tf:112",
+      "security/zero-trust-network-firewall/monitoring.tf:136",
+      "security/zero-trust-network-firewall/monitoring.tf:139",
+      "security/zero-trust-network-firewall/monitoring.tf:144",
+      "security/zero-trust-network-firewall/monitoring.tf:147",
+      "security/zero-trust-network-firewall/monitoring.tf:148",
+      "security/zero-trust-network-firewall/monitoring.tf:162",
+      "security/zero-trust-network-firewall/monitoring.tf:19",
+      "security/zero-trust-network-firewall/monitoring.tf:22",
+      "security/zero-trust-network-firewall/monitoring.tf:23",
+      "security/zero-trust-network-firewall/monitoring.tf:5",
+      "security/zero-trust-network-firewall/monitoring.tf:67",
+      "security/zero-trust-network-firewall/monitoring.tf:70",
+      "security/zero-trust-network-firewall/monitoring.tf:71",
+      "security/zero-trust-network-firewall/monitoring.tf:8",
+      "security/zero-trust-network-firewall/monitoring.tf:9",
+      "security/zero-trust-network-firewall/networking.tf:100",
+      "security/zero-trust-network-firewall/networking.tf:101",
+      "security/zero-trust-network-firewall/networking.tf:134",
+      "security/zero-trust-network-firewall/networking.tf:135",
+      "security/zero-trust-network-firewall/networking.tf:136",
+      "security/zero-trust-network-firewall/networking.tf:139",
+      "security/zero-trust-network-firewall/networking.tf:140",
+      "security/zero-trust-network-firewall/networking.tf:141",
+      "security/zero-trust-network-firewall/networking.tf:148",
+      "security/zero-trust-network-firewall/networking.tf:150",
+      "security/zero-trust-network-firewall/networking.tf:151",
+      "security/zero-trust-network-firewall/networking.tf:155",
+      "security/zero-trust-network-firewall/networking.tf:159",
+      "security/zero-trust-network-firewall/networking.tf:16",
+      "security/zero-trust-network-firewall/networking.tf:163",
+      "security/zero-trust-network-firewall/networking.tf:164",
+      "security/zero-trust-network-firewall/networking.tf:165",
+      "security/zero-trust-network-firewall/networking.tf:168",
+      "security/zero-trust-network-firewall/networking.tf:169",
+      "security/zero-trust-network-firewall/networking.tf:170",
+      "security/zero-trust-network-firewall/networking.tf:177",
+      "security/zero-trust-network-firewall/networking.tf:179",
+      "security/zero-trust-network-firewall/networking.tf:180",
+      "security/zero-trust-network-firewall/networking.tf:184",
+      "security/zero-trust-network-firewall/networking.tf:186",
+      "security/zero-trust-network-firewall/networking.tf:187",
+      "security/zero-trust-network-firewall/networking.tf:194",
+      "security/zero-trust-network-firewall/networking.tf:196",
+      "security/zero-trust-network-firewall/networking.tf:197",
+      "security/zero-trust-network-firewall/networking.tf:198",
+      "security/zero-trust-network-firewall/networking.tf:199",
+      "security/zero-trust-network-firewall/networking.tf:210",
+      "security/zero-trust-network-firewall/networking.tf:211",
+      "security/zero-trust-network-firewall/networking.tf:212",
+      "security/zero-trust-network-firewall/networking.tf:26",
+      "security/zero-trust-network-firewall/networking.tf:28",
+      "security/zero-trust-network-firewall/networking.tf:29",
+      "security/zero-trust-network-firewall/networking.tf:33",
+      "security/zero-trust-network-firewall/networking.tf:35",
+      "security/zero-trust-network-firewall/networking.tf:36",
+      "security/zero-trust-network-firewall/networking.tf:40",
+      "security/zero-trust-network-firewall/networking.tf:43",
+      "security/zero-trust-network-firewall/networking.tf:44",
+      "security/zero-trust-network-firewall/networking.tf:48",
+      "security/zero-trust-network-firewall/networking.tf:5",
+      "security/zero-trust-network-firewall/networking.tf:50",
+      "security/zero-trust-network-firewall/networking.tf:51",
+      "security/zero-trust-network-firewall/networking.tf:55",
+      "security/zero-trust-network-firewall/networking.tf:57",
+      "security/zero-trust-network-firewall/networking.tf:58",
+      "security/zero-trust-network-firewall/networking.tf:66",
+      "security/zero-trust-network-firewall/networking.tf:68",
+      "security/zero-trust-network-firewall/networking.tf:69",
+      "security/zero-trust-network-firewall/networking.tf:7",
+      "security/zero-trust-network-firewall/networking.tf:8",
+      "security/zero-trust-network-firewall/networking.tf:98",
+      "security/zero-trust-network-firewall/rbac.tf:13",
+      "security/zero-trust-network-firewall/rbac.tf:14",
+      "security/zero-trust-network-firewall/rbac.tf:16",
+      "security/zero-trust-network-firewall/rbac.tf:20",
+      "security/zero-trust-network-firewall/rbac.tf:21",
+      "security/zero-trust-network-firewall/rbac.tf:23",
+      "security/zero-trust-network-firewall/rbac.tf:27",
+      "security/zero-trust-network-firewall/rbac.tf:28",
+      "security/zero-trust-network-firewall/rbac.tf:30",
+      "security/zero-trust-network-firewall/rbac.tf:6",
+      "security/zero-trust-network-firewall/rbac.tf:7",
+      "security/zero-trust-network-firewall/rbac.tf:9",
+      "security/zero-trust-network-firewall/resource-group.tf:1"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "security/zero-trust-network-firewall"
+  },
+  "title": "Zero-trust firewall architecture"
+}

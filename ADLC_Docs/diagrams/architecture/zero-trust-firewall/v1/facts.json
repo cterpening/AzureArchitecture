@@ -1,0 +1,4291 @@
+{
+  "basis": "declared-source",
+  "coverage": [
+    {
+      "address": "azurerm_bastion_host.main",
+      "resourceType": "azurerm_bastion_host",
+      "source": {
+        "endLine": 28,
+        "line": 15,
+        "path": "security/zero-trust-network-firewall/bastion.tf",
+        "precision": "block"
+      },
+      "status": "unsupported"
+    },
+    {
+      "address": "azurerm_firewall.main",
+      "resourceType": "azurerm_firewall",
+      "source": {
+        "endLine": 178,
+        "line": 157,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "status": "supported"
+    },
+    {
+      "address": "azurerm_firewall_policy.main",
+      "resourceType": "azurerm_firewall_policy",
+      "source": {
+        "endLine": 57,
+        "line": 29,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "status": "supported"
+    },
+    {
+      "address": "azurerm_firewall_policy_rule_collection_group.baseline",
+      "resourceType": "azurerm_firewall_policy_rule_collection_group",
+      "source": {
+        "endLine": 151,
+        "line": 63,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "status": "supported"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 21,
+        "line": 5,
+        "path": "security/zero-trust-network-firewall/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "unsupported"
+    },
+    {
+      "address": "azurerm_key_vault_certificate.tls_ca",
+      "resourceType": "azurerm_key_vault_certificate",
+      "source": {
+        "endLine": 95,
+        "line": 52,
+        "path": "security/zero-trust-network-firewall/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "unsupported"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "unsupported"
+    },
+    {
+      "address": "azurerm_monitor_action_group.security",
+      "resourceType": "azurerm_monitor_action_group",
+      "source": {
+        "endLine": 142,
+        "line": 136,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "unsupported"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.bastion",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 102,
+        "line": 87,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.firewall",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 61,
+        "line": 19,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "unsupported"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.firewall_pip",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 130,
+        "line": 108,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "unsupported"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.key_vault",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 44,
+        "line": 27,
+        "path": "security/zero-trust-network-firewall/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "unsupported"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.vnet",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 81,
+        "line": 67,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "unsupported"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.firewall_health",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 164,
+        "line": 144,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "unsupported"
+    },
+    {
+      "address": "azurerm_network_ddos_protection_plan.main",
+      "resourceType": "azurerm_network_ddos_protection_plan",
+      "source": {
+        "endLine": 11,
+        "line": 5,
+        "path": "security/zero-trust-network-firewall/ddos.tf",
+        "precision": "block"
+      },
+      "status": "unsupported"
+    },
+    {
+      "address": "azurerm_network_security_group.management",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 128,
+        "line": 98,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "supported"
+    },
+    {
+      "address": "azurerm_network_security_group.workload",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 96,
+        "line": 66,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "supported"
+    },
+    {
+      "address": "azurerm_network_watcher.main",
+      "resourceType": "azurerm_network_watcher",
+      "source": {
+        "endLine": 182,
+        "line": 177,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "unsupported"
+    },
+    {
+      "address": "azurerm_network_watcher_flow_log.workload",
+      "resourceType": "azurerm_network_watcher_flow_log",
+      "source": {
+        "endLine": 215,
+        "line": 194,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "unsupported"
+    },
+    {
+      "address": "azurerm_public_ip.bastion",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "security/zero-trust-network-firewall/bastion.tf",
+        "precision": "block"
+      },
+      "status": "supported"
+    },
+    {
+      "address": "azurerm_public_ip.firewall",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "status": "supported"
+    },
+    {
+      "address": "azurerm_public_ip.firewall_mgmt",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 23,
+        "line": 15,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "status": "supported"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 6,
+        "line": 1,
+        "path": "security/zero-trust-network-firewall/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "supported"
+    },
+    {
+      "address": "azurerm_role_assignment.firewall_kv_reader",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 24,
+        "line": 20,
+        "path": "security/zero-trust-network-firewall/rbac.tf",
+        "precision": "block"
+      },
+      "status": "unsupported"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_kv_crypto",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 17,
+        "line": 13,
+        "path": "security/zero-trust-network-firewall/rbac.tf",
+        "precision": "block"
+      },
+      "status": "unsupported"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_kv_officer",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 10,
+        "line": 6,
+        "path": "security/zero-trust-network-firewall/rbac.tf",
+        "precision": "block"
+      },
+      "status": "unsupported"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_log_analytics",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 31,
+        "line": 27,
+        "path": "security/zero-trust-network-firewall/rbac.tf",
+        "precision": "block"
+      },
+      "status": "unsupported"
+    },
+    {
+      "address": "azurerm_route_table.workload",
+      "resourceType": "azurerm_route_table",
+      "source": {
+        "endLine": 161,
+        "line": 148,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "supported"
+    },
+    {
+      "address": "azurerm_storage_account.flow_logs",
+      "resourceType": "azurerm_storage_account",
+      "source": {
+        "endLine": 192,
+        "line": 184,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "unsupported"
+    },
+    {
+      "address": "azurerm_subnet.bastion",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 46,
+        "line": 40,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "supported"
+    },
+    {
+      "address": "azurerm_subnet.firewall",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 31,
+        "line": 26,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "supported"
+    },
+    {
+      "address": "azurerm_subnet.firewall_mgmt",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 38,
+        "line": 33,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "supported"
+    },
+    {
+      "address": "azurerm_subnet.management",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 60,
+        "line": 55,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "supported"
+    },
+    {
+      "address": "azurerm_subnet.workload",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 53,
+        "line": 48,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "supported"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.management",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 142,
+        "line": 139,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "supported"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.workload",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 137,
+        "line": 134,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "supported"
+    },
+    {
+      "address": "azurerm_subnet_route_table_association.management",
+      "resourceType": "azurerm_subnet_route_table_association",
+      "source": {
+        "endLine": 171,
+        "line": 168,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "supported"
+    },
+    {
+      "address": "azurerm_subnet_route_table_association.workload",
+      "resourceType": "azurerm_subnet_route_table_association",
+      "source": {
+        "endLine": 166,
+        "line": 163,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "supported"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 10,
+        "line": 5,
+        "path": "security/zero-trust-network-firewall/identity.tf",
+        "precision": "block"
+      },
+      "status": "unsupported"
+    },
+    {
+      "address": "azurerm_virtual_network.hub",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 20,
+        "line": 5,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "status": "supported"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 7,
+        "line": 3,
+        "path": "security/zero-trust-network-firewall/locals.tf",
+        "precision": "block"
+      },
+      "status": "unsupported"
+    }
+  ],
+  "defaults": [
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 88,
+          "line": 88,
+          "path": "security/zero-trust-network-firewall/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.0.2.0/26"
+      },
+      "name": "bastion_subnet_prefix",
+      "required": false,
+      "source": {
+        "endLine": 89,
+        "line": 85,
+        "path": "security/zero-trust-network-firewall/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 170,
+          "line": 170,
+          "path": "security/zero-trust-network-firewall/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      },
+      "name": "enable_bastion",
+      "required": false,
+      "source": {
+        "endLine": 171,
+        "line": 167,
+        "path": "security/zero-trust-network-firewall/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 160,
+          "line": 160,
+          "path": "security/zero-trust-network-firewall/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": false
+      },
+      "name": "enable_ddos_protection",
+      "required": false,
+      "source": {
+        "endLine": 161,
+        "line": 157,
+        "path": "security/zero-trust-network-firewall/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 150,
+          "line": 150,
+          "path": "security/zero-trust-network-firewall/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      },
+      "name": "enable_dns_proxy",
+      "required": false,
+      "source": {
+        "endLine": 151,
+        "line": 147,
+        "path": "security/zero-trust-network-firewall/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 127,
+          "line": 127,
+          "path": "security/zero-trust-network-firewall/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      },
+      "name": "enable_idps",
+      "required": false,
+      "source": {
+        "endLine": 128,
+        "line": 124,
+        "path": "security/zero-trust-network-firewall/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 144,
+          "line": 144,
+          "path": "security/zero-trust-network-firewall/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": false
+      },
+      "name": "enable_tls_inspection",
+      "required": false,
+      "source": {
+        "endLine": 145,
+        "line": 141,
+        "path": "security/zero-trust-network-firewall/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 14,
+          "line": 14,
+          "path": "security/zero-trust-network-firewall/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "dev"
+      },
+      "name": "environment",
+      "required": false,
+      "source": {
+        "endLine": 20,
+        "line": 11,
+        "path": "security/zero-trust-network-firewall/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 121,
+          "line": 121,
+          "path": "security/zero-trust-network-firewall/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "name": "firewall_availability_zones",
+      "required": false,
+      "source": {
+        "endLine": 122,
+        "line": 118,
+        "path": "security/zero-trust-network-firewall/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 82,
+          "line": 82,
+          "path": "security/zero-trust-network-firewall/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.0.1.64/26"
+      },
+      "name": "firewall_mgmt_subnet_prefix",
+      "required": false,
+      "source": {
+        "endLine": 83,
+        "line": 79,
+        "path": "security/zero-trust-network-firewall/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 110,
+          "line": 110,
+          "path": "security/zero-trust-network-firewall/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Premium"
+      },
+      "name": "firewall_sku_tier",
+      "required": false,
+      "source": {
+        "endLine": 116,
+        "line": 107,
+        "path": "security/zero-trust-network-firewall/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 76,
+          "line": 76,
+          "path": "security/zero-trust-network-firewall/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.0.1.0/26"
+      },
+      "name": "firewall_subnet_prefix",
+      "required": false,
+      "source": {
+        "endLine": 77,
+        "line": 73,
+        "path": "security/zero-trust-network-firewall/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 70,
+          "line": 70,
+          "path": "security/zero-trust-network-firewall/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": [
+          "10.0.0.0/16"
+        ]
+      },
+      "name": "hub_vnet_address_space",
+      "required": false,
+      "source": {
+        "endLine": 71,
+        "line": 67,
+        "path": "security/zero-trust-network-firewall/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 133,
+          "line": 133,
+          "path": "security/zero-trust-network-firewall/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Alert"
+      },
+      "name": "idps_mode",
+      "required": false,
+      "source": {
+        "endLine": 139,
+        "line": 130,
+        "path": "security/zero-trust-network-firewall/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 25,
+          "line": 25,
+          "path": "security/zero-trust-network-firewall/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "eastus"
+      },
+      "name": "location",
+      "required": false,
+      "source": {
+        "endLine": 26,
+        "line": 22,
+        "path": "security/zero-trust-network-firewall/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 100,
+          "line": 100,
+          "path": "security/zero-trust-network-firewall/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.0.4.0/24"
+      },
+      "name": "management_subnet_prefix",
+      "required": false,
+      "source": {
+        "endLine": 101,
+        "line": 97,
+        "path": "security/zero-trust-network-firewall/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": null,
+      "name": "project_name",
+      "required": true,
+      "source": {
+        "endLine": 9,
+        "line": 1,
+        "path": "security/zero-trust-network-firewall/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 31,
+          "line": 31,
+          "path": "security/zero-trust-network-firewall/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": ""
+      },
+      "name": "resource_suffix",
+      "required": false,
+      "source": {
+        "endLine": 32,
+        "line": 28,
+        "path": "security/zero-trust-network-firewall/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 94,
+          "line": 94,
+          "path": "security/zero-trust-network-firewall/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.0.3.0/24"
+      },
+      "name": "workload_subnet_prefix",
+      "required": false,
+      "source": {
+        "endLine": 95,
+        "line": 91,
+        "path": "security/zero-trust-network-firewall/variables.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 28,
+        "line": 28,
+        "path": "security/zero-trust-network-firewall/key-vault.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 21,
+        "line": 21,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 69,
+        "line": 69,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "duplicate-attribute",
+      "relatedSources": [
+        {
+          "endLine": 88,
+          "line": 88,
+          "path": "security/zero-trust-network-firewall/monitoring.tf",
+          "precision": "block"
+        }
+      ],
+      "severity": "error",
+      "source": {
+        "endLine": 89,
+        "line": 89,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "count"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 90,
+        "line": 90,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 110,
+        "line": 110,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 138,
+        "line": 138,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 146,
+        "line": 146,
+        "path": "security/zero-trust-network-firewall/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 178,
+        "line": 178,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 195,
+        "line": 195,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    }
+  ],
+  "engine": "terraform",
+  "locals": [
+    {
+      "name": "local.bastion_pip_name",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix, var.environment, var.project_name",
+        "references": [
+          "local.resource_suffix",
+          "var.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 22,
+          "line": 22,
+          "path": "security/zero-trust-network-firewall/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.firewall_mgmt_pip_name",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix, var.environment, var.project_name",
+        "references": [
+          "local.resource_suffix",
+          "var.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 20,
+          "line": 20,
+          "path": "security/zero-trust-network-firewall/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.firewall_name",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix, var.environment, var.project_name",
+        "references": [
+          "local.resource_suffix",
+          "var.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 17,
+          "line": 17,
+          "path": "security/zero-trust-network-firewall/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.firewall_pip_name",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix, var.environment, var.project_name",
+        "references": [
+          "local.resource_suffix",
+          "var.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 19,
+          "line": 19,
+          "path": "security/zero-trust-network-firewall/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.firewall_policy_name",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix, var.environment, var.project_name",
+        "references": [
+          "local.resource_suffix",
+          "var.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 18,
+          "line": 18,
+          "path": "security/zero-trust-network-firewall/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.location",
+      "value": {
+        "display": "var.location",
+        "references": [
+          "var.location"
+        ],
+        "source": {
+          "endLine": 11,
+          "line": 11,
+          "path": "security/zero-trust-network-firewall/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.nsg_management_name",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix, var.environment, var.project_name",
+        "references": [
+          "local.resource_suffix",
+          "var.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 31,
+          "line": 31,
+          "path": "security/zero-trust-network-firewall/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.nsg_workload_name",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix, var.environment, var.project_name",
+        "references": [
+          "local.resource_suffix",
+          "var.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 30,
+          "line": 30,
+          "path": "security/zero-trust-network-firewall/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.resource_group_name",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix, var.environment, var.project_name",
+        "references": [
+          "local.resource_suffix",
+          "var.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 15,
+          "line": 15,
+          "path": "security/zero-trust-network-firewall/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.resource_suffix",
+      "value": {
+        "display": "var.resource_suffix != \"\" ? var.resource_suffix : random_string.suffix.result",
+        "references": [
+          "random_string.suffix",
+          "var.resource_suffix"
+        ],
+        "source": {
+          "endLine": 15,
+          "line": 12,
+          "path": "security/zero-trust-network-firewall/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.route_table_name",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix, var.environment, var.project_name",
+        "references": [
+          "local.resource_suffix",
+          "var.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 27,
+          "line": 27,
+          "path": "security/zero-trust-network-firewall/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.vnet_hub_name",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix, var.environment, var.project_name",
+        "references": [
+          "local.resource_suffix",
+          "var.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 16,
+          "line": 16,
+          "path": "security/zero-trust-network-firewall/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    }
+  ],
+  "modules": [],
+  "relationships": [
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.management",
+      "id": "edge.0020a8d1a84730341f78",
+      "kind": "subnet-nsg-association",
+      "source": {
+        "endLine": 142,
+        "line": 139,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_network_security_group.management",
+      "via": "azurerm_subnet_network_security_group_association.management"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.management",
+      "id": "edge.03b72a6a3e1cb7a142a1",
+      "kind": "subnet-route-table-association",
+      "source": {
+        "endLine": 171,
+        "line": 168,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_route_table.workload",
+      "via": "azurerm_subnet_route_table_association.management"
+    },
+    {
+      "detailId": "detail.7bba7634ddd99cfd4575",
+      "from": "azurerm_route_table.workload",
+      "id": "edge.15418ea6723520e9acb9",
+      "kind": "configured-next-hop-reference",
+      "source": {
+        "endLine": 160,
+        "line": 155,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_firewall.main",
+      "via": "azurerm_route_table.workload"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.workload",
+      "id": "edge.31eda4c4b5637d56b588",
+      "kind": "subnet-nsg-association",
+      "source": {
+        "endLine": 137,
+        "line": 134,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_network_security_group.workload",
+      "via": "azurerm_subnet_network_security_group_association.workload"
+    },
+    {
+      "detailId": "detail.7d86857887b8e14e98af",
+      "from": "azurerm_firewall.main",
+      "id": "edge.376e98cb05d5a86ea1e9",
+      "kind": "management-public-ip-reference",
+      "source": {
+        "endLine": 177,
+        "line": 173,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_public_ip.firewall_mgmt",
+      "via": "azurerm_firewall.main"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.hub",
+      "id": "edge.3bf6b1ab5c7e4ad3d80f",
+      "kind": "contains",
+      "source": {
+        "endLine": 38,
+        "line": 33,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.firewall_mgmt",
+      "via": "azurerm_subnet.firewall_mgmt"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_route_table.workload",
+      "id": "edge.3f958f6b13adb215b38e",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 151,
+        "line": 151,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_route_table.workload"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.hub",
+      "id": "edge.3fbb1e424154661211e0",
+      "kind": "contains",
+      "source": {
+        "endLine": 46,
+        "line": 40,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.bastion",
+      "via": "azurerm_subnet.bastion"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.hub",
+      "id": "edge.43f2dea4513a0ba6af08",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_virtual_network.hub"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.firewall_mgmt",
+      "id": "edge.4822725df6aa3f9b8248",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 35,
+        "line": 35,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.firewall_mgmt"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_firewall_policy.main",
+      "id": "edge.525a952e3ffbcb986697",
+      "kind": "policy-contains-group",
+      "source": {
+        "endLine": 151,
+        "line": 63,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_firewall_policy_rule_collection_group.baseline",
+      "via": "azurerm_firewall_policy_rule_collection_group.baseline"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.workload",
+      "id": "edge.6f4c2e1078da0c298af0",
+      "kind": "subnet-route-table-association",
+      "source": {
+        "endLine": 166,
+        "line": 163,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_route_table.workload",
+      "via": "azurerm_subnet_route_table_association.workload"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_firewall.main",
+      "id": "edge.7969a507ba311e1d6bce",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 160,
+        "line": 160,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_firewall.main"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_firewall_policy.main",
+      "id": "edge.8a1137e502a24a283f55",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 32,
+        "line": 32,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_firewall_policy.main"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.firewall",
+      "id": "edge.9278591cabd2d6ede44c",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 28,
+        "line": 28,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.firewall"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_public_ip.firewall_mgmt",
+      "id": "edge.a033d766915e9a2224e8",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_public_ip.firewall_mgmt"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_firewall.main",
+      "id": "edge.a8305acd3e3a9fa312d0",
+      "kind": "firewall-policy-attachment",
+      "source": {
+        "endLine": 178,
+        "line": 157,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_firewall_policy.main",
+      "via": "azurerm_firewall.main"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_public_ip.firewall",
+      "id": "edge.bd6cff0be3108663e7d2",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_public_ip.firewall"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.hub",
+      "id": "edge.c8dd02a7d0fefb750f2f",
+      "kind": "contains",
+      "source": {
+        "endLine": 60,
+        "line": 55,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.management",
+      "via": "azurerm_subnet.management"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_public_ip.bastion",
+      "id": "edge.cc73aacaaa8afd5518d3",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "security/zero-trust-network-firewall/bastion.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_public_ip.bastion"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_network_security_group.workload",
+      "id": "edge.d2cbd5f2ac3ba555e35a",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 69,
+        "line": 69,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_network_security_group.workload"
+    },
+    {
+      "detailId": "detail.69fb323fa24159a178d1",
+      "from": "azurerm_firewall.main",
+      "id": "edge.d774dc665641921a6201",
+      "kind": "configured-subnet",
+      "source": {
+        "endLine": 171,
+        "line": 167,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.firewall",
+      "via": "azurerm_firewall.main"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.management",
+      "id": "edge.d835bd09635583f1e9e7",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 57,
+        "line": 57,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.management"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.workload",
+      "id": "edge.dac8e538c3629dc35165",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 50,
+        "line": 50,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.workload"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.bastion",
+      "id": "edge.def9451cdc0ea87a3e43",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 43,
+        "line": 43,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.bastion"
+    },
+    {
+      "detailId": "detail.7d86857887b8e14e98af",
+      "from": "azurerm_firewall.main",
+      "id": "edge.df9aa4bcf88dc2851e7b",
+      "kind": "configured-management-subnet",
+      "source": {
+        "endLine": 177,
+        "line": 173,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.firewall_mgmt",
+      "via": "azurerm_firewall.main"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.hub",
+      "id": "edge.e79de00eb153a49b8fc1",
+      "kind": "contains",
+      "source": {
+        "endLine": 53,
+        "line": 48,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.workload",
+      "via": "azurerm_subnet.workload"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_network_security_group.management",
+      "id": "edge.ec9933509bf7b821b3ff",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 101,
+        "line": 101,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_network_security_group.management"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.hub",
+      "id": "edge.f78afe4bef683559850a",
+      "kind": "contains",
+      "source": {
+        "endLine": 31,
+        "line": 26,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.firewall",
+      "via": "azurerm_subnet.firewall"
+    },
+    {
+      "detailId": "detail.69fb323fa24159a178d1",
+      "from": "azurerm_firewall.main",
+      "id": "edge.fad93dd21a2d32bb3d7f",
+      "kind": "public-ip-reference",
+      "source": {
+        "endLine": 171,
+        "line": 167,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_public_ip.firewall",
+      "via": "azurerm_firewall.main"
+    }
+  ],
+  "resources": [
+    {
+      "address": "azurerm_firewall.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.69fb323fa24159a178d1",
+          "kind": "ip_configuration",
+          "source": {
+            "endLine": 171,
+            "line": 167,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "values": {
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 168,
+                "line": 168,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "fw-ipconfig"
+            },
+            "public_ip_address_id": {
+              "display": "azurerm_public_ip.firewall.id",
+              "references": [
+                "azurerm_public_ip.firewall"
+              ],
+              "source": {
+                "endLine": 170,
+                "line": 170,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "subnet_id": {
+              "display": "azurerm_subnet.firewall.id",
+              "references": [
+                "azurerm_subnet.firewall"
+              ],
+              "source": {
+                "endLine": 169,
+                "line": 169,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.7d86857887b8e14e98af",
+          "kind": "management_ip_configuration",
+          "source": {
+            "endLine": 177,
+            "line": 173,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "values": {
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 174,
+                "line": 174,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "fw-mgmt-ipconfig"
+            },
+            "public_ip_address_id": {
+              "display": "azurerm_public_ip.firewall_mgmt.id",
+              "references": [
+                "azurerm_public_ip.firewall_mgmt"
+              ],
+              "source": {
+                "endLine": 176,
+                "line": 176,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "subnet_id": {
+              "display": "azurerm_subnet.firewall_mgmt.id",
+              "references": [
+                "azurerm_subnet.firewall_mgmt"
+              ],
+              "source": {
+                "endLine": 175,
+                "line": 175,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.09081cb9cb75b76ed04a",
+      "localName": "main",
+      "resourceType": "azurerm_firewall",
+      "role": "firewall",
+      "source": {
+        "endLine": 178,
+        "line": 157,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Azure Firewall",
+      "values": {
+        "firewall_policy_id": {
+          "display": "azurerm_firewall_policy.main.id",
+          "references": [
+            "azurerm_firewall_policy.main"
+          ],
+          "source": {
+            "endLine": 164,
+            "line": 164,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 159,
+            "line": 159,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.firewall_name",
+          "references": [
+            "local.firewall_name"
+          ],
+          "source": {
+            "endLine": 158,
+            "line": 158,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 160,
+            "line": 160,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku_name": {
+          "references": [],
+          "source": {
+            "endLine": 161,
+            "line": 161,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "AZFW_VNet"
+        },
+        "sku_tier": {
+          "display": "var.firewall_sku_tier",
+          "references": [
+            "var.firewall_sku_tier"
+          ],
+          "source": {
+            "endLine": 162,
+            "line": 162,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "zones": {
+          "display": "var.firewall_availability_zones",
+          "references": [
+            "var.firewall_availability_zones"
+          ],
+          "source": {
+            "endLine": 163,
+            "line": 163,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_firewall_policy.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.f79f0a0c25db9bd5ec17",
+          "kind": "dns",
+          "source": {
+            "endLine": 39,
+            "line": 36,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "values": {
+            "proxy_enabled": {
+              "display": "var.enable_dns_proxy",
+              "references": [
+                "var.enable_dns_proxy"
+              ],
+              "source": {
+                "endLine": 37,
+                "line": 37,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "servers": {
+              "references": [],
+              "source": {
+                "endLine": 38,
+                "line": 38,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": []
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [
+        {
+          "blockType": "intrusion_detection",
+          "condition": {
+            "display": "(var.enable_idps && var.firewall_sku_tier == \"Premium\") ? [1] : []",
+            "references": [
+              "var.enable_idps",
+              "var.firewall_sku_tier"
+            ],
+            "source": {
+              "endLine": 43,
+              "line": 43,
+              "path": "security/zero-trust-network-firewall/firewall.tf",
+              "precision": "block"
+            },
+            "state": "expression"
+          },
+          "source": {
+            "endLine": 47,
+            "line": 42,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "template": {
+            "children": [],
+            "id": "detail.6022aa8c99d7ca56766b",
+            "kind": "intrusion_detection",
+            "source": {
+              "endLine": 46,
+              "line": 44,
+              "path": "security/zero-trust-network-firewall/firewall.tf",
+              "precision": "block"
+            },
+            "values": {
+              "mode": {
+                "display": "var.idps_mode",
+                "references": [
+                  "var.idps_mode"
+                ],
+                "source": {
+                  "endLine": 45,
+                  "line": 45,
+                  "path": "security/zero-trust-network-firewall/firewall.tf",
+                  "precision": "block"
+                },
+                "state": "expression"
+              }
+            }
+          }
+        },
+        {
+          "blockType": "tls_certificate",
+          "condition": {
+            "display": "(var.enable_tls_inspection && var.firewall_sku_tier == \"Premium\") ? [1] : []",
+            "references": [
+              "var.enable_tls_inspection",
+              "var.firewall_sku_tier"
+            ],
+            "source": {
+              "endLine": 51,
+              "line": 51,
+              "path": "security/zero-trust-network-firewall/firewall.tf",
+              "precision": "block"
+            },
+            "state": "expression"
+          },
+          "source": {
+            "endLine": 56,
+            "line": 50,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "template": {
+            "children": [],
+            "id": "detail.1a9ff86e66d962ada8b6",
+            "kind": "tls_certificate",
+            "source": {
+              "endLine": 55,
+              "line": 52,
+              "path": "security/zero-trust-network-firewall/firewall.tf",
+              "precision": "block"
+            },
+            "values": {
+              "name": {
+                "references": [],
+                "source": {
+                  "endLine": 54,
+                  "line": 54,
+                  "path": "security/zero-trust-network-firewall/firewall.tf",
+                  "precision": "block"
+                },
+                "state": "literal",
+                "value": "ZeroTrustCA"
+              }
+            }
+          }
+        }
+      ],
+      "id": "node.00d633766f21b414c073",
+      "localName": "main",
+      "resourceType": "azurerm_firewall_policy",
+      "role": "policy",
+      "source": {
+        "endLine": 57,
+        "line": 29,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Firewall policy",
+      "values": {
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 31,
+            "line": 31,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.firewall_policy_name",
+          "references": [
+            "local.firewall_policy_name"
+          ],
+          "source": {
+            "endLine": 30,
+            "line": 30,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 32,
+            "line": 32,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "display": "var.firewall_sku_tier",
+          "references": [
+            "var.firewall_sku_tier"
+          ],
+          "source": {
+            "endLine": 33,
+            "line": 33,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_firewall_policy_rule_collection_group.baseline",
+      "blocks": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "id": "detail.1ee5bc21627397ebf39b",
+                  "kind": "protocols",
+                  "source": {
+                    "endLine": 91,
+                    "line": 88,
+                    "path": "security/zero-trust-network-firewall/firewall.tf",
+                    "precision": "block"
+                  },
+                  "values": {
+                    "port": {
+                      "references": [],
+                      "source": {
+                        "endLine": 89,
+                        "line": 89,
+                        "path": "security/zero-trust-network-firewall/firewall.tf",
+                        "precision": "block"
+                      },
+                      "state": "literal",
+                      "value": "443"
+                    },
+                    "type": {
+                      "references": [],
+                      "source": {
+                        "endLine": 90,
+                        "line": 90,
+                        "path": "security/zero-trust-network-firewall/firewall.tf",
+                        "precision": "block"
+                      },
+                      "state": "literal",
+                      "value": "Https"
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "id": "detail.5353f65bb81c82384b56",
+                  "kind": "protocols",
+                  "source": {
+                    "endLine": 95,
+                    "line": 92,
+                    "path": "security/zero-trust-network-firewall/firewall.tf",
+                    "precision": "block"
+                  },
+                  "values": {
+                    "port": {
+                      "references": [],
+                      "source": {
+                        "endLine": 93,
+                        "line": 93,
+                        "path": "security/zero-trust-network-firewall/firewall.tf",
+                        "precision": "block"
+                      },
+                      "state": "literal",
+                      "value": "80"
+                    },
+                    "type": {
+                      "references": [],
+                      "source": {
+                        "endLine": 94,
+                        "line": 94,
+                        "path": "security/zero-trust-network-firewall/firewall.tf",
+                        "precision": "block"
+                      },
+                      "state": "literal",
+                      "value": "Http"
+                    }
+                  }
+                }
+              ],
+              "id": "detail.c46a94947a7294c2e693",
+              "kind": "rule",
+              "source": {
+                "endLine": 96,
+                "line": 74,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "values": {
+                "destination_fqdns": {
+                  "references": [],
+                  "source": {
+                    "endLine": 87,
+                    "line": 77,
+                    "path": "security/zero-trust-network-firewall/firewall.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": [
+                    "*.windowsupdate.microsoft.com",
+                    "*.update.microsoft.com",
+                    "*.windowsupdate.com",
+                    "*.microsoft.com",
+                    "*.msftconnecttest.com",
+                    "*.msocsp.com",
+                    "ocsp.msocsp.com",
+                    "*.digicert.com",
+                    "*.verisign.com"
+                  ]
+                },
+                "name": {
+                  "references": [],
+                  "source": {
+                    "endLine": 75,
+                    "line": 75,
+                    "path": "security/zero-trust-network-firewall/firewall.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": "AllowWindowsUpdate"
+                },
+                "source_addresses": {
+                  "display": "[var.workload_subnet_prefix, var.management_subnet_prefix]",
+                  "references": [
+                    "var.management_subnet_prefix",
+                    "var.workload_subnet_prefix"
+                  ],
+                  "source": {
+                    "endLine": 76,
+                    "line": 76,
+                    "path": "security/zero-trust-network-firewall/firewall.tf",
+                    "precision": "block"
+                  },
+                  "state": "expression"
+                }
+              }
+            }
+          ],
+          "id": "detail.af02b8301943558d45ad",
+          "kind": "application_rule_collection",
+          "source": {
+            "endLine": 97,
+            "line": 69,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "values": {
+            "action": {
+              "references": [],
+              "source": {
+                "endLine": 72,
+                "line": 72,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Allow"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 70,
+                "line": 70,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "arc-allow-windows-update"
+            },
+            "priority": {
+              "references": [],
+              "source": {
+                "endLine": 71,
+                "line": 71,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 200
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "id": "detail.d1c7d7bfca586f28902a",
+                  "kind": "protocols",
+                  "source": {
+                    "endLine": 116,
+                    "line": 113,
+                    "path": "security/zero-trust-network-firewall/firewall.tf",
+                    "precision": "block"
+                  },
+                  "values": {
+                    "port": {
+                      "references": [],
+                      "source": {
+                        "endLine": 114,
+                        "line": 114,
+                        "path": "security/zero-trust-network-firewall/firewall.tf",
+                        "precision": "block"
+                      },
+                      "state": "literal",
+                      "value": "443"
+                    },
+                    "type": {
+                      "references": [],
+                      "source": {
+                        "endLine": 115,
+                        "line": 115,
+                        "path": "security/zero-trust-network-firewall/firewall.tf",
+                        "precision": "block"
+                      },
+                      "state": "literal",
+                      "value": "Https"
+                    }
+                  }
+                }
+              ],
+              "id": "detail.90b4d843861ce65b8c73",
+              "kind": "rule",
+              "source": {
+                "endLine": 117,
+                "line": 104,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "values": {
+                "destination_fqdns": {
+                  "references": [],
+                  "source": {
+                    "endLine": 112,
+                    "line": 107,
+                    "path": "security/zero-trust-network-firewall/firewall.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": [
+                    "*.ods.opinsights.azure.com",
+                    "*.oms.opinsights.azure.com",
+                    "*.blob.core.windows.net",
+                    "*.azure-automation.net"
+                  ]
+                },
+                "name": {
+                  "references": [],
+                  "source": {
+                    "endLine": 105,
+                    "line": 105,
+                    "path": "security/zero-trust-network-firewall/firewall.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": "AllowAzureMonitor"
+                },
+                "source_addresses": {
+                  "display": "[var.workload_subnet_prefix, var.management_subnet_prefix]",
+                  "references": [
+                    "var.management_subnet_prefix",
+                    "var.workload_subnet_prefix"
+                  ],
+                  "source": {
+                    "endLine": 106,
+                    "line": 106,
+                    "path": "security/zero-trust-network-firewall/firewall.tf",
+                    "precision": "block"
+                  },
+                  "state": "expression"
+                }
+              }
+            }
+          ],
+          "id": "detail.b56b08647ec378a678b1",
+          "kind": "application_rule_collection",
+          "source": {
+            "endLine": 118,
+            "line": 99,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "values": {
+            "action": {
+              "references": [],
+              "source": {
+                "endLine": 102,
+                "line": 102,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Allow"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 100,
+                "line": 100,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "arc-allow-azure-monitor"
+            },
+            "priority": {
+              "references": [],
+              "source": {
+                "endLine": 101,
+                "line": 101,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 210
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "id": "detail.bc4f41d96448ad20fe91",
+              "kind": "rule",
+              "source": {
+                "endLine": 132,
+                "line": 126,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "values": {
+                "destination_addresses": {
+                  "references": [],
+                  "source": {
+                    "endLine": 130,
+                    "line": 130,
+                    "path": "security/zero-trust-network-firewall/firewall.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": [
+                    "168.63.129.16",
+                    "1.1.1.1"
+                  ]
+                },
+                "destination_ports": {
+                  "references": [],
+                  "source": {
+                    "endLine": 131,
+                    "line": 131,
+                    "path": "security/zero-trust-network-firewall/firewall.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": [
+                    "53"
+                  ]
+                },
+                "name": {
+                  "references": [],
+                  "source": {
+                    "endLine": 127,
+                    "line": 127,
+                    "path": "security/zero-trust-network-firewall/firewall.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": "AllowDNS"
+                },
+                "protocols": {
+                  "references": [],
+                  "source": {
+                    "endLine": 128,
+                    "line": 128,
+                    "path": "security/zero-trust-network-firewall/firewall.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": [
+                    "UDP",
+                    "TCP"
+                  ]
+                },
+                "source_addresses": {
+                  "display": "[var.workload_subnet_prefix, var.management_subnet_prefix]",
+                  "references": [
+                    "var.management_subnet_prefix",
+                    "var.workload_subnet_prefix"
+                  ],
+                  "source": {
+                    "endLine": 129,
+                    "line": 129,
+                    "path": "security/zero-trust-network-firewall/firewall.tf",
+                    "precision": "block"
+                  },
+                  "state": "expression"
+                }
+              }
+            }
+          ],
+          "id": "detail.78f98bce418964362788",
+          "kind": "network_rule_collection",
+          "source": {
+            "endLine": 133,
+            "line": 121,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "values": {
+            "action": {
+              "references": [],
+              "source": {
+                "endLine": 124,
+                "line": 124,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Allow"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 122,
+                "line": 122,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "nrc-allow-dns"
+            },
+            "priority": {
+              "references": [],
+              "source": {
+                "endLine": 123,
+                "line": 123,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 100
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "id": "detail.c26b2ec6e3d4af5e3af5",
+              "kind": "rule",
+              "source": {
+                "endLine": 146,
+                "line": 140,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "values": {
+                "destination_fqdns": {
+                  "references": [],
+                  "source": {
+                    "endLine": 144,
+                    "line": 144,
+                    "path": "security/zero-trust-network-firewall/firewall.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": [
+                    "time.windows.com"
+                  ]
+                },
+                "destination_ports": {
+                  "references": [],
+                  "source": {
+                    "endLine": 145,
+                    "line": 145,
+                    "path": "security/zero-trust-network-firewall/firewall.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": [
+                    "123"
+                  ]
+                },
+                "name": {
+                  "references": [],
+                  "source": {
+                    "endLine": 141,
+                    "line": 141,
+                    "path": "security/zero-trust-network-firewall/firewall.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": "AllowNTP"
+                },
+                "protocols": {
+                  "references": [],
+                  "source": {
+                    "endLine": 142,
+                    "line": 142,
+                    "path": "security/zero-trust-network-firewall/firewall.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": [
+                    "UDP"
+                  ]
+                },
+                "source_addresses": {
+                  "display": "[var.workload_subnet_prefix, var.management_subnet_prefix]",
+                  "references": [
+                    "var.management_subnet_prefix",
+                    "var.workload_subnet_prefix"
+                  ],
+                  "source": {
+                    "endLine": 143,
+                    "line": 143,
+                    "path": "security/zero-trust-network-firewall/firewall.tf",
+                    "precision": "block"
+                  },
+                  "state": "expression"
+                }
+              }
+            }
+          ],
+          "id": "detail.0dae593d5eae9b61f5e8",
+          "kind": "network_rule_collection",
+          "source": {
+            "endLine": 147,
+            "line": 135,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "values": {
+            "action": {
+              "references": [],
+              "source": {
+                "endLine": 138,
+                "line": 138,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Allow"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 136,
+                "line": 136,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "nrc-allow-ntp"
+            },
+            "priority": {
+              "references": [],
+              "source": {
+                "endLine": 137,
+                "line": 137,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 110
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.512b5803ffe06810d478",
+      "localName": "baseline",
+      "resourceType": "azurerm_firewall_policy_rule_collection_group",
+      "role": "policy",
+      "source": {
+        "endLine": 151,
+        "line": 63,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Policy rule group",
+      "values": {
+        "firewall_policy_id": {
+          "display": "azurerm_firewall_policy.main.id",
+          "references": [
+            "azurerm_firewall_policy.main"
+          ],
+          "source": {
+            "endLine": 65,
+            "line": 65,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 64,
+            "line": 64,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "rcg-baseline"
+        },
+        "priority": {
+          "references": [],
+          "source": {
+            "endLine": 66,
+            "line": 66,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": 100
+        }
+      }
+    },
+    {
+      "address": "azurerm_network_security_group.management",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.2c100680b507d828c08d",
+          "kind": "security_rule",
+          "source": {
+            "endLine": 115,
+            "line": 105,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "values": {
+            "access": {
+              "references": [],
+              "source": {
+                "endLine": 109,
+                "line": 109,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Allow"
+            },
+            "destination_address_prefix": {
+              "display": "var.management_subnet_prefix",
+              "references": [
+                "var.management_subnet_prefix"
+              ],
+              "source": {
+                "endLine": 114,
+                "line": 114,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "destination_port_ranges": {
+              "references": [],
+              "source": {
+                "endLine": 112,
+                "line": 112,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": [
+                "3389",
+                "22"
+              ]
+            },
+            "direction": {
+              "references": [],
+              "source": {
+                "endLine": 108,
+                "line": 108,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Inbound"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 106,
+                "line": 106,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllowBastionInbound"
+            },
+            "priority": {
+              "references": [],
+              "source": {
+                "endLine": 107,
+                "line": 107,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 100
+            },
+            "protocol": {
+              "references": [],
+              "source": {
+                "endLine": 110,
+                "line": 110,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Tcp"
+            },
+            "source_address_prefix": {
+              "display": "var.bastion_subnet_prefix",
+              "references": [
+                "var.bastion_subnet_prefix"
+              ],
+              "source": {
+                "endLine": 113,
+                "line": 113,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "source_port_range": {
+              "references": [],
+              "source": {
+                "endLine": 111,
+                "line": 111,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.ec701db52b438729abac",
+          "kind": "security_rule",
+          "source": {
+            "endLine": 127,
+            "line": 117,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "values": {
+            "access": {
+              "references": [],
+              "source": {
+                "endLine": 121,
+                "line": 121,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Deny"
+            },
+            "destination_address_prefix": {
+              "references": [],
+              "source": {
+                "endLine": 126,
+                "line": 126,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "destination_port_range": {
+              "references": [],
+              "source": {
+                "endLine": 124,
+                "line": 124,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "direction": {
+              "references": [],
+              "source": {
+                "endLine": 120,
+                "line": 120,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Inbound"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 118,
+                "line": 118,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "DenyInternetInbound"
+            },
+            "priority": {
+              "references": [],
+              "source": {
+                "endLine": 119,
+                "line": 119,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 4096
+            },
+            "protocol": {
+              "references": [],
+              "source": {
+                "endLine": 122,
+                "line": 122,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "source_address_prefix": {
+              "references": [],
+              "source": {
+                "endLine": 125,
+                "line": 125,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Internet"
+            },
+            "source_port_range": {
+              "references": [],
+              "source": {
+                "endLine": 123,
+                "line": 123,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.313116052f8cb600b97b",
+      "localName": "management",
+      "resourceType": "azurerm_network_security_group",
+      "role": "control",
+      "source": {
+        "endLine": 128,
+        "line": 98,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "NSG",
+      "values": {
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 100,
+            "line": 100,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.nsg_management_name",
+          "references": [
+            "local.nsg_management_name"
+          ],
+          "source": {
+            "endLine": 99,
+            "line": 99,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 101,
+            "line": 101,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_network_security_group.workload",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.09a396d3bed88727d475",
+          "kind": "security_rule",
+          "source": {
+            "endLine": 83,
+            "line": 73,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "values": {
+            "access": {
+              "references": [],
+              "source": {
+                "endLine": 77,
+                "line": 77,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Deny"
+            },
+            "destination_address_prefix": {
+              "references": [],
+              "source": {
+                "endLine": 82,
+                "line": 82,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "destination_port_range": {
+              "references": [],
+              "source": {
+                "endLine": 80,
+                "line": 80,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "direction": {
+              "references": [],
+              "source": {
+                "endLine": 76,
+                "line": 76,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Inbound"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 74,
+                "line": 74,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "DenyAllInbound"
+            },
+            "priority": {
+              "references": [],
+              "source": {
+                "endLine": 75,
+                "line": 75,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 4096
+            },
+            "protocol": {
+              "references": [],
+              "source": {
+                "endLine": 78,
+                "line": 78,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "source_address_prefix": {
+              "references": [],
+              "source": {
+                "endLine": 81,
+                "line": 81,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "source_port_range": {
+              "references": [],
+              "source": {
+                "endLine": 79,
+                "line": 79,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.982f34b59d84da63f2e5",
+          "kind": "security_rule",
+          "source": {
+            "endLine": 95,
+            "line": 85,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "values": {
+            "access": {
+              "references": [],
+              "source": {
+                "endLine": 89,
+                "line": 89,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Allow"
+            },
+            "destination_address_prefix": {
+              "references": [],
+              "source": {
+                "endLine": 94,
+                "line": 94,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "destination_port_range": {
+              "references": [],
+              "source": {
+                "endLine": 92,
+                "line": 92,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "direction": {
+              "references": [],
+              "source": {
+                "endLine": 88,
+                "line": 88,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Inbound"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 86,
+                "line": 86,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllowAzureLoadBalancer"
+            },
+            "priority": {
+              "references": [],
+              "source": {
+                "endLine": 87,
+                "line": 87,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 100
+            },
+            "protocol": {
+              "references": [],
+              "source": {
+                "endLine": 90,
+                "line": 90,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "source_address_prefix": {
+              "references": [],
+              "source": {
+                "endLine": 93,
+                "line": 93,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AzureLoadBalancer"
+            },
+            "source_port_range": {
+              "references": [],
+              "source": {
+                "endLine": 91,
+                "line": 91,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.5b161f92fd1708e68d59",
+      "localName": "workload",
+      "resourceType": "azurerm_network_security_group",
+      "role": "control",
+      "source": {
+        "endLine": 96,
+        "line": 66,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "NSG",
+      "values": {
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 68,
+            "line": 68,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.nsg_workload_name",
+          "references": [
+            "local.nsg_workload_name"
+          ],
+          "source": {
+            "endLine": 67,
+            "line": 67,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 69,
+            "line": 69,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_public_ip.bastion",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.299bdc41cedb77d74485",
+      "localName": "bastion",
+      "resourceType": "azurerm_public_ip",
+      "role": "public",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "security/zero-trust-network-firewall/bastion.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Public IP",
+      "values": {
+        "allocation_method": {
+          "references": [],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "security/zero-trust-network-firewall/bastion.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Static"
+        },
+        "count": {
+          "display": "var.enable_bastion ? 1 : 0",
+          "references": [
+            "var.enable_bastion"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "security/zero-trust-network-firewall/bastion.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "security/zero-trust-network-firewall/bastion.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.bastion_pip_name",
+          "references": [
+            "local.bastion_pip_name"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "security/zero-trust-network-firewall/bastion.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "security/zero-trust-network-firewall/bastion.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "references": [],
+          "source": {
+            "endLine": 11,
+            "line": 11,
+            "path": "security/zero-trust-network-firewall/bastion.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Standard"
+        }
+      }
+    },
+    {
+      "address": "azurerm_public_ip.firewall",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.c7183f575d0e3e09b1e7",
+      "localName": "firewall",
+      "resourceType": "azurerm_public_ip",
+      "role": "public",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Public IP",
+      "values": {
+        "allocation_method": {
+          "references": [],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Static"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.firewall_pip_name",
+          "references": [
+            "local.firewall_pip_name"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "references": [],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Standard"
+        },
+        "zones": {
+          "display": "var.firewall_availability_zones",
+          "references": [
+            "var.firewall_availability_zones"
+          ],
+          "source": {
+            "endLine": 11,
+            "line": 11,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_public_ip.firewall_mgmt",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.c0d28602f7f24c0d813b",
+      "localName": "firewall_mgmt",
+      "resourceType": "azurerm_public_ip",
+      "role": "public",
+      "source": {
+        "endLine": 23,
+        "line": 15,
+        "path": "security/zero-trust-network-firewall/firewall.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Public IP",
+      "values": {
+        "allocation_method": {
+          "references": [],
+          "source": {
+            "endLine": 19,
+            "line": 19,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Static"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 17,
+            "line": 17,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.firewall_mgmt_pip_name",
+          "references": [
+            "local.firewall_mgmt_pip_name"
+          ],
+          "source": {
+            "endLine": 16,
+            "line": 16,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 18,
+            "line": 18,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "references": [],
+          "source": {
+            "endLine": 20,
+            "line": 20,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Standard"
+        },
+        "zones": {
+          "display": "var.firewall_availability_zones",
+          "references": [
+            "var.firewall_availability_zones"
+          ],
+          "source": {
+            "endLine": 21,
+            "line": 21,
+            "path": "security/zero-trust-network-firewall/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.741bee787d4a81c3b9d3",
+      "localName": "main",
+      "resourceType": "azurerm_resource_group",
+      "role": "scope",
+      "source": {
+        "endLine": 6,
+        "line": 1,
+        "path": "security/zero-trust-network-firewall/resource-group.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Resource group",
+      "values": {
+        "location": {
+          "display": "local.location",
+          "references": [
+            "local.location"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "security/zero-trust-network-firewall/resource-group.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.resource_group_name",
+          "references": [
+            "local.resource_group_name"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "security/zero-trust-network-firewall/resource-group.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_route_table.workload",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.7bba7634ddd99cfd4575",
+          "kind": "route",
+          "source": {
+            "endLine": 160,
+            "line": 155,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "values": {
+            "address_prefix": {
+              "references": [],
+              "source": {
+                "endLine": 157,
+                "line": 157,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "0.0.0.0/0"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 156,
+                "line": 156,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "DefaultToFirewall"
+            },
+            "next_hop_in_ip_address": {
+              "display": "azurerm_firewall.main.ip_configuration[0].private_ip_address",
+              "references": [
+                "azurerm_firewall.main"
+              ],
+              "source": {
+                "endLine": 159,
+                "line": 159,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "next_hop_type": {
+              "references": [],
+              "source": {
+                "endLine": 158,
+                "line": 158,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "VirtualAppliance"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.f5afc401f2db7234b9fe",
+      "localName": "workload",
+      "resourceType": "azurerm_route_table",
+      "role": "control",
+      "source": {
+        "endLine": 161,
+        "line": 148,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Route table",
+      "values": {
+        "bgp_route_propagation_enabled": {
+          "references": [],
+          "source": {
+            "endLine": 152,
+            "line": 152,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": false
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 150,
+            "line": 150,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.route_table_name",
+          "references": [
+            "local.route_table_name"
+          ],
+          "source": {
+            "endLine": 149,
+            "line": 149,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 151,
+            "line": 151,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.bastion",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.9dbef8c30cfd6f86b82c",
+      "localName": "bastion",
+      "resourceType": "azurerm_subnet",
+      "role": "subnet",
+      "source": {
+        "endLine": 46,
+        "line": 40,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet",
+      "values": {
+        "address_prefixes": {
+          "display": "[var.bastion_subnet_prefix]",
+          "references": [
+            "var.bastion_subnet_prefix"
+          ],
+          "source": {
+            "endLine": 45,
+            "line": 45,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "count": {
+          "display": "var.enable_bastion ? 1 : 0",
+          "references": [
+            "var.enable_bastion"
+          ],
+          "source": {
+            "endLine": 41,
+            "line": 41,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 42,
+            "line": 42,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "AzureBastionSubnet"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 43,
+            "line": 43,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.hub.name",
+          "references": [
+            "azurerm_virtual_network.hub"
+          ],
+          "source": {
+            "endLine": 44,
+            "line": 44,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.firewall",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.f6b2319c64a8d52bbf2c",
+      "localName": "firewall",
+      "resourceType": "azurerm_subnet",
+      "role": "subnet",
+      "source": {
+        "endLine": 31,
+        "line": 26,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet",
+      "values": {
+        "address_prefixes": {
+          "display": "[var.firewall_subnet_prefix]",
+          "references": [
+            "var.firewall_subnet_prefix"
+          ],
+          "source": {
+            "endLine": 30,
+            "line": 30,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 27,
+            "line": 27,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "AzureFirewallSubnet"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 28,
+            "line": 28,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.hub.name",
+          "references": [
+            "azurerm_virtual_network.hub"
+          ],
+          "source": {
+            "endLine": 29,
+            "line": 29,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.firewall_mgmt",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.d20d02fc56ac8dea0531",
+      "localName": "firewall_mgmt",
+      "resourceType": "azurerm_subnet",
+      "role": "subnet",
+      "source": {
+        "endLine": 38,
+        "line": 33,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet",
+      "values": {
+        "address_prefixes": {
+          "display": "[var.firewall_mgmt_subnet_prefix]",
+          "references": [
+            "var.firewall_mgmt_subnet_prefix"
+          ],
+          "source": {
+            "endLine": 37,
+            "line": 37,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 34,
+            "line": 34,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "AzureFirewallManagementSubnet"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 35,
+            "line": 35,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.hub.name",
+          "references": [
+            "azurerm_virtual_network.hub"
+          ],
+          "source": {
+            "endLine": 36,
+            "line": 36,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.management",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.4f206c244b42092b0f5b",
+      "localName": "management",
+      "resourceType": "azurerm_subnet",
+      "role": "subnet",
+      "source": {
+        "endLine": 60,
+        "line": 55,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet",
+      "values": {
+        "address_prefixes": {
+          "display": "[var.management_subnet_prefix]",
+          "references": [
+            "var.management_subnet_prefix"
+          ],
+          "source": {
+            "endLine": 59,
+            "line": 59,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 56,
+            "line": 56,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "snet-management"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 57,
+            "line": 57,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.hub.name",
+          "references": [
+            "azurerm_virtual_network.hub"
+          ],
+          "source": {
+            "endLine": 58,
+            "line": 58,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.workload",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.a125ef2c29efe0b983ac",
+      "localName": "workload",
+      "resourceType": "azurerm_subnet",
+      "role": "subnet",
+      "source": {
+        "endLine": 53,
+        "line": 48,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet",
+      "values": {
+        "address_prefixes": {
+          "display": "[var.workload_subnet_prefix]",
+          "references": [
+            "var.workload_subnet_prefix"
+          ],
+          "source": {
+            "endLine": 52,
+            "line": 52,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 49,
+            "line": 49,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "snet-workload"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 50,
+            "line": 50,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.hub.name",
+          "references": [
+            "azurerm_virtual_network.hub"
+          ],
+          "source": {
+            "endLine": 51,
+            "line": 51,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.management",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.a22a513d645817b08175",
+      "localName": "management",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "role": "association",
+      "source": {
+        "endLine": 142,
+        "line": 139,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet NSG association",
+      "values": {
+        "network_security_group_id": {
+          "display": "azurerm_network_security_group.management.id",
+          "references": [
+            "azurerm_network_security_group.management"
+          ],
+          "source": {
+            "endLine": 141,
+            "line": 141,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "subnet_id": {
+          "display": "azurerm_subnet.management.id",
+          "references": [
+            "azurerm_subnet.management"
+          ],
+          "source": {
+            "endLine": 140,
+            "line": 140,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.workload",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.de976b8dd27b21f826b6",
+      "localName": "workload",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "role": "association",
+      "source": {
+        "endLine": 137,
+        "line": 134,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet NSG association",
+      "values": {
+        "network_security_group_id": {
+          "display": "azurerm_network_security_group.workload.id",
+          "references": [
+            "azurerm_network_security_group.workload"
+          ],
+          "source": {
+            "endLine": 136,
+            "line": 136,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "subnet_id": {
+          "display": "azurerm_subnet.workload.id",
+          "references": [
+            "azurerm_subnet.workload"
+          ],
+          "source": {
+            "endLine": 135,
+            "line": 135,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet_route_table_association.management",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.55d5fafb24d9e04fbaf3",
+      "localName": "management",
+      "resourceType": "azurerm_subnet_route_table_association",
+      "role": "association",
+      "source": {
+        "endLine": 171,
+        "line": 168,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet route association",
+      "values": {
+        "route_table_id": {
+          "display": "azurerm_route_table.workload.id",
+          "references": [
+            "azurerm_route_table.workload"
+          ],
+          "source": {
+            "endLine": 170,
+            "line": 170,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "subnet_id": {
+          "display": "azurerm_subnet.management.id",
+          "references": [
+            "azurerm_subnet.management"
+          ],
+          "source": {
+            "endLine": 169,
+            "line": 169,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet_route_table_association.workload",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.228130f6c622d081e976",
+      "localName": "workload",
+      "resourceType": "azurerm_subnet_route_table_association",
+      "role": "association",
+      "source": {
+        "endLine": 166,
+        "line": 163,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet route association",
+      "values": {
+        "route_table_id": {
+          "display": "azurerm_route_table.workload.id",
+          "references": [
+            "azurerm_route_table.workload"
+          ],
+          "source": {
+            "endLine": 165,
+            "line": 165,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "subnet_id": {
+          "display": "azurerm_subnet.workload.id",
+          "references": [
+            "azurerm_subnet.workload"
+          ],
+          "source": {
+            "endLine": 164,
+            "line": 164,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_virtual_network.hub",
+      "blocks": [],
+      "dynamicBlocks": [
+        {
+          "blockType": "ddos_protection_plan",
+          "condition": {
+            "display": "var.enable_ddos_protection ? [1] : []",
+            "references": [
+              "var.enable_ddos_protection"
+            ],
+            "source": {
+              "endLine": 14,
+              "line": 14,
+              "path": "security/zero-trust-network-firewall/networking.tf",
+              "precision": "block"
+            },
+            "state": "expression"
+          },
+          "source": {
+            "endLine": 19,
+            "line": 13,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "template": null
+        }
+      ],
+      "id": "node.ae1a1c3ce5942fce853c",
+      "localName": "hub",
+      "resourceType": "azurerm_virtual_network",
+      "role": "network",
+      "source": {
+        "endLine": 20,
+        "line": 5,
+        "path": "security/zero-trust-network-firewall/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Virtual network",
+      "values": {
+        "address_space": {
+          "display": "var.hub_vnet_address_space",
+          "references": [
+            "var.hub_vnet_address_space"
+          ],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "dns_servers": {
+          "display": "Unresolved expression; references: var.enable_dns_proxy",
+          "references": [
+            "var.enable_dns_proxy"
+          ],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.vnet_hub_name",
+          "references": [
+            "local.vnet_hub_name"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    }
+  ],
+  "sourceDirectory": "security/zero-trust-network-firewall",
+  "status": "diagnostic-draft",
+  "version": "1.0.0"
+}

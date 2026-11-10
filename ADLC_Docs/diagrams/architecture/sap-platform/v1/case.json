@@ -1,0 +1,23 @@
+{
+  "domains": [
+    "web-api-compute",
+    "network-edge-connectivity",
+    "nosql-storage-cache",
+    "reliability-bcdr"
+  ],
+  "id": "sap-platform",
+  "notes": [
+    "VM symbols represent count-based families, not expanded instances. Placement is derived through VM-to-NIC-to-subnet references.",
+    "Optional load balancers and NetApp volumes do not establish Pacemaker configuration, HANA replication or mounted NFS volumes. Disk attachment declarations are shown separately.",
+    "The original SAP architecture URL now redirects to the SAP solution landing page. Duplicate count attributes remain source errors."
+  ],
+  "reference": {
+    "current": "https://azure.microsoft.com/en-us/solutions/sap/",
+    "originFile": "industry/sap-on-azure/README.md",
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/sap/sap-overview",
+    "reviewedOn": "2026-10-25"
+  },
+  "source": "industry/sap-on-azure",
+  "summary": "SAP application, central-services and HANA VM families, internal load balancers, five subnets and optional NetApp storage.",
+  "title": "SAP infrastructure and HANA storage"
+}

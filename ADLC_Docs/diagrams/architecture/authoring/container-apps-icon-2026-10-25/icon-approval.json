@@ -1,0 +1,8 @@
+{
+  "approvedOn": "2026-10-25",
+  "resourceType": "azurerm_container_app",
+  "libraryRelativeAsset": "Icons/other/02884-icon-service-Worker-Container-App.svg",
+  "requiredLabel": "Container App family",
+  "userResponse": "Use Worker Container App with the explicit label",
+  "scope": "Container App declaration families; not other service types"
+}

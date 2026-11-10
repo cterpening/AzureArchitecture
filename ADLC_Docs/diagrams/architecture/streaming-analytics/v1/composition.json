@@ -1,0 +1,527 @@
+{
+  "scenes": [
+    {
+      "edges": [
+        {
+          "badge": [
+            490.0,
+            434.0
+          ],
+          "evidence": [
+            {
+              "field": "eventhub_name",
+              "owner": "azurerm_stream_analytics_stream_input_eventhub.main",
+              "source": {
+                "endLine": 28,
+                "line": 28,
+                "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_eventhub.input"
+            },
+            {
+              "field": "stream_analytics_job_name",
+              "owner": "azurerm_stream_analytics_stream_input_eventhub.main",
+              "source": {
+                "endLine": 25,
+                "line": 25,
+                "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_stream_analytics_job.main"
+            }
+          ],
+          "from": "events",
+          "id": "edge.1",
+          "label": "Stream input references Event Hub and Stream Analytics job",
+          "points": [
+            [
+              320,
+              434
+            ],
+            [
+              660,
+              434
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_stream_analytics_stream_input_eventhub.main"
+          ],
+          "to": "asa",
+          "tone": "service"
+        },
+        {
+          "badge": [
+            1100.0,
+            364.0
+          ],
+          "evidence": [
+            {
+              "field": "stream_analytics_job_name",
+              "owner": "azurerm_stream_analytics_output_mssql.main",
+              "source": {
+                "endLine": 44,
+                "line": 44,
+                "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_stream_analytics_job.main"
+            },
+            {
+              "field": "database",
+              "owner": "azurerm_stream_analytics_output_mssql.main",
+              "source": {
+                "endLine": 47,
+                "line": 47,
+                "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_mssql_database.main"
+            }
+          ],
+          "from": "asa",
+          "id": "edge.2",
+          "label": "SQL output binds the job to server/database references",
+          "points": [
+            [
+              850,
+              415
+            ],
+            [
+              1010,
+              415
+            ],
+            [
+              1010,
+              364
+            ],
+            [
+              1190,
+              364
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_stream_analytics_output_mssql.main"
+          ],
+          "to": "sql",
+          "tone": "service"
+        },
+        {
+          "badge": [
+            972.5,
+            719.0
+          ],
+          "evidence": [
+            {
+              "field": "stream_analytics_job_name",
+              "owner": "azurerm_stream_analytics_output_blob.main",
+              "source": {
+                "endLine": 58,
+                "line": 58,
+                "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_stream_analytics_job.main"
+            },
+            {
+              "field": "storage_container_name",
+              "owner": "azurerm_stream_analytics_output_blob.main",
+              "source": {
+                "endLine": 62,
+                "line": 62,
+                "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_storage_container.processed"
+            }
+          ],
+          "from": "asa",
+          "id": "edge.3",
+          "label": "Blob output binds the job to processed storage",
+          "points": [
+            [
+              755,
+              493
+            ],
+            [
+              755,
+              719
+            ],
+            [
+              1190,
+              719
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_stream_analytics_output_blob.main"
+          ],
+          "to": "storage",
+          "tone": "service"
+        }
+      ],
+      "height": 1060,
+      "id": "overview",
+      "items": [
+        {
+          "detail": "One input Event Hub",
+          "icon": null,
+          "id": "ingest",
+          "kind": "zone",
+          "label": "Event ingestion",
+          "parent": null,
+          "rect": [
+            50,
+            215,
+            360,
+            420
+          ],
+          "refs": [],
+          "tone": "service"
+        },
+        {
+          "detail": "Input + consumer group",
+          "icon": "azurerm_eventhub_namespace",
+          "id": "events",
+          "kind": "symbol",
+          "label": "Event Hubs",
+          "parent": "ingest",
+          "rect": [
+            130,
+            375,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_eventhub_namespace.main",
+            "azurerm_eventhub.input",
+            "azurerm_eventhub_consumer_group.stream_analytics"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Query references missing local",
+          "icon": "azurerm_stream_analytics_job",
+          "id": "asa",
+          "kind": "symbol",
+          "label": "Stream Analytics",
+          "parent": null,
+          "rect": [
+            660,
+            375,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_stream_analytics_job.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "No Power BI or Cosmos resource",
+          "icon": null,
+          "id": "outputs",
+          "kind": "zone",
+          "label": "Conditional outputs",
+          "parent": null,
+          "rect": [
+            1080,
+            180,
+            430,
+            700
+          ],
+          "refs": [],
+          "tone": "service"
+        },
+        {
+          "detail": "Conditional SQL output",
+          "icon": "azurerm_mssql_database",
+          "id": "sql",
+          "kind": "symbol",
+          "label": "SQL Database",
+          "parent": "outputs",
+          "rect": [
+            1190,
+            305,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_mssql_database.main",
+            "azurerm_mssql_server.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Conditional processed output",
+          "icon": "azurerm_storage_account",
+          "id": "storage",
+          "kind": "symbol",
+          "label": "Blob storage",
+          "parent": "outputs",
+          "rect": [
+            1190,
+            660,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_storage_account.main",
+            "azurerm_storage_container.raw",
+            "azurerm_storage_container.processed",
+            "azurerm_storage_container.archived"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "Numerous variable/local references are undeclared. The transformation query cannot be evaluated from this source. These connectors preserve declared bindings without asserting working event processing.",
+          "title": "Do not confuse connectivity with deployability",
+          "tone": "control",
+          "width": 1410,
+          "x": 65,
+          "y": 950
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "A source-connected pipeline with unresolved inputs and transformation query",
+      "title": "Streaming analytics: explicit input and output bindings",
+      "width": 1560
+    },
+    {
+      "edges": [
+        {
+          "badge": [
+            350.0,
+            521.5
+          ],
+          "evidence": [
+            {
+              "field": "server_id",
+              "owner": "azurerm_mssql_database.main",
+              "source": {
+                "endLine": 39,
+                "line": 39,
+                "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_mssql_server.main"
+            }
+          ],
+          "from": "db",
+          "id": "edge.1",
+          "label": "SQL database server_id reference",
+          "points": [
+            [
+              435,
+              629
+            ],
+            [
+              350,
+              629
+            ],
+            [
+              350,
+              414
+            ],
+            [
+              305,
+              414
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_mssql_database.main"
+          ],
+          "to": "server",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            1142.5,
+            404.0
+          ],
+          "evidence": [
+            {
+              "field": "target_resource_id",
+              "owner": "azurerm_monitor_diagnostic_setting.stream_analytics",
+              "source": {
+                "endLine": 93,
+                "line": 93,
+                "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_stream_analytics_job.main"
+            },
+            {
+              "field": "log_analytics_workspace_id",
+              "owner": "azurerm_monitor_diagnostic_setting.stream_analytics",
+              "source": {
+                "endLine": 94,
+                "line": 94,
+                "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_log_analytics_workspace.main"
+            }
+          ],
+          "from": "asa",
+          "id": "edge.2",
+          "label": "Job diagnostic setting references Log Analytics",
+          "points": [
+            [
+              1055,
+              404
+            ],
+            [
+              1230,
+              404
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_monitor_diagnostic_setting.stream_analytics"
+          ],
+          "to": "logs",
+          "tone": "dependency"
+        }
+      ],
+      "height": 1030,
+      "id": "engineering",
+      "items": [
+        {
+          "detail": "Logical ownership; no VNet injection",
+          "icon": null,
+          "id": "sqlgroup",
+          "kind": "zone",
+          "label": "SQL service configuration",
+          "parent": null,
+          "rect": [
+            50,
+            210,
+            650,
+            560
+          ],
+          "refs": [],
+          "tone": "network"
+        },
+        {
+          "detail": "Firewall rule declarations",
+          "icon": "azurerm_mssql_server",
+          "id": "server",
+          "kind": "symbol",
+          "label": "SQL logical server",
+          "parent": "sqlgroup",
+          "rect": [
+            115,
+            355,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_mssql_server.main",
+            "azurerm_mssql_firewall_rule.azure_services",
+            "azurerm_mssql_firewall_rule.allowed_ips"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "SKU and size are unresolved inputs",
+          "icon": "azurerm_mssql_database",
+          "id": "db",
+          "kind": "symbol",
+          "label": "SQL Database",
+          "parent": "sqlgroup",
+          "rect": [
+            435,
+            570,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_mssql_database.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Declared job settings",
+          "icon": "azurerm_stream_analytics_job",
+          "id": "asa",
+          "kind": "symbol",
+          "label": "Stream Analytics",
+          "parent": null,
+          "rect": [
+            865,
+            345,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_stream_analytics_job.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Diagnostics destination",
+          "icon": "azurerm_log_analytics_workspace",
+          "id": "logs",
+          "kind": "symbol",
+          "label": "Log Analytics",
+          "parent": null,
+          "rect": [
+            1230,
+            345,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Raw / processed / archived",
+          "icon": "azurerm_storage_account",
+          "id": "storage",
+          "kind": "symbol",
+          "label": "Storage account",
+          "parent": null,
+          "rect": [
+            1025,
+            705,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_storage_account.main",
+            "azurerm_storage_container.raw",
+            "azurerm_storage_container.processed",
+            "azurerm_storage_container.archived",
+            "azurerm_storage_management_policy.main"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "Inspect SQL firewall rules, lifecycle policies, retention and stream error/late-arrival settings in the explorer. Referenced-but-undeclared inputs remain unresolved; no default or transformation is invented.",
+          "title": "Configuration depth",
+          "tone": "control",
+          "width": 1430,
+          "x": 60,
+          "y": 925
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "SQL server boundary, monitoring and storage declarations",
+      "title": "Streaming analytics: data and control configuration",
+      "width": 1560
+    }
+  ],
+  "version": "1.0.0"
+}

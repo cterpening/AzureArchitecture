@@ -1,0 +1,80 @@
+{
+  "iconMap": {
+    "azure-openai": {
+      "path": "assets/icons/4859f2c78b6b81acbbaf94e7348cb7dcbe97955a038be903de01cf46a7206aad.svg",
+      "sha256": "4859f2c78b6b81acbbaf94e7348cb7dcbe97955a038be903de01cf46a7206aad",
+      "sourcePath": "Icons/ai + machine learning/03438-icon-service-Azure-OpenAI.svg"
+    },
+    "azurerm_application_insights": {
+      "path": "assets/icons/36c73dea8b1598fbfff84890a2b409600f1339eec8c1bf1a896439e9da8f9dca.svg",
+      "sha256": "36c73dea8b1598fbfff84890a2b409600f1339eec8c1bf1a896439e9da8f9dca",
+      "sourcePath": "Icons/monitor/00012-icon-service-Application-Insights.svg"
+    },
+    "azurerm_cosmosdb_account": {
+      "path": "assets/icons/b6f1f2afac15762d1de44366d34984c5a3e6e58f94d9e81407ac01565212e8e3.svg",
+      "sha256": "b6f1f2afac15762d1de44366d34984c5a3e6e58f94d9e81407ac01565212e8e3",
+      "sourcePath": "Icons/databases/10121-icon-service-Azure-Cosmos-DB.svg"
+    },
+    "azurerm_key_vault": {
+      "path": "assets/icons/712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97.svg",
+      "sha256": "712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97",
+      "sourcePath": "Icons/security/10245-icon-service-Key-Vaults.svg"
+    },
+    "azurerm_linux_web_app": {
+      "path": "assets/icons/529d83fc80637a96b6d27f6cfac7536e1c5f9b1b67f58aef4e2e3d6f47fd4925.svg",
+      "sha256": "529d83fc80637a96b6d27f6cfac7536e1c5f9b1b67f58aef4e2e3d6f47fd4925",
+      "sourcePath": "Icons/app services/10035-icon-service-App-Services.svg"
+    },
+    "azurerm_log_analytics_workspace": {
+      "path": "assets/icons/7a244a8d7260e84be5c904185db7b04994fe6ed345e2b224163bc5f7e3d97ce0.svg",
+      "sha256": "7a244a8d7260e84be5c904185db7b04994fe6ed345e2b224163bc5f7e3d97ce0",
+      "sourcePath": "Icons/monitor/00009-icon-service-Log-Analytics-Workspaces.svg"
+    },
+    "azurerm_network_security_group": {
+      "path": "assets/icons/cf4023ddaa11961904e1e4601864ccd20b9f60686cb38ad7f8ff8385d855c4de.svg",
+      "sha256": "cf4023ddaa11961904e1e4601864ccd20b9f60686cb38ad7f8ff8385d855c4de",
+      "sourcePath": "Icons/networking/10067-icon-service-Network-Security-Groups.svg"
+    },
+    "azurerm_private_dns_zone": {
+      "path": "assets/icons/e6aaa1380e974af7d0aba1bb8380ecfab3f95182a595a28692aa3f963bcf9fac.svg",
+      "sha256": "e6aaa1380e974af7d0aba1bb8380ecfab3f95182a595a28692aa3f963bcf9fac",
+      "sourcePath": "Icons/networking/10064-icon-service-DNS-Zones.svg"
+    },
+    "azurerm_private_endpoint": {
+      "path": "assets/icons/96de0bb7f0aeb1220d0fd6d337578d5e93dca017d6ea7d42d887aa329b2fd90d.svg",
+      "sha256": "96de0bb7f0aeb1220d0fd6d337578d5e93dca017d6ea7d42d887aa329b2fd90d",
+      "sourcePath": "Icons/other/02579-icon-service-Private-Endpoints.svg"
+    },
+    "azurerm_search_service": {
+      "path": "assets/icons/f7af1213ce089236593835cb5564d6d3f01358cba6488fe562aa8bbc8adc3b38.svg",
+      "sha256": "f7af1213ce089236593835cb5564d6d3f01358cba6488fe562aa8bbc8adc3b38",
+      "sourcePath": "Icons/ai + machine learning/10044-icon-service-Cognitive-Search.svg"
+    },
+    "azurerm_service_plan": {
+      "path": "assets/icons/76763e2d29dc7315305c578af6f7ca19310670805749ca3b332a1e8cfe45ddd3.svg",
+      "sha256": "76763e2d29dc7315305c578af6f7ca19310670805749ca3b332a1e8cfe45ddd3",
+      "sourcePath": "Icons/app services/00046-icon-service-App-Service-Plans.svg"
+    },
+    "azurerm_storage_account": {
+      "path": "assets/icons/7190d3bb14ce30ce74bd0af873915830fe821e8c5f6ef6f3149e6f7cfb2aa4f7.svg",
+      "sha256": "7190d3bb14ce30ce74bd0af873915830fe821e8c5f6ef6f3149e6f7cfb2aa4f7",
+      "sourcePath": "Icons/storage/10086-icon-service-Storage-Accounts.svg"
+    },
+    "azurerm_subnet": {
+      "path": "assets/icons/f36f20495639268f84b6ab101949b630fc89923ed7e1b4c6242dbcca933e0e15.svg",
+      "sha256": "f36f20495639268f84b6ab101949b630fc89923ed7e1b4c6242dbcca933e0e15",
+      "sourcePath": "Icons/networking/02742-icon-service-Subnet.svg"
+    },
+    "azurerm_virtual_network": {
+      "path": "assets/icons/64a5e75ecef2f9f69067faa2eb131266cb8f2858706f8ab74bfea5ad0d98b14d.svg",
+      "sha256": "64a5e75ecef2f9f69067faa2eb131266cb8f2858706f8ab74bfea5ad0d98b14d",
+      "sourcePath": "Icons/networking/10061-icon-service-Virtual-Networks.svg"
+    },
+    "content-safety": {
+      "path": "assets/icons/b684188aefa0eaacc079d7f428f32edcf560fd48bb0b572774910a5f8ff81f20.svg",
+      "sha256": "b684188aefa0eaacc079d7f428f32edcf560fd48bb0b572774910a5f8ff81f20",
+      "sourcePath": "Icons/ai + machine learning/03390-icon-service-Content-Safety.svg"
+    }
+  },
+  "version": "1.0.0"
+}

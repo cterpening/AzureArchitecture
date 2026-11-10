@@ -1,0 +1,698 @@
+{
+  "scenes": [
+    {
+      "edges": [
+        {
+          "badge": [
+            737.5,
+            324.0
+          ],
+          "evidence": [
+            {
+              "field": "host_name",
+              "owner": "azurerm_cdn_frontdoor_origin.storage",
+              "source": {
+                "endLine": 50,
+                "line": 50,
+                "path": "industry/gaming-backend/front-door.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_storage_account.assets"
+            }
+          ],
+          "from": "front",
+          "id": "edge.1",
+          "label": "Configured Front Door origin hostname references the storage account",
+          "points": [
+            [
+              325,
+              324
+            ],
+            [
+              1150,
+              324
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_cdn_frontdoor_origin.storage"
+          ],
+          "to": "assets",
+          "tone": "service"
+        }
+      ],
+      "height": 1100,
+      "id": "overview",
+      "items": [
+        {
+          "detail": "Front Door origin is blob storage; it is not an API or AKS origin",
+          "icon": null,
+          "id": "edge",
+          "kind": "zone",
+          "label": "Global asset delivery",
+          "parent": null,
+          "rect": [
+            50,
+            175,
+            1460,
+            245
+          ],
+          "refs": [],
+          "tone": "service"
+        },
+        {
+          "detail": "Asset route + storage origin",
+          "icon": "azurerm_cdn_frontdoor_profile",
+          "id": "front",
+          "kind": "symbol",
+          "label": "Azure Front Door",
+          "parent": "edge",
+          "rect": [
+            135,
+            265,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_cdn_frontdoor_profile.main",
+            "azurerm_cdn_frontdoor_endpoint.game_assets",
+            "azurerm_cdn_frontdoor_origin_group.game_assets",
+            "azurerm_cdn_frontdoor_origin.storage",
+            "azurerm_cdn_frontdoor_route.game_assets"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Assets / saves / telemetry",
+          "icon": "azurerm_storage_account",
+          "id": "assets",
+          "kind": "symbol",
+          "label": "Asset storage",
+          "parent": "edge",
+          "rect": [
+            1150,
+            265,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_storage_account.assets",
+            "azurerm_storage_container.game_assets",
+            "azurerm_storage_container.player_saves",
+            "azurerm_storage_container.telemetry_archive"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Infrastructure only; backend request wiring and Kubernetes workloads are absent",
+          "icon": null,
+          "id": "runtime",
+          "kind": "zone",
+          "label": "Game platform",
+          "parent": null,
+          "rect": [
+            50,
+            465,
+            700,
+            380
+          ],
+          "refs": [],
+          "tone": "service"
+        },
+        {
+          "detail": "Game + player API declarations",
+          "icon": "azurerm_api_management",
+          "id": "apim",
+          "kind": "symbol",
+          "label": "API Management",
+          "parent": "runtime",
+          "rect": [
+            120,
+            590,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_api_management.main",
+            "azurerm_api_management_api.game_api",
+            "azurerm_api_management_api.player_api"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "System + game-server pools",
+          "icon": "azurerm_kubernetes_cluster",
+          "id": "aks",
+          "kind": "symbol",
+          "label": "AKS game servers",
+          "parent": "runtime",
+          "rect": [
+            480,
+            590,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_kubernetes_cluster.main",
+            "azurerm_kubernetes_cluster_node_pool.game_servers"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Service declarations do not prove runtime integration",
+          "icon": null,
+          "id": "data",
+          "kind": "zone",
+          "label": "State and messaging",
+          "parent": null,
+          "rect": [
+            790,
+            465,
+            720,
+            380
+          ],
+          "refs": [],
+          "tone": "service"
+        },
+        {
+          "detail": "Four game containers",
+          "icon": "azurerm_cosmosdb_account",
+          "id": "cosmos",
+          "kind": "symbol",
+          "label": "Cosmos DB",
+          "parent": "data",
+          "rect": [
+            820,
+            540,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_cosmosdb_account.main",
+            "azurerm_cosmosdb_sql_database.game",
+            "azurerm_cosmosdb_sql_container.players",
+            "azurerm_cosmosdb_sql_container.game_sessions",
+            "azurerm_cosmosdb_sql_container.leaderboard",
+            "azurerm_cosmosdb_sql_container.inventory"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Declared cache configuration",
+          "icon": "azurerm_redis_cache",
+          "id": "redis",
+          "kind": "symbol",
+          "label": "Redis cache",
+          "parent": "data",
+          "rect": [
+            1200,
+            540,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_redis_cache.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Telemetry / matchmaking / audit",
+          "icon": "azurerm_eventhub_namespace",
+          "id": "events",
+          "kind": "symbol",
+          "label": "Event Hubs",
+          "parent": "data",
+          "rect": [
+            820,
+            705,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_eventhub_namespace.main",
+            "azurerm_eventhub.telemetry",
+            "azurerm_eventhub.matchmaking",
+            "azurerm_eventhub.audit"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Game-events hub",
+          "icon": "azurerm_web_pubsub",
+          "id": "pubsub",
+          "kind": "symbol",
+          "label": "Web PubSub",
+          "parent": "data",
+          "rect": [
+            1200,
+            705,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_web_pubsub.main",
+            "azurerm_web_pubsub_hub.game_events"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "No API-to-AKS backend, workload-to-data connection or game server deployment is inferred from the README. Detailed defaults, policies and complete declarations are in the explorer.",
+          "title": "What remains unproven",
+          "tone": "control",
+          "width": 1430,
+          "x": 65,
+          "y": 940
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "Separate service roles; only source-configured relationships receive connectors",
+      "title": "Gaming: assets, compute and platform services",
+      "width": 1560
+    },
+    {
+      "edges": [
+        {
+          "badge": [
+            142.5,
+            700.0
+          ],
+          "evidence": [
+            {
+              "field": "subnet_id",
+              "owner": "azurerm_subnet_network_security_group_association.aks",
+              "source": {
+                "endLine": 44,
+                "line": 44,
+                "path": "industry/gaming-backend/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_subnet.aks"
+            },
+            {
+              "field": "network_security_group_id",
+              "owner": "azurerm_subnet_network_security_group_association.aks",
+              "source": {
+                "endLine": 45,
+                "line": 45,
+                "path": "industry/gaming-backend/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_network_security_group.aks"
+            }
+          ],
+          "from": "aksnet",
+          "id": "edge.1",
+          "label": "AKS subnet has an explicit NSG association",
+          "points": [
+            [
+              100,
+              620
+            ],
+            [
+              100,
+              700
+            ],
+            [
+              185,
+              700
+            ],
+            [
+              185,
+              755
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_subnet_network_security_group_association.aks"
+          ],
+          "to": "nsg",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            607.5,
+            520.0
+          ],
+          "evidence": [
+            {
+              "field": "subnet_id",
+              "owner": "azurerm_subnet_network_security_group_association.data",
+              "source": {
+                "endLine": 74,
+                "line": 74,
+                "path": "industry/gaming-backend/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_subnet.data"
+            },
+            {
+              "field": "network_security_group_id",
+              "owner": "azurerm_subnet_network_security_group_association.data",
+              "source": {
+                "endLine": 75,
+                "line": 75,
+                "path": "industry/gaming-backend/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_network_security_group.data"
+            }
+          ],
+          "from": "datanet",
+          "id": "edge.2",
+          "label": "Data subnet has an explicit NSG association",
+          "points": [
+            [
+              710,
+              490
+            ],
+            [
+              710,
+              520
+            ],
+            [
+              505,
+              520
+            ],
+            [
+              505,
+              720
+            ],
+            [
+              400,
+              720
+            ],
+            [
+              400,
+              755
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_subnet_network_security_group_association.data"
+          ],
+          "to": "dns",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            755.0,
+            550.0
+          ],
+          "evidence": [
+            {
+              "field": "principal_id",
+              "owner": "azurerm_role_assignment.kv_aks_secrets_user",
+              "source": {
+                "endLine": 28,
+                "line": 28,
+                "path": "industry/gaming-backend/key-vault.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_kubernetes_cluster.main"
+            },
+            {
+              "field": "scope",
+              "owner": "azurerm_role_assignment.kv_aks_secrets_user",
+              "source": {
+                "endLine": 26,
+                "line": 26,
+                "path": "industry/gaming-backend/key-vault.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_key_vault.main"
+            }
+          ],
+          "from": "aks",
+          "id": "edge.3",
+          "label": "AKS identity: Key Vault Secrets User",
+          "points": [
+            [
+              370,
+              449
+            ],
+            [
+              490,
+              449
+            ],
+            [
+              490,
+              550
+            ],
+            [
+              1020,
+              550
+            ],
+            [
+              1020,
+              459
+            ],
+            [
+              1120,
+              459
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_role_assignment.kv_aks_secrets_user"
+          ],
+          "to": "vault",
+          "tone": "identity"
+        },
+        {
+          "badge": [
+            1215.0,
+            616.5
+          ],
+          "evidence": [
+            {
+              "field": "principal_id",
+              "owner": "azurerm_role_assignment.kv_apim_secrets_user",
+              "source": {
+                "endLine": 36,
+                "line": 36,
+                "path": "industry/gaming-backend/key-vault.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_api_management.main"
+            },
+            {
+              "field": "scope",
+              "owner": "azurerm_role_assignment.kv_apim_secrets_user",
+              "source": {
+                "endLine": 34,
+                "line": 34,
+                "path": "industry/gaming-backend/key-vault.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_key_vault.main"
+            }
+          ],
+          "from": "apim",
+          "id": "edge.4",
+          "label": "APIM identity: Key Vault Secrets User",
+          "points": [
+            [
+              1215,
+              715
+            ],
+            [
+              1215,
+              518
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_role_assignment.kv_apim_secrets_user"
+          ],
+          "to": "vault",
+          "tone": "identity"
+        }
+      ],
+      "height": 1150,
+      "id": "engineering",
+      "items": [
+        {
+          "detail": "",
+          "icon": "azurerm_virtual_network",
+          "id": "vnet",
+          "kind": "boundary",
+          "label": "Game virtual network",
+          "parent": null,
+          "rect": [
+            45,
+            175,
+            900,
+            775
+          ],
+          "refs": [
+            "azurerm_virtual_network.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "",
+          "icon": "azurerm_subnet",
+          "id": "aksnet",
+          "kind": "boundary",
+          "label": "AKS subnet",
+          "parent": "vnet",
+          "rect": [
+            80,
+            270,
+            390,
+            350
+          ],
+          "refs": [
+            "azurerm_subnet.aks"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Source references this subnet",
+          "icon": "azurerm_kubernetes_cluster",
+          "id": "aks",
+          "kind": "symbol",
+          "label": "AKS cluster",
+          "parent": "aksnet",
+          "rect": [
+            180,
+            390,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_kubernetes_cluster.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "No PaaS injection is established",
+          "icon": "azurerm_subnet",
+          "id": "datanet",
+          "kind": "boundary",
+          "label": "Data subnet",
+          "parent": "vnet",
+          "rect": [
+            520,
+            270,
+            380,
+            220
+          ],
+          "refs": [
+            "azurerm_subnet.data"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "APIM has no subnet reference",
+          "icon": "azurerm_subnet",
+          "id": "apimnet",
+          "kind": "boundary",
+          "label": "APIM subnet",
+          "parent": "vnet",
+          "rect": [
+            520,
+            580,
+            380,
+            220
+          ],
+          "refs": [
+            "azurerm_subnet.apim"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Associated to AKS subnet",
+          "icon": "azurerm_network_security_group",
+          "id": "nsg",
+          "kind": "symbol",
+          "label": "AKS NSG",
+          "parent": "vnet",
+          "rect": [
+            90,
+            755,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_network_security_group.aks"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Associated to data subnet",
+          "icon": "azurerm_network_security_group",
+          "id": "dns",
+          "kind": "symbol",
+          "label": "Data NSG",
+          "parent": "vnet",
+          "rect": [
+            305,
+            755,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_network_security_group.data"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Secrets excluded",
+          "icon": "azurerm_key_vault",
+          "id": "vault",
+          "kind": "symbol",
+          "label": "Key Vault",
+          "parent": null,
+          "rect": [
+            1120,
+            400,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_key_vault.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "No VNet placement asserted",
+          "icon": "azurerm_api_management",
+          "id": "apim",
+          "kind": "symbol",
+          "label": "API Management",
+          "parent": null,
+          "rect": [
+            1120,
+            715,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_api_management.main"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "An NSG-bound subnet does not place Cosmos DB, Redis or APIM inside it. Identity roles do not establish application configuration, private endpoints or effective access.",
+          "title": "Placement and access are separate",
+          "tone": "control",
+          "width": 1430,
+          "x": 65,
+          "y": 1030
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "AKS subnet membership, NSG bindings and identity grants",
+      "title": "Gaming: network placement and secret access",
+      "width": 1560
+    }
+  ],
+  "version": "1.0.0"
+}

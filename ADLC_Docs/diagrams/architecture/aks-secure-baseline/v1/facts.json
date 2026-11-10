@@ -1,0 +1,4934 @@
+{
+  "basis": "declared-source",
+  "coverage": [
+    {
+      "address": "azurerm_container_registry.main",
+      "resourceType": "azurerm_container_registry",
+      "source": {
+        "endLine": 9,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/acr.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_firewall.main",
+      "resourceType": "azurerm_firewall",
+      "source": {
+        "endLine": 142,
+        "line": 121,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_firewall_policy.main",
+      "resourceType": "azurerm_firewall_policy",
+      "source": {
+        "endLine": 70,
+        "line": 63,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_firewall_policy_rule_collection_group.aks",
+      "resourceType": "azurerm_firewall_policy_rule_collection_group",
+      "source": {
+        "endLine": 119,
+        "line": 72,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 16,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_kubernetes_cluster.main",
+      "resourceType": "azurerm_kubernetes_cluster",
+      "source": {
+        "endLine": 63,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/aks.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_kubernetes_cluster_node_pool.user",
+      "resourceType": "azurerm_kubernetes_cluster_node_pool",
+      "source": {
+        "endLine": 78,
+        "line": 65,
+        "path": "compute/aks-secure-baseline-pci/aks.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 9,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.aks",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 28,
+        "line": 11,
+        "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.firewall",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 44,
+        "line": 30,
+        "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_public_ip.firewall",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 52,
+        "line": 44,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_public_ip.firewall_mgmt",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 61,
+        "line": 54,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.aks_acr_pull",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 15,
+        "line": 11,
+        "path": "compute/aks-secure-baseline-pci/acr.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_route_table.aks",
+      "resourceType": "azurerm_route_table",
+      "source": {
+        "endLine": 157,
+        "line": 144,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.aks_nodes",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 14,
+        "line": 9,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.aks_pods",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 28,
+        "line": 16,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.firewall",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 35,
+        "line": 30,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.firewall_mgmt",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 42,
+        "line": 37,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_route_table_association.aks_nodes",
+      "resourceType": "azurerm_subnet_route_table_association",
+      "source": {
+        "endLine": 162,
+        "line": 159,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.aks",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 6,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network.main",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 7,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 7,
+        "line": 3,
+        "path": "compute/aks-secure-baseline-pci/locals.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "defaults": [
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 105,
+          "line": 105,
+          "path": "compute/aks-secure-baseline-pci/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.20.1.0/24"
+      },
+      "name": "aks_subnet_prefix",
+      "required": false,
+      "source": {
+        "endLine": 106,
+        "line": 102,
+        "path": "compute/aks-secure-baseline-pci/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 47,
+          "line": 47,
+          "path": "compute/aks-secure-baseline-pci/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Security"
+      },
+      "name": "cost_center",
+      "required": false,
+      "source": {
+        "endLine": 48,
+        "line": 44,
+        "path": "compute/aks-secure-baseline-pci/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 81,
+          "line": 81,
+          "path": "compute/aks-secure-baseline-pci/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      },
+      "name": "enable_auto_scaling",
+      "required": false,
+      "source": {
+        "endLine": 82,
+        "line": 78,
+        "path": "compute/aks-secure-baseline-pci/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 129,
+          "line": 129,
+          "path": "compute/aks-secure-baseline-pci/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      },
+      "name": "enable_monitoring",
+      "required": false,
+      "source": {
+        "endLine": 130,
+        "line": 126,
+        "path": "compute/aks-secure-baseline-pci/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 13,
+          "line": 13,
+          "path": "compute/aks-secure-baseline-pci/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "prod"
+      },
+      "name": "environment",
+      "required": false,
+      "source": {
+        "endLine": 18,
+        "line": 10,
+        "path": "compute/aks-secure-baseline-pci/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 123,
+          "line": 123,
+          "path": "compute/aks-secure-baseline-pci/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.20.3.64/26"
+      },
+      "name": "fw_mgmt_subnet_prefix",
+      "required": false,
+      "source": {
+        "endLine": 124,
+        "line": 120,
+        "path": "compute/aks-secure-baseline-pci/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 117,
+          "line": 117,
+          "path": "compute/aks-secure-baseline-pci/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.20.3.0/26"
+      },
+      "name": "fw_subnet_prefix",
+      "required": false,
+      "source": {
+        "endLine": 118,
+        "line": 114,
+        "path": "compute/aks-secure-baseline-pci/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 63,
+          "line": 63,
+          "path": "compute/aks-secure-baseline-pci/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "1.29"
+      },
+      "name": "kubernetes_version",
+      "required": false,
+      "source": {
+        "endLine": 64,
+        "line": 60,
+        "path": "compute/aks-secure-baseline-pci/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 23,
+          "line": 23,
+          "path": "compute/aks-secure-baseline-pci/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "eastus"
+      },
+      "name": "location",
+      "required": false,
+      "source": {
+        "endLine": 24,
+        "line": 20,
+        "path": "compute/aks-secure-baseline-pci/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 53,
+          "line": 53,
+          "path": "compute/aks-secure-baseline-pci/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 90
+      },
+      "name": "log_retention_days",
+      "required": false,
+      "source": {
+        "endLine": 58,
+        "line": 50,
+        "path": "compute/aks-secure-baseline-pci/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 93,
+          "line": 93,
+          "path": "compute/aks-secure-baseline-pci/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 10
+      },
+      "name": "node_max_count",
+      "required": false,
+      "source": {
+        "endLine": 94,
+        "line": 90,
+        "path": "compute/aks-secure-baseline-pci/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 87,
+          "line": 87,
+          "path": "compute/aks-secure-baseline-pci/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 2
+      },
+      "name": "node_min_count",
+      "required": false,
+      "source": {
+        "endLine": 88,
+        "line": 84,
+        "path": "compute/aks-secure-baseline-pci/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 75,
+          "line": 75,
+          "path": "compute/aks-secure-baseline-pci/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Standard_D4s_v3"
+      },
+      "name": "node_vm_sku",
+      "required": false,
+      "source": {
+        "endLine": 76,
+        "line": 72,
+        "path": "compute/aks-secure-baseline-pci/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 41,
+          "line": 41,
+          "path": "compute/aks-secure-baseline-pci/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Security-Team"
+      },
+      "name": "owner",
+      "required": false,
+      "source": {
+        "endLine": 42,
+        "line": 38,
+        "path": "compute/aks-secure-baseline-pci/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 111,
+          "line": 111,
+          "path": "compute/aks-secure-baseline-pci/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.20.2.0/24"
+      },
+      "name": "pod_subnet_prefix",
+      "required": false,
+      "source": {
+        "endLine": 112,
+        "line": 108,
+        "path": "compute/aks-secure-baseline-pci/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": null,
+      "name": "project_name",
+      "required": true,
+      "source": {
+        "endLine": 8,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 29,
+          "line": 29,
+          "path": "compute/aks-secure-baseline-pci/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": ""
+      },
+      "name": "resource_suffix",
+      "required": false,
+      "source": {
+        "endLine": 30,
+        "line": 26,
+        "path": "compute/aks-secure-baseline-pci/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 69,
+          "line": 69,
+          "path": "compute/aks-secure-baseline-pci/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 3
+      },
+      "name": "system_node_count",
+      "required": false,
+      "source": {
+        "endLine": 70,
+        "line": 66,
+        "path": "compute/aks-secure-baseline-pci/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 35,
+          "line": 35,
+          "path": "compute/aks-secure-baseline-pci/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": {}
+      },
+      "name": "tags",
+      "required": false,
+      "source": {
+        "endLine": 36,
+        "line": 32,
+        "path": "compute/aks-secure-baseline-pci/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 99,
+          "line": 99,
+          "path": "compute/aks-secure-baseline-pci/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": [
+          "10.20.0.0/16"
+        ]
+      },
+      "name": "vnet_address_space",
+      "required": false,
+      "source": {
+        "endLine": 100,
+        "line": 96,
+        "path": "compute/aks-secure-baseline-pci/variables.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "compute/aks-secure-baseline-pci/aks.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 13,
+        "line": 13,
+        "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 32,
+        "line": 32,
+        "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "unsupported-nested-block",
+      "relatedSources": [],
+      "severity": "warning",
+      "source": {
+        "endLine": 27,
+        "line": 21,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_subnet.aks_pods/delegation"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 64,
+        "line": 64,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    }
+  ],
+  "engine": "terraform",
+  "locals": [
+    {
+      "name": "local.firewall_name",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix, var.environment, var.project_name",
+        "references": [
+          "local.resource_suffix",
+          "var.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 20,
+          "line": 20,
+          "path": "compute/aks-secure-baseline-pci/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.firewall_pip_name",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix, var.environment, var.project_name",
+        "references": [
+          "local.resource_suffix",
+          "var.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 21,
+          "line": 21,
+          "path": "compute/aks-secure-baseline-pci/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.location",
+      "value": {
+        "display": "var.location",
+        "references": [
+          "var.location"
+        ],
+        "source": {
+          "endLine": 11,
+          "line": 11,
+          "path": "compute/aks-secure-baseline-pci/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.resource_group_name",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix, var.environment, var.project_name",
+        "references": [
+          "local.resource_suffix",
+          "var.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 13,
+          "line": 13,
+          "path": "compute/aks-secure-baseline-pci/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.resource_suffix",
+      "value": {
+        "display": "var.resource_suffix != \"\" ? var.resource_suffix : random_string.suffix.result",
+        "references": [
+          "random_string.suffix",
+          "var.resource_suffix"
+        ],
+        "source": {
+          "endLine": 13,
+          "line": 12,
+          "path": "compute/aks-secure-baseline-pci/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.rt_name",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix, var.environment, var.project_name",
+        "references": [
+          "local.resource_suffix",
+          "var.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 22,
+          "line": 22,
+          "path": "compute/aks-secure-baseline-pci/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.vnet_name",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix, var.environment, var.project_name",
+        "references": [
+          "local.resource_suffix",
+          "var.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 18,
+          "line": 18,
+          "path": "compute/aks-secure-baseline-pci/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    }
+  ],
+  "modules": [],
+  "projection": "Target-specific reviewed composition catalog; safe field allowlist, complete declaration ledger. No general Azure adapter claim.",
+  "relationships": [
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.firewall",
+      "id": "edge.02430dd1eba39c3aeaf7",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 32,
+        "line": 32,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.firewall"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.firewall_mgmt",
+      "id": "edge.0f32485a70f043afcc31",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 39,
+        "line": 39,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.firewall_mgmt"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.aks",
+      "id": "edge.143b58ca0887150f55d1",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_kubernetes_cluster.main",
+      "via": "azurerm_monitor_diagnostic_setting.aks"
+    },
+    {
+      "detailId": "",
+      "field": "principal_id",
+      "from": "azurerm_role_assignment.aks_acr_pull",
+      "id": "edge.1a1812282d6986fc789e",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "compute/aks-secure-baseline-pci/acr.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_kubernetes_cluster.main",
+      "via": "azurerm_role_assignment.aks_acr_pull"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_firewall_policy.main",
+      "id": "edge.1addcfb4232ce71f6f5c",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 66,
+        "line": 66,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_firewall_policy.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_subnet.aks_nodes",
+      "id": "edge.20c519e7ca2f6f342190",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.aks_nodes"
+    },
+    {
+      "detailId": "",
+      "field": "virtual_network_name",
+      "from": "azurerm_subnet.aks_nodes",
+      "id": "edge.2859d5efde6d97af12ae",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.main",
+      "via": "azurerm_subnet.aks_nodes"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.aks_nodes",
+      "id": "edge.2e54ef10f335900462c4",
+      "kind": "subnet-route-table-association",
+      "source": {
+        "endLine": 162,
+        "line": 159,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_route_table.aks",
+      "via": "azurerm_subnet_route_table_association.aks_nodes"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_key_vault.main",
+      "id": "edge.2f7be23dcf77a3645965",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "compute/aks-secure-baseline-pci/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_key_vault.main"
+    },
+    {
+      "detailId": "",
+      "field": "next_hop_in_ip_address",
+      "from": "azurerm_route_table.aks",
+      "id": "edge.3686d38a37006b0286d5",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 155,
+        "line": 155,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_firewall.main",
+      "via": "azurerm_route_table.aks"
+    },
+    {
+      "detailId": "",
+      "field": "scope",
+      "from": "azurerm_role_assignment.aks_acr_pull",
+      "id": "edge.39b2824063b0d77bad47",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "compute/aks-secure-baseline-pci/acr.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_container_registry.main",
+      "via": "azurerm_role_assignment.aks_acr_pull"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_route_table.aks",
+      "id": "edge.3b810c27aee1cc682f99",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 147,
+        "line": 147,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_route_table.aks"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_public_ip.firewall_mgmt",
+      "id": "edge.402669fe02f2ab715670",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 57,
+        "line": 57,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_public_ip.firewall_mgmt"
+    },
+    {
+      "detailId": "",
+      "field": "firewall_policy_id",
+      "from": "azurerm_firewall.main",
+      "id": "edge.415883afd8c142b61bb9",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 128,
+        "line": 128,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_firewall_policy.main",
+      "via": "azurerm_firewall.main"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.main",
+      "id": "edge.4249761a48becddabdd6",
+      "kind": "contains",
+      "source": {
+        "endLine": 42,
+        "line": 37,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.firewall_mgmt",
+      "via": "azurerm_subnet.firewall_mgmt"
+    },
+    {
+      "detailId": "",
+      "field": "kubernetes_cluster_id",
+      "from": "azurerm_kubernetes_cluster_node_pool.user",
+      "id": "edge.43145bfd5eb2d375ab45",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 67,
+        "line": 67,
+        "path": "compute/aks-secure-baseline-pci/aks.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_kubernetes_cluster.main",
+      "via": "azurerm_kubernetes_cluster_node_pool.user"
+    },
+    {
+      "detailId": "detail.b78ce4cc2991cd817f79",
+      "from": "azurerm_firewall.main",
+      "id": "edge.442a97e5f7e646726004",
+      "kind": "configured-subnet",
+      "source": {
+        "endLine": 135,
+        "line": 131,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.firewall",
+      "via": "azurerm_firewall.main"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_public_ip.firewall",
+      "id": "edge.464352402382ab930794",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 47,
+        "line": 47,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_public_ip.firewall"
+    },
+    {
+      "detailId": "",
+      "field": "vnet_subnet_id",
+      "from": "azurerm_kubernetes_cluster.main",
+      "id": "edge.46a4d7afdd452442a6d3",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "compute/aks-secure-baseline-pci/aks.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.aks_nodes",
+      "via": "azurerm_kubernetes_cluster.main"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.firewall",
+      "id": "edge.4791f0edd28864210411",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 33,
+        "line": 33,
+        "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_firewall.main",
+      "via": "azurerm_monitor_diagnostic_setting.firewall"
+    },
+    {
+      "detailId": "",
+      "field": "depends_on",
+      "from": "azurerm_kubernetes_cluster.main",
+      "id": "edge.4b193eaed86d66927314",
+      "kind": "deployment-dependency",
+      "source": {
+        "endLine": 62,
+        "line": 62,
+        "path": "compute/aks-secure-baseline-pci/aks.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet_route_table_association.aks_nodes",
+      "via": "azurerm_kubernetes_cluster.main"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_firewall.main",
+      "id": "edge.506b5f103d25c1e07d5c",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 124,
+        "line": 124,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_firewall.main"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_route_table.aks",
+      "id": "edge.56c13e35bf586bbb9e20",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 147,
+        "line": 147,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_route_table.aks"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_user_assigned_identity.aks",
+      "id": "edge.57b17e5eeef18b392530",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "compute/aks-secure-baseline-pci/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_user_assigned_identity.aks"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.main",
+      "id": "edge.60afdbe4168a29915ffe",
+      "kind": "contains",
+      "source": {
+        "endLine": 35,
+        "line": 30,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.firewall",
+      "via": "azurerm_subnet.firewall"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_kubernetes_cluster.main",
+      "id": "edge.628dcb3722cb358e3aef",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "compute/aks-secure-baseline-pci/aks.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_kubernetes_cluster.main"
+    },
+    {
+      "detailId": "detail.b78ce4cc2991cd817f79",
+      "from": "azurerm_firewall.main",
+      "id": "edge.633984fdab90ef8305c6",
+      "kind": "public-ip-reference",
+      "source": {
+        "endLine": 135,
+        "line": 131,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_public_ip.firewall",
+      "via": "azurerm_firewall.main"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_firewall.main",
+      "id": "edge.64f524708a82097caea1",
+      "kind": "firewall-policy-attachment",
+      "source": {
+        "endLine": 142,
+        "line": 121,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_firewall_policy.main",
+      "via": "azurerm_firewall.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_public_ip.firewall",
+      "id": "edge.6848cee90631aff51946",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 46,
+        "line": 46,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_public_ip.firewall"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_route_table.aks",
+      "id": "edge.6d3ccf1664831388bb15",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 146,
+        "line": 146,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_route_table.aks"
+    },
+    {
+      "detailId": "",
+      "field": "identity_ids",
+      "from": "azurerm_kubernetes_cluster.main",
+      "id": "edge.717998dab93cbf6580cc",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 26,
+        "line": 26,
+        "path": "compute/aks-secure-baseline-pci/aks.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_user_assigned_identity.aks",
+      "via": "azurerm_kubernetes_cluster.main"
+    },
+    {
+      "detailId": "",
+      "field": "subnet_id",
+      "from": "azurerm_firewall.main",
+      "id": "edge.7366ad1e9801824ebca9",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 133,
+        "line": 133,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.firewall",
+      "via": "azurerm_firewall.main"
+    },
+    {
+      "detailId": "",
+      "field": "public_ip_address_id",
+      "from": "azurerm_firewall.main",
+      "id": "edge.7733885d31041f1c40f1",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 140,
+        "line": 140,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_public_ip.firewall_mgmt",
+      "via": "azurerm_firewall.main"
+    },
+    {
+      "detailId": "",
+      "field": "virtual_network_name",
+      "from": "azurerm_subnet.aks_pods",
+      "id": "edge.7da513c126c11a39a6d8",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.main",
+      "via": "azurerm_subnet.aks_pods"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_public_ip.firewall_mgmt",
+      "id": "edge.83eca66dba04aacf9db4",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 56,
+        "line": 56,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_public_ip.firewall_mgmt"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.aks_nodes",
+      "id": "edge.8a217ab4083c3cb1c487",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.aks_nodes"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_key_vault.main",
+      "id": "edge.8e3ee0fd0e76bfbca94c",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "compute/aks-secure-baseline-pci/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_key_vault.main"
+    },
+    {
+      "detailId": "",
+      "field": "depends_on",
+      "from": "azurerm_kubernetes_cluster.main",
+      "id": "edge.96c18641a2efea5ac397",
+      "kind": "deployment-dependency",
+      "source": {
+        "endLine": 62,
+        "line": 62,
+        "path": "compute/aks-secure-baseline-pci/aks.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_firewall.main",
+      "via": "azurerm_kubernetes_cluster.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_kubernetes_cluster.main",
+      "id": "edge.97d66dfff45317cf8c96",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "compute/aks-secure-baseline-pci/aks.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_kubernetes_cluster.main"
+    },
+    {
+      "detailId": "detail.2c84ec2566dc3db4516a",
+      "from": "azurerm_firewall.main",
+      "id": "edge.987872ae61b3eeece3d9",
+      "kind": "configured-management-subnet",
+      "source": {
+        "endLine": 141,
+        "line": 137,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.firewall_mgmt",
+      "via": "azurerm_firewall.main"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.aks_pods",
+      "id": "edge.9a1097411eba98818520",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.aks_pods"
+    },
+    {
+      "detailId": "",
+      "field": "subnet_id",
+      "from": "azurerm_firewall.main",
+      "id": "edge.9b01d0acb3a0c43e95ee",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 139,
+        "line": 139,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.firewall_mgmt",
+      "via": "azurerm_firewall.main"
+    },
+    {
+      "detailId": "",
+      "field": "route_table_id",
+      "from": "azurerm_subnet_route_table_association.aks_nodes",
+      "id": "edge.9ceaac6f189031095fe7",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 161,
+        "line": 161,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_route_table.aks",
+      "via": "azurerm_subnet_route_table_association.aks_nodes"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_public_ip.firewall",
+      "id": "edge.a7c26ef63c04f1adcdc2",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 47,
+        "line": 47,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_public_ip.firewall"
+    },
+    {
+      "detailId": "",
+      "field": "log_analytics_workspace_id",
+      "from": "azurerm_monitor_diagnostic_setting.firewall",
+      "id": "edge.a7e98551f42ed04fe497",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 34,
+        "line": 34,
+        "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_monitor_diagnostic_setting.firewall"
+    },
+    {
+      "detailId": "",
+      "field": "subnet_id",
+      "from": "azurerm_subnet_route_table_association.aks_nodes",
+      "id": "edge.a947be2b542f23288261",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 160,
+        "line": 160,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.aks_nodes",
+      "via": "azurerm_subnet_route_table_association.aks_nodes"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.main",
+      "id": "edge.a9a33ef1de9168dcecf6",
+      "kind": "contains",
+      "source": {
+        "endLine": 14,
+        "line": 9,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.aks_nodes",
+      "via": "azurerm_subnet.aks_nodes"
+    },
+    {
+      "detailId": "",
+      "field": "firewall_policy_id",
+      "from": "azurerm_firewall_policy_rule_collection_group.aks",
+      "id": "edge.aa48752508804556e2dd",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 74,
+        "line": 74,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_firewall_policy.main",
+      "via": "azurerm_firewall_policy_rule_collection_group.aks"
+    },
+    {
+      "detailId": "",
+      "field": "log_analytics_workspace_id",
+      "from": "azurerm_monitor_diagnostic_setting.aks",
+      "id": "edge.ace4a84eb19d85b5d4d9",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 15,
+        "line": 15,
+        "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_monitor_diagnostic_setting.aks"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_firewall.main",
+      "id": "edge.aef79a5a21334d945aee",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 124,
+        "line": 124,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_firewall.main"
+    },
+    {
+      "detailId": "detail.a62f74b3bc1f538524cf",
+      "from": "azurerm_route_table.aks",
+      "id": "edge.af4a829bf50a558f9245",
+      "kind": "configured-next-hop-reference",
+      "source": {
+        "endLine": 156,
+        "line": 151,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_firewall.main",
+      "via": "azurerm_route_table.aks"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_virtual_network.main",
+      "id": "edge.b249d8b36291d6ba1a72",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_virtual_network.main"
+    },
+    {
+      "detailId": "",
+      "field": "virtual_network_name",
+      "from": "azurerm_subnet.firewall_mgmt",
+      "id": "edge.b3c6e0d8b632ae1a4a25",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 40,
+        "line": 40,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.main",
+      "via": "azurerm_subnet.firewall_mgmt"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_firewall_policy.main",
+      "id": "edge.b622a12ce6b4056fd2e1",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 65,
+        "line": 65,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_firewall_policy.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_subnet.firewall_mgmt",
+      "id": "edge.b8a695fde553b6b8b32d",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 39,
+        "line": 39,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.firewall_mgmt"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_container_registry.main",
+      "id": "edge.b965a2e0ad241257be1f",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "compute/aks-secure-baseline-pci/acr.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_container_registry.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_user_assigned_identity.aks",
+      "id": "edge.bc585783df862214f922",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "compute/aks-secure-baseline-pci/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_user_assigned_identity.aks"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.main",
+      "id": "edge.bdebf0faa7a0c1c91409",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_virtual_network.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_firewall_policy.main",
+      "id": "edge.c0f51c663ccd77677150",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 66,
+        "line": 66,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_firewall_policy.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_log_analytics_workspace.main",
+      "id": "edge.c10de7551de9d9177ae8",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_log_analytics_workspace.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_container_registry.main",
+      "id": "edge.c781d1ca9aec2569a7ad",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "compute/aks-secure-baseline-pci/acr.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_container_registry.main"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_public_ip.firewall_mgmt",
+      "id": "edge.c8b5a8b0d85b2bdfa1c7",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 57,
+        "line": 57,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_public_ip.firewall_mgmt"
+    },
+    {
+      "detailId": "",
+      "field": "virtual_network_name",
+      "from": "azurerm_subnet.firewall",
+      "id": "edge.cbeb79608ab79eb51bee",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 33,
+        "line": 33,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.main",
+      "via": "azurerm_subnet.firewall"
+    },
+    {
+      "detailId": "",
+      "field": "depends_on",
+      "from": "azurerm_kubernetes_cluster.main",
+      "id": "edge.cc04b2871f87722fe46c",
+      "kind": "deployment-dependency",
+      "source": {
+        "endLine": 62,
+        "line": 62,
+        "path": "compute/aks-secure-baseline-pci/aks.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_route_table.aks",
+      "via": "azurerm_kubernetes_cluster.main"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.main",
+      "id": "edge.cd7305a8097e6be04228",
+      "kind": "contains",
+      "source": {
+        "endLine": 28,
+        "line": 16,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.aks_pods",
+      "via": "azurerm_subnet.aks_pods"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_log_analytics_workspace.main",
+      "id": "edge.cebea768de33ff336d3c",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_log_analytics_workspace.main"
+    },
+    {
+      "detailId": "",
+      "field": "vnet_subnet_id",
+      "from": "azurerm_kubernetes_cluster_node_pool.user",
+      "id": "edge.d07610b8e5f7b1c803aa",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 73,
+        "line": 73,
+        "path": "compute/aks-secure-baseline-pci/aks.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.aks_nodes",
+      "via": "azurerm_kubernetes_cluster_node_pool.user"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_firewall.main",
+      "id": "edge.d46416799655e3a31f39",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 123,
+        "line": 123,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_firewall.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_subnet.aks_pods",
+      "id": "edge.db9f51ba30ee111d5817",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.aks_pods"
+    },
+    {
+      "detailId": "",
+      "field": "pod_subnet_id",
+      "from": "azurerm_kubernetes_cluster_node_pool.user",
+      "id": "edge.dbbcc6d281cdaf80d221",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 74,
+        "line": 74,
+        "path": "compute/aks-secure-baseline-pci/aks.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.aks_pods",
+      "via": "azurerm_kubernetes_cluster_node_pool.user"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_virtual_network.main",
+      "id": "edge.dd2162918ed9d435f9fe",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_virtual_network.main"
+    },
+    {
+      "detailId": "",
+      "field": "log_analytics_workspace_id",
+      "from": "azurerm_kubernetes_cluster.main",
+      "id": "edge.dd2fea2d027dbc55ffa3",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 37,
+        "line": 37,
+        "path": "compute/aks-secure-baseline-pci/aks.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_kubernetes_cluster.main"
+    },
+    {
+      "detailId": "",
+      "field": "public_ip_address_id",
+      "from": "azurerm_firewall.main",
+      "id": "edge.e0947b04590d2c8f8f78",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 134,
+        "line": 134,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_public_ip.firewall",
+      "via": "azurerm_firewall.main"
+    },
+    {
+      "detailId": "detail.2c84ec2566dc3db4516a",
+      "from": "azurerm_firewall.main",
+      "id": "edge.e4ebe111a52934baac6c",
+      "kind": "management-public-ip-reference",
+      "source": {
+        "endLine": 141,
+        "line": 137,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_public_ip.firewall_mgmt",
+      "via": "azurerm_firewall.main"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_firewall_policy.main",
+      "id": "edge.ebd55c31e99beceebcd6",
+      "kind": "policy-contains-group",
+      "source": {
+        "endLine": 119,
+        "line": 72,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_firewall_policy_rule_collection_group.aks",
+      "via": "azurerm_firewall_policy_rule_collection_group.aks"
+    },
+    {
+      "detailId": "",
+      "field": "pod_subnet_id",
+      "from": "azurerm_kubernetes_cluster.main",
+      "id": "edge.f316d2e88800bdf1feaa",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "compute/aks-secure-baseline-pci/aks.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.aks_pods",
+      "via": "azurerm_kubernetes_cluster.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_subnet.firewall",
+      "id": "edge.fb169854ff7c812cba93",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 32,
+        "line": 32,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.firewall"
+    }
+  ],
+  "resources": [
+    {
+      "address": "azurerm_container_registry.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.4d1751f3e6c850c45bf9",
+      "localName": "main",
+      "resourceType": "azurerm_container_registry",
+      "role": "service",
+      "source": {
+        "endLine": 9,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/acr.tf",
+        "precision": "block"
+      },
+      "typeLabel": "container registry",
+      "values": {
+        "admin_enabled": {
+          "references": [],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "compute/aks-secure-baseline-pci/acr.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": false
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "compute/aks-secure-baseline-pci/acr.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.acr_name",
+          "references": [
+            "local.acr_name"
+          ],
+          "source": {
+            "endLine": 2,
+            "line": 2,
+            "path": "compute/aks-secure-baseline-pci/acr.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "public_network_access_enabled": {
+          "references": [],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "compute/aks-secure-baseline-pci/acr.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": false
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "compute/aks-secure-baseline-pci/acr.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "references": [],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "compute/aks-secure-baseline-pci/acr.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Premium"
+        }
+      }
+    },
+    {
+      "address": "azurerm_firewall.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.b78ce4cc2991cd817f79",
+          "kind": "ip_configuration",
+          "source": {
+            "endLine": 135,
+            "line": 131,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "values": {
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 132,
+                "line": 132,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "fw-ipconfig"
+            },
+            "public_ip_address_id": {
+              "display": "azurerm_public_ip.firewall.id",
+              "references": [
+                "azurerm_public_ip.firewall"
+              ],
+              "source": {
+                "endLine": 134,
+                "line": 134,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "subnet_id": {
+              "display": "azurerm_subnet.firewall.id",
+              "references": [
+                "azurerm_subnet.firewall"
+              ],
+              "source": {
+                "endLine": 133,
+                "line": 133,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.2c84ec2566dc3db4516a",
+          "kind": "management_ip_configuration",
+          "source": {
+            "endLine": 141,
+            "line": 137,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "values": {
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 138,
+                "line": 138,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "fw-mgmt-ipconfig"
+            },
+            "public_ip_address_id": {
+              "display": "azurerm_public_ip.firewall_mgmt.id",
+              "references": [
+                "azurerm_public_ip.firewall_mgmt"
+              ],
+              "source": {
+                "endLine": 140,
+                "line": 140,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "subnet_id": {
+              "display": "azurerm_subnet.firewall_mgmt.id",
+              "references": [
+                "azurerm_subnet.firewall_mgmt"
+              ],
+              "source": {
+                "endLine": 139,
+                "line": 139,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.592aaae1fae3d7540314",
+      "localName": "main",
+      "resourceType": "azurerm_firewall",
+      "role": "firewall",
+      "source": {
+        "endLine": 142,
+        "line": 121,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Azure Firewall",
+      "values": {
+        "firewall_policy_id": {
+          "display": "azurerm_firewall_policy.main.id",
+          "references": [
+            "azurerm_firewall_policy.main"
+          ],
+          "source": {
+            "endLine": 128,
+            "line": 128,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 123,
+            "line": 123,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.firewall_name",
+          "references": [
+            "local.firewall_name"
+          ],
+          "source": {
+            "endLine": 122,
+            "line": 122,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 124,
+            "line": 124,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku_name": {
+          "references": [],
+          "source": {
+            "endLine": 125,
+            "line": 125,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "AZFW_VNet"
+        },
+        "sku_tier": {
+          "references": [],
+          "source": {
+            "endLine": 126,
+            "line": 126,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Standard"
+        },
+        "zones": {
+          "references": [],
+          "source": {
+            "endLine": 127,
+            "line": 127,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      }
+    },
+    {
+      "address": "azurerm_firewall_policy.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.83ce2c431f14ed17868b",
+          "kind": "dns",
+          "source": {
+            "endLine": 69,
+            "line": 69,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "values": {
+            "proxy_enabled": {
+              "references": [],
+              "source": {
+                "endLine": 69,
+                "line": 69,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.29b52f2e5fa1fc9f7f7f",
+      "localName": "main",
+      "resourceType": "azurerm_firewall_policy",
+      "role": "policy",
+      "source": {
+        "endLine": 70,
+        "line": 63,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Firewall policy",
+      "values": {
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 65,
+            "line": 65,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+          "references": [
+            "local.environment",
+            "local.resource_suffix",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 64,
+            "line": 64,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 66,
+            "line": 66,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "references": [],
+          "source": {
+            "endLine": 67,
+            "line": 67,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Standard"
+        }
+      }
+    },
+    {
+      "address": "azurerm_firewall_policy_rule_collection_group.aks",
+      "blocks": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "id": "detail.bbbf1e69172eedd60370",
+                  "kind": "protocols",
+                  "source": {
+                    "endLine": 99,
+                    "line": 96,
+                    "path": "compute/aks-secure-baseline-pci/networking.tf",
+                    "precision": "block"
+                  },
+                  "values": {
+                    "port": {
+                      "references": [],
+                      "source": {
+                        "endLine": 97,
+                        "line": 97,
+                        "path": "compute/aks-secure-baseline-pci/networking.tf",
+                        "precision": "block"
+                      },
+                      "state": "literal",
+                      "value": "443"
+                    },
+                    "type": {
+                      "references": [],
+                      "source": {
+                        "endLine": 98,
+                        "line": 98,
+                        "path": "compute/aks-secure-baseline-pci/networking.tf",
+                        "precision": "block"
+                      },
+                      "state": "literal",
+                      "value": "Https"
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "id": "detail.306de0303839979b5c30",
+                  "kind": "protocols",
+                  "source": {
+                    "endLine": 103,
+                    "line": 100,
+                    "path": "compute/aks-secure-baseline-pci/networking.tf",
+                    "precision": "block"
+                  },
+                  "values": {
+                    "port": {
+                      "references": [],
+                      "source": {
+                        "endLine": 101,
+                        "line": 101,
+                        "path": "compute/aks-secure-baseline-pci/networking.tf",
+                        "precision": "block"
+                      },
+                      "state": "literal",
+                      "value": "80"
+                    },
+                    "type": {
+                      "references": [],
+                      "source": {
+                        "endLine": 102,
+                        "line": 102,
+                        "path": "compute/aks-secure-baseline-pci/networking.tf",
+                        "precision": "block"
+                      },
+                      "state": "literal",
+                      "value": "Http"
+                    }
+                  }
+                }
+              ],
+              "id": "detail.036696520f7c94dc475b",
+              "kind": "rule",
+              "source": {
+                "endLine": 104,
+                "line": 81,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "values": {
+                "destination_fqdns": {
+                  "display": "Unresolved expression; references: local.location",
+                  "references": [
+                    "local.location"
+                  ],
+                  "source": {
+                    "endLine": 95,
+                    "line": 84,
+                    "path": "compute/aks-secure-baseline-pci/networking.tf",
+                    "precision": "block"
+                  },
+                  "state": "expression"
+                },
+                "name": {
+                  "references": [],
+                  "source": {
+                    "endLine": 82,
+                    "line": 82,
+                    "path": "compute/aks-secure-baseline-pci/networking.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": "AllowAKSRequired"
+                },
+                "source_addresses": {
+                  "display": "[var.aks_subnet_prefix, var.pod_subnet_prefix]",
+                  "references": [
+                    "var.aks_subnet_prefix",
+                    "var.pod_subnet_prefix"
+                  ],
+                  "source": {
+                    "endLine": 83,
+                    "line": 83,
+                    "path": "compute/aks-secure-baseline-pci/networking.tf",
+                    "precision": "block"
+                  },
+                  "state": "expression"
+                }
+              }
+            }
+          ],
+          "id": "detail.6c7de5936346536f0f1f",
+          "kind": "application_rule_collection",
+          "source": {
+            "endLine": 105,
+            "line": 77,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "values": {
+            "action": {
+              "references": [],
+              "source": {
+                "endLine": 80,
+                "line": 80,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Allow"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 78,
+                "line": 78,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "arc-aks-required"
+            },
+            "priority": {
+              "references": [],
+              "source": {
+                "endLine": 79,
+                "line": 79,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 200
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "id": "detail.43be4450bd9c037c2c67",
+              "kind": "rule",
+              "source": {
+                "endLine": 117,
+                "line": 111,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "values": {
+                "destination_fqdns": {
+                  "references": [],
+                  "source": {
+                    "endLine": 115,
+                    "line": 115,
+                    "path": "compute/aks-secure-baseline-pci/networking.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": [
+                    "ntp.ubuntu.com"
+                  ]
+                },
+                "destination_ports": {
+                  "references": [],
+                  "source": {
+                    "endLine": 116,
+                    "line": 116,
+                    "path": "compute/aks-secure-baseline-pci/networking.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": [
+                    "123"
+                  ]
+                },
+                "name": {
+                  "references": [],
+                  "source": {
+                    "endLine": 112,
+                    "line": 112,
+                    "path": "compute/aks-secure-baseline-pci/networking.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": "AllowNTP"
+                },
+                "protocols": {
+                  "references": [],
+                  "source": {
+                    "endLine": 113,
+                    "line": 113,
+                    "path": "compute/aks-secure-baseline-pci/networking.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": [
+                    "UDP"
+                  ]
+                },
+                "source_addresses": {
+                  "display": "[var.aks_subnet_prefix]",
+                  "references": [
+                    "var.aks_subnet_prefix"
+                  ],
+                  "source": {
+                    "endLine": 114,
+                    "line": 114,
+                    "path": "compute/aks-secure-baseline-pci/networking.tf",
+                    "precision": "block"
+                  },
+                  "state": "expression"
+                }
+              }
+            }
+          ],
+          "id": "detail.5797571d27785d068d42",
+          "kind": "network_rule_collection",
+          "source": {
+            "endLine": 118,
+            "line": 107,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "values": {
+            "action": {
+              "references": [],
+              "source": {
+                "endLine": 110,
+                "line": 110,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Allow"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 108,
+                "line": 108,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "nrc-aks-udp"
+            },
+            "priority": {
+              "references": [],
+              "source": {
+                "endLine": 109,
+                "line": 109,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 100
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.f2afee2082cdbb98c9dc",
+      "localName": "aks",
+      "resourceType": "azurerm_firewall_policy_rule_collection_group",
+      "role": "policy",
+      "source": {
+        "endLine": 119,
+        "line": 72,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Policy rule group",
+      "values": {
+        "firewall_policy_id": {
+          "display": "azurerm_firewall_policy.main.id",
+          "references": [
+            "azurerm_firewall_policy.main"
+          ],
+          "source": {
+            "endLine": 74,
+            "line": 74,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 73,
+            "line": 73,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "rcg-aks-egress"
+        },
+        "priority": {
+          "references": [],
+          "source": {
+            "endLine": 75,
+            "line": 75,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": 100
+        }
+      }
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.c08201a14039a7c74bd0",
+          "kind": "network_acls",
+          "source": {
+            "endLine": 15,
+            "line": 12,
+            "path": "compute/aks-secure-baseline-pci/key-vault.tf",
+            "precision": "block"
+          },
+          "values": {
+            "bypass": {
+              "references": [],
+              "source": {
+                "endLine": 14,
+                "line": 14,
+                "path": "compute/aks-secure-baseline-pci/key-vault.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AzureServices"
+            },
+            "default_action": {
+              "references": [],
+              "source": {
+                "endLine": 13,
+                "line": 13,
+                "path": "compute/aks-secure-baseline-pci/key-vault.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Deny"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.b6fb2b3b7b3ae00826c4",
+      "localName": "main",
+      "resourceType": "azurerm_key_vault",
+      "role": "service",
+      "source": {
+        "endLine": 16,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/key-vault.tf",
+        "precision": "block"
+      },
+      "typeLabel": "key vault",
+      "values": {
+        "enable_rbac_authorization": {
+          "references": [],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "compute/aks-secure-baseline-pci/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "compute/aks-secure-baseline-pci/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.key_vault_name",
+          "references": [
+            "local.key_vault_name"
+          ],
+          "source": {
+            "endLine": 2,
+            "line": 2,
+            "path": "compute/aks-secure-baseline-pci/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "purge_protection_enabled": {
+          "references": [],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "compute/aks-secure-baseline-pci/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "compute/aks-secure-baseline-pci/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku_name": {
+          "references": [],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "compute/aks-secure-baseline-pci/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "premium"
+        },
+        "soft_delete_retention_days": {
+          "references": [],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "compute/aks-secure-baseline-pci/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": 90
+        }
+      }
+    },
+    {
+      "address": "azurerm_kubernetes_cluster.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.e195139f2b6c2c65f9f7",
+          "kind": "default_node_pool",
+          "source": {
+            "endLine": 22,
+            "line": 10,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "values": {
+            "enable_auto_scaling": {
+              "display": "var.enable_auto_scaling",
+              "references": [
+                "var.enable_auto_scaling"
+              ],
+              "source": {
+                "endLine": 15,
+                "line": 15,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "max_count": {
+              "display": "var.enable_auto_scaling ? var.node_max_count : null",
+              "references": [
+                "var.enable_auto_scaling",
+                "var.node_max_count"
+              ],
+              "source": {
+                "endLine": 14,
+                "line": 14,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "min_count": {
+              "display": "var.enable_auto_scaling ? var.node_min_count : null",
+              "references": [
+                "var.enable_auto_scaling",
+                "var.node_min_count"
+              ],
+              "source": {
+                "endLine": 13,
+                "line": 13,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 11,
+                "line": 11,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "system"
+            },
+            "node_count": {
+              "display": "var.enable_auto_scaling ? null : var.system_node_count",
+              "references": [
+                "var.enable_auto_scaling",
+                "var.system_node_count"
+              ],
+              "source": {
+                "endLine": 12,
+                "line": 12,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "only_critical_addons_enabled": {
+              "references": [],
+              "source": {
+                "endLine": 20,
+                "line": 20,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            },
+            "os_disk_size_gb": {
+              "references": [],
+              "source": {
+                "endLine": 17,
+                "line": 17,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 128
+            },
+            "pod_subnet_id": {
+              "display": "azurerm_subnet.aks_pods.id",
+              "references": [
+                "azurerm_subnet.aks_pods"
+              ],
+              "source": {
+                "endLine": 19,
+                "line": 19,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "vm_size": {
+              "display": "var.node_vm_sku",
+              "references": [
+                "var.node_vm_sku"
+              ],
+              "source": {
+                "endLine": 16,
+                "line": 16,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "vnet_subnet_id": {
+              "display": "azurerm_subnet.aks_nodes.id",
+              "references": [
+                "azurerm_subnet.aks_nodes"
+              ],
+              "source": {
+                "endLine": 18,
+                "line": 18,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "zones": {
+              "references": [],
+              "source": {
+                "endLine": 21,
+                "line": 21,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": [
+                "1",
+                "2",
+                "3"
+              ]
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.f681eb09f28a55da9e60",
+          "kind": "identity",
+          "source": {
+            "endLine": 27,
+            "line": 24,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "values": {
+            "identity_ids": {
+              "display": "[azurerm_user_assigned_identity.aks.id]",
+              "references": [
+                "azurerm_user_assigned_identity.aks"
+              ],
+              "source": {
+                "endLine": 26,
+                "line": 26,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "type": {
+              "references": [],
+              "source": {
+                "endLine": 25,
+                "line": 25,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "UserAssigned"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.d9965dd3c4b964f73f1e",
+          "kind": "network_profile",
+          "source": {
+            "endLine": 35,
+            "line": 29,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "values": {
+            "load_balancer_sku": {
+              "references": [],
+              "source": {
+                "endLine": 33,
+                "line": 33,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "standard"
+            },
+            "network_plugin": {
+              "references": [],
+              "source": {
+                "endLine": 30,
+                "line": 30,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "azure"
+            },
+            "network_plugin_mode": {
+              "references": [],
+              "source": {
+                "endLine": 31,
+                "line": 31,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "overlay"
+            },
+            "network_policy": {
+              "references": [],
+              "source": {
+                "endLine": 32,
+                "line": 32,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "cilium"
+            },
+            "outbound_type": {
+              "references": [],
+              "source": {
+                "endLine": 34,
+                "line": 34,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "userDefinedRouting"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.43d1150444d0c3e7598d",
+          "kind": "oms_agent",
+          "source": {
+            "endLine": 37,
+            "line": 37,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "values": {
+            "log_analytics_workspace_id": {
+              "display": "try(azurerm_log_analytics_workspace.main[0].id, null)",
+              "references": [
+                "azurerm_log_analytics_workspace.main"
+              ],
+              "source": {
+                "endLine": 37,
+                "line": 37,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.627138937b7a40a048a9",
+          "kind": "azure_active_directory_role_based_access_control",
+          "source": {
+            "endLine": 44,
+            "line": 41,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "values": {
+            "azure_rbac_enabled": {
+              "references": [],
+              "source": {
+                "endLine": 43,
+                "line": 43,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            },
+            "managed": {
+              "references": [],
+              "source": {
+                "endLine": 42,
+                "line": 42,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.dab5bf5a18d9dfa0ad2c",
+          "kind": "key_vault_secrets_provider",
+          "source": {
+            "endLine": 49,
+            "line": 46,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "values": {
+            "secret_rotation_enabled": {
+              "references": [],
+              "source": {
+                "endLine": 47,
+                "line": 47,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            },
+            "secret_rotation_interval": {
+              "references": [],
+              "source": {
+                "endLine": 48,
+                "line": 48,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "2m"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.aa8170a996eb006debdc",
+          "kind": "maintenance_window_auto_upgrade",
+          "source": {
+            "endLine": 60,
+            "line": 53,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "values": {
+            "frequency": {
+              "references": [],
+              "source": {
+                "endLine": 54,
+                "line": 54,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Weekly"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.7416f48a99c8bc7d6a4b",
+      "localName": "main",
+      "resourceType": "azurerm_kubernetes_cluster",
+      "role": "service",
+      "source": {
+        "endLine": 63,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/aks.tf",
+        "precision": "block"
+      },
+      "typeLabel": "kubernetes cluster",
+      "values": {
+        "azure_policy_enabled": {
+          "references": [],
+          "source": {
+            "endLine": 38,
+            "line": 38,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "depends_on": {
+          "display": "[azurerm_firewall.main, azurerm_route_table.aks, azurerm_subnet_route_table_association.aks_nodes]",
+          "references": [
+            "azurerm_firewall.main",
+            "azurerm_route_table.aks",
+            "azurerm_subnet_route_table_association.aks_nodes"
+          ],
+          "source": {
+            "endLine": 62,
+            "line": 62,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "http_application_routing_enabled": {
+          "references": [],
+          "source": {
+            "endLine": 51,
+            "line": 51,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": false
+        },
+        "kubernetes_version": {
+          "display": "var.kubernetes_version",
+          "references": [
+            "var.kubernetes_version"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.aks_cluster_name",
+          "references": [
+            "local.aks_cluster_name"
+          ],
+          "source": {
+            "endLine": 2,
+            "line": 2,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "private_cluster_enabled": {
+          "references": [],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "role_based_access_control_enabled": {
+          "references": [],
+          "source": {
+            "endLine": 39,
+            "line": 39,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        }
+      }
+    },
+    {
+      "address": "azurerm_kubernetes_cluster_node_pool.user",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.b8af5b074bc47149ef69",
+      "localName": "user",
+      "resourceType": "azurerm_kubernetes_cluster_node_pool",
+      "role": "service",
+      "source": {
+        "endLine": 78,
+        "line": 65,
+        "path": "compute/aks-secure-baseline-pci/aks.tf",
+        "precision": "block"
+      },
+      "typeLabel": "kubernetes cluster node pool",
+      "values": {
+        "enable_auto_scaling": {
+          "display": "var.enable_auto_scaling",
+          "references": [
+            "var.enable_auto_scaling"
+          ],
+          "source": {
+            "endLine": 72,
+            "line": 72,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "kubernetes_cluster_id": {
+          "display": "azurerm_kubernetes_cluster.main.id",
+          "references": [
+            "azurerm_kubernetes_cluster.main"
+          ],
+          "source": {
+            "endLine": 67,
+            "line": 67,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "max_count": {
+          "display": "var.enable_auto_scaling ? var.node_max_count : null",
+          "references": [
+            "var.enable_auto_scaling",
+            "var.node_max_count"
+          ],
+          "source": {
+            "endLine": 71,
+            "line": 71,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "min_count": {
+          "display": "var.enable_auto_scaling ? var.node_min_count : null",
+          "references": [
+            "var.enable_auto_scaling",
+            "var.node_min_count"
+          ],
+          "source": {
+            "endLine": 70,
+            "line": 70,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 66,
+            "line": 66,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "user"
+        },
+        "node_count": {
+          "display": "var.enable_auto_scaling ? null : var.system_node_count",
+          "references": [
+            "var.enable_auto_scaling",
+            "var.system_node_count"
+          ],
+          "source": {
+            "endLine": 69,
+            "line": 69,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "os_disk_size_gb": {
+          "references": [],
+          "source": {
+            "endLine": 75,
+            "line": 75,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": 128
+        },
+        "pod_subnet_id": {
+          "display": "azurerm_subnet.aks_pods.id",
+          "references": [
+            "azurerm_subnet.aks_pods"
+          ],
+          "source": {
+            "endLine": 74,
+            "line": 74,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "vm_size": {
+          "display": "var.node_vm_sku",
+          "references": [
+            "var.node_vm_sku"
+          ],
+          "source": {
+            "endLine": 68,
+            "line": 68,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "vnet_subnet_id": {
+          "display": "azurerm_subnet.aks_nodes.id",
+          "references": [
+            "azurerm_subnet.aks_nodes"
+          ],
+          "source": {
+            "endLine": 73,
+            "line": 73,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "zones": {
+          "references": [],
+          "source": {
+            "endLine": 76,
+            "line": 76,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      }
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.e4fb757e50746ffbbadc",
+      "localName": "main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "role": "service",
+      "source": {
+        "endLine": 9,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "log analytics workspace",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 2,
+            "line": 2,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.log_analytics_name",
+          "references": [
+            "local.log_analytics_name"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "retention_in_days": {
+          "display": "local.log_retention_days",
+          "references": [
+            "local.log_retention_days"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "references": [],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "PerGB2018"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.aks",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.0f418cec7e5fc2f18f28",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 17,
+            "line": 17,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 17,
+                "line": 17,
+                "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "kube-apiserver"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.533dcfa3787342778aa0",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 18,
+            "line": 18,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 18,
+                "line": 18,
+                "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "kube-audit"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.35ff73b158238d6c3580",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 19,
+            "line": 19,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 19,
+                "line": 19,
+                "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "kube-audit-admin"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.b8da0ad7cc83c46ae154",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 20,
+            "line": 20,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 20,
+                "line": 20,
+                "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "kube-controller-manager"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.b96c139571f487cbb4e6",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 21,
+            "line": 21,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 21,
+                "line": 21,
+                "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "kube-scheduler"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.49a088f0e77c228310ac",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 22,
+            "line": 22,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 22,
+                "line": 22,
+                "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "guard"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.88497a54247342b1dd82",
+          "kind": "metric",
+          "source": {
+            "endLine": 27,
+            "line": 24,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 25,
+                "line": 25,
+                "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllMetrics"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 26,
+                "line": 26,
+                "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.215419a2dc29096cc687",
+      "localName": "aks",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 28,
+        "line": 11,
+        "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 12,
+            "line": 12,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 15,
+            "line": 15,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, var.project_name",
+          "references": [
+            "local.environment",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 13,
+            "line": 13,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "target_resource_id": {
+          "display": "azurerm_kubernetes_cluster.main.id",
+          "references": [
+            "azurerm_kubernetes_cluster.main"
+          ],
+          "source": {
+            "endLine": 14,
+            "line": 14,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.firewall",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.5567254c42accb03ed40",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 36,
+            "line": 36,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 36,
+                "line": 36,
+                "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AzureFirewallApplicationRule"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.13378f4b82bcafbaa646",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 37,
+            "line": 37,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 37,
+                "line": 37,
+                "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AzureFirewallNetworkRule"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.83e4034d570ec08eacb5",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 38,
+            "line": 38,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 38,
+                "line": 38,
+                "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AzureFirewallDnsProxy"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.6f0c8e42d91c9afa62d7",
+          "kind": "metric",
+          "source": {
+            "endLine": 43,
+            "line": 40,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 41,
+                "line": 41,
+                "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllMetrics"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 42,
+                "line": 42,
+                "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.ca5d04b257145768973c",
+      "localName": "firewall",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 44,
+        "line": 30,
+        "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 31,
+            "line": 31,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 34,
+            "line": 34,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, var.project_name",
+          "references": [
+            "local.environment",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 32,
+            "line": 32,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "target_resource_id": {
+          "display": "azurerm_firewall.main.id",
+          "references": [
+            "azurerm_firewall.main"
+          ],
+          "source": {
+            "endLine": 33,
+            "line": 33,
+            "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_public_ip.firewall",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.ce1e378820130b1e1c62",
+      "localName": "firewall",
+      "resourceType": "azurerm_public_ip",
+      "role": "public",
+      "source": {
+        "endLine": 52,
+        "line": 44,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Public IP",
+      "values": {
+        "allocation_method": {
+          "references": [],
+          "source": {
+            "endLine": 48,
+            "line": 48,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Static"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 46,
+            "line": 46,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.firewall_pip_name",
+          "references": [
+            "local.firewall_pip_name"
+          ],
+          "source": {
+            "endLine": 45,
+            "line": 45,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 47,
+            "line": 47,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "references": [],
+          "source": {
+            "endLine": 49,
+            "line": 49,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Standard"
+        },
+        "zones": {
+          "references": [],
+          "source": {
+            "endLine": 50,
+            "line": 50,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      }
+    },
+    {
+      "address": "azurerm_public_ip.firewall_mgmt",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.522c2b017ea8104d3c86",
+      "localName": "firewall_mgmt",
+      "resourceType": "azurerm_public_ip",
+      "role": "public",
+      "source": {
+        "endLine": 61,
+        "line": 54,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Public IP",
+      "values": {
+        "allocation_method": {
+          "references": [],
+          "source": {
+            "endLine": 58,
+            "line": 58,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Static"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 56,
+            "line": 56,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.firewall_pip_name",
+          "references": [
+            "local.firewall_pip_name"
+          ],
+          "source": {
+            "endLine": 55,
+            "line": 55,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 57,
+            "line": 57,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "references": [],
+          "source": {
+            "endLine": 59,
+            "line": 59,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Standard"
+        }
+      }
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.71344178d1f690050e46",
+      "localName": "main",
+      "resourceType": "azurerm_resource_group",
+      "role": "scope",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/resource-group.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Resource group",
+      "values": {
+        "location": {
+          "display": "local.location",
+          "references": [
+            "local.location"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "compute/aks-secure-baseline-pci/resource-group.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.resource_group_name",
+          "references": [
+            "local.resource_group_name"
+          ],
+          "source": {
+            "endLine": 2,
+            "line": 2,
+            "path": "compute/aks-secure-baseline-pci/resource-group.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_role_assignment.aks_acr_pull",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.856c4093832c75c78aff",
+      "localName": "aks_acr_pull",
+      "resourceType": "azurerm_role_assignment",
+      "role": "service",
+      "source": {
+        "endLine": 15,
+        "line": 11,
+        "path": "compute/aks-secure-baseline-pci/acr.tf",
+        "precision": "block"
+      },
+      "typeLabel": "role assignment",
+      "values": {
+        "principal_id": {
+          "display": "azurerm_kubernetes_cluster.main.kubelet_identity[0].object_id",
+          "references": [
+            "azurerm_kubernetes_cluster.main"
+          ],
+          "source": {
+            "endLine": 14,
+            "line": 14,
+            "path": "compute/aks-secure-baseline-pci/acr.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "role_definition_name": {
+          "references": [],
+          "source": {
+            "endLine": 13,
+            "line": 13,
+            "path": "compute/aks-secure-baseline-pci/acr.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "AcrPull"
+        },
+        "scope": {
+          "display": "azurerm_container_registry.main.id",
+          "references": [
+            "azurerm_container_registry.main"
+          ],
+          "source": {
+            "endLine": 12,
+            "line": 12,
+            "path": "compute/aks-secure-baseline-pci/acr.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_route_table.aks",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.a62f74b3bc1f538524cf",
+          "kind": "route",
+          "source": {
+            "endLine": 156,
+            "line": 151,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "values": {
+            "address_prefix": {
+              "references": [],
+              "source": {
+                "endLine": 153,
+                "line": 153,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "0.0.0.0/0"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 152,
+                "line": 152,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "EgressToFirewall"
+            },
+            "next_hop_in_ip_address": {
+              "display": "azurerm_firewall.main.ip_configuration[0].private_ip_address",
+              "references": [
+                "azurerm_firewall.main"
+              ],
+              "source": {
+                "endLine": 155,
+                "line": 155,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "next_hop_type": {
+              "references": [],
+              "source": {
+                "endLine": 154,
+                "line": 154,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "VirtualAppliance"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.ad6d167e8cfd8af7aa6f",
+      "localName": "aks",
+      "resourceType": "azurerm_route_table",
+      "role": "control",
+      "source": {
+        "endLine": 157,
+        "line": 144,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Route table",
+      "values": {
+        "bgp_route_propagation_enabled": {
+          "references": [],
+          "source": {
+            "endLine": 148,
+            "line": 148,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": false
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 146,
+            "line": 146,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.rt_name",
+          "references": [
+            "local.rt_name"
+          ],
+          "source": {
+            "endLine": 145,
+            "line": 145,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 147,
+            "line": 147,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.aks_nodes",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.d0bb5b00d4b11e983f99",
+      "localName": "aks_nodes",
+      "resourceType": "azurerm_subnet",
+      "role": "subnet",
+      "source": {
+        "endLine": 14,
+        "line": 9,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet",
+      "values": {
+        "address_prefixes": {
+          "display": "[var.aks_subnet_prefix]",
+          "references": [
+            "var.aks_subnet_prefix"
+          ],
+          "source": {
+            "endLine": 13,
+            "line": 13,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "snet-aks-nodes"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 11,
+            "line": 11,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.main.name",
+          "references": [
+            "azurerm_virtual_network.main"
+          ],
+          "source": {
+            "endLine": 12,
+            "line": 12,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.aks_pods",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.1eb487a3948e420e71d2",
+      "localName": "aks_pods",
+      "resourceType": "azurerm_subnet",
+      "role": "subnet",
+      "source": {
+        "endLine": 28,
+        "line": 16,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet",
+      "values": {
+        "address_prefixes": {
+          "display": "[var.pod_subnet_prefix]",
+          "references": [
+            "var.pod_subnet_prefix"
+          ],
+          "source": {
+            "endLine": 20,
+            "line": 20,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 17,
+            "line": 17,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "snet-aks-pods"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 18,
+            "line": 18,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.main.name",
+          "references": [
+            "azurerm_virtual_network.main"
+          ],
+          "source": {
+            "endLine": 19,
+            "line": 19,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.firewall",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.8d97256d69ea86d7fa8e",
+      "localName": "firewall",
+      "resourceType": "azurerm_subnet",
+      "role": "subnet",
+      "source": {
+        "endLine": 35,
+        "line": 30,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet",
+      "values": {
+        "address_prefixes": {
+          "display": "[var.fw_subnet_prefix]",
+          "references": [
+            "var.fw_subnet_prefix"
+          ],
+          "source": {
+            "endLine": 34,
+            "line": 34,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 31,
+            "line": 31,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "AzureFirewallSubnet"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 32,
+            "line": 32,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.main.name",
+          "references": [
+            "azurerm_virtual_network.main"
+          ],
+          "source": {
+            "endLine": 33,
+            "line": 33,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.firewall_mgmt",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.6c20d0a194b9bc0e4ba0",
+      "localName": "firewall_mgmt",
+      "resourceType": "azurerm_subnet",
+      "role": "subnet",
+      "source": {
+        "endLine": 42,
+        "line": 37,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet",
+      "values": {
+        "address_prefixes": {
+          "display": "[var.fw_mgmt_subnet_prefix]",
+          "references": [
+            "var.fw_mgmt_subnet_prefix"
+          ],
+          "source": {
+            "endLine": 41,
+            "line": 41,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 38,
+            "line": 38,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "AzureFirewallManagementSubnet"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 39,
+            "line": 39,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.main.name",
+          "references": [
+            "azurerm_virtual_network.main"
+          ],
+          "source": {
+            "endLine": 40,
+            "line": 40,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet_route_table_association.aks_nodes",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.e9493155da32e58b7870",
+      "localName": "aks_nodes",
+      "resourceType": "azurerm_subnet_route_table_association",
+      "role": "association",
+      "source": {
+        "endLine": 162,
+        "line": 159,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet route association",
+      "values": {
+        "route_table_id": {
+          "display": "azurerm_route_table.aks.id",
+          "references": [
+            "azurerm_route_table.aks"
+          ],
+          "source": {
+            "endLine": 161,
+            "line": 161,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "subnet_id": {
+          "display": "azurerm_subnet.aks_nodes.id",
+          "references": [
+            "azurerm_subnet.aks_nodes"
+          ],
+          "source": {
+            "endLine": 160,
+            "line": 160,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_user_assigned_identity.aks",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.7d005055c6e144aa9529",
+      "localName": "aks",
+      "resourceType": "azurerm_user_assigned_identity",
+      "role": "service",
+      "source": {
+        "endLine": 6,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/identity.tf",
+        "precision": "block"
+      },
+      "typeLabel": "user assigned identity",
+      "values": {
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "compute/aks-secure-baseline-pci/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.identity_name",
+          "references": [
+            "local.identity_name"
+          ],
+          "source": {
+            "endLine": 2,
+            "line": 2,
+            "path": "compute/aks-secure-baseline-pci/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "compute/aks-secure-baseline-pci/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_virtual_network.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.471423a721a3cf344010",
+      "localName": "main",
+      "resourceType": "azurerm_virtual_network",
+      "role": "network",
+      "source": {
+        "endLine": 7,
+        "line": 1,
+        "path": "compute/aks-secure-baseline-pci/networking.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Virtual network",
+      "values": {
+        "address_space": {
+          "display": "var.vnet_address_space",
+          "references": [
+            "var.vnet_address_space"
+          ],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.vnet_name",
+          "references": [
+            "local.vnet_name"
+          ],
+          "source": {
+            "endLine": 2,
+            "line": 2,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "compute/aks-secure-baseline-pci/networking.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "random_string.suffix",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.94db836fd298cdc853ba",
+      "localName": "suffix",
+      "resourceType": "random_string",
+      "role": "service",
+      "source": {
+        "endLine": 7,
+        "line": 3,
+        "path": "compute/aks-secure-baseline-pci/locals.tf",
+        "precision": "block"
+      },
+      "typeLabel": "random string",
+      "values": {}
+    }
+  ],
+  "sourceDirectory": "compute/aks-secure-baseline-pci",
+  "status": "diagnostic-draft",
+  "version": "1.0.0"
+}

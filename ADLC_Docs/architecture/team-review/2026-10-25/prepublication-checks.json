@@ -1,0 +1,152 @@
+[
+  {
+    "case": "zero-trust-firewall",
+    "checks": 2836,
+    "failures": [],
+    "declarations": 41,
+    "resources": 40,
+    "settings": 301,
+    "sheets": 18,
+    "topologySheets": 2
+  },
+  {
+    "case": "hub-spoke",
+    "checks": 994,
+    "failures": [],
+    "declarations": 24,
+    "resources": 20,
+    "settings": 97,
+    "sheets": 9,
+    "topologySheets": 2
+  },
+  {
+    "case": "secure-hybrid",
+    "checks": 3108,
+    "failures": [],
+    "declarations": 41,
+    "resources": 33,
+    "settings": 322,
+    "sheets": 18,
+    "topologySheets": 2
+  },
+  {
+    "case": "aks-secure-baseline",
+    "checks": 1898,
+    "failures": [],
+    "declarations": 23,
+    "resources": 23,
+    "settings": 185,
+    "sheets": 15,
+    "topologySheets": 3
+  },
+  {
+    "case": "ai-chat-baseline",
+    "checks": 4815,
+    "failures": [],
+    "declarations": 78,
+    "resources": 78,
+    "settings": 551,
+    "sheets": 28,
+    "topologySheets": 3
+  },
+  {
+    "case": "gaming-platform",
+    "checks": 3755,
+    "failures": [],
+    "declarations": 62,
+    "resources": 62,
+    "settings": 431,
+    "sheets": 26,
+    "topologySheets": 2
+  },
+  {
+    "case": "sap-platform",
+    "checks": 3590,
+    "failures": [],
+    "declarations": 58,
+    "resources": 56,
+    "settings": 428,
+    "sheets": 21,
+    "topologySheets": 2
+  },
+  {
+    "case": "iot-telemetry",
+    "checks": 3020,
+    "failures": [],
+    "declarations": 47,
+    "resources": 47,
+    "settings": 358,
+    "sheets": 19,
+    "topologySheets": 2
+  },
+  {
+    "case": "streaming-analytics",
+    "checks": 1950,
+    "failures": [],
+    "declarations": 35,
+    "resources": 35,
+    "settings": 225,
+    "sheets": 15,
+    "topologySheets": 2
+  },
+  {
+    "case": "event-integration",
+    "checks": 1640,
+    "failures": [],
+    "declarations": 32,
+    "resources": 32,
+    "settings": 156,
+    "sheets": 14,
+    "topologySheets": 2
+  },
+  {
+    "case": "api-gateway-platform",
+    "checks": 1910,
+    "failures": [],
+    "declarations": 29,
+    "resources": 29,
+    "settings": 220,
+    "sheets": 13,
+    "topologySheets": 2
+  },
+  {
+    "case": "mission-critical-platform",
+    "checks": 1372,
+    "failures": [],
+    "declarations": 23,
+    "resources": 21,
+    "settings": 134,
+    "sheets": 12,
+    "topologySheets": 2
+  },
+  {
+    "case": "mlops-platform",
+    "checks": 1107,
+    "failures": [],
+    "declarations": 22,
+    "resources": 22,
+    "settings": 117,
+    "sheets": 10,
+    "topologySheets": 2
+  },
+  {
+    "case": "synapse-platform",
+    "checks": 931,
+    "failures": [],
+    "declarations": 19,
+    "resources": 17,
+    "settings": 95,
+    "sheets": 8,
+    "topologySheets": 2
+  },
+  {
+    "case": "postgresql-platform",
+    "checks": 822,
+    "failures": [],
+    "declarations": 19,
+    "resources": 19,
+    "settings": 87,
+    "sheets": 9,
+    "topologySheets": 2
+  }
+]

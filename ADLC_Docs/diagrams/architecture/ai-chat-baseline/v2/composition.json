@@ -1,0 +1,1602 @@
+{
+  "scenes": [
+    {
+      "edges": [
+        {
+          "badge": [
+            591.0,
+            324.0
+          ],
+          "evidence": [
+            {
+              "field": "app_settings",
+              "owner": "azurerm_linux_web_app.main",
+              "source": {
+                "endLine": 90,
+                "line": 42,
+                "path": "ai-ml/azure-openai-chat-baseline/app-service.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_cognitive_account.openai"
+            },
+            {
+              "field": "app_settings",
+              "owner": "azurerm_linux_web_app.main",
+              "source": {
+                "endLine": 90,
+                "line": 42,
+                "path": "ai-ml/azure-openai-chat-baseline/app-service.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_cognitive_deployment.gpt4"
+            },
+            {
+              "field": "app_settings",
+              "owner": "azurerm_linux_web_app.main",
+              "source": {
+                "endLine": 90,
+                "line": 42,
+                "path": "ai-ml/azure-openai-chat-baseline/app-service.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_cognitive_deployment.embedding"
+            }
+          ],
+          "from": "app",
+          "id": "edge.1",
+          "label": "App settings reference the OpenAI endpoint and chat/embedding deployments",
+          "points": [
+            [
+              308,
+              380
+            ],
+            [
+              490,
+              380
+            ],
+            [
+              490,
+              324
+            ],
+            [
+              692,
+              324
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_linux_web_app.main"
+          ],
+          "to": "openai",
+          "tone": "service"
+        },
+        {
+          "badge": [
+            490.0,
+            559.5
+          ],
+          "evidence": [
+            {
+              "field": "app_settings",
+              "owner": "azurerm_linux_web_app.main",
+              "source": {
+                "endLine": 90,
+                "line": 42,
+                "path": "ai-ml/azure-openai-chat-baseline/app-service.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_search_service.main"
+            }
+          ],
+          "from": "app",
+          "id": "edge.2",
+          "label": "App settings reference Search; an index named documents is configured, not provisioned here",
+          "points": [
+            [
+              308,
+              420
+            ],
+            [
+              490,
+              420
+            ],
+            [
+              490,
+              699
+            ],
+            [
+              692,
+              699
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_linux_web_app.main"
+          ],
+          "to": "search",
+          "tone": "service"
+        },
+        {
+          "badge": [
+            635.0,
+            140.0
+          ],
+          "evidence": [
+            {
+              "field": "app_settings",
+              "owner": "azurerm_linux_web_app.main",
+              "source": {
+                "endLine": 90,
+                "line": 42,
+                "path": "ai-ml/azure-openai-chat-baseline/app-service.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_cosmosdb_account.main"
+            },
+            {
+              "field": "app_settings",
+              "owner": "azurerm_linux_web_app.main",
+              "source": {
+                "endLine": 90,
+                "line": 42,
+                "path": "ai-ml/azure-openai-chat-baseline/app-service.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_cosmosdb_sql_container.sessions"
+            }
+          ],
+          "from": "app",
+          "id": "edge.3",
+          "label": "App settings reference Cosmos endpoint, database and conversation containers",
+          "points": [
+            [
+              220,
+              340
+            ],
+            [
+              220,
+              140
+            ],
+            [
+              1050,
+              140
+            ],
+            [
+              1050,
+              334
+            ],
+            [
+              1222,
+              334
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_linux_web_app.main"
+          ],
+          "to": "cosmos",
+          "tone": "service"
+        },
+        {
+          "badge": [
+            735.0,
+            870.0
+          ],
+          "evidence": [
+            {
+              "field": "app_settings",
+              "owner": "azurerm_linux_web_app.main",
+              "source": {
+                "endLine": 90,
+                "line": 42,
+                "path": "ai-ml/azure-openai-chat-baseline/app-service.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_storage_account.main"
+            },
+            {
+              "field": "app_settings",
+              "owner": "azurerm_linux_web_app.main",
+              "source": {
+                "endLine": 90,
+                "line": 42,
+                "path": "ai-ml/azure-openai-chat-baseline/app-service.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_storage_container.documents"
+            }
+          ],
+          "from": "app",
+          "id": "edge.4",
+          "label": "App settings reference the document storage account and container",
+          "points": [
+            [
+              308,
+              445
+            ],
+            [
+              420,
+              445
+            ],
+            [
+              420,
+              870
+            ],
+            [
+              1050,
+              870
+            ],
+            [
+              1050,
+              699
+            ],
+            [
+              1222,
+              699
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_linux_web_app.main"
+          ],
+          "to": "storage",
+          "tone": "service"
+        }
+      ],
+      "height": 1100,
+      "id": "overview",
+      "items": [
+        {
+          "detail": "Azure-managed App Service",
+          "icon": null,
+          "id": "app-zone",
+          "kind": "zone",
+          "label": "Application hosting",
+          "parent": null,
+          "rect": [
+            50,
+            215,
+            340,
+            480
+          ],
+          "refs": [],
+          "tone": "service"
+        },
+        {
+          "detail": "Linux App Service",
+          "icon": "azurerm_linux_web_app",
+          "id": "app",
+          "kind": "symbol",
+          "label": "Chat application",
+          "parent": "app-zone",
+          "rect": [
+            132,
+            340,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_linux_web_app.main",
+            "azurerm_service_plan.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Azure OpenAI account",
+          "icon": null,
+          "id": "model-zone",
+          "kind": "zone",
+          "label": "Model inference",
+          "parent": null,
+          "rect": [
+            585,
+            165,
+            390,
+            280
+          ],
+          "refs": [],
+          "tone": "service"
+        },
+        {
+          "detail": "Chat + embedding deployments",
+          "icon": "azure-openai",
+          "id": "openai",
+          "kind": "symbol",
+          "label": "Azure OpenAI",
+          "parent": "model-zone",
+          "rect": [
+            692,
+            265,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_cognitive_account.openai",
+            "azurerm_cognitive_deployment.gpt4",
+            "azurerm_cognitive_deployment.embedding"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Configuration references; no indexer declared",
+          "icon": null,
+          "id": "retrieval-zone",
+          "kind": "zone",
+          "label": "Grounding services",
+          "parent": null,
+          "rect": [
+            585,
+            535,
+            390,
+            285
+          ],
+          "refs": [],
+          "tone": "service"
+        },
+        {
+          "detail": "Index name setting: documents",
+          "icon": "azurerm_search_service",
+          "id": "search",
+          "kind": "symbol",
+          "label": "Azure AI Search",
+          "parent": "retrieval-zone",
+          "rect": [
+            692,
+            640,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_search_service.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Azure PaaS services",
+          "icon": null,
+          "id": "data-zone",
+          "kind": "zone",
+          "label": "Application data",
+          "parent": null,
+          "rect": [
+            1110,
+            165,
+            400,
+            655
+          ],
+          "refs": [],
+          "tone": "service"
+        },
+        {
+          "detail": "Sessions + messages",
+          "icon": "azurerm_cosmosdb_account",
+          "id": "cosmos",
+          "kind": "symbol",
+          "label": "Cosmos DB",
+          "parent": "data-zone",
+          "rect": [
+            1222,
+            275,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_cosmosdb_account.main",
+            "azurerm_cosmosdb_sql_database.main",
+            "azurerm_cosmosdb_sql_container.sessions",
+            "azurerm_cosmosdb_sql_container.messages"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "documents / processed / embeddings",
+          "icon": "azurerm_storage_account",
+          "id": "storage",
+          "kind": "symbol",
+          "label": "Document storage",
+          "parent": "data-zone",
+          "rect": [
+            1222,
+            640,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_storage_account.main",
+            "azurerm_storage_container.documents",
+            "azurerm_storage_container.processed",
+            "azurerm_storage_container.embeddings"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "Model deployments, search index name, conversation stores and document containers.",
+          "title": "Declared application settings",
+          "tone": "service",
+          "width": 285,
+          "x": 75,
+          "y": 550
+        },
+        {
+          "body": "Private endpoints and Content Safety both default to false. Their conditional configuration is expanded on the next view.",
+          "title": "Optional networking",
+          "tone": "control",
+          "width": 690,
+          "x": 60,
+          "y": 970
+        },
+        {
+          "body": "The current Microsoft article uses Foundry Agent Service. This source declares App Service and OpenAI; no Foundry resource/project is added.",
+          "title": "Foundry reference difference",
+          "tone": "dependency",
+          "width": 650,
+          "x": 845,
+          "y": 970
+        }
+      ],
+      "status": "source-qualified-draft",
+      "subtitle": "Endpoint and resource references from App Service configuration · not an observed RAG execution flow",
+      "title": "AI chat: application and service roles",
+      "width": 1560
+    },
+    {
+      "edges": [
+        {
+          "badge": [
+            577.5,
+            245.0
+          ],
+          "evidence": [
+            {
+              "field": "virtual_network_subnet_id",
+              "owner": "azurerm_linux_web_app.main",
+              "source": {
+                "endLine": 97,
+                "line": 97,
+                "path": "ai-ml/azure-openai-chat-baseline/app-service.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_subnet.app_service"
+            }
+          ],
+          "from": "app",
+          "id": "edge.1",
+          "label": "App Service virtual_network_subnet_id references the integration subnet",
+          "points": [
+            [
+              1050,
+              299
+            ],
+            [
+              925,
+              299
+            ],
+            [
+              925,
+              245
+            ],
+            [
+              230,
+              245
+            ],
+            [
+              230,
+              270
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_linux_web_app.main"
+          ],
+          "to": "integration",
+          "tone": "network"
+        },
+        {
+          "badge": [
+            788.0,
+            424.0
+          ],
+          "evidence": [
+            {
+              "field": "private_connection_resource_id",
+              "owner": "azurerm_private_endpoint.openai",
+              "source": {
+                "endLine": 78,
+                "line": 78,
+                "path": "ai-ml/azure-openai-chat-baseline/openai.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_cognitive_account.openai"
+            }
+          ],
+          "from": "pe-ai",
+          "id": "edge.2",
+          "label": "OpenAI private endpoint connects to the OpenAI account",
+          "points": [
+            [
+              656,
+              424
+            ],
+            [
+              920,
+              424
+            ],
+            [
+              920,
+              559
+            ],
+            [
+              990,
+              559
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_private_endpoint.openai"
+          ],
+          "to": "openai",
+          "tone": "network"
+        },
+        {
+          "badge": [
+            933.0,
+            444.0
+          ],
+          "evidence": [
+            {
+              "field": "private_connection_resource_id",
+              "owner": "azurerm_private_endpoint.search",
+              "source": {
+                "endLine": 35,
+                "line": 35,
+                "path": "ai-ml/azure-openai-chat-baseline/search.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_search_service.main"
+            }
+          ],
+          "from": "pe-ai",
+          "id": "edge.3",
+          "label": "Search private endpoint connects to Search",
+          "points": [
+            [
+              656,
+              444
+            ],
+            [
+              1210,
+              444
+            ],
+            [
+              1210,
+              559
+            ],
+            [
+              1260,
+              559
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_private_endpoint.search"
+          ],
+          "to": "search",
+          "tone": "network"
+        },
+        {
+          "badge": [
+            788.0,
+            614.0
+          ],
+          "evidence": [
+            {
+              "field": "private_connection_resource_id",
+              "owner": "azurerm_private_endpoint.cosmos",
+              "source": {
+                "endLine": 118,
+                "line": 118,
+                "path": "ai-ml/azure-openai-chat-baseline/cosmos-db.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_cosmosdb_account.main"
+            }
+          ],
+          "from": "pe-data",
+          "id": "edge.4",
+          "label": "Cosmos private endpoint connects to Cosmos account",
+          "points": [
+            [
+              656,
+              614
+            ],
+            [
+              920,
+              614
+            ],
+            [
+              920,
+              779
+            ],
+            [
+              990,
+              779
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_private_endpoint.cosmos"
+          ],
+          "to": "cosmos",
+          "tone": "network"
+        },
+        {
+          "badge": [
+            889.0,
+            855.0
+          ],
+          "evidence": [
+            {
+              "field": "private_connection_resource_id",
+              "owner": "azurerm_private_endpoint.storage_blob",
+              "source": {
+                "endLine": 79,
+                "line": 79,
+                "path": "ai-ml/azure-openai-chat-baseline/storage.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_storage_account.main"
+            }
+          ],
+          "from": "pe-data",
+          "id": "edge.5",
+          "label": "Storage private endpoint connects to the blob subresource",
+          "points": [
+            [
+              568,
+              673
+            ],
+            [
+              568,
+              855
+            ],
+            [
+              1210,
+              855
+            ],
+            [
+              1210,
+              779
+            ],
+            [
+              1260,
+              779
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_private_endpoint.storage_blob"
+          ],
+          "to": "storage",
+          "tone": "network"
+        },
+        {
+          "badge": [
+            950.0,
+            544.5
+          ],
+          "evidence": [
+            {
+              "field": "private_connection_resource_id",
+              "owner": "azurerm_private_endpoint.app_service",
+              "source": {
+                "endLine": 112,
+                "line": 112,
+                "path": "ai-ml/azure-openai-chat-baseline/app-service.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_linux_web_app.main"
+            }
+          ],
+          "from": "pe-app",
+          "id": "edge.6",
+          "label": "App inbound private endpoint targets the sites subresource",
+          "points": [
+            [
+              826,
+              749
+            ],
+            [
+              950,
+              749
+            ],
+            [
+              950,
+              340
+            ],
+            [
+              1050,
+              340
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_private_endpoint.app_service"
+          ],
+          "to": "app",
+          "tone": "network"
+        }
+      ],
+      "height": 1240,
+      "id": "engineering",
+      "items": [
+        {
+          "detail": "Created only when enable_private_endpoints is true",
+          "icon": "azurerm_virtual_network",
+          "id": "vnet",
+          "kind": "boundary",
+          "label": "Conditional virtual network",
+          "parent": null,
+          "rect": [
+            40,
+            170,
+            850,
+            945
+          ],
+          "refs": [
+            "azurerm_virtual_network.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Delegated to Microsoft.Web/serverFarms",
+          "icon": "azurerm_subnet",
+          "id": "integration",
+          "kind": "boundary",
+          "label": "App integration subnet",
+          "parent": "vnet",
+          "rect": [
+            75,
+            270,
+            310,
+            235
+          ],
+          "refs": [
+            "azurerm_subnet.app_service"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "All declared PEs use this subnet",
+          "icon": "azurerm_subnet",
+          "id": "pe-subnet",
+          "kind": "boundary",
+          "label": "Private endpoint subnet",
+          "parent": "vnet",
+          "rect": [
+            445,
+            270,
+            405,
+            545
+          ],
+          "refs": [
+            "azurerm_subnet.private_endpoints"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "OpenAI + Search + Content Safety",
+          "icon": "azurerm_private_endpoint",
+          "id": "pe-ai",
+          "kind": "symbol",
+          "label": "AI private endpoints",
+          "parent": "pe-subnet",
+          "rect": [
+            480,
+            365,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_private_endpoint.openai",
+            "azurerm_private_endpoint.search",
+            "azurerm_private_endpoint.content_safety"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Cosmos + Storage + Key Vault",
+          "icon": "azurerm_private_endpoint",
+          "id": "pe-data",
+          "kind": "symbol",
+          "label": "Data private endpoints",
+          "parent": "pe-subnet",
+          "rect": [
+            480,
+            555,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_private_endpoint.cosmos",
+            "azurerm_private_endpoint.storage_blob",
+            "azurerm_private_endpoint.key_vault"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "sites subresource",
+          "icon": "azurerm_private_endpoint",
+          "id": "pe-app",
+          "kind": "symbol",
+          "label": "App private endpoint",
+          "parent": "pe-subnet",
+          "rect": [
+            650,
+            690,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_private_endpoint.app_service"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "OpenAI, Cosmos DB, Storage and Key Vault subnet declarations",
+          "icon": "azurerm_subnet",
+          "id": "service-subnets",
+          "kind": "boundary",
+          "label": "Additional service-endpoint subnets",
+          "parent": "vnet",
+          "rect": [
+            75,
+            880,
+            775,
+            180
+          ],
+          "refs": [
+            "azurerm_subnet.openai",
+            "azurerm_subnet.cosmos",
+            "azurerm_subnet.storage",
+            "azurerm_subnet.key_vault"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Managed PaaS hosting",
+          "icon": "azurerm_linux_web_app",
+          "id": "app",
+          "kind": "symbol",
+          "label": "App Service",
+          "parent": null,
+          "rect": [
+            1050,
+            240,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_linux_web_app.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Private service connection",
+          "icon": "azure-openai",
+          "id": "openai",
+          "kind": "symbol",
+          "label": "Azure OpenAI",
+          "parent": null,
+          "rect": [
+            990,
+            500,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_cognitive_account.openai"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Private service connection",
+          "icon": "azurerm_search_service",
+          "id": "search",
+          "kind": "symbol",
+          "label": "Azure AI Search",
+          "parent": null,
+          "rect": [
+            1260,
+            500,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_search_service.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Private service connection",
+          "icon": "azurerm_cosmosdb_account",
+          "id": "cosmos",
+          "kind": "symbol",
+          "label": "Cosmos DB",
+          "parent": null,
+          "rect": [
+            990,
+            720,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_cosmosdb_account.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "blob subresource",
+          "icon": "azurerm_storage_account",
+          "id": "storage",
+          "kind": "symbol",
+          "label": "Azure Storage",
+          "parent": null,
+          "rect": [
+            1260,
+            720,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_storage_account.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "7 conditional zone declarations",
+          "icon": "azurerm_private_dns_zone",
+          "id": "dns",
+          "kind": "symbol",
+          "label": "Private DNS zones",
+          "parent": null,
+          "rect": [
+            1105,
+            980,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_private_dns_zone.openai",
+            "azurerm_private_dns_zone.app_service",
+            "azurerm_private_dns_zone.content_safety",
+            "azurerm_private_dns_zone.cosmos",
+            "azurerm_private_dns_zone.key_vault",
+            "azurerm_private_dns_zone.search",
+            "azurerm_private_dns_zone.storage_blob"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "This is an outbound VNet integration reference, not App Service hosting inside a subnet.",
+          "title": "Integration attachment",
+          "tone": "network",
+          "width": 270,
+          "x": 95,
+          "y": 385
+        },
+        {
+          "body": "These subnets configure service endpoints; they do not host the PaaS services.",
+          "title": "Placement distinction",
+          "tone": "network",
+          "width": 700,
+          "x": 100,
+          "y": 980
+        },
+        {
+          "body": "NSGs bind to the integration and private-endpoint subnets. All DNS zone links, service connections and optional Content Safety settings remain in the explorer.",
+          "title": "Additional controls",
+          "tone": "dependency",
+          "width": 1420,
+          "x": 55,
+          "y": 1170
+        }
+      ],
+      "status": "source-qualified-draft",
+      "subtitle": "enable_private_endpoints default: false · PaaS services are outside the VNet; endpoints are inside",
+      "title": "Conditional private access and DNS",
+      "width": 1560
+    },
+    {
+      "edges": [
+        {
+          "badge": [
+            365.0,
+            389.0
+          ],
+          "evidence": [
+            {
+              "field": "principal_id",
+              "owner": "azurerm_role_assignment.app_service_to_openai",
+              "source": {
+                "endLine": 5,
+                "line": 5,
+                "path": "ai-ml/azure-openai-chat-baseline/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_linux_web_app.main"
+            },
+            {
+              "field": "scope",
+              "owner": "azurerm_role_assignment.app_service_to_openai",
+              "source": {
+                "endLine": 3,
+                "line": 3,
+                "path": "ai-ml/azure-openai-chat-baseline/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_cognitive_account.openai"
+            }
+          ],
+          "from": "app",
+          "id": "edge.1",
+          "label": "App identity role: Cognitive Services OpenAI User",
+          "points": [
+            [
+              266,
+              499
+            ],
+            [
+              365,
+              499
+            ],
+            [
+              365,
+              279
+            ],
+            [
+              475,
+              279
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_role_assignment.app_service_to_openai"
+          ],
+          "to": "openai",
+          "tone": "identity"
+        },
+        {
+          "badge": [
+            365.0,
+            594.0
+          ],
+          "evidence": [
+            {
+              "field": "principal_id",
+              "owner": "azurerm_role_assignment.app_service_to_search_reader",
+              "source": {
+                "endLine": 12,
+                "line": 12,
+                "path": "ai-ml/azure-openai-chat-baseline/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_linux_web_app.main"
+            },
+            {
+              "field": "scope",
+              "owner": "azurerm_role_assignment.app_service_to_search_reader",
+              "source": {
+                "endLine": 10,
+                "line": 10,
+                "path": "ai-ml/azure-openai-chat-baseline/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_search_service.main"
+            }
+          ],
+          "from": "app",
+          "id": "edge.2",
+          "label": "App identity role: Search Index Data Reader",
+          "points": [
+            [
+              266,
+              499
+            ],
+            [
+              365,
+              499
+            ],
+            [
+              365,
+              689
+            ],
+            [
+              475,
+              689
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_role_assignment.app_service_to_search_reader"
+          ],
+          "to": "search",
+          "tone": "identity"
+        },
+        {
+          "badge": [
+            608.0,
+            165.0
+          ],
+          "evidence": [
+            {
+              "field": "principal_id",
+              "owner": "azurerm_cosmosdb_sql_role_assignment.app_service_to_cosmos",
+              "source": {
+                "endLine": 27,
+                "line": 27,
+                "path": "ai-ml/azure-openai-chat-baseline/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_linux_web_app.main"
+            },
+            {
+              "field": "account_name",
+              "owner": "azurerm_cosmosdb_sql_role_assignment.app_service_to_cosmos",
+              "source": {
+                "endLine": 25,
+                "line": 25,
+                "path": "ai-ml/azure-openai-chat-baseline/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_cosmosdb_account.main"
+            }
+          ],
+          "from": "app",
+          "id": "edge.3",
+          "label": "App identity has a Cosmos SQL role assignment",
+          "points": [
+            [
+              178,
+              440
+            ],
+            [
+              178,
+              165
+            ],
+            [
+              1038,
+              165
+            ],
+            [
+              1038,
+              220
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_cosmosdb_sql_role_assignment.app_service_to_cosmos"
+          ],
+          "to": "cosmos",
+          "tone": "identity"
+        },
+        {
+          "badge": [
+            800.5,
+            689.0
+          ],
+          "evidence": [
+            {
+              "field": "principal_id",
+              "owner": "azurerm_role_assignment.search_to_storage",
+              "source": {
+                "endLine": 51,
+                "line": 51,
+                "path": "ai-ml/azure-openai-chat-baseline/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_search_service.main"
+            },
+            {
+              "field": "scope",
+              "owner": "azurerm_role_assignment.search_to_storage",
+              "source": {
+                "endLine": 49,
+                "line": 49,
+                "path": "ai-ml/azure-openai-chat-baseline/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_storage_account.main"
+            }
+          ],
+          "from": "search",
+          "id": "edge.4",
+          "label": "Search identity: Storage Blob Data Reader",
+          "points": [
+            [
+              651,
+              689
+            ],
+            [
+              950,
+              689
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_role_assignment.search_to_storage"
+          ],
+          "to": "storage",
+          "tone": "identity"
+        },
+        {
+          "badge": [
+            563.0,
+            484.0
+          ],
+          "evidence": [
+            {
+              "field": "principal_id",
+              "owner": "azurerm_role_assignment.search_to_openai",
+              "source": {
+                "endLine": 58,
+                "line": 58,
+                "path": "ai-ml/azure-openai-chat-baseline/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_search_service.main"
+            },
+            {
+              "field": "scope",
+              "owner": "azurerm_role_assignment.search_to_openai",
+              "source": {
+                "endLine": 56,
+                "line": 56,
+                "path": "ai-ml/azure-openai-chat-baseline/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_cognitive_account.openai"
+            }
+          ],
+          "from": "search",
+          "id": "edge.5",
+          "label": "Search identity: Cognitive Services OpenAI User; indexing execution not proven",
+          "points": [
+            [
+              563,
+              630
+            ],
+            [
+              563,
+              338
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_role_assignment.search_to_openai"
+          ],
+          "to": "openai",
+          "tone": "identity"
+        },
+        {
+          "badge": [
+            694.0,
+            810.0
+          ],
+          "evidence": [
+            {
+              "field": "app_settings",
+              "owner": "azurerm_linux_web_app.main",
+              "source": {
+                "endLine": 90,
+                "line": 42,
+                "path": "ai-ml/azure-openai-chat-baseline/app-service.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_key_vault_secret.openai_key"
+            },
+            {
+              "field": "key_vault_id",
+              "owner": "azurerm_key_vault_secret.openai_key",
+              "source": {
+                "endLine": 64,
+                "line": 64,
+                "path": "ai-ml/azure-openai-chat-baseline/key-vault.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_key_vault.main"
+            }
+          ],
+          "from": "app",
+          "id": "edge.6",
+          "label": "App settings contain Key Vault references to service keys; literal secrets omitted",
+          "points": [
+            [
+              178,
+              558
+            ],
+            [
+              178,
+              810
+            ],
+            [
+              1210,
+              810
+            ],
+            [
+              1210,
+              499
+            ],
+            [
+              1270,
+              499
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_key_vault_secret.openai_key",
+            "azurerm_linux_web_app.main"
+          ],
+          "to": "vault",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            178.0,
+            758.5
+          ],
+          "evidence": [
+            {
+              "field": "app_settings",
+              "owner": "azurerm_linux_web_app.main",
+              "source": {
+                "endLine": 90,
+                "line": 42,
+                "path": "ai-ml/azure-openai-chat-baseline/app-service.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_cognitive_account.content_safety"
+            }
+          ],
+          "from": "app",
+          "id": "edge.7",
+          "label": "Conditional app setting references Content Safety endpoint",
+          "points": [
+            [
+              178,
+              558
+            ],
+            [
+              178,
+              959
+            ],
+            [
+              475,
+              959
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_linux_web_app.main"
+          ],
+          "to": "safety",
+          "tone": "service"
+        },
+        {
+          "badge": [
+            498.0,
+            539.0
+          ],
+          "evidence": [
+            {
+              "field": "app_settings",
+              "owner": "azurerm_linux_web_app.main",
+              "source": {
+                "endLine": 90,
+                "line": 42,
+                "path": "ai-ml/azure-openai-chat-baseline/app-service.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_application_insights.main"
+            }
+          ],
+          "from": "app",
+          "id": "edge.8",
+          "label": "Application Insights configuration reference; connection string excluded",
+          "points": [
+            [
+              266,
+              539
+            ],
+            [
+              730,
+              539
+            ],
+            [
+              730,
+              959
+            ],
+            [
+              950,
+              959
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_linux_web_app.main"
+          ],
+          "to": "insights",
+          "tone": "dependency"
+        }
+      ],
+      "height": 1140,
+      "id": "data-access",
+      "items": [
+        {
+          "detail": "System-assigned identity",
+          "icon": "azurerm_linux_web_app",
+          "id": "app",
+          "kind": "symbol",
+          "label": "Chat application",
+          "parent": null,
+          "rect": [
+            90,
+            440,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_linux_web_app.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Chat + embedding models",
+          "icon": "azure-openai",
+          "id": "openai",
+          "kind": "symbol",
+          "label": "Azure OpenAI",
+          "parent": null,
+          "rect": [
+            475,
+            220,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_cognitive_account.openai",
+            "azurerm_cognitive_deployment.gpt4",
+            "azurerm_cognitive_deployment.embedding"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Reader + contributor roles",
+          "icon": "azurerm_search_service",
+          "id": "search",
+          "kind": "symbol",
+          "label": "Azure AI Search",
+          "parent": null,
+          "rect": [
+            475,
+            630,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_search_service.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "sessions / messages",
+          "icon": "azurerm_cosmosdb_account",
+          "id": "cosmos",
+          "kind": "symbol",
+          "label": "Cosmos DB",
+          "parent": null,
+          "rect": [
+            950,
+            220,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_cosmosdb_account.main",
+            "azurerm_cosmosdb_sql_database.main",
+            "azurerm_cosmosdb_sql_container.sessions",
+            "azurerm_cosmosdb_sql_container.messages"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Three private containers",
+          "icon": "azurerm_storage_account",
+          "id": "storage",
+          "kind": "symbol",
+          "label": "Blob storage",
+          "parent": null,
+          "rect": [
+            950,
+            630,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_storage_account.main",
+            "azurerm_storage_container.documents",
+            "azurerm_storage_container.processed",
+            "azurerm_storage_container.embeddings"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Service-key references",
+          "icon": "azurerm_key_vault",
+          "id": "vault",
+          "kind": "symbol",
+          "label": "Key Vault",
+          "parent": null,
+          "rect": [
+            1270,
+            440,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_key_vault.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Conditional; default false",
+          "icon": "content-safety",
+          "id": "safety",
+          "kind": "symbol",
+          "label": "Content Safety",
+          "parent": null,
+          "rect": [
+            475,
+            900,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_cognitive_account.content_safety"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Monitoring is conditional",
+          "icon": "azurerm_application_insights",
+          "id": "insights",
+          "kind": "symbol",
+          "label": "Application Insights",
+          "parent": null,
+          "rect": [
+            950,
+            900,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_application_insights.main"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [],
+      "status": "source-qualified-draft",
+      "subtitle": "Role assignments and configuration references · secret values are excluded",
+      "title": "Identity, data and operational dependencies",
+      "width": 1560
+    }
+  ],
+  "version": "1.0.0"
+}

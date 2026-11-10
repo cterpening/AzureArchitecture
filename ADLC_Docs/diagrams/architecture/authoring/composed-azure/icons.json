@@ -1,0 +1,42 @@
+{
+  "version": "1.0.0",
+  "sourcePage": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+  "reviewedOn": "2026-10-24",
+  "notes": [
+    "Paths are relative to the user-supplied library root.",
+    "The user approved reusing the Azure Firewall Policy icon for rule collection groups with the explicit Policy rule group label on 2026-10-24.",
+    "The library download/package version is unknown; each output package records selected asset hashes.",
+    "User approved AKS icon reuse with System node pool and User node pool labels.",
+    "User approved DNS Zones icon reuse with explicit Private DNS zones label."
+  ],
+  "iconMap": {
+    "azurerm_virtual_network": "Icons/networking/10061-icon-service-Virtual-Networks.svg",
+    "azurerm_subnet": "Icons/networking/02742-icon-service-Subnet.svg",
+    "azurerm_public_ip": "Icons/networking/10069-icon-service-Public-IP-Addresses.svg",
+    "azurerm_firewall": "Icons/networking/10084-icon-service-Firewalls.svg",
+    "azurerm_firewall_policy": "Icons/networking/00272-icon-service-Azure-Firewall-Policy.svg",
+    "azurerm_firewall_policy_rule_collection_group": "Icons/networking/00272-icon-service-Azure-Firewall-Policy.svg",
+    "azurerm_network_security_group": "Icons/networking/10067-icon-service-Network-Security-Groups.svg",
+    "azurerm_route_table": "Icons/networking/10082-icon-service-Route-Tables.svg",
+    "azurerm_bastion_host": "Icons/networking/02422-icon-service-Bastions.svg",
+    "azurerm_virtual_network_gateway": "Icons/networking/10063-icon-service-Virtual-Network-Gateways.svg",
+    "azurerm_local_network_gateway": "Icons/networking/10077-icon-service-Local-Network-Gateways.svg",
+    "azurerm_kubernetes_cluster": "Icons/containers/10023-icon-service-Kubernetes-Services.svg",
+    "azurerm_kubernetes_cluster_node_pool": "Icons/containers/10023-icon-service-Kubernetes-Services.svg",
+    "aks-system-pool": "Icons/containers/10023-icon-service-Kubernetes-Services.svg",
+    "azurerm_container_registry": "Icons/containers/10105-icon-service-Container-Registries.svg",
+    "azurerm_key_vault": "Icons/security/10245-icon-service-Key-Vaults.svg",
+    "azurerm_user_assigned_identity": "Icons/identity/10227-icon-service-Managed-Identities.svg",
+    "azurerm_log_analytics_workspace": "Icons/monitor/00009-icon-service-Log-Analytics-Workspaces.svg",
+    "azurerm_application_insights": "Icons/monitor/00012-icon-service-Application-Insights.svg",
+    "azurerm_linux_web_app": "Icons/app services/10035-icon-service-App-Services.svg",
+    "azurerm_service_plan": "Icons/app services/00046-icon-service-App-Service-Plans.svg",
+    "azure-openai": "Icons/ai + machine learning/03438-icon-service-Azure-OpenAI.svg",
+    "content-safety": "Icons/ai + machine learning/03390-icon-service-Content-Safety.svg",
+    "azurerm_search_service": "Icons/ai + machine learning/10044-icon-service-Cognitive-Search.svg",
+    "azurerm_cosmosdb_account": "Icons/databases/10121-icon-service-Azure-Cosmos-DB.svg",
+    "azurerm_storage_account": "Icons/storage/10086-icon-service-Storage-Accounts.svg",
+    "azurerm_private_endpoint": "Icons/other/02579-icon-service-Private-Endpoints.svg",
+    "azurerm_private_dns_zone": "Icons/networking/10064-icon-service-DNS-Zones.svg"
+  }
+}

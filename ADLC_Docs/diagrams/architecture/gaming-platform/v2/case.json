@@ -1,0 +1,25 @@
+{
+  "domains": [
+    "containers-kubernetes",
+    "network-edge-connectivity",
+    "nosql-storage-cache",
+    "integration-messaging-api-management"
+  ],
+  "id": "gaming-platform",
+  "notes": [
+    "Front Door routes assets to the storage origin. The selected Terraform does not connect Front Door to API Management or APIs to AKS; README request-flow arrows are not source evidence.",
+    "AKS is placed in its referenced subnet. The declared APIM and data subnets do not prove APIM injection or private connectivity for Cosmos DB, Redis or Web PubSub.",
+    "The original catalog link now redirects to the Azure gaming documentation landing page. It is retained as historical provenance."
+  ],
+  "previousVersion": "v1",
+  "reference": {
+    "current": "https://learn.microsoft.com/en-us/gaming/azure/",
+    "originFile": "README.md",
+    "original": "https://learn.microsoft.com/en-us/gaming/azure/reference-architectures/multiplayer",
+    "reviewedOn": "2026-10-25"
+  },
+  "source": "industry/gaming-backend",
+  "summary": "Global asset delivery, AKS game-server infrastructure, API Management, real-time messaging and data services.",
+  "teamVersion": "v2",
+  "title": "Gaming backend platform"
+}

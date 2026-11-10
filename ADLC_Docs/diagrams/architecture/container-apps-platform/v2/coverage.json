@@ -1,0 +1,856 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_application_insights.main",
+      "resourceType": "azurerm_application_insights",
+      "source": {
+        "endLine": 50,
+        "line": 43,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_container_app.apps",
+      "resourceType": "azurerm_container_app",
+      "source": {
+        "endLine": 110,
+        "line": 69,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_container_app_environment.main",
+      "resourceType": "azurerm_container_app_environment",
+      "source": {
+        "endLine": 63,
+        "line": 56,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_container_registry.main",
+      "resourceType": "azurerm_container_registry",
+      "source": {
+        "endLine": 12,
+        "line": 5,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 20,
+        "line": 5,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 41,
+        "line": 34,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 15,
+        "line": 6,
+        "path": "compute/container-apps-microservices/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.acr",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 31,
+        "line": 14,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.main",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 32,
+        "line": 17,
+        "path": "compute/container-apps-microservices/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.servicebus",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 72,
+        "line": 58,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "compute/container-apps-microservices/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_acr_pull",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 37,
+        "line": 33,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_kv_secrets",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 43,
+        "line": 39,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_sb_receiver",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 57,
+        "line": 52,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_sb_sender",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 50,
+        "line": 45,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_servicebus_namespace.main",
+      "resourceType": "azurerm_servicebus_namespace",
+      "source": {
+        "endLine": 44,
+        "line": 37,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_servicebus_queue.notifications",
+      "resourceType": "azurerm_servicebus_queue",
+      "source": {
+        "endLine": 56,
+        "line": 52,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_servicebus_queue.orders",
+      "resourceType": "azurerm_servicebus_queue",
+      "source": {
+        "endLine": 50,
+        "line": 46,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.cae",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 28,
+        "line": 13,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 31,
+        "line": 26,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network.main",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 11,
+        "line": 5,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 7,
+        "line": 3,
+        "path": "compute/container-apps-microservices/locals.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "fieldsUnprojected": [
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 49,
+        "line": 49,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 75,
+        "line": 75,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/template[@L82]/container[@L86]/dynamic[env]/content[@L94]",
+      "field": "value",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 96,
+        "line": 96,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_container_app_environment.main",
+      "source": {
+        "endLine": 62,
+        "line": 62,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_container_registry.main",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "compute/container-apps-microservices/resource-group.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_servicebus_namespace.main",
+      "source": {
+        "endLine": 43,
+        "line": 43,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "compute/container-apps-microservices/locals.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.servicebus",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_acr_pull",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_sb_receiver",
+        "azurerm_role_assignment.identity_sb_sender",
+        "azurerm_user_assigned_identity.main",
+        "random_string.suffix"
+      ],
+      "page": "map-overview",
+      "resources": [
+        "azurerm_container_app.apps",
+        "azurerm_container_app_environment.main",
+        "azurerm_container_registry.main",
+        "azurerm_servicebus_namespace.main",
+        "azurerm_servicebus_queue.notifications",
+        "azurerm_servicebus_queue.orders",
+        "azurerm_subnet.cae",
+        "azurerm_virtual_network.main"
+      ],
+      "settings": [
+        "azurerm_container_app.apps|resource/template[@L82]/container[@L86]|cpu|89",
+        "azurerm_container_app.apps|resource/template[@L82]/container[@L86]|memory|90",
+        "azurerm_container_app.apps|resource/template[@L82]|max_replicas|84",
+        "azurerm_container_app.apps|resource/template[@L82]|min_replicas|83",
+        "azurerm_container_app.apps|resource|revision_mode|74",
+        "azurerm_container_registry.main|resource|admin_enabled|10",
+        "azurerm_container_registry.main|resource|sku|9",
+        "azurerm_servicebus_namespace.main|resource|count|38",
+        "azurerm_servicebus_namespace.main|resource|sku|42",
+        "azurerm_subnet.cae|resource|address_prefixes|17",
+        "azurerm_virtual_network.main|resource|address_space|9"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_container_app_environment.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.servicebus",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_acr_pull",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_sb_receiver",
+        "azurerm_role_assignment.identity_sb_sender",
+        "azurerm_servicebus_queue.notifications",
+        "azurerm_servicebus_queue.orders",
+        "azurerm_subnet.cae",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "map-engineering",
+      "resources": [
+        "azurerm_container_app.apps",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_servicebus_namespace.main",
+        "azurerm_user_assigned_identity.main"
+      ],
+      "settings": [
+        "azurerm_container_app.apps|resource/template[@L82]/container[@L86]|cpu|89",
+        "azurerm_container_app.apps|resource/template[@L82]/container[@L86]|memory|90",
+        "azurerm_container_app.apps|resource/template[@L82]|max_replicas|84",
+        "azurerm_container_app.apps|resource/template[@L82]|min_replicas|83",
+        "azurerm_container_app.apps|resource|revision_mode|74",
+        "azurerm_container_registry.main|resource|admin_enabled|10",
+        "azurerm_container_registry.main|resource|sku|9",
+        "azurerm_key_vault.main|resource/network_acls[@L16]|bypass|18",
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|11",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|13",
+        "azurerm_key_vault.main|resource|sku_name|10",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|12",
+        "azurerm_servicebus_namespace.main|resource|count|38",
+        "azurerm_servicebus_namespace.main|resource|sku|42"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_container_app.apps",
+        "azurerm_container_app_environment.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.servicebus",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_acr_pull",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_sb_receiver",
+        "azurerm_role_assignment.identity_sb_sender",
+        "azurerm_servicebus_namespace.main",
+        "azurerm_subnet.cae",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "message-entities-01",
+      "resources": [
+        "azurerm_servicebus_queue.notifications",
+        "azurerm_servicebus_queue.orders"
+      ],
+      "settings": [
+        "azurerm_servicebus_queue.notifications|resource|name|54",
+        "azurerm_servicebus_queue.orders|resource|name|48"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_container_app_environment.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.servicebus",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_acr_pull",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_sb_receiver",
+        "azurerm_role_assignment.identity_sb_sender",
+        "azurerm_servicebus_namespace.main",
+        "azurerm_servicebus_queue.notifications",
+        "azurerm_servicebus_queue.orders",
+        "azurerm_subnet.cae",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "container-runtime-01",
+      "resources": [
+        "azurerm_container_app.apps"
+      ],
+      "settings": [
+        "azurerm_container_app.apps|resource/ingress[@L102]|external_enabled|103",
+        "azurerm_container_app.apps|resource/ingress[@L102]|target_port|104",
+        "azurerm_container_app.apps|resource/template[@L82]/container[@L86]|cpu|89",
+        "azurerm_container_app.apps|resource/template[@L82]/container[@L86]|image|88",
+        "azurerm_container_app.apps|resource/template[@L82]/container[@L86]|memory|90",
+        "azurerm_container_app.apps|resource/template[@L82]|max_replicas|84",
+        "azurerm_container_app.apps|resource/template[@L82]|min_replicas|83",
+        "azurerm_container_app.apps|resource|revision_mode|74"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_container_app.apps",
+        "azurerm_container_app_environment.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.servicebus",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_acr_pull",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_sb_receiver",
+        "azurerm_role_assignment.identity_sb_sender",
+        "azurerm_servicebus_namespace.main",
+        "azurerm_servicebus_queue.notifications",
+        "azurerm_servicebus_queue.orders",
+        "azurerm_user_assigned_identity.main",
+        "random_string.suffix"
+      ],
+      "page": "network-01",
+      "resources": [
+        "azurerm_subnet.cae",
+        "azurerm_virtual_network.main"
+      ],
+      "settings": [
+        "azurerm_subnet.cae|resource/delegation[Microsoft.App.environments]/service_delegation[Microsoft.App/environments]|actions|23",
+        "azurerm_subnet.cae|resource/delegation[Microsoft.App.environments]/service_delegation[Microsoft.App/environments]|name|22",
+        "azurerm_subnet.cae|resource/delegation[Microsoft.App.environments]|name|20",
+        "azurerm_subnet.cae|resource|address_prefixes|17",
+        "azurerm_subnet.cae|resource|name|14",
+        "azurerm_subnet.cae|resource|resource_group_name|15",
+        "azurerm_subnet.cae|resource|virtual_network_name|16",
+        "azurerm_virtual_network.main|resource|address_space|9",
+        "azurerm_virtual_network.main|resource|location|8",
+        "azurerm_virtual_network.main|resource|name|6",
+        "azurerm_virtual_network.main|resource|resource_group_name|7"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.servicebus",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_acr_pull",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_sb_receiver",
+        "azurerm_role_assignment.identity_sb_sender",
+        "azurerm_servicebus_namespace.main",
+        "azurerm_servicebus_queue.notifications",
+        "azurerm_servicebus_queue.orders",
+        "azurerm_subnet.cae",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "application-01",
+      "resources": [
+        "azurerm_container_app.apps",
+        "azurerm_container_app_environment.main",
+        "azurerm_monitor_diagnostic_setting.main"
+      ],
+      "settings": [
+        "azurerm_container_app.apps|resource/identity[@L77]|identity_ids|79",
+        "azurerm_container_app.apps|resource/identity[@L77]|type|78",
+        "azurerm_container_app.apps|resource/ingress[@L102]/traffic_weight[@L105]|latest_revision|106",
+        "azurerm_container_app.apps|resource/ingress[@L102]/traffic_weight[@L105]|percentage|107",
+        "azurerm_container_app.apps|resource/ingress[@L102]|external_enabled|103",
+        "azurerm_container_app.apps|resource/ingress[@L102]|target_port|104",
+        "azurerm_container_app.apps|resource/template[@L82]/container[@L86]/dynamic[env]/content[@L94]|name|95",
+        "azurerm_container_app.apps|resource/template[@L82]/container[@L86]/dynamic[env]|for_each|93",
+        "azurerm_container_app.apps|resource/template[@L82]/container[@L86]|cpu|89",
+        "azurerm_container_app.apps|resource/template[@L82]/container[@L86]|image|88",
+        "azurerm_container_app.apps|resource/template[@L82]/container[@L86]|memory|90",
+        "azurerm_container_app.apps|resource/template[@L82]/container[@L86]|name|87",
+        "azurerm_container_app.apps|resource/template[@L82]|max_replicas|84",
+        "azurerm_container_app.apps|resource/template[@L82]|min_replicas|83",
+        "azurerm_container_app.apps|resource|container_app_environment_id|73",
+        "azurerm_container_app.apps|resource|for_each|70",
+        "azurerm_container_app.apps|resource|name|71",
+        "azurerm_container_app.apps|resource|resource_group_name|72",
+        "azurerm_container_app.apps|resource|revision_mode|74",
+        "azurerm_container_app_environment.main|resource|infrastructure_subnet_id|61",
+        "azurerm_container_app_environment.main|resource|location|59",
+        "azurerm_container_app_environment.main|resource|log_analytics_workspace_id|60",
+        "azurerm_container_app_environment.main|resource|name|57",
+        "azurerm_container_app_environment.main|resource|resource_group_name|58",
+        "azurerm_monitor_diagnostic_setting.main|resource/enabled_log[@L24]|category_group|25",
+        "azurerm_monitor_diagnostic_setting.main|resource/metric[@L28]|category|29",
+        "azurerm_monitor_diagnostic_setting.main|resource/metric[@L28]|enabled|30",
+        "azurerm_monitor_diagnostic_setting.main|resource|count|18",
+        "azurerm_monitor_diagnostic_setting.main|resource|log_analytics_workspace_id|22",
+        "azurerm_monitor_diagnostic_setting.main|resource|name|20",
+        "azurerm_monitor_diagnostic_setting.main|resource|target_resource_id|21"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_container_app.apps",
+        "azurerm_container_app_environment.main",
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.servicebus",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_sb_receiver",
+        "azurerm_role_assignment.identity_sb_sender",
+        "azurerm_servicebus_namespace.main",
+        "azurerm_servicebus_queue.notifications",
+        "azurerm_servicebus_queue.orders",
+        "azurerm_subnet.cae",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "application-02",
+      "resources": [
+        "azurerm_container_registry.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_role_assignment.identity_acr_pull"
+      ],
+      "settings": [
+        "azurerm_container_registry.main|resource|admin_enabled|10",
+        "azurerm_container_registry.main|resource|location|8",
+        "azurerm_container_registry.main|resource|name|6",
+        "azurerm_container_registry.main|resource|resource_group_name|7",
+        "azurerm_container_registry.main|resource|sku|9",
+        "azurerm_monitor_diagnostic_setting.acr|resource/enabled_log[@L19]|category|20",
+        "azurerm_monitor_diagnostic_setting.acr|resource/enabled_log[@L23]|category|24",
+        "azurerm_monitor_diagnostic_setting.acr|resource/metric[@L27]|category|28",
+        "azurerm_monitor_diagnostic_setting.acr|resource/metric[@L27]|enabled|29",
+        "azurerm_monitor_diagnostic_setting.acr|resource|log_analytics_workspace_id|17",
+        "azurerm_monitor_diagnostic_setting.acr|resource|name|15",
+        "azurerm_monitor_diagnostic_setting.acr|resource|target_resource_id|16",
+        "azurerm_role_assignment.identity_acr_pull|resource|principal_id|36",
+        "azurerm_role_assignment.identity_acr_pull|resource|role_definition_name|35",
+        "azurerm_role_assignment.identity_acr_pull|resource|scope|34"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_container_app.apps",
+        "azurerm_container_app_environment.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_acr_pull",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_subnet.cae",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "messaging-01",
+      "resources": [
+        "azurerm_monitor_diagnostic_setting.servicebus",
+        "azurerm_role_assignment.identity_sb_receiver",
+        "azurerm_role_assignment.identity_sb_sender",
+        "azurerm_servicebus_namespace.main",
+        "azurerm_servicebus_queue.notifications",
+        "azurerm_servicebus_queue.orders"
+      ],
+      "settings": [
+        "azurerm_monitor_diagnostic_setting.servicebus|resource/enabled_log[@L64]|category|65",
+        "azurerm_monitor_diagnostic_setting.servicebus|resource/metric[@L68]|category|69",
+        "azurerm_monitor_diagnostic_setting.servicebus|resource/metric[@L68]|enabled|70",
+        "azurerm_monitor_diagnostic_setting.servicebus|resource|count|59",
+        "azurerm_monitor_diagnostic_setting.servicebus|resource|log_analytics_workspace_id|62",
+        "azurerm_monitor_diagnostic_setting.servicebus|resource|name|60",
+        "azurerm_monitor_diagnostic_setting.servicebus|resource|target_resource_id|61",
+        "azurerm_role_assignment.identity_sb_receiver|resource|count|53",
+        "azurerm_role_assignment.identity_sb_receiver|resource|principal_id|56",
+        "azurerm_role_assignment.identity_sb_receiver|resource|role_definition_name|55",
+        "azurerm_role_assignment.identity_sb_receiver|resource|scope|54",
+        "azurerm_role_assignment.identity_sb_sender|resource|count|46",
+        "azurerm_role_assignment.identity_sb_sender|resource|principal_id|49",
+        "azurerm_role_assignment.identity_sb_sender|resource|role_definition_name|48",
+        "azurerm_role_assignment.identity_sb_sender|resource|scope|47",
+        "azurerm_servicebus_namespace.main|resource|count|38",
+        "azurerm_servicebus_namespace.main|resource|location|41",
+        "azurerm_servicebus_namespace.main|resource|name|39",
+        "azurerm_servicebus_namespace.main|resource|resource_group_name|40",
+        "azurerm_servicebus_namespace.main|resource|sku|42",
+        "azurerm_servicebus_queue.notifications|resource|count|53",
+        "azurerm_servicebus_queue.notifications|resource|namespace_id|55",
+        "azurerm_servicebus_queue.notifications|resource|name|54",
+        "azurerm_servicebus_queue.orders|resource|count|47",
+        "azurerm_servicebus_queue.orders|resource|namespace_id|49",
+        "azurerm_servicebus_queue.orders|resource|name|48"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_container_app.apps",
+        "azurerm_container_app_environment.main",
+        "azurerm_container_registry.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.servicebus",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_acr_pull",
+        "azurerm_role_assignment.identity_sb_receiver",
+        "azurerm_role_assignment.identity_sb_sender",
+        "azurerm_servicebus_namespace.main",
+        "azurerm_servicebus_queue.notifications",
+        "azurerm_servicebus_queue.orders",
+        "azurerm_subnet.cae",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "identity-01",
+      "resources": [
+        "azurerm_key_vault.main",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_user_assigned_identity.main"
+      ],
+      "settings": [
+        "azurerm_key_vault.main|resource/network_acls[@L16]|bypass|18",
+        "azurerm_key_vault.main|resource/network_acls[@L16]|default_action|17",
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|11",
+        "azurerm_key_vault.main|resource|location|8",
+        "azurerm_key_vault.main|resource|name|6",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|13",
+        "azurerm_key_vault.main|resource|resource_group_name|7",
+        "azurerm_key_vault.main|resource|sku_name|10",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|12",
+        "azurerm_role_assignment.identity_kv_secrets|resource|principal_id|42",
+        "azurerm_role_assignment.identity_kv_secrets|resource|role_definition_name|41",
+        "azurerm_role_assignment.identity_kv_secrets|resource|scope|40",
+        "azurerm_user_assigned_identity.main|resource|location|29",
+        "azurerm_user_assigned_identity.main|resource|name|27",
+        "azurerm_user_assigned_identity.main|resource|resource_group_name|28"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_container_app.apps",
+        "azurerm_container_app_environment.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.servicebus",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_acr_pull",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_sb_receiver",
+        "azurerm_role_assignment.identity_sb_sender",
+        "azurerm_servicebus_namespace.main",
+        "azurerm_servicebus_queue.notifications",
+        "azurerm_servicebus_queue.orders",
+        "azurerm_subnet.cae",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "operations-01",
+      "resources": [
+        "azurerm_application_insights.main"
+      ],
+      "settings": [
+        "azurerm_application_insights.main|resource|application_type|48",
+        "azurerm_application_insights.main|resource|location|46",
+        "azurerm_application_insights.main|resource|name|44",
+        "azurerm_application_insights.main|resource|resource_group_name|45",
+        "azurerm_application_insights.main|resource|workspace_id|47"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_container_app.apps",
+        "azurerm_container_app_environment.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.servicebus",
+        "azurerm_role_assignment.identity_acr_pull",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_sb_receiver",
+        "azurerm_role_assignment.identity_sb_sender",
+        "azurerm_servicebus_namespace.main",
+        "azurerm_servicebus_queue.notifications",
+        "azurerm_servicebus_queue.orders",
+        "azurerm_subnet.cae",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.main"
+      ],
+      "page": "supporting-01",
+      "resources": [
+        "azurerm_resource_group.main",
+        "random_string.suffix"
+      ],
+      "settings": [
+        "azurerm_resource_group.main|resource|location|3",
+        "azurerm_resource_group.main|resource|name|2",
+        "random_string.suffix|resource|length|4",
+        "random_string.suffix|resource|upper|6"
+      ]
+    }
+  ],
+  "settingsProjected": 107
+}

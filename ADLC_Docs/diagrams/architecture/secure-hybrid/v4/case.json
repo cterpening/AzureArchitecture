@@ -1,0 +1,15 @@
+{
+  "id": "secure-hybrid",
+  "notes": [
+    "The firewall has no firewall_policy_id. The policy remains visibly separate; depends_on in a rule group is not an attachment.",
+    "Only the first on-premises address-space element appears in the internal route expression. VPN inputs remain required and unresolved.",
+    "The source uses one VNet, unlike the reference's hub/spoke design. Repeated count attributes and undeclared var.log_retention_days keep this a diagnostic draft."
+  ],
+  "reference": {
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/secure-vnet-dmz",
+    "reviewedOn": "2026-10-24"
+  },
+  "source": "networking/secure-hybrid-network",
+  "summary": "A single VNet connects a declared VPN gateway to a local network gateway, with separate DMZ/internal routing and security controls.",
+  "title": "Secure hybrid network architecture"
+}

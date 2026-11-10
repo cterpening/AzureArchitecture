@@ -1,0 +1,2016 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_application_insights.main",
+      "resourceType": "azurerm_application_insights",
+      "source": {
+        "endLine": 25,
+        "line": 15,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_application_insights_standard_web_test.main",
+      "resourceType": "azurerm_application_insights_standard_web_test",
+      "source": {
+        "endLine": 42,
+        "line": 28,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 24,
+        "line": 5,
+        "path": "devops/cicd-pipeline-azure-devops/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.app_insights_key",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 50,
+        "line": 40,
+        "path": "devops/cicd-pipeline-azure-devops/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.sql_connection_string",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 37,
+        "line": 27,
+        "path": "devops/cicd-pipeline-azure-devops/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.storage_connection_string",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 63,
+        "line": 53,
+        "path": "devops/cicd-pipeline-azure-devops/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_linux_web_app.main",
+      "resourceType": "azurerm_linux_web_app",
+      "source": {
+        "endLine": 72,
+        "line": 13,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_linux_web_app_slot.staging",
+      "resourceType": "azurerm_linux_web_app_slot",
+      "source": {
+        "endLine": 114,
+        "line": 75,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 12,
+        "line": 2,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_autoscale_setting.main",
+      "resourceType": "azurerm_monitor_autoscale_setting",
+      "source": {
+        "endLine": 183,
+        "line": 117,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.app_service",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 195,
+        "line": 160,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.key_vault",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 85,
+        "line": 66,
+        "path": "devops/cicd-pipeline-azure-devops/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.sql_database",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 145,
+        "line": 88,
+        "path": "devops/cicd-pipeline-azure-devops/sql-database.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.storage",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 68,
+        "line": 57,
+        "path": "devops/cicd-pipeline-azure-devops/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.high_cpu",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 65,
+        "line": 45,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.high_memory",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 88,
+        "line": 68,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.http_5xx",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 111,
+        "line": 91,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.response_time",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 134,
+        "line": 114,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.sql_dtu",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 157,
+        "line": 137,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_mssql_database.main",
+      "resourceType": "azurerm_mssql_database",
+      "source": {
+        "endLine": 40,
+        "line": 20,
+        "path": "devops/cicd-pipeline-azure-devops/sql-database.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_mssql_firewall_rule.allow_azure_services",
+      "resourceType": "azurerm_mssql_firewall_rule",
+      "source": {
+        "endLine": 48,
+        "line": 43,
+        "path": "devops/cicd-pipeline-azure-devops/sql-database.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_mssql_firewall_rule.allowed_ips",
+      "resourceType": "azurerm_mssql_firewall_rule",
+      "source": {
+        "endLine": 58,
+        "line": 51,
+        "path": "devops/cicd-pipeline-azure-devops/sql-database.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_mssql_server.main",
+      "resourceType": "azurerm_mssql_server",
+      "source": {
+        "endLine": 17,
+        "line": 2,
+        "path": "devops/cicd-pipeline-azure-devops/sql-database.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_mssql_server_security_alert_policy.main",
+      "resourceType": "azurerm_mssql_server_security_alert_policy",
+      "source": {
+        "endLine": 71,
+        "line": 61,
+        "path": "devops/cicd-pipeline-azure-devops/sql-database.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_mssql_server_vulnerability_assessment.main",
+      "resourceType": "azurerm_mssql_server_vulnerability_assessment",
+      "source": {
+        "endLine": 85,
+        "line": 74,
+        "path": "devops/cicd-pipeline-azure-devops/sql-database.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 6,
+        "line": 2,
+        "path": "devops/cicd-pipeline-azure-devops/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.app_service_kv_secrets_user",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 8,
+        "line": 2,
+        "path": "devops/cicd-pipeline-azure-devops/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.app_service_sql_db_contributor",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 40,
+        "line": 36,
+        "path": "devops/cicd-pipeline-azure-devops/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.app_service_storage_blob_contributor",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 33,
+        "line": 29,
+        "path": "devops/cicd-pipeline-azure-devops/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.current_user_kv_admin",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 26,
+        "line": 20,
+        "path": "devops/cicd-pipeline-azure-devops/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.slot_kv_secrets_user",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 17,
+        "line": 11,
+        "path": "devops/cicd-pipeline-azure-devops/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_service_plan.main",
+      "resourceType": "azurerm_service_plan",
+      "source": {
+        "endLine": 10,
+        "line": 2,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_account.main",
+      "resourceType": "azurerm_storage_account",
+      "source": {
+        "endLine": 24,
+        "line": 2,
+        "path": "devops/cicd-pipeline-azure-devops/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.artifacts",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 31,
+        "line": 27,
+        "path": "devops/cicd-pipeline-azure-devops/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.backups",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 45,
+        "line": 41,
+        "path": "devops/cicd-pipeline-azure-devops/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.logs",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 38,
+        "line": 34,
+        "path": "devops/cicd-pipeline-azure-devops/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.vulnerability_assessment",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 54,
+        "line": 48,
+        "path": "devops/cicd-pipeline-azure-devops/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.unique",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 13,
+        "line": 9,
+        "path": "devops/cicd-pipeline-azure-devops/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "fieldsUnprojected": [
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 24,
+        "line": 24,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_application_insights_standard_web_test.main",
+      "source": {
+        "endLine": 41,
+        "line": 41,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 23,
+        "line": 23,
+        "path": "devops/cicd-pipeline-azure-devops/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "devops/cicd-pipeline-azure-devops/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "value",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_secret.app_insights_key",
+      "source": {
+        "endLine": 44,
+        "line": 44,
+        "path": "devops/cicd-pipeline-azure-devops/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "value",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_secret.sql_connection_string",
+      "source": {
+        "endLine": 31,
+        "line": 31,
+        "path": "devops/cicd-pipeline-azure-devops/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "value",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_secret.storage_connection_string",
+      "source": {
+        "endLine": 57,
+        "line": 57,
+        "path": "devops/cicd-pipeline-azure-devops/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "app_settings",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_linux_web_app.main",
+      "source": {
+        "endLine": 45,
+        "line": 34,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_linux_web_app.main",
+      "source": {
+        "endLine": 67,
+        "line": 67,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "app_settings",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_linux_web_app_slot.staging",
+      "source": {
+        "endLine": 107,
+        "line": 96,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_linux_web_app_slot.staging",
+      "source": {
+        "endLine": 113,
+        "line": 113,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_autoscale_setting.main",
+      "source": {
+        "endLine": 182,
+        "line": 182,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/profile[default]/capacity[@L128]",
+      "field": "default",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_autoscale_setting.main",
+      "source": {
+        "endLine": 129,
+        "line": 129,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/profile[default]/capacity[@L128]",
+      "field": "maximum",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_autoscale_setting.main",
+      "source": {
+        "endLine": 131,
+        "line": 131,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/profile[default]/capacity[@L128]",
+      "field": "minimum",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_autoscale_setting.main",
+      "source": {
+        "endLine": 130,
+        "line": 130,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/profile[default]/rule[@L134]/metric_trigger[@L135]",
+      "field": "metric_resource_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_autoscale_setting.main",
+      "source": {
+        "endLine": 137,
+        "line": 137,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/profile[default]/rule[@L134]/metric_trigger[@L135]",
+      "field": "statistic",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_autoscale_setting.main",
+      "source": {
+        "endLine": 139,
+        "line": 139,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/profile[default]/rule[@L134]/metric_trigger[@L135]",
+      "field": "time_aggregation",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_autoscale_setting.main",
+      "source": {
+        "endLine": 141,
+        "line": 141,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/profile[default]/rule[@L134]/metric_trigger[@L135]",
+      "field": "time_window",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_autoscale_setting.main",
+      "source": {
+        "endLine": 140,
+        "line": 140,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/profile[default]/rule[@L134]/scale_action[@L146]",
+      "field": "cooldown",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_autoscale_setting.main",
+      "source": {
+        "endLine": 150,
+        "line": 150,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/profile[default]/rule[@L134]/scale_action[@L146]",
+      "field": "value",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_autoscale_setting.main",
+      "source": {
+        "endLine": 149,
+        "line": 149,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/profile[default]/rule[@L154]/metric_trigger[@L155]",
+      "field": "metric_resource_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_autoscale_setting.main",
+      "source": {
+        "endLine": 157,
+        "line": 157,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/profile[default]/rule[@L154]/metric_trigger[@L155]",
+      "field": "statistic",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_autoscale_setting.main",
+      "source": {
+        "endLine": 159,
+        "line": 159,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/profile[default]/rule[@L154]/metric_trigger[@L155]",
+      "field": "time_aggregation",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_autoscale_setting.main",
+      "source": {
+        "endLine": 161,
+        "line": 161,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/profile[default]/rule[@L154]/metric_trigger[@L155]",
+      "field": "time_window",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_autoscale_setting.main",
+      "source": {
+        "endLine": 160,
+        "line": 160,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/profile[default]/rule[@L154]/scale_action[@L166]",
+      "field": "cooldown",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_autoscale_setting.main",
+      "source": {
+        "endLine": 170,
+        "line": 170,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/profile[default]/rule[@L154]/scale_action[@L166]",
+      "field": "value",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_autoscale_setting.main",
+      "source": {
+        "endLine": 169,
+        "line": 169,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/notification[@L175]/email[@L176]",
+      "field": "send_to_subscription_administrator",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_autoscale_setting.main",
+      "source": {
+        "endLine": 177,
+        "line": 177,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/notification[@L175]/email[@L176]",
+      "field": "send_to_subscription_co_administrator",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_autoscale_setting.main",
+      "source": {
+        "endLine": 178,
+        "line": 178,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "description",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.high_cpu",
+      "source": {
+        "endLine": 51,
+        "line": 51,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.high_cpu",
+      "source": {
+        "endLine": 64,
+        "line": 64,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "description",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.high_memory",
+      "source": {
+        "endLine": 74,
+        "line": 74,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.high_memory",
+      "source": {
+        "endLine": 87,
+        "line": 87,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "description",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.http_5xx",
+      "source": {
+        "endLine": 97,
+        "line": 97,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.http_5xx",
+      "source": {
+        "endLine": 110,
+        "line": 110,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "description",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.response_time",
+      "source": {
+        "endLine": 120,
+        "line": 120,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.response_time",
+      "source": {
+        "endLine": 133,
+        "line": 133,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "description",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.sql_dtu",
+      "source": {
+        "endLine": 143,
+        "line": 143,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.sql_dtu",
+      "source": {
+        "endLine": 156,
+        "line": 156,
+        "path": "devops/cicd-pipeline-azure-devops/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_mssql_database.main",
+      "source": {
+        "endLine": 39,
+        "line": 39,
+        "path": "devops/cicd-pipeline-azure-devops/sql-database.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "administrator_login",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_mssql_server.main",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "devops/cicd-pipeline-azure-devops/sql-database.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "administrator_login_password",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_mssql_server.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "devops/cicd-pipeline-azure-devops/sql-database.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_mssql_server.main",
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "devops/cicd-pipeline-azure-devops/sql-database.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/azuread_administrator[@L11]",
+      "field": "login_username",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_mssql_server.main",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "devops/cicd-pipeline-azure-devops/sql-database.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/azuread_administrator[@L11]",
+      "field": "object_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_mssql_server.main",
+      "source": {
+        "endLine": 13,
+        "line": 13,
+        "path": "devops/cicd-pipeline-azure-devops/sql-database.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "storage_account_access_key",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_mssql_server_vulnerability_assessment.main",
+      "source": {
+        "endLine": 79,
+        "line": 79,
+        "path": "devops/cicd-pipeline-azure-devops/sql-database.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "devops/cicd-pipeline-azure-devops/resource-group.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_service_plan.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "devops/cicd-pipeline-azure-devops/app-service.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 23,
+        "line": 23,
+        "path": "devops/cicd-pipeline-azure-devops/storage.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_string.unique",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "devops/cicd-pipeline-azure-devops/resource-group.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_application_insights_standard_web_test.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_autoscale_setting.main",
+        "azurerm_monitor_diagnostic_setting.app_service",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.high_cpu",
+        "azurerm_monitor_metric_alert.high_memory",
+        "azurerm_monitor_metric_alert.http_5xx",
+        "azurerm_monitor_metric_alert.response_time",
+        "azurerm_monitor_metric_alert.sql_dtu",
+        "azurerm_mssql_firewall_rule.allow_azure_services",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_server_security_alert_policy.main",
+        "azurerm_mssql_server_vulnerability_assessment.main",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.app_service_kv_secrets_user",
+        "azurerm_role_assignment.app_service_sql_db_contributor",
+        "azurerm_role_assignment.app_service_storage_blob_contributor",
+        "azurerm_role_assignment.current_user_kv_admin",
+        "azurerm_role_assignment.slot_kv_secrets_user",
+        "azurerm_storage_container.vulnerability_assessment",
+        "random_string.unique"
+      ],
+      "page": "map-overview",
+      "resources": [
+        "azurerm_linux_web_app.main",
+        "azurerm_linux_web_app_slot.staging",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_server.main",
+        "azurerm_service_plan.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.artifacts",
+        "azurerm_storage_container.backups",
+        "azurerm_storage_container.logs"
+      ],
+      "settings": [
+        "azurerm_linux_web_app.main|resource/identity[@L47]|type|48",
+        "azurerm_linux_web_app.main|resource/logs[@L51]/http_logs[@L55]/file_system[@L56]|retention_in_days|57",
+        "azurerm_linux_web_app.main|resource/logs[@L51]|detailed_error_messages|52",
+        "azurerm_linux_web_app.main|resource/logs[@L51]|failed_request_tracing|53",
+        "azurerm_linux_web_app.main|resource|https_only|18",
+        "azurerm_linux_web_app_slot.staging|resource/identity[@L109]|type|110",
+        "azurerm_linux_web_app_slot.staging|resource|count|76",
+        "azurerm_linux_web_app_slot.staging|resource|https_only|80",
+        "azurerm_mssql_server.main|resource|minimum_tls_version|9",
+        "azurerm_mssql_server.main|resource|version|6",
+        "azurerm_service_plan.main|resource|os_type|6",
+        "azurerm_service_plan.main|resource|sku_name|7",
+        "azurerm_storage_account.main|resource|account_kind|8",
+        "azurerm_storage_account.main|resource|account_replication_type|7",
+        "azurerm_storage_account.main|resource|account_tier|6"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_autoscale_setting.main",
+        "azurerm_monitor_diagnostic_setting.app_service",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.high_cpu",
+        "azurerm_monitor_metric_alert.high_memory",
+        "azurerm_monitor_metric_alert.http_5xx",
+        "azurerm_monitor_metric_alert.response_time",
+        "azurerm_monitor_metric_alert.sql_dtu",
+        "azurerm_mssql_firewall_rule.allow_azure_services",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_server.main",
+        "azurerm_mssql_server_security_alert_policy.main",
+        "azurerm_mssql_server_vulnerability_assessment.main",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.app_service_kv_secrets_user",
+        "azurerm_role_assignment.app_service_sql_db_contributor",
+        "azurerm_role_assignment.app_service_storage_blob_contributor",
+        "azurerm_role_assignment.current_user_kv_admin",
+        "azurerm_role_assignment.slot_kv_secrets_user",
+        "azurerm_service_plan.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.artifacts",
+        "azurerm_storage_container.backups",
+        "azurerm_storage_container.logs",
+        "azurerm_storage_container.vulnerability_assessment",
+        "random_string.unique"
+      ],
+      "page": "map-engineering",
+      "resources": [
+        "azurerm_application_insights.main",
+        "azurerm_application_insights_standard_web_test.main",
+        "azurerm_key_vault.main",
+        "azurerm_linux_web_app.main",
+        "azurerm_linux_web_app_slot.staging",
+        "azurerm_mssql_database.main"
+      ],
+      "settings": [
+        "azurerm_application_insights.main|resource|application_type|22",
+        "azurerm_application_insights.main|resource|count|16",
+        "azurerm_key_vault.main|resource|count|6",
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|16",
+        "azurerm_key_vault.main|resource|sku_name|12",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|13",
+        "azurerm_linux_web_app.main|resource/identity[@L47]|type|48",
+        "azurerm_linux_web_app.main|resource/logs[@L51]/http_logs[@L55]/file_system[@L56]|retention_in_days|57",
+        "azurerm_linux_web_app.main|resource/logs[@L51]|detailed_error_messages|52",
+        "azurerm_linux_web_app.main|resource/logs[@L51]|failed_request_tracing|53",
+        "azurerm_linux_web_app.main|resource|https_only|18",
+        "azurerm_linux_web_app_slot.staging|resource/identity[@L109]|type|110",
+        "azurerm_linux_web_app_slot.staging|resource|count|76",
+        "azurerm_linux_web_app_slot.staging|resource|https_only|80",
+        "azurerm_mssql_database.main|resource/long_term_retention_policy[@L32]|week_of_year|36",
+        "azurerm_mssql_database.main|resource|collation|23",
+        "azurerm_mssql_database.main|resource|license_type|24",
+        "azurerm_mssql_database.main|resource|zone_redundant|26"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_application_insights_standard_web_test.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_linux_web_app.main",
+        "azurerm_linux_web_app_slot.staging",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_autoscale_setting.main",
+        "azurerm_monitor_diagnostic_setting.app_service",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.high_cpu",
+        "azurerm_monitor_metric_alert.high_memory",
+        "azurerm_monitor_metric_alert.http_5xx",
+        "azurerm_monitor_metric_alert.response_time",
+        "azurerm_monitor_metric_alert.sql_dtu",
+        "azurerm_mssql_firewall_rule.allow_azure_services",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_server.main",
+        "azurerm_mssql_server_security_alert_policy.main",
+        "azurerm_mssql_server_vulnerability_assessment.main",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.app_service_kv_secrets_user",
+        "azurerm_role_assignment.app_service_sql_db_contributor",
+        "azurerm_role_assignment.app_service_storage_blob_contributor",
+        "azurerm_role_assignment.current_user_kv_admin",
+        "azurerm_role_assignment.slot_kv_secrets_user",
+        "azurerm_service_plan.main",
+        "azurerm_storage_account.main",
+        "random_string.unique"
+      ],
+      "page": "data-entities-01",
+      "resources": [
+        "azurerm_mssql_database.main",
+        "azurerm_storage_container.artifacts",
+        "azurerm_storage_container.backups",
+        "azurerm_storage_container.logs",
+        "azurerm_storage_container.vulnerability_assessment"
+      ],
+      "settings": [
+        "azurerm_mssql_database.main|resource|name|21",
+        "azurerm_storage_container.artifacts|resource|container_access_type|30",
+        "azurerm_storage_container.artifacts|resource|name|28",
+        "azurerm_storage_container.backups|resource|container_access_type|44",
+        "azurerm_storage_container.backups|resource|name|42",
+        "azurerm_storage_container.logs|resource|container_access_type|37",
+        "azurerm_storage_container.logs|resource|name|35",
+        "azurerm_storage_container.vulnerability_assessment|resource|container_access_type|53",
+        "azurerm_storage_container.vulnerability_assessment|resource|name|51"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_application_insights_standard_web_test.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_autoscale_setting.main",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.high_cpu",
+        "azurerm_monitor_metric_alert.high_memory",
+        "azurerm_monitor_metric_alert.http_5xx",
+        "azurerm_monitor_metric_alert.response_time",
+        "azurerm_monitor_metric_alert.sql_dtu",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_firewall_rule.allow_azure_services",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_server.main",
+        "azurerm_mssql_server_security_alert_policy.main",
+        "azurerm_mssql_server_vulnerability_assessment.main",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.app_service_kv_secrets_user",
+        "azurerm_role_assignment.app_service_sql_db_contributor",
+        "azurerm_role_assignment.app_service_storage_blob_contributor",
+        "azurerm_role_assignment.current_user_kv_admin",
+        "azurerm_role_assignment.slot_kv_secrets_user",
+        "azurerm_service_plan.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.artifacts",
+        "azurerm_storage_container.backups",
+        "azurerm_storage_container.logs",
+        "azurerm_storage_container.vulnerability_assessment",
+        "random_string.unique"
+      ],
+      "page": "application-01",
+      "resources": [
+        "azurerm_linux_web_app.main",
+        "azurerm_linux_web_app_slot.staging",
+        "azurerm_monitor_diagnostic_setting.app_service"
+      ],
+      "settings": [
+        "azurerm_linux_web_app.main|resource/identity[@L47]|type|48",
+        "azurerm_linux_web_app.main|resource/logs[@L51]/application_logs[@L62]|file_system_level|63",
+        "azurerm_linux_web_app.main|resource/logs[@L51]/http_logs[@L55]/file_system[@L56]|retention_in_days|57",
+        "azurerm_linux_web_app.main|resource/logs[@L51]/http_logs[@L55]/file_system[@L56]|retention_in_mb|58",
+        "azurerm_linux_web_app.main|resource/logs[@L51]|detailed_error_messages|52",
+        "azurerm_linux_web_app.main|resource/logs[@L51]|failed_request_tracing|53",
+        "azurerm_linux_web_app.main|resource/site_config[@L20]/application_stack[@L23]|dotnet_version|24",
+        "azurerm_linux_web_app.main|resource/site_config[@L20]|always_on|21",
+        "azurerm_linux_web_app.main|resource/site_config[@L20]|ftps_state|29",
+        "azurerm_linux_web_app.main|resource/site_config[@L20]|health_check_path|27",
+        "azurerm_linux_web_app.main|resource/site_config[@L20]|minimum_tls_version|31",
+        "azurerm_linux_web_app.main|resource|depends_on|69",
+        "azurerm_linux_web_app.main|resource|https_only|18",
+        "azurerm_linux_web_app.main|resource|location|15",
+        "azurerm_linux_web_app.main|resource|name|14",
+        "azurerm_linux_web_app.main|resource|resource_group_name|16",
+        "azurerm_linux_web_app.main|resource|service_plan_id|17",
+        "azurerm_linux_web_app_slot.staging|resource|app_service_id|79",
+        "azurerm_linux_web_app_slot.staging|resource|count|76",
+        "azurerm_linux_web_app_slot.staging|resource|https_only|80",
+        "azurerm_monitor_diagnostic_setting.app_service|resource/enabled_log[@L167]|category|168",
+        "azurerm_monitor_diagnostic_setting.app_service|resource/enabled_log[@L171]|category|172",
+        "azurerm_monitor_diagnostic_setting.app_service|resource/enabled_log[@L175]|category|176",
+        "azurerm_monitor_diagnostic_setting.app_service|resource/enabled_log[@L179]|category|180",
+        "azurerm_monitor_diagnostic_setting.app_service|resource/enabled_log[@L183]|category|184",
+        "azurerm_monitor_diagnostic_setting.app_service|resource/enabled_log[@L187]|category|188",
+        "azurerm_monitor_diagnostic_setting.app_service|resource/metric[@L191]|category|192",
+        "azurerm_monitor_diagnostic_setting.app_service|resource/metric[@L191]|enabled|193",
+        "azurerm_monitor_diagnostic_setting.app_service|resource|count|161",
+        "azurerm_monitor_diagnostic_setting.app_service|resource|log_analytics_workspace_id|165",
+        "azurerm_monitor_diagnostic_setting.app_service|resource|name|163",
+        "azurerm_monitor_diagnostic_setting.app_service|resource|target_resource_id|164"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_application_insights_standard_web_test.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_linux_web_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.app_service",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.high_cpu",
+        "azurerm_monitor_metric_alert.high_memory",
+        "azurerm_monitor_metric_alert.http_5xx",
+        "azurerm_monitor_metric_alert.response_time",
+        "azurerm_monitor_metric_alert.sql_dtu",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_firewall_rule.allow_azure_services",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_server.main",
+        "azurerm_mssql_server_security_alert_policy.main",
+        "azurerm_mssql_server_vulnerability_assessment.main",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.app_service_kv_secrets_user",
+        "azurerm_role_assignment.app_service_sql_db_contributor",
+        "azurerm_role_assignment.app_service_storage_blob_contributor",
+        "azurerm_role_assignment.current_user_kv_admin",
+        "azurerm_role_assignment.slot_kv_secrets_user",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.artifacts",
+        "azurerm_storage_container.backups",
+        "azurerm_storage_container.logs",
+        "azurerm_storage_container.vulnerability_assessment",
+        "random_string.unique"
+      ],
+      "page": "application-02",
+      "resources": [
+        "azurerm_linux_web_app_slot.staging",
+        "azurerm_monitor_autoscale_setting.main",
+        "azurerm_service_plan.main"
+      ],
+      "settings": [
+        "azurerm_linux_web_app_slot.staging|resource/identity[@L109]|type|110",
+        "azurerm_linux_web_app_slot.staging|resource/site_config[@L82]/application_stack[@L85]|dotnet_version|86",
+        "azurerm_linux_web_app_slot.staging|resource/site_config[@L82]|always_on|83",
+        "azurerm_linux_web_app_slot.staging|resource/site_config[@L82]|ftps_state|91",
+        "azurerm_linux_web_app_slot.staging|resource/site_config[@L82]|health_check_path|89",
+        "azurerm_linux_web_app_slot.staging|resource/site_config[@L82]|minimum_tls_version|93",
+        "azurerm_linux_web_app_slot.staging|resource|name|78",
+        "azurerm_monitor_autoscale_setting.main|resource/profile[default]/rule[@L134]/metric_trigger[@L135]|metric_name|136",
+        "azurerm_monitor_autoscale_setting.main|resource/profile[default]/rule[@L134]/metric_trigger[@L135]|operator|142",
+        "azurerm_monitor_autoscale_setting.main|resource/profile[default]/rule[@L134]/metric_trigger[@L135]|threshold|143",
+        "azurerm_monitor_autoscale_setting.main|resource/profile[default]/rule[@L134]/metric_trigger[@L135]|time_grain|138",
+        "azurerm_monitor_autoscale_setting.main|resource/profile[default]/rule[@L134]/scale_action[@L146]|direction|147",
+        "azurerm_monitor_autoscale_setting.main|resource/profile[default]/rule[@L134]/scale_action[@L146]|type|148",
+        "azurerm_monitor_autoscale_setting.main|resource/profile[default]/rule[@L154]/metric_trigger[@L155]|metric_name|156",
+        "azurerm_monitor_autoscale_setting.main|resource/profile[default]/rule[@L154]/metric_trigger[@L155]|operator|162",
+        "azurerm_monitor_autoscale_setting.main|resource/profile[default]/rule[@L154]/metric_trigger[@L155]|threshold|163",
+        "azurerm_monitor_autoscale_setting.main|resource/profile[default]/rule[@L154]/metric_trigger[@L155]|time_grain|158",
+        "azurerm_monitor_autoscale_setting.main|resource/profile[default]/rule[@L154]/scale_action[@L166]|direction|167",
+        "azurerm_monitor_autoscale_setting.main|resource/profile[default]/rule[@L154]/scale_action[@L166]|type|168",
+        "azurerm_monitor_autoscale_setting.main|resource/profile[default]|name|126",
+        "azurerm_monitor_autoscale_setting.main|resource|count|118",
+        "azurerm_monitor_autoscale_setting.main|resource|location|121",
+        "azurerm_monitor_autoscale_setting.main|resource|name|120",
+        "azurerm_monitor_autoscale_setting.main|resource|resource_group_name|122",
+        "azurerm_monitor_autoscale_setting.main|resource|target_resource_id|123",
+        "azurerm_service_plan.main|resource|location|4",
+        "azurerm_service_plan.main|resource|name|3",
+        "azurerm_service_plan.main|resource|os_type|6",
+        "azurerm_service_plan.main|resource|resource_group_name|5",
+        "azurerm_service_plan.main|resource|sku_name|7"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_application_insights_standard_web_test.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_linux_web_app.main",
+        "azurerm_linux_web_app_slot.staging",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_autoscale_setting.main",
+        "azurerm_monitor_diagnostic_setting.app_service",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.high_cpu",
+        "azurerm_monitor_metric_alert.high_memory",
+        "azurerm_monitor_metric_alert.http_5xx",
+        "azurerm_monitor_metric_alert.response_time",
+        "azurerm_monitor_metric_alert.sql_dtu",
+        "azurerm_mssql_firewall_rule.allow_azure_services",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_server.main",
+        "azurerm_mssql_server_security_alert_policy.main",
+        "azurerm_mssql_server_vulnerability_assessment.main",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.app_service_kv_secrets_user",
+        "azurerm_role_assignment.app_service_storage_blob_contributor",
+        "azurerm_role_assignment.current_user_kv_admin",
+        "azurerm_role_assignment.slot_kv_secrets_user",
+        "azurerm_service_plan.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.artifacts",
+        "azurerm_storage_container.backups",
+        "azurerm_storage_container.logs",
+        "azurerm_storage_container.vulnerability_assessment",
+        "random_string.unique"
+      ],
+      "page": "data-01",
+      "resources": [
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_mssql_database.main",
+        "azurerm_role_assignment.app_service_sql_db_contributor"
+      ],
+      "settings": [
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/enabled_log[@L103]|category|104",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/enabled_log[@L107]|category|108",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/enabled_log[@L111]|category|112",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/enabled_log[@L115]|category|116",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/enabled_log[@L119]|category|120",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/enabled_log[@L123]|category|124",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/enabled_log[@L127]|category|128",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/enabled_log[@L95]|category|96",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/enabled_log[@L99]|category|100",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/metric[@L131]|category|132",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/metric[@L131]|enabled|133",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/metric[@L136]|category|137",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/metric[@L136]|enabled|138",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/metric[@L141]|category|142",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/metric[@L141]|enabled|143",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource|count|89",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource|log_analytics_workspace_id|93",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource|name|91",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource|target_resource_id|92",
+        "azurerm_mssql_database.main|resource/long_term_retention_policy[@L32]|monthly_retention|34",
+        "azurerm_mssql_database.main|resource/long_term_retention_policy[@L32]|week_of_year|36",
+        "azurerm_mssql_database.main|resource/long_term_retention_policy[@L32]|weekly_retention|33",
+        "azurerm_mssql_database.main|resource/long_term_retention_policy[@L32]|yearly_retention|35",
+        "azurerm_mssql_database.main|resource/short_term_retention_policy[@L28]|retention_days|29",
+        "azurerm_mssql_database.main|resource|collation|23",
+        "azurerm_mssql_database.main|resource|license_type|24",
+        "azurerm_mssql_database.main|resource|name|21",
+        "azurerm_mssql_database.main|resource|server_id|22",
+        "azurerm_mssql_database.main|resource|sku_name|25",
+        "azurerm_mssql_database.main|resource|zone_redundant|26",
+        "azurerm_role_assignment.app_service_sql_db_contributor|resource|principal_id|39",
+        "azurerm_role_assignment.app_service_sql_db_contributor|resource|role_definition_name|38"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_application_insights_standard_web_test.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_linux_web_app.main",
+        "azurerm_linux_web_app_slot.staging",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_autoscale_setting.main",
+        "azurerm_monitor_diagnostic_setting.app_service",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_metric_alert.high_cpu",
+        "azurerm_monitor_metric_alert.high_memory",
+        "azurerm_monitor_metric_alert.http_5xx",
+        "azurerm_monitor_metric_alert.response_time",
+        "azurerm_monitor_metric_alert.sql_dtu",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_server_security_alert_policy.main",
+        "azurerm_mssql_server_vulnerability_assessment.main",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.app_service_kv_secrets_user",
+        "azurerm_role_assignment.app_service_storage_blob_contributor",
+        "azurerm_role_assignment.current_user_kv_admin",
+        "azurerm_role_assignment.slot_kv_secrets_user",
+        "azurerm_service_plan.main",
+        "azurerm_storage_container.artifacts",
+        "azurerm_storage_container.backups",
+        "azurerm_storage_container.logs",
+        "azurerm_storage_container.vulnerability_assessment",
+        "random_string.unique"
+      ],
+      "page": "data-02",
+      "resources": [
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_mssql_firewall_rule.allow_azure_services",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_server.main",
+        "azurerm_role_assignment.app_service_sql_db_contributor",
+        "azurerm_storage_account.main"
+      ],
+      "settings": [
+        "azurerm_monitor_diagnostic_setting.storage|resource|count|58",
+        "azurerm_mssql_firewall_rule.allow_azure_services|resource|end_ip_address|47",
+        "azurerm_mssql_firewall_rule.allow_azure_services|resource|name|44",
+        "azurerm_mssql_firewall_rule.allow_azure_services|resource|server_id|45",
+        "azurerm_mssql_firewall_rule.allow_azure_services|resource|start_ip_address|46",
+        "azurerm_mssql_firewall_rule.allowed_ips|resource|count|52",
+        "azurerm_mssql_firewall_rule.allowed_ips|resource|end_ip_address|57",
+        "azurerm_mssql_firewall_rule.allowed_ips|resource|name|54",
+        "azurerm_mssql_firewall_rule.allowed_ips|resource|server_id|55",
+        "azurerm_mssql_firewall_rule.allowed_ips|resource|start_ip_address|56",
+        "azurerm_mssql_server.main|resource|location|4",
+        "azurerm_mssql_server.main|resource|minimum_tls_version|9",
+        "azurerm_mssql_server.main|resource|name|3",
+        "azurerm_mssql_server.main|resource|resource_group_name|5",
+        "azurerm_mssql_server.main|resource|version|6",
+        "azurerm_role_assignment.app_service_sql_db_contributor|resource|scope|37",
+        "azurerm_storage_account.main|resource/blob_properties[@L11]/container_delete_retention_policy[@L18]|days|19",
+        "azurerm_storage_account.main|resource/blob_properties[@L11]/delete_retention_policy[@L14]|days|15",
+        "azurerm_storage_account.main|resource/blob_properties[@L11]|versioning_enabled|12",
+        "azurerm_storage_account.main|resource|account_kind|8",
+        "azurerm_storage_account.main|resource|account_replication_type|7",
+        "azurerm_storage_account.main|resource|account_tier|6",
+        "azurerm_storage_account.main|resource|location|4",
+        "azurerm_storage_account.main|resource|min_tls_version|9",
+        "azurerm_storage_account.main|resource|name|3",
+        "azurerm_storage_account.main|resource|resource_group_name|5"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_application_insights_standard_web_test.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_linux_web_app.main",
+        "azurerm_linux_web_app_slot.staging",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_autoscale_setting.main",
+        "azurerm_monitor_diagnostic_setting.app_service",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_metric_alert.high_cpu",
+        "azurerm_monitor_metric_alert.high_memory",
+        "azurerm_monitor_metric_alert.http_5xx",
+        "azurerm_monitor_metric_alert.response_time",
+        "azurerm_monitor_metric_alert.sql_dtu",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_firewall_rule.allow_azure_services",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_server.main",
+        "azurerm_mssql_server_security_alert_policy.main",
+        "azurerm_mssql_server_vulnerability_assessment.main",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.app_service_kv_secrets_user",
+        "azurerm_role_assignment.app_service_sql_db_contributor",
+        "azurerm_role_assignment.current_user_kv_admin",
+        "azurerm_role_assignment.slot_kv_secrets_user",
+        "azurerm_service_plan.main",
+        "azurerm_storage_account.main",
+        "random_string.unique"
+      ],
+      "page": "data-03",
+      "resources": [
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_role_assignment.app_service_storage_blob_contributor",
+        "azurerm_storage_container.artifacts",
+        "azurerm_storage_container.backups",
+        "azurerm_storage_container.logs",
+        "azurerm_storage_container.vulnerability_assessment"
+      ],
+      "settings": [
+        "azurerm_monitor_diagnostic_setting.storage|resource/metric[@L64]|category|65",
+        "azurerm_monitor_diagnostic_setting.storage|resource/metric[@L64]|enabled|66",
+        "azurerm_monitor_diagnostic_setting.storage|resource|log_analytics_workspace_id|62",
+        "azurerm_monitor_diagnostic_setting.storage|resource|name|60",
+        "azurerm_monitor_diagnostic_setting.storage|resource|target_resource_id|61",
+        "azurerm_role_assignment.app_service_storage_blob_contributor|resource|principal_id|32",
+        "azurerm_role_assignment.app_service_storage_blob_contributor|resource|role_definition_name|31",
+        "azurerm_role_assignment.app_service_storage_blob_contributor|resource|scope|30",
+        "azurerm_storage_container.artifacts|resource|container_access_type|30",
+        "azurerm_storage_container.artifacts|resource|name|28",
+        "azurerm_storage_container.artifacts|resource|storage_account_name|29",
+        "azurerm_storage_container.backups|resource|container_access_type|44",
+        "azurerm_storage_container.backups|resource|name|42",
+        "azurerm_storage_container.backups|resource|storage_account_name|43",
+        "azurerm_storage_container.logs|resource|container_access_type|37",
+        "azurerm_storage_container.logs|resource|name|35",
+        "azurerm_storage_container.logs|resource|storage_account_name|36",
+        "azurerm_storage_container.vulnerability_assessment|resource|container_access_type|53",
+        "azurerm_storage_container.vulnerability_assessment|resource|count|49",
+        "azurerm_storage_container.vulnerability_assessment|resource|name|51",
+        "azurerm_storage_container.vulnerability_assessment|resource|storage_account_name|52"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_application_insights_standard_web_test.main",
+        "azurerm_linux_web_app.main",
+        "azurerm_linux_web_app_slot.staging",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_autoscale_setting.main",
+        "azurerm_monitor_diagnostic_setting.app_service",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.high_cpu",
+        "azurerm_monitor_metric_alert.high_memory",
+        "azurerm_monitor_metric_alert.http_5xx",
+        "azurerm_monitor_metric_alert.response_time",
+        "azurerm_monitor_metric_alert.sql_dtu",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_firewall_rule.allow_azure_services",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_server.main",
+        "azurerm_mssql_server_security_alert_policy.main",
+        "azurerm_mssql_server_vulnerability_assessment.main",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.app_service_kv_secrets_user",
+        "azurerm_role_assignment.app_service_sql_db_contributor",
+        "azurerm_role_assignment.app_service_storage_blob_contributor",
+        "azurerm_role_assignment.current_user_kv_admin",
+        "azurerm_role_assignment.slot_kv_secrets_user",
+        "azurerm_service_plan.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.artifacts",
+        "azurerm_storage_container.backups",
+        "azurerm_storage_container.logs",
+        "azurerm_storage_container.vulnerability_assessment",
+        "random_string.unique"
+      ],
+      "page": "identity-01",
+      "resources": [
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_monitor_diagnostic_setting.key_vault"
+      ],
+      "settings": [
+        "azurerm_key_vault.main|resource/network_acls[@L18]|bypass|19",
+        "azurerm_key_vault.main|resource/network_acls[@L18]|default_action|20",
+        "azurerm_key_vault.main|resource|count|6",
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|16",
+        "azurerm_key_vault.main|resource|location|9",
+        "azurerm_key_vault.main|resource|name|8",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|14",
+        "azurerm_key_vault.main|resource|resource_group_name|10",
+        "azurerm_key_vault.main|resource|sku_name|12",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|13",
+        "azurerm_key_vault_secret.app_insights_key|resource|count|41",
+        "azurerm_key_vault_secret.app_insights_key|resource|depends_on|47",
+        "azurerm_key_vault_secret.app_insights_key|resource|key_vault_id|45",
+        "azurerm_key_vault_secret.app_insights_key|resource|name|43",
+        "azurerm_key_vault_secret.sql_connection_string|resource|count|28",
+        "azurerm_key_vault_secret.sql_connection_string|resource|depends_on|34",
+        "azurerm_key_vault_secret.sql_connection_string|resource|key_vault_id|32",
+        "azurerm_key_vault_secret.sql_connection_string|resource|name|30",
+        "azurerm_key_vault_secret.storage_connection_string|resource|count|54",
+        "azurerm_key_vault_secret.storage_connection_string|resource|depends_on|60",
+        "azurerm_key_vault_secret.storage_connection_string|resource|key_vault_id|58",
+        "azurerm_key_vault_secret.storage_connection_string|resource|name|56",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/enabled_log[@L73]|category|74",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/enabled_log[@L77]|category|78",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|count|67",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|log_analytics_workspace_id|71",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|name|69",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|target_resource_id|70"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_application_insights_standard_web_test.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_linux_web_app.main",
+        "azurerm_linux_web_app_slot.staging",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_autoscale_setting.main",
+        "azurerm_monitor_diagnostic_setting.app_service",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.high_cpu",
+        "azurerm_monitor_metric_alert.high_memory",
+        "azurerm_monitor_metric_alert.http_5xx",
+        "azurerm_monitor_metric_alert.response_time",
+        "azurerm_monitor_metric_alert.sql_dtu",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_firewall_rule.allow_azure_services",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_server.main",
+        "azurerm_mssql_server_security_alert_policy.main",
+        "azurerm_mssql_server_vulnerability_assessment.main",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.app_service_sql_db_contributor",
+        "azurerm_role_assignment.app_service_storage_blob_contributor",
+        "azurerm_service_plan.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.artifacts",
+        "azurerm_storage_container.backups",
+        "azurerm_storage_container.logs",
+        "azurerm_storage_container.vulnerability_assessment",
+        "random_string.unique"
+      ],
+      "page": "identity-02",
+      "resources": [
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_role_assignment.app_service_kv_secrets_user",
+        "azurerm_role_assignment.current_user_kv_admin",
+        "azurerm_role_assignment.slot_kv_secrets_user"
+      ],
+      "settings": [
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/metric[@L81]|category|82",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/metric[@L81]|enabled|83",
+        "azurerm_role_assignment.app_service_kv_secrets_user|resource|count|3",
+        "azurerm_role_assignment.app_service_kv_secrets_user|resource|principal_id|7",
+        "azurerm_role_assignment.app_service_kv_secrets_user|resource|role_definition_name|6",
+        "azurerm_role_assignment.app_service_kv_secrets_user|resource|scope|5",
+        "azurerm_role_assignment.current_user_kv_admin|resource|count|21",
+        "azurerm_role_assignment.current_user_kv_admin|resource|principal_id|25",
+        "azurerm_role_assignment.current_user_kv_admin|resource|role_definition_name|24",
+        "azurerm_role_assignment.current_user_kv_admin|resource|scope|23",
+        "azurerm_role_assignment.slot_kv_secrets_user|resource|count|12",
+        "azurerm_role_assignment.slot_kv_secrets_user|resource|principal_id|16",
+        "azurerm_role_assignment.slot_kv_secrets_user|resource|role_definition_name|15",
+        "azurerm_role_assignment.slot_kv_secrets_user|resource|scope|14"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights_standard_web_test.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_linux_web_app.main",
+        "azurerm_linux_web_app_slot.staging",
+        "azurerm_monitor_autoscale_setting.main",
+        "azurerm_monitor_diagnostic_setting.app_service",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.high_cpu",
+        "azurerm_monitor_metric_alert.high_memory",
+        "azurerm_monitor_metric_alert.http_5xx",
+        "azurerm_monitor_metric_alert.response_time",
+        "azurerm_monitor_metric_alert.sql_dtu",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_firewall_rule.allow_azure_services",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_server.main",
+        "azurerm_mssql_server_security_alert_policy.main",
+        "azurerm_mssql_server_vulnerability_assessment.main",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.app_service_kv_secrets_user",
+        "azurerm_role_assignment.app_service_sql_db_contributor",
+        "azurerm_role_assignment.app_service_storage_blob_contributor",
+        "azurerm_role_assignment.current_user_kv_admin",
+        "azurerm_role_assignment.slot_kv_secrets_user",
+        "azurerm_service_plan.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.artifacts",
+        "azurerm_storage_container.backups",
+        "azurerm_storage_container.logs",
+        "azurerm_storage_container.vulnerability_assessment",
+        "random_string.unique"
+      ],
+      "page": "operations-01",
+      "resources": [
+        "azurerm_application_insights.main",
+        "azurerm_log_analytics_workspace.main"
+      ],
+      "settings": [
+        "azurerm_application_insights.main|resource|application_type|22",
+        "azurerm_application_insights.main|resource|count|16",
+        "azurerm_application_insights.main|resource|location|19",
+        "azurerm_application_insights.main|resource|name|18",
+        "azurerm_application_insights.main|resource|resource_group_name|20",
+        "azurerm_application_insights.main|resource|workspace_id|21",
+        "azurerm_log_analytics_workspace.main|resource|count|3",
+        "azurerm_log_analytics_workspace.main|resource|location|6",
+        "azurerm_log_analytics_workspace.main|resource|name|5",
+        "azurerm_log_analytics_workspace.main|resource|resource_group_name|7",
+        "azurerm_log_analytics_workspace.main|resource|retention_in_days|9",
+        "azurerm_log_analytics_workspace.main|resource|sku|8"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_linux_web_app.main",
+        "azurerm_linux_web_app_slot.staging",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_autoscale_setting.main",
+        "azurerm_monitor_diagnostic_setting.app_service",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.response_time",
+        "azurerm_monitor_metric_alert.sql_dtu",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_firewall_rule.allow_azure_services",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_server.main",
+        "azurerm_mssql_server_security_alert_policy.main",
+        "azurerm_mssql_server_vulnerability_assessment.main",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.app_service_kv_secrets_user",
+        "azurerm_role_assignment.app_service_sql_db_contributor",
+        "azurerm_role_assignment.app_service_storage_blob_contributor",
+        "azurerm_role_assignment.current_user_kv_admin",
+        "azurerm_role_assignment.slot_kv_secrets_user",
+        "azurerm_service_plan.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.artifacts",
+        "azurerm_storage_container.backups",
+        "azurerm_storage_container.logs",
+        "azurerm_storage_container.vulnerability_assessment",
+        "random_string.unique"
+      ],
+      "page": "supporting-01",
+      "resources": [
+        "azurerm_application_insights_standard_web_test.main",
+        "azurerm_monitor_metric_alert.high_cpu",
+        "azurerm_monitor_metric_alert.high_memory",
+        "azurerm_monitor_metric_alert.http_5xx"
+      ],
+      "settings": [
+        "azurerm_application_insights_standard_web_test.main|resource/request[@L37]|url|38",
+        "azurerm_application_insights_standard_web_test.main|resource|application_insights_id|34",
+        "azurerm_application_insights_standard_web_test.main|resource|count|29",
+        "azurerm_application_insights_standard_web_test.main|resource|geo_locations|35",
+        "azurerm_application_insights_standard_web_test.main|resource|location|32",
+        "azurerm_application_insights_standard_web_test.main|resource|name|31",
+        "azurerm_application_insights_standard_web_test.main|resource|resource_group_name|33",
+        "azurerm_monitor_metric_alert.high_cpu|resource/criteria[@L56]|aggregation|59",
+        "azurerm_monitor_metric_alert.high_cpu|resource/criteria[@L56]|metric_namespace|57",
+        "azurerm_monitor_metric_alert.high_cpu|resource/criteria[@L56]|metric_name|58",
+        "azurerm_monitor_metric_alert.high_cpu|resource/criteria[@L56]|operator|60",
+        "azurerm_monitor_metric_alert.high_cpu|resource/criteria[@L56]|threshold|61",
+        "azurerm_monitor_metric_alert.high_cpu|resource|count|46",
+        "azurerm_monitor_metric_alert.high_cpu|resource|frequency|53",
+        "azurerm_monitor_metric_alert.high_cpu|resource|name|48",
+        "azurerm_monitor_metric_alert.high_cpu|resource|resource_group_name|49",
+        "azurerm_monitor_metric_alert.high_cpu|resource|scopes|50",
+        "azurerm_monitor_metric_alert.high_cpu|resource|severity|52",
+        "azurerm_monitor_metric_alert.high_cpu|resource|window_size|54",
+        "azurerm_monitor_metric_alert.high_memory|resource/criteria[@L79]|aggregation|82",
+        "azurerm_monitor_metric_alert.high_memory|resource/criteria[@L79]|metric_namespace|80",
+        "azurerm_monitor_metric_alert.high_memory|resource/criteria[@L79]|metric_name|81",
+        "azurerm_monitor_metric_alert.high_memory|resource/criteria[@L79]|operator|83",
+        "azurerm_monitor_metric_alert.high_memory|resource/criteria[@L79]|threshold|84",
+        "azurerm_monitor_metric_alert.high_memory|resource|count|69",
+        "azurerm_monitor_metric_alert.high_memory|resource|frequency|76",
+        "azurerm_monitor_metric_alert.high_memory|resource|name|71",
+        "azurerm_monitor_metric_alert.high_memory|resource|resource_group_name|72",
+        "azurerm_monitor_metric_alert.high_memory|resource|scopes|73",
+        "azurerm_monitor_metric_alert.high_memory|resource|severity|75",
+        "azurerm_monitor_metric_alert.high_memory|resource|window_size|77"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_application_insights_standard_web_test.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_linux_web_app.main",
+        "azurerm_linux_web_app_slot.staging",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_autoscale_setting.main",
+        "azurerm_monitor_diagnostic_setting.app_service",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.high_cpu",
+        "azurerm_monitor_metric_alert.high_memory",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_firewall_rule.allow_azure_services",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_server.main",
+        "azurerm_mssql_server_security_alert_policy.main",
+        "azurerm_mssql_server_vulnerability_assessment.main",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.app_service_kv_secrets_user",
+        "azurerm_role_assignment.app_service_sql_db_contributor",
+        "azurerm_role_assignment.app_service_storage_blob_contributor",
+        "azurerm_role_assignment.current_user_kv_admin",
+        "azurerm_role_assignment.slot_kv_secrets_user",
+        "azurerm_service_plan.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.artifacts",
+        "azurerm_storage_container.backups",
+        "azurerm_storage_container.logs",
+        "azurerm_storage_container.vulnerability_assessment",
+        "random_string.unique"
+      ],
+      "page": "supporting-02",
+      "resources": [
+        "azurerm_monitor_metric_alert.http_5xx",
+        "azurerm_monitor_metric_alert.response_time",
+        "azurerm_monitor_metric_alert.sql_dtu"
+      ],
+      "settings": [
+        "azurerm_monitor_metric_alert.http_5xx|resource/criteria[@L102]|aggregation|105",
+        "azurerm_monitor_metric_alert.http_5xx|resource/criteria[@L102]|metric_namespace|103",
+        "azurerm_monitor_metric_alert.http_5xx|resource/criteria[@L102]|metric_name|104",
+        "azurerm_monitor_metric_alert.http_5xx|resource/criteria[@L102]|operator|106",
+        "azurerm_monitor_metric_alert.http_5xx|resource/criteria[@L102]|threshold|107",
+        "azurerm_monitor_metric_alert.http_5xx|resource|count|92",
+        "azurerm_monitor_metric_alert.http_5xx|resource|frequency|99",
+        "azurerm_monitor_metric_alert.http_5xx|resource|name|94",
+        "azurerm_monitor_metric_alert.http_5xx|resource|resource_group_name|95",
+        "azurerm_monitor_metric_alert.http_5xx|resource|scopes|96",
+        "azurerm_monitor_metric_alert.http_5xx|resource|severity|98",
+        "azurerm_monitor_metric_alert.http_5xx|resource|window_size|100",
+        "azurerm_monitor_metric_alert.response_time|resource/criteria[@L125]|aggregation|128",
+        "azurerm_monitor_metric_alert.response_time|resource/criteria[@L125]|metric_namespace|126",
+        "azurerm_monitor_metric_alert.response_time|resource/criteria[@L125]|metric_name|127",
+        "azurerm_monitor_metric_alert.response_time|resource/criteria[@L125]|operator|129",
+        "azurerm_monitor_metric_alert.response_time|resource/criteria[@L125]|threshold|130",
+        "azurerm_monitor_metric_alert.response_time|resource|count|115",
+        "azurerm_monitor_metric_alert.response_time|resource|frequency|122",
+        "azurerm_monitor_metric_alert.response_time|resource|name|117",
+        "azurerm_monitor_metric_alert.response_time|resource|resource_group_name|118",
+        "azurerm_monitor_metric_alert.response_time|resource|scopes|119",
+        "azurerm_monitor_metric_alert.response_time|resource|severity|121",
+        "azurerm_monitor_metric_alert.response_time|resource|window_size|123",
+        "azurerm_monitor_metric_alert.sql_dtu|resource/criteria[@L148]|aggregation|151",
+        "azurerm_monitor_metric_alert.sql_dtu|resource/criteria[@L148]|metric_namespace|149",
+        "azurerm_monitor_metric_alert.sql_dtu|resource/criteria[@L148]|metric_name|150",
+        "azurerm_monitor_metric_alert.sql_dtu|resource|count|138",
+        "azurerm_monitor_metric_alert.sql_dtu|resource|frequency|145",
+        "azurerm_monitor_metric_alert.sql_dtu|resource|name|140",
+        "azurerm_monitor_metric_alert.sql_dtu|resource|resource_group_name|141",
+        "azurerm_monitor_metric_alert.sql_dtu|resource|scopes|142",
+        "azurerm_monitor_metric_alert.sql_dtu|resource|severity|144",
+        "azurerm_monitor_metric_alert.sql_dtu|resource|window_size|146"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_application_insights_standard_web_test.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_linux_web_app.main",
+        "azurerm_linux_web_app_slot.staging",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_autoscale_setting.main",
+        "azurerm_monitor_diagnostic_setting.app_service",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.high_cpu",
+        "azurerm_monitor_metric_alert.high_memory",
+        "azurerm_monitor_metric_alert.http_5xx",
+        "azurerm_monitor_metric_alert.response_time",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_firewall_rule.allow_azure_services",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_server.main",
+        "azurerm_role_assignment.app_service_kv_secrets_user",
+        "azurerm_role_assignment.app_service_sql_db_contributor",
+        "azurerm_role_assignment.app_service_storage_blob_contributor",
+        "azurerm_role_assignment.current_user_kv_admin",
+        "azurerm_role_assignment.slot_kv_secrets_user",
+        "azurerm_service_plan.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.artifacts",
+        "azurerm_storage_container.backups",
+        "azurerm_storage_container.logs",
+        "azurerm_storage_container.vulnerability_assessment"
+      ],
+      "page": "supporting-03",
+      "resources": [
+        "azurerm_monitor_metric_alert.sql_dtu",
+        "azurerm_mssql_server_security_alert_policy.main",
+        "azurerm_mssql_server_vulnerability_assessment.main",
+        "azurerm_resource_group.main",
+        "random_string.unique"
+      ],
+      "settings": [
+        "azurerm_monitor_metric_alert.sql_dtu|resource/criteria[@L148]|operator|152",
+        "azurerm_monitor_metric_alert.sql_dtu|resource/criteria[@L148]|threshold|153",
+        "azurerm_mssql_server_security_alert_policy.main|resource|count|62",
+        "azurerm_mssql_server_security_alert_policy.main|resource|disabled_alerts|70",
+        "azurerm_mssql_server_security_alert_policy.main|resource|resource_group_name|64",
+        "azurerm_mssql_server_security_alert_policy.main|resource|retention_days|68",
+        "azurerm_mssql_server_security_alert_policy.main|resource|server_name|65",
+        "azurerm_mssql_server_security_alert_policy.main|resource|state|66",
+        "azurerm_mssql_server_vulnerability_assessment.main|resource/recurring_scans[@L81]|email_subscription_admins|83",
+        "azurerm_mssql_server_vulnerability_assessment.main|resource/recurring_scans[@L81]|enabled|82",
+        "azurerm_mssql_server_vulnerability_assessment.main|resource|count|75",
+        "azurerm_mssql_server_vulnerability_assessment.main|resource|server_security_alert_policy_id|77",
+        "azurerm_mssql_server_vulnerability_assessment.main|resource|storage_container_path|78",
+        "azurerm_resource_group.main|resource|location|4",
+        "azurerm_resource_group.main|resource|name|3",
+        "random_string.unique|resource|length|10",
+        "random_string.unique|resource|upper|12"
+      ]
+    }
+  ],
+  "settingsProjected": 277
+}

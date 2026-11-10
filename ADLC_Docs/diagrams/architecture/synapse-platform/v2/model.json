@@ -1,0 +1,664 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.64b47a9bdb12070bd3e9",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:98"
+      ],
+      "from": "node.e7665260a837cff0a6dc",
+      "id": "edge.15db1a2ffd17b60efe33",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9038a114711bd6db3584",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:182"
+      ],
+      "from": "node.fd8a7cecfc293b297650",
+      "id": "edge.1b7cfe77fccbd6c277e5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.34a5773f895aeb598d26",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:116"
+      ],
+      "from": "node.34a5773f895aeb598d26",
+      "id": "edge.238b529c2a0195a1a528",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9038a114711bd6db3584",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:85"
+      ],
+      "from": "node.9038a114711bd6db3584",
+      "id": "edge.370e31ed1cd4b67bb23d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6b94c6ebc537d2eb69c5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:63"
+      ],
+      "from": "node.55df150b971339e33fe2",
+      "id": "edge.3a81b25a9cbf7e2d2f2a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6b94c6ebc537d2eb69c5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:84"
+      ],
+      "from": "node.9038a114711bd6db3584",
+      "id": "edge.4058d4dfc0479051d8fd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6b94c6ebc537d2eb69c5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:96"
+      ],
+      "from": "node.e7665260a837cff0a6dc",
+      "id": "edge.5f88916b0817b7f361f0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.55df150b971339e33fe2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:213"
+      ],
+      "from": "node.c83655e9e480148f4180",
+      "id": "edge.68ecb1db95585eaba999",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6b94c6ebc537d2eb69c5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:107"
+      ],
+      "from": "node.34a5773f895aeb598d26",
+      "id": "edge.781ca2e38e1919a6adb7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6b94c6ebc537d2eb69c5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:90"
+      ],
+      "from": "node.1e1bf72bab68905947ec",
+      "id": "edge.8371304fdeadafc8f1c0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1968fa2cf5db43788b5e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:41"
+      ],
+      "from": "node.a6aee0118c27da763420",
+      "id": "edge.9314e8b60e22d0dd92e6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1968fa2cf5db43788b5e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:109"
+      ],
+      "from": "node.34a5773f895aeb598d26",
+      "id": "edge.a215eb2ae50bb2de37ea",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a6aee0118c27da763420",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:36"
+      ],
+      "from": "node.5b269e52f429a3ba3cea",
+      "id": "edge.a6054ab8a8a501db08b4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1968fa2cf5db43788b5e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:14"
+      ],
+      "from": "node.1968fa2cf5db43788b5e",
+      "id": "edge.a9c6b04844865be75611",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6b94c6ebc537d2eb69c5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:161"
+      ],
+      "from": "node.5e7adc41ef78fba2328e",
+      "id": "edge.b304667055f34329d7d7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.34a5773f895aeb598d26",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:13"
+      ],
+      "from": "node.1968fa2cf5db43788b5e",
+      "id": "edge.be306ed406138f58cdbc",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6b94c6ebc537d2eb69c5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/monitoring.tf:21"
+      ],
+      "from": "node.3b9a8e428489d8aa5015",
+      "id": "edge.c82d66d4f85011910e0c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.34a5773f895aeb598d26",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:64"
+      ],
+      "from": "node.55df150b971339e33fe2",
+      "id": "edge.d322b77ca0211899486c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6b94c6ebc537d2eb69c5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:31"
+      ],
+      "from": "node.00ec5c559896c67098f5",
+      "id": "edge.de35c5fe558eb5c39d76",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1968fa2cf5db43788b5e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:149"
+      ],
+      "from": "node.697753ce8c79002f481e",
+      "id": "edge.e937f39c7d4b9a54ccc4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.34a5773f895aeb598d26",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:92"
+      ],
+      "from": "node.1e1bf72bab68905947ec",
+      "id": "edge.f58b785e37eb7c0ffa22",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9038a114711bd6db3584",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:136"
+      ],
+      "from": "node.efaed6c9fc6ec7a2e149",
+      "id": "edge.f7557a1349df298757b2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.34a5773f895aeb598d26",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:108"
+      ],
+      "from": "node.34a5773f895aeb598d26",
+      "id": "edge.ffa08a5f796cb83fd236",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6b94c6ebc537d2eb69c5",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+    "Source references do not prove runtime traffic or effective permissions.",
+    "Configuration sheets are target-owned presentation; portable adapter coverage is unchanged."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:210"
+      ],
+      "groupId": null,
+      "id": "node.c83655e9e480148f4180",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_consumption_budget_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "consumption budget resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_consumption_budget_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:61"
+      ],
+      "groupId": null,
+      "id": "node.55df150b971339e33fe2",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_key_vault.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/monitoring.tf:17"
+      ],
+      "groupId": null,
+      "id": "node.3b9a8e428489d8aa5015",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:180"
+      ],
+      "groupId": null,
+      "id": "node.fd8a7cecfc293b297650",
+      "label": "synapse",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.synapse",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.6b94c6ebc537d2eb69c5",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:95"
+      ],
+      "groupId": null,
+      "id": "node.e7665260a837cff0a6dc",
+      "label": "identity kv",
+      "metadata": {
+        "address": "azurerm_role_assignment.identity_kv",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:89"
+      ],
+      "groupId": null,
+      "id": "node.1e1bf72bab68905947ec",
+      "label": "identity storage blob",
+      "metadata": {
+        "address": "azurerm_role_assignment.identity_storage_blob",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:11"
+      ],
+      "groupId": null,
+      "id": "node.1968fa2cf5db43788b5e",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_storage_account.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:34"
+      ],
+      "groupId": null,
+      "id": "node.5b269e52f429a3ba3cea",
+      "label": "curated",
+      "metadata": {
+        "address": "azurerm_storage_data_lake_gen2_filesystem.curated",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage data lake gen2 filesystem"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_data_lake_gen2_filesystem"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:29"
+      ],
+      "groupId": null,
+      "id": "node.00ec5c559896c67098f5",
+      "label": "raw",
+      "metadata": {
+        "address": "azurerm_storage_data_lake_gen2_filesystem.raw",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage data lake gen2 filesystem"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_data_lake_gen2_filesystem"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:39"
+      ],
+      "groupId": null,
+      "id": "node.a6aee0118c27da763420",
+      "label": "synapse",
+      "metadata": {
+        "address": "azurerm_storage_data_lake_gen2_filesystem.synapse",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage data lake gen2 filesystem"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_data_lake_gen2_filesystem"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:133"
+      ],
+      "groupId": null,
+      "id": "node.efaed6c9fc6ec7a2e149",
+      "label": "allow azure",
+      "metadata": {
+        "address": "azurerm_synapse_firewall_rule.allow_azure",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "synapse firewall rule"
+      },
+      "riskRefs": [],
+      "type": "azurerm_synapse_firewall_rule"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:159"
+      ],
+      "groupId": null,
+      "id": "node.5e7adc41ef78fba2328e",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_synapse_spark_pool.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "synapse spark pool"
+      },
+      "riskRefs": [],
+      "type": "azurerm_synapse_spark_pool"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:146"
+      ],
+      "groupId": null,
+      "id": "node.697753ce8c79002f481e",
+      "label": "dedicated",
+      "metadata": {
+        "address": "azurerm_synapse_sql_pool.dedicated",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "synapse sql pool"
+      },
+      "riskRefs": [],
+      "type": "azurerm_synapse_sql_pool"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:105"
+      ],
+      "groupId": null,
+      "id": "node.34a5773f895aeb598d26",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_synapse_workspace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "synapse workspace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_synapse_workspace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/synapse.tf:82"
+      ],
+      "groupId": null,
+      "id": "node.9038a114711bd6db3584",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_user_assigned_identity.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "user assigned identity"
+      },
+      "riskRefs": [],
+      "type": "azurerm_user_assigned_identity"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "data/synapse-analytics-end-to-end/locals.tf:3"
+      ],
+      "groupId": null,
+      "id": "node.ae35dc89170432f89856",
+      "label": "suffix",
+      "metadata": {
+        "address": "random_string.suffix",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random string"
+      },
+      "riskRefs": [],
+      "type": "random_string"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-25T20:00:00Z",
+    "generator": "team-source-documentation/1.0.0",
+    "inputRefs": [
+      "data/synapse-analytics-end-to-end/locals.tf:3",
+      "data/synapse-analytics-end-to-end/monitoring.tf:17",
+      "data/synapse-analytics-end-to-end/monitoring.tf:21",
+      "data/synapse-analytics-end-to-end/synapse.tf:1",
+      "data/synapse-analytics-end-to-end/synapse.tf:105",
+      "data/synapse-analytics-end-to-end/synapse.tf:107",
+      "data/synapse-analytics-end-to-end/synapse.tf:108",
+      "data/synapse-analytics-end-to-end/synapse.tf:109",
+      "data/synapse-analytics-end-to-end/synapse.tf:11",
+      "data/synapse-analytics-end-to-end/synapse.tf:116",
+      "data/synapse-analytics-end-to-end/synapse.tf:13",
+      "data/synapse-analytics-end-to-end/synapse.tf:133",
+      "data/synapse-analytics-end-to-end/synapse.tf:136",
+      "data/synapse-analytics-end-to-end/synapse.tf:14",
+      "data/synapse-analytics-end-to-end/synapse.tf:146",
+      "data/synapse-analytics-end-to-end/synapse.tf:149",
+      "data/synapse-analytics-end-to-end/synapse.tf:159",
+      "data/synapse-analytics-end-to-end/synapse.tf:161",
+      "data/synapse-analytics-end-to-end/synapse.tf:180",
+      "data/synapse-analytics-end-to-end/synapse.tf:182",
+      "data/synapse-analytics-end-to-end/synapse.tf:210",
+      "data/synapse-analytics-end-to-end/synapse.tf:213",
+      "data/synapse-analytics-end-to-end/synapse.tf:29",
+      "data/synapse-analytics-end-to-end/synapse.tf:31",
+      "data/synapse-analytics-end-to-end/synapse.tf:34",
+      "data/synapse-analytics-end-to-end/synapse.tf:36",
+      "data/synapse-analytics-end-to-end/synapse.tf:39",
+      "data/synapse-analytics-end-to-end/synapse.tf:41",
+      "data/synapse-analytics-end-to-end/synapse.tf:61",
+      "data/synapse-analytics-end-to-end/synapse.tf:63",
+      "data/synapse-analytics-end-to-end/synapse.tf:64",
+      "data/synapse-analytics-end-to-end/synapse.tf:82",
+      "data/synapse-analytics-end-to-end/synapse.tf:84",
+      "data/synapse-analytics-end-to-end/synapse.tf:85",
+      "data/synapse-analytics-end-to-end/synapse.tf:89",
+      "data/synapse-analytics-end-to-end/synapse.tf:90",
+      "data/synapse-analytics-end-to-end/synapse.tf:92",
+      "data/synapse-analytics-end-to-end/synapse.tf:95",
+      "data/synapse-analytics-end-to-end/synapse.tf:96",
+      "data/synapse-analytics-end-to-end/synapse.tf:98"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "data/synapse-analytics-end-to-end"
+  },
+  "title": "Synapse analytics platform"
+}

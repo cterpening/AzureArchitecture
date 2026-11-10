@@ -1,0 +1,494 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.a75de7e51cd9c87a41be.network-connectivity",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:139"
+      ],
+      "from": "node.4f206c244b42092b0f5b",
+      "id": "edge.0020a8d1a84730341f78",
+      "label": "NSG association",
+      "riskRefs": [],
+      "to": "node.313116052f8cb600b97b",
+      "type": "subnet-nsg-association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:168"
+      ],
+      "from": "node.4f206c244b42092b0f5b",
+      "id": "edge.03b72a6a3e1cb7a142a1",
+      "label": "Route table association",
+      "riskRefs": [],
+      "to": "node.f5afc401f2db7234b9fe",
+      "type": "subnet-route-table-association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:155"
+      ],
+      "from": "node.f5afc401f2db7234b9fe",
+      "id": "edge.15418ea6723520e9acb9",
+      "label": "Next-hop reference",
+      "riskRefs": [],
+      "to": "node.09081cb9cb75b76ed04a",
+      "type": "configured-next-hop-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:134"
+      ],
+      "from": "node.a125ef2c29efe0b983ac",
+      "id": "edge.31eda4c4b5637d56b588",
+      "label": "NSG association",
+      "riskRefs": [],
+      "to": "node.5b161f92fd1708e68d59",
+      "type": "subnet-nsg-association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:173"
+      ],
+      "from": "node.09081cb9cb75b76ed04a",
+      "id": "edge.376e98cb05d5a86ea1e9",
+      "label": "Management public IP reference",
+      "riskRefs": [],
+      "to": "node.c0d28602f7f24c0d813b",
+      "type": "management-public-ip-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:63"
+      ],
+      "from": "node.00d633766f21b414c073",
+      "id": "edge.525a952e3ffbcb986697",
+      "label": "Rule collection group",
+      "riskRefs": [],
+      "to": "node.512b5803ffe06810d478",
+      "type": "policy-contains-group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:163"
+      ],
+      "from": "node.a125ef2c29efe0b983ac",
+      "id": "edge.6f4c2e1078da0c298af0",
+      "label": "Route table association",
+      "riskRefs": [],
+      "to": "node.f5afc401f2db7234b9fe",
+      "type": "subnet-route-table-association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:157"
+      ],
+      "from": "node.09081cb9cb75b76ed04a",
+      "id": "edge.a8305acd3e3a9fa312d0",
+      "label": "Policy attachment",
+      "riskRefs": [],
+      "to": "node.00d633766f21b414c073",
+      "type": "firewall-policy-attachment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:167"
+      ],
+      "from": "node.09081cb9cb75b76ed04a",
+      "id": "edge.d774dc665641921a6201",
+      "label": "Subnet reference",
+      "riskRefs": [],
+      "to": "node.f6b2319c64a8d52bbf2c",
+      "type": "configured-subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:173"
+      ],
+      "from": "node.09081cb9cb75b76ed04a",
+      "id": "edge.df9aa4bcf88dc2851e7b",
+      "label": "Management subnet reference",
+      "riskRefs": [],
+      "to": "node.d20d02fc56ac8dea0531",
+      "type": "configured-management-subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:167"
+      ],
+      "from": "node.09081cb9cb75b76ed04a",
+      "id": "edge.fad93dd21a2d32bb3d7f",
+      "label": "Public IP reference",
+      "riskRefs": [],
+      "to": "node.c7183f575d0e3e09b1e7",
+      "type": "public-ip-reference"
+    }
+  ],
+  "groups": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:5"
+      ],
+      "id": "group.76508a277e111dd08649",
+      "label": "hub · VNet declarations",
+      "type": "network"
+    }
+  ],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+    "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+    "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+    "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:157"
+      ],
+      "groupId": null,
+      "id": "node.09081cb9cb75b76ed04a",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_firewall.main",
+        "evidenceKind": "declared-source",
+        "role": "firewall",
+        "typeLabel": "Azure Firewall"
+      },
+      "riskRefs": [],
+      "type": "azurerm_firewall"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:29"
+      ],
+      "groupId": null,
+      "id": "node.00d633766f21b414c073",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_firewall_policy.main",
+        "evidenceKind": "declared-source",
+        "role": "policy",
+        "typeLabel": "Firewall policy"
+      },
+      "riskRefs": [],
+      "type": "azurerm_firewall_policy"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:63"
+      ],
+      "groupId": null,
+      "id": "node.512b5803ffe06810d478",
+      "label": "baseline",
+      "metadata": {
+        "address": "azurerm_firewall_policy_rule_collection_group.baseline",
+        "evidenceKind": "declared-source",
+        "role": "policy",
+        "typeLabel": "Policy rule group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_firewall_policy_rule_collection_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:98"
+      ],
+      "groupId": null,
+      "id": "node.313116052f8cb600b97b",
+      "label": "management",
+      "metadata": {
+        "address": "azurerm_network_security_group.management",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:66"
+      ],
+      "groupId": null,
+      "id": "node.5b161f92fd1708e68d59",
+      "label": "workload",
+      "metadata": {
+        "address": "azurerm_network_security_group.workload",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/bastion.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.299bdc41cedb77d74485",
+      "label": "bastion",
+      "metadata": {
+        "address": "azurerm_public_ip.bastion",
+        "evidenceKind": "declared-source",
+        "role": "public",
+        "typeLabel": "Public IP"
+      },
+      "riskRefs": [],
+      "type": "azurerm_public_ip"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.c7183f575d0e3e09b1e7",
+      "label": "firewall",
+      "metadata": {
+        "address": "azurerm_public_ip.firewall",
+        "evidenceKind": "declared-source",
+        "role": "public",
+        "typeLabel": "Public IP"
+      },
+      "riskRefs": [],
+      "type": "azurerm_public_ip"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/firewall.tf:15"
+      ],
+      "groupId": null,
+      "id": "node.c0d28602f7f24c0d813b",
+      "label": "firewall mgmt",
+      "metadata": {
+        "address": "azurerm_public_ip.firewall_mgmt",
+        "evidenceKind": "declared-source",
+        "role": "public",
+        "typeLabel": "Public IP"
+      },
+      "riskRefs": [],
+      "type": "azurerm_public_ip"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:148"
+      ],
+      "groupId": null,
+      "id": "node.f5afc401f2db7234b9fe",
+      "label": "workload",
+      "metadata": {
+        "address": "azurerm_route_table.workload",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "Route table"
+      },
+      "riskRefs": [],
+      "type": "azurerm_route_table"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:40"
+      ],
+      "groupId": "group.76508a277e111dd08649",
+      "id": "node.9dbef8c30cfd6f86b82c",
+      "label": "bastion",
+      "metadata": {
+        "address": "azurerm_subnet.bastion",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:26"
+      ],
+      "groupId": "group.76508a277e111dd08649",
+      "id": "node.f6b2319c64a8d52bbf2c",
+      "label": "firewall",
+      "metadata": {
+        "address": "azurerm_subnet.firewall",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:33"
+      ],
+      "groupId": "group.76508a277e111dd08649",
+      "id": "node.d20d02fc56ac8dea0531",
+      "label": "firewall mgmt",
+      "metadata": {
+        "address": "azurerm_subnet.firewall_mgmt",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:55"
+      ],
+      "groupId": "group.76508a277e111dd08649",
+      "id": "node.4f206c244b42092b0f5b",
+      "label": "management",
+      "metadata": {
+        "address": "azurerm_subnet.management",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:48"
+      ],
+      "groupId": "group.76508a277e111dd08649",
+      "id": "node.a125ef2c29efe0b983ac",
+      "label": "workload",
+      "metadata": {
+        "address": "azurerm_subnet.workload",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "security/zero-trust-network-firewall/networking.tf:5"
+      ],
+      "groupId": "group.76508a277e111dd08649",
+      "id": "node.ae1a1c3ce5942fce853c",
+      "label": "hub",
+      "metadata": {
+        "address": "azurerm_virtual_network.hub",
+        "evidenceKind": "declared-source",
+        "role": "network",
+        "typeLabel": "Virtual network"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_network"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-24T12:00:00Z",
+    "generator": "architecture-views/2.3.0",
+    "inputRefs": [
+      "security/zero-trust-network-firewall/bastion.tf:5",
+      "security/zero-trust-network-firewall/bastion.tf:9",
+      "security/zero-trust-network-firewall/firewall.tf:15",
+      "security/zero-trust-network-firewall/firewall.tf:157",
+      "security/zero-trust-network-firewall/firewall.tf:160",
+      "security/zero-trust-network-firewall/firewall.tf:167",
+      "security/zero-trust-network-firewall/firewall.tf:173",
+      "security/zero-trust-network-firewall/firewall.tf:18",
+      "security/zero-trust-network-firewall/firewall.tf:29",
+      "security/zero-trust-network-firewall/firewall.tf:32",
+      "security/zero-trust-network-firewall/firewall.tf:5",
+      "security/zero-trust-network-firewall/firewall.tf:63",
+      "security/zero-trust-network-firewall/firewall.tf:8",
+      "security/zero-trust-network-firewall/networking.tf:101",
+      "security/zero-trust-network-firewall/networking.tf:134",
+      "security/zero-trust-network-firewall/networking.tf:139",
+      "security/zero-trust-network-firewall/networking.tf:148",
+      "security/zero-trust-network-firewall/networking.tf:151",
+      "security/zero-trust-network-firewall/networking.tf:155",
+      "security/zero-trust-network-firewall/networking.tf:163",
+      "security/zero-trust-network-firewall/networking.tf:168",
+      "security/zero-trust-network-firewall/networking.tf:26",
+      "security/zero-trust-network-firewall/networking.tf:28",
+      "security/zero-trust-network-firewall/networking.tf:33",
+      "security/zero-trust-network-firewall/networking.tf:35",
+      "security/zero-trust-network-firewall/networking.tf:40",
+      "security/zero-trust-network-firewall/networking.tf:43",
+      "security/zero-trust-network-firewall/networking.tf:48",
+      "security/zero-trust-network-firewall/networking.tf:5",
+      "security/zero-trust-network-firewall/networking.tf:50",
+      "security/zero-trust-network-firewall/networking.tf:55",
+      "security/zero-trust-network-firewall/networking.tf:57",
+      "security/zero-trust-network-firewall/networking.tf:66",
+      "security/zero-trust-network-firewall/networking.tf:69",
+      "security/zero-trust-network-firewall/networking.tf:8",
+      "security/zero-trust-network-firewall/networking.tf:98",
+      "security/zero-trust-network-firewall/resource-group.tf:1"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "security/zero-trust-network-firewall"
+  },
+  "title": "Zero-trust firewall · Network & controls"
+}

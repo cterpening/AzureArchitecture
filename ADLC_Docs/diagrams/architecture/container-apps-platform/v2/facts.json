@@ -1,0 +1,5970 @@
+{
+  "basis": "declared-source",
+  "coverage": [
+    {
+      "address": "azurerm_application_insights.main",
+      "resourceType": "azurerm_application_insights",
+      "source": {
+        "endLine": 50,
+        "line": 43,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_container_app.apps",
+      "resourceType": "azurerm_container_app",
+      "source": {
+        "endLine": 110,
+        "line": 69,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_container_app_environment.main",
+      "resourceType": "azurerm_container_app_environment",
+      "source": {
+        "endLine": 63,
+        "line": 56,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_container_registry.main",
+      "resourceType": "azurerm_container_registry",
+      "source": {
+        "endLine": 12,
+        "line": 5,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 20,
+        "line": 5,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 41,
+        "line": 34,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 15,
+        "line": 6,
+        "path": "compute/container-apps-microservices/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.acr",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 31,
+        "line": 14,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.main",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 32,
+        "line": 17,
+        "path": "compute/container-apps-microservices/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.servicebus",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 72,
+        "line": 58,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "compute/container-apps-microservices/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_acr_pull",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 37,
+        "line": 33,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_kv_secrets",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 43,
+        "line": 39,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_sb_receiver",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 57,
+        "line": 52,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_sb_sender",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 50,
+        "line": 45,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_servicebus_namespace.main",
+      "resourceType": "azurerm_servicebus_namespace",
+      "source": {
+        "endLine": 44,
+        "line": 37,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_servicebus_queue.notifications",
+      "resourceType": "azurerm_servicebus_queue",
+      "source": {
+        "endLine": 56,
+        "line": 52,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_servicebus_queue.orders",
+      "resourceType": "azurerm_servicebus_queue",
+      "source": {
+        "endLine": 50,
+        "line": 46,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.cae",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 28,
+        "line": 13,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 31,
+        "line": 26,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network.main",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 11,
+        "line": 5,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 7,
+        "line": 3,
+        "path": "compute/container-apps-microservices/locals.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "defaults": [
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 75,
+          "line": 75,
+          "path": "compute/container-apps-microservices/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Basic"
+      },
+      "name": "acr_sku",
+      "required": false,
+      "source": {
+        "endLine": 80,
+        "line": 72,
+        "path": "compute/container-apps-microservices/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 69,
+          "line": 69,
+          "path": "compute/container-apps-microservices/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.10.0.0/23"
+      },
+      "name": "cae_subnet_prefix",
+      "required": false,
+      "source": {
+        "endLine": 70,
+        "line": 66,
+        "path": "compute/container-apps-microservices/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 125,
+          "line": 108,
+          "path": "compute/container-apps-microservices/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": {
+          "api": {
+            "cpu": 0.5,
+            "env_vars": {},
+            "image": "mcr.microsoft.com/azuredocs/containerapps-helloworld:latest",
+            "max_replicas": 10,
+            "memory": "1Gi",
+            "min_replicas": 1
+          },
+          "frontend": {
+            "cpu": 0.25,
+            "env_vars": {},
+            "image": "mcr.microsoft.com/azuredocs/containerapps-helloworld:latest",
+            "max_replicas": 5,
+            "memory": "0.5Gi",
+            "min_replicas": 1
+          }
+        }
+      },
+      "name": "container_apps",
+      "required": false,
+      "source": {
+        "endLine": 126,
+        "line": 98,
+        "path": "compute/container-apps-microservices/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 47,
+          "line": 47,
+          "path": "compute/container-apps-microservices/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Engineering"
+      },
+      "name": "cost_center",
+      "required": false,
+      "source": {
+        "endLine": 48,
+        "line": 44,
+        "path": "compute/container-apps-microservices/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 131,
+          "line": 131,
+          "path": "compute/container-apps-microservices/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      },
+      "name": "enable_monitoring",
+      "required": false,
+      "source": {
+        "endLine": 132,
+        "line": 128,
+        "path": "compute/container-apps-microservices/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 85,
+          "line": 85,
+          "path": "compute/container-apps-microservices/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      },
+      "name": "enable_service_bus",
+      "required": false,
+      "source": {
+        "endLine": 86,
+        "line": 82,
+        "path": "compute/container-apps-microservices/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 13,
+          "line": 13,
+          "path": "compute/container-apps-microservices/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "dev"
+      },
+      "name": "environment",
+      "required": false,
+      "source": {
+        "endLine": 18,
+        "line": 10,
+        "path": "compute/container-apps-microservices/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 23,
+          "line": 23,
+          "path": "compute/container-apps-microservices/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "eastus"
+      },
+      "name": "location",
+      "required": false,
+      "source": {
+        "endLine": 24,
+        "line": 20,
+        "path": "compute/container-apps-microservices/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 53,
+          "line": 53,
+          "path": "compute/container-apps-microservices/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 30
+      },
+      "name": "log_retention_days",
+      "required": false,
+      "source": {
+        "endLine": 58,
+        "line": 50,
+        "path": "compute/container-apps-microservices/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 41,
+          "line": 41,
+          "path": "compute/container-apps-microservices/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "App-Team"
+      },
+      "name": "owner",
+      "required": false,
+      "source": {
+        "endLine": 42,
+        "line": 38,
+        "path": "compute/container-apps-microservices/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": null,
+      "name": "project_name",
+      "required": true,
+      "source": {
+        "endLine": 8,
+        "line": 1,
+        "path": "compute/container-apps-microservices/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 29,
+          "line": 29,
+          "path": "compute/container-apps-microservices/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": ""
+      },
+      "name": "resource_suffix",
+      "required": false,
+      "source": {
+        "endLine": 30,
+        "line": 26,
+        "path": "compute/container-apps-microservices/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 91,
+          "line": 91,
+          "path": "compute/container-apps-microservices/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Standard"
+      },
+      "name": "service_bus_sku",
+      "required": false,
+      "source": {
+        "endLine": 96,
+        "line": 88,
+        "path": "compute/container-apps-microservices/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 35,
+          "line": 35,
+          "path": "compute/container-apps-microservices/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": {}
+      },
+      "name": "tags",
+      "required": false,
+      "source": {
+        "endLine": 36,
+        "line": 32,
+        "path": "compute/container-apps-microservices/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 63,
+          "line": 63,
+          "path": "compute/container-apps-microservices/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.10.0.0/16"
+      },
+      "name": "vnet_address_space",
+      "required": false,
+      "source": {
+        "endLine": 64,
+        "line": 60,
+        "path": "compute/container-apps-microservices/variables.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "unsupported-nested-block",
+      "relatedSources": [],
+      "severity": "warning",
+      "source": {
+        "endLine": 27,
+        "line": 19,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_subnet.cae/delegation"
+    },
+    {
+      "code": "duplicate-declaration",
+      "relatedSources": [
+        {
+          "endLine": 15,
+          "line": 6,
+          "path": "compute/container-apps-microservices/monitoring.tf",
+          "precision": "block"
+        }
+      ],
+      "severity": "error",
+      "source": {
+        "endLine": 41,
+        "line": 34,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_log_analytics_workspace.main"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 71,
+        "line": 71,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "compute/container-apps-microservices/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "compute/container-apps-microservices/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 15,
+        "line": 15,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 60,
+        "line": 60,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "duplicate-declaration",
+      "relatedSources": [
+        {
+          "endLine": 138,
+          "line": 134,
+          "path": "compute/container-apps-microservices/variables.tf",
+          "precision": "block"
+        }
+      ],
+      "severity": "error",
+      "source": {
+        "endLine": 58,
+        "line": 50,
+        "path": "compute/container-apps-microservices/variables.tf",
+        "precision": "block"
+      },
+      "subject": "var.log_retention_days"
+    }
+  ],
+  "engine": "terraform",
+  "locals": [
+    {
+      "name": "local.location",
+      "value": {
+        "display": "var.location",
+        "references": [
+          "var.location"
+        ],
+        "source": {
+          "endLine": 11,
+          "line": 11,
+          "path": "compute/container-apps-microservices/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.resource_group_name",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix, var.environment, var.project_name",
+        "references": [
+          "local.resource_suffix",
+          "var.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 13,
+          "line": 13,
+          "path": "compute/container-apps-microservices/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.resource_suffix",
+      "value": {
+        "display": "var.resource_suffix != \"\" ? var.resource_suffix : random_string.suffix.result",
+        "references": [
+          "random_string.suffix",
+          "var.resource_suffix"
+        ],
+        "source": {
+          "endLine": 13,
+          "line": 12,
+          "path": "compute/container-apps-microservices/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.vnet_name",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix, var.environment, var.project_name",
+        "references": [
+          "local.resource_suffix",
+          "var.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 22,
+          "line": 22,
+          "path": "compute/container-apps-microservices/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    }
+  ],
+  "modules": [],
+  "projection": "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+  "relationships": [
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_servicebus_namespace.main",
+      "id": "edge.08fcefb6192d9156cb27",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 40,
+        "line": 40,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_servicebus_namespace.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_application_insights.main",
+      "id": "edge.1d0422a3bc983ca7eb47",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 46,
+        "line": 46,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_application_insights.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_user_assigned_identity.main",
+      "id": "edge.240437ce52a3bfa0b41c",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 29,
+        "line": 29,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_user_assigned_identity.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_servicebus_namespace.main",
+      "id": "edge.25fd19c19ed32ac79293",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 41,
+        "line": 41,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_servicebus_namespace.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_container_app_environment.main",
+      "id": "edge.2997701ba0aefcca6b3c",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 59,
+        "line": 59,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_container_app_environment.main"
+    },
+    {
+      "detailId": "",
+      "field": "infrastructure_subnet_id",
+      "from": "azurerm_container_app_environment.main",
+      "id": "edge.3031bdceb7d74e23c8d3",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 61,
+        "line": 61,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.cae",
+      "via": "azurerm_container_app_environment.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_container_registry.main",
+      "id": "edge.33df26764e1d971a86fc",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_container_registry.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_key_vault.main",
+      "id": "edge.3e98f036894c55d8142c",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_key_vault.main"
+    },
+    {
+      "detailId": "",
+      "field": "principal_id",
+      "from": "azurerm_role_assignment.identity_kv_secrets",
+      "id": "edge.4951e08e42c1887ae2bd",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 42,
+        "line": 42,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_user_assigned_identity.main",
+      "via": "azurerm_role_assignment.identity_kv_secrets"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_container_app.apps",
+      "id": "edge.517ae91c8f284614463e",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 72,
+        "line": 72,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_container_app.apps"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.servicebus",
+      "id": "edge.5dbf6528f248fcfc14f5",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 61,
+        "line": 61,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_servicebus_namespace.main",
+      "via": "azurerm_monitor_diagnostic_setting.servicebus"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_virtual_network.main",
+      "id": "edge.6879b465537a3d679648",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_virtual_network.main"
+    },
+    {
+      "detailId": "",
+      "field": "container_app_environment_id",
+      "from": "azurerm_container_app.apps",
+      "id": "edge.696f1293a44086eb7fbe",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 73,
+        "line": 73,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_container_app_environment.main",
+      "via": "azurerm_container_app.apps"
+    },
+    {
+      "detailId": "",
+      "field": "principal_id",
+      "from": "azurerm_role_assignment.identity_acr_pull",
+      "id": "edge.6f17b34e35982404b3a5",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 36,
+        "line": 36,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_user_assigned_identity.main",
+      "via": "azurerm_role_assignment.identity_acr_pull"
+    },
+    {
+      "detailId": "",
+      "field": "scope",
+      "from": "azurerm_role_assignment.identity_kv_secrets",
+      "id": "edge.70f28d0a40095fc95c27",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 40,
+        "line": 40,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_key_vault.main",
+      "via": "azurerm_role_assignment.identity_kv_secrets"
+    },
+    {
+      "detailId": "",
+      "field": "principal_id",
+      "from": "azurerm_role_assignment.identity_sb_sender",
+      "id": "edge.80749fc2664dcdcd5623",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 49,
+        "line": 49,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_user_assigned_identity.main",
+      "via": "azurerm_role_assignment.identity_sb_sender"
+    },
+    {
+      "detailId": "",
+      "field": "identity_ids",
+      "from": "azurerm_container_app.apps",
+      "id": "edge.81a912c956d98b49b0c7",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 79,
+        "line": 79,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_user_assigned_identity.main",
+      "via": "azurerm_container_app.apps"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_virtual_network.main",
+      "id": "edge.85483593fa4e29e2ba72",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_virtual_network.main"
+    },
+    {
+      "detailId": "",
+      "field": "scope",
+      "from": "azurerm_role_assignment.identity_sb_sender",
+      "id": "edge.86058daa2e66f827f270",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 47,
+        "line": 47,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_servicebus_namespace.main",
+      "via": "azurerm_role_assignment.identity_sb_sender"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_user_assigned_identity.main",
+      "id": "edge.8ed04f3c900342a29264",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 28,
+        "line": 28,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_user_assigned_identity.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_container_registry.main",
+      "id": "edge.a0982198ef0d94a031ca",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_container_registry.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_key_vault.main",
+      "id": "edge.b0037cf0eb743bcb0e08",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_key_vault.main"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.acr",
+      "id": "edge.b0e1712c0f0d54de0f67",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_container_registry.main",
+      "via": "azurerm_monitor_diagnostic_setting.acr"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.main",
+      "id": "edge.b81a7523fd1db774af41",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 21,
+        "line": 21,
+        "path": "compute/container-apps-microservices/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_container_app_environment.main",
+      "via": "azurerm_monitor_diagnostic_setting.main"
+    },
+    {
+      "detailId": "",
+      "field": "principal_id",
+      "from": "azurerm_role_assignment.identity_sb_receiver",
+      "id": "edge.b8813b9edcd9a58615fa",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 56,
+        "line": 56,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_user_assigned_identity.main",
+      "via": "azurerm_role_assignment.identity_sb_receiver"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_application_insights.main",
+      "id": "edge.c90f9b09c21bc7e70078",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 45,
+        "line": 45,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_application_insights.main"
+    },
+    {
+      "detailId": "",
+      "field": "namespace_id",
+      "from": "azurerm_servicebus_queue.orders",
+      "id": "edge.ca609d1613255c3bc291",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 49,
+        "line": 49,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_servicebus_namespace.main",
+      "via": "azurerm_servicebus_queue.orders"
+    },
+    {
+      "detailId": "",
+      "field": "scope",
+      "from": "azurerm_role_assignment.identity_acr_pull",
+      "id": "edge.cc5ad45780714674d7c9",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 34,
+        "line": 34,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_container_registry.main",
+      "via": "azurerm_role_assignment.identity_acr_pull"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_container_app_environment.main",
+      "id": "edge.dc490094c8dcb2ec9d4f",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 58,
+        "line": 58,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_container_app_environment.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_subnet.cae",
+      "id": "edge.dfc4c062379af3993841",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 15,
+        "line": 15,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.cae"
+    },
+    {
+      "detailId": "",
+      "field": "virtual_network_name",
+      "from": "azurerm_subnet.cae",
+      "id": "edge.e32faf55c9447367102a",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.main",
+      "via": "azurerm_subnet.cae"
+    },
+    {
+      "detailId": "",
+      "field": "namespace_id",
+      "from": "azurerm_servicebus_queue.notifications",
+      "id": "edge.ed2936bed5df2490b283",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 55,
+        "line": 55,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_servicebus_namespace.main",
+      "via": "azurerm_servicebus_queue.notifications"
+    },
+    {
+      "detailId": "",
+      "field": "scope",
+      "from": "azurerm_role_assignment.identity_sb_receiver",
+      "id": "edge.f6f135286d5935a5755a",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 54,
+        "line": 54,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_servicebus_namespace.main",
+      "via": "azurerm_role_assignment.identity_sb_receiver"
+    }
+  ],
+  "resources": [
+    {
+      "address": "azurerm_application_insights.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.de83194ac759b0a9130c",
+      "localName": "main",
+      "resourceType": "azurerm_application_insights",
+      "role": "service",
+      "source": {
+        "endLine": 50,
+        "line": 43,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "typeLabel": "application insights",
+      "values": {
+        "application_type": {
+          "references": [],
+          "source": {
+            "endLine": 48,
+            "line": 48,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "web"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 46,
+            "line": 46,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.app_insights_name",
+          "references": [
+            "local.app_insights_name"
+          ],
+          "source": {
+            "endLine": 44,
+            "line": 44,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 45,
+            "line": 45,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main.id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 47,
+            "line": 47,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_container_app.apps",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.1c95a42dc054bfdd990c",
+          "kind": "identity",
+          "source": {
+            "endLine": 80,
+            "line": 77,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "values": {
+            "identity_ids": {
+              "display": "[azurerm_user_assigned_identity.main.id]",
+              "references": [
+                "azurerm_user_assigned_identity.main"
+              ],
+              "source": {
+                "endLine": 79,
+                "line": 79,
+                "path": "compute/container-apps-microservices/container-apps.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "type": {
+              "references": [],
+              "source": {
+                "endLine": 78,
+                "line": 78,
+                "path": "compute/container-apps-microservices/container-apps.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "UserAssigned"
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "id": "detail.542b38c9e6d6bf8999bd",
+                      "kind": "content",
+                      "source": {
+                        "endLine": 97,
+                        "line": 94,
+                        "path": "compute/container-apps-microservices/container-apps.tf",
+                        "precision": "block"
+                      },
+                      "values": {
+                        "name": {
+                          "display": "env.key",
+                          "references": [
+                            "env.key"
+                          ],
+                          "source": {
+                            "endLine": 95,
+                            "line": 95,
+                            "path": "compute/container-apps-microservices/container-apps.tf",
+                            "precision": "block"
+                          },
+                          "state": "expression"
+                        }
+                      }
+                    }
+                  ],
+                  "id": "detail.0deca4004d7e85a3441a",
+                  "kind": "dynamic",
+                  "source": {
+                    "endLine": 98,
+                    "line": 92,
+                    "path": "compute/container-apps-microservices/container-apps.tf",
+                    "precision": "block"
+                  },
+                  "values": {
+                    "for_each": {
+                      "display": "each.value.env_vars",
+                      "references": [
+                        "each.value"
+                      ],
+                      "source": {
+                        "endLine": 93,
+                        "line": 93,
+                        "path": "compute/container-apps-microservices/container-apps.tf",
+                        "precision": "block"
+                      },
+                      "state": "expression"
+                    }
+                  }
+                }
+              ],
+              "id": "detail.6d278f6c777ee5c3b5c3",
+              "kind": "container",
+              "source": {
+                "endLine": 99,
+                "line": 86,
+                "path": "compute/container-apps-microservices/container-apps.tf",
+                "precision": "block"
+              },
+              "values": {
+                "cpu": {
+                  "display": "each.value.cpu",
+                  "references": [
+                    "each.value"
+                  ],
+                  "source": {
+                    "endLine": 89,
+                    "line": 89,
+                    "path": "compute/container-apps-microservices/container-apps.tf",
+                    "precision": "block"
+                  },
+                  "state": "expression"
+                },
+                "image": {
+                  "display": "each.value.image",
+                  "references": [
+                    "each.value"
+                  ],
+                  "source": {
+                    "endLine": 88,
+                    "line": 88,
+                    "path": "compute/container-apps-microservices/container-apps.tf",
+                    "precision": "block"
+                  },
+                  "state": "expression"
+                },
+                "memory": {
+                  "display": "each.value.memory",
+                  "references": [
+                    "each.value"
+                  ],
+                  "source": {
+                    "endLine": 90,
+                    "line": 90,
+                    "path": "compute/container-apps-microservices/container-apps.tf",
+                    "precision": "block"
+                  },
+                  "state": "expression"
+                },
+                "name": {
+                  "display": "each.key",
+                  "references": [
+                    "each.key"
+                  ],
+                  "source": {
+                    "endLine": 87,
+                    "line": 87,
+                    "path": "compute/container-apps-microservices/container-apps.tf",
+                    "precision": "block"
+                  },
+                  "state": "expression"
+                }
+              }
+            }
+          ],
+          "id": "detail.365d2dd1f2a9ddf785a4",
+          "kind": "template",
+          "source": {
+            "endLine": 100,
+            "line": 82,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "values": {
+            "max_replicas": {
+              "display": "each.value.max_replicas",
+              "references": [
+                "each.value"
+              ],
+              "source": {
+                "endLine": 84,
+                "line": 84,
+                "path": "compute/container-apps-microservices/container-apps.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "min_replicas": {
+              "display": "each.value.min_replicas",
+              "references": [
+                "each.value"
+              ],
+              "source": {
+                "endLine": 83,
+                "line": 83,
+                "path": "compute/container-apps-microservices/container-apps.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "id": "detail.b7bb70e201ba0e8cf664",
+              "kind": "traffic_weight",
+              "source": {
+                "endLine": 108,
+                "line": 105,
+                "path": "compute/container-apps-microservices/container-apps.tf",
+                "precision": "block"
+              },
+              "values": {
+                "latest_revision": {
+                  "references": [],
+                  "source": {
+                    "endLine": 106,
+                    "line": 106,
+                    "path": "compute/container-apps-microservices/container-apps.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": true
+                },
+                "percentage": {
+                  "references": [],
+                  "source": {
+                    "endLine": 107,
+                    "line": 107,
+                    "path": "compute/container-apps-microservices/container-apps.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": 100
+                }
+              }
+            }
+          ],
+          "id": "detail.cef69f4881c74173bb09",
+          "kind": "ingress",
+          "source": {
+            "endLine": 109,
+            "line": 102,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "values": {
+            "external_enabled": {
+              "display": "Unresolved expression; references: each.key",
+              "references": [
+                "each.key"
+              ],
+              "source": {
+                "endLine": 104,
+                "line": 103,
+                "path": "compute/container-apps-microservices/container-apps.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "target_port": {
+              "references": [],
+              "source": {
+                "endLine": 104,
+                "line": 104,
+                "path": "compute/container-apps-microservices/container-apps.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 80
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.7f3247489765cfebb1cd",
+      "localName": "apps",
+      "resourceType": "azurerm_container_app",
+      "role": "service",
+      "source": {
+        "endLine": 110,
+        "line": 69,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "typeLabel": "container app",
+      "values": {
+        "container_app_environment_id": {
+          "display": "azurerm_container_app_environment.main.id",
+          "references": [
+            "azurerm_container_app_environment.main"
+          ],
+          "source": {
+            "endLine": 73,
+            "line": 73,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "for_each": {
+          "display": "var.container_apps",
+          "references": [
+            "var.container_apps"
+          ],
+          "source": {
+            "endLine": 70,
+            "line": 70,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: each.key, local.environment, var.project_name",
+          "references": [
+            "each.key",
+            "local.environment",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 71,
+            "line": 71,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 72,
+            "line": 72,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "revision_mode": {
+          "references": [],
+          "source": {
+            "endLine": 74,
+            "line": 74,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Single"
+        }
+      }
+    },
+    {
+      "address": "azurerm_container_app_environment.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.615fdfd333c7b1eb9837",
+      "localName": "main",
+      "resourceType": "azurerm_container_app_environment",
+      "role": "service",
+      "source": {
+        "endLine": 63,
+        "line": 56,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "typeLabel": "container app environment",
+      "values": {
+        "infrastructure_subnet_id": {
+          "display": "azurerm_subnet.cae.id",
+          "references": [
+            "azurerm_subnet.cae"
+          ],
+          "source": {
+            "endLine": 61,
+            "line": 61,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 59,
+            "line": 59,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main.id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 60,
+            "line": 60,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.cae_name",
+          "references": [
+            "local.cae_name"
+          ],
+          "source": {
+            "endLine": 57,
+            "line": 57,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 58,
+            "line": 58,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_container_registry.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.75d5e1a1b4220981c72b",
+      "localName": "main",
+      "resourceType": "azurerm_container_registry",
+      "role": "service",
+      "source": {
+        "endLine": 12,
+        "line": 5,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "typeLabel": "container registry",
+      "values": {
+        "admin_enabled": {
+          "references": [],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": false
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.acr_name",
+          "references": [
+            "local.acr_name"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "display": "var.acr_sku",
+          "references": [
+            "var.acr_sku"
+          ],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.4a20c09938c07d331341",
+          "kind": "network_acls",
+          "source": {
+            "endLine": 19,
+            "line": 16,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "values": {
+            "bypass": {
+              "references": [],
+              "source": {
+                "endLine": 18,
+                "line": 18,
+                "path": "compute/container-apps-microservices/identity.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AzureServices"
+            },
+            "default_action": {
+              "references": [],
+              "source": {
+                "endLine": 17,
+                "line": 17,
+                "path": "compute/container-apps-microservices/identity.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Allow"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.159bf85082decc289a41",
+      "localName": "main",
+      "resourceType": "azurerm_key_vault",
+      "role": "service",
+      "source": {
+        "endLine": 20,
+        "line": 5,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "typeLabel": "key vault",
+      "values": {
+        "enable_rbac_authorization": {
+          "references": [],
+          "source": {
+            "endLine": 11,
+            "line": 11,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.key_vault_name",
+          "references": [
+            "local.key_vault_name"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "purge_protection_enabled": {
+          "references": [],
+          "source": {
+            "endLine": 13,
+            "line": 13,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku_name": {
+          "references": [],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "standard"
+        },
+        "soft_delete_retention_days": {
+          "references": [],
+          "source": {
+            "endLine": 12,
+            "line": 12,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": 90
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.acr",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.eca04922ff2acee1218a",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 21,
+            "line": 19,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 20,
+                "line": 20,
+                "path": "compute/container-apps-microservices/supporting-services.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "ContainerRegistryLoginEvents"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.19326e3b6ee976ac956e",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 25,
+            "line": 23,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 24,
+                "line": 24,
+                "path": "compute/container-apps-microservices/supporting-services.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "ContainerRegistryRepositoryEvents"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.ffcb1c15d1e17b5de42d",
+          "kind": "metric",
+          "source": {
+            "endLine": 30,
+            "line": 27,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 28,
+                "line": 28,
+                "path": "compute/container-apps-microservices/supporting-services.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllMetrics"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 29,
+                "line": 29,
+                "path": "compute/container-apps-microservices/supporting-services.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.cb02848f694dd4d38e1e",
+      "localName": "acr",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 31,
+        "line": 14,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main.id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 17,
+            "line": 17,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, var.project_name",
+          "references": [
+            "local.environment",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 15,
+            "line": 15,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "target_resource_id": {
+          "display": "azurerm_container_registry.main.id",
+          "references": [
+            "azurerm_container_registry.main"
+          ],
+          "source": {
+            "endLine": 16,
+            "line": 16,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.e6e9e328b3b032f08320",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 26,
+            "line": 24,
+            "path": "compute/container-apps-microservices/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category_group": {
+              "references": [],
+              "source": {
+                "endLine": 25,
+                "line": 25,
+                "path": "compute/container-apps-microservices/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "allLogs"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.8f037ff15f59bce8e85d",
+          "kind": "metric",
+          "source": {
+            "endLine": 31,
+            "line": 28,
+            "path": "compute/container-apps-microservices/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 29,
+                "line": 29,
+                "path": "compute/container-apps-microservices/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllMetrics"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 30,
+                "line": 30,
+                "path": "compute/container-apps-microservices/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.0aeaf716626d4e3bf155",
+      "localName": "main",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 32,
+        "line": 17,
+        "path": "compute/container-apps-microservices/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 18,
+            "line": 18,
+            "path": "compute/container-apps-microservices/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 22,
+            "line": 22,
+            "path": "compute/container-apps-microservices/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment",
+          "references": [
+            "local.environment"
+          ],
+          "source": {
+            "endLine": 20,
+            "line": 20,
+            "path": "compute/container-apps-microservices/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "target_resource_id": {
+          "display": "azurerm_container_app_environment.main.id",
+          "references": [
+            "azurerm_container_app_environment.main"
+          ],
+          "source": {
+            "endLine": 21,
+            "line": 21,
+            "path": "compute/container-apps-microservices/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.servicebus",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.6747f185713570620a7f",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 66,
+            "line": 64,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 65,
+                "line": 65,
+                "path": "compute/container-apps-microservices/supporting-services.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "OperationalLogs"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.5f859a261cccb2c487e9",
+          "kind": "metric",
+          "source": {
+            "endLine": 71,
+            "line": 68,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 69,
+                "line": 69,
+                "path": "compute/container-apps-microservices/supporting-services.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllMetrics"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 70,
+                "line": 70,
+                "path": "compute/container-apps-microservices/supporting-services.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.6e61f1dc35f208c9ce30",
+      "localName": "servicebus",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 72,
+        "line": 58,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "count": {
+          "display": "var.enable_service_bus ? 1 : 0",
+          "references": [
+            "var.enable_service_bus"
+          ],
+          "source": {
+            "endLine": 59,
+            "line": 59,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main.id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 62,
+            "line": 62,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, var.project_name",
+          "references": [
+            "local.environment",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 60,
+            "line": 60,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "target_resource_id": {
+          "display": "azurerm_servicebus_namespace.main[0].id",
+          "references": [
+            "azurerm_servicebus_namespace.main"
+          ],
+          "source": {
+            "endLine": 61,
+            "line": 61,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.ebe811668ff1e7b2a61a",
+      "localName": "main",
+      "resourceType": "azurerm_resource_group",
+      "role": "scope",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "compute/container-apps-microservices/resource-group.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Resource group",
+      "values": {
+        "location": {
+          "display": "local.location",
+          "references": [
+            "local.location"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "compute/container-apps-microservices/resource-group.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.resource_group_name",
+          "references": [
+            "local.resource_group_name"
+          ],
+          "source": {
+            "endLine": 2,
+            "line": 2,
+            "path": "compute/container-apps-microservices/resource-group.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_role_assignment.identity_acr_pull",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.090daee338af68930794",
+      "localName": "identity_acr_pull",
+      "resourceType": "azurerm_role_assignment",
+      "role": "service",
+      "source": {
+        "endLine": 37,
+        "line": 33,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "typeLabel": "role assignment",
+      "values": {
+        "principal_id": {
+          "display": "azurerm_user_assigned_identity.main.principal_id",
+          "references": [
+            "azurerm_user_assigned_identity.main"
+          ],
+          "source": {
+            "endLine": 36,
+            "line": 36,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "role_definition_name": {
+          "references": [],
+          "source": {
+            "endLine": 35,
+            "line": 35,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "AcrPull"
+        },
+        "scope": {
+          "display": "azurerm_container_registry.main.id",
+          "references": [
+            "azurerm_container_registry.main"
+          ],
+          "source": {
+            "endLine": 34,
+            "line": 34,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_role_assignment.identity_kv_secrets",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.b75001d360cd09bfc352",
+      "localName": "identity_kv_secrets",
+      "resourceType": "azurerm_role_assignment",
+      "role": "service",
+      "source": {
+        "endLine": 43,
+        "line": 39,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "typeLabel": "role assignment",
+      "values": {
+        "principal_id": {
+          "display": "azurerm_user_assigned_identity.main.principal_id",
+          "references": [
+            "azurerm_user_assigned_identity.main"
+          ],
+          "source": {
+            "endLine": 42,
+            "line": 42,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "role_definition_name": {
+          "references": [],
+          "source": {
+            "endLine": 41,
+            "line": 41,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Key Vault Secrets User"
+        },
+        "scope": {
+          "display": "azurerm_key_vault.main.id",
+          "references": [
+            "azurerm_key_vault.main"
+          ],
+          "source": {
+            "endLine": 40,
+            "line": 40,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_role_assignment.identity_sb_receiver",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.b86efaf6267ee9434776",
+      "localName": "identity_sb_receiver",
+      "resourceType": "azurerm_role_assignment",
+      "role": "service",
+      "source": {
+        "endLine": 57,
+        "line": 52,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "typeLabel": "role assignment",
+      "values": {
+        "count": {
+          "display": "var.enable_service_bus ? 1 : 0",
+          "references": [
+            "var.enable_service_bus"
+          ],
+          "source": {
+            "endLine": 53,
+            "line": 53,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "principal_id": {
+          "display": "azurerm_user_assigned_identity.main.principal_id",
+          "references": [
+            "azurerm_user_assigned_identity.main"
+          ],
+          "source": {
+            "endLine": 56,
+            "line": 56,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "role_definition_name": {
+          "references": [],
+          "source": {
+            "endLine": 55,
+            "line": 55,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Azure Service Bus Data Receiver"
+        },
+        "scope": {
+          "display": "azurerm_servicebus_namespace.main[0].id",
+          "references": [
+            "azurerm_servicebus_namespace.main"
+          ],
+          "source": {
+            "endLine": 54,
+            "line": 54,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_role_assignment.identity_sb_sender",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.a3c3a8b75288cbf23c0e",
+      "localName": "identity_sb_sender",
+      "resourceType": "azurerm_role_assignment",
+      "role": "service",
+      "source": {
+        "endLine": 50,
+        "line": 45,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "typeLabel": "role assignment",
+      "values": {
+        "count": {
+          "display": "var.enable_service_bus ? 1 : 0",
+          "references": [
+            "var.enable_service_bus"
+          ],
+          "source": {
+            "endLine": 46,
+            "line": 46,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "principal_id": {
+          "display": "azurerm_user_assigned_identity.main.principal_id",
+          "references": [
+            "azurerm_user_assigned_identity.main"
+          ],
+          "source": {
+            "endLine": 49,
+            "line": 49,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "role_definition_name": {
+          "references": [],
+          "source": {
+            "endLine": 48,
+            "line": 48,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Azure Service Bus Data Sender"
+        },
+        "scope": {
+          "display": "azurerm_servicebus_namespace.main[0].id",
+          "references": [
+            "azurerm_servicebus_namespace.main"
+          ],
+          "source": {
+            "endLine": 47,
+            "line": 47,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_servicebus_namespace.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.9d7a41e496cda6942fc6",
+      "localName": "main",
+      "resourceType": "azurerm_servicebus_namespace",
+      "role": "service",
+      "source": {
+        "endLine": 44,
+        "line": 37,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "typeLabel": "servicebus namespace",
+      "values": {
+        "count": {
+          "display": "var.enable_service_bus ? 1 : 0",
+          "references": [
+            "var.enable_service_bus"
+          ],
+          "source": {
+            "endLine": 38,
+            "line": 38,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 41,
+            "line": 41,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.sb_namespace_name",
+          "references": [
+            "local.sb_namespace_name"
+          ],
+          "source": {
+            "endLine": 39,
+            "line": 39,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 40,
+            "line": 40,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "display": "var.service_bus_sku",
+          "references": [
+            "var.service_bus_sku"
+          ],
+          "source": {
+            "endLine": 42,
+            "line": 42,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_servicebus_queue.notifications",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.16a0c8b57ab53a9b6926",
+      "localName": "notifications",
+      "resourceType": "azurerm_servicebus_queue",
+      "role": "service",
+      "source": {
+        "endLine": 56,
+        "line": 52,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "typeLabel": "servicebus queue",
+      "values": {
+        "count": {
+          "display": "var.enable_service_bus ? 1 : 0",
+          "references": [
+            "var.enable_service_bus"
+          ],
+          "source": {
+            "endLine": 53,
+            "line": 53,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 54,
+            "line": 54,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "notifications"
+        },
+        "namespace_id": {
+          "display": "azurerm_servicebus_namespace.main[0].id",
+          "references": [
+            "azurerm_servicebus_namespace.main"
+          ],
+          "source": {
+            "endLine": 55,
+            "line": 55,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_servicebus_queue.orders",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.565aa2aeb07a195008fb",
+      "localName": "orders",
+      "resourceType": "azurerm_servicebus_queue",
+      "role": "service",
+      "source": {
+        "endLine": 50,
+        "line": 46,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "typeLabel": "servicebus queue",
+      "values": {
+        "count": {
+          "display": "var.enable_service_bus ? 1 : 0",
+          "references": [
+            "var.enable_service_bus"
+          ],
+          "source": {
+            "endLine": 47,
+            "line": 47,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 48,
+            "line": 48,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "orders"
+        },
+        "namespace_id": {
+          "display": "azurerm_servicebus_namespace.main[0].id",
+          "references": [
+            "azurerm_servicebus_namespace.main"
+          ],
+          "source": {
+            "endLine": 49,
+            "line": 49,
+            "path": "compute/container-apps-microservices/supporting-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.cae",
+      "blocks": [
+        {
+          "children": [
+            {
+              "children": [],
+              "id": "detail.fe4db4e44d31a1a4e475",
+              "kind": "service_delegation",
+              "source": {
+                "endLine": 26,
+                "line": 21,
+                "path": "compute/container-apps-microservices/container-apps.tf",
+                "precision": "block"
+              },
+              "values": {
+                "actions": {
+                  "references": [],
+                  "source": {
+                    "endLine": 25,
+                    "line": 23,
+                    "path": "compute/container-apps-microservices/container-apps.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": [
+                    "Microsoft.Network/virtualNetworks/subnets/join/action"
+                  ]
+                },
+                "name": {
+                  "references": [],
+                  "source": {
+                    "endLine": 22,
+                    "line": 22,
+                    "path": "compute/container-apps-microservices/container-apps.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": "Microsoft.App/environments"
+                }
+              }
+            }
+          ],
+          "id": "detail.261d9e0b3d5b090e3a93",
+          "kind": "delegation",
+          "source": {
+            "endLine": 27,
+            "line": 19,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "values": {
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 20,
+                "line": 20,
+                "path": "compute/container-apps-microservices/container-apps.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Microsoft.App.environments"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.d2b32e884563cef457b5",
+      "localName": "cae",
+      "resourceType": "azurerm_subnet",
+      "role": "subnet",
+      "source": {
+        "endLine": 28,
+        "line": 13,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet",
+      "values": {
+        "address_prefixes": {
+          "display": "[var.cae_subnet_prefix]",
+          "references": [
+            "var.cae_subnet_prefix"
+          ],
+          "source": {
+            "endLine": 17,
+            "line": 17,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 14,
+            "line": 14,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "snet-cae"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 15,
+            "line": 15,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.main.name",
+          "references": [
+            "azurerm_virtual_network.main"
+          ],
+          "source": {
+            "endLine": 16,
+            "line": 16,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.4a9bd82ad6b4c1517907",
+      "localName": "main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "role": "service",
+      "source": {
+        "endLine": 31,
+        "line": 26,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "typeLabel": "user assigned identity",
+      "values": {
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 29,
+            "line": 29,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.identity_name",
+          "references": [
+            "local.identity_name"
+          ],
+          "source": {
+            "endLine": 27,
+            "line": 27,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 28,
+            "line": 28,
+            "path": "compute/container-apps-microservices/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_virtual_network.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.95f9d075cad5f526613d",
+      "localName": "main",
+      "resourceType": "azurerm_virtual_network",
+      "role": "network",
+      "source": {
+        "endLine": 11,
+        "line": 5,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Virtual network",
+      "values": {
+        "address_space": {
+          "display": "[var.vnet_address_space]",
+          "references": [
+            "var.vnet_address_space"
+          ],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.vnet_name",
+          "references": [
+            "local.vnet_name"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "compute/container-apps-microservices/container-apps.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "random_string.suffix",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.f7f8a6ad3e8617eb4109",
+      "localName": "suffix",
+      "resourceType": "random_string",
+      "role": "service",
+      "source": {
+        "endLine": 7,
+        "line": 3,
+        "path": "compute/container-apps-microservices/locals.tf",
+        "precision": "block"
+      },
+      "typeLabel": "random string",
+      "values": {
+        "length": {
+          "references": [],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "compute/container-apps-microservices/locals.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": 6
+        },
+        "upper": {
+          "references": [],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "compute/container-apps-microservices/locals.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": false
+        }
+      }
+    }
+  ],
+  "settings": [
+    {
+      "block": "resource",
+      "field": "application_type",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 48,
+        "line": 48,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "web",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 48,
+          "line": 48,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "web"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 46,
+        "line": 46,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 46,
+          "line": 46,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 44,
+        "line": 44,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "local.app_insights_name",
+      "value": {
+        "display": "local.app_insights_name",
+        "references": [
+          "local.app_insights_name"
+        ],
+        "source": {
+          "endLine": 44,
+          "line": 44,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 45,
+        "line": 45,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 45,
+          "line": 45,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "workspace_id",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 47,
+        "line": 47,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_log_analytics_workspace.main.id",
+      "value": {
+        "display": "azurerm_log_analytics_workspace.main.id",
+        "references": [
+          "azurerm_log_analytics_workspace.main"
+        ],
+        "source": {
+          "endLine": 47,
+          "line": 47,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "container_app_environment_id",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 73,
+        "line": 73,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_container_app_environment.main.id",
+      "value": {
+        "display": "azurerm_container_app_environment.main.id",
+        "references": [
+          "azurerm_container_app_environment.main"
+        ],
+        "source": {
+          "endLine": 73,
+          "line": 73,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "for_each",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 70,
+        "line": 70,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "var.container_apps [INPUT DEFAULT: var.container_apps default {\"api\": {\"cpu\": 0.5, \"env_vars\": {}, \"image\": \"mcr.microsoft.com/azuredocs/containerapps-helloworld:latest\", \"max_replicas\": 10, \"memory\": \"1Gi\", \"min_replicas\": 1}, \"frontend\": {\"cpu\": 0.25, \"env_vars\": {}, \"image\": \"mcr.microsoft.com/azuredocs/containerapps-helloworld:latest\", \"max_replicas\": 5, \"memory\": \"0.5Gi\", \"min_replicas\": 1}}]",
+      "value": {
+        "display": "var.container_apps",
+        "references": [
+          "var.container_apps"
+        ],
+        "source": {
+          "endLine": 70,
+          "line": 70,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 71,
+        "line": 71,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: each.key, local.environment, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: each.key, local.environment, var.project_name",
+        "references": [
+          "each.key",
+          "local.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 71,
+          "line": 71,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 72,
+        "line": 72,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 72,
+          "line": 72,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "revision_mode",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 74,
+        "line": 74,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "Single",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 74,
+          "line": 74,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Single"
+      }
+    },
+    {
+      "block": "resource/identity[@L77]",
+      "field": "identity_ids",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 79,
+        "line": 79,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "[azurerm_user_assigned_identity.main.id]",
+      "value": {
+        "display": "[azurerm_user_assigned_identity.main.id]",
+        "references": [
+          "azurerm_user_assigned_identity.main"
+        ],
+        "source": {
+          "endLine": 79,
+          "line": 79,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/identity[@L77]",
+      "field": "type",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 78,
+        "line": 78,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "UserAssigned",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 78,
+          "line": 78,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "UserAssigned"
+      }
+    },
+    {
+      "block": "resource/template[@L82]",
+      "field": "max_replicas",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 84,
+        "line": 84,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "each.value.max_replicas",
+      "value": {
+        "display": "each.value.max_replicas",
+        "references": [
+          "each.value"
+        ],
+        "source": {
+          "endLine": 84,
+          "line": 84,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/template[@L82]",
+      "field": "min_replicas",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 83,
+        "line": 83,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "each.value.min_replicas",
+      "value": {
+        "display": "each.value.min_replicas",
+        "references": [
+          "each.value"
+        ],
+        "source": {
+          "endLine": 83,
+          "line": 83,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/template[@L82]/container[@L86]",
+      "field": "cpu",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 89,
+        "line": 89,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "each.value.cpu",
+      "value": {
+        "display": "each.value.cpu",
+        "references": [
+          "each.value"
+        ],
+        "source": {
+          "endLine": 89,
+          "line": 89,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/template[@L82]/container[@L86]",
+      "field": "image",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 88,
+        "line": 88,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "each.value.image",
+      "value": {
+        "display": "each.value.image",
+        "references": [
+          "each.value"
+        ],
+        "source": {
+          "endLine": 88,
+          "line": 88,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/template[@L82]/container[@L86]",
+      "field": "memory",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 90,
+        "line": 90,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "each.value.memory",
+      "value": {
+        "display": "each.value.memory",
+        "references": [
+          "each.value"
+        ],
+        "source": {
+          "endLine": 90,
+          "line": 90,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/template[@L82]/container[@L86]",
+      "field": "name",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 87,
+        "line": 87,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "each.key",
+      "value": {
+        "display": "each.key",
+        "references": [
+          "each.key"
+        ],
+        "source": {
+          "endLine": 87,
+          "line": 87,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/template[@L82]/container[@L86]/dynamic[env]",
+      "field": "for_each",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 93,
+        "line": 93,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "each.value.env_vars",
+      "value": {
+        "display": "each.value.env_vars",
+        "references": [
+          "each.value"
+        ],
+        "source": {
+          "endLine": 93,
+          "line": 93,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/template[@L82]/container[@L86]/dynamic[env]/content[@L94]",
+      "field": "name",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 95,
+        "line": 95,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "env.key",
+      "value": {
+        "display": "env.key",
+        "references": [
+          "env.key"
+        ],
+        "source": {
+          "endLine": 95,
+          "line": 95,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/ingress[@L102]",
+      "field": "external_enabled",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 104,
+        "line": 103,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: each.key",
+      "value": {
+        "display": "Unresolved expression; references: each.key",
+        "references": [
+          "each.key"
+        ],
+        "source": {
+          "endLine": 104,
+          "line": 103,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/ingress[@L102]",
+      "field": "target_port",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 104,
+        "line": 104,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "80",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 104,
+          "line": 104,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 80
+      }
+    },
+    {
+      "block": "resource/ingress[@L102]/traffic_weight[@L105]",
+      "field": "latest_revision",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 106,
+        "line": 106,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 106,
+          "line": 106,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource/ingress[@L102]/traffic_weight[@L105]",
+      "field": "percentage",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 107,
+        "line": 107,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "100",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 107,
+          "line": 107,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 100
+      }
+    },
+    {
+      "block": "resource",
+      "field": "infrastructure_subnet_id",
+      "resource": "azurerm_container_app_environment.main",
+      "source": {
+        "endLine": 61,
+        "line": 61,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_subnet.cae.id",
+      "value": {
+        "display": "azurerm_subnet.cae.id",
+        "references": [
+          "azurerm_subnet.cae"
+        ],
+        "source": {
+          "endLine": 61,
+          "line": 61,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_container_app_environment.main",
+      "source": {
+        "endLine": 59,
+        "line": 59,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 59,
+          "line": 59,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "log_analytics_workspace_id",
+      "resource": "azurerm_container_app_environment.main",
+      "source": {
+        "endLine": 60,
+        "line": 60,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_log_analytics_workspace.main.id",
+      "value": {
+        "display": "azurerm_log_analytics_workspace.main.id",
+        "references": [
+          "azurerm_log_analytics_workspace.main"
+        ],
+        "source": {
+          "endLine": 60,
+          "line": 60,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_container_app_environment.main",
+      "source": {
+        "endLine": 57,
+        "line": 57,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "local.cae_name",
+      "value": {
+        "display": "local.cae_name",
+        "references": [
+          "local.cae_name"
+        ],
+        "source": {
+          "endLine": 57,
+          "line": 57,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_container_app_environment.main",
+      "source": {
+        "endLine": 58,
+        "line": 58,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 58,
+          "line": 58,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "admin_enabled",
+      "resource": "azurerm_container_registry.main",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "false",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 10,
+          "line": 10,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": false
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_container_registry.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 8,
+          "line": 8,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_container_registry.main",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "local.acr_name",
+      "value": {
+        "display": "local.acr_name",
+        "references": [
+          "local.acr_name"
+        ],
+        "source": {
+          "endLine": 6,
+          "line": 6,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_container_registry.main",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 7,
+          "line": 7,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "sku",
+      "resource": "azurerm_container_registry.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "var.acr_sku [INPUT DEFAULT: var.acr_sku default Basic]",
+      "value": {
+        "display": "var.acr_sku",
+        "references": [
+          "var.acr_sku"
+        ],
+        "source": {
+          "endLine": 9,
+          "line": 9,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "enable_rbac_authorization",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 11,
+          "line": 11,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 8,
+          "line": 8,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "local.key_vault_name",
+      "value": {
+        "display": "local.key_vault_name",
+        "references": [
+          "local.key_vault_name"
+        ],
+        "source": {
+          "endLine": 6,
+          "line": 6,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "purge_protection_enabled",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 13,
+        "line": 13,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 13,
+          "line": 13,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 7,
+          "line": 7,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "sku_name",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "standard",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 10,
+          "line": 10,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "standard"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "soft_delete_retention_days",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "90",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 12,
+          "line": 12,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 90
+      }
+    },
+    {
+      "block": "resource/network_acls[@L16]",
+      "field": "bypass",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "AzureServices",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 18,
+          "line": 18,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AzureServices"
+      }
+    },
+    {
+      "block": "resource/network_acls[@L16]",
+      "field": "default_action",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 17,
+        "line": 17,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "Allow",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 17,
+          "line": 17,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Allow"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "log_analytics_workspace_id",
+      "resource": "azurerm_monitor_diagnostic_setting.acr",
+      "source": {
+        "endLine": 17,
+        "line": 17,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_log_analytics_workspace.main.id",
+      "value": {
+        "display": "azurerm_log_analytics_workspace.main.id",
+        "references": [
+          "azurerm_log_analytics_workspace.main"
+        ],
+        "source": {
+          "endLine": 17,
+          "line": 17,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_monitor_diagnostic_setting.acr",
+      "source": {
+        "endLine": 15,
+        "line": 15,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, var.project_name",
+        "references": [
+          "local.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 15,
+          "line": 15,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "target_resource_id",
+      "resource": "azurerm_monitor_diagnostic_setting.acr",
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_container_registry.main.id",
+      "value": {
+        "display": "azurerm_container_registry.main.id",
+        "references": [
+          "azurerm_container_registry.main"
+        ],
+        "source": {
+          "endLine": 16,
+          "line": 16,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/enabled_log[@L19]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.acr",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "ContainerRegistryLoginEvents",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 20,
+          "line": 20,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "ContainerRegistryLoginEvents"
+      }
+    },
+    {
+      "block": "resource/enabled_log[@L23]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.acr",
+      "source": {
+        "endLine": 24,
+        "line": 24,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "ContainerRegistryRepositoryEvents",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 24,
+          "line": 24,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "ContainerRegistryRepositoryEvents"
+      }
+    },
+    {
+      "block": "resource/metric[@L27]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.acr",
+      "source": {
+        "endLine": 28,
+        "line": 28,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "AllMetrics",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 28,
+          "line": 28,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AllMetrics"
+      }
+    },
+    {
+      "block": "resource/metric[@L27]",
+      "field": "enabled",
+      "resource": "azurerm_monitor_diagnostic_setting.acr",
+      "source": {
+        "endLine": 29,
+        "line": 29,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 29,
+          "line": 29,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_monitor_diagnostic_setting.main",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "compute/container-apps-microservices/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_monitoring ? 1 : 0 [INPUT DEFAULT: var.enable_monitoring default true]",
+      "value": {
+        "display": "var.enable_monitoring ? 1 : 0",
+        "references": [
+          "var.enable_monitoring"
+        ],
+        "source": {
+          "endLine": 18,
+          "line": 18,
+          "path": "compute/container-apps-microservices/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "log_analytics_workspace_id",
+      "resource": "azurerm_monitor_diagnostic_setting.main",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "compute/container-apps-microservices/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_log_analytics_workspace.main[0].id",
+      "value": {
+        "display": "azurerm_log_analytics_workspace.main[0].id",
+        "references": [
+          "azurerm_log_analytics_workspace.main"
+        ],
+        "source": {
+          "endLine": 22,
+          "line": 22,
+          "path": "compute/container-apps-microservices/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_monitor_diagnostic_setting.main",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "compute/container-apps-microservices/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment",
+      "value": {
+        "display": "Unresolved expression; references: local.environment",
+        "references": [
+          "local.environment"
+        ],
+        "source": {
+          "endLine": 20,
+          "line": 20,
+          "path": "compute/container-apps-microservices/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "target_resource_id",
+      "resource": "azurerm_monitor_diagnostic_setting.main",
+      "source": {
+        "endLine": 21,
+        "line": 21,
+        "path": "compute/container-apps-microservices/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_container_app_environment.main.id",
+      "value": {
+        "display": "azurerm_container_app_environment.main.id",
+        "references": [
+          "azurerm_container_app_environment.main"
+        ],
+        "source": {
+          "endLine": 21,
+          "line": 21,
+          "path": "compute/container-apps-microservices/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/enabled_log[@L24]",
+      "field": "category_group",
+      "resource": "azurerm_monitor_diagnostic_setting.main",
+      "source": {
+        "endLine": 25,
+        "line": 25,
+        "path": "compute/container-apps-microservices/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "allLogs",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 25,
+          "line": 25,
+          "path": "compute/container-apps-microservices/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "allLogs"
+      }
+    },
+    {
+      "block": "resource/metric[@L28]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.main",
+      "source": {
+        "endLine": 29,
+        "line": 29,
+        "path": "compute/container-apps-microservices/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "AllMetrics",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 29,
+          "line": 29,
+          "path": "compute/container-apps-microservices/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AllMetrics"
+      }
+    },
+    {
+      "block": "resource/metric[@L28]",
+      "field": "enabled",
+      "resource": "azurerm_monitor_diagnostic_setting.main",
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "compute/container-apps-microservices/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 30,
+          "line": 30,
+          "path": "compute/container-apps-microservices/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_monitor_diagnostic_setting.servicebus",
+      "source": {
+        "endLine": 59,
+        "line": 59,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_service_bus ? 1 : 0 [INPUT DEFAULT: var.enable_service_bus default true]",
+      "value": {
+        "display": "var.enable_service_bus ? 1 : 0",
+        "references": [
+          "var.enable_service_bus"
+        ],
+        "source": {
+          "endLine": 59,
+          "line": 59,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "log_analytics_workspace_id",
+      "resource": "azurerm_monitor_diagnostic_setting.servicebus",
+      "source": {
+        "endLine": 62,
+        "line": 62,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_log_analytics_workspace.main.id",
+      "value": {
+        "display": "azurerm_log_analytics_workspace.main.id",
+        "references": [
+          "azurerm_log_analytics_workspace.main"
+        ],
+        "source": {
+          "endLine": 62,
+          "line": 62,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_monitor_diagnostic_setting.servicebus",
+      "source": {
+        "endLine": 60,
+        "line": 60,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, var.project_name",
+        "references": [
+          "local.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 60,
+          "line": 60,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "target_resource_id",
+      "resource": "azurerm_monitor_diagnostic_setting.servicebus",
+      "source": {
+        "endLine": 61,
+        "line": 61,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_servicebus_namespace.main[0].id",
+      "value": {
+        "display": "azurerm_servicebus_namespace.main[0].id",
+        "references": [
+          "azurerm_servicebus_namespace.main"
+        ],
+        "source": {
+          "endLine": 61,
+          "line": 61,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/enabled_log[@L64]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.servicebus",
+      "source": {
+        "endLine": 65,
+        "line": 65,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "OperationalLogs",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 65,
+          "line": 65,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "OperationalLogs"
+      }
+    },
+    {
+      "block": "resource/metric[@L68]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.servicebus",
+      "source": {
+        "endLine": 69,
+        "line": 69,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "AllMetrics",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 69,
+          "line": 69,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AllMetrics"
+      }
+    },
+    {
+      "block": "resource/metric[@L68]",
+      "field": "enabled",
+      "resource": "azurerm_monitor_diagnostic_setting.servicebus",
+      "source": {
+        "endLine": 70,
+        "line": 70,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 70,
+          "line": 70,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "compute/container-apps-microservices/resource-group.tf",
+        "precision": "block"
+      },
+      "text": "local.location",
+      "value": {
+        "display": "local.location",
+        "references": [
+          "local.location"
+        ],
+        "source": {
+          "endLine": 3,
+          "line": 3,
+          "path": "compute/container-apps-microservices/resource-group.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 2,
+        "line": 2,
+        "path": "compute/container-apps-microservices/resource-group.tf",
+        "precision": "block"
+      },
+      "text": "local.resource_group_name",
+      "value": {
+        "display": "local.resource_group_name",
+        "references": [
+          "local.resource_group_name"
+        ],
+        "source": {
+          "endLine": 2,
+          "line": 2,
+          "path": "compute/container-apps-microservices/resource-group.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "principal_id",
+      "resource": "azurerm_role_assignment.identity_acr_pull",
+      "source": {
+        "endLine": 36,
+        "line": 36,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_user_assigned_identity.main.principal_id",
+      "value": {
+        "display": "azurerm_user_assigned_identity.main.principal_id",
+        "references": [
+          "azurerm_user_assigned_identity.main"
+        ],
+        "source": {
+          "endLine": 36,
+          "line": 36,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "role_definition_name",
+      "resource": "azurerm_role_assignment.identity_acr_pull",
+      "source": {
+        "endLine": 35,
+        "line": 35,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "AcrPull",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 35,
+          "line": 35,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AcrPull"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "scope",
+      "resource": "azurerm_role_assignment.identity_acr_pull",
+      "source": {
+        "endLine": 34,
+        "line": 34,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_container_registry.main.id",
+      "value": {
+        "display": "azurerm_container_registry.main.id",
+        "references": [
+          "azurerm_container_registry.main"
+        ],
+        "source": {
+          "endLine": 34,
+          "line": 34,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "principal_id",
+      "resource": "azurerm_role_assignment.identity_kv_secrets",
+      "source": {
+        "endLine": 42,
+        "line": 42,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_user_assigned_identity.main.principal_id",
+      "value": {
+        "display": "azurerm_user_assigned_identity.main.principal_id",
+        "references": [
+          "azurerm_user_assigned_identity.main"
+        ],
+        "source": {
+          "endLine": 42,
+          "line": 42,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "role_definition_name",
+      "resource": "azurerm_role_assignment.identity_kv_secrets",
+      "source": {
+        "endLine": 41,
+        "line": 41,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "Key Vault Secrets User",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 41,
+          "line": 41,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Key Vault Secrets User"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "scope",
+      "resource": "azurerm_role_assignment.identity_kv_secrets",
+      "source": {
+        "endLine": 40,
+        "line": 40,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_key_vault.main.id",
+      "value": {
+        "display": "azurerm_key_vault.main.id",
+        "references": [
+          "azurerm_key_vault.main"
+        ],
+        "source": {
+          "endLine": 40,
+          "line": 40,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_role_assignment.identity_sb_receiver",
+      "source": {
+        "endLine": 53,
+        "line": 53,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_service_bus ? 1 : 0 [INPUT DEFAULT: var.enable_service_bus default true]",
+      "value": {
+        "display": "var.enable_service_bus ? 1 : 0",
+        "references": [
+          "var.enable_service_bus"
+        ],
+        "source": {
+          "endLine": 53,
+          "line": 53,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "principal_id",
+      "resource": "azurerm_role_assignment.identity_sb_receiver",
+      "source": {
+        "endLine": 56,
+        "line": 56,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_user_assigned_identity.main.principal_id",
+      "value": {
+        "display": "azurerm_user_assigned_identity.main.principal_id",
+        "references": [
+          "azurerm_user_assigned_identity.main"
+        ],
+        "source": {
+          "endLine": 56,
+          "line": 56,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "role_definition_name",
+      "resource": "azurerm_role_assignment.identity_sb_receiver",
+      "source": {
+        "endLine": 55,
+        "line": 55,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "Azure Service Bus Data Receiver",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 55,
+          "line": 55,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Azure Service Bus Data Receiver"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "scope",
+      "resource": "azurerm_role_assignment.identity_sb_receiver",
+      "source": {
+        "endLine": 54,
+        "line": 54,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_servicebus_namespace.main[0].id",
+      "value": {
+        "display": "azurerm_servicebus_namespace.main[0].id",
+        "references": [
+          "azurerm_servicebus_namespace.main"
+        ],
+        "source": {
+          "endLine": 54,
+          "line": 54,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_role_assignment.identity_sb_sender",
+      "source": {
+        "endLine": 46,
+        "line": 46,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_service_bus ? 1 : 0 [INPUT DEFAULT: var.enable_service_bus default true]",
+      "value": {
+        "display": "var.enable_service_bus ? 1 : 0",
+        "references": [
+          "var.enable_service_bus"
+        ],
+        "source": {
+          "endLine": 46,
+          "line": 46,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "principal_id",
+      "resource": "azurerm_role_assignment.identity_sb_sender",
+      "source": {
+        "endLine": 49,
+        "line": 49,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_user_assigned_identity.main.principal_id",
+      "value": {
+        "display": "azurerm_user_assigned_identity.main.principal_id",
+        "references": [
+          "azurerm_user_assigned_identity.main"
+        ],
+        "source": {
+          "endLine": 49,
+          "line": 49,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "role_definition_name",
+      "resource": "azurerm_role_assignment.identity_sb_sender",
+      "source": {
+        "endLine": 48,
+        "line": 48,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "Azure Service Bus Data Sender",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 48,
+          "line": 48,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Azure Service Bus Data Sender"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "scope",
+      "resource": "azurerm_role_assignment.identity_sb_sender",
+      "source": {
+        "endLine": 47,
+        "line": 47,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_servicebus_namespace.main[0].id",
+      "value": {
+        "display": "azurerm_servicebus_namespace.main[0].id",
+        "references": [
+          "azurerm_servicebus_namespace.main"
+        ],
+        "source": {
+          "endLine": 47,
+          "line": 47,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_servicebus_namespace.main",
+      "source": {
+        "endLine": 38,
+        "line": 38,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_service_bus ? 1 : 0 [INPUT DEFAULT: var.enable_service_bus default true]",
+      "value": {
+        "display": "var.enable_service_bus ? 1 : 0",
+        "references": [
+          "var.enable_service_bus"
+        ],
+        "source": {
+          "endLine": 38,
+          "line": 38,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_servicebus_namespace.main",
+      "source": {
+        "endLine": 41,
+        "line": 41,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 41,
+          "line": 41,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_servicebus_namespace.main",
+      "source": {
+        "endLine": 39,
+        "line": 39,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "local.sb_namespace_name",
+      "value": {
+        "display": "local.sb_namespace_name",
+        "references": [
+          "local.sb_namespace_name"
+        ],
+        "source": {
+          "endLine": 39,
+          "line": 39,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_servicebus_namespace.main",
+      "source": {
+        "endLine": 40,
+        "line": 40,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 40,
+          "line": 40,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "sku",
+      "resource": "azurerm_servicebus_namespace.main",
+      "source": {
+        "endLine": 42,
+        "line": 42,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "var.service_bus_sku [INPUT DEFAULT: var.service_bus_sku default Standard]",
+      "value": {
+        "display": "var.service_bus_sku",
+        "references": [
+          "var.service_bus_sku"
+        ],
+        "source": {
+          "endLine": 42,
+          "line": 42,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_servicebus_queue.notifications",
+      "source": {
+        "endLine": 53,
+        "line": 53,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_service_bus ? 1 : 0 [INPUT DEFAULT: var.enable_service_bus default true]",
+      "value": {
+        "display": "var.enable_service_bus ? 1 : 0",
+        "references": [
+          "var.enable_service_bus"
+        ],
+        "source": {
+          "endLine": 53,
+          "line": 53,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_servicebus_queue.notifications",
+      "source": {
+        "endLine": 54,
+        "line": 54,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "notifications",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 54,
+          "line": 54,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "notifications"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "namespace_id",
+      "resource": "azurerm_servicebus_queue.notifications",
+      "source": {
+        "endLine": 55,
+        "line": 55,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_servicebus_namespace.main[0].id",
+      "value": {
+        "display": "azurerm_servicebus_namespace.main[0].id",
+        "references": [
+          "azurerm_servicebus_namespace.main"
+        ],
+        "source": {
+          "endLine": 55,
+          "line": 55,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_servicebus_queue.orders",
+      "source": {
+        "endLine": 47,
+        "line": 47,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_service_bus ? 1 : 0 [INPUT DEFAULT: var.enable_service_bus default true]",
+      "value": {
+        "display": "var.enable_service_bus ? 1 : 0",
+        "references": [
+          "var.enable_service_bus"
+        ],
+        "source": {
+          "endLine": 47,
+          "line": 47,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_servicebus_queue.orders",
+      "source": {
+        "endLine": 48,
+        "line": 48,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "orders",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 48,
+          "line": 48,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "orders"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "namespace_id",
+      "resource": "azurerm_servicebus_queue.orders",
+      "source": {
+        "endLine": 49,
+        "line": 49,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_servicebus_namespace.main[0].id",
+      "value": {
+        "display": "azurerm_servicebus_namespace.main[0].id",
+        "references": [
+          "azurerm_servicebus_namespace.main"
+        ],
+        "source": {
+          "endLine": 49,
+          "line": 49,
+          "path": "compute/container-apps-microservices/supporting-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "address_prefixes",
+      "resource": "azurerm_subnet.cae",
+      "source": {
+        "endLine": 17,
+        "line": 17,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "[var.cae_subnet_prefix] [INPUT DEFAULT: var.cae_subnet_prefix default 10.10.0.0/23]",
+      "value": {
+        "display": "[var.cae_subnet_prefix]",
+        "references": [
+          "var.cae_subnet_prefix"
+        ],
+        "source": {
+          "endLine": 17,
+          "line": 17,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_subnet.cae",
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "snet-cae",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 14,
+          "line": 14,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "snet-cae"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_subnet.cae",
+      "source": {
+        "endLine": 15,
+        "line": 15,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 15,
+          "line": 15,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "virtual_network_name",
+      "resource": "azurerm_subnet.cae",
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_virtual_network.main.name",
+      "value": {
+        "display": "azurerm_virtual_network.main.name",
+        "references": [
+          "azurerm_virtual_network.main"
+        ],
+        "source": {
+          "endLine": 16,
+          "line": 16,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/delegation[Microsoft.App.environments]",
+      "field": "name",
+      "resource": "azurerm_subnet.cae",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "Microsoft.App.environments",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 20,
+          "line": 20,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Microsoft.App.environments"
+      }
+    },
+    {
+      "block": "resource/delegation[Microsoft.App.environments]/service_delegation[Microsoft.App/environments]",
+      "field": "actions",
+      "resource": "azurerm_subnet.cae",
+      "source": {
+        "endLine": 25,
+        "line": 23,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "[\"Microsoft.Network/virtualNetworks/subnets/join/action\"]",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 25,
+          "line": 23,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": [
+          "Microsoft.Network/virtualNetworks/subnets/join/action"
+        ]
+      }
+    },
+    {
+      "block": "resource/delegation[Microsoft.App.environments]/service_delegation[Microsoft.App/environments]",
+      "field": "name",
+      "resource": "azurerm_subnet.cae",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "Microsoft.App/environments",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 22,
+          "line": 22,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Microsoft.App/environments"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 29,
+        "line": 29,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 29,
+          "line": 29,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 27,
+        "line": 27,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "local.identity_name",
+      "value": {
+        "display": "local.identity_name",
+        "references": [
+          "local.identity_name"
+        ],
+        "source": {
+          "endLine": 27,
+          "line": 27,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 28,
+        "line": 28,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 28,
+          "line": 28,
+          "path": "compute/container-apps-microservices/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "address_space",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "[var.vnet_address_space] [INPUT DEFAULT: var.vnet_address_space default 10.10.0.0/16]",
+      "value": {
+        "display": "[var.vnet_address_space]",
+        "references": [
+          "var.vnet_address_space"
+        ],
+        "source": {
+          "endLine": 9,
+          "line": 9,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 8,
+          "line": 8,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "local.vnet_name",
+      "value": {
+        "display": "local.vnet_name",
+        "references": [
+          "local.vnet_name"
+        ],
+        "source": {
+          "endLine": 6,
+          "line": 6,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 7,
+          "line": 7,
+          "path": "compute/container-apps-microservices/container-apps.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "length",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "compute/container-apps-microservices/locals.tf",
+        "precision": "block"
+      },
+      "text": "6",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 4,
+          "line": 4,
+          "path": "compute/container-apps-microservices/locals.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 6
+      }
+    },
+    {
+      "block": "resource",
+      "field": "upper",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "compute/container-apps-microservices/locals.tf",
+        "precision": "block"
+      },
+      "text": "false",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 6,
+          "line": 6,
+          "path": "compute/container-apps-microservices/locals.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": false
+      }
+    }
+  ],
+  "sourceDirectory": "compute/container-apps-microservices",
+  "status": "diagnostic-draft",
+  "unprojectedFields": [
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 49,
+        "line": 49,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 75,
+        "line": 75,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/template[@L82]/container[@L86]/dynamic[env]/content[@L94]",
+      "field": "value",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_container_app.apps",
+      "source": {
+        "endLine": 96,
+        "line": 96,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_container_app_environment.main",
+      "source": {
+        "endLine": 62,
+        "line": 62,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_container_registry.main",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "compute/container-apps-microservices/resource-group.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_servicebus_namespace.main",
+      "source": {
+        "endLine": 43,
+        "line": 43,
+        "path": "compute/container-apps-microservices/supporting-services.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "compute/container-apps-microservices/identity.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "compute/container-apps-microservices/container-apps.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "compute/container-apps-microservices/locals.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "version": "1.0.0"
+}

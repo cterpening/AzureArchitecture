@@ -1,0 +1,188 @@
+{
+  "date": "2026-10-25",
+  "browser": "Microsoft Edge via Playwright, local file URLs",
+  "results": [
+    {
+      "case": "gaming-platform",
+      "resources": 62,
+      "localLinks": 510,
+      "sourceLineLinks": 498,
+      "desktopViewport": [
+        1440,
+        1000
+      ],
+      "mobileViewport": [
+        390,
+        844
+      ],
+      "failures": [],
+      "externalAssetRequests": [],
+      "indexSha256": "e2a39ec1bb06168822c0a6b4fb10997daf457ec6ffa0199015f910fa9ad0b2ff"
+    },
+    {
+      "case": "sap-platform",
+      "resources": 56,
+      "localLinks": 560,
+      "sourceLineLinks": 548,
+      "desktopViewport": [
+        1440,
+        1000
+      ],
+      "mobileViewport": [
+        390,
+        844
+      ],
+      "failures": [],
+      "externalAssetRequests": [],
+      "indexSha256": "ffe5a697fcea9aede1dc1151ab9609e9bd17cdb3c1014e76f03701e96804f158"
+    },
+    {
+      "case": "iot-telemetry",
+      "resources": 47,
+      "localLinks": 466,
+      "sourceLineLinks": 454,
+      "desktopViewport": [
+        1440,
+        1000
+      ],
+      "mobileViewport": [
+        390,
+        844
+      ],
+      "failures": [],
+      "externalAssetRequests": [],
+      "indexSha256": "b00bcc50835f2aa8b69311015f8862537507764974ac851c8a4fe8772c0254ab"
+    },
+    {
+      "case": "streaming-analytics",
+      "resources": 35,
+      "localLinks": 380,
+      "sourceLineLinks": 368,
+      "desktopViewport": [
+        1440,
+        1000
+      ],
+      "mobileViewport": [
+        390,
+        844
+      ],
+      "failures": [],
+      "externalAssetRequests": [],
+      "indexSha256": "290f688d447f55e79d18a1ecb661edeb95e66424621f69936bad3aa289611f13"
+    },
+    {
+      "case": "event-integration",
+      "resources": 32,
+      "localLinks": 243,
+      "sourceLineLinks": 231,
+      "desktopViewport": [
+        1440,
+        1000
+      ],
+      "mobileViewport": [
+        390,
+        844
+      ],
+      "failures": [],
+      "externalAssetRequests": [],
+      "indexSha256": "00fd98be3e02b287f6dcde532f24df54c6c19b88a00ed9e8ec3277334e62d7b9"
+    },
+    {
+      "case": "api-gateway-platform",
+      "resources": 29,
+      "localLinks": 281,
+      "sourceLineLinks": 269,
+      "desktopViewport": [
+        1440,
+        1000
+      ],
+      "mobileViewport": [
+        390,
+        844
+      ],
+      "failures": [],
+      "externalAssetRequests": [],
+      "indexSha256": "506c6e5ec9a32aa4c89ab30e9b99ca89263989fe36564cdcc1d314b49d5d2f8c"
+    },
+    {
+      "case": "mission-critical-platform",
+      "resources": 21,
+      "localLinks": 190,
+      "sourceLineLinks": 178,
+      "desktopViewport": [
+        1440,
+        1000
+      ],
+      "mobileViewport": [
+        390,
+        844
+      ],
+      "failures": [],
+      "externalAssetRequests": [],
+      "indexSha256": "a5d80bf351d6a150ff12cfa79e1543f6699df438721660154a5e3e41b5c85091"
+    },
+    {
+      "case": "mlops-platform",
+      "resources": 22,
+      "localLinks": 179,
+      "sourceLineLinks": 167,
+      "desktopViewport": [
+        1440,
+        1000
+      ],
+      "mobileViewport": [
+        390,
+        844
+      ],
+      "failures": [],
+      "externalAssetRequests": [],
+      "indexSha256": "f55a9c202e77a0816593cfc0b292a7e3c9531d29bd94b39aafa8786db94427e0"
+    },
+    {
+      "case": "synapse-platform",
+      "resources": 17,
+      "localLinks": 144,
+      "sourceLineLinks": 132,
+      "desktopViewport": [
+        1440,
+        1000
+      ],
+      "mobileViewport": [
+        390,
+        844
+      ],
+      "failures": [],
+      "externalAssetRequests": [],
+      "indexSha256": "70729a6ad2b9ad2008e532db267eb27a1ac10d9864ef2a0f12a11c53e0d1e6ce"
+    },
+    {
+      "case": "postgresql-platform",
+      "resources": 19,
+      "localLinks": 138,
+      "sourceLineLinks": 126,
+      "desktopViewport": [
+        1440,
+        1000
+      ],
+      "mobileViewport": [
+        390,
+        844
+      ],
+      "failures": [],
+      "externalAssetRequests": [],
+      "indexSha256": "35be99b66e5bdec4b1ca19692da57033d796ccd71c784dfebfa61832c3c01805"
+    },
+    {
+      "case": "gallery",
+      "localLinks": 52,
+      "failures": [],
+      "indexSha256": "4c40fbe8c207fd9fa3f87730787ec4bff206d91c02658508bddec06f2bb05988"
+    }
+  ],
+  "limitations": [
+    "External Microsoft navigation was reviewed separately.",
+    "Native Draw.io editing was not exercised.",
+    "PDF export was not exercised.",
+    "Source line jumps depend on the opening application."
+  ]
+}

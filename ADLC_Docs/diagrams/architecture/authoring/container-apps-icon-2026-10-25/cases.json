@@ -1,0 +1,20 @@
+[
+  {
+    "id": "container-apps-platform",
+    "title": "Container Apps microservices platform",
+    "source": "compute/container-apps-microservices",
+    "summary": "Container Apps microservices platform with configured relationships and detailed source sheets.",
+    "reference": {
+      "original": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/serverless/microservices-with-container-apps",
+      "reviewedOn": "2026-10-25",
+      "reviewStatus": "article-read"
+    },
+    "notes": [
+      "App family detail: The environment includes a for_each Container App family. The runtime sheet shows image, CPU, memory, replicas and ingress conditions. Registry and messaging grants are shown separately; no application traffic is inferred.",
+      "Source conflict: Duplicate Log Analytics declarations prevent choosing a monitoring workspace. The Container Apps environment retains that unresolved reference in its configuration sheet.",
+      "Access scope: Exact role names and conditions are on the identity sheets. A role assignment does not prove registry authentication, effective permissions or successful messaging operations.",
+      "User approved the Worker Container App icon with the explicit Container App family label. The for_each declaration remains a family, not an inventory of deployed apps."
+    ],
+    "teamVersion": "v2"
+  }
+]

@@ -1,0 +1,1453 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.c133a402fcffdcb042f9",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:32"
+      ],
+      "from": "node.8d97256d69ea86d7fa8e",
+      "id": "edge.02430dd1eba39c3aeaf7",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:39"
+      ],
+      "from": "node.6c20d0a194b9bc0e4ba0",
+      "id": "edge.0f32485a70f043afcc31",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/monitoring.tf:14"
+      ],
+      "from": "node.215419a2dc29096cc687",
+      "id": "edge.143b58ca0887150f55d1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7416f48a99c8bc7d6a4b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/acr.tf:14"
+      ],
+      "from": "node.856c4093832c75c78aff",
+      "id": "edge.1a1812282d6986fc789e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7416f48a99c8bc7d6a4b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:66"
+      ],
+      "from": "node.29b52f2e5fa1fc9f7f7f",
+      "id": "edge.1addcfb4232ce71f6f5c",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:11"
+      ],
+      "from": "node.d0bb5b00d4b11e983f99",
+      "id": "edge.20c519e7ca2f6f342190",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:12"
+      ],
+      "from": "node.d0bb5b00d4b11e983f99",
+      "id": "edge.2859d5efde6d97af12ae",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.471423a721a3cf344010",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:159"
+      ],
+      "from": "node.d0bb5b00d4b11e983f99",
+      "id": "edge.2e54ef10f335900462c4",
+      "label": "Route table association",
+      "riskRefs": [],
+      "to": "node.ad6d167e8cfd8af7aa6f",
+      "type": "subnet-route-table-association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/key-vault.tf:3"
+      ],
+      "from": "node.b6fb2b3b7b3ae00826c4",
+      "id": "edge.2f7be23dcf77a3645965",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:155"
+      ],
+      "from": "node.ad6d167e8cfd8af7aa6f",
+      "id": "edge.3686d38a37006b0286d5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.592aaae1fae3d7540314",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/acr.tf:12"
+      ],
+      "from": "node.856c4093832c75c78aff",
+      "id": "edge.39b2824063b0d77bad47",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4d1751f3e6c850c45bf9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:147"
+      ],
+      "from": "node.ad6d167e8cfd8af7aa6f",
+      "id": "edge.3b810c27aee1cc682f99",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:57"
+      ],
+      "from": "node.522c2b017ea8104d3c86",
+      "id": "edge.402669fe02f2ab715670",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:128"
+      ],
+      "from": "node.592aaae1fae3d7540314",
+      "id": "edge.415883afd8c142b61bb9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.29b52f2e5fa1fc9f7f7f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:37"
+      ],
+      "from": "node.471423a721a3cf344010",
+      "id": "edge.4249761a48becddabdd6",
+      "label": "contains",
+      "riskRefs": [],
+      "to": "node.6c20d0a194b9bc0e4ba0",
+      "type": "contains"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/aks.tf:67"
+      ],
+      "from": "node.b8af5b074bc47149ef69",
+      "id": "edge.43145bfd5eb2d375ab45",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7416f48a99c8bc7d6a4b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:131"
+      ],
+      "from": "node.592aaae1fae3d7540314",
+      "id": "edge.442a97e5f7e646726004",
+      "label": "Subnet reference",
+      "riskRefs": [],
+      "to": "node.8d97256d69ea86d7fa8e",
+      "type": "configured-subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:47"
+      ],
+      "from": "node.ce1e378820130b1e1c62",
+      "id": "edge.464352402382ab930794",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/aks.tf:18"
+      ],
+      "from": "node.7416f48a99c8bc7d6a4b",
+      "id": "edge.46a4d7afdd452442a6d3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d0bb5b00d4b11e983f99",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/monitoring.tf:33"
+      ],
+      "from": "node.ca5d04b257145768973c",
+      "id": "edge.4791f0edd28864210411",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.592aaae1fae3d7540314",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/aks.tf:62"
+      ],
+      "from": "node.7416f48a99c8bc7d6a4b",
+      "id": "edge.4b193eaed86d66927314",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.e9493155da32e58b7870",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:124"
+      ],
+      "from": "node.592aaae1fae3d7540314",
+      "id": "edge.506b5f103d25c1e07d5c",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:147"
+      ],
+      "from": "node.ad6d167e8cfd8af7aa6f",
+      "id": "edge.56c13e35bf586bbb9e20",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/identity.tf:4"
+      ],
+      "from": "node.7d005055c6e144aa9529",
+      "id": "edge.57b17e5eeef18b392530",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:30"
+      ],
+      "from": "node.471423a721a3cf344010",
+      "id": "edge.60afdbe4168a29915ffe",
+      "label": "contains",
+      "riskRefs": [],
+      "to": "node.8d97256d69ea86d7fa8e",
+      "type": "contains"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/aks.tf:3"
+      ],
+      "from": "node.7416f48a99c8bc7d6a4b",
+      "id": "edge.628dcb3722cb358e3aef",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:131"
+      ],
+      "from": "node.592aaae1fae3d7540314",
+      "id": "edge.633984fdab90ef8305c6",
+      "label": "Public IP reference",
+      "riskRefs": [],
+      "to": "node.ce1e378820130b1e1c62",
+      "type": "public-ip-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:121"
+      ],
+      "from": "node.592aaae1fae3d7540314",
+      "id": "edge.64f524708a82097caea1",
+      "label": "Policy attachment",
+      "riskRefs": [],
+      "to": "node.29b52f2e5fa1fc9f7f7f",
+      "type": "firewall-policy-attachment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:46"
+      ],
+      "from": "node.ce1e378820130b1e1c62",
+      "id": "edge.6848cee90631aff51946",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:146"
+      ],
+      "from": "node.ad6d167e8cfd8af7aa6f",
+      "id": "edge.6d3ccf1664831388bb15",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/aks.tf:26"
+      ],
+      "from": "node.7416f48a99c8bc7d6a4b",
+      "id": "edge.717998dab93cbf6580cc",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7d005055c6e144aa9529",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:133"
+      ],
+      "from": "node.592aaae1fae3d7540314",
+      "id": "edge.7366ad1e9801824ebca9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8d97256d69ea86d7fa8e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:140"
+      ],
+      "from": "node.592aaae1fae3d7540314",
+      "id": "edge.7733885d31041f1c40f1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.522c2b017ea8104d3c86",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:19"
+      ],
+      "from": "node.1eb487a3948e420e71d2",
+      "id": "edge.7da513c126c11a39a6d8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.471423a721a3cf344010",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:56"
+      ],
+      "from": "node.522c2b017ea8104d3c86",
+      "id": "edge.83eca66dba04aacf9db4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:11"
+      ],
+      "from": "node.d0bb5b00d4b11e983f99",
+      "id": "edge.8a217ab4083c3cb1c487",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/key-vault.tf:4"
+      ],
+      "from": "node.b6fb2b3b7b3ae00826c4",
+      "id": "edge.8e3ee0fd0e76bfbca94c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/aks.tf:62"
+      ],
+      "from": "node.7416f48a99c8bc7d6a4b",
+      "id": "edge.96c18641a2efea5ac397",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.592aaae1fae3d7540314",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/aks.tf:4"
+      ],
+      "from": "node.7416f48a99c8bc7d6a4b",
+      "id": "edge.97d66dfff45317cf8c96",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:137"
+      ],
+      "from": "node.592aaae1fae3d7540314",
+      "id": "edge.987872ae61b3eeece3d9",
+      "label": "Management subnet reference",
+      "riskRefs": [],
+      "to": "node.6c20d0a194b9bc0e4ba0",
+      "type": "configured-management-subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:18"
+      ],
+      "from": "node.1eb487a3948e420e71d2",
+      "id": "edge.9a1097411eba98818520",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:139"
+      ],
+      "from": "node.592aaae1fae3d7540314",
+      "id": "edge.9b01d0acb3a0c43e95ee",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6c20d0a194b9bc0e4ba0",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:161"
+      ],
+      "from": "node.e9493155da32e58b7870",
+      "id": "edge.9ceaac6f189031095fe7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ad6d167e8cfd8af7aa6f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:47"
+      ],
+      "from": "node.ce1e378820130b1e1c62",
+      "id": "edge.a7c26ef63c04f1adcdc2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/monitoring.tf:34"
+      ],
+      "from": "node.ca5d04b257145768973c",
+      "id": "edge.a7e98551f42ed04fe497",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e4fb757e50746ffbbadc",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:160"
+      ],
+      "from": "node.e9493155da32e58b7870",
+      "id": "edge.a947be2b542f23288261",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d0bb5b00d4b11e983f99",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:9"
+      ],
+      "from": "node.471423a721a3cf344010",
+      "id": "edge.a9a33ef1de9168dcecf6",
+      "label": "contains",
+      "riskRefs": [],
+      "to": "node.d0bb5b00d4b11e983f99",
+      "type": "contains"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:74"
+      ],
+      "from": "node.f2afee2082cdbb98c9dc",
+      "id": "edge.aa48752508804556e2dd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.29b52f2e5fa1fc9f7f7f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/monitoring.tf:15"
+      ],
+      "from": "node.215419a2dc29096cc687",
+      "id": "edge.ace4a84eb19d85b5d4d9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e4fb757e50746ffbbadc",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:124"
+      ],
+      "from": "node.592aaae1fae3d7540314",
+      "id": "edge.aef79a5a21334d945aee",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:151"
+      ],
+      "from": "node.ad6d167e8cfd8af7aa6f",
+      "id": "edge.af4a829bf50a558f9245",
+      "label": "Next-hop reference",
+      "riskRefs": [],
+      "to": "node.592aaae1fae3d7540314",
+      "type": "configured-next-hop-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:3"
+      ],
+      "from": "node.471423a721a3cf344010",
+      "id": "edge.b249d8b36291d6ba1a72",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:40"
+      ],
+      "from": "node.6c20d0a194b9bc0e4ba0",
+      "id": "edge.b3c6e0d8b632ae1a4a25",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.471423a721a3cf344010",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:65"
+      ],
+      "from": "node.29b52f2e5fa1fc9f7f7f",
+      "id": "edge.b622a12ce6b4056fd2e1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:39"
+      ],
+      "from": "node.6c20d0a194b9bc0e4ba0",
+      "id": "edge.b8a695fde553b6b8b32d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/acr.tf:3"
+      ],
+      "from": "node.4d1751f3e6c850c45bf9",
+      "id": "edge.b965a2e0ad241257be1f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/identity.tf:3"
+      ],
+      "from": "node.7d005055c6e144aa9529",
+      "id": "edge.bc585783df862214f922",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:4"
+      ],
+      "from": "node.471423a721a3cf344010",
+      "id": "edge.bdebf0faa7a0c1c91409",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:66"
+      ],
+      "from": "node.29b52f2e5fa1fc9f7f7f",
+      "id": "edge.c0f51c663ccd77677150",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/monitoring.tf:5"
+      ],
+      "from": "node.e4fb757e50746ffbbadc",
+      "id": "edge.c10de7551de9d9177ae8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/acr.tf:4"
+      ],
+      "from": "node.4d1751f3e6c850c45bf9",
+      "id": "edge.c781d1ca9aec2569a7ad",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:57"
+      ],
+      "from": "node.522c2b017ea8104d3c86",
+      "id": "edge.c8b5a8b0d85b2bdfa1c7",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:33"
+      ],
+      "from": "node.8d97256d69ea86d7fa8e",
+      "id": "edge.cbeb79608ab79eb51bee",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.471423a721a3cf344010",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/aks.tf:62"
+      ],
+      "from": "node.7416f48a99c8bc7d6a4b",
+      "id": "edge.cc04b2871f87722fe46c",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.ad6d167e8cfd8af7aa6f",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:16"
+      ],
+      "from": "node.471423a721a3cf344010",
+      "id": "edge.cd7305a8097e6be04228",
+      "label": "contains",
+      "riskRefs": [],
+      "to": "node.1eb487a3948e420e71d2",
+      "type": "contains"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/monitoring.tf:4"
+      ],
+      "from": "node.e4fb757e50746ffbbadc",
+      "id": "edge.cebea768de33ff336d3c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/aks.tf:73"
+      ],
+      "from": "node.b8af5b074bc47149ef69",
+      "id": "edge.d07610b8e5f7b1c803aa",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d0bb5b00d4b11e983f99",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:123"
+      ],
+      "from": "node.592aaae1fae3d7540314",
+      "id": "edge.d46416799655e3a31f39",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:18"
+      ],
+      "from": "node.1eb487a3948e420e71d2",
+      "id": "edge.db9f51ba30ee111d5817",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/aks.tf:74"
+      ],
+      "from": "node.b8af5b074bc47149ef69",
+      "id": "edge.dbbcc6d281cdaf80d221",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1eb487a3948e420e71d2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:4"
+      ],
+      "from": "node.471423a721a3cf344010",
+      "id": "edge.dd2162918ed9d435f9fe",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/aks.tf:37"
+      ],
+      "from": "node.7416f48a99c8bc7d6a4b",
+      "id": "edge.dd2fea2d027dbc55ffa3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e4fb757e50746ffbbadc",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:134"
+      ],
+      "from": "node.592aaae1fae3d7540314",
+      "id": "edge.e0947b04590d2c8f8f78",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ce1e378820130b1e1c62",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:137"
+      ],
+      "from": "node.592aaae1fae3d7540314",
+      "id": "edge.e4ebe111a52934baac6c",
+      "label": "Management public IP reference",
+      "riskRefs": [],
+      "to": "node.522c2b017ea8104d3c86",
+      "type": "management-public-ip-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:72"
+      ],
+      "from": "node.29b52f2e5fa1fc9f7f7f",
+      "id": "edge.ebd55c31e99beceebcd6",
+      "label": "Rule collection group",
+      "riskRefs": [],
+      "to": "node.f2afee2082cdbb98c9dc",
+      "type": "policy-contains-group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/aks.tf:19"
+      ],
+      "from": "node.7416f48a99c8bc7d6a4b",
+      "id": "edge.f316d2e88800bdf1feaa",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1eb487a3948e420e71d2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:32"
+      ],
+      "from": "node.8d97256d69ea86d7fa8e",
+      "id": "edge.fb169854ff7c812cba93",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.71344178d1f690050e46",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Target-specific reviewed composition catalog; safe field allowlist, complete declaration ledger. No general Azure adapter claim.",
+    "Source only; providers and deployment inputs were not evaluated.",
+    "Curated compositions; visual acceptance remains separate from source checks."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/acr.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.4d1751f3e6c850c45bf9",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_container_registry.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "container registry"
+      },
+      "riskRefs": [],
+      "type": "azurerm_container_registry"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:121"
+      ],
+      "groupId": null,
+      "id": "node.592aaae1fae3d7540314",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_firewall.main",
+        "evidenceKind": "declared-source",
+        "role": "firewall",
+        "typeLabel": "Azure Firewall"
+      },
+      "riskRefs": [],
+      "type": "azurerm_firewall"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:63"
+      ],
+      "groupId": null,
+      "id": "node.29b52f2e5fa1fc9f7f7f",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_firewall_policy.main",
+        "evidenceKind": "declared-source",
+        "role": "policy",
+        "typeLabel": "Firewall policy"
+      },
+      "riskRefs": [],
+      "type": "azurerm_firewall_policy"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:72"
+      ],
+      "groupId": null,
+      "id": "node.f2afee2082cdbb98c9dc",
+      "label": "aks",
+      "metadata": {
+        "address": "azurerm_firewall_policy_rule_collection_group.aks",
+        "evidenceKind": "declared-source",
+        "role": "policy",
+        "typeLabel": "Policy rule group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_firewall_policy_rule_collection_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/key-vault.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.b6fb2b3b7b3ae00826c4",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_key_vault.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/aks.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.7416f48a99c8bc7d6a4b",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_kubernetes_cluster.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "kubernetes cluster"
+      },
+      "riskRefs": [],
+      "type": "azurerm_kubernetes_cluster"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/aks.tf:65"
+      ],
+      "groupId": null,
+      "id": "node.b8af5b074bc47149ef69",
+      "label": "user",
+      "metadata": {
+        "address": "azurerm_kubernetes_cluster_node_pool.user",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "kubernetes cluster node pool"
+      },
+      "riskRefs": [],
+      "type": "azurerm_kubernetes_cluster_node_pool"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/monitoring.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.e4fb757e50746ffbbadc",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_log_analytics_workspace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "log analytics workspace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_log_analytics_workspace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/monitoring.tf:11"
+      ],
+      "groupId": null,
+      "id": "node.215419a2dc29096cc687",
+      "label": "aks",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.aks",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/monitoring.tf:30"
+      ],
+      "groupId": null,
+      "id": "node.ca5d04b257145768973c",
+      "label": "firewall",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.firewall",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:44"
+      ],
+      "groupId": null,
+      "id": "node.ce1e378820130b1e1c62",
+      "label": "firewall",
+      "metadata": {
+        "address": "azurerm_public_ip.firewall",
+        "evidenceKind": "declared-source",
+        "role": "public",
+        "typeLabel": "Public IP"
+      },
+      "riskRefs": [],
+      "type": "azurerm_public_ip"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:54"
+      ],
+      "groupId": null,
+      "id": "node.522c2b017ea8104d3c86",
+      "label": "firewall mgmt",
+      "metadata": {
+        "address": "azurerm_public_ip.firewall_mgmt",
+        "evidenceKind": "declared-source",
+        "role": "public",
+        "typeLabel": "Public IP"
+      },
+      "riskRefs": [],
+      "type": "azurerm_public_ip"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/resource-group.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.71344178d1f690050e46",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/acr.tf:11"
+      ],
+      "groupId": null,
+      "id": "node.856c4093832c75c78aff",
+      "label": "aks acr pull",
+      "metadata": {
+        "address": "azurerm_role_assignment.aks_acr_pull",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:144"
+      ],
+      "groupId": null,
+      "id": "node.ad6d167e8cfd8af7aa6f",
+      "label": "aks",
+      "metadata": {
+        "address": "azurerm_route_table.aks",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "Route table"
+      },
+      "riskRefs": [],
+      "type": "azurerm_route_table"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:9"
+      ],
+      "groupId": null,
+      "id": "node.d0bb5b00d4b11e983f99",
+      "label": "aks nodes",
+      "metadata": {
+        "address": "azurerm_subnet.aks_nodes",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:16"
+      ],
+      "groupId": null,
+      "id": "node.1eb487a3948e420e71d2",
+      "label": "aks pods",
+      "metadata": {
+        "address": "azurerm_subnet.aks_pods",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:30"
+      ],
+      "groupId": null,
+      "id": "node.8d97256d69ea86d7fa8e",
+      "label": "firewall",
+      "metadata": {
+        "address": "azurerm_subnet.firewall",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:37"
+      ],
+      "groupId": null,
+      "id": "node.6c20d0a194b9bc0e4ba0",
+      "label": "firewall mgmt",
+      "metadata": {
+        "address": "azurerm_subnet.firewall_mgmt",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:159"
+      ],
+      "groupId": null,
+      "id": "node.e9493155da32e58b7870",
+      "label": "aks nodes",
+      "metadata": {
+        "address": "azurerm_subnet_route_table_association.aks_nodes",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "Subnet route association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_route_table_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/identity.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.7d005055c6e144aa9529",
+      "label": "aks",
+      "metadata": {
+        "address": "azurerm_user_assigned_identity.aks",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "user assigned identity"
+      },
+      "riskRefs": [],
+      "type": "azurerm_user_assigned_identity"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/networking.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.471423a721a3cf344010",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_virtual_network.main",
+        "evidenceKind": "declared-source",
+        "role": "network",
+        "typeLabel": "Virtual network"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_network"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/aks-secure-baseline-pci/locals.tf:3"
+      ],
+      "groupId": null,
+      "id": "node.94db836fd298cdc853ba",
+      "label": "suffix",
+      "metadata": {
+        "address": "random_string.suffix",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random string"
+      },
+      "riskRefs": [],
+      "type": "random_string"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-24T18:00:00Z",
+    "generator": "target-composition-pilot/1.0.0",
+    "inputRefs": [
+      "compute/aks-secure-baseline-pci/acr.tf:1",
+      "compute/aks-secure-baseline-pci/acr.tf:11",
+      "compute/aks-secure-baseline-pci/acr.tf:12",
+      "compute/aks-secure-baseline-pci/acr.tf:14",
+      "compute/aks-secure-baseline-pci/acr.tf:3",
+      "compute/aks-secure-baseline-pci/acr.tf:4",
+      "compute/aks-secure-baseline-pci/aks.tf:1",
+      "compute/aks-secure-baseline-pci/aks.tf:18",
+      "compute/aks-secure-baseline-pci/aks.tf:19",
+      "compute/aks-secure-baseline-pci/aks.tf:26",
+      "compute/aks-secure-baseline-pci/aks.tf:3",
+      "compute/aks-secure-baseline-pci/aks.tf:37",
+      "compute/aks-secure-baseline-pci/aks.tf:4",
+      "compute/aks-secure-baseline-pci/aks.tf:62",
+      "compute/aks-secure-baseline-pci/aks.tf:65",
+      "compute/aks-secure-baseline-pci/aks.tf:67",
+      "compute/aks-secure-baseline-pci/aks.tf:73",
+      "compute/aks-secure-baseline-pci/aks.tf:74",
+      "compute/aks-secure-baseline-pci/identity.tf:1",
+      "compute/aks-secure-baseline-pci/identity.tf:3",
+      "compute/aks-secure-baseline-pci/identity.tf:4",
+      "compute/aks-secure-baseline-pci/key-vault.tf:1",
+      "compute/aks-secure-baseline-pci/key-vault.tf:3",
+      "compute/aks-secure-baseline-pci/key-vault.tf:4",
+      "compute/aks-secure-baseline-pci/locals.tf:3",
+      "compute/aks-secure-baseline-pci/monitoring.tf:1",
+      "compute/aks-secure-baseline-pci/monitoring.tf:11",
+      "compute/aks-secure-baseline-pci/monitoring.tf:14",
+      "compute/aks-secure-baseline-pci/monitoring.tf:15",
+      "compute/aks-secure-baseline-pci/monitoring.tf:30",
+      "compute/aks-secure-baseline-pci/monitoring.tf:33",
+      "compute/aks-secure-baseline-pci/monitoring.tf:34",
+      "compute/aks-secure-baseline-pci/monitoring.tf:4",
+      "compute/aks-secure-baseline-pci/monitoring.tf:5",
+      "compute/aks-secure-baseline-pci/networking.tf:1",
+      "compute/aks-secure-baseline-pci/networking.tf:11",
+      "compute/aks-secure-baseline-pci/networking.tf:12",
+      "compute/aks-secure-baseline-pci/networking.tf:121",
+      "compute/aks-secure-baseline-pci/networking.tf:123",
+      "compute/aks-secure-baseline-pci/networking.tf:124",
+      "compute/aks-secure-baseline-pci/networking.tf:128",
+      "compute/aks-secure-baseline-pci/networking.tf:131",
+      "compute/aks-secure-baseline-pci/networking.tf:133",
+      "compute/aks-secure-baseline-pci/networking.tf:134",
+      "compute/aks-secure-baseline-pci/networking.tf:137",
+      "compute/aks-secure-baseline-pci/networking.tf:139",
+      "compute/aks-secure-baseline-pci/networking.tf:140",
+      "compute/aks-secure-baseline-pci/networking.tf:144",
+      "compute/aks-secure-baseline-pci/networking.tf:146",
+      "compute/aks-secure-baseline-pci/networking.tf:147",
+      "compute/aks-secure-baseline-pci/networking.tf:151",
+      "compute/aks-secure-baseline-pci/networking.tf:155",
+      "compute/aks-secure-baseline-pci/networking.tf:159",
+      "compute/aks-secure-baseline-pci/networking.tf:16",
+      "compute/aks-secure-baseline-pci/networking.tf:160",
+      "compute/aks-secure-baseline-pci/networking.tf:161",
+      "compute/aks-secure-baseline-pci/networking.tf:18",
+      "compute/aks-secure-baseline-pci/networking.tf:19",
+      "compute/aks-secure-baseline-pci/networking.tf:3",
+      "compute/aks-secure-baseline-pci/networking.tf:30",
+      "compute/aks-secure-baseline-pci/networking.tf:32",
+      "compute/aks-secure-baseline-pci/networking.tf:33",
+      "compute/aks-secure-baseline-pci/networking.tf:37",
+      "compute/aks-secure-baseline-pci/networking.tf:39",
+      "compute/aks-secure-baseline-pci/networking.tf:4",
+      "compute/aks-secure-baseline-pci/networking.tf:40",
+      "compute/aks-secure-baseline-pci/networking.tf:44",
+      "compute/aks-secure-baseline-pci/networking.tf:46",
+      "compute/aks-secure-baseline-pci/networking.tf:47",
+      "compute/aks-secure-baseline-pci/networking.tf:54",
+      "compute/aks-secure-baseline-pci/networking.tf:56",
+      "compute/aks-secure-baseline-pci/networking.tf:57",
+      "compute/aks-secure-baseline-pci/networking.tf:63",
+      "compute/aks-secure-baseline-pci/networking.tf:65",
+      "compute/aks-secure-baseline-pci/networking.tf:66",
+      "compute/aks-secure-baseline-pci/networking.tf:72",
+      "compute/aks-secure-baseline-pci/networking.tf:74",
+      "compute/aks-secure-baseline-pci/networking.tf:9",
+      "compute/aks-secure-baseline-pci/resource-group.tf:1"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "compute/aks-secure-baseline-pci"
+  },
+  "title": "Private AKS platform architecture"
+}

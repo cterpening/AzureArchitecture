@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "sourcePage": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+  "reviewedOn": "2026-10-24",
+  "notes": [
+    "Paths are relative to the user-supplied library root.",
+    "The user approved reusing the Azure Firewall Policy icon for rule collection groups with the explicit Policy rule group label on 2026-10-24.",
+    "The library download/package version is unknown; each output package records selected asset hashes."
+  ],
+  "iconMap": {
+    "azurerm_virtual_network": "Icons/networking/10061-icon-service-Virtual-Networks.svg",
+    "azurerm_subnet": "Icons/networking/02742-icon-service-Subnet.svg",
+    "azurerm_public_ip": "Icons/networking/10069-icon-service-Public-IP-Addresses.svg",
+    "azurerm_firewall": "Icons/networking/10084-icon-service-Firewalls.svg",
+    "azurerm_firewall_policy": "Icons/networking/00272-icon-service-Azure-Firewall-Policy.svg",
+    "azurerm_firewall_policy_rule_collection_group": "Icons/networking/00272-icon-service-Azure-Firewall-Policy.svg",
+    "azurerm_network_security_group": "Icons/networking/10067-icon-service-Network-Security-Groups.svg",
+    "azurerm_route_table": "Icons/networking/10082-icon-service-Route-Tables.svg"
+  }
+}

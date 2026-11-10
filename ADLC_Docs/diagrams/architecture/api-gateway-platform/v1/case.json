@@ -1,0 +1,20 @@
+{
+  "domains": [
+    "network-edge-connectivity",
+    "integration-messaging-api-management"
+  ],
+  "id": "api-gateway-platform",
+  "notes": [
+    "Application Gateway backend FQDNs reference API Management. Provider validation, DNS resolution, certificates and request reachability have not been checked.",
+    "The backend subnet has no workload resource in this source. API products and logging are not a deployed backend API implementation."
+  ],
+  "reference": {
+    "current": "https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway",
+    "originFile": "integration/api-gateway-application-gateway/README.md",
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway",
+    "reviewedOn": "2026-10-25"
+  },
+  "source": "integration/api-gateway-application-gateway",
+  "summary": "Public application ingress, APIM subnet placement, WAF settings, private DNS, NSGs and identity dependencies.",
+  "title": "Application Gateway and API Management"
+}

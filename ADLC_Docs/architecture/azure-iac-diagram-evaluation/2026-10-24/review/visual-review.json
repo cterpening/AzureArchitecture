@@ -1,0 +1,94 @@
+{
+  "format": "azure-iac-visual-review",
+  "version": "1.0.0",
+  "reviewedOn": "2026-10-24",
+  "browser": "Microsoft Edge / Playwright, local file URLs",
+  "reviewer": "Codex; not independent human approval",
+  "cases": [
+    {
+      "case": "zero-trust-firewall",
+      "package": "ADLC_Docs/diagrams/architecture/zero-trust-firewall/v1",
+      "htmlImages": [
+        {
+          "src": "overview.svg",
+          "loaded": true
+        },
+        {
+          "src": "network-connectivity.svg",
+          "loaded": true
+        }
+      ],
+      "localLinksChecked": 267,
+      "brokenLocalLinks": [],
+      "packageDigestsVerified": true,
+      "svgHashes": {
+        "overview": "a6e11e41108a848fda186c320245a20eaa44d4bc8b8c2cabb5b4559751146946",
+        "network-connectivity": "529209575caf1a7ff7de97e4c1f4f6727f8dfd515dae93562cf0380548943e44"
+      },
+      "svgReview": "Inspected both views: card labels fit, source qualification visible, conditional declarations dashed, typed arrows avoid card interiors.",
+      "customerLayoutApproval": "not-requested-from-reviewer-yet",
+      "drawioReview": "XML graph records, two sheets, saved geometry and relation endpoints checked; desktop Draw.io interaction not exercised."
+    },
+    {
+      "case": "hub-spoke",
+      "package": "ADLC_Docs/diagrams/architecture/hub-spoke/v1",
+      "htmlImages": [
+        {
+          "src": "overview.svg",
+          "loaded": true
+        },
+        {
+          "src": "network-connectivity.svg",
+          "loaded": true
+        }
+      ],
+      "localLinksChecked": 219,
+      "brokenLocalLinks": [],
+      "packageDigestsVerified": true,
+      "svgHashes": {
+        "overview": "3b9a63892f21877d18f6392917284a31b6113d25b5a10488e9d81ffebad79af6",
+        "network-connectivity": "e21146e82ae04ec8035d41b651938e262b1fedb6a93f74afec3776aa1a841109"
+      },
+      "svgReview": "Inspected both views: card labels fit, source qualification visible, conditional declarations dashed, typed arrows avoid card interiors.",
+      "customerLayoutApproval": "not-requested-from-reviewer-yet",
+      "drawioReview": "XML graph records, two sheets, saved geometry and relation endpoints checked; desktop Draw.io interaction not exercised."
+    },
+    {
+      "case": "secure-hybrid",
+      "package": "ADLC_Docs/diagrams/architecture/secure-hybrid/v1",
+      "htmlImages": [
+        {
+          "src": "overview.svg",
+          "loaded": true
+        },
+        {
+          "src": "network-connectivity.svg",
+          "loaded": true
+        }
+      ],
+      "localLinksChecked": 292,
+      "brokenLocalLinks": [],
+      "packageDigestsVerified": true,
+      "svgHashes": {
+        "overview": "d51658d1a6b6ac5b3d63c25af13a7f0e927480d78f1042eec50a66cd5929ff58",
+        "network-connectivity": "3fd0993cbde458ea8602d5e25874415286a4fb630ef4adbf6fa9654ae6b87867"
+      },
+      "svgReview": "Inspected both views: card labels fit, source qualification visible, conditional declarations dashed, typed arrows avoid card interiors.",
+      "customerLayoutApproval": "not-requested-from-reviewer-yet",
+      "drawioReview": "XML graph records, two sheets, saved geometry and relation endpoints checked; desktop Draw.io interaction not exercised."
+    }
+  ],
+  "screenshots": {
+    "hub-spoke-landing.png": "9bc004e21116fa33fea7bf6e754588f0ec1b0e7e985d445466410de97200068c",
+    "hub-spoke-network-connectivity.png": "b215e1e6e7395babf142db4e8aac80c19f9acee8286ea7ae25f6352b2c3f0478",
+    "hub-spoke-overview.png": "c1d5184b888f4ec791a068a87df7746fb697acc27179ee27b33c53edda1b64ff",
+    "secure-hybrid-landing.png": "f960aa65bf9a3c97c4089b275b8a1d2406799dcb22c91ae65f127c61026bcfa5",
+    "secure-hybrid-network-connectivity.png": "1d059db4a703a2dc0ccfbc4e29333831347f3782e51cd1abc98a71b82f924a7c",
+    "secure-hybrid-overview.png": "741ef854da502b815b60af32458b798046ad7109ebeb059fef3b3754360b80db",
+    "zero-trust-firewall-landing.png": "9e58b3ccf15294a764a9e470411bcb994e981746b4539bb741e2646effd97d29",
+    "zero-trust-firewall-network-connectivity.png": "f1d00ba8d2cd08dc3f140698dcae42167efd7a066a4f8cbff2a34b5fb5c4c71d",
+    "zero-trust-firewall-overview.png": "d51ac2a136f54ace0eccd75018cb5f6626be9493aad25b174c7634271217016e",
+    "zero-trust-firewall-rules.png": "8168d49a1ce8b7947dd25d67ff06479e68e7daf13343cdeba28257ba4dbc5593"
+  },
+  "assessment": "Usable engineering baseline. Neutral vector cards; customer composition, large-scope layouts and Azure icon mapping remain future refinements."
+}

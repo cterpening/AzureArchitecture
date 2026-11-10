@@ -1,0 +1,685 @@
+{
+  "scenes": [
+    {
+      "edges": [
+        {
+          "badge": [
+            375.0,
+            435.0
+          ],
+          "evidence": [
+            {
+              "field": "scope",
+              "owner": "azurerm_eventgrid_event_subscription.archive",
+              "source": {
+                "endLine": 22,
+                "line": 22,
+                "path": "integration/event-driven-architecture/event-grid.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_eventgrid_topic.main"
+            },
+            {
+              "field": "function_id",
+              "owner": "azurerm_eventgrid_event_subscription.archive",
+              "source": {
+                "endLine": 30,
+                "line": 30,
+                "path": "integration/event-driven-architecture/event-grid.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_linux_function_app.eventgrid_processor"
+            }
+          ],
+          "from": "grid",
+          "id": "edge.1",
+          "label": "Event Grid subscription targets Function endpoint",
+          "points": [
+            [
+              290,
+              435
+            ],
+            [
+              460,
+              435
+            ],
+            [
+              460,
+              299
+            ],
+            [
+              610,
+              299
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_eventgrid_event_subscription.archive"
+          ],
+          "to": "function",
+          "tone": "service"
+        },
+        {
+          "badge": [
+            460.0,
+            599.5
+          ],
+          "evidence": [
+            {
+              "field": "scope",
+              "owner": "azurerm_eventgrid_event_subscription.servicebus",
+              "source": {
+                "endLine": 44,
+                "line": 44,
+                "path": "integration/event-driven-architecture/event-grid.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_eventgrid_topic.main"
+            },
+            {
+              "field": "service_bus_topic_endpoint_id",
+              "owner": "azurerm_eventgrid_event_subscription.servicebus",
+              "source": {
+                "endLine": 46,
+                "line": 46,
+                "path": "integration/event-driven-architecture/event-grid.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_servicebus_topic.events"
+            }
+          ],
+          "from": "grid",
+          "id": "edge.2",
+          "label": "Event Grid subscription targets events Service Bus topic",
+          "points": [
+            [
+              290,
+              490
+            ],
+            [
+              460,
+              490
+            ],
+            [
+              460,
+              709
+            ],
+            [
+              610,
+              709
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_eventgrid_event_subscription.servicebus"
+          ],
+          "to": "bus",
+          "tone": "service"
+        },
+        {
+          "badge": [
+            727.5,
+            165.0
+          ],
+          "evidence": [
+            {
+              "field": "scope",
+              "owner": "azurerm_eventgrid_event_subscription.archive",
+              "source": {
+                "endLine": 22,
+                "line": 22,
+                "path": "integration/event-driven-architecture/event-grid.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_eventgrid_topic.main"
+            },
+            {
+              "field": "storage_account_id",
+              "owner": "azurerm_eventgrid_event_subscription.archive",
+              "source": {
+                "endLine": 25,
+                "line": 25,
+                "path": "integration/event-driven-architecture/event-grid.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_storage_account.main"
+            },
+            {
+              "field": "storage_blob_container_name",
+              "owner": "azurerm_eventgrid_event_subscription.archive",
+              "source": {
+                "endLine": 26,
+                "line": 26,
+                "path": "integration/event-driven-architecture/event-grid.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_storage_container.deadletter"
+            }
+          ],
+          "from": "grid",
+          "id": "edge.3",
+          "label": "Event Grid subscription dead-letter configuration references storage container",
+          "points": [
+            [
+              195,
+              400
+            ],
+            [
+              195,
+              165
+            ],
+            [
+              1260,
+              165
+            ],
+            [
+              1260,
+              240
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_eventgrid_event_subscription.archive"
+          ],
+          "to": "storage",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            982.5,
+            709.0
+          ],
+          "evidence": [
+            {
+              "field": "app_settings",
+              "owner": "azurerm_linux_function_app.servicebus_processor",
+              "source": {
+                "endLine": 70,
+                "line": 67,
+                "path": "integration/event-driven-architecture/function-apps.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_servicebus_namespace.main"
+            }
+          ],
+          "from": "worker",
+          "id": "edge.4",
+          "label": "Function app settings reference Service Bus namespace; no trigger is proven",
+          "points": [
+            [
+              1165,
+              709
+            ],
+            [
+              800,
+              709
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_linux_function_app.servicebus_processor"
+          ],
+          "to": "bus",
+          "tone": "service"
+        }
+      ],
+      "height": 1110,
+      "id": "overview",
+      "items": [
+        {
+          "detail": "Two event subscriptions",
+          "icon": "azurerm_eventgrid_topic",
+          "id": "grid",
+          "kind": "symbol",
+          "label": "Event Grid topic",
+          "parent": null,
+          "rect": [
+            100,
+            400,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_eventgrid_topic.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Function endpoint reference",
+          "icon": "azurerm_linux_function_app",
+          "id": "function",
+          "kind": "symbol",
+          "label": "Event processor",
+          "parent": null,
+          "rect": [
+            610,
+            240,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_linux_function_app.eventgrid_processor"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Events + commands topics",
+          "icon": "azurerm_servicebus_namespace",
+          "id": "bus",
+          "kind": "symbol",
+          "label": "Service Bus",
+          "parent": null,
+          "rect": [
+            610,
+            650,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_servicebus_namespace.main",
+            "azurerm_servicebus_topic.events",
+            "azurerm_servicebus_topic.commands",
+            "azurerm_servicebus_subscription.processor",
+            "azurerm_servicebus_subscription.command_handler"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Namespace app setting",
+          "icon": "azurerm_linux_function_app",
+          "id": "worker",
+          "kind": "symbol",
+          "label": "Message processor",
+          "parent": null,
+          "rect": [
+            1165,
+            650,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_linux_function_app.servicebus_processor"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Dead-letter + archive containers",
+          "icon": "azurerm_storage_account",
+          "id": "storage",
+          "kind": "symbol",
+          "label": "Blob storage",
+          "parent": null,
+          "rect": [
+            1165,
+            240,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_storage_account.main",
+            "azurerm_storage_container.deadletter",
+            "azurerm_storage_container.event_archive"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "The archive-named subscription targets a function. Blob archive writes, business processing and trigger bindings require application code or runtime evidence. This scope does not provide those.",
+          "title": "Delivery versus application behavior",
+          "tone": "control",
+          "width": 1410,
+          "x": 60,
+          "y": 950
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "Event Grid subscriptions, messaging entities and Function app configuration",
+      "title": "Event integration: delivery and processing boundaries",
+      "width": 1560
+    },
+    {
+      "edges": [
+        {
+          "badge": [
+            470.0,
+            421.5
+          ],
+          "evidence": [
+            {
+              "field": "principal_id",
+              "owner": "azurerm_role_assignment.servicebus_owner_eg",
+              "source": {
+                "endLine": 16,
+                "line": 16,
+                "path": "integration/event-driven-architecture/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_linux_function_app.eventgrid_processor"
+            },
+            {
+              "field": "scope",
+              "owner": "azurerm_role_assignment.servicebus_owner_eg",
+              "source": {
+                "endLine": 14,
+                "line": 14,
+                "path": "integration/event-driven-architecture/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_servicebus_namespace.main"
+            }
+          ],
+          "from": "eg",
+          "id": "edge.1",
+          "label": "Event processor identity: Service Bus Data Owner",
+          "points": [
+            [
+              290,
+              309
+            ],
+            [
+              470,
+              309
+            ],
+            [
+              470,
+              534
+            ],
+            [
+              660,
+              534
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_role_assignment.servicebus_owner_eg"
+          ],
+          "to": "bus",
+          "tone": "identity"
+        },
+        {
+          "badge": [
+            470.0,
+            671.5
+          ],
+          "evidence": [
+            {
+              "field": "principal_id",
+              "owner": "azurerm_role_assignment.servicebus_owner_sb",
+              "source": {
+                "endLine": 23,
+                "line": 23,
+                "path": "integration/event-driven-architecture/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_linux_function_app.servicebus_processor"
+            },
+            {
+              "field": "scope",
+              "owner": "azurerm_role_assignment.servicebus_owner_sb",
+              "source": {
+                "endLine": 21,
+                "line": 21,
+                "path": "integration/event-driven-architecture/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_servicebus_namespace.main"
+            }
+          ],
+          "from": "sb",
+          "id": "edge.2",
+          "label": "Message processor identity: Service Bus Data Owner",
+          "points": [
+            [
+              290,
+              769
+            ],
+            [
+              470,
+              769
+            ],
+            [
+              470,
+              574
+            ],
+            [
+              660,
+              574
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_role_assignment.servicebus_owner_sb"
+          ],
+          "to": "bus",
+          "tone": "identity"
+        },
+        {
+          "badge": [
+            745.0,
+            180.0
+          ],
+          "evidence": [
+            {
+              "field": "principal_id",
+              "owner": "azurerm_role_assignment.keyvault_secrets_eg",
+              "source": {
+                "endLine": 37,
+                "line": 37,
+                "path": "integration/event-driven-architecture/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_linux_function_app.eventgrid_processor"
+            },
+            {
+              "field": "scope",
+              "owner": "azurerm_role_assignment.keyvault_secrets_eg",
+              "source": {
+                "endLine": 35,
+                "line": 35,
+                "path": "integration/event-driven-architecture/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_key_vault.main"
+            }
+          ],
+          "from": "eg",
+          "id": "edge.3",
+          "label": "Event processor identity: Key Vault Secrets User",
+          "points": [
+            [
+              195,
+              250
+            ],
+            [
+              195,
+              180
+            ],
+            [
+              1295,
+              180
+            ],
+            [
+              1295,
+              250
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_role_assignment.keyvault_secrets_eg"
+          ],
+          "to": "vault",
+          "tone": "identity"
+        },
+        {
+          "badge": [
+            1010.0,
+            651.5
+          ],
+          "evidence": [
+            {
+              "field": "principal_id",
+              "owner": "azurerm_role_assignment.logic_app_servicebus",
+              "source": {
+                "endLine": 52,
+                "line": 52,
+                "path": "integration/event-driven-architecture/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_logic_app_workflow.main"
+            },
+            {
+              "field": "scope",
+              "owner": "azurerm_role_assignment.logic_app_servicebus",
+              "source": {
+                "endLine": 50,
+                "line": 50,
+                "path": "integration/event-driven-architecture/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_servicebus_namespace.main"
+            }
+          ],
+          "from": "logic",
+          "id": "edge.4",
+          "label": "Logic App identity has a Service Bus role; no workflow actions are declared",
+          "points": [
+            [
+              1200,
+              769
+            ],
+            [
+              1010,
+              769
+            ],
+            [
+              1010,
+              534
+            ],
+            [
+              850,
+              534
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_role_assignment.logic_app_servicebus"
+          ],
+          "to": "bus",
+          "tone": "identity"
+        }
+      ],
+      "height": 1100,
+      "id": "engineering",
+      "items": [
+        {
+          "detail": "Function app identity",
+          "icon": "azurerm_linux_function_app",
+          "id": "eg",
+          "kind": "symbol",
+          "label": "Event processor",
+          "parent": null,
+          "rect": [
+            100,
+            250,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_linux_function_app.eventgrid_processor"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Function app identity",
+          "icon": "azurerm_linux_function_app",
+          "id": "sb",
+          "kind": "symbol",
+          "label": "Message processor",
+          "parent": null,
+          "rect": [
+            100,
+            710,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_linux_function_app.servicebus_processor"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Role-assignment scope",
+          "icon": "azurerm_servicebus_namespace",
+          "id": "bus",
+          "kind": "symbol",
+          "label": "Service Bus",
+          "parent": null,
+          "rect": [
+            660,
+            475,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_servicebus_namespace.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Secrets User grants",
+          "icon": "azurerm_key_vault",
+          "id": "vault",
+          "kind": "symbol",
+          "label": "Key Vault",
+          "parent": null,
+          "rect": [
+            1200,
+            250,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_key_vault.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Workflow shell declaration",
+          "icon": "azurerm_logic_app_workflow",
+          "id": "logic",
+          "kind": "symbol",
+          "label": "Logic App",
+          "parent": null,
+          "rect": [
+            1200,
+            710,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_logic_app_workflow.main"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "Topic/subscription TTL, duplicate detection, dead lettering, retry policies and event filters remain available with source links. Role assignments do not prove least privilege, effective access or a runnable workflow.",
+          "title": "Inspect the messaging controls",
+          "tone": "control",
+          "width": 1420,
+          "x": 60,
+          "y": 985
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "Role grants are distinct from implemented messaging or workflow behavior",
+      "title": "Event integration: identities and unfinished orchestration",
+      "width": 1560
+    }
+  ],
+  "version": "1.0.0"
+}

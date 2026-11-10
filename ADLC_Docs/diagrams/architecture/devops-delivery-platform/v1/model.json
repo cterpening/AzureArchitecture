@@ -1,0 +1,1805 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.27f555a207e98b73622f",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/storage.tf:4"
+      ],
+      "from": "node.83e1f053466199c8e17c",
+      "id": "edge.051d0e3efb2179b3d67d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/sql-database.tf:93"
+      ],
+      "from": "node.388836e36181c1334138",
+      "id": "edge.07c6c8373c18f8608948",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.55aa89b45c7b20acf473",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/key-vault.tf:10"
+      ],
+      "from": "node.c81d25688750752b485e",
+      "id": "edge.098dcb2e72b5d1389069",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/app-service.tf:96"
+      ],
+      "from": "node.68409a05ead2dc6f7f5a",
+      "id": "edge.0a8a12b6c7fd14b6c568",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c81d25688750752b485e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:118"
+      ],
+      "from": "node.68a9ae67b72d8eaa8834",
+      "id": "edge.122b65eefcd7e5139660",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/app-service.tf:122"
+      ],
+      "from": "node.4bf0a02a332fa0f29379",
+      "id": "edge.14534cf915131e6dcbdf",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:38"
+      ],
+      "from": "node.4d038fe16dbe46b6b39d",
+      "id": "edge.18379bc2fc884e0232a4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ea2d3b7036f9008f538f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:32"
+      ],
+      "from": "node.4d038fe16dbe46b6b39d",
+      "id": "edge.18ae14089c0cab833b15",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/rbac.tf:16"
+      ],
+      "from": "node.4d4856d168e3dc1999ae",
+      "id": "edge.19dc3e48047c08cbe72c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.68409a05ead2dc6f7f5a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:49"
+      ],
+      "from": "node.241bae3efaf339617524",
+      "id": "edge.1f44217833f796a5f28e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/sql-database.tf:78"
+      ],
+      "from": "node.ad94f55a2b708193d53c",
+      "id": "edge.209642a36c1ca9a9d708",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6f031e5d50234752c1ef",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/key-vault.tf:31"
+      ],
+      "from": "node.0d4d922d0330d527ddcd",
+      "id": "edge.20bed9f15b8e0a60eaf4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c593ea33783a79dc2f3d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:142"
+      ],
+      "from": "node.abfa41ee46407eb82d99",
+      "id": "edge.218e6f5970ff45bd099a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.724396b32eef24b0a083",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/rbac.tf:30"
+      ],
+      "from": "node.ef86b4e2f76e0a38db95",
+      "id": "edge.2224e94672b3456f2fbf",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.83e1f053466199c8e17c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/key-vault.tf:31"
+      ],
+      "from": "node.0d4d922d0330d527ddcd",
+      "id": "edge.2877d60ca25929415dbf",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.724396b32eef24b0a083",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:165"
+      ],
+      "from": "node.d4ab33771ce772c859c6",
+      "id": "edge.28b1389f039e0e122496",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.55aa89b45c7b20acf473",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/app-service.tf:137"
+      ],
+      "from": "node.4bf0a02a332fa0f29379",
+      "id": "edge.2d2005c408fd4218976d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.db57da0d501c9080c528",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/app-service.tf:4"
+      ],
+      "from": "node.db57da0d501c9080c528",
+      "id": "edge.2e7e9db1d6ed310581cd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/sql-database.tf:5"
+      ],
+      "from": "node.c593ea33783a79dc2f3d",
+      "id": "edge.30b9e3fdf05550c4c2a8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/app-service.tf:79"
+      ],
+      "from": "node.68409a05ead2dc6f7f5a",
+      "id": "edge.34d582b1d487c98e837e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ea2d3b7036f9008f538f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/key-vault.tf:9"
+      ],
+      "from": "node.c81d25688750752b485e",
+      "id": "edge.36ae4a0014233582c60c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/key-vault.tf:47"
+      ],
+      "from": "node.781a3c8c27ab28f99ee2",
+      "id": "edge.39b4f76de78086dc64e8",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.db23da8aa4cfc42ecc91",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/key-vault.tf:70"
+      ],
+      "from": "node.721b221da7387c4b745d",
+      "id": "edge.40436695c3d026bf8af5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c81d25688750752b485e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/rbac.tf:23"
+      ],
+      "from": "node.db23da8aa4cfc42ecc91",
+      "id": "edge.4101acfdc0a913c0ca3e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c81d25688750752b485e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:34"
+      ],
+      "from": "node.4d038fe16dbe46b6b39d",
+      "id": "edge.4119f4104a7ce208c303",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4ffd7acff351ee4c332d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/key-vault.tf:32"
+      ],
+      "from": "node.0d4d922d0330d527ddcd",
+      "id": "edge.4f8a7e5003684e539243",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c81d25688750752b485e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/app-service.tf:121"
+      ],
+      "from": "node.4bf0a02a332fa0f29379",
+      "id": "edge.52e99bb24eb2a0904bb2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/sql-database.tf:45"
+      ],
+      "from": "node.7983ac7c7f2a353fba2a",
+      "id": "edge.54bb7ef033e685db47c0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c593ea33783a79dc2f3d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:50"
+      ],
+      "from": "node.241bae3efaf339617524",
+      "id": "edge.55095dd61be4665bdf0b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.db57da0d501c9080c528",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:20"
+      ],
+      "from": "node.4ffd7acff351ee4c332d",
+      "id": "edge.558b72b037b0c42c102c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:7"
+      ],
+      "from": "node.55aa89b45c7b20acf473",
+      "id": "edge.5bb0ac40509af2fc400b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/key-vault.tf:34"
+      ],
+      "from": "node.0d4d922d0330d527ddcd",
+      "id": "edge.5bd46d9657595493c60f",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.db23da8aa4cfc42ecc91",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/app-service.tf:15"
+      ],
+      "from": "node.ea2d3b7036f9008f538f",
+      "id": "edge.5d553df3266ccb268ea5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/sql-database.tf:92"
+      ],
+      "from": "node.388836e36181c1334138",
+      "id": "edge.5f7e22b8f5027a287f8f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.724396b32eef24b0a083",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/app-service.tf:69"
+      ],
+      "from": "node.ea2d3b7036f9008f538f",
+      "id": "edge.60fbd44f8fa08eac658b",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.db57da0d501c9080c528",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/storage.tf:43"
+      ],
+      "from": "node.8180da89ea3adb75b1ce",
+      "id": "edge.68fd363adf3723377597",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.83e1f053466199c8e17c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/sql-database.tf:13"
+      ],
+      "from": "node.c593ea33783a79dc2f3d",
+      "id": "edge.6eb117d62e37684fca65",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ea2d3b7036f9008f538f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:96"
+      ],
+      "from": "node.dac488782266ac19133a",
+      "id": "edge.70be781c5ff17983f027",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ea2d3b7036f9008f538f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:164"
+      ],
+      "from": "node.d4ab33771ce772c859c6",
+      "id": "edge.713a72dbdd2e9e163886",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ea2d3b7036f9008f538f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/app-service.tf:34"
+      ],
+      "from": "node.ea2d3b7036f9008f538f",
+      "id": "edge.7b75bd98bddc35582ebb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c81d25688750752b485e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:95"
+      ],
+      "from": "node.dac488782266ac19133a",
+      "id": "edge.7d14f9456d72eab65abd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/storage.tf:5"
+      ],
+      "from": "node.83e1f053466199c8e17c",
+      "id": "edge.7e4e40e1f5408ebd75f9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/key-vault.tf:44"
+      ],
+      "from": "node.781a3c8c27ab28f99ee2",
+      "id": "edge.867fd4939d683f33312e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4ffd7acff351ee4c332d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/rbac.tf:32"
+      ],
+      "from": "node.ef86b4e2f76e0a38db95",
+      "id": "edge.900e732b1ea984d94790",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ea2d3b7036f9008f538f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/sql-database.tf:55"
+      ],
+      "from": "node.1d86827f982da913c75e",
+      "id": "edge.943074f30985f5a460f5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c593ea33783a79dc2f3d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/app-service.tf:16"
+      ],
+      "from": "node.ea2d3b7036f9008f538f",
+      "id": "edge.94ec54f38cdc20e97c2c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/key-vault.tf:57"
+      ],
+      "from": "node.500cacf0f97221684c39",
+      "id": "edge.95558634f265618eada5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.83e1f053466199c8e17c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:21"
+      ],
+      "from": "node.4ffd7acff351ee4c332d",
+      "id": "edge.95eb2202f4e0b5946978",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.55aa89b45c7b20acf473",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/app-service.tf:123"
+      ],
+      "from": "node.4bf0a02a332fa0f29379",
+      "id": "edge.9604ee054aa47166fce4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.db57da0d501c9080c528",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/key-vault.tf:71"
+      ],
+      "from": "node.721b221da7387c4b745d",
+      "id": "edge.a72d78c466b80d3343b2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.55aa89b45c7b20acf473",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/rbac.tf:37"
+      ],
+      "from": "node.8ae75c4e2b9c0274b918",
+      "id": "edge.a75907e454218c112af5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.724396b32eef24b0a083",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:141"
+      ],
+      "from": "node.abfa41ee46407eb82d99",
+      "id": "edge.a75b6936f3ded31a203e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:33"
+      ],
+      "from": "node.4d038fe16dbe46b6b39d",
+      "id": "edge.a80b54dee4fabc243585",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/storage.tf:36"
+      ],
+      "from": "node.19c55f0ddd41b3c0aef6",
+      "id": "edge.a942b8f04c60f1bf68a0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.83e1f053466199c8e17c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/sql-database.tf:77"
+      ],
+      "from": "node.ad94f55a2b708193d53c",
+      "id": "edge.ac9d42ccc64e53601b9a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.606e1ad59e9bfc6533c0",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/app-service.tf:17"
+      ],
+      "from": "node.ea2d3b7036f9008f538f",
+      "id": "edge.b1e126663412040f4379",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.db57da0d501c9080c528",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/storage.tf:61"
+      ],
+      "from": "node.ea3f3aa48288fb5dc85b",
+      "id": "edge.b3488f831290a4a411d8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.83e1f053466199c8e17c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/key-vault.tf:60"
+      ],
+      "from": "node.500cacf0f97221684c39",
+      "id": "edge.b68a4922a246a8761765",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.db23da8aa4cfc42ecc91",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/sql-database.tf:78"
+      ],
+      "from": "node.ad94f55a2b708193d53c",
+      "id": "edge.b774c4a6b98db5aa4521",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.83e1f053466199c8e17c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:72"
+      ],
+      "from": "node.d14af6ddc1ea7a894300",
+      "id": "edge.b93932227db7d391d01a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/rbac.tf:39"
+      ],
+      "from": "node.8ae75c4e2b9c0274b918",
+      "id": "edge.b9812018cdb6a56392b0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ea2d3b7036f9008f538f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/key-vault.tf:58"
+      ],
+      "from": "node.500cacf0f97221684c39",
+      "id": "edge.bacddd0ffd433229d819",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c81d25688750752b485e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/app-service.tf:34"
+      ],
+      "from": "node.ea2d3b7036f9008f538f",
+      "id": "edge.be3957f0be89e7811a4d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4ffd7acff351ee4c332d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/storage.tf:29"
+      ],
+      "from": "node.3460d78541b1e6da7970",
+      "id": "edge.bfd5a3feab30e946ae65",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.83e1f053466199c8e17c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:119"
+      ],
+      "from": "node.68a9ae67b72d8eaa8834",
+      "id": "edge.c4614834bd43a6c8e48e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ea2d3b7036f9008f538f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:6"
+      ],
+      "from": "node.55aa89b45c7b20acf473",
+      "id": "edge.c4a5cd13913ffa4f6c13",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/sql-database.tf:79"
+      ],
+      "from": "node.ad94f55a2b708193d53c",
+      "id": "edge.ca2ae027f2c12939aada",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.83e1f053466199c8e17c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/sql-database.tf:4"
+      ],
+      "from": "node.c593ea33783a79dc2f3d",
+      "id": "edge.d6b0630e479da83729fd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/sql-database.tf:65"
+      ],
+      "from": "node.606e1ad59e9bfc6533c0",
+      "id": "edge.d6bd8df0faea3dc85fb6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c593ea33783a79dc2f3d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/app-service.tf:157"
+      ],
+      "from": "node.4bf0a02a332fa0f29379",
+      "id": "edge.dc283b3bebe01606a200",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.db57da0d501c9080c528",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/key-vault.tf:45"
+      ],
+      "from": "node.781a3c8c27ab28f99ee2",
+      "id": "edge.df6699216c55b492130b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c81d25688750752b485e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/storage.tf:62"
+      ],
+      "from": "node.ea3f3aa48288fb5dc85b",
+      "id": "edge.e1208f7a004815986373",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.55aa89b45c7b20acf473",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:19"
+      ],
+      "from": "node.4ffd7acff351ee4c332d",
+      "id": "edge.eac2c86baba05aa75678",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/rbac.tf:14"
+      ],
+      "from": "node.4d4856d168e3dc1999ae",
+      "id": "edge.eb70704455dfc0ba786c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c81d25688750752b485e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/app-service.tf:5"
+      ],
+      "from": "node.db57da0d501c9080c528",
+      "id": "edge.ed4d06d297ac8afda1c7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/sql-database.tf:22"
+      ],
+      "from": "node.724396b32eef24b0a083",
+      "id": "edge.ee940bdacdd9263e0306",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c593ea33783a79dc2f3d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:73"
+      ],
+      "from": "node.d14af6ddc1ea7a894300",
+      "id": "edge.f3e3a3102902ced1d2b0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.db57da0d501c9080c528",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/sql-database.tf:64"
+      ],
+      "from": "node.606e1ad59e9bfc6533c0",
+      "id": "edge.f91cfffb15c734d9ba82",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.603380afdeae10a65dcb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/rbac.tf:7"
+      ],
+      "from": "node.1001d308ddef97af5c06",
+      "id": "edge.f93ca1fb4ee50fc2aa59",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ea2d3b7036f9008f538f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/storage.tf:52"
+      ],
+      "from": "node.6f031e5d50234752c1ef",
+      "id": "edge.fbd4b4455fead6289ff0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.83e1f053466199c8e17c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/app-service.tf:96"
+      ],
+      "from": "node.68409a05ead2dc6f7f5a",
+      "id": "edge.fdba28be6bc0ef8d4f73",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4ffd7acff351ee4c332d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/rbac.tf:5"
+      ],
+      "from": "node.1001d308ddef97af5c06",
+      "id": "edge.fe785c2d308e05958734",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c81d25688750752b485e",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+    "Source references do not prove runtime traffic or effective permissions.",
+    "Configuration sheets are target-owned presentation; portable adapter coverage is unchanged."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:15"
+      ],
+      "groupId": null,
+      "id": "node.4ffd7acff351ee4c332d",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_application_insights.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "application insights"
+      },
+      "riskRefs": [],
+      "type": "azurerm_application_insights"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:28"
+      ],
+      "groupId": null,
+      "id": "node.4d038fe16dbe46b6b39d",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_application_insights_standard_web_test.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "application insights standard web test"
+      },
+      "riskRefs": [],
+      "type": "azurerm_application_insights_standard_web_test"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/key-vault.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.c81d25688750752b485e",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_key_vault.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/key-vault.tf:40"
+      ],
+      "groupId": null,
+      "id": "node.781a3c8c27ab28f99ee2",
+      "label": "app insights key",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.app_insights_key",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/key-vault.tf:27"
+      ],
+      "groupId": null,
+      "id": "node.0d4d922d0330d527ddcd",
+      "label": "sql connection string",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.sql_connection_string",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/key-vault.tf:53"
+      ],
+      "groupId": null,
+      "id": "node.500cacf0f97221684c39",
+      "label": "storage connection string",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.storage_connection_string",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/app-service.tf:13"
+      ],
+      "groupId": null,
+      "id": "node.ea2d3b7036f9008f538f",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_linux_web_app.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "linux web app"
+      },
+      "riskRefs": [],
+      "type": "azurerm_linux_web_app"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/app-service.tf:75"
+      ],
+      "groupId": null,
+      "id": "node.68409a05ead2dc6f7f5a",
+      "label": "staging",
+      "metadata": {
+        "address": "azurerm_linux_web_app_slot.staging",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "linux web app slot"
+      },
+      "riskRefs": [],
+      "type": "azurerm_linux_web_app_slot"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.55aa89b45c7b20acf473",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_log_analytics_workspace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "log analytics workspace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_log_analytics_workspace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/app-service.tf:117"
+      ],
+      "groupId": null,
+      "id": "node.4bf0a02a332fa0f29379",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_monitor_autoscale_setting.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor autoscale setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_autoscale_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:160"
+      ],
+      "groupId": null,
+      "id": "node.d4ab33771ce772c859c6",
+      "label": "app service",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.app_service",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/key-vault.tf:66"
+      ],
+      "groupId": null,
+      "id": "node.721b221da7387c4b745d",
+      "label": "key vault",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.key_vault",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/sql-database.tf:88"
+      ],
+      "groupId": null,
+      "id": "node.388836e36181c1334138",
+      "label": "sql database",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.sql_database",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/storage.tf:57"
+      ],
+      "groupId": null,
+      "id": "node.ea3f3aa48288fb5dc85b",
+      "label": "storage",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.storage",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:45"
+      ],
+      "groupId": null,
+      "id": "node.241bae3efaf339617524",
+      "label": "high cpu",
+      "metadata": {
+        "address": "azurerm_monitor_metric_alert.high_cpu",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor metric alert"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_metric_alert"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:68"
+      ],
+      "groupId": null,
+      "id": "node.d14af6ddc1ea7a894300",
+      "label": "high memory",
+      "metadata": {
+        "address": "azurerm_monitor_metric_alert.high_memory",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor metric alert"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_metric_alert"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:91"
+      ],
+      "groupId": null,
+      "id": "node.dac488782266ac19133a",
+      "label": "http 5xx",
+      "metadata": {
+        "address": "azurerm_monitor_metric_alert.http_5xx",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor metric alert"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_metric_alert"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:114"
+      ],
+      "groupId": null,
+      "id": "node.68a9ae67b72d8eaa8834",
+      "label": "response time",
+      "metadata": {
+        "address": "azurerm_monitor_metric_alert.response_time",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor metric alert"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_metric_alert"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/monitoring.tf:137"
+      ],
+      "groupId": null,
+      "id": "node.abfa41ee46407eb82d99",
+      "label": "sql dtu",
+      "metadata": {
+        "address": "azurerm_monitor_metric_alert.sql_dtu",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor metric alert"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_metric_alert"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/sql-database.tf:20"
+      ],
+      "groupId": null,
+      "id": "node.724396b32eef24b0a083",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_mssql_database.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "mssql database"
+      },
+      "riskRefs": [],
+      "type": "azurerm_mssql_database"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/sql-database.tf:43"
+      ],
+      "groupId": null,
+      "id": "node.7983ac7c7f2a353fba2a",
+      "label": "allow azure services",
+      "metadata": {
+        "address": "azurerm_mssql_firewall_rule.allow_azure_services",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "mssql firewall rule"
+      },
+      "riskRefs": [],
+      "type": "azurerm_mssql_firewall_rule"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/sql-database.tf:51"
+      ],
+      "groupId": null,
+      "id": "node.1d86827f982da913c75e",
+      "label": "allowed ips",
+      "metadata": {
+        "address": "azurerm_mssql_firewall_rule.allowed_ips",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "mssql firewall rule"
+      },
+      "riskRefs": [],
+      "type": "azurerm_mssql_firewall_rule"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/sql-database.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.c593ea33783a79dc2f3d",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_mssql_server.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "mssql server"
+      },
+      "riskRefs": [],
+      "type": "azurerm_mssql_server"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/sql-database.tf:61"
+      ],
+      "groupId": null,
+      "id": "node.606e1ad59e9bfc6533c0",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_mssql_server_security_alert_policy.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "mssql server security alert policy"
+      },
+      "riskRefs": [],
+      "type": "azurerm_mssql_server_security_alert_policy"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/sql-database.tf:74"
+      ],
+      "groupId": null,
+      "id": "node.ad94f55a2b708193d53c",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_mssql_server_vulnerability_assessment.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "mssql server vulnerability assessment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_mssql_server_vulnerability_assessment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/resource-group.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.603380afdeae10a65dcb",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/rbac.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.1001d308ddef97af5c06",
+      "label": "app service kv secrets user",
+      "metadata": {
+        "address": "azurerm_role_assignment.app_service_kv_secrets_user",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/rbac.tf:36"
+      ],
+      "groupId": null,
+      "id": "node.8ae75c4e2b9c0274b918",
+      "label": "app service sql db contributor",
+      "metadata": {
+        "address": "azurerm_role_assignment.app_service_sql_db_contributor",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/rbac.tf:29"
+      ],
+      "groupId": null,
+      "id": "node.ef86b4e2f76e0a38db95",
+      "label": "app service storage blob contributor",
+      "metadata": {
+        "address": "azurerm_role_assignment.app_service_storage_blob_contributor",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/rbac.tf:20"
+      ],
+      "groupId": null,
+      "id": "node.db23da8aa4cfc42ecc91",
+      "label": "current user kv admin",
+      "metadata": {
+        "address": "azurerm_role_assignment.current_user_kv_admin",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/rbac.tf:11"
+      ],
+      "groupId": null,
+      "id": "node.4d4856d168e3dc1999ae",
+      "label": "slot kv secrets user",
+      "metadata": {
+        "address": "azurerm_role_assignment.slot_kv_secrets_user",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/app-service.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.db57da0d501c9080c528",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_service_plan.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "service plan"
+      },
+      "riskRefs": [],
+      "type": "azurerm_service_plan"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/storage.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.83e1f053466199c8e17c",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_storage_account.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/storage.tf:27"
+      ],
+      "groupId": null,
+      "id": "node.3460d78541b1e6da7970",
+      "label": "artifacts",
+      "metadata": {
+        "address": "azurerm_storage_container.artifacts",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/storage.tf:41"
+      ],
+      "groupId": null,
+      "id": "node.8180da89ea3adb75b1ce",
+      "label": "backups",
+      "metadata": {
+        "address": "azurerm_storage_container.backups",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/storage.tf:34"
+      ],
+      "groupId": null,
+      "id": "node.19c55f0ddd41b3c0aef6",
+      "label": "logs",
+      "metadata": {
+        "address": "azurerm_storage_container.logs",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/storage.tf:48"
+      ],
+      "groupId": null,
+      "id": "node.6f031e5d50234752c1ef",
+      "label": "vulnerability assessment",
+      "metadata": {
+        "address": "azurerm_storage_container.vulnerability_assessment",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "devops/cicd-pipeline-azure-devops/resource-group.tf:9"
+      ],
+      "groupId": null,
+      "id": "node.a582636ff691b6dd779b",
+      "label": "unique",
+      "metadata": {
+        "address": "random_string.unique",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random string"
+      },
+      "riskRefs": [],
+      "type": "random_string"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-25T22:00:00Z",
+    "generator": "team-source-documentation/1.0.0",
+    "inputRefs": [
+      "devops/cicd-pipeline-azure-devops/app-service.tf:117",
+      "devops/cicd-pipeline-azure-devops/app-service.tf:121",
+      "devops/cicd-pipeline-azure-devops/app-service.tf:122",
+      "devops/cicd-pipeline-azure-devops/app-service.tf:123",
+      "devops/cicd-pipeline-azure-devops/app-service.tf:13",
+      "devops/cicd-pipeline-azure-devops/app-service.tf:137",
+      "devops/cicd-pipeline-azure-devops/app-service.tf:15",
+      "devops/cicd-pipeline-azure-devops/app-service.tf:157",
+      "devops/cicd-pipeline-azure-devops/app-service.tf:16",
+      "devops/cicd-pipeline-azure-devops/app-service.tf:17",
+      "devops/cicd-pipeline-azure-devops/app-service.tf:2",
+      "devops/cicd-pipeline-azure-devops/app-service.tf:34",
+      "devops/cicd-pipeline-azure-devops/app-service.tf:4",
+      "devops/cicd-pipeline-azure-devops/app-service.tf:5",
+      "devops/cicd-pipeline-azure-devops/app-service.tf:69",
+      "devops/cicd-pipeline-azure-devops/app-service.tf:75",
+      "devops/cicd-pipeline-azure-devops/app-service.tf:79",
+      "devops/cicd-pipeline-azure-devops/app-service.tf:96",
+      "devops/cicd-pipeline-azure-devops/key-vault.tf:10",
+      "devops/cicd-pipeline-azure-devops/key-vault.tf:27",
+      "devops/cicd-pipeline-azure-devops/key-vault.tf:31",
+      "devops/cicd-pipeline-azure-devops/key-vault.tf:32",
+      "devops/cicd-pipeline-azure-devops/key-vault.tf:34",
+      "devops/cicd-pipeline-azure-devops/key-vault.tf:40",
+      "devops/cicd-pipeline-azure-devops/key-vault.tf:44",
+      "devops/cicd-pipeline-azure-devops/key-vault.tf:45",
+      "devops/cicd-pipeline-azure-devops/key-vault.tf:47",
+      "devops/cicd-pipeline-azure-devops/key-vault.tf:5",
+      "devops/cicd-pipeline-azure-devops/key-vault.tf:53",
+      "devops/cicd-pipeline-azure-devops/key-vault.tf:57",
+      "devops/cicd-pipeline-azure-devops/key-vault.tf:58",
+      "devops/cicd-pipeline-azure-devops/key-vault.tf:60",
+      "devops/cicd-pipeline-azure-devops/key-vault.tf:66",
+      "devops/cicd-pipeline-azure-devops/key-vault.tf:70",
+      "devops/cicd-pipeline-azure-devops/key-vault.tf:71",
+      "devops/cicd-pipeline-azure-devops/key-vault.tf:9",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:114",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:118",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:119",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:137",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:141",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:142",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:15",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:160",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:164",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:165",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:19",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:2",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:20",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:21",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:28",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:32",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:33",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:34",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:38",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:45",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:49",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:50",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:6",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:68",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:7",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:72",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:73",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:91",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:95",
+      "devops/cicd-pipeline-azure-devops/monitoring.tf:96",
+      "devops/cicd-pipeline-azure-devops/rbac.tf:11",
+      "devops/cicd-pipeline-azure-devops/rbac.tf:14",
+      "devops/cicd-pipeline-azure-devops/rbac.tf:16",
+      "devops/cicd-pipeline-azure-devops/rbac.tf:2",
+      "devops/cicd-pipeline-azure-devops/rbac.tf:20",
+      "devops/cicd-pipeline-azure-devops/rbac.tf:23",
+      "devops/cicd-pipeline-azure-devops/rbac.tf:29",
+      "devops/cicd-pipeline-azure-devops/rbac.tf:30",
+      "devops/cicd-pipeline-azure-devops/rbac.tf:32",
+      "devops/cicd-pipeline-azure-devops/rbac.tf:36",
+      "devops/cicd-pipeline-azure-devops/rbac.tf:37",
+      "devops/cicd-pipeline-azure-devops/rbac.tf:39",
+      "devops/cicd-pipeline-azure-devops/rbac.tf:5",
+      "devops/cicd-pipeline-azure-devops/rbac.tf:7",
+      "devops/cicd-pipeline-azure-devops/resource-group.tf:2",
+      "devops/cicd-pipeline-azure-devops/resource-group.tf:9",
+      "devops/cicd-pipeline-azure-devops/sql-database.tf:13",
+      "devops/cicd-pipeline-azure-devops/sql-database.tf:2",
+      "devops/cicd-pipeline-azure-devops/sql-database.tf:20",
+      "devops/cicd-pipeline-azure-devops/sql-database.tf:22",
+      "devops/cicd-pipeline-azure-devops/sql-database.tf:4",
+      "devops/cicd-pipeline-azure-devops/sql-database.tf:43",
+      "devops/cicd-pipeline-azure-devops/sql-database.tf:45",
+      "devops/cicd-pipeline-azure-devops/sql-database.tf:5",
+      "devops/cicd-pipeline-azure-devops/sql-database.tf:51",
+      "devops/cicd-pipeline-azure-devops/sql-database.tf:55",
+      "devops/cicd-pipeline-azure-devops/sql-database.tf:61",
+      "devops/cicd-pipeline-azure-devops/sql-database.tf:64",
+      "devops/cicd-pipeline-azure-devops/sql-database.tf:65",
+      "devops/cicd-pipeline-azure-devops/sql-database.tf:74",
+      "devops/cicd-pipeline-azure-devops/sql-database.tf:77",
+      "devops/cicd-pipeline-azure-devops/sql-database.tf:78",
+      "devops/cicd-pipeline-azure-devops/sql-database.tf:79",
+      "devops/cicd-pipeline-azure-devops/sql-database.tf:88",
+      "devops/cicd-pipeline-azure-devops/sql-database.tf:92",
+      "devops/cicd-pipeline-azure-devops/sql-database.tf:93",
+      "devops/cicd-pipeline-azure-devops/storage.tf:2",
+      "devops/cicd-pipeline-azure-devops/storage.tf:27",
+      "devops/cicd-pipeline-azure-devops/storage.tf:29",
+      "devops/cicd-pipeline-azure-devops/storage.tf:34",
+      "devops/cicd-pipeline-azure-devops/storage.tf:36",
+      "devops/cicd-pipeline-azure-devops/storage.tf:4",
+      "devops/cicd-pipeline-azure-devops/storage.tf:41",
+      "devops/cicd-pipeline-azure-devops/storage.tf:43",
+      "devops/cicd-pipeline-azure-devops/storage.tf:48",
+      "devops/cicd-pipeline-azure-devops/storage.tf:5",
+      "devops/cicd-pipeline-azure-devops/storage.tf:52",
+      "devops/cicd-pipeline-azure-devops/storage.tf:57",
+      "devops/cicd-pipeline-azure-devops/storage.tf:61",
+      "devops/cicd-pipeline-azure-devops/storage.tf:62"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "devops/cicd-pipeline-azure-devops"
+  },
+  "title": "CI/CD application hosting and data platform"
+}

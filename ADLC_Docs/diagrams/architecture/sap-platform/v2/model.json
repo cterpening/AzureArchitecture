@@ -1,0 +1,2885 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.8d0f5fdef67511dfc82b",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:58"
+      ],
+      "from": "node.c709442aa4908c8622c0",
+      "id": "edge.02b500a2bdfddebe04e2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d7b71927b62bcac9083f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/monitoring.tf:4"
+      ],
+      "from": "node.166931d3c77e178e12f3",
+      "id": "edge.0499c3954ca45da53c9f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:106"
+      ],
+      "from": "node.29be517b4329a59175d5",
+      "id": "edge.04c70f244fc4bbb17a49",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.365171acc2251d04a542",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:163"
+      ],
+      "from": "node.432e39754dd8f6e09914",
+      "id": "edge.063046b4d53c9b2efa06",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:88"
+      ],
+      "from": "node.06a13dd1957916fc6b9a",
+      "id": "edge.063cc839409567bcec23",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:72"
+      ],
+      "from": "node.1567411d84e273c6b571",
+      "id": "edge.09653aca36950d2611e2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e22d15451e7d21002583",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:93"
+      ],
+      "from": "node.06a13dd1957916fc6b9a",
+      "id": "edge.0e3e4c0252dd98d4ae3f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.62c20b089764b285cd57",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:61"
+      ],
+      "from": "node.954d1cd6c22f34d2912e",
+      "id": "edge.11fdd3b6b0417025a470",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.5659892c1b646c44b986",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/key-vault.tf:41"
+      ],
+      "from": "node.1bc72378cffba6a8503e",
+      "id": "edge.1261c90439949d115b89",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c94aee8b46b8e6721f7a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:103"
+      ],
+      "from": "node.ec584cc8d9fc874aa597",
+      "id": "edge.129bc1d13759eaddd4e5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e22d15451e7d21002583",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:28"
+      ],
+      "from": "node.f3d352fb3b59927f4a06",
+      "id": "edge.14bd0dff616f0c79952a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4529cd837638d630635d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:118"
+      ],
+      "from": "node.c62fe02656f6fbad2b0a",
+      "id": "edge.150535fe7bfd96fc173f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7be116d803ef8069f62d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:5"
+      ],
+      "from": "node.4529cd837638d630635d",
+      "id": "edge.159b96327160103221b0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:61"
+      ],
+      "from": "node.573070400d0346e73971",
+      "id": "edge.15a72f15a74b2ee8ec7f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a96beac3a7d1901393bc",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:107"
+      ],
+      "from": "node.2b72b9d5f47708b0f7f4",
+      "id": "edge.19997977987fddcf2d11",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:8"
+      ],
+      "from": "node.d98f5f56539b964bd3e5",
+      "id": "edge.1ddb1f901dc1e6a4af00",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/monitoring.tf:18"
+      ],
+      "from": "node.eb36d4219bd57fe21405",
+      "id": "edge.1e5c5322ed7bb56ef6d1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c94aee8b46b8e6721f7a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:22"
+      ],
+      "from": "node.73608adcc207976b4bd5",
+      "id": "edge.20cd9eb18d3e3d68ad5d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:11"
+      ],
+      "from": "node.365171acc2251d04a542",
+      "id": "edge.20d48817860e4271b738",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d98f5f56539b964bd3e5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:22"
+      ],
+      "from": "node.7be116d803ef8069f62d",
+      "id": "edge.2126ddac7fecbcc02ba4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d98f5f56539b964bd3e5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:60"
+      ],
+      "from": "node.954d1cd6c22f34d2912e",
+      "id": "edge.21b9e4b75d400ef9f3c0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4529cd837638d630635d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:51"
+      ],
+      "from": "node.e22d15451e7d21002583",
+      "id": "edge.21ffe095b66e6bfa6727",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d7b71927b62bcac9083f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-app.tf:44"
+      ],
+      "from": "node.3a9a53771199dc54fc22",
+      "id": "edge.281f280ca924627e2df4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:62"
+      ],
+      "from": "node.573070400d0346e73971",
+      "id": "edge.2b085eea0b5205c3854d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.df2c674eb47d5243b6c8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-app.tf:48"
+      ],
+      "from": "node.3a9a53771199dc54fc22",
+      "id": "edge.2b2c61fccb76515800f2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d98f5f56539b964bd3e5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/key-vault.tf:55"
+      ],
+      "from": "node.7ded86c2e9cf79ad0086",
+      "id": "edge.2e073421299c08cffff8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.29be517b4329a59175d5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/key-vault.tf:16"
+      ],
+      "from": "node.c94aee8b46b8e6721f7a",
+      "id": "edge.2e77d2af4f35700ea632",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.73608adcc207976b4bd5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:56"
+      ],
+      "from": "node.573070400d0346e73971",
+      "id": "edge.2ed42523e01e52a83803",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c3957da5f1201abf145e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:35"
+      ],
+      "from": "node.d7b71927b62bcac9083f",
+      "id": "edge.3080decae4d01113a23e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:194"
+      ],
+      "from": "node.156bc7a7a77bc5cd3331",
+      "id": "edge.37e1a7833e15cf1a24e4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7223238b11af16a0be48",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:114"
+      ],
+      "from": "node.c62fe02656f6fbad2b0a",
+      "id": "edge.37e3d3b6df342ca0ecba",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:217"
+      ],
+      "from": "node.069b37451c30b4c4b33a",
+      "id": "edge.3eb2b9cf4cf8865b6a1a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:80"
+      ],
+      "from": "node.8a90170b1adb8d3840bf",
+      "id": "edge.4155552e59dda11d9379",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1d004b571f056568b5e6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-app.tf:43"
+      ],
+      "from": "node.3a9a53771199dc54fc22",
+      "id": "edge.4259779b1cd3d1a27204",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-app.tf:24"
+      ],
+      "from": "node.6c46acb94e2079f781f9",
+      "id": "edge.4785968836ccae0301a3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:207"
+      ],
+      "from": "node.8e08eeac842d29d18f49",
+      "id": "edge.4830f380f1dc77004136",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:54"
+      ],
+      "from": "node.1f28bf5dd068551d664e",
+      "id": "edge.48db25f741db244d16bd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d5846d02ae4cdce0bd03",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:58"
+      ],
+      "from": "node.954d1cd6c22f34d2912e",
+      "id": "edge.494e5c51b809879fe3b2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-app.tf:25"
+      ],
+      "from": "node.6c46acb94e2079f781f9",
+      "id": "edge.49898ccff8eb17bb2ea0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:184"
+      ],
+      "from": "node.bdc49f6ecac6a092406f",
+      "id": "edge.4a814cb41c0db08c7677",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.62c20b089764b285cd57",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:187"
+      ],
+      "from": "node.d18ea432cc6a7464f0ac",
+      "id": "edge.4aaab4723c50db9d6f67",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/key-vault.tf:16"
+      ],
+      "from": "node.c94aee8b46b8e6721f7a",
+      "id": "edge.4b0f4560cfd76fbeda74",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7223238b11af16a0be48",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:108"
+      ],
+      "from": "node.2b72b9d5f47708b0f7f4",
+      "id": "edge.4c7f888a7e7a9d79c4ff",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/key-vault.tf:29"
+      ],
+      "from": "node.cefd9567e5ab7225d6f7",
+      "id": "edge.4e94f1f23cd7757a5793",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c94aee8b46b8e6721f7a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:7"
+      ],
+      "from": "node.365171acc2251d04a542",
+      "id": "edge.4ef070d49c0d992c1d9c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:43"
+      ],
+      "from": "node.c2fd14fb8395611a5189",
+      "id": "edge.54e536a756245ebe1082",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/key-vault.tf:4"
+      ],
+      "from": "node.c94aee8b46b8e6721f7a",
+      "id": "edge.55b3a084d8bf8caf9307",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:89"
+      ],
+      "from": "node.2b25d55272947ca8a496",
+      "id": "edge.55d171a04eb25fbbb8c5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6b643cc5ed9ea70240af",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:197"
+      ],
+      "from": "node.4957a09eecebee45a23b",
+      "id": "edge.57a1d56415b27b8504c0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d18ea432cc6a7464f0ac",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:144"
+      ],
+      "from": "node.922c297923b25b6e45b7",
+      "id": "edge.59cd85d3e5829f2c1341",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-app.tf:11"
+      ],
+      "from": "node.1c389963fa028d3966e4",
+      "id": "edge.5f94095da4b079c8ade2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d98f5f56539b964bd3e5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:23"
+      ],
+      "from": "node.73608adcc207976b4bd5",
+      "id": "edge.5fa102b569d9f6b97004",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d5846d02ae4cdce0bd03",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:24"
+      ],
+      "from": "node.c3957da5f1201abf145e",
+      "id": "edge.62d9b20ab69af685e157",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-app.tf:51"
+      ],
+      "from": "node.3a9a53771199dc54fc22",
+      "id": "edge.68fe212f8caf5c107418",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6c46acb94e2079f781f9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:73"
+      ],
+      "from": "node.1567411d84e273c6b571",
+      "id": "edge.6be02a663a1f10db15b1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c709442aa4908c8622c0",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/key-vault.tf:43"
+      ],
+      "from": "node.1bc72378cffba6a8503e",
+      "id": "edge.6fdd2a55133f2532102a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c62fe02656f6fbad2b0a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-app.tf:30"
+      ],
+      "from": "node.6c46acb94e2079f781f9",
+      "id": "edge.71a0d456fc4720685a15",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.62c20b089764b285cd57",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:208"
+      ],
+      "from": "node.8e08eeac842d29d18f49",
+      "id": "edge.738baad76f830f32d166",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:107"
+      ],
+      "from": "node.29be517b4329a59175d5",
+      "id": "edge.756e353de5c81d9df025",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d98f5f56539b964bd3e5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:29"
+      ],
+      "from": "node.f3d352fb3b59927f4a06",
+      "id": "edge.75c2f505057b58049a15",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.5659892c1b646c44b986",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:25"
+      ],
+      "from": "node.c3957da5f1201abf145e",
+      "id": "edge.766e11eeee7495d68a46",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:103"
+      ],
+      "from": "node.29be517b4329a59175d5",
+      "id": "edge.77a5dc0f046deeb7ba08",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/monitoring.tf:5"
+      ],
+      "from": "node.166931d3c77e178e12f3",
+      "id": "edge.78ad3d40c0237a19efec",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:186"
+      ],
+      "from": "node.d18ea432cc6a7464f0ac",
+      "id": "edge.7af4f9c24be8d3f90af6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:115"
+      ],
+      "from": "node.c62fe02656f6fbad2b0a",
+      "id": "edge.7af8779086f7fe532fad",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:8"
+      ],
+      "from": "node.365171acc2251d04a542",
+      "id": "edge.7f4d6910d594746c11fb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:207"
+      ],
+      "from": "node.2c5793627b532bf49bb7",
+      "id": "edge.803d6ea9408707463175",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:44"
+      ],
+      "from": "node.c2fd14fb8395611a5189",
+      "id": "edge.8309d57e42227eb2d773",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4529cd837638d630635d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:53"
+      ],
+      "from": "node.1f28bf5dd068551d664e",
+      "id": "edge.8357651c4bbd6014fc21",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:223"
+      ],
+      "from": "node.069b37451c30b4c4b33a",
+      "id": "edge.839e0aaafcf58eccc109",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1f28bf5dd068551d664e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:176"
+      ],
+      "from": "node.a7eb5a4c6a393e597b1b",
+      "id": "edge.847565ec19c75a54cd5f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8f50a22afbbeac4de567",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:19"
+      ],
+      "from": "node.7be116d803ef8069f62d",
+      "id": "edge.88e97021d4306304ebd3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:45"
+      ],
+      "from": "node.c2fd14fb8395611a5189",
+      "id": "edge.8a60268d7878c9f5ff5a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.5659892c1b646c44b986",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-app.tf:7"
+      ],
+      "from": "node.1c389963fa028d3966e4",
+      "id": "edge.8cf32a57a41bbba8b14e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:195"
+      ],
+      "from": "node.156bc7a7a77bc5cd3331",
+      "id": "edge.8cff854edf9e53ce9a5d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.432e39754dd8f6e09914",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:75"
+      ],
+      "from": "node.8a90170b1adb8d3840bf",
+      "id": "edge.8f9af5852ea2b12477ca",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:16"
+      ],
+      "from": "node.5659892c1b646c44b986",
+      "id": "edge.915c906c2939793beacf",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4529cd837638d630635d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-app.tf:47"
+      ],
+      "from": "node.3a9a53771199dc54fc22",
+      "id": "edge.93a21608aa8248634ea8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1c389963fa028d3966e4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:76"
+      ],
+      "from": "node.6b643cc5ed9ea70240af",
+      "id": "edge.942d9633f1bb0227c8f1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:75"
+      ],
+      "from": "node.6b643cc5ed9ea70240af",
+      "id": "edge.953caba338acac803dfd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/key-vault.tf:3"
+      ],
+      "from": "node.c94aee8b46b8e6721f7a",
+      "id": "edge.98aa999280d0191aac0c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:42"
+      ],
+      "from": "node.c2fd14fb8395611a5189",
+      "id": "edge.9f374c7f9b08ea5645cf",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:189"
+      ],
+      "from": "node.b97e3f75d91e22cbe9be",
+      "id": "edge.9f81388b01abcafcaced",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.73608adcc207976b4bd5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:47"
+      ],
+      "from": "node.df2c674eb47d5243b6c8",
+      "id": "edge.a1d7537eb35d5ea902ad",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c3957da5f1201abf145e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:16"
+      ],
+      "from": "node.62c20b089764b285cd57",
+      "id": "edge.a3e790c4239be84f9303",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d5846d02ae4cdce0bd03",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:206"
+      ],
+      "from": "node.2c5793627b532bf49bb7",
+      "id": "edge.a572332bff3c2837a28d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:40"
+      ],
+      "from": "node.a96beac3a7d1901393bc",
+      "id": "edge.a636e71cef63bd53addd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c3957da5f1201abf145e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:3"
+      ],
+      "from": "node.d5846d02ae4cdce0bd03",
+      "id": "edge.aba1332a84a8cc7fec09",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:30"
+      ],
+      "from": "node.7223238b11af16a0be48",
+      "id": "edge.ae37a8bf4e159a760388",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d5846d02ae4cdce0bd03",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:218"
+      ],
+      "from": "node.cb99c01f21f1c0f9467e",
+      "id": "edge.b642860fca2b72324db1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8e08eeac842d29d18f49",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:18"
+      ],
+      "from": "node.7be116d803ef8069f62d",
+      "id": "edge.b66e61e2d2fb30bd0a9f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-app.tf:8"
+      ],
+      "from": "node.1c389963fa028d3966e4",
+      "id": "edge.b6bc6b9bb1e506e8d48c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:155"
+      ],
+      "from": "node.cd9b06b5bc2d8fc787ab",
+      "id": "edge.b870258559735b750032",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.922c297923b25b6e45b7",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:119"
+      ],
+      "from": "node.c62fe02656f6fbad2b0a",
+      "id": "edge.b9cca0e50a383f321a44",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d98f5f56539b964bd3e5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:190"
+      ],
+      "from": "node.b97e3f75d91e22cbe9be",
+      "id": "edge.bc26fb853e4424113758",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.2b72b9d5f47708b0f7f4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:14"
+      ],
+      "from": "node.5659892c1b646c44b986",
+      "id": "edge.bd9ca50686cff31469ee",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:32"
+      ],
+      "from": "node.f3d352fb3b59927f4a06",
+      "id": "edge.bef8dfd68975e3a360ff",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1d004b571f056568b5e6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:65"
+      ],
+      "from": "node.fee9801d4027b15e16dc",
+      "id": "edge.bfb6c0e701824736767b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:91"
+      ],
+      "from": "node.2b25d55272947ca8a496",
+      "id": "edge.c0f9f6ced0847fbcf2c2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a96beac3a7d1901393bc",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:4"
+      ],
+      "from": "node.d5846d02ae4cdce0bd03",
+      "id": "edge.c1ecf4833bbe2a4aead5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:166"
+      ],
+      "from": "node.8f50a22afbbeac4de567",
+      "id": "edge.c29db4aa03df787a8144",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:64"
+      ],
+      "from": "node.fee9801d4027b15e16dc",
+      "id": "edge.c3eb959002c8e8efbe6d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:162"
+      ],
+      "from": "node.432e39754dd8f6e09914",
+      "id": "edge.c445d0383fcd4815e10d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:26"
+      ],
+      "from": "node.f3d352fb3b59927f4a06",
+      "id": "edge.c6ea51a90cea26899906",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:15"
+      ],
+      "from": "node.62c20b089764b285cd57",
+      "id": "edge.c84b1c935009302b9cfc",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:177"
+      ],
+      "from": "node.a7eb5a4c6a393e597b1b",
+      "id": "edge.cad568da6093550f94b9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.29be517b4329a59175d5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:165"
+      ],
+      "from": "node.8f50a22afbbeac4de567",
+      "id": "edge.cb35c87bb94161794592",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:37"
+      ],
+      "from": "node.1d004b571f056568b5e6",
+      "id": "edge.cf60d72ae4f28ae21a23",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d5846d02ae4cdce0bd03",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:59"
+      ],
+      "from": "node.954d1cd6c22f34d2912e",
+      "id": "edge.d0b6e4959f2f25387e6c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:42"
+      ],
+      "from": "node.d7b71927b62bcac9083f",
+      "id": "edge.d1946b9b48d8e74fc714",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.62c20b089764b285cd57",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/monitoring.tf:19"
+      ],
+      "from": "node.eb36d4219bd57fe21405",
+      "id": "edge.d5359b68880acf423d82",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.166931d3c77e178e12f3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:77"
+      ],
+      "from": "node.8a90170b1adb8d3840bf",
+      "id": "edge.d65f08ce4995e9abf299",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.5659892c1b646c44b986",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:6"
+      ],
+      "from": "node.4529cd837638d630635d",
+      "id": "edge.d7a2fb3388fcbce4a36f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:48"
+      ],
+      "from": "node.c2fd14fb8395611a5189",
+      "id": "edge.d8fb2a192b26b45777d6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1d004b571f056568b5e6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/key-vault.tf:16"
+      ],
+      "from": "node.c94aee8b46b8e6721f7a",
+      "id": "edge.d997381aa03d2728da15",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.62c20b089764b285cd57",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:101"
+      ],
+      "from": "node.ec584cc8d9fc874aa597",
+      "id": "edge.dbdd33d1cb9844a955a8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.06a13dd1957916fc6b9a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:36"
+      ],
+      "from": "node.d7b71927b62bcac9083f",
+      "id": "edge.dc788b3cf5a74a8d5b8b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:15"
+      ],
+      "from": "node.5659892c1b646c44b986",
+      "id": "edge.df59972ec180f4cc3f3c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/key-vault.tf:53"
+      ],
+      "from": "node.7ded86c2e9cf79ad0086",
+      "id": "edge.e16fc0bdedb2a92d5662",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c94aee8b46b8e6721f7a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:87"
+      ],
+      "from": "node.06a13dd1957916fc6b9a",
+      "id": "edge.e17a62485fa9b91febd5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:110"
+      ],
+      "from": "node.29be517b4329a59175d5",
+      "id": "edge.e53c15715a967b15f1ea",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6b643cc5ed9ea70240af",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:145"
+      ],
+      "from": "node.922c297923b25b6e45b7",
+      "id": "edge.e5a372f58d2d6826d6d2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:36"
+      ],
+      "from": "node.1d004b571f056568b5e6",
+      "id": "edge.e5cc29311b28bd975057",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:64"
+      ],
+      "from": "node.954d1cd6c22f34d2912e",
+      "id": "edge.e64e2c12eb1416ea9252",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1d004b571f056568b5e6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:67"
+      ],
+      "from": "node.1567411d84e273c6b571",
+      "id": "edge.e67bf574d9068539b98e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d7b71927b62bcac9083f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:218"
+      ],
+      "from": "node.069b37451c30b4c4b33a",
+      "id": "edge.e76b5475902253167dfd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:122"
+      ],
+      "from": "node.c62fe02656f6fbad2b0a",
+      "id": "edge.e9ec66e72ba217a84cd3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.06a13dd1957916fc6b9a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:74"
+      ],
+      "from": "node.8a90170b1adb8d3840bf",
+      "id": "edge.ec72fcccb49223461c93",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:198"
+      ],
+      "from": "node.4957a09eecebee45a23b",
+      "id": "edge.ef1733498fea1882ae26",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.29be517b4329a59175d5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:81"
+      ],
+      "from": "node.6b643cc5ed9ea70240af",
+      "id": "edge.f027f11115ccff75b123",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.73608adcc207976b4bd5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:156"
+      ],
+      "from": "node.cd9b06b5bc2d8fc787ab",
+      "id": "edge.f0527c4fa2fec9b5158a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.29be517b4329a59175d5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:7"
+      ],
+      "from": "node.d98f5f56539b964bd3e5",
+      "id": "edge.f16c2a446d43e9ed8df2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:224"
+      ],
+      "from": "node.069b37451c30b4c4b33a",
+      "id": "edge.f3bff14c1c8e35883167",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.2c5793627b532bf49bb7",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:29"
+      ],
+      "from": "node.7223238b11af16a0be48",
+      "id": "edge.f46e9473ebfe78a1578f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:102"
+      ],
+      "from": "node.29be517b4329a59175d5",
+      "id": "edge.f4e795859aa9570688ec",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:76"
+      ],
+      "from": "node.8a90170b1adb8d3840bf",
+      "id": "edge.f53b2f5ce2be0b051b50",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4529cd837638d630635d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:185"
+      ],
+      "from": "node.bdc49f6ecac6a092406f",
+      "id": "edge.f66afc4a0eaf72cfa31d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.fee9801d4027b15e16dc",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:27"
+      ],
+      "from": "node.f3d352fb3b59927f4a06",
+      "id": "edge.f718891e8e7f95a67db3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f2fe400d99bcc0429be",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:31"
+      ],
+      "from": "node.c3957da5f1201abf145e",
+      "id": "edge.fbc36831559ed01d1fe2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.73608adcc207976b4bd5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:219"
+      ],
+      "from": "node.cb99c01f21f1c0f9467e",
+      "id": "edge.fbca1b4bd2ef9fc035fd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.29be517b4329a59175d5",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+    "Source references do not prove runtime traffic or effective permissions.",
+    "Configuration sheets are target-owned presentation; portable adapter coverage is unchanged."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-app.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.1c389963fa028d3966e4",
+      "label": "app",
+      "metadata": {
+        "address": "azurerm_availability_set.app",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "availability set"
+      },
+      "riskRefs": [],
+      "type": "azurerm_availability_set"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:16"
+      ],
+      "groupId": null,
+      "id": "node.7be116d803ef8069f62d",
+      "label": "ascs",
+      "metadata": {
+        "address": "azurerm_availability_set.ascs",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "availability set"
+      },
+      "riskRefs": [],
+      "type": "azurerm_availability_set"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.365171acc2251d04a542",
+      "label": "hana",
+      "metadata": {
+        "address": "azurerm_availability_set.hana",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "availability set"
+      },
+      "riskRefs": [],
+      "type": "azurerm_availability_set"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:213"
+      ],
+      "groupId": null,
+      "id": "node.069b37451c30b4c4b33a",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_bastion_host.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "bastion host"
+      },
+      "riskRefs": [],
+      "type": "azurerm_bastion_host"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/key-vault.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.c94aee8b46b8e6721f7a",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_key_vault.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:31"
+      ],
+      "groupId": null,
+      "id": "node.d7b71927b62bcac9083f",
+      "label": "ascs",
+      "metadata": {
+        "address": "azurerm_lb.ascs",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "lb"
+      },
+      "riskRefs": [],
+      "type": "azurerm_lb"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:20"
+      ],
+      "groupId": null,
+      "id": "node.c3957da5f1201abf145e",
+      "label": "hana",
+      "metadata": {
+        "address": "azurerm_lb.hana",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "lb"
+      },
+      "riskRefs": [],
+      "type": "azurerm_lb"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:47"
+      ],
+      "groupId": null,
+      "id": "node.e22d15451e7d21002583",
+      "label": "ascs",
+      "metadata": {
+        "address": "azurerm_lb_backend_address_pool.ascs",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "lb backend address pool"
+      },
+      "riskRefs": [],
+      "type": "azurerm_lb_backend_address_pool"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:36"
+      ],
+      "groupId": null,
+      "id": "node.a96beac3a7d1901393bc",
+      "label": "hana",
+      "metadata": {
+        "address": "azurerm_lb_backend_address_pool.hana",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "lb backend address pool"
+      },
+      "riskRefs": [],
+      "type": "azurerm_lb_backend_address_pool"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:54"
+      ],
+      "groupId": null,
+      "id": "node.c709442aa4908c8622c0",
+      "label": "ascs",
+      "metadata": {
+        "address": "azurerm_lb_probe.ascs",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "lb probe"
+      },
+      "riskRefs": [],
+      "type": "azurerm_lb_probe"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:43"
+      ],
+      "groupId": null,
+      "id": "node.df2c674eb47d5243b6c8",
+      "label": "hana",
+      "metadata": {
+        "address": "azurerm_lb_probe.hana",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "lb probe"
+      },
+      "riskRefs": [],
+      "type": "azurerm_lb_probe"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:63"
+      ],
+      "groupId": null,
+      "id": "node.1567411d84e273c6b571",
+      "label": "ascs",
+      "metadata": {
+        "address": "azurerm_lb_rule.ascs",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "lb rule"
+      },
+      "riskRefs": [],
+      "type": "azurerm_lb_rule"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:52"
+      ],
+      "groupId": null,
+      "id": "node.573070400d0346e73971",
+      "label": "hana",
+      "metadata": {
+        "address": "azurerm_lb_rule.hana",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "lb rule"
+      },
+      "riskRefs": [],
+      "type": "azurerm_lb_rule"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-app.tf:39"
+      ],
+      "groupId": null,
+      "id": "node.3a9a53771199dc54fc22",
+      "label": "app",
+      "metadata": {
+        "address": "azurerm_linux_virtual_machine.app",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "linux virtual machine"
+      },
+      "riskRefs": [],
+      "type": "azurerm_linux_virtual_machine"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:110"
+      ],
+      "groupId": null,
+      "id": "node.c62fe02656f6fbad2b0a",
+      "label": "ascs",
+      "metadata": {
+        "address": "azurerm_linux_virtual_machine.ascs",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "linux virtual machine"
+      },
+      "riskRefs": [],
+      "type": "azurerm_linux_virtual_machine"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:98"
+      ],
+      "groupId": null,
+      "id": "node.29be517b4329a59175d5",
+      "label": "hana",
+      "metadata": {
+        "address": "azurerm_linux_virtual_machine.hana",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "linux virtual machine"
+      },
+      "riskRefs": [],
+      "type": "azurerm_linux_virtual_machine"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/monitoring.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.166931d3c77e178e12f3",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_log_analytics_workspace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "log analytics workspace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_log_analytics_workspace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:203"
+      ],
+      "groupId": null,
+      "id": "node.8e08eeac842d29d18f49",
+      "label": "hana backup",
+      "metadata": {
+        "address": "azurerm_managed_disk.hana_backup",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "managed disk"
+      },
+      "riskRefs": [],
+      "type": "azurerm_managed_disk"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:140"
+      ],
+      "groupId": null,
+      "id": "node.922c297923b25b6e45b7",
+      "label": "hana data",
+      "metadata": {
+        "address": "azurerm_managed_disk.hana_data",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "managed disk"
+      },
+      "riskRefs": [],
+      "type": "azurerm_managed_disk"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:161"
+      ],
+      "groupId": null,
+      "id": "node.8f50a22afbbeac4de567",
+      "label": "hana log",
+      "metadata": {
+        "address": "azurerm_managed_disk.hana_log",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "managed disk"
+      },
+      "riskRefs": [],
+      "type": "azurerm_managed_disk"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:182"
+      ],
+      "groupId": null,
+      "id": "node.d18ea432cc6a7464f0ac",
+      "label": "hana shared",
+      "metadata": {
+        "address": "azurerm_managed_disk.hana_shared",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "managed disk"
+      },
+      "riskRefs": [],
+      "type": "azurerm_managed_disk"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/monitoring.tf:15"
+      ],
+      "groupId": null,
+      "id": "node.eb36d4219bd57fe21405",
+      "label": "key vault",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.key_vault",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.4529cd837638d630635d",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_netapp_account.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "netapp account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_netapp_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:10"
+      ],
+      "groupId": null,
+      "id": "node.5659892c1b646c44b986",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_netapp_pool.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "netapp pool"
+      },
+      "riskRefs": [],
+      "type": "azurerm_netapp_pool"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:38"
+      ],
+      "groupId": null,
+      "id": "node.c2fd14fb8395611a5189",
+      "label": "hana data",
+      "metadata": {
+        "address": "azurerm_netapp_volume.hana_data",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "netapp volume"
+      },
+      "riskRefs": [],
+      "type": "azurerm_netapp_volume"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:54"
+      ],
+      "groupId": null,
+      "id": "node.954d1cd6c22f34d2912e",
+      "label": "hana log",
+      "metadata": {
+        "address": "azurerm_netapp_volume.hana_log",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "netapp volume"
+      },
+      "riskRefs": [],
+      "type": "azurerm_netapp_volume"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:70"
+      ],
+      "groupId": null,
+      "id": "node.8a90170b1adb8d3840bf",
+      "label": "hana shared",
+      "metadata": {
+        "address": "azurerm_netapp_volume.hana_shared",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "netapp volume"
+      },
+      "riskRefs": [],
+      "type": "azurerm_netapp_volume"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/storage-anf.tf:22"
+      ],
+      "groupId": null,
+      "id": "node.f3d352fb3b59927f4a06",
+      "label": "sapmnt",
+      "metadata": {
+        "address": "azurerm_netapp_volume.sapmnt",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "netapp volume"
+      },
+      "riskRefs": [],
+      "type": "azurerm_netapp_volume"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-app.tf:20"
+      ],
+      "groupId": null,
+      "id": "node.6c46acb94e2079f781f9",
+      "label": "app",
+      "metadata": {
+        "address": "azurerm_network_interface.app",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "network interface"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_interface"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:82"
+      ],
+      "groupId": null,
+      "id": "node.06a13dd1957916fc6b9a",
+      "label": "ascs",
+      "metadata": {
+        "address": "azurerm_network_interface.ascs",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "network interface"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_interface"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:71"
+      ],
+      "groupId": null,
+      "id": "node.6b643cc5ed9ea70240af",
+      "label": "hana",
+      "metadata": {
+        "address": "azurerm_network_interface.hana",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "network interface"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_interface"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:98"
+      ],
+      "groupId": null,
+      "id": "node.ec584cc8d9fc874aa597",
+      "label": "ascs",
+      "metadata": {
+        "address": "azurerm_network_interface_backend_address_pool_association.ascs",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "network interface backend address pool association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_interface_backend_address_pool_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:86"
+      ],
+      "groupId": null,
+      "id": "node.2b25d55272947ca8a496",
+      "label": "hana",
+      "metadata": {
+        "address": "azurerm_network_interface_backend_address_pool_association.hana",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "network interface backend address pool association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_interface_backend_address_pool_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:62"
+      ],
+      "groupId": null,
+      "id": "node.fee9801d4027b15e16dc",
+      "label": "app",
+      "metadata": {
+        "address": "azurerm_network_security_group.app",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:105"
+      ],
+      "groupId": null,
+      "id": "node.2b72b9d5f47708b0f7f4",
+      "label": "db",
+      "metadata": {
+        "address": "azurerm_network_security_group.db",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:160"
+      ],
+      "groupId": null,
+      "id": "node.432e39754dd8f6e09914",
+      "label": "mgmt",
+      "metadata": {
+        "address": "azurerm_network_security_group.mgmt",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-ascs.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.d98f5f56539b964bd3e5",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_proximity_placement_group.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "proximity placement group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_proximity_placement_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:202"
+      ],
+      "groupId": null,
+      "id": "node.2c5793627b532bf49bb7",
+      "label": "bastion",
+      "metadata": {
+        "address": "azurerm_public_ip.bastion",
+        "evidenceKind": "declared-source",
+        "role": "public",
+        "typeLabel": "Public IP"
+      },
+      "riskRefs": [],
+      "type": "azurerm_public_ip"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/resource-group.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.7f2fe400d99bcc0429be",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/key-vault.tf:38"
+      ],
+      "groupId": null,
+      "id": "node.1bc72378cffba6a8503e",
+      "label": "kv ascs secrets user",
+      "metadata": {
+        "address": "azurerm_role_assignment.kv_ascs_secrets_user",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/key-vault.tf:28"
+      ],
+      "groupId": null,
+      "id": "node.cefd9567e5ab7225d6f7",
+      "label": "kv deployer secrets officer",
+      "metadata": {
+        "address": "azurerm_role_assignment.kv_deployer_secrets_officer",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/key-vault.tf:50"
+      ],
+      "groupId": null,
+      "id": "node.7ded86c2e9cf79ad0086",
+      "label": "kv hana secrets user",
+      "metadata": {
+        "address": "azurerm_role_assignment.kv_hana_secrets_user",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:34"
+      ],
+      "groupId": null,
+      "id": "node.1d004b571f056568b5e6",
+      "label": "anf",
+      "metadata": {
+        "address": "azurerm_subnet.anf",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:13"
+      ],
+      "groupId": null,
+      "id": "node.62c20b089764b285cd57",
+      "label": "app",
+      "metadata": {
+        "address": "azurerm_subnet.app",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:49"
+      ],
+      "groupId": null,
+      "id": "node.1f28bf5dd068551d664e",
+      "label": "bastion",
+      "metadata": {
+        "address": "azurerm_subnet.bastion",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:20"
+      ],
+      "groupId": null,
+      "id": "node.73608adcc207976b4bd5",
+      "label": "db",
+      "metadata": {
+        "address": "azurerm_subnet.db",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:27"
+      ],
+      "groupId": null,
+      "id": "node.7223238b11af16a0be48",
+      "label": "mgmt",
+      "metadata": {
+        "address": "azurerm_subnet.mgmt",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:183"
+      ],
+      "groupId": null,
+      "id": "node.bdc49f6ecac6a092406f",
+      "label": "app",
+      "metadata": {
+        "address": "azurerm_subnet_network_security_group_association.app",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "Subnet NSG association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_network_security_group_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:188"
+      ],
+      "groupId": null,
+      "id": "node.b97e3f75d91e22cbe9be",
+      "label": "db",
+      "metadata": {
+        "address": "azurerm_subnet_network_security_group_association.db",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "Subnet NSG association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_network_security_group_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:193"
+      ],
+      "groupId": null,
+      "id": "node.156bc7a7a77bc5cd3331",
+      "label": "mgmt",
+      "metadata": {
+        "address": "azurerm_subnet_network_security_group_association.mgmt",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "Subnet NSG association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_network_security_group_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:215"
+      ],
+      "groupId": null,
+      "id": "node.cb99c01f21f1c0f9467e",
+      "label": "hana backup",
+      "metadata": {
+        "address": "azurerm_virtual_machine_data_disk_attachment.hana_backup",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "virtual machine data disk attachment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_machine_data_disk_attachment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:152"
+      ],
+      "groupId": null,
+      "id": "node.cd9b06b5bc2d8fc787ab",
+      "label": "hana data",
+      "metadata": {
+        "address": "azurerm_virtual_machine_data_disk_attachment.hana_data",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "virtual machine data disk attachment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_machine_data_disk_attachment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:173"
+      ],
+      "groupId": null,
+      "id": "node.a7eb5a4c6a393e597b1b",
+      "label": "hana log",
+      "metadata": {
+        "address": "azurerm_virtual_machine_data_disk_attachment.hana_log",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "virtual machine data disk attachment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_machine_data_disk_attachment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/compute-hana.tf:194"
+      ],
+      "groupId": null,
+      "id": "node.4957a09eecebee45a23b",
+      "label": "hana shared",
+      "metadata": {
+        "address": "azurerm_virtual_machine_data_disk_attachment.hana_shared",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "virtual machine data disk attachment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_machine_data_disk_attachment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/networking.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.d5846d02ae4cdce0bd03",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_virtual_network.main",
+        "evidenceKind": "declared-source",
+        "role": "network",
+        "typeLabel": "Virtual network"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_network"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/sap-on-azure/locals.tf:3"
+      ],
+      "groupId": null,
+      "id": "node.e7c1b0c7fc39cd3849e5",
+      "label": "suffix",
+      "metadata": {
+        "address": "random_string.suffix",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random string"
+      },
+      "riskRefs": [],
+      "type": "random_string"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-25T20:00:00Z",
+    "generator": "team-source-documentation/1.0.0",
+    "inputRefs": [
+      "industry/sap-on-azure/compute-app.tf:11",
+      "industry/sap-on-azure/compute-app.tf:20",
+      "industry/sap-on-azure/compute-app.tf:24",
+      "industry/sap-on-azure/compute-app.tf:25",
+      "industry/sap-on-azure/compute-app.tf:30",
+      "industry/sap-on-azure/compute-app.tf:39",
+      "industry/sap-on-azure/compute-app.tf:43",
+      "industry/sap-on-azure/compute-app.tf:44",
+      "industry/sap-on-azure/compute-app.tf:47",
+      "industry/sap-on-azure/compute-app.tf:48",
+      "industry/sap-on-azure/compute-app.tf:5",
+      "industry/sap-on-azure/compute-app.tf:51",
+      "industry/sap-on-azure/compute-app.tf:7",
+      "industry/sap-on-azure/compute-app.tf:8",
+      "industry/sap-on-azure/compute-ascs.tf:101",
+      "industry/sap-on-azure/compute-ascs.tf:103",
+      "industry/sap-on-azure/compute-ascs.tf:110",
+      "industry/sap-on-azure/compute-ascs.tf:114",
+      "industry/sap-on-azure/compute-ascs.tf:115",
+      "industry/sap-on-azure/compute-ascs.tf:118",
+      "industry/sap-on-azure/compute-ascs.tf:119",
+      "industry/sap-on-azure/compute-ascs.tf:122",
+      "industry/sap-on-azure/compute-ascs.tf:16",
+      "industry/sap-on-azure/compute-ascs.tf:18",
+      "industry/sap-on-azure/compute-ascs.tf:19",
+      "industry/sap-on-azure/compute-ascs.tf:22",
+      "industry/sap-on-azure/compute-ascs.tf:31",
+      "industry/sap-on-azure/compute-ascs.tf:35",
+      "industry/sap-on-azure/compute-ascs.tf:36",
+      "industry/sap-on-azure/compute-ascs.tf:42",
+      "industry/sap-on-azure/compute-ascs.tf:47",
+      "industry/sap-on-azure/compute-ascs.tf:5",
+      "industry/sap-on-azure/compute-ascs.tf:51",
+      "industry/sap-on-azure/compute-ascs.tf:54",
+      "industry/sap-on-azure/compute-ascs.tf:58",
+      "industry/sap-on-azure/compute-ascs.tf:63",
+      "industry/sap-on-azure/compute-ascs.tf:67",
+      "industry/sap-on-azure/compute-ascs.tf:7",
+      "industry/sap-on-azure/compute-ascs.tf:72",
+      "industry/sap-on-azure/compute-ascs.tf:73",
+      "industry/sap-on-azure/compute-ascs.tf:8",
+      "industry/sap-on-azure/compute-ascs.tf:82",
+      "industry/sap-on-azure/compute-ascs.tf:87",
+      "industry/sap-on-azure/compute-ascs.tf:88",
+      "industry/sap-on-azure/compute-ascs.tf:93",
+      "industry/sap-on-azure/compute-ascs.tf:98",
+      "industry/sap-on-azure/compute-hana.tf:102",
+      "industry/sap-on-azure/compute-hana.tf:103",
+      "industry/sap-on-azure/compute-hana.tf:106",
+      "industry/sap-on-azure/compute-hana.tf:107",
+      "industry/sap-on-azure/compute-hana.tf:11",
+      "industry/sap-on-azure/compute-hana.tf:110",
+      "industry/sap-on-azure/compute-hana.tf:140",
+      "industry/sap-on-azure/compute-hana.tf:144",
+      "industry/sap-on-azure/compute-hana.tf:145",
+      "industry/sap-on-azure/compute-hana.tf:152",
+      "industry/sap-on-azure/compute-hana.tf:155",
+      "industry/sap-on-azure/compute-hana.tf:156",
+      "industry/sap-on-azure/compute-hana.tf:161",
+      "industry/sap-on-azure/compute-hana.tf:165",
+      "industry/sap-on-azure/compute-hana.tf:166",
+      "industry/sap-on-azure/compute-hana.tf:173",
+      "industry/sap-on-azure/compute-hana.tf:176",
+      "industry/sap-on-azure/compute-hana.tf:177",
+      "industry/sap-on-azure/compute-hana.tf:182",
+      "industry/sap-on-azure/compute-hana.tf:186",
+      "industry/sap-on-azure/compute-hana.tf:187",
+      "industry/sap-on-azure/compute-hana.tf:194",
+      "industry/sap-on-azure/compute-hana.tf:197",
+      "industry/sap-on-azure/compute-hana.tf:198",
+      "industry/sap-on-azure/compute-hana.tf:20",
+      "industry/sap-on-azure/compute-hana.tf:203",
+      "industry/sap-on-azure/compute-hana.tf:207",
+      "industry/sap-on-azure/compute-hana.tf:208",
+      "industry/sap-on-azure/compute-hana.tf:215",
+      "industry/sap-on-azure/compute-hana.tf:218",
+      "industry/sap-on-azure/compute-hana.tf:219",
+      "industry/sap-on-azure/compute-hana.tf:24",
+      "industry/sap-on-azure/compute-hana.tf:25",
+      "industry/sap-on-azure/compute-hana.tf:31",
+      "industry/sap-on-azure/compute-hana.tf:36",
+      "industry/sap-on-azure/compute-hana.tf:40",
+      "industry/sap-on-azure/compute-hana.tf:43",
+      "industry/sap-on-azure/compute-hana.tf:47",
+      "industry/sap-on-azure/compute-hana.tf:5",
+      "industry/sap-on-azure/compute-hana.tf:52",
+      "industry/sap-on-azure/compute-hana.tf:56",
+      "industry/sap-on-azure/compute-hana.tf:61",
+      "industry/sap-on-azure/compute-hana.tf:62",
+      "industry/sap-on-azure/compute-hana.tf:7",
+      "industry/sap-on-azure/compute-hana.tf:71",
+      "industry/sap-on-azure/compute-hana.tf:75",
+      "industry/sap-on-azure/compute-hana.tf:76",
+      "industry/sap-on-azure/compute-hana.tf:8",
+      "industry/sap-on-azure/compute-hana.tf:81",
+      "industry/sap-on-azure/compute-hana.tf:86",
+      "industry/sap-on-azure/compute-hana.tf:89",
+      "industry/sap-on-azure/compute-hana.tf:91",
+      "industry/sap-on-azure/compute-hana.tf:98",
+      "industry/sap-on-azure/key-vault.tf:1",
+      "industry/sap-on-azure/key-vault.tf:16",
+      "industry/sap-on-azure/key-vault.tf:28",
+      "industry/sap-on-azure/key-vault.tf:29",
+      "industry/sap-on-azure/key-vault.tf:3",
+      "industry/sap-on-azure/key-vault.tf:38",
+      "industry/sap-on-azure/key-vault.tf:4",
+      "industry/sap-on-azure/key-vault.tf:41",
+      "industry/sap-on-azure/key-vault.tf:43",
+      "industry/sap-on-azure/key-vault.tf:50",
+      "industry/sap-on-azure/key-vault.tf:53",
+      "industry/sap-on-azure/key-vault.tf:55",
+      "industry/sap-on-azure/locals.tf:3",
+      "industry/sap-on-azure/monitoring.tf:1",
+      "industry/sap-on-azure/monitoring.tf:15",
+      "industry/sap-on-azure/monitoring.tf:18",
+      "industry/sap-on-azure/monitoring.tf:19",
+      "industry/sap-on-azure/monitoring.tf:4",
+      "industry/sap-on-azure/monitoring.tf:5",
+      "industry/sap-on-azure/networking.tf:1",
+      "industry/sap-on-azure/networking.tf:105",
+      "industry/sap-on-azure/networking.tf:107",
+      "industry/sap-on-azure/networking.tf:108",
+      "industry/sap-on-azure/networking.tf:13",
+      "industry/sap-on-azure/networking.tf:15",
+      "industry/sap-on-azure/networking.tf:16",
+      "industry/sap-on-azure/networking.tf:160",
+      "industry/sap-on-azure/networking.tf:162",
+      "industry/sap-on-azure/networking.tf:163",
+      "industry/sap-on-azure/networking.tf:183",
+      "industry/sap-on-azure/networking.tf:184",
+      "industry/sap-on-azure/networking.tf:185",
+      "industry/sap-on-azure/networking.tf:188",
+      "industry/sap-on-azure/networking.tf:189",
+      "industry/sap-on-azure/networking.tf:190",
+      "industry/sap-on-azure/networking.tf:193",
+      "industry/sap-on-azure/networking.tf:194",
+      "industry/sap-on-azure/networking.tf:195",
+      "industry/sap-on-azure/networking.tf:20",
+      "industry/sap-on-azure/networking.tf:202",
+      "industry/sap-on-azure/networking.tf:206",
+      "industry/sap-on-azure/networking.tf:207",
+      "industry/sap-on-azure/networking.tf:213",
+      "industry/sap-on-azure/networking.tf:217",
+      "industry/sap-on-azure/networking.tf:218",
+      "industry/sap-on-azure/networking.tf:22",
+      "industry/sap-on-azure/networking.tf:223",
+      "industry/sap-on-azure/networking.tf:224",
+      "industry/sap-on-azure/networking.tf:23",
+      "industry/sap-on-azure/networking.tf:27",
+      "industry/sap-on-azure/networking.tf:29",
+      "industry/sap-on-azure/networking.tf:3",
+      "industry/sap-on-azure/networking.tf:30",
+      "industry/sap-on-azure/networking.tf:34",
+      "industry/sap-on-azure/networking.tf:36",
+      "industry/sap-on-azure/networking.tf:37",
+      "industry/sap-on-azure/networking.tf:4",
+      "industry/sap-on-azure/networking.tf:49",
+      "industry/sap-on-azure/networking.tf:53",
+      "industry/sap-on-azure/networking.tf:54",
+      "industry/sap-on-azure/networking.tf:62",
+      "industry/sap-on-azure/networking.tf:64",
+      "industry/sap-on-azure/networking.tf:65",
+      "industry/sap-on-azure/resource-group.tf:1",
+      "industry/sap-on-azure/storage-anf.tf:1",
+      "industry/sap-on-azure/storage-anf.tf:10",
+      "industry/sap-on-azure/storage-anf.tf:14",
+      "industry/sap-on-azure/storage-anf.tf:15",
+      "industry/sap-on-azure/storage-anf.tf:16",
+      "industry/sap-on-azure/storage-anf.tf:22",
+      "industry/sap-on-azure/storage-anf.tf:26",
+      "industry/sap-on-azure/storage-anf.tf:27",
+      "industry/sap-on-azure/storage-anf.tf:28",
+      "industry/sap-on-azure/storage-anf.tf:29",
+      "industry/sap-on-azure/storage-anf.tf:32",
+      "industry/sap-on-azure/storage-anf.tf:38",
+      "industry/sap-on-azure/storage-anf.tf:42",
+      "industry/sap-on-azure/storage-anf.tf:43",
+      "industry/sap-on-azure/storage-anf.tf:44",
+      "industry/sap-on-azure/storage-anf.tf:45",
+      "industry/sap-on-azure/storage-anf.tf:48",
+      "industry/sap-on-azure/storage-anf.tf:5",
+      "industry/sap-on-azure/storage-anf.tf:54",
+      "industry/sap-on-azure/storage-anf.tf:58",
+      "industry/sap-on-azure/storage-anf.tf:59",
+      "industry/sap-on-azure/storage-anf.tf:6",
+      "industry/sap-on-azure/storage-anf.tf:60",
+      "industry/sap-on-azure/storage-anf.tf:61",
+      "industry/sap-on-azure/storage-anf.tf:64",
+      "industry/sap-on-azure/storage-anf.tf:70",
+      "industry/sap-on-azure/storage-anf.tf:74",
+      "industry/sap-on-azure/storage-anf.tf:75",
+      "industry/sap-on-azure/storage-anf.tf:76",
+      "industry/sap-on-azure/storage-anf.tf:77",
+      "industry/sap-on-azure/storage-anf.tf:80"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "industry/sap-on-azure"
+  },
+  "title": "SAP infrastructure and HANA storage"
+}

@@ -1,0 +1,813 @@
+{
+  "scenes": [
+    {
+      "edges": [
+        {
+          "badge": [
+            205.0,
+            506.5
+          ],
+          "evidence": [
+            {
+              "field": "connection_string",
+              "owner": "azurerm_iothub_dps.main",
+              "source": {
+                "endLine": 114,
+                "line": 114,
+                "path": "industry/iot-hub-architecture/iot-hub.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_iothub.main"
+            }
+          ],
+          "from": "dps",
+          "id": "edge.1",
+          "label": "DPS linked_hub references IoT Hub; credential value excluded",
+          "points": [
+            [
+              205,
+              393
+            ],
+            [
+              205,
+              620
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_iothub_dps.main"
+          ],
+          "to": "hub",
+          "tone": "service"
+        },
+        {
+          "badge": [
+            415.0,
+            564.0
+          ],
+          "evidence": [
+            {
+              "field": "connection_string",
+              "owner": "azurerm_iothub.main",
+              "source": {
+                "endLine": 45,
+                "line": 45,
+                "path": "industry/iot-hub-architecture/iot-hub.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_eventhub_authorization_rule.iothub_send"
+            },
+            {
+              "field": "eventhub_name",
+              "owner": "azurerm_eventhub_authorization_rule.iothub_send",
+              "source": {
+                "endLine": 54,
+                "line": 54,
+                "path": "industry/iot-hub-architecture/event-hubs.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_eventhub.telemetry"
+            }
+          ],
+          "from": "hub",
+          "id": "edge.2",
+          "label": "IoT endpoint references an Event Hub authorization rule bound to telemetry",
+          "points": [
+            [
+              300,
+              679
+            ],
+            [
+              415,
+              679
+            ],
+            [
+              415,
+              449
+            ],
+            [
+              470,
+              449
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_eventhub_authorization_rule.iothub_send",
+            "azurerm_iothub.main"
+          ],
+          "to": "events",
+          "tone": "service"
+        },
+        {
+          "badge": [
+            737.5,
+            449.0
+          ],
+          "evidence": [
+            {
+              "field": "eventhub_name",
+              "owner": "azurerm_stream_analytics_stream_input_eventhub.iothub",
+              "source": {
+                "endLine": 58,
+                "line": 58,
+                "path": "industry/iot-hub-architecture/stream-analytics.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_eventhub.telemetry"
+            },
+            {
+              "field": "stream_analytics_job_name",
+              "owner": "azurerm_stream_analytics_stream_input_eventhub.iothub",
+              "source": {
+                "endLine": 55,
+                "line": 55,
+                "path": "industry/iot-hub-architecture/stream-analytics.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_stream_analytics_job.main"
+            }
+          ],
+          "from": "events",
+          "id": "edge.3",
+          "label": "Stream Analytics input binds telemetry Event Hub to this job",
+          "points": [
+            [
+              660,
+              449
+            ],
+            [
+              815,
+              449
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_stream_analytics_stream_input_eventhub.iothub"
+          ],
+          "to": "asa",
+          "tone": "service"
+        },
+        {
+          "badge": [
+            1150.0,
+            399.0
+          ],
+          "evidence": [
+            {
+              "field": "stream_analytics_job_id",
+              "owner": "azurerm_stream_analytics_output_cosmosdb.device_state",
+              "source": {
+                "endLine": 108,
+                "line": 108,
+                "path": "industry/iot-hub-architecture/stream-analytics.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_stream_analytics_job.main"
+            },
+            {
+              "field": "container_name",
+              "owner": "azurerm_stream_analytics_output_cosmosdb.device_state",
+              "source": {
+                "endLine": 111,
+                "line": 111,
+                "path": "industry/iot-hub-architecture/stream-analytics.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_cosmosdb_sql_container.device_state"
+            }
+          ],
+          "from": "asa",
+          "id": "edge.4",
+          "label": "Stream Analytics Cosmos output binds device-state container",
+          "points": [
+            [
+              1005,
+              449
+            ],
+            [
+              1090,
+              449
+            ],
+            [
+              1090,
+              399
+            ],
+            [
+              1210,
+              399
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_stream_analytics_output_cosmosdb.device_state"
+          ],
+          "to": "cosmos",
+          "tone": "service"
+        },
+        {
+          "badge": [
+            1000.0,
+            650.0
+          ],
+          "evidence": [
+            {
+              "field": "stream_analytics_job_name",
+              "owner": "azurerm_stream_analytics_output_blob.cold_storage",
+              "source": {
+                "endLine": 72,
+                "line": 72,
+                "path": "industry/iot-hub-architecture/stream-analytics.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_stream_analytics_job.main"
+            },
+            {
+              "field": "storage_container_name",
+              "owner": "azurerm_stream_analytics_output_blob.cold_storage",
+              "source": {
+                "endLine": 76,
+                "line": 76,
+                "path": "industry/iot-hub-architecture/stream-analytics.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_storage_container.telemetry"
+            }
+          ],
+          "from": "asa",
+          "id": "edge.5",
+          "label": "Stream Analytics blob output binds telemetry container",
+          "points": [
+            [
+              910,
+              508
+            ],
+            [
+              910,
+              650
+            ],
+            [
+              1090,
+              650
+            ],
+            [
+              1090,
+              759
+            ],
+            [
+              1210,
+              759
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_stream_analytics_output_blob.cold_storage"
+          ],
+          "to": "storage",
+          "tone": "service"
+        }
+      ],
+      "height": 1160,
+      "id": "overview",
+      "items": [
+        {
+          "detail": "IoT Hub + provisioning",
+          "icon": null,
+          "id": "ingress",
+          "kind": "zone",
+          "label": "Device ingestion",
+          "parent": null,
+          "rect": [
+            40,
+            185,
+            350,
+            720
+          ],
+          "refs": [],
+          "tone": "service"
+        },
+        {
+          "detail": "Linked-hub reference",
+          "icon": "azurerm_iothub_dps",
+          "id": "dps",
+          "kind": "symbol",
+          "label": "Device Provisioning",
+          "parent": "ingress",
+          "rect": [
+            110,
+            275,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_iothub_dps.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Telemetry + twin routes",
+          "icon": "azurerm_iothub",
+          "id": "hub",
+          "kind": "symbol",
+          "label": "IoT Hub",
+          "parent": "ingress",
+          "rect": [
+            110,
+            620,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_iothub.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Input and output declarations",
+          "icon": null,
+          "id": "processing",
+          "kind": "zone",
+          "label": "Stream processing",
+          "parent": null,
+          "rect": [
+            440,
+            185,
+            625,
+            720
+          ],
+          "refs": [],
+          "tone": "service"
+        },
+        {
+          "detail": "Telemetry + alerts",
+          "icon": "azurerm_eventhub_namespace",
+          "id": "events",
+          "kind": "symbol",
+          "label": "Event Hubs",
+          "parent": "processing",
+          "rect": [
+            470,
+            390,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_eventhub_namespace.main",
+            "azurerm_eventhub.telemetry",
+            "azurerm_eventhub.alerts"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Three output bindings",
+          "icon": "azurerm_stream_analytics_job",
+          "id": "asa",
+          "kind": "symbol",
+          "label": "Stream Analytics",
+          "parent": "processing",
+          "rect": [
+            815,
+            390,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_stream_analytics_job.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Configured endpoints",
+          "icon": "azurerm_linux_function_app",
+          "id": "functions",
+          "kind": "symbol",
+          "label": "Function app",
+          "parent": "processing",
+          "rect": [
+            645,
+            730,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_linux_function_app.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Logical service grouping",
+          "icon": null,
+          "id": "destinations",
+          "kind": "zone",
+          "label": "Warm and cold data",
+          "parent": null,
+          "rect": [
+            1110,
+            185,
+            400,
+            720
+          ],
+          "refs": [],
+          "tone": "service"
+        },
+        {
+          "detail": "Device state + events",
+          "icon": "azurerm_cosmosdb_account",
+          "id": "cosmos",
+          "kind": "symbol",
+          "label": "Cosmos DB",
+          "parent": "destinations",
+          "rect": [
+            1210,
+            340,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_cosmosdb_account.main",
+            "azurerm_cosmosdb_sql_database.iot",
+            "azurerm_cosmosdb_sql_container.device_state",
+            "azurerm_cosmosdb_sql_container.device_events"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Telemetry + upload containers",
+          "icon": "azurerm_storage_account",
+          "id": "storage",
+          "kind": "symbol",
+          "label": "Blob storage",
+          "parent": "destinations",
+          "rect": [
+            1210,
+            700,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_storage_account.main",
+            "azurerm_storage_container.telemetry",
+            "azurerm_storage_container.iothub_uploads"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "The Function app has Event Hubs, IoT Hub and Cosmos app-setting references. Those settings do not establish deployed functions or trigger bindings. Device identities and telemetry records were not collected.",
+          "title": "Function behavior remains unverified",
+          "tone": "control",
+          "width": 1430,
+          "x": 60,
+          "y": 1000
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "Configured endpoint and stream bindings; no observed device or application traffic",
+      "title": "IoT: ingestion, processing and data destinations",
+      "width": 1560
+    },
+    {
+      "edges": [
+        {
+          "badge": [
+            470.0,
+            374.5
+          ],
+          "evidence": [
+            {
+              "field": "principal_id",
+              "owner": "azurerm_role_assignment.functions_eventhub_receiver",
+              "source": {
+                "endLine": 16,
+                "line": 16,
+                "path": "industry/iot-hub-architecture/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_linux_function_app.main"
+            },
+            {
+              "field": "scope",
+              "owner": "azurerm_role_assignment.functions_eventhub_receiver",
+              "source": {
+                "endLine": 14,
+                "line": 14,
+                "path": "industry/iot-hub-architecture/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_eventhub_namespace.main"
+            }
+          ],
+          "from": "functions",
+          "id": "edge.1",
+          "label": "Function identity: Event Hubs Data Receiver",
+          "points": [
+            [
+              330,
+              470
+            ],
+            [
+              470,
+              470
+            ],
+            [
+              470,
+              279
+            ],
+            [
+              650,
+              279
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_role_assignment.functions_eventhub_receiver"
+          ],
+          "to": "events",
+          "tone": "identity"
+        },
+        {
+          "badge": [
+            470.0,
+            614.5
+          ],
+          "evidence": [
+            {
+              "field": "principal_id",
+              "owner": "azurerm_role_assignment.functions_cosmosdb",
+              "source": {
+                "endLine": 30,
+                "line": 30,
+                "path": "industry/iot-hub-architecture/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_linux_function_app.main"
+            },
+            {
+              "field": "scope",
+              "owner": "azurerm_role_assignment.functions_cosmosdb",
+              "source": {
+                "endLine": 28,
+                "line": 28,
+                "path": "industry/iot-hub-architecture/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_cosmosdb_account.main"
+            }
+          ],
+          "from": "functions",
+          "id": "edge.2",
+          "label": "Function identity role assignment on Cosmos account; no data-plane claim",
+          "points": [
+            [
+              330,
+              520
+            ],
+            [
+              470,
+              520
+            ],
+            [
+              470,
+              709
+            ],
+            [
+              650,
+              709
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_role_assignment.functions_cosmosdb"
+          ],
+          "to": "cosmos",
+          "tone": "identity"
+        },
+        {
+          "badge": [
+            760.0,
+            170.0
+          ],
+          "evidence": [
+            {
+              "field": "principal_id",
+              "owner": "azurerm_role_assignment.functions_storage_blob",
+              "source": {
+                "endLine": 9,
+                "line": 9,
+                "path": "industry/iot-hub-architecture/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_linux_function_app.main"
+            },
+            {
+              "field": "scope",
+              "owner": "azurerm_role_assignment.functions_storage_blob",
+              "source": {
+                "endLine": 7,
+                "line": 7,
+                "path": "industry/iot-hub-architecture/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_storage_account.main"
+            }
+          ],
+          "from": "functions",
+          "id": "edge.3",
+          "label": "Function identity: Storage Blob Data Contributor",
+          "points": [
+            [
+              235,
+              435
+            ],
+            [
+              235,
+              170
+            ],
+            [
+              1285,
+              170
+            ],
+            [
+              1285,
+              220
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_role_assignment.functions_storage_blob"
+          ],
+          "to": "storage",
+          "tone": "identity"
+        },
+        {
+          "badge": [
+            760.0,
+            840.0
+          ],
+          "evidence": [
+            {
+              "field": "principal_id",
+              "owner": "azurerm_role_assignment.functions_keyvault_secrets",
+              "source": {
+                "endLine": 37,
+                "line": 37,
+                "path": "industry/iot-hub-architecture/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_linux_function_app.main"
+            },
+            {
+              "field": "scope",
+              "owner": "azurerm_role_assignment.functions_keyvault_secrets",
+              "source": {
+                "endLine": 35,
+                "line": 35,
+                "path": "industry/iot-hub-architecture/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_key_vault.main"
+            }
+          ],
+          "from": "functions",
+          "id": "edge.4",
+          "label": "Function identity: Key Vault Secrets User",
+          "points": [
+            [
+              235,
+              553
+            ],
+            [
+              235,
+              840
+            ],
+            [
+              1285,
+              840
+            ],
+            [
+              1285,
+              768
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_role_assignment.functions_keyvault_secrets"
+          ],
+          "to": "vault",
+          "tone": "identity"
+        }
+      ],
+      "height": 1050,
+      "id": "engineering",
+      "items": [
+        {
+          "detail": "System-assigned identity",
+          "icon": "azurerm_linux_function_app",
+          "id": "functions",
+          "kind": "symbol",
+          "label": "Function app",
+          "parent": null,
+          "rect": [
+            140,
+            435,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_linux_function_app.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Receiver + sender roles",
+          "icon": "azurerm_eventhub_namespace",
+          "id": "events",
+          "kind": "symbol",
+          "label": "Event Hubs",
+          "parent": null,
+          "rect": [
+            650,
+            220,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_eventhub_namespace.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Account-level role assignment",
+          "icon": "azurerm_cosmosdb_account",
+          "id": "cosmos",
+          "kind": "symbol",
+          "label": "Cosmos DB",
+          "parent": null,
+          "rect": [
+            650,
+            650,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_cosmosdb_account.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Data contributor role",
+          "icon": "azurerm_storage_account",
+          "id": "storage",
+          "kind": "symbol",
+          "label": "Blob storage",
+          "parent": null,
+          "rect": [
+            1190,
+            220,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_storage_account.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Secrets User role",
+          "icon": "azurerm_key_vault",
+          "id": "vault",
+          "kind": "symbol",
+          "label": "Key Vault",
+          "parent": null,
+          "rect": [
+            1190,
+            650,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_key_vault.main"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "The explorer retains IoT routing conditions, Event Hub partitions and retention, Cosmos partition keys/TTL, Stream Analytics bindings and storage lifecycle settings. Credentials and connection-string values are omitted.",
+          "title": "Use the configuration explorer for depth",
+          "tone": "control",
+          "width": 1420,
+          "x": 60,
+          "y": 945
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "Separate management grants from data processing and runtime claims",
+      "title": "IoT: application identity and operational settings",
+      "width": 1560
+    }
+  ],
+  "version": "1.0.0"
+}

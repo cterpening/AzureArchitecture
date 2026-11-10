@@ -1,0 +1,878 @@
+{
+  "format": "azure-iac-source-snapshot",
+  "version": "1.0.0",
+  "reviewedOn": "2026-10-24",
+  "sourceCommit": "9338f97fc2501a048a42cedaa063840f7ab07cb5",
+  "sourceFilesMatchHead": true,
+  "hashBasis": "SHA-256 of working-tree bytes; newline changes require a fresh review even at the same Git commit.",
+  "cases": [
+    {
+      "caseId": "zero-trust-firewall",
+      "root": "security/zero-trust-network-firewall",
+      "terraformFiles": 13,
+      "declarationInventory": [
+        {
+          "address": "azurerm_public_ip.bastion",
+          "file": "bastion.tf",
+          "line": 5,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_bastion_host.main",
+          "file": "bastion.tf",
+          "line": 15,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_network_ddos_protection_plan.main",
+          "file": "ddos.tf",
+          "line": 5,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_public_ip.firewall",
+          "file": "firewall.tf",
+          "line": 5,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_public_ip.firewall_mgmt",
+          "file": "firewall.tf",
+          "line": 15,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_firewall_policy.main",
+          "file": "firewall.tf",
+          "line": 29,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_firewall_policy_rule_collection_group.baseline",
+          "file": "firewall.tf",
+          "line": 63,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_firewall.main",
+          "file": "firewall.tf",
+          "line": 157,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_user_assigned_identity.main",
+          "file": "identity.tf",
+          "line": 5,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_key_vault.main",
+          "file": "key-vault.tf",
+          "line": 5,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_monitor_diagnostic_setting.key_vault",
+          "file": "key-vault.tf",
+          "line": 27,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_key_vault_certificate.tls_ca",
+          "file": "key-vault.tf",
+          "line": 52,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "random_string.suffix",
+          "file": "locals.tf",
+          "line": 3,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_log_analytics_workspace.main",
+          "file": "monitoring.tf",
+          "line": 5,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_monitor_diagnostic_setting.firewall",
+          "file": "monitoring.tf",
+          "line": 19,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_monitor_diagnostic_setting.vnet",
+          "file": "monitoring.tf",
+          "line": 67,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_monitor_diagnostic_setting.bastion",
+          "file": "monitoring.tf",
+          "line": 87,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_monitor_diagnostic_setting.firewall_pip",
+          "file": "monitoring.tf",
+          "line": 108,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_monitor_action_group.security",
+          "file": "monitoring.tf",
+          "line": 136,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_monitor_metric_alert.firewall_health",
+          "file": "monitoring.tf",
+          "line": 144,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_virtual_network.hub",
+          "file": "networking.tf",
+          "line": 5,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet.firewall",
+          "file": "networking.tf",
+          "line": 26,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet.firewall_mgmt",
+          "file": "networking.tf",
+          "line": 33,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet.bastion",
+          "file": "networking.tf",
+          "line": 40,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet.workload",
+          "file": "networking.tf",
+          "line": 48,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet.management",
+          "file": "networking.tf",
+          "line": 55,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_network_security_group.workload",
+          "file": "networking.tf",
+          "line": 66,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_network_security_group.management",
+          "file": "networking.tf",
+          "line": 98,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet_network_security_group_association.workload",
+          "file": "networking.tf",
+          "line": 134,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet_network_security_group_association.management",
+          "file": "networking.tf",
+          "line": 139,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_route_table.workload",
+          "file": "networking.tf",
+          "line": 148,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet_route_table_association.workload",
+          "file": "networking.tf",
+          "line": 163,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet_route_table_association.management",
+          "file": "networking.tf",
+          "line": 168,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_network_watcher.main",
+          "file": "networking.tf",
+          "line": 177,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_storage_account.flow_logs",
+          "file": "networking.tf",
+          "line": 184,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_network_watcher_flow_log.workload",
+          "file": "networking.tf",
+          "line": 194,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_role_assignment.identity_kv_officer",
+          "file": "rbac.tf",
+          "line": 6,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_role_assignment.identity_kv_crypto",
+          "file": "rbac.tf",
+          "line": 13,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_role_assignment.firewall_kv_reader",
+          "file": "rbac.tf",
+          "line": 20,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_role_assignment.identity_log_analytics",
+          "file": "rbac.tf",
+          "line": 27,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_resource_group.main",
+          "file": "resource-group.tf",
+          "line": 1,
+          "coverage": "selected-network-declaration"
+        }
+      ],
+      "knownDuplicateAddresses": {},
+      "inventoryMethod": "Independent literal top-level resource-header scan, cross-checked against manually inspected selected declarations; not a production HCL parser."
+    },
+    {
+      "caseId": "hub-spoke",
+      "root": "networking/hub-spoke-topology",
+      "terraformFiles": 11,
+      "declarationInventory": [
+        {
+          "address": "azurerm_public_ip.firewall",
+          "file": "firewall.tf",
+          "line": 3,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_firewall.hub",
+          "file": "firewall.tf",
+          "line": 15,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_virtual_network.hub",
+          "file": "hub-vnet.tf",
+          "line": 2,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet.gateway",
+          "file": "hub-vnet.tf",
+          "line": 11,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet.firewall",
+          "file": "hub-vnet.tf",
+          "line": 19,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet.bastion",
+          "file": "hub-vnet.tf",
+          "line": 28,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet.shared_services",
+          "file": "hub-vnet.tf",
+          "line": 36,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_network_security_group.hub_shared_services",
+          "file": "hub-vnet.tf",
+          "line": 44,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet_network_security_group_association.hub_shared_services",
+          "file": "hub-vnet.tf",
+          "line": 52,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_user_assigned_identity.main",
+          "file": "main.tf",
+          "line": 27,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_log_analytics_workspace.main",
+          "file": "main.tf",
+          "line": 34,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_monitor_diagnostic_setting.main",
+          "file": "main.tf",
+          "line": 43,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_management_lock.resource_group",
+          "file": "management-lock.tf",
+          "line": 2,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_log_analytics_workspace.main",
+          "file": "monitoring.tf",
+          "line": 6,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_monitor_diagnostic_setting.main",
+          "file": "monitoring.tf",
+          "line": 17,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_virtual_network_peering.hub_to_spoke",
+          "file": "peering.tf",
+          "line": 3,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_virtual_network_peering.spoke_to_hub",
+          "file": "peering.tf",
+          "line": 15,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_resource_group.network",
+          "file": "resource-group.tf",
+          "line": 2,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_virtual_network.spoke",
+          "file": "spokes.tf",
+          "line": 3,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet.spoke_workload",
+          "file": "spokes.tf",
+          "line": 13,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_network_security_group.spoke",
+          "file": "spokes.tf",
+          "line": 22,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet_network_security_group_association.spoke",
+          "file": "spokes.tf",
+          "line": 31,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_route_table.spoke",
+          "file": "spokes.tf",
+          "line": 38,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet_route_table_association.spoke",
+          "file": "spokes.tf",
+          "line": 55,
+          "coverage": "selected-network-declaration"
+        }
+      ],
+      "knownDuplicateAddresses": {
+        "azurerm_log_analytics_workspace.main": 2,
+        "azurerm_monitor_diagnostic_setting.main": 2
+      },
+      "inventoryMethod": "Independent literal top-level resource-header scan, cross-checked against manually inspected selected declarations; not a production HCL parser."
+    },
+    {
+      "caseId": "secure-hybrid",
+      "root": "networking/secure-hybrid-network",
+      "terraformFiles": 10,
+      "declarationInventory": [
+        {
+          "address": "azurerm_public_ip.bastion",
+          "file": "bastion.tf",
+          "line": 2,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_bastion_host.main",
+          "file": "bastion.tf",
+          "line": 13,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_public_ip.firewall",
+          "file": "firewall.tf",
+          "line": 2,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_firewall.main",
+          "file": "firewall.tf",
+          "line": 12,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_firewall_policy.main",
+          "file": "firewall.tf",
+          "line": 30,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_firewall_policy_rule_collection_group.main",
+          "file": "firewall.tf",
+          "line": 45,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_firewall_policy_rule_collection_group.firewall_association",
+          "file": "firewall.tf",
+          "line": 148,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_user_assigned_identity.main",
+          "file": "main.tf",
+          "line": 35,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_log_analytics_workspace.main",
+          "file": "monitoring.tf",
+          "line": 2,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_network_watcher.main",
+          "file": "monitoring.tf",
+          "line": 13,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_storage_account.flow_logs",
+          "file": "monitoring.tf",
+          "line": 23,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_network_watcher_flow_log.dmz",
+          "file": "monitoring.tf",
+          "line": 35,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_network_watcher_flow_log.internal",
+          "file": "monitoring.tf",
+          "line": 63,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_monitor_diagnostic_setting.vpn_gateway",
+          "file": "monitoring.tf",
+          "line": 91,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_monitor_diagnostic_setting.firewall",
+          "file": "monitoring.tf",
+          "line": 115,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_monitor_diagnostic_setting.bastion",
+          "file": "monitoring.tf",
+          "line": 141,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_monitor_diagnostic_setting.vnet",
+          "file": "monitoring.tf",
+          "line": 159,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_monitor_metric_alert.vpn_tunnel_down",
+          "file": "monitoring.tf",
+          "line": 177,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_monitor_metric_alert.firewall_health",
+          "file": "monitoring.tf",
+          "line": 199,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_monitor_metric_alert.snat_port_utilization",
+          "file": "monitoring.tf",
+          "line": 221,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_virtual_network.main",
+          "file": "networking.tf",
+          "line": 2,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_network_ddos_protection_plan.main",
+          "file": "networking.tf",
+          "line": 19,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_subnet.gateway",
+          "file": "networking.tf",
+          "line": 28,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet.firewall",
+          "file": "networking.tf",
+          "line": 36,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet.dmz",
+          "file": "networking.tf",
+          "line": 44,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet.internal",
+          "file": "networking.tf",
+          "line": 52,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet.bastion",
+          "file": "networking.tf",
+          "line": 60,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_network_security_group.dmz",
+          "file": "networking.tf",
+          "line": 69,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_network_security_group.internal",
+          "file": "networking.tf",
+          "line": 129,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet_network_security_group_association.dmz",
+          "file": "networking.tf",
+          "line": 189,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet_network_security_group_association.internal",
+          "file": "networking.tf",
+          "line": 195,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_route_table.dmz",
+          "file": "networking.tf",
+          "line": 201,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_route_table.internal",
+          "file": "networking.tf",
+          "line": 226,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet_route_table_association.dmz",
+          "file": "networking.tf",
+          "line": 250,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_subnet_route_table_association.internal",
+          "file": "networking.tf",
+          "line": 256,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_resource_group.main",
+          "file": "resource-group.tf",
+          "line": 1,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_public_ip.vpn_gateway",
+          "file": "vpn-gateway.tf",
+          "line": 2,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_public_ip.vpn_gateway_secondary",
+          "file": "vpn-gateway.tf",
+          "line": 12,
+          "coverage": "selected-network-declaration"
+        },
+        {
+          "address": "azurerm_virtual_network_gateway.vpn",
+          "file": "vpn-gateway.tf",
+          "line": 23,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_local_network_gateway.onpremises",
+          "file": "vpn-gateway.tf",
+          "line": 61,
+          "coverage": "outside-first-network-mapping"
+        },
+        {
+          "address": "azurerm_virtual_network_gateway_connection.onpremises",
+          "file": "vpn-gateway.tf",
+          "line": 71,
+          "coverage": "outside-first-network-mapping"
+        }
+      ],
+      "knownDuplicateAddresses": {},
+      "inventoryMethod": "Independent literal top-level resource-header scan, cross-checked against manually inspected selected declarations; not a production HCL parser."
+    }
+  ],
+  "files": [
+    {
+      "path": "networking/hub-spoke-topology/README.md",
+      "bytes": 8753,
+      "sha256": "1d29d6f38ef478dfead3162472bc967342de44a2f003f1e4dd4a24f556682f6c"
+    },
+    {
+      "path": "networking/hub-spoke-topology/bicep/main.bicep",
+      "bytes": 7449,
+      "sha256": "ab70e7a716067a41aba2db00e31206416035af97d67ac9c915d53fa81d7d2bd2"
+    },
+    {
+      "path": "networking/hub-spoke-topology/firewall.tf",
+      "bytes": 1118,
+      "sha256": "12d76fb2265e4e7ed38a13f04445dfb650c6e0f8050abbefd8cf87700f3a0f85"
+    },
+    {
+      "path": "networking/hub-spoke-topology/hub-vnet.tf",
+      "bytes": 2279,
+      "sha256": "cbe425403261f039110a417fc7dceadfd97d63c575fac7c7afefc7cae677a728"
+    },
+    {
+      "path": "networking/hub-spoke-topology/locals.tf",
+      "bytes": 658,
+      "sha256": "8fa635a0fc18029d20925c60f7ce08892fa5a85b38914f3d19ba9d5e2d086ba5"
+    },
+    {
+      "path": "networking/hub-spoke-topology/main.tf",
+      "bytes": 1716,
+      "sha256": "8cbb2f491b0a8993d98fa0979a7003687eb30e556b2daffe273964a96d9b2b8d"
+    },
+    {
+      "path": "networking/hub-spoke-topology/management-lock.tf",
+      "bytes": 348,
+      "sha256": "a1344268c1157e9da507129e2a3eff6618531fd3e51a4e4f937caf630c31601c"
+    },
+    {
+      "path": "networking/hub-spoke-topology/monitoring.tf",
+      "bytes": 1145,
+      "sha256": "bdb043c8a18b3b936bdf275930adc475d2088c8ccbfbb09803bd5f2138016ae2"
+    },
+    {
+      "path": "networking/hub-spoke-topology/outputs.tf",
+      "bytes": 3203,
+      "sha256": "6161446756fca3bb8001a4c5e45a6b226a3ea38b4b2eed4a7283663b32f020a6"
+    },
+    {
+      "path": "networking/hub-spoke-topology/peering.tf",
+      "bytes": 1279,
+      "sha256": "95cebc910973b521f7fb7c2403cf2191d122a574a334ac4f2d15a247c7c92626"
+    },
+    {
+      "path": "networking/hub-spoke-topology/resource-group.tf",
+      "bytes": 182,
+      "sha256": "bad9649f67ea657120b8c198412d6a911e864eda8057f4e92713dd27f9e08838"
+    },
+    {
+      "path": "networking/hub-spoke-topology/spokes.tf",
+      "bytes": 2603,
+      "sha256": "43e3e24bd2add7dc0a1d728b591f65d8397ddfab54baf55edcce46e12f259339"
+    },
+    {
+      "path": "networking/hub-spoke-topology/variables.tf",
+      "bytes": 4182,
+      "sha256": "9255efb73abb6cafca9ef9b56a26f45ed45f3a0349ff7864361a15e4487b090c"
+    },
+    {
+      "path": "networking/secure-hybrid-network/README.md",
+      "bytes": 9250,
+      "sha256": "e5437e0351a8f2193e064aee77d7078592b5ecc0bdfe389da4fc6a9a1ae7a265"
+    },
+    {
+      "path": "networking/secure-hybrid-network/bastion.tf",
+      "bytes": 961,
+      "sha256": "ed839f05a6923a73d53ad9f19c4f26a9a21384d6a01d59be04bca8fd315ea87e"
+    },
+    {
+      "path": "networking/secure-hybrid-network/bicep/main.bicep",
+      "bytes": 10879,
+      "sha256": "f8064e2f7396c68420742b4051849dffc2139f032c7fc893e3038a23da7a9182"
+    },
+    {
+      "path": "networking/secure-hybrid-network/firewall.tf",
+      "bytes": 4212,
+      "sha256": "c0e7407c9cd33a5a4d665fe5c6d9073f0a9b456e3086b30e1998ced538906e70"
+    },
+    {
+      "path": "networking/secure-hybrid-network/locals.tf",
+      "bytes": 1966,
+      "sha256": "1577e98f22108966c1cf08e7def8141cfcd9982b5a5089e1fb4d2e43bd2aa143"
+    },
+    {
+      "path": "networking/secure-hybrid-network/main.tf",
+      "bytes": 930,
+      "sha256": "41ee247dc7d680b6b551c5f0f28f5d24947c0a78bbe24d3eb9c850e2f72a1c2d"
+    },
+    {
+      "path": "networking/secure-hybrid-network/monitoring.tf",
+      "bytes": 8256,
+      "sha256": "ca67770afb1af7dc2599486e91d593a0dedc8d7fd8579a56c63a95a4d015d9e4"
+    },
+    {
+      "path": "networking/secure-hybrid-network/networking.tf",
+      "bytes": 9732,
+      "sha256": "f6d92d061290aa8e793f3e86619b367e28ee6f12a772b9ba6a3007f7d067d4fe"
+    },
+    {
+      "path": "networking/secure-hybrid-network/outputs.tf",
+      "bytes": 6353,
+      "sha256": "4232403d100604e60bf8a9e4c569561e803b65c0ee9368ee25075a41bff92627"
+    },
+    {
+      "path": "networking/secure-hybrid-network/resource-group.tf",
+      "bytes": 153,
+      "sha256": "2444604bcf85e529161975d59966afda506be2fab25634a13d2d24f60e462115"
+    },
+    {
+      "path": "networking/secure-hybrid-network/variables.tf",
+      "bytes": 6490,
+      "sha256": "a6d1cd385550cb3cd430744d5adb49f2415c68d30f1428059368637cc6f88842"
+    },
+    {
+      "path": "networking/secure-hybrid-network/vpn-gateway.tf",
+      "bytes": 3405,
+      "sha256": "0bfe7ba4be11bd57fd7cc33ca77313b338786ded910f4b41c23bb9e09be54901"
+    },
+    {
+      "path": "security/zero-trust-network-firewall/README.md",
+      "bytes": 17541,
+      "sha256": "6f33a103c77bb987bab705a6a0fe4544428854811d5023991dcfd3d1068cdc57"
+    },
+    {
+      "path": "security/zero-trust-network-firewall/bastion.tf",
+      "bytes": 1109,
+      "sha256": "1f1320a55cce69503954e0d9d5f7ea8a25b29ccadbefbc58de964ff040b41818"
+    },
+    {
+      "path": "security/zero-trust-network-firewall/bicep/main.bicep",
+      "bytes": 18237,
+      "sha256": "c7e15932af02600bfc9e65b916545dde4add0788c11ed7e9d4fb1353c5f6de75"
+    },
+    {
+      "path": "security/zero-trust-network-firewall/ddos.tf",
+      "bytes": 542,
+      "sha256": "e7a54e5361549b1f561dfdb48582a741541ed70e2b7dfa756c439e3f5fac28bb"
+    },
+    {
+      "path": "security/zero-trust-network-firewall/firewall.tf",
+      "bytes": 5845,
+      "sha256": "a7c97b119c7fd22f9cae5adf52ea17474ae1d926cac0897497a8d81bde3ff6cb"
+    },
+    {
+      "path": "security/zero-trust-network-firewall/identity.tf",
+      "bytes": 457,
+      "sha256": "e00f87da401022eaad2dfb6170265571164200b2f2278142bd763718cc8cbd54"
+    },
+    {
+      "path": "security/zero-trust-network-firewall/key-vault.tf",
+      "bytes": 2944,
+      "sha256": "2337ebd7fd73b1393031083ae059a1acec77a865242242c31dd3bc63c672bdad"
+    },
+    {
+      "path": "security/zero-trust-network-firewall/locals.tf",
+      "bytes": 2189,
+      "sha256": "e98621b8e5bd0f25d0ec0f9dca1df0ad05b93a56b99ac94e42b9c3b518403490"
+    },
+    {
+      "path": "security/zero-trust-network-firewall/main.tf",
+      "bytes": 1269,
+      "sha256": "d7112e66c71b7bbe05ec3792e42d49638f48c264c79af0942a8f129958b084ac"
+    },
+    {
+      "path": "security/zero-trust-network-firewall/monitoring.tf",
+      "bytes": 5141,
+      "sha256": "d8e233146ec4d372d707c33f765b664cb77cef264930637e54805f1730db3b01"
+    },
+    {
+      "path": "security/zero-trust-network-firewall/networking.tf",
+      "bytes": 8532,
+      "sha256": "9234fd4d1a86599c787666a8f234e3177a1f7fab6bee6cdfe309e260860524bb"
+    },
+    {
+      "path": "security/zero-trust-network-firewall/outputs.tf",
+      "bytes": 2657,
+      "sha256": "ba99b89775265d66bfd71f9b92d3c0c08e950174dee87e034c4b1a89b5f6c46d"
+    },
+    {
+      "path": "security/zero-trust-network-firewall/rbac.tf",
+      "bytes": 1489,
+      "sha256": "5f3205671e5dc0bab5ecb54c87024d21662eda12fa2d193f479d00e68e75166d"
+    },
+    {
+      "path": "security/zero-trust-network-firewall/resource-group.tf",
+      "bytes": 197,
+      "sha256": "780b8e249a8cb914bd697c6f319d7ff911d61c88fb12c04d2eb10e8083ad5b11"
+    },
+    {
+      "path": "security/zero-trust-network-firewall/variables.tf",
+      "bytes": 5931,
+      "sha256": "f0f49a16fc14af2f42a82c0317327244eae38abc411c8ab0d83fefae0effd028"
+    }
+  ]
+}

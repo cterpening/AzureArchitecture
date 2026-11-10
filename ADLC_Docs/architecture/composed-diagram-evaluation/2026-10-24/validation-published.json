@@ -1,0 +1,54 @@
+{
+  "cases": [
+    {
+      "case": "zero-trust-firewall",
+      "cataloguedResources": 40,
+      "checks": 107,
+      "declarations": 41,
+      "failures": [],
+      "sourceStatus": "diagnostic-draft",
+      "views": 2
+    },
+    {
+      "case": "hub-spoke",
+      "cataloguedResources": 20,
+      "checks": 88,
+      "declarations": 24,
+      "failures": [],
+      "sourceStatus": "diagnostic-draft",
+      "views": 2
+    },
+    {
+      "case": "secure-hybrid",
+      "cataloguedResources": 33,
+      "checks": 113,
+      "declarations": 41,
+      "failures": [],
+      "sourceStatus": "diagnostic-draft",
+      "views": 2
+    },
+    {
+      "case": "aks-secure-baseline",
+      "cataloguedResources": 23,
+      "checks": 126,
+      "declarations": 23,
+      "failures": [],
+      "sourceStatus": "diagnostic-draft",
+      "views": 3
+    },
+    {
+      "case": "ai-chat-baseline",
+      "cataloguedResources": 78,
+      "checks": 176,
+      "declarations": 78,
+      "failures": [],
+      "sourceStatus": "source-qualified-draft",
+      "views": 3
+    }
+  ],
+  "format": "composed-azure-pilot-validation",
+  "passed": true,
+  "reviewedOn": "2026-10-24",
+  "scope": "Target-owned source-bound pilot; no claim of general AKS/AI extraction support. Browser/visual checks have a separate receipt.",
+  "version": "1.0.0"
+}

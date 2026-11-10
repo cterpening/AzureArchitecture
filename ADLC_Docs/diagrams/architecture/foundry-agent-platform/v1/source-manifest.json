@@ -1,0 +1,112 @@
+{
+  "authoring": {
+    "build.py": "3bb0b6111a76f855dc68f543bfff523b1569025d789dfb48398e719ce4482fbc",
+    "cases.json": "84de0716ac8801801a3968c6ac414aeae35fbedddac8cf91004be498ee2f0011",
+    "icons.json": "7d17c2c20cd582ad7a6c051664f4f05a22e3c0738baefd3beabbf6638af45d75",
+    "layout.py": "22064f2bd8373d5ecee3cacbc2665cfe43360902261e8875abdadfccb395b28e",
+    "recipes.py": "0ca8ed16b598571e6eadd9063e10af2985ca0dca44b6048cb2a40dc49bfcbcf3",
+    "render.py": "d2df637880e5257d7f89ceb2e39cdb0b6fa4bfa82d508ffa1de8c375406a5a1a",
+    "source-baseline.json": "48868f240c4774fd9abe92aa458ac68f445e1841c5af17d0d5985d0c36c1a65d",
+    "source.py": "653aee40e50ff42ed3c9a86a7b2a241e70504c920dc81e4f6e914ff9d38f7f82",
+    "verify.py": "6a85f283052fc61919553b667b1e0ded21c7cfccb7b03dab7f051cd3c51aad95"
+  },
+  "engine": "terraform",
+  "files": [
+    {
+      "bytes": 1760,
+      "path": "ai-ml/azure-ai-foundry-agent-baseline/ai-hub.tf",
+      "sha256": "7ff406504e86eb76cc632c00508eaaed6707abd8071c7f3f80851099d141d096"
+    },
+    {
+      "bytes": 3388,
+      "path": "ai-ml/azure-ai-foundry-agent-baseline/ai-services.tf",
+      "sha256": "fafb84e1d14ede1b76996783e8578683f0e9cb00a79a8112d097c2f66bde5d2d"
+    },
+    {
+      "bytes": 487,
+      "path": "ai-ml/azure-ai-foundry-agent-baseline/identity.tf",
+      "sha256": "fda79573b6afb4834361255bdda1cb8febab8c746aa02131f723927e3c06cffa"
+    },
+    {
+      "bytes": 1399,
+      "path": "ai-ml/azure-ai-foundry-agent-baseline/key-vault.tf",
+      "sha256": "a9585ad07b387f2d727b51b0900f867112c5a4428fb1606370ea5f141f690425"
+    },
+    {
+      "bytes": 1634,
+      "path": "ai-ml/azure-ai-foundry-agent-baseline/locals.tf",
+      "sha256": "9b38471fd43780337c4751f1c00c839643ca3ef9449db13281a93722a0d86918"
+    },
+    {
+      "bytes": 570,
+      "path": "ai-ml/azure-ai-foundry-agent-baseline/main.tf",
+      "sha256": "9b6e5d1971d764a51b8032725fd6175fd3815d67625cece2bd1101d556f0cc1c"
+    },
+    {
+      "bytes": 807,
+      "path": "ai-ml/azure-ai-foundry-agent-baseline/monitoring.tf",
+      "sha256": "71698d088e97e00577d3bdcd22b5b56c3959057ef2814629fef1f2f14e8a32d3"
+    },
+    {
+      "bytes": 1728,
+      "path": "ai-ml/azure-ai-foundry-agent-baseline/outputs.tf",
+      "sha256": "ce39a19ce09b13bcd7ba444febd44253dc1095e0de53d1a7385e2976e1fc16a7"
+    },
+    {
+      "bytes": 151,
+      "path": "ai-ml/azure-ai-foundry-agent-baseline/resource-group.tf",
+      "sha256": "1fd1934524b937385ebf98475738cede946b15e46bc2d3d1fe4aff3f3e4f22e8"
+    },
+    {
+      "bytes": 1116,
+      "path": "ai-ml/azure-ai-foundry-agent-baseline/storage.tf",
+      "sha256": "838182323e136f4eb410dd1904073d6a2a73d6633480f935ce58cab5349731a0"
+    },
+    {
+      "bytes": 2830,
+      "path": "ai-ml/azure-ai-foundry-agent-baseline/variables.tf",
+      "sha256": "26ff0e4e74e2ed01f84835539f1a3c404f065eb1d94f53532617291335e73c3f"
+    }
+  ],
+  "generatedAtUtc": "2026-10-25T22:00:00Z",
+  "ignored": [],
+  "parser": {
+    "lark": "1.3.1",
+    "python-hcl2": "7.3.1",
+    "regex": "2025.9.18"
+  },
+  "reference": {
+    "current": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-landing-zone",
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-baseline-landing-zone",
+    "reviewStatus": "article-read",
+    "reviewedOn": "2026-10-25"
+  },
+  "runtime": {
+    "config/architecture/azure-network.json": "3752eacf04e6f1401bde15ba327aa9a8bed145c4aed98978e2370bde412dc796",
+    "config/architecture/view-definitions.json": "5d83e7aba002b2381daf0aaa7902d360f77056e5a4a18170dd0368eb1257fcfc",
+    "config/tool-neutral/diagram-kind-catalog.json": "21be3d42270f9cd14424b397ccdaaa91e6dc99dd7fa36470121c985a14e7ce0c",
+    "docs/schemas/architecture-presentation.schema.json": "29485ee5ec8dcf48127d9200e9ac2e87904b30a96f19fb834053c38283d7e38d",
+    "docs/schemas/architecture-view-manifest.schema.json": "0fe51e781bd5e61c3cc35fe4dced1aace55fb8df9fd7db6fb93b1ff42d85201d",
+    "docs/schemas/azure-iac-composition.schema.json": "a78e880e8aac0ecf849962b0f72ed13425762f9a8a1a691b67baf02cd78bdbce",
+    "docs/schemas/azure-iac-facts.schema.json": "befc5d1490a8a3216fd67535457ad63c14f906d26cc471115a40f1edb3822d4a",
+    "docs/schemas/azure-iac-source.schema.json": "efb75d286216512aec3672d0cf8a717becc1c42f0e6975f2a79e630c30cc275e",
+    "docs/schemas/diagram-kind-catalog.schema.json": "eab62c4af29a5acebf389ac84000421f32898f8a1ef4c815ee7e4a7c40e890eb",
+    "docs/schemas/evidence-diagram-model.schema.json": "c60579d5b667b99b07d523f00549ce9bfab1c389bc19c296095cbbf15f4589d2",
+    "requirements/azure-iac.txt": "0d010ab8afbe59a00a264afffaa77a19feedde95cb013d529d49e9a151858439",
+    "scripts/architecture_views.py": "255ef8da1a07b6600e2fcafa5f87c9520ee608626d768463aae9c9dcf7755ef4",
+    "scripts/azure_iac.py": "547562dceeb3bbe500f00df9d698d567ba5ededc6997254b382a40e6f6265c4a",
+    "scripts/azure_iac_render.py": "dfee924cb56bc9e13efc9155776166a68a14231a70b3edb1ae9688f15e81a6de",
+    "scripts/diagram_semantics.py": "be14f1b756685d156afecb96297364b6300575bfe98da87d5096b451d96e925d",
+    "scripts/diagram_tools.py": "cd794be6303a8eb7cd94d00c66c2ce1658b03622b4b6920719aa6952bbad7b97",
+    "scripts/validate_contract.py": "645b42ad8620e7d753bf9795cc8131ff8cffccd2ddde1009bddfb134d1624a7f"
+  },
+  "sharedAuthoring": {
+    "ADLC_Docs/diagrams/architecture/authoring/complex-ten-2026-10-25/recipes.py": "0b9231b69b4d45e0099776ebfb81dfefad953ece26d361be95e4cc1c55b98229",
+    "ADLC_Docs/diagrams/architecture/authoring/complex-ten-2026-10-25/run.py": "50e764ea96482b735e18f6706c25170e9e3d3489e5a51d3b7a550f53a7f5797b",
+    "ADLC_Docs/diagrams/architecture/authoring/composed-azure/compose.py": "ee22466a47dc25c9ad85dcd3c4bda223f500e5b95aa6143c40e9dde7b303e9f6",
+    "ADLC_Docs/diagrams/architecture/authoring/composed-azure/recipes.py": "795b1586fad498be6dcbebfe567bdca97c51de8613707276b0bb50ddcd39ac1f"
+  },
+  "sourceDirectory": "ai-ml/azure-ai-foundry-agent-baseline",
+  "sourceRevision": "9338f97fc2501a048a42cedaa063840f7ab07cb5",
+  "version": "1.0.0"
+}

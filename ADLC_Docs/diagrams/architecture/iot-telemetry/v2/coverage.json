@@ -1,0 +1,2458 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_application_insights.main",
+      "resourceType": "azurerm_application_insights",
+      "source": {
+        "endLine": 25,
+        "line": 16,
+        "path": "industry/iot-hub-architecture/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_account.main",
+      "resourceType": "azurerm_cosmosdb_account",
+      "source": {
+        "endLine": 31,
+        "line": 5,
+        "path": "industry/iot-hub-architecture/cosmos-db.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_sql_container.device_events",
+      "resourceType": "azurerm_cosmosdb_sql_container",
+      "source": {
+        "endLine": 84,
+        "line": 66,
+        "path": "industry/iot-hub-architecture/cosmos-db.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_sql_container.device_state",
+      "resourceType": "azurerm_cosmosdb_sql_container",
+      "source": {
+        "endLine": 63,
+        "line": 41,
+        "path": "industry/iot-hub-architecture/cosmos-db.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_sql_database.iot",
+      "resourceType": "azurerm_cosmosdb_sql_database",
+      "source": {
+        "endLine": 38,
+        "line": 34,
+        "path": "industry/iot-hub-architecture/cosmos-db.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub.alerts",
+      "resourceType": "azurerm_eventhub",
+      "source": {
+        "endLine": 32,
+        "line": 26,
+        "path": "industry/iot-hub-architecture/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub.telemetry",
+      "resourceType": "azurerm_eventhub",
+      "source": {
+        "endLine": 23,
+        "line": 17,
+        "path": "industry/iot-hub-architecture/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub_authorization_rule.iothub_send",
+      "resourceType": "azurerm_eventhub_authorization_rule",
+      "source": {
+        "endLine": 59,
+        "line": 51,
+        "path": "industry/iot-hub-architecture/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub_authorization_rule.streamanalytics_listen",
+      "resourceType": "azurerm_eventhub_authorization_rule",
+      "source": {
+        "endLine": 70,
+        "line": 62,
+        "path": "industry/iot-hub-architecture/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub_consumer_group.functions",
+      "resourceType": "azurerm_eventhub_consumer_group",
+      "source": {
+        "endLine": 48,
+        "line": 43,
+        "path": "industry/iot-hub-architecture/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub_consumer_group.stream_analytics",
+      "resourceType": "azurerm_eventhub_consumer_group",
+      "source": {
+        "endLine": 40,
+        "line": 35,
+        "path": "industry/iot-hub-architecture/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub_namespace.main",
+      "resourceType": "azurerm_eventhub_namespace",
+      "source": {
+        "endLine": 14,
+        "line": 5,
+        "path": "industry/iot-hub-architecture/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_iothub.main",
+      "resourceType": "azurerm_iothub",
+      "source": {
+        "endLine": 71,
+        "line": 5,
+        "path": "industry/iot-hub-architecture/iot-hub.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_iothub_dps.main",
+      "resourceType": "azurerm_iothub_dps",
+      "source": {
+        "endLine": 121,
+        "line": 101,
+        "path": "industry/iot-hub-architecture/iot-hub.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 21,
+        "line": 5,
+        "path": "industry/iot-hub-architecture/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_linux_function_app.main",
+      "resourceType": "azurerm_linux_function_app",
+      "source": {
+        "endLine": 61,
+        "line": 15,
+        "path": "industry/iot-hub-architecture/functions.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 14,
+        "line": 5,
+        "path": "industry/iot-hub-architecture/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_action_group.main",
+      "resourceType": "azurerm_monitor_action_group",
+      "source": {
+        "endLine": 38,
+        "line": 31,
+        "path": "industry/iot-hub-architecture/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.cosmosdb",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 102,
+        "line": 87,
+        "path": "industry/iot-hub-architecture/cosmos-db.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 87,
+        "line": 73,
+        "path": "industry/iot-hub-architecture/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.functions",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 75,
+        "line": 64,
+        "path": "industry/iot-hub-architecture/functions.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.iothub",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 95,
+        "line": 74,
+        "path": "industry/iot-hub-architecture/iot-hub.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.key_vault",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 36,
+        "line": 24,
+        "path": "industry/iot-hub-architecture/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.storage_blob",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 78,
+        "line": 65,
+        "path": "industry/iot-hub-architecture/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.stream_analytics",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 128,
+        "line": 116,
+        "path": "industry/iot-hub-architecture/stream-analytics.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.asa_errors",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 116,
+        "line": 93,
+        "path": "industry/iot-hub-architecture/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.asa_input_events",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 90,
+        "line": 67,
+        "path": "industry/iot-hub-architecture/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.eventhub_throttled",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 142,
+        "line": 119,
+        "path": "industry/iot-hub-architecture/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.iothub_connection_failures",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 64,
+        "line": 41,
+        "path": "industry/iot-hub-architecture/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "industry/iot-hub-architecture/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.deployer_keyvault_admin",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 45,
+        "line": 41,
+        "path": "industry/iot-hub-architecture/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.functions_cosmosdb",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 31,
+        "line": 27,
+        "path": "industry/iot-hub-architecture/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.functions_eventhub_receiver",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 17,
+        "line": 13,
+        "path": "industry/iot-hub-architecture/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.functions_eventhub_sender",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 24,
+        "line": 20,
+        "path": "industry/iot-hub-architecture/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.functions_keyvault_secrets",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 38,
+        "line": 34,
+        "path": "industry/iot-hub-architecture/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.functions_storage_blob",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 10,
+        "line": 6,
+        "path": "industry/iot-hub-architecture/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_service_plan.functions",
+      "resourceType": "azurerm_service_plan",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "industry/iot-hub-architecture/functions.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_account.main",
+      "resourceType": "azurerm_storage_account",
+      "source": {
+        "endLine": 25,
+        "line": 5,
+        "path": "industry/iot-hub-architecture/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.iothub_uploads",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 39,
+        "line": 35,
+        "path": "industry/iot-hub-architecture/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.telemetry",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 32,
+        "line": 28,
+        "path": "industry/iot-hub-architecture/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_management_policy.telemetry",
+      "resourceType": "azurerm_storage_management_policy",
+      "source": {
+        "endLine": 62,
+        "line": 42,
+        "path": "industry/iot-hub-architecture/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_stream_analytics_job.main",
+      "resourceType": "azurerm_stream_analytics_job",
+      "source": {
+        "endLine": 50,
+        "line": 5,
+        "path": "industry/iot-hub-architecture/stream-analytics.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_stream_analytics_output_blob.cold_storage",
+      "resourceType": "azurerm_stream_analytics_output_blob",
+      "source": {
+        "endLine": 86,
+        "line": 70,
+        "path": "industry/iot-hub-architecture/stream-analytics.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_stream_analytics_output_cosmosdb.device_state",
+      "resourceType": "azurerm_stream_analytics_output_cosmosdb",
+      "source": {
+        "endLine": 113,
+        "line": 106,
+        "path": "industry/iot-hub-architecture/stream-analytics.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_stream_analytics_output_eventhub.alerts",
+      "resourceType": "azurerm_stream_analytics_output_eventhub",
+      "source": {
+        "endLine": 103,
+        "line": 89,
+        "path": "industry/iot-hub-architecture/stream-analytics.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_stream_analytics_stream_input_eventhub.iothub",
+      "resourceType": "azurerm_stream_analytics_stream_input_eventhub",
+      "source": {
+        "endLine": 67,
+        "line": 53,
+        "path": "industry/iot-hub-architecture/stream-analytics.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 7,
+        "line": 3,
+        "path": "industry/iot-hub-architecture/locals.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "fieldsUnprojected": [
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 24,
+        "line": 24,
+        "path": "industry/iot-hub-architecture/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_cosmosdb_account.main",
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "industry/iot-hub-architecture/cosmos-db.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_eventhub_namespace.main",
+      "source": {
+        "endLine": 13,
+        "line": 13,
+        "path": "industry/iot-hub-architecture/event-hubs.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_iothub.main",
+      "source": {
+        "endLine": 70,
+        "line": 70,
+        "path": "industry/iot-hub-architecture/iot-hub.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/endpoint[events-telemetry]",
+      "field": "connection_string",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_iothub.main",
+      "source": {
+        "endLine": 45,
+        "line": 45,
+        "path": "industry/iot-hub-architecture/iot-hub.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/file_upload[@L60]",
+      "field": "connection_string",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_iothub.main",
+      "source": {
+        "endLine": 61,
+        "line": 61,
+        "path": "industry/iot-hub-architecture/iot-hub.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_iothub_dps.main",
+      "source": {
+        "endLine": 120,
+        "line": 120,
+        "path": "industry/iot-hub-architecture/iot-hub.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/linked_hub[@L113]",
+      "field": "connection_string",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_iothub_dps.main",
+      "source": {
+        "endLine": 114,
+        "line": 114,
+        "path": "industry/iot-hub-architecture/iot-hub.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "industry/iot-hub-architecture/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "industry/iot-hub-architecture/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "app_settings",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_linux_function_app.main",
+      "source": {
+        "endLine": 49,
+        "line": 27,
+        "path": "industry/iot-hub-architecture/functions.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "storage_account_access_key",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_linux_function_app.main",
+      "source": {
+        "endLine": 21,
+        "line": 21,
+        "path": "industry/iot-hub-architecture/functions.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_linux_function_app.main",
+      "source": {
+        "endLine": 60,
+        "line": 60,
+        "path": "industry/iot-hub-architecture/functions.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/site_config[@L51]",
+      "field": "application_insights_connection_string",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_linux_function_app.main",
+      "source": {
+        "endLine": 52,
+        "line": 52,
+        "path": "industry/iot-hub-architecture/functions.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/site_config[@L51]",
+      "field": "application_insights_key",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_linux_function_app.main",
+      "source": {
+        "endLine": 53,
+        "line": 53,
+        "path": "industry/iot-hub-architecture/functions.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 13,
+        "line": 13,
+        "path": "industry/iot-hub-architecture/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_action_group.main",
+      "source": {
+        "endLine": 37,
+        "line": 37,
+        "path": "industry/iot-hub-architecture/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "description",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.asa_errors",
+      "source": {
+        "endLine": 98,
+        "line": 98,
+        "path": "industry/iot-hub-architecture/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.asa_errors",
+      "source": {
+        "endLine": 115,
+        "line": 115,
+        "path": "industry/iot-hub-architecture/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "description",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.asa_input_events",
+      "source": {
+        "endLine": 72,
+        "line": 72,
+        "path": "industry/iot-hub-architecture/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.asa_input_events",
+      "source": {
+        "endLine": 89,
+        "line": 89,
+        "path": "industry/iot-hub-architecture/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "description",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.eventhub_throttled",
+      "source": {
+        "endLine": 124,
+        "line": 124,
+        "path": "industry/iot-hub-architecture/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.eventhub_throttled",
+      "source": {
+        "endLine": 141,
+        "line": 141,
+        "path": "industry/iot-hub-architecture/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "description",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.iothub_connection_failures",
+      "source": {
+        "endLine": 46,
+        "line": 46,
+        "path": "industry/iot-hub-architecture/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.iothub_connection_failures",
+      "source": {
+        "endLine": 63,
+        "line": 63,
+        "path": "industry/iot-hub-architecture/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "industry/iot-hub-architecture/resource-group.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_service_plan.functions",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "industry/iot-hub-architecture/functions.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 24,
+        "line": 24,
+        "path": "industry/iot-hub-architecture/storage.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_stream_analytics_job.main",
+      "source": {
+        "endLine": 49,
+        "line": 49,
+        "path": "industry/iot-hub-architecture/stream-analytics.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "transformation_query",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_stream_analytics_job.main",
+      "source": {
+        "endLine": 48,
+        "line": 19,
+        "path": "industry/iot-hub-architecture/stream-analytics.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "storage_account_key",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_stream_analytics_output_blob.cold_storage",
+      "source": {
+        "endLine": 75,
+        "line": 75,
+        "path": "industry/iot-hub-architecture/stream-analytics.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "cosmosdb_account_key",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_stream_analytics_output_cosmosdb.device_state",
+      "source": {
+        "endLine": 109,
+        "line": 109,
+        "path": "industry/iot-hub-architecture/stream-analytics.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "shared_access_policy_key",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_stream_analytics_output_eventhub.alerts",
+      "source": {
+        "endLine": 95,
+        "line": 95,
+        "path": "industry/iot-hub-architecture/stream-analytics.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "shared_access_policy_name",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_stream_analytics_output_eventhub.alerts",
+      "source": {
+        "endLine": 96,
+        "line": 96,
+        "path": "industry/iot-hub-architecture/stream-analytics.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "shared_access_policy_key",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_stream_analytics_stream_input_eventhub.iothub",
+      "source": {
+        "endLine": 60,
+        "line": 60,
+        "path": "industry/iot-hub-architecture/stream-analytics.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "shared_access_policy_name",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_stream_analytics_stream_input_eventhub.iothub",
+      "source": {
+        "endLine": 61,
+        "line": 61,
+        "path": "industry/iot-hub-architecture/stream-analytics.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "industry/iot-hub-architecture/locals.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_eventhub_authorization_rule.iothub_send",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen",
+        "azurerm_eventhub_consumer_group.functions",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.cosmosdb",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.functions",
+        "azurerm_monitor_diagnostic_setting.iothub",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_monitor_metric_alert.asa_errors",
+        "azurerm_monitor_metric_alert.asa_input_events",
+        "azurerm_monitor_metric_alert.eventhub_throttled",
+        "azurerm_monitor_metric_alert.iothub_connection_failures",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.deployer_keyvault_admin",
+        "azurerm_role_assignment.functions_cosmosdb",
+        "azurerm_role_assignment.functions_eventhub_receiver",
+        "azurerm_role_assignment.functions_eventhub_sender",
+        "azurerm_role_assignment.functions_keyvault_secrets",
+        "azurerm_role_assignment.functions_storage_blob",
+        "azurerm_service_plan.functions",
+        "azurerm_storage_management_policy.telemetry",
+        "azurerm_stream_analytics_output_blob.cold_storage",
+        "azurerm_stream_analytics_output_cosmosdb.device_state",
+        "azurerm_stream_analytics_output_eventhub.alerts",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub",
+        "random_string.suffix"
+      ],
+      "page": "map-overview",
+      "resources": [
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.device_events",
+        "azurerm_cosmosdb_sql_container.device_state",
+        "azurerm_cosmosdb_sql_database.iot",
+        "azurerm_eventhub.alerts",
+        "azurerm_eventhub.telemetry",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_iothub.main",
+        "azurerm_iothub_dps.main",
+        "azurerm_linux_function_app.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.iothub_uploads",
+        "azurerm_storage_container.telemetry",
+        "azurerm_stream_analytics_job.main"
+      ],
+      "settings": [
+        "azurerm_cosmosdb_account.main|resource/backup[@L23]|interval_in_minutes|25",
+        "azurerm_cosmosdb_account.main|resource|kind|10",
+        "azurerm_cosmosdb_account.main|resource|offer_type|9",
+        "azurerm_eventhub_namespace.main|resource|capacity|10",
+        "azurerm_eventhub_namespace.main|resource|sku|9",
+        "azurerm_iothub.main|resource/cloud_to_device[@L15]/feedback[@L18]|lock_duration|21",
+        "azurerm_iothub.main|resource/cloud_to_device[@L15]|default_ttl|17",
+        "azurerm_iothub.main|resource/cloud_to_device[@L15]|max_delivery_count|16",
+        "azurerm_iothub.main|resource/file_upload[@L60]|default_ttl|66",
+        "azurerm_iothub.main|resource/sku[@L10]|capacity|12",
+        "azurerm_iothub_dps.main|resource/linked_hub[@L113]|allocation_weight|116",
+        "azurerm_iothub_dps.main|resource/linked_hub[@L113]|apply_allocation_policy|117",
+        "azurerm_iothub_dps.main|resource/sku[S1]|capacity|109",
+        "azurerm_iothub_dps.main|resource|allocation_policy|105",
+        "azurerm_linux_function_app.main|resource/identity[@L23]|type|24",
+        "azurerm_linux_function_app.main|resource/site_config[@L51]/application_stack[@L55]|python_version|56",
+        "azurerm_linux_function_app.main|resource|storage_account_name|20",
+        "azurerm_storage_account.main|resource|account_kind|11",
+        "azurerm_storage_account.main|resource|account_replication_type|10",
+        "azurerm_storage_account.main|resource|account_tier|9",
+        "azurerm_stream_analytics_job.main|resource|compatibility_level|9",
+        "azurerm_stream_analytics_job.main|resource|data_locale|10",
+        "azurerm_stream_analytics_job.main|resource|events_late_arrival_max_delay_in_seconds|11",
+        "azurerm_stream_analytics_job.main|resource|events_out_of_order_policy|13"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cosmosdb_sql_container.device_events",
+        "azurerm_cosmosdb_sql_container.device_state",
+        "azurerm_cosmosdb_sql_database.iot",
+        "azurerm_eventhub.alerts",
+        "azurerm_eventhub.telemetry",
+        "azurerm_eventhub_authorization_rule.iothub_send",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen",
+        "azurerm_eventhub_consumer_group.functions",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_iothub.main",
+        "azurerm_iothub_dps.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.cosmosdb",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.functions",
+        "azurerm_monitor_diagnostic_setting.iothub",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_monitor_metric_alert.asa_errors",
+        "azurerm_monitor_metric_alert.asa_input_events",
+        "azurerm_monitor_metric_alert.eventhub_throttled",
+        "azurerm_monitor_metric_alert.iothub_connection_failures",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.deployer_keyvault_admin",
+        "azurerm_role_assignment.functions_cosmosdb",
+        "azurerm_role_assignment.functions_eventhub_receiver",
+        "azurerm_role_assignment.functions_eventhub_sender",
+        "azurerm_role_assignment.functions_keyvault_secrets",
+        "azurerm_role_assignment.functions_storage_blob",
+        "azurerm_service_plan.functions",
+        "azurerm_storage_container.iothub_uploads",
+        "azurerm_storage_container.telemetry",
+        "azurerm_storage_management_policy.telemetry",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.cold_storage",
+        "azurerm_stream_analytics_output_cosmosdb.device_state",
+        "azurerm_stream_analytics_output_eventhub.alerts",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub",
+        "random_string.suffix"
+      ],
+      "page": "map-engineering",
+      "resources": [
+        "azurerm_cosmosdb_account.main",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_linux_function_app.main",
+        "azurerm_storage_account.main"
+      ],
+      "settings": [
+        "azurerm_cosmosdb_account.main|resource/backup[@L23]|interval_in_minutes|25",
+        "azurerm_cosmosdb_account.main|resource/backup[@L23]|retention_in_hours|26",
+        "azurerm_cosmosdb_account.main|resource/backup[@L23]|storage_redundancy|27",
+        "azurerm_cosmosdb_account.main|resource|kind|10",
+        "azurerm_cosmosdb_account.main|resource|offer_type|9",
+        "azurerm_eventhub_namespace.main|resource|capacity|10",
+        "azurerm_eventhub_namespace.main|resource|sku|9",
+        "azurerm_key_vault.main|resource/network_acls[@L15]|bypass|16",
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|13",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|12",
+        "azurerm_key_vault.main|resource|sku_name|10",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|11",
+        "azurerm_linux_function_app.main|resource/identity[@L23]|type|24",
+        "azurerm_linux_function_app.main|resource/site_config[@L51]/application_stack[@L55]|python_version|56",
+        "azurerm_linux_function_app.main|resource|storage_account_name|20",
+        "azurerm_storage_account.main|resource/blob_properties[@L14]/container_delete_retention_policy[@L19]|days|20",
+        "azurerm_storage_account.main|resource|account_kind|11",
+        "azurerm_storage_account.main|resource|account_replication_type|10",
+        "azurerm_storage_account.main|resource|account_tier|9",
+        "azurerm_storage_account.main|resource|min_tls_version|12"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_database.iot",
+        "azurerm_eventhub.alerts",
+        "azurerm_eventhub.telemetry",
+        "azurerm_eventhub_authorization_rule.iothub_send",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen",
+        "azurerm_eventhub_consumer_group.functions",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_iothub.main",
+        "azurerm_iothub_dps.main",
+        "azurerm_key_vault.main",
+        "azurerm_linux_function_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.cosmosdb",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.functions",
+        "azurerm_monitor_diagnostic_setting.iothub",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_monitor_metric_alert.asa_errors",
+        "azurerm_monitor_metric_alert.asa_input_events",
+        "azurerm_monitor_metric_alert.eventhub_throttled",
+        "azurerm_monitor_metric_alert.iothub_connection_failures",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.deployer_keyvault_admin",
+        "azurerm_role_assignment.functions_cosmosdb",
+        "azurerm_role_assignment.functions_eventhub_receiver",
+        "azurerm_role_assignment.functions_eventhub_sender",
+        "azurerm_role_assignment.functions_keyvault_secrets",
+        "azurerm_role_assignment.functions_storage_blob",
+        "azurerm_service_plan.functions",
+        "azurerm_storage_account.main",
+        "azurerm_storage_management_policy.telemetry",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.cold_storage",
+        "azurerm_stream_analytics_output_cosmosdb.device_state",
+        "azurerm_stream_analytics_output_eventhub.alerts",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub",
+        "random_string.suffix"
+      ],
+      "page": "data-entities-01",
+      "resources": [
+        "azurerm_cosmosdb_sql_container.device_events",
+        "azurerm_cosmosdb_sql_container.device_state",
+        "azurerm_storage_container.iothub_uploads",
+        "azurerm_storage_container.telemetry"
+      ],
+      "settings": [
+        "azurerm_cosmosdb_sql_container.device_events|resource|database_name|70",
+        "azurerm_cosmosdb_sql_container.device_events|resource|default_ttl|83",
+        "azurerm_cosmosdb_sql_container.device_events|resource|name|67",
+        "azurerm_cosmosdb_sql_container.device_events|resource|partition_key_path|71",
+        "azurerm_cosmosdb_sql_container.device_events|resource|throughput|72",
+        "azurerm_cosmosdb_sql_container.device_state|resource|database_name|45",
+        "azurerm_cosmosdb_sql_container.device_state|resource|default_ttl|62",
+        "azurerm_cosmosdb_sql_container.device_state|resource|name|42",
+        "azurerm_cosmosdb_sql_container.device_state|resource|partition_key_path|46",
+        "azurerm_cosmosdb_sql_container.device_state|resource|throughput|47",
+        "azurerm_storage_container.iothub_uploads|resource|container_access_type|38",
+        "azurerm_storage_container.iothub_uploads|resource|name|36",
+        "azurerm_storage_container.telemetry|resource|container_access_type|31",
+        "azurerm_storage_container.telemetry|resource|name|29"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.device_events",
+        "azurerm_cosmosdb_sql_container.device_state",
+        "azurerm_cosmosdb_sql_database.iot",
+        "azurerm_eventhub_authorization_rule.iothub_send",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen",
+        "azurerm_eventhub_consumer_group.functions",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_iothub.main",
+        "azurerm_iothub_dps.main",
+        "azurerm_key_vault.main",
+        "azurerm_linux_function_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.cosmosdb",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.functions",
+        "azurerm_monitor_diagnostic_setting.iothub",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_monitor_metric_alert.asa_errors",
+        "azurerm_monitor_metric_alert.asa_input_events",
+        "azurerm_monitor_metric_alert.eventhub_throttled",
+        "azurerm_monitor_metric_alert.iothub_connection_failures",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.deployer_keyvault_admin",
+        "azurerm_role_assignment.functions_cosmosdb",
+        "azurerm_role_assignment.functions_eventhub_receiver",
+        "azurerm_role_assignment.functions_eventhub_sender",
+        "azurerm_role_assignment.functions_keyvault_secrets",
+        "azurerm_role_assignment.functions_storage_blob",
+        "azurerm_service_plan.functions",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.iothub_uploads",
+        "azurerm_storage_container.telemetry",
+        "azurerm_storage_management_policy.telemetry",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.cold_storage",
+        "azurerm_stream_analytics_output_cosmosdb.device_state",
+        "azurerm_stream_analytics_output_eventhub.alerts",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub",
+        "random_string.suffix"
+      ],
+      "page": "message-entities-01",
+      "resources": [
+        "azurerm_eventhub.alerts",
+        "azurerm_eventhub.telemetry"
+      ],
+      "settings": [
+        "azurerm_eventhub.alerts|resource|message_retention|31",
+        "azurerm_eventhub.alerts|resource|namespace_name|28",
+        "azurerm_eventhub.alerts|resource|name|27",
+        "azurerm_eventhub.alerts|resource|partition_count|30",
+        "azurerm_eventhub.telemetry|resource|message_retention|22",
+        "azurerm_eventhub.telemetry|resource|namespace_name|19",
+        "azurerm_eventhub.telemetry|resource|name|18",
+        "azurerm_eventhub.telemetry|resource|partition_count|21"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.device_events",
+        "azurerm_cosmosdb_sql_container.device_state",
+        "azurerm_cosmosdb_sql_database.iot",
+        "azurerm_eventhub.alerts",
+        "azurerm_eventhub.telemetry",
+        "azurerm_eventhub_authorization_rule.iothub_send",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen",
+        "azurerm_eventhub_consumer_group.functions",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_iothub.main",
+        "azurerm_iothub_dps.main",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.cosmosdb",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.iothub",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_monitor_metric_alert.asa_errors",
+        "azurerm_monitor_metric_alert.asa_input_events",
+        "azurerm_monitor_metric_alert.eventhub_throttled",
+        "azurerm_monitor_metric_alert.iothub_connection_failures",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.deployer_keyvault_admin",
+        "azurerm_role_assignment.functions_cosmosdb",
+        "azurerm_role_assignment.functions_eventhub_receiver",
+        "azurerm_role_assignment.functions_eventhub_sender",
+        "azurerm_role_assignment.functions_keyvault_secrets",
+        "azurerm_role_assignment.functions_storage_blob",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.iothub_uploads",
+        "azurerm_storage_container.telemetry",
+        "azurerm_storage_management_policy.telemetry",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.cold_storage",
+        "azurerm_stream_analytics_output_cosmosdb.device_state",
+        "azurerm_stream_analytics_output_eventhub.alerts",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub",
+        "random_string.suffix"
+      ],
+      "page": "application-01",
+      "resources": [
+        "azurerm_linux_function_app.main",
+        "azurerm_monitor_diagnostic_setting.functions",
+        "azurerm_service_plan.functions"
+      ],
+      "settings": [
+        "azurerm_linux_function_app.main|resource/identity[@L23]|type|24",
+        "azurerm_linux_function_app.main|resource/site_config[@L51]/application_stack[@L55]|python_version|56",
+        "azurerm_linux_function_app.main|resource|location|17",
+        "azurerm_linux_function_app.main|resource|name|16",
+        "azurerm_linux_function_app.main|resource|resource_group_name|18",
+        "azurerm_linux_function_app.main|resource|service_plan_id|19",
+        "azurerm_linux_function_app.main|resource|storage_account_name|20",
+        "azurerm_monitor_diagnostic_setting.functions|resource/enabled_log[@L69]|category|69",
+        "azurerm_monitor_diagnostic_setting.functions|resource/metric[@L71]|category|72",
+        "azurerm_monitor_diagnostic_setting.functions|resource/metric[@L71]|enabled|73",
+        "azurerm_monitor_diagnostic_setting.functions|resource|log_analytics_workspace_id|67",
+        "azurerm_monitor_diagnostic_setting.functions|resource|name|65",
+        "azurerm_monitor_diagnostic_setting.functions|resource|target_resource_id|66",
+        "azurerm_service_plan.functions|resource|location|7",
+        "azurerm_service_plan.functions|resource|name|6",
+        "azurerm_service_plan.functions|resource|os_type|9",
+        "azurerm_service_plan.functions|resource|resource_group_name|8",
+        "azurerm_service_plan.functions|resource|sku_name|10"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cosmosdb_sql_database.iot",
+        "azurerm_eventhub.alerts",
+        "azurerm_eventhub.telemetry",
+        "azurerm_eventhub_authorization_rule.iothub_send",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen",
+        "azurerm_eventhub_consumer_group.functions",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_iothub.main",
+        "azurerm_iothub_dps.main",
+        "azurerm_key_vault.main",
+        "azurerm_linux_function_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.cosmosdb",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.functions",
+        "azurerm_monitor_diagnostic_setting.iothub",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_monitor_metric_alert.asa_errors",
+        "azurerm_monitor_metric_alert.asa_input_events",
+        "azurerm_monitor_metric_alert.eventhub_throttled",
+        "azurerm_monitor_metric_alert.iothub_connection_failures",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.deployer_keyvault_admin",
+        "azurerm_role_assignment.functions_cosmosdb",
+        "azurerm_role_assignment.functions_eventhub_receiver",
+        "azurerm_role_assignment.functions_eventhub_sender",
+        "azurerm_role_assignment.functions_keyvault_secrets",
+        "azurerm_role_assignment.functions_storage_blob",
+        "azurerm_service_plan.functions",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.iothub_uploads",
+        "azurerm_storage_container.telemetry",
+        "azurerm_storage_management_policy.telemetry",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.cold_storage",
+        "azurerm_stream_analytics_output_cosmosdb.device_state",
+        "azurerm_stream_analytics_output_eventhub.alerts",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub",
+        "random_string.suffix"
+      ],
+      "page": "data-01",
+      "resources": [
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.device_events",
+        "azurerm_cosmosdb_sql_container.device_state"
+      ],
+      "settings": [
+        "azurerm_cosmosdb_account.main|resource/backup[@L23]|interval_in_minutes|25",
+        "azurerm_cosmosdb_account.main|resource/backup[@L23]|retention_in_hours|26",
+        "azurerm_cosmosdb_account.main|resource/backup[@L23]|storage_redundancy|27",
+        "azurerm_cosmosdb_account.main|resource/backup[@L23]|type|24",
+        "azurerm_cosmosdb_account.main|resource/consistency_policy[@L12]|consistency_level|13",
+        "azurerm_cosmosdb_account.main|resource/consistency_policy[@L12]|max_interval_in_seconds|14",
+        "azurerm_cosmosdb_account.main|resource/consistency_policy[@L12]|max_staleness_prefix|15",
+        "azurerm_cosmosdb_account.main|resource/geo_location[@L18]|failover_priority|20",
+        "azurerm_cosmosdb_account.main|resource/geo_location[@L18]|location|19",
+        "azurerm_cosmosdb_account.main|resource|kind|10",
+        "azurerm_cosmosdb_account.main|resource|location|7",
+        "azurerm_cosmosdb_account.main|resource|name|6",
+        "azurerm_cosmosdb_account.main|resource|offer_type|9",
+        "azurerm_cosmosdb_account.main|resource|resource_group_name|8",
+        "azurerm_cosmosdb_sql_container.device_events|resource/indexing_policy[@L74]/included_path[@L77]|path|78",
+        "azurerm_cosmosdb_sql_container.device_events|resource/indexing_policy[@L74]|indexing_mode|75",
+        "azurerm_cosmosdb_sql_container.device_events|resource|account_name|69",
+        "azurerm_cosmosdb_sql_container.device_events|resource|database_name|70",
+        "azurerm_cosmosdb_sql_container.device_events|resource|default_ttl|83",
+        "azurerm_cosmosdb_sql_container.device_events|resource|name|67",
+        "azurerm_cosmosdb_sql_container.device_events|resource|partition_key_path|71",
+        "azurerm_cosmosdb_sql_container.device_events|resource|resource_group_name|68",
+        "azurerm_cosmosdb_sql_container.device_events|resource|throughput|72",
+        "azurerm_cosmosdb_sql_container.device_state|resource/indexing_policy[@L49]|indexing_mode|50",
+        "azurerm_cosmosdb_sql_container.device_state|resource|account_name|44",
+        "azurerm_cosmosdb_sql_container.device_state|resource|database_name|45",
+        "azurerm_cosmosdb_sql_container.device_state|resource|default_ttl|62",
+        "azurerm_cosmosdb_sql_container.device_state|resource|name|42",
+        "azurerm_cosmosdb_sql_container.device_state|resource|partition_key_path|46",
+        "azurerm_cosmosdb_sql_container.device_state|resource|resource_group_name|43",
+        "azurerm_cosmosdb_sql_container.device_state|resource|throughput|47"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.device_events",
+        "azurerm_eventhub.alerts",
+        "azurerm_eventhub.telemetry",
+        "azurerm_eventhub_authorization_rule.iothub_send",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen",
+        "azurerm_eventhub_consumer_group.functions",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_iothub.main",
+        "azurerm_iothub_dps.main",
+        "azurerm_key_vault.main",
+        "azurerm_linux_function_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.functions",
+        "azurerm_monitor_diagnostic_setting.iothub",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_monitor_metric_alert.asa_errors",
+        "azurerm_monitor_metric_alert.asa_input_events",
+        "azurerm_monitor_metric_alert.eventhub_throttled",
+        "azurerm_monitor_metric_alert.iothub_connection_failures",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.deployer_keyvault_admin",
+        "azurerm_role_assignment.functions_eventhub_receiver",
+        "azurerm_role_assignment.functions_eventhub_sender",
+        "azurerm_role_assignment.functions_keyvault_secrets",
+        "azurerm_role_assignment.functions_storage_blob",
+        "azurerm_service_plan.functions",
+        "azurerm_storage_container.iothub_uploads",
+        "azurerm_storage_container.telemetry",
+        "azurerm_storage_management_policy.telemetry",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.cold_storage",
+        "azurerm_stream_analytics_output_cosmosdb.device_state",
+        "azurerm_stream_analytics_output_eventhub.alerts",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub",
+        "random_string.suffix"
+      ],
+      "page": "data-02",
+      "resources": [
+        "azurerm_cosmosdb_sql_container.device_state",
+        "azurerm_cosmosdb_sql_database.iot",
+        "azurerm_monitor_diagnostic_setting.cosmosdb",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_role_assignment.functions_cosmosdb",
+        "azurerm_storage_account.main"
+      ],
+      "settings": [
+        "azurerm_cosmosdb_sql_container.device_state|resource/indexing_policy[@L49]/excluded_path[@L56]|path|57",
+        "azurerm_cosmosdb_sql_container.device_state|resource/indexing_policy[@L49]/included_path[@L52]|path|53",
+        "azurerm_cosmosdb_sql_database.iot|resource|account_name|37",
+        "azurerm_cosmosdb_sql_database.iot|resource|name|35",
+        "azurerm_cosmosdb_sql_database.iot|resource|resource_group_name|36",
+        "azurerm_monitor_diagnostic_setting.cosmosdb|resource/enabled_log[@L92]|category|92",
+        "azurerm_monitor_diagnostic_setting.cosmosdb|resource/enabled_log[@L93]|category|93",
+        "azurerm_monitor_diagnostic_setting.cosmosdb|resource/enabled_log[@L94]|category|94",
+        "azurerm_monitor_diagnostic_setting.cosmosdb|resource/enabled_log[@L95]|category|95",
+        "azurerm_monitor_diagnostic_setting.cosmosdb|resource/enabled_log[@L96]|category|96",
+        "azurerm_monitor_diagnostic_setting.cosmosdb|resource/metric[@L98]|category|99",
+        "azurerm_monitor_diagnostic_setting.cosmosdb|resource/metric[@L98]|enabled|100",
+        "azurerm_monitor_diagnostic_setting.cosmosdb|resource|log_analytics_workspace_id|90",
+        "azurerm_monitor_diagnostic_setting.cosmosdb|resource|name|88",
+        "azurerm_monitor_diagnostic_setting.cosmosdb|resource|target_resource_id|89",
+        "azurerm_role_assignment.functions_cosmosdb|resource|principal_id|30",
+        "azurerm_role_assignment.functions_cosmosdb|resource|role_definition_name|29",
+        "azurerm_role_assignment.functions_cosmosdb|resource|scope|28",
+        "azurerm_storage_account.main|resource/blob_properties[@L14]/container_delete_retention_policy[@L19]|days|20",
+        "azurerm_storage_account.main|resource/blob_properties[@L14]/delete_retention_policy[@L16]|days|17",
+        "azurerm_storage_account.main|resource|account_kind|11",
+        "azurerm_storage_account.main|resource|account_replication_type|10",
+        "azurerm_storage_account.main|resource|account_tier|9",
+        "azurerm_storage_account.main|resource|location|7",
+        "azurerm_storage_account.main|resource|min_tls_version|12",
+        "azurerm_storage_account.main|resource|name|6",
+        "azurerm_storage_account.main|resource|resource_group_name|8"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.device_events",
+        "azurerm_cosmosdb_sql_container.device_state",
+        "azurerm_cosmosdb_sql_database.iot",
+        "azurerm_eventhub.alerts",
+        "azurerm_eventhub.telemetry",
+        "azurerm_eventhub_authorization_rule.iothub_send",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen",
+        "azurerm_eventhub_consumer_group.functions",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_iothub.main",
+        "azurerm_iothub_dps.main",
+        "azurerm_key_vault.main",
+        "azurerm_linux_function_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.cosmosdb",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.functions",
+        "azurerm_monitor_diagnostic_setting.iothub",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_monitor_metric_alert.asa_errors",
+        "azurerm_monitor_metric_alert.asa_input_events",
+        "azurerm_monitor_metric_alert.eventhub_throttled",
+        "azurerm_monitor_metric_alert.iothub_connection_failures",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.deployer_keyvault_admin",
+        "azurerm_role_assignment.functions_cosmosdb",
+        "azurerm_role_assignment.functions_eventhub_receiver",
+        "azurerm_role_assignment.functions_eventhub_sender",
+        "azurerm_role_assignment.functions_keyvault_secrets",
+        "azurerm_service_plan.functions",
+        "azurerm_storage_account.main",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_cosmosdb.device_state",
+        "azurerm_stream_analytics_output_eventhub.alerts",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub",
+        "random_string.suffix"
+      ],
+      "page": "data-03",
+      "resources": [
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_role_assignment.functions_storage_blob",
+        "azurerm_storage_container.iothub_uploads",
+        "azurerm_storage_container.telemetry",
+        "azurerm_storage_management_policy.telemetry",
+        "azurerm_stream_analytics_output_blob.cold_storage"
+      ],
+      "settings": [
+        "azurerm_monitor_diagnostic_setting.storage_blob|resource/enabled_log[@L70]|category|70",
+        "azurerm_monitor_diagnostic_setting.storage_blob|resource/enabled_log[@L71]|category|71",
+        "azurerm_monitor_diagnostic_setting.storage_blob|resource/enabled_log[@L72]|category|72",
+        "azurerm_monitor_diagnostic_setting.storage_blob|resource/metric[@L74]|category|75",
+        "azurerm_monitor_diagnostic_setting.storage_blob|resource/metric[@L74]|enabled|76",
+        "azurerm_monitor_diagnostic_setting.storage_blob|resource|log_analytics_workspace_id|68",
+        "azurerm_monitor_diagnostic_setting.storage_blob|resource|name|66",
+        "azurerm_monitor_diagnostic_setting.storage_blob|resource|target_resource_id|67",
+        "azurerm_role_assignment.functions_storage_blob|resource|principal_id|9",
+        "azurerm_role_assignment.functions_storage_blob|resource|role_definition_name|8",
+        "azurerm_role_assignment.functions_storage_blob|resource|scope|7",
+        "azurerm_storage_container.iothub_uploads|resource|container_access_type|38",
+        "azurerm_storage_container.iothub_uploads|resource|name|36",
+        "azurerm_storage_container.iothub_uploads|resource|storage_account_name|37",
+        "azurerm_storage_container.telemetry|resource|container_access_type|31",
+        "azurerm_storage_container.telemetry|resource|name|29",
+        "azurerm_storage_container.telemetry|resource|storage_account_name|30",
+        "azurerm_storage_management_policy.telemetry|resource/rule[telemetry-tiering]/actions[@L54]/base_blob[@L55]|delete_after_days_since_modification_greater_than|58",
+        "azurerm_storage_management_policy.telemetry|resource/rule[telemetry-tiering]/actions[@L54]/base_blob[@L55]|tier_to_archive_after_days_since_modification_greater_than|57",
+        "azurerm_storage_management_policy.telemetry|resource/rule[telemetry-tiering]/actions[@L54]/base_blob[@L55]|tier_to_cool_after_days_since_modification_greater_than|56",
+        "azurerm_storage_management_policy.telemetry|resource/rule[telemetry-tiering]/filters[@L49]|blob_types|50",
+        "azurerm_storage_management_policy.telemetry|resource/rule[telemetry-tiering]/filters[@L49]|prefix_match|51",
+        "azurerm_storage_management_policy.telemetry|resource/rule[telemetry-tiering]|enabled|47",
+        "azurerm_storage_management_policy.telemetry|resource/rule[telemetry-tiering]|name|46",
+        "azurerm_storage_management_policy.telemetry|resource|storage_account_id|43"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.device_events",
+        "azurerm_cosmosdb_sql_container.device_state",
+        "azurerm_cosmosdb_sql_database.iot",
+        "azurerm_eventhub.alerts",
+        "azurerm_eventhub.telemetry",
+        "azurerm_eventhub_authorization_rule.iothub_send",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen",
+        "azurerm_eventhub_consumer_group.functions",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_iothub.main",
+        "azurerm_iothub_dps.main",
+        "azurerm_key_vault.main",
+        "azurerm_linux_function_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.cosmosdb",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.functions",
+        "azurerm_monitor_diagnostic_setting.iothub",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_monitor_metric_alert.asa_errors",
+        "azurerm_monitor_metric_alert.asa_input_events",
+        "azurerm_monitor_metric_alert.eventhub_throttled",
+        "azurerm_monitor_metric_alert.iothub_connection_failures",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.deployer_keyvault_admin",
+        "azurerm_role_assignment.functions_cosmosdb",
+        "azurerm_role_assignment.functions_eventhub_receiver",
+        "azurerm_role_assignment.functions_eventhub_sender",
+        "azurerm_role_assignment.functions_keyvault_secrets",
+        "azurerm_role_assignment.functions_storage_blob",
+        "azurerm_service_plan.functions",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.iothub_uploads",
+        "azurerm_storage_container.telemetry",
+        "azurerm_storage_management_policy.telemetry",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_cosmosdb.device_state",
+        "azurerm_stream_analytics_output_eventhub.alerts",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub",
+        "random_string.suffix"
+      ],
+      "page": "data-04",
+      "resources": [
+        "azurerm_stream_analytics_output_blob.cold_storage"
+      ],
+      "settings": [
+        "azurerm_stream_analytics_output_blob.cold_storage|resource/serialization[@L81]|encoding|83",
+        "azurerm_stream_analytics_output_blob.cold_storage|resource/serialization[@L81]|format|84",
+        "azurerm_stream_analytics_output_blob.cold_storage|resource/serialization[@L81]|type|82",
+        "azurerm_stream_analytics_output_blob.cold_storage|resource|date_format|78",
+        "azurerm_stream_analytics_output_blob.cold_storage|resource|name|71",
+        "azurerm_stream_analytics_output_blob.cold_storage|resource|path_pattern|77",
+        "azurerm_stream_analytics_output_blob.cold_storage|resource|resource_group_name|73",
+        "azurerm_stream_analytics_output_blob.cold_storage|resource|storage_account_name|74",
+        "azurerm_stream_analytics_output_blob.cold_storage|resource|storage_container_name|76",
+        "azurerm_stream_analytics_output_blob.cold_storage|resource|stream_analytics_job_name|72",
+        "azurerm_stream_analytics_output_blob.cold_storage|resource|time_format|79"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.device_events",
+        "azurerm_cosmosdb_sql_container.device_state",
+        "azurerm_cosmosdb_sql_database.iot",
+        "azurerm_eventhub_consumer_group.functions",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_iothub.main",
+        "azurerm_iothub_dps.main",
+        "azurerm_key_vault.main",
+        "azurerm_linux_function_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.cosmosdb",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.functions",
+        "azurerm_monitor_diagnostic_setting.iothub",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_monitor_metric_alert.asa_errors",
+        "azurerm_monitor_metric_alert.asa_input_events",
+        "azurerm_monitor_metric_alert.eventhub_throttled",
+        "azurerm_monitor_metric_alert.iothub_connection_failures",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.deployer_keyvault_admin",
+        "azurerm_role_assignment.functions_cosmosdb",
+        "azurerm_role_assignment.functions_eventhub_receiver",
+        "azurerm_role_assignment.functions_eventhub_sender",
+        "azurerm_role_assignment.functions_keyvault_secrets",
+        "azurerm_role_assignment.functions_storage_blob",
+        "azurerm_service_plan.functions",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.iothub_uploads",
+        "azurerm_storage_container.telemetry",
+        "azurerm_storage_management_policy.telemetry",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.cold_storage",
+        "azurerm_stream_analytics_output_cosmosdb.device_state",
+        "azurerm_stream_analytics_output_eventhub.alerts",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub",
+        "random_string.suffix"
+      ],
+      "page": "messaging-01",
+      "resources": [
+        "azurerm_eventhub.alerts",
+        "azurerm_eventhub.telemetry",
+        "azurerm_eventhub_authorization_rule.iothub_send",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen",
+        "azurerm_eventhub_namespace.main"
+      ],
+      "settings": [
+        "azurerm_eventhub.alerts|resource|message_retention|31",
+        "azurerm_eventhub.alerts|resource|namespace_name|28",
+        "azurerm_eventhub.alerts|resource|name|27",
+        "azurerm_eventhub.alerts|resource|partition_count|30",
+        "azurerm_eventhub.alerts|resource|resource_group_name|29",
+        "azurerm_eventhub.telemetry|resource|message_retention|22",
+        "azurerm_eventhub.telemetry|resource|namespace_name|19",
+        "azurerm_eventhub.telemetry|resource|name|18",
+        "azurerm_eventhub.telemetry|resource|partition_count|21",
+        "azurerm_eventhub.telemetry|resource|resource_group_name|20",
+        "azurerm_eventhub_authorization_rule.iothub_send|resource|eventhub_name|54",
+        "azurerm_eventhub_authorization_rule.iothub_send|resource|listen|56",
+        "azurerm_eventhub_authorization_rule.iothub_send|resource|manage|58",
+        "azurerm_eventhub_authorization_rule.iothub_send|resource|namespace_name|53",
+        "azurerm_eventhub_authorization_rule.iothub_send|resource|name|52",
+        "azurerm_eventhub_authorization_rule.iothub_send|resource|resource_group_name|55",
+        "azurerm_eventhub_authorization_rule.iothub_send|resource|send|57",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen|resource|eventhub_name|65",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen|resource|listen|67",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen|resource|manage|69",
+        "azurerm_eventhub_namespace.main|resource|auto_inflate_enabled|11",
+        "azurerm_eventhub_namespace.main|resource|capacity|10",
+        "azurerm_eventhub_namespace.main|resource|location|7",
+        "azurerm_eventhub_namespace.main|resource|maximum_throughput_units|12",
+        "azurerm_eventhub_namespace.main|resource|name|6",
+        "azurerm_eventhub_namespace.main|resource|resource_group_name|8",
+        "azurerm_eventhub_namespace.main|resource|sku|9"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.device_events",
+        "azurerm_cosmosdb_sql_container.device_state",
+        "azurerm_cosmosdb_sql_database.iot",
+        "azurerm_eventhub.alerts",
+        "azurerm_eventhub.telemetry",
+        "azurerm_eventhub_authorization_rule.iothub_send",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_iothub.main",
+        "azurerm_iothub_dps.main",
+        "azurerm_key_vault.main",
+        "azurerm_linux_function_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.cosmosdb",
+        "azurerm_monitor_diagnostic_setting.functions",
+        "azurerm_monitor_diagnostic_setting.iothub",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_monitor_metric_alert.asa_errors",
+        "azurerm_monitor_metric_alert.asa_input_events",
+        "azurerm_monitor_metric_alert.eventhub_throttled",
+        "azurerm_monitor_metric_alert.iothub_connection_failures",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.deployer_keyvault_admin",
+        "azurerm_role_assignment.functions_cosmosdb",
+        "azurerm_role_assignment.functions_keyvault_secrets",
+        "azurerm_role_assignment.functions_storage_blob",
+        "azurerm_service_plan.functions",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.iothub_uploads",
+        "azurerm_storage_container.telemetry",
+        "azurerm_storage_management_policy.telemetry",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.cold_storage",
+        "azurerm_stream_analytics_output_cosmosdb.device_state",
+        "azurerm_stream_analytics_output_eventhub.alerts",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub",
+        "random_string.suffix"
+      ],
+      "page": "messaging-02",
+      "resources": [
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen",
+        "azurerm_eventhub_consumer_group.functions",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_role_assignment.functions_eventhub_receiver",
+        "azurerm_role_assignment.functions_eventhub_sender"
+      ],
+      "settings": [
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen|resource|namespace_name|64",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen|resource|name|63",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen|resource|resource_group_name|66",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen|resource|send|68",
+        "azurerm_eventhub_consumer_group.functions|resource|eventhub_name|46",
+        "azurerm_eventhub_consumer_group.functions|resource|namespace_name|45",
+        "azurerm_eventhub_consumer_group.functions|resource|name|44",
+        "azurerm_eventhub_consumer_group.functions|resource|resource_group_name|47",
+        "azurerm_eventhub_consumer_group.stream_analytics|resource|eventhub_name|38",
+        "azurerm_eventhub_consumer_group.stream_analytics|resource|namespace_name|37",
+        "azurerm_eventhub_consumer_group.stream_analytics|resource|name|36",
+        "azurerm_eventhub_consumer_group.stream_analytics|resource|resource_group_name|39",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace|resource/enabled_log[@L78]|category|78",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace|resource/enabled_log[@L79]|category|79",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace|resource/enabled_log[@L80]|category|80",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace|resource/enabled_log[@L81]|category|81",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace|resource/metric[@L83]|category|84",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace|resource/metric[@L83]|enabled|85",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace|resource|log_analytics_workspace_id|76",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace|resource|name|74",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace|resource|target_resource_id|75",
+        "azurerm_role_assignment.functions_eventhub_receiver|resource|principal_id|16",
+        "azurerm_role_assignment.functions_eventhub_receiver|resource|role_definition_name|15",
+        "azurerm_role_assignment.functions_eventhub_receiver|resource|scope|14",
+        "azurerm_role_assignment.functions_eventhub_sender|resource|principal_id|23",
+        "azurerm_role_assignment.functions_eventhub_sender|resource|role_definition_name|22"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.device_events",
+        "azurerm_cosmosdb_sql_container.device_state",
+        "azurerm_cosmosdb_sql_database.iot",
+        "azurerm_eventhub.alerts",
+        "azurerm_eventhub.telemetry",
+        "azurerm_eventhub_authorization_rule.iothub_send",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen",
+        "azurerm_eventhub_consumer_group.functions",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_iothub_dps.main",
+        "azurerm_key_vault.main",
+        "azurerm_linux_function_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.cosmosdb",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.functions",
+        "azurerm_monitor_diagnostic_setting.iothub",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_monitor_metric_alert.asa_errors",
+        "azurerm_monitor_metric_alert.asa_input_events",
+        "azurerm_monitor_metric_alert.eventhub_throttled",
+        "azurerm_monitor_metric_alert.iothub_connection_failures",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.deployer_keyvault_admin",
+        "azurerm_role_assignment.functions_cosmosdb",
+        "azurerm_role_assignment.functions_eventhub_receiver",
+        "azurerm_role_assignment.functions_keyvault_secrets",
+        "azurerm_role_assignment.functions_storage_blob",
+        "azurerm_service_plan.functions",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.iothub_uploads",
+        "azurerm_storage_container.telemetry",
+        "azurerm_storage_management_policy.telemetry",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.cold_storage",
+        "azurerm_stream_analytics_output_cosmosdb.device_state",
+        "azurerm_stream_analytics_output_eventhub.alerts",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub",
+        "random_string.suffix"
+      ],
+      "page": "messaging-03",
+      "resources": [
+        "azurerm_iothub.main",
+        "azurerm_role_assignment.functions_eventhub_sender"
+      ],
+      "settings": [
+        "azurerm_iothub.main|resource/cloud_to_device[@L15]/feedback[@L18]|lock_duration|21",
+        "azurerm_iothub.main|resource/cloud_to_device[@L15]/feedback[@L18]|max_delivery_count|20",
+        "azurerm_iothub.main|resource/cloud_to_device[@L15]/feedback[@L18]|time_to_live|19",
+        "azurerm_iothub.main|resource/cloud_to_device[@L15]|default_ttl|17",
+        "azurerm_iothub.main|resource/cloud_to_device[@L15]|max_delivery_count|16",
+        "azurerm_iothub.main|resource/endpoint[events-telemetry]|batch_frequency_in_seconds|47",
+        "azurerm_iothub.main|resource/endpoint[events-telemetry]|encoding|49",
+        "azurerm_iothub.main|resource/endpoint[events-telemetry]|max_chunk_size_in_bytes|48",
+        "azurerm_iothub.main|resource/endpoint[events-telemetry]|name|46",
+        "azurerm_iothub.main|resource/endpoint[events-telemetry]|type|44",
+        "azurerm_iothub.main|resource/fallback_route[@L53]|condition|55",
+        "azurerm_iothub.main|resource/fallback_route[@L53]|enabled|57",
+        "azurerm_iothub.main|resource/fallback_route[@L53]|endpoint_names|56",
+        "azurerm_iothub.main|resource/fallback_route[@L53]|source|54",
+        "azurerm_iothub.main|resource/file_upload[@L60]|container_name|62",
+        "azurerm_iothub.main|resource/file_upload[@L60]|default_ttl|66",
+        "azurerm_iothub.main|resource/file_upload[@L60]|lock_duration|65",
+        "azurerm_iothub.main|resource/file_upload[@L60]|max_delivery_count|67",
+        "azurerm_iothub.main|resource/file_upload[@L60]|notifications|64",
+        "azurerm_iothub.main|resource/route[telemetry-to-eventhub]|condition|29",
+        "azurerm_iothub.main|resource/route[telemetry-to-eventhub]|enabled|31",
+        "azurerm_iothub.main|resource/route[telemetry-to-eventhub]|endpoint_names|30",
+        "azurerm_iothub.main|resource/route[telemetry-to-eventhub]|name|27",
+        "azurerm_iothub.main|resource/route[telemetry-to-eventhub]|source|28",
+        "azurerm_iothub.main|resource/route[twin-changes]|condition|38",
+        "azurerm_iothub.main|resource/route[twin-changes]|enabled|40",
+        "azurerm_iothub.main|resource/route[twin-changes]|endpoint_names|39",
+        "azurerm_iothub.main|resource/route[twin-changes]|name|36",
+        "azurerm_iothub.main|resource/route[twin-changes]|source|37",
+        "azurerm_iothub.main|resource/sku[@L10]|capacity|12",
+        "azurerm_iothub.main|resource/sku[@L10]|name|11",
+        "azurerm_iothub.main|resource|location|7",
+        "azurerm_iothub.main|resource|name|6",
+        "azurerm_iothub.main|resource|resource_group_name|8",
+        "azurerm_role_assignment.functions_eventhub_sender|resource|scope|21"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.device_events",
+        "azurerm_cosmosdb_sql_container.device_state",
+        "azurerm_cosmosdb_sql_database.iot",
+        "azurerm_eventhub.alerts",
+        "azurerm_eventhub.telemetry",
+        "azurerm_eventhub_authorization_rule.iothub_send",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen",
+        "azurerm_eventhub_consumer_group.functions",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_linux_function_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.cosmosdb",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.functions",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_monitor_metric_alert.asa_errors",
+        "azurerm_monitor_metric_alert.asa_input_events",
+        "azurerm_monitor_metric_alert.eventhub_throttled",
+        "azurerm_monitor_metric_alert.iothub_connection_failures",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.deployer_keyvault_admin",
+        "azurerm_role_assignment.functions_cosmosdb",
+        "azurerm_role_assignment.functions_eventhub_receiver",
+        "azurerm_role_assignment.functions_eventhub_sender",
+        "azurerm_role_assignment.functions_keyvault_secrets",
+        "azurerm_role_assignment.functions_storage_blob",
+        "azurerm_service_plan.functions",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.iothub_uploads",
+        "azurerm_storage_container.telemetry",
+        "azurerm_storage_management_policy.telemetry",
+        "azurerm_stream_analytics_output_blob.cold_storage",
+        "azurerm_stream_analytics_output_cosmosdb.device_state",
+        "azurerm_stream_analytics_output_eventhub.alerts",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub",
+        "random_string.suffix"
+      ],
+      "page": "messaging-04",
+      "resources": [
+        "azurerm_iothub.main",
+        "azurerm_iothub_dps.main",
+        "azurerm_monitor_diagnostic_setting.iothub",
+        "azurerm_stream_analytics_job.main"
+      ],
+      "settings": [
+        "azurerm_iothub.main|resource/file_upload[@L60]|sas_ttl|63",
+        "azurerm_iothub_dps.main|resource/linked_hub[@L113]|allocation_weight|116",
+        "azurerm_iothub_dps.main|resource/linked_hub[@L113]|apply_allocation_policy|117",
+        "azurerm_iothub_dps.main|resource/linked_hub[@L113]|location|115",
+        "azurerm_iothub_dps.main|resource/sku[S1]|capacity|109",
+        "azurerm_iothub_dps.main|resource/sku[S1]|name|108",
+        "azurerm_iothub_dps.main|resource|allocation_policy|105",
+        "azurerm_iothub_dps.main|resource|location|103",
+        "azurerm_iothub_dps.main|resource|name|102",
+        "azurerm_iothub_dps.main|resource|resource_group_name|104",
+        "azurerm_monitor_diagnostic_setting.iothub|resource/enabled_log[@L79]|category|79",
+        "azurerm_monitor_diagnostic_setting.iothub|resource/enabled_log[@L80]|category|80",
+        "azurerm_monitor_diagnostic_setting.iothub|resource/enabled_log[@L81]|category|81",
+        "azurerm_monitor_diagnostic_setting.iothub|resource/enabled_log[@L82]|category|82",
+        "azurerm_monitor_diagnostic_setting.iothub|resource/enabled_log[@L83]|category|83",
+        "azurerm_monitor_diagnostic_setting.iothub|resource/enabled_log[@L84]|category|84",
+        "azurerm_monitor_diagnostic_setting.iothub|resource/enabled_log[@L85]|category|85",
+        "azurerm_monitor_diagnostic_setting.iothub|resource/enabled_log[@L86]|category|86",
+        "azurerm_monitor_diagnostic_setting.iothub|resource/enabled_log[@L87]|category|87",
+        "azurerm_monitor_diagnostic_setting.iothub|resource/enabled_log[@L88]|category|88",
+        "azurerm_monitor_diagnostic_setting.iothub|resource/enabled_log[@L89]|category|89",
+        "azurerm_monitor_diagnostic_setting.iothub|resource/metric[@L91]|category|92",
+        "azurerm_monitor_diagnostic_setting.iothub|resource/metric[@L91]|enabled|93",
+        "azurerm_monitor_diagnostic_setting.iothub|resource|log_analytics_workspace_id|77",
+        "azurerm_monitor_diagnostic_setting.iothub|resource|name|75",
+        "azurerm_monitor_diagnostic_setting.iothub|resource|target_resource_id|76",
+        "azurerm_stream_analytics_job.main|resource|compatibility_level|9",
+        "azurerm_stream_analytics_job.main|resource|data_locale|10",
+        "azurerm_stream_analytics_job.main|resource|events_late_arrival_max_delay_in_seconds|11",
+        "azurerm_stream_analytics_job.main|resource|events_out_of_order_max_delay_in_seconds|12",
+        "azurerm_stream_analytics_job.main|resource|events_out_of_order_policy|13"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.device_events",
+        "azurerm_cosmosdb_sql_container.device_state",
+        "azurerm_cosmosdb_sql_database.iot",
+        "azurerm_eventhub.alerts",
+        "azurerm_eventhub.telemetry",
+        "azurerm_eventhub_authorization_rule.iothub_send",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen",
+        "azurerm_eventhub_consumer_group.functions",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_iothub.main",
+        "azurerm_iothub_dps.main",
+        "azurerm_key_vault.main",
+        "azurerm_linux_function_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.cosmosdb",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.functions",
+        "azurerm_monitor_diagnostic_setting.iothub",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_monitor_metric_alert.asa_errors",
+        "azurerm_monitor_metric_alert.asa_input_events",
+        "azurerm_monitor_metric_alert.eventhub_throttled",
+        "azurerm_monitor_metric_alert.iothub_connection_failures",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.deployer_keyvault_admin",
+        "azurerm_role_assignment.functions_cosmosdb",
+        "azurerm_role_assignment.functions_eventhub_receiver",
+        "azurerm_role_assignment.functions_eventhub_sender",
+        "azurerm_role_assignment.functions_keyvault_secrets",
+        "azurerm_role_assignment.functions_storage_blob",
+        "azurerm_service_plan.functions",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.iothub_uploads",
+        "azurerm_storage_container.telemetry",
+        "azurerm_storage_management_policy.telemetry",
+        "azurerm_stream_analytics_output_blob.cold_storage",
+        "random_string.suffix"
+      ],
+      "page": "messaging-05",
+      "resources": [
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_cosmosdb.device_state",
+        "azurerm_stream_analytics_output_eventhub.alerts",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub"
+      ],
+      "settings": [
+        "azurerm_monitor_diagnostic_setting.stream_analytics|resource/enabled_log[@L121]|category|121",
+        "azurerm_monitor_diagnostic_setting.stream_analytics|resource/enabled_log[@L122]|category|122",
+        "azurerm_monitor_diagnostic_setting.stream_analytics|resource/metric[@L124]|category|125",
+        "azurerm_monitor_diagnostic_setting.stream_analytics|resource/metric[@L124]|enabled|126",
+        "azurerm_monitor_diagnostic_setting.stream_analytics|resource|log_analytics_workspace_id|119",
+        "azurerm_monitor_diagnostic_setting.stream_analytics|resource|name|117",
+        "azurerm_monitor_diagnostic_setting.stream_analytics|resource|target_resource_id|118",
+        "azurerm_stream_analytics_job.main|resource|location|7",
+        "azurerm_stream_analytics_job.main|resource|name|6",
+        "azurerm_stream_analytics_job.main|resource|output_error_policy|14",
+        "azurerm_stream_analytics_job.main|resource|resource_group_name|8",
+        "azurerm_stream_analytics_job.main|resource|streaming_units|15",
+        "azurerm_stream_analytics_output_cosmosdb.device_state|resource|container_name|111",
+        "azurerm_stream_analytics_output_cosmosdb.device_state|resource|cosmosdb_sql_database_id|110",
+        "azurerm_stream_analytics_output_cosmosdb.device_state|resource|document_id|112",
+        "azurerm_stream_analytics_output_cosmosdb.device_state|resource|name|107",
+        "azurerm_stream_analytics_output_cosmosdb.device_state|resource|stream_analytics_job_id|108",
+        "azurerm_stream_analytics_output_eventhub.alerts|resource/serialization[@L98]|encoding|100",
+        "azurerm_stream_analytics_output_eventhub.alerts|resource/serialization[@L98]|format|101",
+        "azurerm_stream_analytics_output_eventhub.alerts|resource/serialization[@L98]|type|99",
+        "azurerm_stream_analytics_output_eventhub.alerts|resource|eventhub_name|93",
+        "azurerm_stream_analytics_output_eventhub.alerts|resource|name|90",
+        "azurerm_stream_analytics_output_eventhub.alerts|resource|resource_group_name|92",
+        "azurerm_stream_analytics_output_eventhub.alerts|resource|servicebus_namespace|94",
+        "azurerm_stream_analytics_output_eventhub.alerts|resource|stream_analytics_job_name|91"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.device_events",
+        "azurerm_cosmosdb_sql_container.device_state",
+        "azurerm_cosmosdb_sql_database.iot",
+        "azurerm_eventhub.alerts",
+        "azurerm_eventhub.telemetry",
+        "azurerm_eventhub_authorization_rule.iothub_send",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen",
+        "azurerm_eventhub_consumer_group.functions",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_iothub.main",
+        "azurerm_iothub_dps.main",
+        "azurerm_key_vault.main",
+        "azurerm_linux_function_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.cosmosdb",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.functions",
+        "azurerm_monitor_diagnostic_setting.iothub",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_monitor_metric_alert.asa_errors",
+        "azurerm_monitor_metric_alert.asa_input_events",
+        "azurerm_monitor_metric_alert.eventhub_throttled",
+        "azurerm_monitor_metric_alert.iothub_connection_failures",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.deployer_keyvault_admin",
+        "azurerm_role_assignment.functions_cosmosdb",
+        "azurerm_role_assignment.functions_eventhub_receiver",
+        "azurerm_role_assignment.functions_eventhub_sender",
+        "azurerm_role_assignment.functions_keyvault_secrets",
+        "azurerm_role_assignment.functions_storage_blob",
+        "azurerm_service_plan.functions",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.iothub_uploads",
+        "azurerm_storage_container.telemetry",
+        "azurerm_storage_management_policy.telemetry",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.cold_storage",
+        "azurerm_stream_analytics_output_cosmosdb.device_state",
+        "azurerm_stream_analytics_output_eventhub.alerts",
+        "random_string.suffix"
+      ],
+      "page": "messaging-06",
+      "resources": [
+        "azurerm_stream_analytics_stream_input_eventhub.iothub"
+      ],
+      "settings": [
+        "azurerm_stream_analytics_stream_input_eventhub.iothub|resource/serialization[@L63]|encoding|65",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub|resource/serialization[@L63]|type|64",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub|resource|eventhub_consumer_group_name|57",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub|resource|eventhub_name|58",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub|resource|name|54",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub|resource|resource_group_name|56",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub|resource|servicebus_namespace|59",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub|resource|stream_analytics_job_name|55"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.device_events",
+        "azurerm_cosmosdb_sql_container.device_state",
+        "azurerm_cosmosdb_sql_database.iot",
+        "azurerm_eventhub.alerts",
+        "azurerm_eventhub.telemetry",
+        "azurerm_eventhub_authorization_rule.iothub_send",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen",
+        "azurerm_eventhub_consumer_group.functions",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_iothub.main",
+        "azurerm_iothub_dps.main",
+        "azurerm_linux_function_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.cosmosdb",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.functions",
+        "azurerm_monitor_diagnostic_setting.iothub",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_monitor_metric_alert.asa_errors",
+        "azurerm_monitor_metric_alert.asa_input_events",
+        "azurerm_monitor_metric_alert.eventhub_throttled",
+        "azurerm_monitor_metric_alert.iothub_connection_failures",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.functions_cosmosdb",
+        "azurerm_role_assignment.functions_eventhub_receiver",
+        "azurerm_role_assignment.functions_eventhub_sender",
+        "azurerm_role_assignment.functions_storage_blob",
+        "azurerm_service_plan.functions",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.iothub_uploads",
+        "azurerm_storage_container.telemetry",
+        "azurerm_storage_management_policy.telemetry",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.cold_storage",
+        "azurerm_stream_analytics_output_cosmosdb.device_state",
+        "azurerm_stream_analytics_output_eventhub.alerts",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub",
+        "random_string.suffix"
+      ],
+      "page": "identity-01",
+      "resources": [
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_role_assignment.deployer_keyvault_admin",
+        "azurerm_role_assignment.functions_keyvault_secrets"
+      ],
+      "settings": [
+        "azurerm_key_vault.main|resource/network_acls[@L15]|bypass|16",
+        "azurerm_key_vault.main|resource/network_acls[@L15]|default_action|17",
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|13",
+        "azurerm_key_vault.main|resource|location|7",
+        "azurerm_key_vault.main|resource|name|6",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|12",
+        "azurerm_key_vault.main|resource|resource_group_name|8",
+        "azurerm_key_vault.main|resource|sku_name|10",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|11",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/enabled_log[@L29]|category|29",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/enabled_log[@L30]|category|30",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/metric[@L32]|category|33",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/metric[@L32]|enabled|34",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|log_analytics_workspace_id|27",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|name|25",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|target_resource_id|26",
+        "azurerm_role_assignment.deployer_keyvault_admin|resource|principal_id|44",
+        "azurerm_role_assignment.deployer_keyvault_admin|resource|role_definition_name|43",
+        "azurerm_role_assignment.deployer_keyvault_admin|resource|scope|42",
+        "azurerm_role_assignment.functions_keyvault_secrets|resource|principal_id|37",
+        "azurerm_role_assignment.functions_keyvault_secrets|resource|role_definition_name|36",
+        "azurerm_role_assignment.functions_keyvault_secrets|resource|scope|35"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.device_events",
+        "azurerm_cosmosdb_sql_container.device_state",
+        "azurerm_cosmosdb_sql_database.iot",
+        "azurerm_eventhub.alerts",
+        "azurerm_eventhub.telemetry",
+        "azurerm_eventhub_authorization_rule.iothub_send",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen",
+        "azurerm_eventhub_consumer_group.functions",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_iothub.main",
+        "azurerm_iothub_dps.main",
+        "azurerm_key_vault.main",
+        "azurerm_linux_function_app.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.cosmosdb",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.functions",
+        "azurerm_monitor_diagnostic_setting.iothub",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_monitor_metric_alert.asa_errors",
+        "azurerm_monitor_metric_alert.asa_input_events",
+        "azurerm_monitor_metric_alert.eventhub_throttled",
+        "azurerm_monitor_metric_alert.iothub_connection_failures",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.deployer_keyvault_admin",
+        "azurerm_role_assignment.functions_cosmosdb",
+        "azurerm_role_assignment.functions_eventhub_receiver",
+        "azurerm_role_assignment.functions_eventhub_sender",
+        "azurerm_role_assignment.functions_keyvault_secrets",
+        "azurerm_role_assignment.functions_storage_blob",
+        "azurerm_service_plan.functions",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.iothub_uploads",
+        "azurerm_storage_container.telemetry",
+        "azurerm_storage_management_policy.telemetry",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.cold_storage",
+        "azurerm_stream_analytics_output_cosmosdb.device_state",
+        "azurerm_stream_analytics_output_eventhub.alerts",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub",
+        "random_string.suffix"
+      ],
+      "page": "operations-01",
+      "resources": [
+        "azurerm_application_insights.main",
+        "azurerm_log_analytics_workspace.main"
+      ],
+      "settings": [
+        "azurerm_application_insights.main|resource|application_type|22",
+        "azurerm_application_insights.main|resource|count|17",
+        "azurerm_application_insights.main|resource|location|19",
+        "azurerm_application_insights.main|resource|name|18",
+        "azurerm_application_insights.main|resource|resource_group_name|20",
+        "azurerm_application_insights.main|resource|workspace_id|21",
+        "azurerm_log_analytics_workspace.main|resource|count|6",
+        "azurerm_log_analytics_workspace.main|resource|location|8",
+        "azurerm_log_analytics_workspace.main|resource|name|7",
+        "azurerm_log_analytics_workspace.main|resource|resource_group_name|9",
+        "azurerm_log_analytics_workspace.main|resource|retention_in_days|11",
+        "azurerm_log_analytics_workspace.main|resource|sku|10"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.device_events",
+        "azurerm_cosmosdb_sql_container.device_state",
+        "azurerm_cosmosdb_sql_database.iot",
+        "azurerm_eventhub.alerts",
+        "azurerm_eventhub.telemetry",
+        "azurerm_eventhub_authorization_rule.iothub_send",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen",
+        "azurerm_eventhub_consumer_group.functions",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_iothub.main",
+        "azurerm_iothub_dps.main",
+        "azurerm_key_vault.main",
+        "azurerm_linux_function_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.cosmosdb",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.functions",
+        "azurerm_monitor_diagnostic_setting.iothub",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_monitor_metric_alert.iothub_connection_failures",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.deployer_keyvault_admin",
+        "azurerm_role_assignment.functions_cosmosdb",
+        "azurerm_role_assignment.functions_eventhub_receiver",
+        "azurerm_role_assignment.functions_eventhub_sender",
+        "azurerm_role_assignment.functions_keyvault_secrets",
+        "azurerm_role_assignment.functions_storage_blob",
+        "azurerm_service_plan.functions",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.iothub_uploads",
+        "azurerm_storage_container.telemetry",
+        "azurerm_storage_management_policy.telemetry",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.cold_storage",
+        "azurerm_stream_analytics_output_cosmosdb.device_state",
+        "azurerm_stream_analytics_output_eventhub.alerts",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub",
+        "random_string.suffix"
+      ],
+      "page": "supporting-01",
+      "resources": [
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_metric_alert.asa_errors",
+        "azurerm_monitor_metric_alert.asa_input_events",
+        "azurerm_monitor_metric_alert.eventhub_throttled"
+      ],
+      "settings": [
+        "azurerm_monitor_action_group.main|resource|count|32",
+        "azurerm_monitor_action_group.main|resource|name|33",
+        "azurerm_monitor_action_group.main|resource|resource_group_name|34",
+        "azurerm_monitor_action_group.main|resource|short_name|35",
+        "azurerm_monitor_metric_alert.asa_errors|resource/action[@L111]|action_group_id|112",
+        "azurerm_monitor_metric_alert.asa_errors|resource/criteria[@L103]|aggregation|106",
+        "azurerm_monitor_metric_alert.asa_errors|resource/criteria[@L103]|metric_namespace|104",
+        "azurerm_monitor_metric_alert.asa_errors|resource/criteria[@L103]|metric_name|105",
+        "azurerm_monitor_metric_alert.asa_errors|resource/criteria[@L103]|operator|107",
+        "azurerm_monitor_metric_alert.asa_errors|resource/criteria[@L103]|threshold|108",
+        "azurerm_monitor_metric_alert.asa_errors|resource|count|94",
+        "azurerm_monitor_metric_alert.asa_errors|resource|frequency|100",
+        "azurerm_monitor_metric_alert.asa_errors|resource|name|95",
+        "azurerm_monitor_metric_alert.asa_errors|resource|resource_group_name|96",
+        "azurerm_monitor_metric_alert.asa_errors|resource|scopes|97",
+        "azurerm_monitor_metric_alert.asa_errors|resource|severity|99",
+        "azurerm_monitor_metric_alert.asa_errors|resource|window_size|101",
+        "azurerm_monitor_metric_alert.asa_input_events|resource/action[@L85]|action_group_id|86",
+        "azurerm_monitor_metric_alert.asa_input_events|resource/criteria[@L77]|aggregation|80",
+        "azurerm_monitor_metric_alert.asa_input_events|resource/criteria[@L77]|metric_namespace|78",
+        "azurerm_monitor_metric_alert.asa_input_events|resource/criteria[@L77]|metric_name|79",
+        "azurerm_monitor_metric_alert.asa_input_events|resource/criteria[@L77]|operator|81",
+        "azurerm_monitor_metric_alert.asa_input_events|resource/criteria[@L77]|threshold|82",
+        "azurerm_monitor_metric_alert.asa_input_events|resource|count|68",
+        "azurerm_monitor_metric_alert.asa_input_events|resource|frequency|74",
+        "azurerm_monitor_metric_alert.asa_input_events|resource|name|69",
+        "azurerm_monitor_metric_alert.asa_input_events|resource|resource_group_name|70",
+        "azurerm_monitor_metric_alert.asa_input_events|resource|scopes|71",
+        "azurerm_monitor_metric_alert.asa_input_events|resource|severity|73",
+        "azurerm_monitor_metric_alert.asa_input_events|resource|window_size|75"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.device_events",
+        "azurerm_cosmosdb_sql_container.device_state",
+        "azurerm_cosmosdb_sql_database.iot",
+        "azurerm_eventhub.alerts",
+        "azurerm_eventhub.telemetry",
+        "azurerm_eventhub_authorization_rule.iothub_send",
+        "azurerm_eventhub_authorization_rule.streamanalytics_listen",
+        "azurerm_eventhub_consumer_group.functions",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_iothub.main",
+        "azurerm_iothub_dps.main",
+        "azurerm_key_vault.main",
+        "azurerm_linux_function_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.cosmosdb",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.functions",
+        "azurerm_monitor_diagnostic_setting.iothub",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_monitor_metric_alert.asa_errors",
+        "azurerm_monitor_metric_alert.asa_input_events",
+        "azurerm_role_assignment.deployer_keyvault_admin",
+        "azurerm_role_assignment.functions_cosmosdb",
+        "azurerm_role_assignment.functions_eventhub_receiver",
+        "azurerm_role_assignment.functions_eventhub_sender",
+        "azurerm_role_assignment.functions_keyvault_secrets",
+        "azurerm_role_assignment.functions_storage_blob",
+        "azurerm_service_plan.functions",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.iothub_uploads",
+        "azurerm_storage_container.telemetry",
+        "azurerm_storage_management_policy.telemetry",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.cold_storage",
+        "azurerm_stream_analytics_output_cosmosdb.device_state",
+        "azurerm_stream_analytics_output_eventhub.alerts",
+        "azurerm_stream_analytics_stream_input_eventhub.iothub"
+      ],
+      "page": "supporting-02",
+      "resources": [
+        "azurerm_monitor_metric_alert.eventhub_throttled",
+        "azurerm_monitor_metric_alert.iothub_connection_failures",
+        "azurerm_resource_group.main",
+        "random_string.suffix"
+      ],
+      "settings": [
+        "azurerm_monitor_metric_alert.eventhub_throttled|resource/action[@L137]|action_group_id|138",
+        "azurerm_monitor_metric_alert.eventhub_throttled|resource/criteria[@L129]|aggregation|132",
+        "azurerm_monitor_metric_alert.eventhub_throttled|resource/criteria[@L129]|metric_namespace|130",
+        "azurerm_monitor_metric_alert.eventhub_throttled|resource/criteria[@L129]|metric_name|131",
+        "azurerm_monitor_metric_alert.eventhub_throttled|resource/criteria[@L129]|operator|133",
+        "azurerm_monitor_metric_alert.eventhub_throttled|resource/criteria[@L129]|threshold|134",
+        "azurerm_monitor_metric_alert.eventhub_throttled|resource|count|120",
+        "azurerm_monitor_metric_alert.eventhub_throttled|resource|frequency|126",
+        "azurerm_monitor_metric_alert.eventhub_throttled|resource|name|121",
+        "azurerm_monitor_metric_alert.eventhub_throttled|resource|resource_group_name|122",
+        "azurerm_monitor_metric_alert.eventhub_throttled|resource|scopes|123",
+        "azurerm_monitor_metric_alert.eventhub_throttled|resource|severity|125",
+        "azurerm_monitor_metric_alert.eventhub_throttled|resource|window_size|127",
+        "azurerm_monitor_metric_alert.iothub_connection_failures|resource/action[@L59]|action_group_id|60",
+        "azurerm_monitor_metric_alert.iothub_connection_failures|resource/criteria[@L51]|aggregation|54",
+        "azurerm_monitor_metric_alert.iothub_connection_failures|resource/criteria[@L51]|metric_namespace|52",
+        "azurerm_monitor_metric_alert.iothub_connection_failures|resource/criteria[@L51]|metric_name|53",
+        "azurerm_monitor_metric_alert.iothub_connection_failures|resource/criteria[@L51]|operator|55",
+        "azurerm_monitor_metric_alert.iothub_connection_failures|resource/criteria[@L51]|threshold|56",
+        "azurerm_monitor_metric_alert.iothub_connection_failures|resource|count|42",
+        "azurerm_monitor_metric_alert.iothub_connection_failures|resource|frequency|48",
+        "azurerm_monitor_metric_alert.iothub_connection_failures|resource|name|43",
+        "azurerm_monitor_metric_alert.iothub_connection_failures|resource|resource_group_name|44",
+        "azurerm_monitor_metric_alert.iothub_connection_failures|resource|scopes|45",
+        "azurerm_monitor_metric_alert.iothub_connection_failures|resource|severity|47",
+        "azurerm_monitor_metric_alert.iothub_connection_failures|resource|window_size|49",
+        "azurerm_resource_group.main|resource|location|3",
+        "azurerm_resource_group.main|resource|name|2",
+        "random_string.suffix|resource|length|4",
+        "random_string.suffix|resource|upper|6"
+      ]
+    }
+  ],
+  "settingsProjected": 358
+}

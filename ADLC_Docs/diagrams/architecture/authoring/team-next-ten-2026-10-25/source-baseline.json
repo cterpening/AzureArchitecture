@@ -1,0 +1,123 @@
+{
+  "devops-delivery-platform": {
+    "devops/cicd-pipeline-azure-devops/app-service.tf": "565bdca20d0fb43de5aadbd229d03eaddd9ac1a603362c90efb7eb9781c1b14c",
+    "devops/cicd-pipeline-azure-devops/key-vault.tf": "a1983ba9590311f14456ab8948954285732d7d2522644027bbb15ed7341d2c5c",
+    "devops/cicd-pipeline-azure-devops/locals.tf": "b4bf8e5f9b579b015945b4ce96ecc3dc70776d8363a00640b2f3792984892dd8",
+    "devops/cicd-pipeline-azure-devops/main.tf": "a280d26c1cb2f501c84c5033feaa7999bbefea1b10d82fc258e5d4be358106f1",
+    "devops/cicd-pipeline-azure-devops/monitoring.tf": "e0ab34dc3330a3edeafefe2c9d1e0cd573f5856f4ec78fa4e6a315e61a40eeee",
+    "devops/cicd-pipeline-azure-devops/outputs.tf": "8de6ef7ddd0042e3f07dd30da8db19c7c0772b79f1d296ab51503a7035eda168",
+    "devops/cicd-pipeline-azure-devops/rbac.tf": "86fa954492d040accf6f61fec974ef0b50ec270f88568e4348ff33823fcca32b",
+    "devops/cicd-pipeline-azure-devops/resource-group.tf": "2ce407f56a579a7b06c8f71bce215f5223454c4946b1e3bcf0acdfb02bab83a0",
+    "devops/cicd-pipeline-azure-devops/sql-database.tf": "eebe4dd74771c745cd88d4c2741cc4d32cb722096455245ff3a948cc65da9056",
+    "devops/cicd-pipeline-azure-devops/storage.tf": "3ade04cf45ddfa76ec07c29e6ef6ca278644146edcb89292400e148a8647ad18",
+    "devops/cicd-pipeline-azure-devops/variables.tf": "15db9bf49ebdf731b50ae590a72a23de8ef36fa7ccd156ff0fed0dbdb98ac848"
+  },
+  "batch-compute-platform": {
+    "compute/batch-processing-azure-batch/batch-account.tf": "e895fba6564ba54b8f7e47f06f3ce1ec5c5b6264a5bff1ae85a40d3b7d172c11",
+    "compute/batch-processing-azure-batch/batch-pools.tf": "154fc66af59a9bc8a39adf54a4c03330c67f6d404f59c242c37c1eaf321773f8",
+    "compute/batch-processing-azure-batch/container-registry.tf": "8a9a6bdd590a321ae736fb59e66b0707ed5394d2882bb3df6c25c6d34f57a3eb",
+    "compute/batch-processing-azure-batch/key-vault.tf": "a5fe3c70f1a36ec363201ffca078954a57b24fc013a08a497abad7826b615a4b",
+    "compute/batch-processing-azure-batch/locals.tf": "87bcc569c820f943f41f9e407a7917d0134a693e1e21c47fff58fb76b90b644e",
+    "compute/batch-processing-azure-batch/main.tf": "48c380f9289796423b74f13d414963bbaefc1f5330aff77bfddb4e6e34a2e62c",
+    "compute/batch-processing-azure-batch/monitoring.tf": "8c6b257d53557b343ba5d7a58cc0a9945e147e362ef468abb00b10e3eccdb7c4",
+    "compute/batch-processing-azure-batch/networking.tf": "88bb165ab6fbe728c2b4dfeadd69de7fcfac565781a605087d7be7d5eb58b4f1",
+    "compute/batch-processing-azure-batch/outputs.tf": "d17b41cf9c8b401d001c7de1fed0ef5c1e4e409a11c6a919e34ee16d4b8c7612",
+    "compute/batch-processing-azure-batch/rbac.tf": "de345ce591a6608dbeefe12673d664144f68a138d6db4fdd05188af83e979bd8",
+    "compute/batch-processing-azure-batch/resource-group.tf": "0fcbc4cca98c9c8f825c11ebeea7c6eab38d5ff64e2c7fb64416b22fd30c3564",
+    "compute/batch-processing-azure-batch/storage.tf": "486bac4c231e9cd11e8de76b902f29321da8a9a91249bc5df64d238932a62d5b",
+    "compute/batch-processing-azure-batch/variables.tf": "37f605abe7de108756b95025a81961816730684dd70bc5643e28ebb7d28337a8"
+  },
+  "private-endpoint-hub": {
+    "networking/private-endpoint-hub/dns-resolver.tf": "3dba424bfcf4688b03432bafaa49829d2d35492b5b782cb6f0664160bb41988e",
+    "networking/private-endpoint-hub/dns-zones.tf": "c148b7abcaaf225b22569af03af888dd338d09a68733b8f37e920c7b90f249a5",
+    "networking/private-endpoint-hub/identity.tf": "5acf571c0d4b798216e9099edb626416456f06b7870f28699bbe52cb19a883f8",
+    "networking/private-endpoint-hub/locals.tf": "11739746aec07fb4bc13fb3e98867ad03c9333354c82d825dd32625445459b18",
+    "networking/private-endpoint-hub/main.tf": "6136d364021c45574b74bae85fd5325d4699ad42b10d58e0ce7bdb0d2078a508",
+    "networking/private-endpoint-hub/monitoring.tf": "17554210f6f4d966a4e74a6507c032801fa5c4977fc11f9a63a2c3a0271f62d5",
+    "networking/private-endpoint-hub/network.tf": "ab78a8ad5f34b433a1d6050a1faab4ef229308578d59c9168068020895b1cfd1",
+    "networking/private-endpoint-hub/outputs.tf": "532f4844d17b0b90b291e2d45908b890cfc1224dfa5a7f96f5f212649a16e3cd",
+    "networking/private-endpoint-hub/resource-group.tf": "1fd1934524b937385ebf98475738cede946b15e46bc2d3d1fe4aff3f3e4f22e8",
+    "networking/private-endpoint-hub/services.tf": "97b9a94f28bb7522d92b475c9b4dc220fc7b710d364441689e993d2a2ba21d47",
+    "networking/private-endpoint-hub/variables.tf": "6a7af7f7432c271194bd04aa9467628c6a8705dd4b94fd2aecbb99ceb16d6318"
+  },
+  "virtual-desktop-platform": {
+    "compute/azure-virtual-desktop/avd.tf": "b923b902f795bea9ce24b38fa6a8ef8ddf0cd3035b08a0d5c494210633da7224",
+    "compute/azure-virtual-desktop/infrastructure.tf": "10415b1883701fba74d5dcd056a46dd9698f84eaccae2c31d9357f1072620c4c",
+    "compute/azure-virtual-desktop/locals.tf": "6809c81b8be3dd525746b80d20f8867c1bcef1ab833f93b1fe9fb13ebdcf43c7",
+    "compute/azure-virtual-desktop/main.tf": "1b4338b1208f514562cb1a10d97533c23a750aba16f8fa40cea6456ad01f7d02",
+    "compute/azure-virtual-desktop/monitoring.tf": "13daa7ec56befd0d54f11d4c2e821e8e01192caee3a69166b438ceafa6a91f06",
+    "compute/azure-virtual-desktop/outputs.tf": "09c0aefe3b84e6f477a93547000200582456c05a939fbf2702543fa5aa3f3d9e",
+    "compute/azure-virtual-desktop/variables.tf": "92bd883388fc45a58d92e12accec89af30b732af60e2146d497eb202e7d73f12"
+  },
+  "arc-hybrid-platform": {
+    "industry/azure-arc/arc-kubernetes.tf": "c70b9a3d40912a17bc1cbb9b7ea82b01bde34826dc73abda05be9d2edaedfdca",
+    "industry/azure-arc/arc-servers.tf": "32129892cd670d855e92b10a329842c31b568c47820c2cee2e07f5e8b876fe8e",
+    "industry/azure-arc/automation.tf": "46de84765fc794b6b7a9beec17ba37a3c354b13f2052ea99c74615ddf14d93e0",
+    "industry/azure-arc/key-vault.tf": "72c9232a2fa02f616552c3a793f8ca735db58ba18bf6fa2aa28e25919e26f12a",
+    "industry/azure-arc/locals.tf": "1b926e16522813e8fd155c412471207faebdc93bd0aa4511cd91ece75a9af8c5",
+    "industry/azure-arc/main.tf": "b0cb5f2166c58c81df26477dec48a986bea65186d1d2736257a264d7a5353636",
+    "industry/azure-arc/monitoring.tf": "d0be8984389393f9796785f59c1fc5a181fd867b018e46b4ed9349ce1d5d6d83",
+    "industry/azure-arc/outputs.tf": "fac0542b3bdf1cf2d8aa79f8ccf36a05afb4c08a4c8c2a7ed6c316d426c2003a",
+    "industry/azure-arc/policy.tf": "3813b766588cccbd48237d104650d832e87aca7571ca368a9b77d5bee5fc9fb2",
+    "industry/azure-arc/resource-group.tf": "fe09981a8685771cf84cc58d5e249d6435f5b49fca812763f6adf2381da4fc69",
+    "industry/azure-arc/variables.tf": "3ab6ec42710fd407c11412cf5726b6b1a9cd5d69a956f30fae561fe73f65de4a"
+  },
+  "foundry-rag-platform": {
+    "ai-ml/azure-ai-foundry-rag/ai-services.tf": "735e0b210b872d190a8e22a833fc75da71779dfc1f49498e9d81f3695e1d7122",
+    "ai-ml/azure-ai-foundry-rag/function-app.tf": "9ac06727953aaeb587124393930ccc031a5cafc1ad0d111befa2746c17127ed3",
+    "ai-ml/azure-ai-foundry-rag/identity.tf": "0034547e1fc3df2d2c1b725c84ad791e7c832ef37ac6f323ff2ac77d0c29467b",
+    "ai-ml/azure-ai-foundry-rag/key-vault.tf": "4b068ba1ebeefd702e8c1162574c081ea790afbe3d6ba695a2cfd693ec0016eb",
+    "ai-ml/azure-ai-foundry-rag/locals.tf": "3f08f3dbe8b6abdf911e7fe8c882d31559291be4477e199b5619f23830cf5a6c",
+    "ai-ml/azure-ai-foundry-rag/main.tf": "9b6e5d1971d764a51b8032725fd6175fd3815d67625cece2bd1101d556f0cc1c",
+    "ai-ml/azure-ai-foundry-rag/monitoring.tf": "01f692599da31337a274521ad47b5837392264adf4281bfcea22fe5b7049ee57",
+    "ai-ml/azure-ai-foundry-rag/outputs.tf": "13c629e62f794f6fd47f76431312a0e5d6f1d670fd82b06a1d6ef1613cbdfc73",
+    "ai-ml/azure-ai-foundry-rag/resource-group.tf": "1fd1934524b937385ebf98475738cede946b15e46bc2d3d1fe4aff3f3e4f22e8",
+    "ai-ml/azure-ai-foundry-rag/storage.tf": "392a7a9009e6c0c0f917d42b8761c8bed2055c81581b9963843274c104bfa522",
+    "ai-ml/azure-ai-foundry-rag/variables.tf": "9ad3cfd422ef7bd153270de0804d062246050439145313c3a02f1f39c375e2ab"
+  },
+  "container-apps-platform": {
+    "compute/container-apps-microservices/container-apps.tf": "2938d3bd68ba3409c6c4ed505fb2778739f550804ad438b352cf20e451d989e3",
+    "compute/container-apps-microservices/identity.tf": "bc4662ebd882bbf701466c71a033c98275787f7bcc875e59be224f0661c55110",
+    "compute/container-apps-microservices/locals.tf": "607b6a0086e471df4ac1ebe78436b62cfd7c6d55a8fd3b65ec7cc8e9fc446591",
+    "compute/container-apps-microservices/main.tf": "1b4338b1208f514562cb1a10d97533c23a750aba16f8fa40cea6456ad01f7d02",
+    "compute/container-apps-microservices/monitoring.tf": "cfa40d38924cc2990316763cc7c42cc7c7baa586a861c64f1997edcc183e27be",
+    "compute/container-apps-microservices/outputs.tf": "a2318b3362661f0e36899ba61240dc15de6490a589be20a71f02d47129c34ef5",
+    "compute/container-apps-microservices/resource-group.tf": "1fd1934524b937385ebf98475738cede946b15e46bc2d3d1fe4aff3f3e4f22e8",
+    "compute/container-apps-microservices/supporting-services.tf": "5ca7332cf3af7aaf3e945dba01b4206cc12bbe1ae6ca8ec051b4eb6bdc0dca9a",
+    "compute/container-apps-microservices/variables.tf": "111cc565e85499b8e906897eab931977a2f64d08e7f5a64ff468b7d4f99fc59c"
+  },
+  "nat-egress-platform": {
+    "networking/nat-gateway-secure-egress/locals.tf": "62863859b2d216cfb13967364cffee9b44a79748f2644ab5e0d7536d5690cdc7",
+    "networking/nat-gateway-secure-egress/main.tf": "d291e2089808ba2fc65b7be919cfe27dff035786a20ed65fe7ad8203930457cf",
+    "networking/nat-gateway-secure-egress/monitoring.tf": "cf9782da8fc778e777ab525f201e873fd9dd87df062db27e77e8721441f79886",
+    "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf": "f1088ac9533e53ca8404cfa2ac7f0c3b7600d38ae5d35582827b0bfed5528157",
+    "networking/nat-gateway-secure-egress/outputs.tf": "66d70ed80d26750c72a87d3ec4fcb21ca67c4f871b9b33e78976c8e8d6807d0e",
+    "networking/nat-gateway-secure-egress/variables.tf": "fd56e4e723d415ac243740bfb98976091e7a438e35b53cf34b2b90e9e482c0c9"
+  },
+  "foundry-agent-platform": {
+    "ai-ml/azure-ai-foundry-agent-baseline/ai-hub.tf": "7ff406504e86eb76cc632c00508eaaed6707abd8071c7f3f80851099d141d096",
+    "ai-ml/azure-ai-foundry-agent-baseline/ai-services.tf": "fafb84e1d14ede1b76996783e8578683f0e9cb00a79a8112d097c2f66bde5d2d",
+    "ai-ml/azure-ai-foundry-agent-baseline/identity.tf": "fda79573b6afb4834361255bdda1cb8febab8c746aa02131f723927e3c06cffa",
+    "ai-ml/azure-ai-foundry-agent-baseline/key-vault.tf": "a9585ad07b387f2d727b51b0900f867112c5a4428fb1606370ea5f141f690425",
+    "ai-ml/azure-ai-foundry-agent-baseline/locals.tf": "9b38471fd43780337c4751f1c00c839643ca3ef9449db13281a93722a0d86918",
+    "ai-ml/azure-ai-foundry-agent-baseline/main.tf": "9b6e5d1971d764a51b8032725fd6175fd3815d67625cece2bd1101d556f0cc1c",
+    "ai-ml/azure-ai-foundry-agent-baseline/monitoring.tf": "71698d088e97e00577d3bdcd22b5b56c3959057ef2814629fef1f2f14e8a32d3",
+    "ai-ml/azure-ai-foundry-agent-baseline/outputs.tf": "ce39a19ce09b13bcd7ba444febd44253dc1095e0de53d1a7385e2976e1fc16a7",
+    "ai-ml/azure-ai-foundry-agent-baseline/resource-group.tf": "1fd1934524b937385ebf98475738cede946b15e46bc2d3d1fe4aff3f3e4f22e8",
+    "ai-ml/azure-ai-foundry-agent-baseline/storage.tf": "838182323e136f4eb410dd1904073d6a2a73d6633480f935ce58cab5349731a0",
+    "ai-ml/azure-ai-foundry-agent-baseline/variables.tf": "26ff0e4e74e2ed01f84835539f1a3c404f065eb1d94f53532617291335e73c3f"
+  },
+  "serverless-api-platform": {
+    "integration/serverless-api/api-management.tf": "97463de86fe1b1d309a657787db0c98d7ed30746328b5ec708fb7a6334f8c1f7",
+    "integration/serverless-api/cosmos-db.tf": "1383cbcbae094d13386aff4a17a8419c57634c74b10d42227752ceaa95cc9196",
+    "integration/serverless-api/function-app.tf": "821ac1c81e6ac78578713cf527f1d29d3d4deb0b825b5e8212aad7e25d8f8d65",
+    "integration/serverless-api/key-vault.tf": "ad7493054563a5e18a7a596a0c785b7086e430355ebf99dc374d7cfbe1e5e626",
+    "integration/serverless-api/locals.tf": "507c594a29e58f28df0faabf054d0e2d9b8b323a553c94e7dfd5d738d8f14608",
+    "integration/serverless-api/main.tf": "a49d7eb91b9ef719b78a8dc35a391664040b2710e737f8f9baac89d3f4236798",
+    "integration/serverless-api/monitoring.tf": "7ce7c9a5875c85f3a01c5d20c481a8b270555094a14d65fbbf180830bb88185e",
+    "integration/serverless-api/outputs.tf": "1db07cf61dea4e2f60895e7348b0bd9552577adccc4891de026dd71cf8d15009",
+    "integration/serverless-api/resource-group.tf": "52cb5e885c096203098229b871d6cb7887d36c8c4677e72317c4a6094410a205",
+    "integration/serverless-api/storage.tf": "dfe65d2b5cc640a10777389ae0a732b25e70bd096ccb825cd9ee504f932937a8",
+    "integration/serverless-api/variables.tf": "0e01cd2837330074679b0268fa97f18bb22f87fc3973539b97f3bc7c3808a4e0"
+  }
+}

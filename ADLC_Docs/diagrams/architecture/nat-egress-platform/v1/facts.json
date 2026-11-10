@@ -1,0 +1,6298 @@
+{
+  "basis": "declared-source",
+  "coverage": [
+    {
+      "address": "azurerm_bastion_host.main",
+      "resourceType": "azurerm_bastion_host",
+      "source": {
+        "endLine": 141,
+        "line": 130,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.main",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 37,
+        "line": 23,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_nat_gateway.main",
+      "resourceType": "azurerm_nat_gateway",
+      "source": {
+        "endLine": 45,
+        "line": 37,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_nat_gateway_public_ip_association.main",
+      "resourceType": "azurerm_nat_gateway_public_ip_association",
+      "source": {
+        "endLine": 50,
+        "line": 47,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_nat_gateway_public_ip_prefix_association.main",
+      "resourceType": "azurerm_nat_gateway_public_ip_prefix_association",
+      "source": {
+        "endLine": 55,
+        "line": 52,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.workload",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 113,
+        "line": 84,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_watcher.main",
+      "resourceType": "azurerm_network_watcher",
+      "source": {
+        "endLine": 148,
+        "line": 143,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_watcher_flow_log.workload",
+      "resourceType": "azurerm_network_watcher_flow_log",
+      "source": {
+        "endLine": 182,
+        "line": 160,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_public_ip.bastion",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 128,
+        "line": 120,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_public_ip.nat",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 35,
+        "line": 27,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_public_ip_prefix.nat",
+      "resourceType": "azurerm_public_ip_prefix",
+      "source": {
+        "endLine": 25,
+        "line": 17,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 15,
+        "line": 11,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_account.flow_logs",
+      "resourceType": "azurerm_storage_account",
+      "source": {
+        "endLine": 158,
+        "line": 150,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.bastion",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 82,
+        "line": 77,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.workload",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 70,
+        "line": 65,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_nat_gateway_association.workload",
+      "resourceType": "azurerm_subnet_nat_gateway_association",
+      "source": {
+        "endLine": 75,
+        "line": 72,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.workload",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 118,
+        "line": 115,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 21,
+        "line": 15,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network.main",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 63,
+        "line": 57,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 9,
+        "line": 5,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "defaults": [
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 62,
+          "line": 62,
+          "path": "networking/nat-gateway-secure-egress/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.0.255.0/27"
+      },
+      "name": "bastion_subnet_prefix",
+      "required": false,
+      "source": {
+        "endLine": 63,
+        "line": 60,
+        "path": "networking/nat-gateway-secure-egress/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 22,
+          "line": 22,
+          "path": "networking/nat-gateway-secure-egress/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "CC-000"
+      },
+      "name": "cost_center",
+      "required": false,
+      "source": {
+        "endLine": 23,
+        "line": 19,
+        "path": "networking/nat-gateway-secure-egress/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 28,
+          "line": 28,
+          "path": "networking/nat-gateway-secure-egress/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      },
+      "name": "enable_monitoring",
+      "required": false,
+      "source": {
+        "endLine": 29,
+        "line": 25,
+        "path": "networking/nat-gateway-secure-egress/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 10,
+          "line": 10,
+          "path": "networking/nat-gateway-secure-egress/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "dev"
+      },
+      "name": "environment",
+      "required": false,
+      "source": {
+        "endLine": 11,
+        "line": 7,
+        "path": "networking/nat-gateway-secure-egress/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 79,
+          "line": 79,
+          "path": "networking/nat-gateway-secure-egress/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 7
+      },
+      "name": "flow_log_retention_days",
+      "required": false,
+      "source": {
+        "endLine": 80,
+        "line": 77,
+        "path": "networking/nat-gateway-secure-egress/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 74,
+          "line": 74,
+          "path": "networking/nat-gateway-secure-egress/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 10
+      },
+      "name": "idle_timeout_minutes",
+      "required": false,
+      "source": {
+        "endLine": 75,
+        "line": 71,
+        "path": "networking/nat-gateway-secure-egress/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 4,
+          "line": 4,
+          "path": "networking/nat-gateway-secure-egress/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "eastus2"
+      },
+      "name": "location",
+      "required": false,
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "networking/nat-gateway-secure-egress/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 34,
+          "line": 34,
+          "path": "networking/nat-gateway-secure-egress/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 30
+      },
+      "name": "log_retention_days",
+      "required": false,
+      "source": {
+        "endLine": 35,
+        "line": 31,
+        "path": "networking/nat-gateway-secure-egress/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 16,
+          "line": 16,
+          "path": "networking/nat-gateway-secure-egress/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "platform-team@example.com"
+      },
+      "name": "owner",
+      "required": false,
+      "source": {
+        "endLine": 17,
+        "line": 13,
+        "path": "networking/nat-gateway-secure-egress/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": null,
+      "name": "project_name",
+      "required": true,
+      "source": {
+        "endLine": 43,
+        "line": 37,
+        "path": "networking/nat-gateway-secure-egress/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 68,
+          "line": 68,
+          "path": "networking/nat-gateway-secure-egress/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 31
+      },
+      "name": "public_ip_prefix_length",
+      "required": false,
+      "source": {
+        "endLine": 69,
+        "line": 65,
+        "path": "networking/nat-gateway-secure-egress/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 47,
+          "line": 47,
+          "path": "networking/nat-gateway-secure-egress/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": ""
+      },
+      "name": "resource_suffix",
+      "required": false,
+      "source": {
+        "endLine": 48,
+        "line": 45,
+        "path": "networking/nat-gateway-secure-egress/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 52,
+          "line": 52,
+          "path": "networking/nat-gateway-secure-egress/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.0.0.0/16"
+      },
+      "name": "vnet_address_space",
+      "required": false,
+      "source": {
+        "endLine": 53,
+        "line": 50,
+        "path": "networking/nat-gateway-secure-egress/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 57,
+          "line": 57,
+          "path": "networking/nat-gateway-secure-egress/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.0.1.0/24"
+      },
+      "name": "workload_subnet_prefix",
+      "required": false,
+      "source": {
+        "endLine": 58,
+        "line": 55,
+        "path": "networking/nat-gateway-secure-egress/variables.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 20,
+        "line": 13,
+        "path": "networking/nat-gateway-secure-egress/locals.tf",
+        "precision": "block"
+      },
+      "subject": "var.tags"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "local.tags"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 28,
+        "line": 28,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 38,
+        "line": 38,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 58,
+        "line": 58,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 73,
+        "line": 73,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_subnet.main"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 116,
+        "line": 116,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_subnet.main"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 117,
+        "line": 117,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_network_security_group.main"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 121,
+        "line": 121,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 131,
+        "line": 131,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 144,
+        "line": 144,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 165,
+        "line": 165,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_network_security_group.main"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "networking/nat-gateway-secure-egress/outputs.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_subnet.main"
+    }
+  ],
+  "engine": "terraform",
+  "locals": [
+    {
+      "name": "local.location",
+      "value": {
+        "display": "var.location",
+        "references": [
+          "var.location"
+        ],
+        "source": {
+          "endLine": 3,
+          "line": 3,
+          "path": "networking/nat-gateway-secure-egress/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.resource_group_name",
+      "value": {
+        "display": "Unresolved expression; references: var.environment",
+        "references": [
+          "var.environment"
+        ],
+        "source": {
+          "endLine": 7,
+          "line": 7,
+          "path": "networking/nat-gateway-secure-egress/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.resource_suffix",
+      "value": {
+        "display": "var.resource_suffix != \"\" ? var.resource_suffix : random_string.suffix.result",
+        "references": [
+          "random_string.suffix",
+          "var.resource_suffix"
+        ],
+        "source": {
+          "endLine": 13,
+          "line": 11,
+          "path": "networking/nat-gateway-secure-egress/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    }
+  ],
+  "modules": [],
+  "projection": "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+  "relationships": [
+    {
+      "detailId": "",
+      "field": "public_ip_address_id",
+      "from": "azurerm_bastion_host.main",
+      "id": "edge.0a28086a067a637e5b52",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 139,
+        "line": 139,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_public_ip.bastion",
+      "via": "azurerm_bastion_host.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_subnet.bastion",
+      "id": "edge.1646d2a8774878fb3987",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 79,
+        "line": 79,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.bastion"
+    },
+    {
+      "detailId": "",
+      "field": "nat_gateway_id",
+      "from": "azurerm_nat_gateway_public_ip_association.main",
+      "id": "edge.1e9d79c45b776549a267",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 48,
+        "line": 48,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_nat_gateway.main",
+      "via": "azurerm_nat_gateway_public_ip_association.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_bastion_host.main",
+      "id": "edge.1fea99b87b1603fdfb41",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 132,
+        "line": 132,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_bastion_host.main"
+    },
+    {
+      "detailId": "",
+      "field": "nat_gateway_id",
+      "from": "azurerm_subnet_nat_gateway_association.workload",
+      "id": "edge.20014cf6b09204382e06",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 74,
+        "line": 74,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_nat_gateway.main",
+      "via": "azurerm_subnet_nat_gateway_association.workload"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_network_watcher.main",
+      "id": "edge.213b666ed523e1f4b714",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 145,
+        "line": 145,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_network_watcher.main"
+    },
+    {
+      "detailId": "",
+      "field": "workspace_resource_id",
+      "from": "azurerm_network_watcher_flow_log.workload",
+      "id": "edge.26a38a4ab628c5d91a11",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 179,
+        "line": 179,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_network_watcher_flow_log.workload"
+    },
+    {
+      "detailId": "",
+      "field": "network_watcher_name",
+      "from": "azurerm_network_watcher_flow_log.workload",
+      "id": "edge.29b1deebac8a075bb05a",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 161,
+        "line": 161,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_network_watcher.main",
+      "via": "azurerm_network_watcher_flow_log.workload"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_subnet.workload",
+      "id": "edge.2cce3d75fdcd891e90e2",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 67,
+        "line": 67,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.workload"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_log_analytics_workspace.main",
+      "id": "edge.35cc7f7f855321e3d72b",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_log_analytics_workspace.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_public_ip_prefix.nat",
+      "id": "edge.3ac65f04617769a15def",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_public_ip_prefix.nat"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_network_watcher.main",
+      "id": "edge.3d36beb935e2c3349219",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 146,
+        "line": 146,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_network_watcher.main"
+    },
+    {
+      "detailId": "",
+      "field": "virtual_network_name",
+      "from": "azurerm_subnet.bastion",
+      "id": "edge.51b089040fa6ba1b8c86",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 80,
+        "line": 80,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.main",
+      "via": "azurerm_subnet.bastion"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_virtual_network.main",
+      "id": "edge.529db61e7a87053dc837",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 60,
+        "line": 60,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_virtual_network.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_virtual_network.main",
+      "id": "edge.5d2bcf30c508cbd589c1",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 59,
+        "line": 59,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_virtual_network.main"
+    },
+    {
+      "detailId": "",
+      "field": "storage_account_id",
+      "from": "azurerm_network_watcher_flow_log.workload",
+      "id": "edge.6724043d29909670bcf8",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 166,
+        "line": 166,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.flow_logs",
+      "via": "azurerm_network_watcher_flow_log.workload"
+    },
+    {
+      "detailId": "",
+      "field": "virtual_network_name",
+      "from": "azurerm_subnet.workload",
+      "id": "edge.688ef7ffb0011d75ee17",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 68,
+        "line": 68,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.main",
+      "via": "azurerm_subnet.workload"
+    },
+    {
+      "detailId": "",
+      "field": "workspace_region",
+      "from": "azurerm_network_watcher_flow_log.workload",
+      "id": "edge.7615972d5c684614f151",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 178,
+        "line": 178,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_network_watcher_flow_log.workload"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_public_ip.nat",
+      "id": "edge.776012d7c682c98f08b0",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 29,
+        "line": 29,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_public_ip.nat"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_network_security_group.workload",
+      "id": "edge.78c1d773576e570a1156",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 87,
+        "line": 87,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_network_security_group.workload"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_public_ip.bastion",
+      "id": "edge.816d2150db6a224cdceb",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 123,
+        "line": 123,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_public_ip.bastion"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_storage_account.flow_logs",
+      "id": "edge.83251ac713d6606e50d7",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 152,
+        "line": 152,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_storage_account.flow_logs"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_nat_gateway.main",
+      "id": "edge.84f4b09e7a135dfd1d3a",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 39,
+        "line": 39,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_nat_gateway.main"
+    },
+    {
+      "detailId": "",
+      "field": "workspace_id",
+      "from": "azurerm_network_watcher_flow_log.workload",
+      "id": "edge.8539c1dceaf890929b86",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 177,
+        "line": 177,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_network_watcher_flow_log.workload"
+    },
+    {
+      "detailId": "",
+      "field": "public_ip_address_id",
+      "from": "azurerm_nat_gateway_public_ip_association.main",
+      "id": "edge.86d29d9fd62779bad868",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 49,
+        "line": 49,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_public_ip.nat",
+      "via": "azurerm_nat_gateway_public_ip_association.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_network_security_group.workload",
+      "id": "edge.88a31f8462439091a628",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 86,
+        "line": 86,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_network_security_group.workload"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_public_ip.bastion",
+      "id": "edge.92026f48b1b630ba7555",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 122,
+        "line": 122,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_public_ip.bastion"
+    },
+    {
+      "detailId": "",
+      "field": "log_analytics_workspace_id",
+      "from": "azurerm_monitor_diagnostic_setting.main",
+      "id": "edge.94d14a5522a2a358c6f7",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 27,
+        "line": 27,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_monitor_diagnostic_setting.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_public_ip_prefix.nat",
+      "id": "edge.94fcd5fd1b4cafc448c6",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_public_ip_prefix.nat"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_public_ip.nat",
+      "id": "edge.98317247a480abdb9b7b",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_public_ip.nat"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_log_analytics_workspace.main",
+      "id": "edge.9a100d9e1ff5c6c09d5d",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_log_analytics_workspace.main"
+    },
+    {
+      "detailId": "",
+      "field": "subnet_id",
+      "from": "azurerm_bastion_host.main",
+      "id": "edge.9d8f2dde9e43ba1331ad",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 138,
+        "line": 138,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.bastion",
+      "via": "azurerm_bastion_host.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_user_assigned_identity.main",
+      "id": "edge.a0eb6818fde86e8dbef5",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_user_assigned_identity.main"
+    },
+    {
+      "detailId": "",
+      "field": "public_ip_prefix_id",
+      "from": "azurerm_nat_gateway_public_ip_prefix_association.main",
+      "id": "edge.a2745e7374e3fcb2f0ef",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 54,
+        "line": 54,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_public_ip_prefix.nat",
+      "via": "azurerm_nat_gateway_public_ip_prefix_association.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_user_assigned_identity.main",
+      "id": "edge.ab41d89a605207f6afd7",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_user_assigned_identity.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_nat_gateway.main",
+      "id": "edge.b3ebeb2747bbbb37aa5c",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 40,
+        "line": 40,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_nat_gateway.main"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.main",
+      "id": "edge.bf3fcc46cc3c87d045b0",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 26,
+        "line": 26,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_nat_gateway.main",
+      "via": "azurerm_monitor_diagnostic_setting.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_network_watcher_flow_log.workload",
+      "id": "edge.c2ddb08fa2ad40d10616",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 162,
+        "line": 162,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_network_watcher_flow_log.workload"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_bastion_host.main",
+      "id": "edge.c7045e805a514bfe5337",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 133,
+        "line": 133,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_bastion_host.main"
+    },
+    {
+      "detailId": "",
+      "field": "nat_gateway_id",
+      "from": "azurerm_nat_gateway_public_ip_prefix_association.main",
+      "id": "edge.e134d488be832d02f04a",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 53,
+        "line": 53,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_nat_gateway.main",
+      "via": "azurerm_nat_gateway_public_ip_prefix_association.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_storage_account.flow_logs",
+      "id": "edge.fec36c0ac8427e490296",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 153,
+        "line": 153,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_storage_account.flow_logs"
+    }
+  ],
+  "resources": [
+    {
+      "address": "azurerm_bastion_host.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.03759c79bc6d5a860251",
+          "kind": "ip_configuration",
+          "source": {
+            "endLine": 140,
+            "line": 136,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "values": {
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 137,
+                "line": 137,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "configuration"
+            },
+            "public_ip_address_id": {
+              "display": "azurerm_public_ip.bastion.id",
+              "references": [
+                "azurerm_public_ip.bastion"
+              ],
+              "source": {
+                "endLine": 139,
+                "line": 139,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "subnet_id": {
+              "display": "azurerm_subnet.bastion.id",
+              "references": [
+                "azurerm_subnet.bastion"
+              ],
+              "source": {
+                "endLine": 138,
+                "line": 138,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.0b7ac1b0198eff57924e",
+      "localName": "main",
+      "resourceType": "azurerm_bastion_host",
+      "role": "service",
+      "source": {
+        "endLine": 141,
+        "line": 130,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "typeLabel": "bastion host",
+      "values": {
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 133,
+            "line": 133,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+          "references": [
+            "local.environment",
+            "local.resource_suffix",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 131,
+            "line": 131,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 132,
+            "line": 132,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.42580e82c6f5f4c66489",
+      "localName": "main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "role": "service",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "log analytics workspace",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+          "references": [
+            "local.environment",
+            "local.resource_suffix",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "retention_in_days": {
+          "display": "local.log_retention_days",
+          "references": [
+            "local.log_retention_days"
+          ],
+          "source": {
+            "endLine": 11,
+            "line": 11,
+            "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "references": [],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "PerGB2018"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.2e3492a392b7eeb428a0",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 31,
+            "line": 29,
+            "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category_group": {
+              "references": [],
+              "source": {
+                "endLine": 30,
+                "line": 30,
+                "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "allLogs"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.81f37aa813fa91bf1f32",
+          "kind": "metric",
+          "source": {
+            "endLine": 36,
+            "line": 33,
+            "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 34,
+                "line": 34,
+                "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllMetrics"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 35,
+                "line": 35,
+                "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.96a023bf791b6be24c38",
+      "localName": "main",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 37,
+        "line": 23,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 24,
+            "line": 24,
+            "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 27,
+            "line": 27,
+            "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 25,
+            "line": 25,
+            "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "diag-nat-gateway-secure-egress"
+        },
+        "target_resource_id": {
+          "display": "azurerm_nat_gateway.main.id",
+          "references": [
+            "azurerm_nat_gateway.main"
+          ],
+          "source": {
+            "endLine": 26,
+            "line": 26,
+            "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_nat_gateway.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.eba96d39abce1c398613",
+      "localName": "main",
+      "resourceType": "azurerm_nat_gateway",
+      "role": "service",
+      "source": {
+        "endLine": 45,
+        "line": 37,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "typeLabel": "nat gateway",
+      "values": {
+        "idle_timeout_in_minutes": {
+          "display": "var.idle_timeout_minutes",
+          "references": [
+            "var.idle_timeout_minutes"
+          ],
+          "source": {
+            "endLine": 42,
+            "line": 42,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 40,
+            "line": 40,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+          "references": [
+            "local.environment",
+            "local.resource_suffix",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 38,
+            "line": 38,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 39,
+            "line": 39,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku_name": {
+          "references": [],
+          "source": {
+            "endLine": 41,
+            "line": 41,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Standard"
+        },
+        "zones": {
+          "references": [],
+          "source": {
+            "endLine": 43,
+            "line": 43,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": [
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "address": "azurerm_nat_gateway_public_ip_association.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.19618c450911e367deb3",
+      "localName": "main",
+      "resourceType": "azurerm_nat_gateway_public_ip_association",
+      "role": "service",
+      "source": {
+        "endLine": 50,
+        "line": 47,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "typeLabel": "nat gateway public ip association",
+      "values": {
+        "nat_gateway_id": {
+          "display": "azurerm_nat_gateway.main.id",
+          "references": [
+            "azurerm_nat_gateway.main"
+          ],
+          "source": {
+            "endLine": 48,
+            "line": 48,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "public_ip_address_id": {
+          "display": "azurerm_public_ip.nat.id",
+          "references": [
+            "azurerm_public_ip.nat"
+          ],
+          "source": {
+            "endLine": 49,
+            "line": 49,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_nat_gateway_public_ip_prefix_association.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.f733b5a48f21934ef26d",
+      "localName": "main",
+      "resourceType": "azurerm_nat_gateway_public_ip_prefix_association",
+      "role": "service",
+      "source": {
+        "endLine": 55,
+        "line": 52,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "typeLabel": "nat gateway public ip prefix association",
+      "values": {
+        "nat_gateway_id": {
+          "display": "azurerm_nat_gateway.main.id",
+          "references": [
+            "azurerm_nat_gateway.main"
+          ],
+          "source": {
+            "endLine": 53,
+            "line": 53,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "public_ip_prefix_id": {
+          "display": "azurerm_public_ip_prefix.nat.id",
+          "references": [
+            "azurerm_public_ip_prefix.nat"
+          ],
+          "source": {
+            "endLine": 54,
+            "line": 54,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_network_security_group.workload",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.9446b2a5e1ed8f865383",
+          "kind": "security_rule",
+          "source": {
+            "endLine": 100,
+            "line": 90,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "values": {
+            "access": {
+              "references": [],
+              "source": {
+                "endLine": 94,
+                "line": 94,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Deny"
+            },
+            "destination_address_prefix": {
+              "references": [],
+              "source": {
+                "endLine": 99,
+                "line": 99,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "destination_port_range": {
+              "references": [],
+              "source": {
+                "endLine": 97,
+                "line": 97,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "direction": {
+              "references": [],
+              "source": {
+                "endLine": 93,
+                "line": 93,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Inbound"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 91,
+                "line": 91,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "DenyInternetInbound"
+            },
+            "priority": {
+              "references": [],
+              "source": {
+                "endLine": 92,
+                "line": 92,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 200
+            },
+            "protocol": {
+              "references": [],
+              "source": {
+                "endLine": 95,
+                "line": 95,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "source_address_prefix": {
+              "references": [],
+              "source": {
+                "endLine": 98,
+                "line": 98,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Internet"
+            },
+            "source_port_range": {
+              "references": [],
+              "source": {
+                "endLine": 96,
+                "line": 96,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.6f5792b8262c780327b9",
+          "kind": "security_rule",
+          "source": {
+            "endLine": 112,
+            "line": 102,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "values": {
+            "access": {
+              "references": [],
+              "source": {
+                "endLine": 106,
+                "line": 106,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Allow"
+            },
+            "destination_address_prefix": {
+              "references": [],
+              "source": {
+                "endLine": 111,
+                "line": 111,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "VirtualNetwork"
+            },
+            "destination_port_range": {
+              "references": [],
+              "source": {
+                "endLine": 109,
+                "line": 109,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "direction": {
+              "references": [],
+              "source": {
+                "endLine": 105,
+                "line": 105,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Inbound"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 103,
+                "line": 103,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllowVnetInbound"
+            },
+            "priority": {
+              "references": [],
+              "source": {
+                "endLine": 104,
+                "line": 104,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 100
+            },
+            "protocol": {
+              "references": [],
+              "source": {
+                "endLine": 107,
+                "line": 107,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            },
+            "source_address_prefix": {
+              "references": [],
+              "source": {
+                "endLine": 110,
+                "line": 110,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "VirtualNetwork"
+            },
+            "source_port_range": {
+              "references": [],
+              "source": {
+                "endLine": 108,
+                "line": 108,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "*"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.2bc6ba19a8cecbeccc5b",
+      "localName": "workload",
+      "resourceType": "azurerm_network_security_group",
+      "role": "control",
+      "source": {
+        "endLine": 113,
+        "line": 84,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "typeLabel": "NSG",
+      "values": {
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 87,
+            "line": 87,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.resource_suffix",
+          "references": [
+            "local.resource_suffix"
+          ],
+          "source": {
+            "endLine": 85,
+            "line": 85,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 86,
+            "line": 86,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_network_watcher.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.8f070e48d0719bba2f68",
+      "localName": "main",
+      "resourceType": "azurerm_network_watcher",
+      "role": "service",
+      "source": {
+        "endLine": 148,
+        "line": 143,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "typeLabel": "network watcher",
+      "values": {
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 146,
+            "line": 146,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+          "references": [
+            "local.environment",
+            "local.resource_suffix",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 144,
+            "line": 144,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 145,
+            "line": 145,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_network_watcher_flow_log.workload",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.a46097cdece2b43c6899",
+          "kind": "retention_policy",
+          "source": {
+            "endLine": 173,
+            "line": 170,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "values": {
+            "days": {
+              "display": "var.flow_log_retention_days",
+              "references": [
+                "var.flow_log_retention_days"
+              ],
+              "source": {
+                "endLine": 172,
+                "line": 172,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 171,
+                "line": 171,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.aa7bb2b876fc547e0a26",
+          "kind": "traffic_analytics",
+          "source": {
+            "endLine": 181,
+            "line": 175,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "values": {
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 176,
+                "line": 176,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            },
+            "interval_in_minutes": {
+              "references": [],
+              "source": {
+                "endLine": 180,
+                "line": 180,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 10
+            },
+            "workspace_id": {
+              "display": "azurerm_log_analytics_workspace.main.workspace_id",
+              "references": [
+                "azurerm_log_analytics_workspace.main"
+              ],
+              "source": {
+                "endLine": 177,
+                "line": 177,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "workspace_region": {
+              "display": "azurerm_log_analytics_workspace.main.location",
+              "references": [
+                "azurerm_log_analytics_workspace.main"
+              ],
+              "source": {
+                "endLine": 178,
+                "line": 178,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "workspace_resource_id": {
+              "display": "azurerm_log_analytics_workspace.main.id",
+              "references": [
+                "azurerm_log_analytics_workspace.main"
+              ],
+              "source": {
+                "endLine": 179,
+                "line": 179,
+                "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.2591d131ce0f0f5b731c",
+      "localName": "workload",
+      "resourceType": "azurerm_network_watcher_flow_log",
+      "role": "service",
+      "source": {
+        "endLine": 182,
+        "line": 160,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "typeLabel": "network watcher flow log",
+      "values": {
+        "enabled": {
+          "references": [],
+          "source": {
+            "endLine": 167,
+            "line": 167,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.resource_suffix",
+          "references": [
+            "local.resource_suffix"
+          ],
+          "source": {
+            "endLine": 163,
+            "line": 163,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "network_security_group_id": {
+          "display": "azurerm_network_security_group.main.id",
+          "references": [
+            "azurerm_network_security_group.main"
+          ],
+          "source": {
+            "endLine": 165,
+            "line": 165,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "network_watcher_name": {
+          "display": "azurerm_network_watcher.main.name",
+          "references": [
+            "azurerm_network_watcher.main"
+          ],
+          "source": {
+            "endLine": 161,
+            "line": 161,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 162,
+            "line": 162,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "storage_account_id": {
+          "display": "azurerm_storage_account.flow_logs.id",
+          "references": [
+            "azurerm_storage_account.flow_logs"
+          ],
+          "source": {
+            "endLine": 166,
+            "line": 166,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "version": {
+          "references": [],
+          "source": {
+            "endLine": 168,
+            "line": 168,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": 2
+        }
+      }
+    },
+    {
+      "address": "azurerm_public_ip.bastion",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.5fe6365b8004c55c0220",
+      "localName": "bastion",
+      "resourceType": "azurerm_public_ip",
+      "role": "public",
+      "source": {
+        "endLine": 128,
+        "line": 120,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Public IP",
+      "values": {
+        "allocation_method": {
+          "references": [],
+          "source": {
+            "endLine": 124,
+            "line": 124,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Static"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 123,
+            "line": 123,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+          "references": [
+            "local.environment",
+            "local.resource_suffix",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 121,
+            "line": 121,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 122,
+            "line": 122,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "references": [],
+          "source": {
+            "endLine": 125,
+            "line": 125,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Standard"
+        },
+        "zones": {
+          "references": [],
+          "source": {
+            "endLine": 126,
+            "line": 126,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      }
+    },
+    {
+      "address": "azurerm_public_ip.nat",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.956c9e86f63bc2841528",
+      "localName": "nat",
+      "resourceType": "azurerm_public_ip",
+      "role": "public",
+      "source": {
+        "endLine": 35,
+        "line": 27,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Public IP",
+      "values": {
+        "allocation_method": {
+          "references": [],
+          "source": {
+            "endLine": 31,
+            "line": 31,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Static"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 30,
+            "line": 30,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+          "references": [
+            "local.environment",
+            "local.resource_suffix",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 28,
+            "line": 28,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 29,
+            "line": 29,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "references": [],
+          "source": {
+            "endLine": 32,
+            "line": 32,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Standard"
+        },
+        "zones": {
+          "references": [],
+          "source": {
+            "endLine": 33,
+            "line": 33,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      }
+    },
+    {
+      "address": "azurerm_public_ip_prefix.nat",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.453441232ab76039cb81",
+      "localName": "nat",
+      "resourceType": "azurerm_public_ip_prefix",
+      "role": "service",
+      "source": {
+        "endLine": 25,
+        "line": 17,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "typeLabel": "public ip prefix",
+      "values": {
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 20,
+            "line": 20,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+          "references": [
+            "local.environment",
+            "local.resource_suffix",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 18,
+            "line": 18,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "prefix_length": {
+          "display": "var.public_ip_prefix_length",
+          "references": [
+            "var.public_ip_prefix_length"
+          ],
+          "source": {
+            "endLine": 21,
+            "line": 21,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 19,
+            "line": 19,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "references": [],
+          "source": {
+            "endLine": 22,
+            "line": 22,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Standard"
+        },
+        "zones": {
+          "references": [],
+          "source": {
+            "endLine": 23,
+            "line": 23,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      }
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.cc2b83d4b01ef4a4fa95",
+      "localName": "main",
+      "resourceType": "azurerm_resource_group",
+      "role": "scope",
+      "source": {
+        "endLine": 15,
+        "line": 11,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Resource group",
+      "values": {
+        "location": {
+          "display": "local.location",
+          "references": [
+            "local.location"
+          ],
+          "source": {
+            "endLine": 13,
+            "line": 13,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.resource_group_name",
+          "references": [
+            "local.resource_group_name"
+          ],
+          "source": {
+            "endLine": 12,
+            "line": 12,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_account.flow_logs",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.c1a36f7b6b7bb4b0903c",
+      "localName": "flow_logs",
+      "resourceType": "azurerm_storage_account",
+      "role": "service",
+      "source": {
+        "endLine": 158,
+        "line": 150,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "typeLabel": "storage account",
+      "values": {
+        "account_replication_type": {
+          "references": [],
+          "source": {
+            "endLine": 155,
+            "line": 155,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "LRS"
+        },
+        "account_tier": {
+          "references": [],
+          "source": {
+            "endLine": 154,
+            "line": 154,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Standard"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 153,
+            "line": 153,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "min_tls_version": {
+          "references": [],
+          "source": {
+            "endLine": 156,
+            "line": 156,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "TLS1_2"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.resource_suffix, var.project_name",
+          "references": [
+            "local.resource_suffix",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 151,
+            "line": 151,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 152,
+            "line": 152,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.bastion",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.b726cddb92711bef3569",
+      "localName": "bastion",
+      "resourceType": "azurerm_subnet",
+      "role": "subnet",
+      "source": {
+        "endLine": 82,
+        "line": 77,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet",
+      "values": {
+        "address_prefixes": {
+          "display": "[var.bastion_subnet_prefix]",
+          "references": [
+            "var.bastion_subnet_prefix"
+          ],
+          "source": {
+            "endLine": 81,
+            "line": 81,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 78,
+            "line": 78,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "AzureBastionSubnet"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 79,
+            "line": 79,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.main.name",
+          "references": [
+            "azurerm_virtual_network.main"
+          ],
+          "source": {
+            "endLine": 80,
+            "line": 80,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.workload",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.79d9e4f9ebf697de2968",
+      "localName": "workload",
+      "resourceType": "azurerm_subnet",
+      "role": "subnet",
+      "source": {
+        "endLine": 70,
+        "line": 65,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet",
+      "values": {
+        "address_prefixes": {
+          "display": "[var.workload_subnet_prefix]",
+          "references": [
+            "var.workload_subnet_prefix"
+          ],
+          "source": {
+            "endLine": 69,
+            "line": 69,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 66,
+            "line": 66,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "snet-workload"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 67,
+            "line": 67,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.main.name",
+          "references": [
+            "azurerm_virtual_network.main"
+          ],
+          "source": {
+            "endLine": 68,
+            "line": 68,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet_nat_gateway_association.workload",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.5f212f386178022a28ca",
+      "localName": "workload",
+      "resourceType": "azurerm_subnet_nat_gateway_association",
+      "role": "service",
+      "source": {
+        "endLine": 75,
+        "line": 72,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "typeLabel": "subnet nat gateway association",
+      "values": {
+        "nat_gateway_id": {
+          "display": "azurerm_nat_gateway.main.id",
+          "references": [
+            "azurerm_nat_gateway.main"
+          ],
+          "source": {
+            "endLine": 74,
+            "line": 74,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "subnet_id": {
+          "display": "azurerm_subnet.main.id",
+          "references": [
+            "azurerm_subnet.main"
+          ],
+          "source": {
+            "endLine": 73,
+            "line": 73,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.workload",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.061735ed950ce8c33df1",
+      "localName": "workload",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "role": "association",
+      "source": {
+        "endLine": 118,
+        "line": 115,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet NSG association",
+      "values": {
+        "network_security_group_id": {
+          "display": "azurerm_network_security_group.main.id",
+          "references": [
+            "azurerm_network_security_group.main"
+          ],
+          "source": {
+            "endLine": 117,
+            "line": 117,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "subnet_id": {
+          "display": "azurerm_subnet.main.id",
+          "references": [
+            "azurerm_subnet.main"
+          ],
+          "source": {
+            "endLine": 116,
+            "line": 116,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.0c174bdadf9fd205e8d5",
+      "localName": "main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "role": "service",
+      "source": {
+        "endLine": 21,
+        "line": 15,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "user assigned identity",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 16,
+            "line": 16,
+            "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 19,
+            "line": 19,
+            "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 17,
+            "line": 17,
+            "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "id-nat-gateway-secure-egress"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 18,
+            "line": 18,
+            "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_virtual_network.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.41011cbc227d6fd2b170",
+      "localName": "main",
+      "resourceType": "azurerm_virtual_network",
+      "role": "network",
+      "source": {
+        "endLine": 63,
+        "line": 57,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Virtual network",
+      "values": {
+        "address_space": {
+          "display": "[var.vnet_address_space]",
+          "references": [
+            "var.vnet_address_space"
+          ],
+          "source": {
+            "endLine": 61,
+            "line": 61,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 60,
+            "line": 60,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+          "references": [
+            "local.environment",
+            "local.resource_suffix",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 58,
+            "line": 58,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 59,
+            "line": 59,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "random_string.suffix",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.be76d88c1ab70c765e80",
+      "localName": "suffix",
+      "resourceType": "random_string",
+      "role": "service",
+      "source": {
+        "endLine": 9,
+        "line": 5,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "typeLabel": "random string",
+      "values": {
+        "length": {
+          "references": [],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": 6
+        },
+        "upper": {
+          "references": [],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": false
+        }
+      }
+    }
+  ],
+  "settings": [
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_bastion_host.main",
+      "source": {
+        "endLine": 133,
+        "line": 133,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 133,
+          "line": 133,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_bastion_host.main",
+      "source": {
+        "endLine": 131,
+        "line": 131,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+        "references": [
+          "local.environment",
+          "local.resource_suffix",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 131,
+          "line": 131,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_bastion_host.main",
+      "source": {
+        "endLine": 132,
+        "line": 132,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 132,
+          "line": 132,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/ip_configuration[configuration]",
+      "field": "name",
+      "resource": "azurerm_bastion_host.main",
+      "source": {
+        "endLine": 137,
+        "line": 137,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "configuration",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 137,
+          "line": 137,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "configuration"
+      }
+    },
+    {
+      "block": "resource/ip_configuration[configuration]",
+      "field": "public_ip_address_id",
+      "resource": "azurerm_bastion_host.main",
+      "source": {
+        "endLine": 139,
+        "line": 139,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_public_ip.bastion.id",
+      "value": {
+        "display": "azurerm_public_ip.bastion.id",
+        "references": [
+          "azurerm_public_ip.bastion"
+        ],
+        "source": {
+          "endLine": 139,
+          "line": 139,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/ip_configuration[configuration]",
+      "field": "subnet_id",
+      "resource": "azurerm_bastion_host.main",
+      "source": {
+        "endLine": 138,
+        "line": 138,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_subnet.bastion.id",
+      "value": {
+        "display": "azurerm_subnet.bastion.id",
+        "references": [
+          "azurerm_subnet.bastion"
+        ],
+        "source": {
+          "endLine": 138,
+          "line": 138,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_monitoring ? 1 : 0 [INPUT DEFAULT: var.enable_monitoring default true]",
+      "value": {
+        "display": "var.enable_monitoring ? 1 : 0",
+        "references": [
+          "var.enable_monitoring"
+        ],
+        "source": {
+          "endLine": 6,
+          "line": 6,
+          "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 9,
+          "line": 9,
+          "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+        "references": [
+          "local.environment",
+          "local.resource_suffix",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 7,
+          "line": 7,
+          "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 8,
+          "line": 8,
+          "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "retention_in_days",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "local.log_retention_days",
+      "value": {
+        "display": "local.log_retention_days",
+        "references": [
+          "local.log_retention_days"
+        ],
+        "source": {
+          "endLine": 11,
+          "line": 11,
+          "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "sku",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "PerGB2018",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 10,
+          "line": 10,
+          "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "PerGB2018"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_monitor_diagnostic_setting.main",
+      "source": {
+        "endLine": 24,
+        "line": 24,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_monitoring ? 1 : 0 [INPUT DEFAULT: var.enable_monitoring default true]",
+      "value": {
+        "display": "var.enable_monitoring ? 1 : 0",
+        "references": [
+          "var.enable_monitoring"
+        ],
+        "source": {
+          "endLine": 24,
+          "line": 24,
+          "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "log_analytics_workspace_id",
+      "resource": "azurerm_monitor_diagnostic_setting.main",
+      "source": {
+        "endLine": 27,
+        "line": 27,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_log_analytics_workspace.main[0].id",
+      "value": {
+        "display": "azurerm_log_analytics_workspace.main[0].id",
+        "references": [
+          "azurerm_log_analytics_workspace.main"
+        ],
+        "source": {
+          "endLine": 27,
+          "line": 27,
+          "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_monitor_diagnostic_setting.main",
+      "source": {
+        "endLine": 25,
+        "line": 25,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "diag-nat-gateway-secure-egress",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 25,
+          "line": 25,
+          "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "diag-nat-gateway-secure-egress"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "target_resource_id",
+      "resource": "azurerm_monitor_diagnostic_setting.main",
+      "source": {
+        "endLine": 26,
+        "line": 26,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_nat_gateway.main.id",
+      "value": {
+        "display": "azurerm_nat_gateway.main.id",
+        "references": [
+          "azurerm_nat_gateway.main"
+        ],
+        "source": {
+          "endLine": 26,
+          "line": 26,
+          "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/enabled_log[@L29]",
+      "field": "category_group",
+      "resource": "azurerm_monitor_diagnostic_setting.main",
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "allLogs",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 30,
+          "line": 30,
+          "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "allLogs"
+      }
+    },
+    {
+      "block": "resource/metric[@L33]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.main",
+      "source": {
+        "endLine": 34,
+        "line": 34,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "AllMetrics",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 34,
+          "line": 34,
+          "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AllMetrics"
+      }
+    },
+    {
+      "block": "resource/metric[@L33]",
+      "field": "enabled",
+      "resource": "azurerm_monitor_diagnostic_setting.main",
+      "source": {
+        "endLine": 35,
+        "line": 35,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 35,
+          "line": 35,
+          "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "idle_timeout_in_minutes",
+      "resource": "azurerm_nat_gateway.main",
+      "source": {
+        "endLine": 42,
+        "line": 42,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "var.idle_timeout_minutes [INPUT DEFAULT: var.idle_timeout_minutes default 10]",
+      "value": {
+        "display": "var.idle_timeout_minutes",
+        "references": [
+          "var.idle_timeout_minutes"
+        ],
+        "source": {
+          "endLine": 42,
+          "line": 42,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_nat_gateway.main",
+      "source": {
+        "endLine": 40,
+        "line": 40,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 40,
+          "line": 40,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_nat_gateway.main",
+      "source": {
+        "endLine": 38,
+        "line": 38,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+        "references": [
+          "local.environment",
+          "local.resource_suffix",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 38,
+          "line": 38,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_nat_gateway.main",
+      "source": {
+        "endLine": 39,
+        "line": 39,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 39,
+          "line": 39,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "sku_name",
+      "resource": "azurerm_nat_gateway.main",
+      "source": {
+        "endLine": 41,
+        "line": 41,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Standard",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 41,
+          "line": 41,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Standard"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "zones",
+      "resource": "azurerm_nat_gateway.main",
+      "source": {
+        "endLine": 43,
+        "line": 43,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "[\"1\"]",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 43,
+          "line": 43,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": [
+          "1"
+        ]
+      }
+    },
+    {
+      "block": "resource",
+      "field": "nat_gateway_id",
+      "resource": "azurerm_nat_gateway_public_ip_association.main",
+      "source": {
+        "endLine": 48,
+        "line": 48,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_nat_gateway.main.id",
+      "value": {
+        "display": "azurerm_nat_gateway.main.id",
+        "references": [
+          "azurerm_nat_gateway.main"
+        ],
+        "source": {
+          "endLine": 48,
+          "line": 48,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "public_ip_address_id",
+      "resource": "azurerm_nat_gateway_public_ip_association.main",
+      "source": {
+        "endLine": 49,
+        "line": 49,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_public_ip.nat.id",
+      "value": {
+        "display": "azurerm_public_ip.nat.id",
+        "references": [
+          "azurerm_public_ip.nat"
+        ],
+        "source": {
+          "endLine": 49,
+          "line": 49,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "nat_gateway_id",
+      "resource": "azurerm_nat_gateway_public_ip_prefix_association.main",
+      "source": {
+        "endLine": 53,
+        "line": 53,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_nat_gateway.main.id",
+      "value": {
+        "display": "azurerm_nat_gateway.main.id",
+        "references": [
+          "azurerm_nat_gateway.main"
+        ],
+        "source": {
+          "endLine": 53,
+          "line": 53,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "public_ip_prefix_id",
+      "resource": "azurerm_nat_gateway_public_ip_prefix_association.main",
+      "source": {
+        "endLine": 54,
+        "line": 54,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_public_ip_prefix.nat.id",
+      "value": {
+        "display": "azurerm_public_ip_prefix.nat.id",
+        "references": [
+          "azurerm_public_ip_prefix.nat"
+        ],
+        "source": {
+          "endLine": 54,
+          "line": 54,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 87,
+        "line": 87,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 87,
+          "line": 87,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 85,
+        "line": 85,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.resource_suffix",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix",
+        "references": [
+          "local.resource_suffix"
+        ],
+        "source": {
+          "endLine": 85,
+          "line": 85,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 86,
+        "line": 86,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 86,
+          "line": 86,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/security_rule[DenyInternetInbound]",
+      "field": "access",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 94,
+        "line": 94,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Deny",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 94,
+          "line": 94,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Deny"
+      }
+    },
+    {
+      "block": "resource/security_rule[DenyInternetInbound]",
+      "field": "destination_address_prefix",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 99,
+        "line": 99,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "*",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 99,
+          "line": 99,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "*"
+      }
+    },
+    {
+      "block": "resource/security_rule[DenyInternetInbound]",
+      "field": "destination_port_range",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 97,
+        "line": 97,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "*",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 97,
+          "line": 97,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "*"
+      }
+    },
+    {
+      "block": "resource/security_rule[DenyInternetInbound]",
+      "field": "direction",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 93,
+        "line": 93,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Inbound",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 93,
+          "line": 93,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Inbound"
+      }
+    },
+    {
+      "block": "resource/security_rule[DenyInternetInbound]",
+      "field": "name",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 91,
+        "line": 91,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "DenyInternetInbound",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 91,
+          "line": 91,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "DenyInternetInbound"
+      }
+    },
+    {
+      "block": "resource/security_rule[DenyInternetInbound]",
+      "field": "priority",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 92,
+        "line": 92,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "200",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 92,
+          "line": 92,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 200
+      }
+    },
+    {
+      "block": "resource/security_rule[DenyInternetInbound]",
+      "field": "protocol",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 95,
+        "line": 95,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "*",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 95,
+          "line": 95,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "*"
+      }
+    },
+    {
+      "block": "resource/security_rule[DenyInternetInbound]",
+      "field": "source_address_prefix",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 98,
+        "line": 98,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Internet",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 98,
+          "line": 98,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Internet"
+      }
+    },
+    {
+      "block": "resource/security_rule[DenyInternetInbound]",
+      "field": "source_port_range",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 96,
+        "line": 96,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "*",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 96,
+          "line": 96,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "*"
+      }
+    },
+    {
+      "block": "resource/security_rule[AllowVnetInbound]",
+      "field": "access",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 106,
+        "line": 106,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Allow",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 106,
+          "line": 106,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Allow"
+      }
+    },
+    {
+      "block": "resource/security_rule[AllowVnetInbound]",
+      "field": "destination_address_prefix",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 111,
+        "line": 111,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "VirtualNetwork",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 111,
+          "line": 111,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "VirtualNetwork"
+      }
+    },
+    {
+      "block": "resource/security_rule[AllowVnetInbound]",
+      "field": "destination_port_range",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 109,
+        "line": 109,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "*",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 109,
+          "line": 109,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "*"
+      }
+    },
+    {
+      "block": "resource/security_rule[AllowVnetInbound]",
+      "field": "direction",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 105,
+        "line": 105,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Inbound",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 105,
+          "line": 105,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Inbound"
+      }
+    },
+    {
+      "block": "resource/security_rule[AllowVnetInbound]",
+      "field": "name",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 103,
+        "line": 103,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "AllowVnetInbound",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 103,
+          "line": 103,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AllowVnetInbound"
+      }
+    },
+    {
+      "block": "resource/security_rule[AllowVnetInbound]",
+      "field": "priority",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 104,
+        "line": 104,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "100",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 104,
+          "line": 104,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 100
+      }
+    },
+    {
+      "block": "resource/security_rule[AllowVnetInbound]",
+      "field": "protocol",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 107,
+        "line": 107,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "*",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 107,
+          "line": 107,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "*"
+      }
+    },
+    {
+      "block": "resource/security_rule[AllowVnetInbound]",
+      "field": "source_address_prefix",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 110,
+        "line": 110,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "VirtualNetwork",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 110,
+          "line": 110,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "VirtualNetwork"
+      }
+    },
+    {
+      "block": "resource/security_rule[AllowVnetInbound]",
+      "field": "source_port_range",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 108,
+        "line": 108,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "*",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 108,
+          "line": 108,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "*"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_network_watcher.main",
+      "source": {
+        "endLine": 146,
+        "line": 146,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 146,
+          "line": 146,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_network_watcher.main",
+      "source": {
+        "endLine": 144,
+        "line": 144,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+        "references": [
+          "local.environment",
+          "local.resource_suffix",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 144,
+          "line": 144,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_network_watcher.main",
+      "source": {
+        "endLine": 145,
+        "line": 145,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 145,
+          "line": 145,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "enabled",
+      "resource": "azurerm_network_watcher_flow_log.workload",
+      "source": {
+        "endLine": 167,
+        "line": 167,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 167,
+          "line": 167,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_network_watcher_flow_log.workload",
+      "source": {
+        "endLine": 163,
+        "line": 163,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.resource_suffix",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix",
+        "references": [
+          "local.resource_suffix"
+        ],
+        "source": {
+          "endLine": 163,
+          "line": 163,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "network_security_group_id",
+      "resource": "azurerm_network_watcher_flow_log.workload",
+      "source": {
+        "endLine": 165,
+        "line": 165,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_network_security_group.main.id",
+      "value": {
+        "display": "azurerm_network_security_group.main.id",
+        "references": [
+          "azurerm_network_security_group.main"
+        ],
+        "source": {
+          "endLine": 165,
+          "line": 165,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "network_watcher_name",
+      "resource": "azurerm_network_watcher_flow_log.workload",
+      "source": {
+        "endLine": 161,
+        "line": 161,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_network_watcher.main.name",
+      "value": {
+        "display": "azurerm_network_watcher.main.name",
+        "references": [
+          "azurerm_network_watcher.main"
+        ],
+        "source": {
+          "endLine": 161,
+          "line": 161,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_network_watcher_flow_log.workload",
+      "source": {
+        "endLine": 162,
+        "line": 162,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 162,
+          "line": 162,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "storage_account_id",
+      "resource": "azurerm_network_watcher_flow_log.workload",
+      "source": {
+        "endLine": 166,
+        "line": 166,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_storage_account.flow_logs.id",
+      "value": {
+        "display": "azurerm_storage_account.flow_logs.id",
+        "references": [
+          "azurerm_storage_account.flow_logs"
+        ],
+        "source": {
+          "endLine": 166,
+          "line": 166,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "version",
+      "resource": "azurerm_network_watcher_flow_log.workload",
+      "source": {
+        "endLine": 168,
+        "line": 168,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "2",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 168,
+          "line": 168,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 2
+      }
+    },
+    {
+      "block": "resource/retention_policy[@L170]",
+      "field": "days",
+      "resource": "azurerm_network_watcher_flow_log.workload",
+      "source": {
+        "endLine": 172,
+        "line": 172,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "var.flow_log_retention_days [INPUT DEFAULT: var.flow_log_retention_days default 7]",
+      "value": {
+        "display": "var.flow_log_retention_days",
+        "references": [
+          "var.flow_log_retention_days"
+        ],
+        "source": {
+          "endLine": 172,
+          "line": 172,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/retention_policy[@L170]",
+      "field": "enabled",
+      "resource": "azurerm_network_watcher_flow_log.workload",
+      "source": {
+        "endLine": 171,
+        "line": 171,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 171,
+          "line": 171,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource/traffic_analytics[@L175]",
+      "field": "enabled",
+      "resource": "azurerm_network_watcher_flow_log.workload",
+      "source": {
+        "endLine": 176,
+        "line": 176,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 176,
+          "line": 176,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource/traffic_analytics[@L175]",
+      "field": "interval_in_minutes",
+      "resource": "azurerm_network_watcher_flow_log.workload",
+      "source": {
+        "endLine": 180,
+        "line": 180,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "10",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 180,
+          "line": 180,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 10
+      }
+    },
+    {
+      "block": "resource/traffic_analytics[@L175]",
+      "field": "workspace_id",
+      "resource": "azurerm_network_watcher_flow_log.workload",
+      "source": {
+        "endLine": 177,
+        "line": 177,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_log_analytics_workspace.main.workspace_id",
+      "value": {
+        "display": "azurerm_log_analytics_workspace.main.workspace_id",
+        "references": [
+          "azurerm_log_analytics_workspace.main"
+        ],
+        "source": {
+          "endLine": 177,
+          "line": 177,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/traffic_analytics[@L175]",
+      "field": "workspace_region",
+      "resource": "azurerm_network_watcher_flow_log.workload",
+      "source": {
+        "endLine": 178,
+        "line": 178,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_log_analytics_workspace.main.location",
+      "value": {
+        "display": "azurerm_log_analytics_workspace.main.location",
+        "references": [
+          "azurerm_log_analytics_workspace.main"
+        ],
+        "source": {
+          "endLine": 178,
+          "line": 178,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/traffic_analytics[@L175]",
+      "field": "workspace_resource_id",
+      "resource": "azurerm_network_watcher_flow_log.workload",
+      "source": {
+        "endLine": 179,
+        "line": 179,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_log_analytics_workspace.main.id",
+      "value": {
+        "display": "azurerm_log_analytics_workspace.main.id",
+        "references": [
+          "azurerm_log_analytics_workspace.main"
+        ],
+        "source": {
+          "endLine": 179,
+          "line": 179,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "allocation_method",
+      "resource": "azurerm_public_ip.bastion",
+      "source": {
+        "endLine": 124,
+        "line": 124,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Static",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 124,
+          "line": 124,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Static"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_public_ip.bastion",
+      "source": {
+        "endLine": 123,
+        "line": 123,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 123,
+          "line": 123,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_public_ip.bastion",
+      "source": {
+        "endLine": 121,
+        "line": 121,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+        "references": [
+          "local.environment",
+          "local.resource_suffix",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 121,
+          "line": 121,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_public_ip.bastion",
+      "source": {
+        "endLine": 122,
+        "line": 122,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 122,
+          "line": 122,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "sku",
+      "resource": "azurerm_public_ip.bastion",
+      "source": {
+        "endLine": 125,
+        "line": 125,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Standard",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 125,
+          "line": 125,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Standard"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "zones",
+      "resource": "azurerm_public_ip.bastion",
+      "source": {
+        "endLine": 126,
+        "line": 126,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "[\"1\", \"2\", \"3\"]",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 126,
+          "line": 126,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": [
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "block": "resource",
+      "field": "allocation_method",
+      "resource": "azurerm_public_ip.nat",
+      "source": {
+        "endLine": 31,
+        "line": 31,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Static",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 31,
+          "line": 31,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Static"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_public_ip.nat",
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 30,
+          "line": 30,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_public_ip.nat",
+      "source": {
+        "endLine": 28,
+        "line": 28,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+        "references": [
+          "local.environment",
+          "local.resource_suffix",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 28,
+          "line": 28,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_public_ip.nat",
+      "source": {
+        "endLine": 29,
+        "line": 29,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 29,
+          "line": 29,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "sku",
+      "resource": "azurerm_public_ip.nat",
+      "source": {
+        "endLine": 32,
+        "line": 32,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Standard",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 32,
+          "line": 32,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Standard"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "zones",
+      "resource": "azurerm_public_ip.nat",
+      "source": {
+        "endLine": 33,
+        "line": 33,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "[\"1\", \"2\", \"3\"]",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 33,
+          "line": 33,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": [
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_public_ip_prefix.nat",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 20,
+          "line": 20,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_public_ip_prefix.nat",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+        "references": [
+          "local.environment",
+          "local.resource_suffix",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 18,
+          "line": 18,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "prefix_length",
+      "resource": "azurerm_public_ip_prefix.nat",
+      "source": {
+        "endLine": 21,
+        "line": 21,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "var.public_ip_prefix_length [INPUT DEFAULT: var.public_ip_prefix_length default 31]",
+      "value": {
+        "display": "var.public_ip_prefix_length",
+        "references": [
+          "var.public_ip_prefix_length"
+        ],
+        "source": {
+          "endLine": 21,
+          "line": 21,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_public_ip_prefix.nat",
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 19,
+          "line": 19,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "sku",
+      "resource": "azurerm_public_ip_prefix.nat",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Standard",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 22,
+          "line": 22,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Standard"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "zones",
+      "resource": "azurerm_public_ip_prefix.nat",
+      "source": {
+        "endLine": 23,
+        "line": 23,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "[\"1\", \"2\", \"3\"]",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 23,
+          "line": 23,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": [
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 13,
+        "line": 13,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "local.location",
+      "value": {
+        "display": "local.location",
+        "references": [
+          "local.location"
+        ],
+        "source": {
+          "endLine": 13,
+          "line": 13,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "local.resource_group_name",
+      "value": {
+        "display": "local.resource_group_name",
+        "references": [
+          "local.resource_group_name"
+        ],
+        "source": {
+          "endLine": 12,
+          "line": 12,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "account_replication_type",
+      "resource": "azurerm_storage_account.flow_logs",
+      "source": {
+        "endLine": 155,
+        "line": 155,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "LRS",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 155,
+          "line": 155,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "LRS"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "account_tier",
+      "resource": "azurerm_storage_account.flow_logs",
+      "source": {
+        "endLine": 154,
+        "line": 154,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Standard",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 154,
+          "line": 154,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Standard"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_storage_account.flow_logs",
+      "source": {
+        "endLine": 153,
+        "line": 153,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 153,
+          "line": 153,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "min_tls_version",
+      "resource": "azurerm_storage_account.flow_logs",
+      "source": {
+        "endLine": 156,
+        "line": 156,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "TLS1_2",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 156,
+          "line": 156,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "TLS1_2"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_storage_account.flow_logs",
+      "source": {
+        "endLine": 151,
+        "line": 151,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.resource_suffix, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix, var.project_name",
+        "references": [
+          "local.resource_suffix",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 151,
+          "line": 151,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_storage_account.flow_logs",
+      "source": {
+        "endLine": 152,
+        "line": 152,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 152,
+          "line": 152,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "address_prefixes",
+      "resource": "azurerm_subnet.bastion",
+      "source": {
+        "endLine": 81,
+        "line": 81,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "[var.bastion_subnet_prefix] [INPUT DEFAULT: var.bastion_subnet_prefix default 10.0.255.0/27]",
+      "value": {
+        "display": "[var.bastion_subnet_prefix]",
+        "references": [
+          "var.bastion_subnet_prefix"
+        ],
+        "source": {
+          "endLine": 81,
+          "line": 81,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_subnet.bastion",
+      "source": {
+        "endLine": 78,
+        "line": 78,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "AzureBastionSubnet",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 78,
+          "line": 78,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AzureBastionSubnet"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_subnet.bastion",
+      "source": {
+        "endLine": 79,
+        "line": 79,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 79,
+          "line": 79,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "virtual_network_name",
+      "resource": "azurerm_subnet.bastion",
+      "source": {
+        "endLine": 80,
+        "line": 80,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_virtual_network.main.name",
+      "value": {
+        "display": "azurerm_virtual_network.main.name",
+        "references": [
+          "azurerm_virtual_network.main"
+        ],
+        "source": {
+          "endLine": 80,
+          "line": 80,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "address_prefixes",
+      "resource": "azurerm_subnet.workload",
+      "source": {
+        "endLine": 69,
+        "line": 69,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "[var.workload_subnet_prefix] [INPUT DEFAULT: var.workload_subnet_prefix default 10.0.1.0/24]",
+      "value": {
+        "display": "[var.workload_subnet_prefix]",
+        "references": [
+          "var.workload_subnet_prefix"
+        ],
+        "source": {
+          "endLine": 69,
+          "line": 69,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_subnet.workload",
+      "source": {
+        "endLine": 66,
+        "line": 66,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "snet-workload",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 66,
+          "line": 66,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "snet-workload"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_subnet.workload",
+      "source": {
+        "endLine": 67,
+        "line": 67,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 67,
+          "line": 67,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "virtual_network_name",
+      "resource": "azurerm_subnet.workload",
+      "source": {
+        "endLine": 68,
+        "line": 68,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_virtual_network.main.name",
+      "value": {
+        "display": "azurerm_virtual_network.main.name",
+        "references": [
+          "azurerm_virtual_network.main"
+        ],
+        "source": {
+          "endLine": 68,
+          "line": 68,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "nat_gateway_id",
+      "resource": "azurerm_subnet_nat_gateway_association.workload",
+      "source": {
+        "endLine": 74,
+        "line": 74,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_nat_gateway.main.id",
+      "value": {
+        "display": "azurerm_nat_gateway.main.id",
+        "references": [
+          "azurerm_nat_gateway.main"
+        ],
+        "source": {
+          "endLine": 74,
+          "line": 74,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "subnet_id",
+      "resource": "azurerm_subnet_nat_gateway_association.workload",
+      "source": {
+        "endLine": 73,
+        "line": 73,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_subnet.main.id",
+      "value": {
+        "display": "azurerm_subnet.main.id",
+        "references": [
+          "azurerm_subnet.main"
+        ],
+        "source": {
+          "endLine": 73,
+          "line": 73,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "network_security_group_id",
+      "resource": "azurerm_subnet_network_security_group_association.workload",
+      "source": {
+        "endLine": 117,
+        "line": 117,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_network_security_group.main.id",
+      "value": {
+        "display": "azurerm_network_security_group.main.id",
+        "references": [
+          "azurerm_network_security_group.main"
+        ],
+        "source": {
+          "endLine": 117,
+          "line": 117,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "subnet_id",
+      "resource": "azurerm_subnet_network_security_group_association.workload",
+      "source": {
+        "endLine": 116,
+        "line": 116,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_subnet.main.id",
+      "value": {
+        "display": "azurerm_subnet.main.id",
+        "references": [
+          "azurerm_subnet.main"
+        ],
+        "source": {
+          "endLine": 116,
+          "line": 116,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_monitoring ? 1 : 0 [INPUT DEFAULT: var.enable_monitoring default true]",
+      "value": {
+        "display": "var.enable_monitoring ? 1 : 0",
+        "references": [
+          "var.enable_monitoring"
+        ],
+        "source": {
+          "endLine": 16,
+          "line": 16,
+          "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 19,
+          "line": 19,
+          "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 17,
+        "line": 17,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "id-nat-gateway-secure-egress",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 17,
+          "line": 17,
+          "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "id-nat-gateway-secure-egress"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 18,
+          "line": 18,
+          "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "address_space",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 61,
+        "line": 61,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "[var.vnet_address_space] [INPUT DEFAULT: var.vnet_address_space default 10.0.0.0/16]",
+      "value": {
+        "display": "[var.vnet_address_space]",
+        "references": [
+          "var.vnet_address_space"
+        ],
+        "source": {
+          "endLine": 61,
+          "line": 61,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 60,
+        "line": 60,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 60,
+          "line": 60,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 58,
+        "line": 58,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+        "references": [
+          "local.environment",
+          "local.resource_suffix",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 58,
+          "line": 58,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 59,
+        "line": 59,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 59,
+          "line": 59,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "length",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "6",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 6,
+          "line": 6,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 6
+      }
+    },
+    {
+      "block": "resource",
+      "field": "upper",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      },
+      "text": "false",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 8,
+          "line": 8,
+          "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": false
+      }
+    }
+  ],
+  "sourceDirectory": "networking/nat-gateway-secure-egress",
+  "status": "diagnostic-draft",
+  "unprojectedFields": [
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_bastion_host.main",
+      "source": {
+        "endLine": 134,
+        "line": 134,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_nat_gateway.main",
+      "source": {
+        "endLine": 44,
+        "line": 44,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_network_security_group.workload",
+      "source": {
+        "endLine": 88,
+        "line": 88,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_network_watcher.main",
+      "source": {
+        "endLine": 147,
+        "line": 147,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_public_ip.bastion",
+      "source": {
+        "endLine": 127,
+        "line": 127,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_public_ip.nat",
+      "source": {
+        "endLine": 34,
+        "line": 34,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_public_ip_prefix.nat",
+      "source": {
+        "endLine": 24,
+        "line": 24,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_storage_account.flow_logs",
+      "source": {
+        "endLine": 157,
+        "line": 157,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "networking/nat-gateway-secure-egress/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 62,
+        "line": 62,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "version": "1.0.0"
+}

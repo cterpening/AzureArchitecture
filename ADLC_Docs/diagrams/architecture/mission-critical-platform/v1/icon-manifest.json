@@ -1,0 +1,40 @@
+{
+  "iconMap": {
+    "azurerm_cdn_frontdoor_firewall_policy": {
+      "path": "assets/icons/b790e4e7b7617c8155025ab238cfab39a303df74dc030dbe9943a6eef2732255.svg",
+      "sha256": "b790e4e7b7617c8155025ab238cfab39a303df74dc030dbe9943a6eef2732255",
+      "sourcePath": "Icons/networking/10362-icon-service-Web-Application-Firewall-Policies(WAF).svg"
+    },
+    "azurerm_cdn_frontdoor_profile": {
+      "path": "assets/icons/b2e9c9a8b091a0694532257354dea94bb8c65b33876826e44dbc9b2aae01cf17.svg",
+      "sha256": "b2e9c9a8b091a0694532257354dea94bb8c65b33876826e44dbc9b2aae01cf17",
+      "sourcePath": "Icons/networking/10073-icon-service-Front-Door-and-CDN-Profiles.svg"
+    },
+    "azurerm_cosmosdb_account": {
+      "path": "assets/icons/b6f1f2afac15762d1de44366d34984c5a3e6e58f94d9e81407ac01565212e8e3.svg",
+      "sha256": "b6f1f2afac15762d1de44366d34984c5a3e6e58f94d9e81407ac01565212e8e3",
+      "sourcePath": "Icons/databases/10121-icon-service-Azure-Cosmos-DB.svg"
+    },
+    "azurerm_eventhub_namespace": {
+      "path": "assets/icons/55187fecea1de7b135e53cc100bc765ad06ab419365263456bf548906c3107f8.svg",
+      "sha256": "55187fecea1de7b135e53cc100bc765ad06ab419365263456bf548906c3107f8",
+      "sourcePath": "Icons/analytics/00039-icon-service-Event-Hubs.svg"
+    },
+    "azurerm_key_vault": {
+      "path": "assets/icons/712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97.svg",
+      "sha256": "712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97",
+      "sourcePath": "Icons/security/10245-icon-service-Key-Vaults.svg"
+    },
+    "azurerm_kubernetes_cluster": {
+      "path": "assets/icons/81954a481503057498d543a51863b2eb4673284e109662cdc421051d11dba25c.svg",
+      "sha256": "81954a481503057498d543a51863b2eb4673284e109662cdc421051d11dba25c",
+      "sourcePath": "Icons/containers/10023-icon-service-Kubernetes-Services.svg"
+    },
+    "azurerm_kubernetes_cluster_node_pool": {
+      "path": "assets/icons/81954a481503057498d543a51863b2eb4673284e109662cdc421051d11dba25c.svg",
+      "sha256": "81954a481503057498d543a51863b2eb4673284e109662cdc421051d11dba25c",
+      "sourcePath": "Icons/containers/10023-icon-service-Kubernetes-Services.svg"
+    }
+  },
+  "version": "1.0.0"
+}

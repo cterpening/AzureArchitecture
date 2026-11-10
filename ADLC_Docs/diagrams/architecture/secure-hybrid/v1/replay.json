@@ -1,0 +1,11 @@
+{
+  "options": {
+    "allowDiagnosticDraft": true,
+    "engine": "terraform",
+    "generatedAtUtc": "2026-10-24T12:00:00Z",
+    "referenceUrl": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/secure-vnet-dmz",
+    "sourceDirectory": "networking/secure-hybrid-network",
+    "title": "Secure hybrid network"
+  },
+  "version": "2.2.0"
+}

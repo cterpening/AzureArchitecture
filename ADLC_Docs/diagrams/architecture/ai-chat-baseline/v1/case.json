@@ -1,0 +1,18 @@
+{
+  "id": "ai-chat-baseline",
+  "notes": [
+    "The original Microsoft link now redirects to the Foundry chat baseline. This Terraform declares an OpenAI account and App Service orchestration settings, not a Foundry resource/project or Agent Service. Those services are not invented.",
+    "Connections from the app show endpoint/configuration references, not proven application behavior or an observed RAG request sequence. No search index or indexer resource is declared.",
+    "Private endpoints are inside their subnet; the PaaS services remain outside the VNet boundary. VNet integration and private access are conditional on enable_private_endpoints.",
+    "The source mixes managed-identity role assignments with Key Vault references to service keys. Secret values and connection strings are excluded from this package.",
+    "Two cognitive deployment declarations exist: gpt4 and embedding. Defaults and names are not an assertion about currently deployed or available model versions."
+  ],
+  "reference": {
+    "current": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-chat",
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-openai-e2e-chat",
+    "reviewedOn": "2026-10-24"
+  },
+  "source": "ai-ml/azure-openai-chat-baseline",
+  "summary": "A complex AI application spanning App Service, OpenAI models, Search, Cosmos DB, document storage, identity, private endpoints and monitoring. Separate views expose application configuration, network placement and data/access settings.",
+  "title": "Enterprise AI chat architecture"
+}

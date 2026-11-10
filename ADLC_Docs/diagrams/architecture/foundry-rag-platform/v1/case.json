@@ -1,0 +1,17 @@
+{
+  "id": "foundry-rag-platform",
+  "notes": [
+    "RAG implementation gap: There is no declared Search index, indexer, vector schema, embedding pipeline or running retrieval workload in the selected Terraform. Containers and endpoint references are infrastructure inputs.",
+    "Access scope: Exact role names and conditions are on the identity sheets. A role assignment does not prove effective permissions, a running agent, retrieval quality or successful data access.",
+    "The original Microsoft reference URL could not be retrieved during this review. It is preserved; no article-to-code parity claim is made."
+  ],
+  "reference": {
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/rag-solution-design-and-evaluation-guide",
+    "reviewStatus": "original-url-unavailable-in-browser-tool",
+    "reviewedOn": "2026-10-25"
+  },
+  "source": "ai-ml/azure-ai-foundry-rag",
+  "summary": "Foundry RAG application infrastructure with configured relationships and detailed source sheets.",
+  "teamVersion": "v1",
+  "title": "Foundry RAG application infrastructure"
+}
