@@ -1,0 +1,1413 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.9c53dfc18476eebe8881",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:137"
+      ],
+      "from": "node.f04678fc62265ab28a39",
+      "id": "edge.039747e52143e09ee90a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:5"
+      ],
+      "from": "node.9896d1e7eb7ccaf3019c",
+      "id": "edge.06aa3f6dcd33ce4633bd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:4"
+      ],
+      "from": "node.de210dc5348ad4942e1f",
+      "id": "edge.072b1301b34ab73a2bda",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:38"
+      ],
+      "from": "node.1cb0c4dad62f59c8c0ce",
+      "id": "edge.0cc893895ba475713c5c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:147"
+      ],
+      "from": "node.3b7471855bf184b2e862",
+      "id": "edge.0f6913e4cdefc47e3d23",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:15"
+      ],
+      "from": "node.d0f9123fdba709eb1f28",
+      "id": "edge.10c6af3db11086f63807",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9896d1e7eb7ccaf3019c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/app-gateway.tf:30"
+      ],
+      "from": "node.0287f2db9ae04a86b20d",
+      "id": "edge.15d7fa550f4cd1c812b0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f04678fc62265ab28a39",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:14"
+      ],
+      "from": "node.d0f9123fdba709eb1f28",
+      "id": "edge.1c6fc7b0c810e0c348e0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:86"
+      ],
+      "from": "node.230b2ae954cad95472e4",
+      "id": "edge.20acc96481d1041bb116",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.d5a95896094839b4e14b",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:60"
+      ],
+      "from": "node.230b2ae954cad95472e4",
+      "id": "edge.24ec3382e9dbe26128f1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/monitoring.tf:17"
+      ],
+      "from": "node.a21586ce85e16d4d7935",
+      "id": "edge.2c05189dc9100cd972a5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:23"
+      ],
+      "from": "node.d5a95896094839b4e14b",
+      "id": "edge.2e8f1064b2092871b139",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0d338fdd93bbe99b35a3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:124"
+      ],
+      "from": "node.4145dc53607d654e9823",
+      "id": "edge.350689eb7d6b842731fb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cb08111569eb7cfe8c37",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/monitoring.tf:70"
+      ],
+      "from": "node.1e5ea70e41a7743b602a",
+      "id": "edge.36a2cc9080d16a79d6e2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1284bce3e0f7985b9f97",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:130"
+      ],
+      "from": "node.3589b86a298be96e6ca1",
+      "id": "edge.379bc7f9c948ab14e2a4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a5e527cc41b4b1b1c634",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:3"
+      ],
+      "from": "node.de210dc5348ad4942e1f",
+      "id": "edge.3982627890528cedbb16",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:44"
+      ],
+      "from": "node.1cb0c4dad62f59c8c0ce",
+      "id": "edge.3d340872a0a87cf9c031",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.d5a95896094839b4e14b",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/monitoring.tf:29"
+      ],
+      "from": "node.8b1288919ad0d0dfb5b2",
+      "id": "edge.420ba598cb948af4cd35",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0287f2db9ae04a86b20d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:156"
+      ],
+      "from": "node.e8893cbd46747a8ea766",
+      "id": "edge.470bedc0940785d129e8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3b7471855bf184b2e862",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:39"
+      ],
+      "from": "node.55ccdfae3bf614b96f47",
+      "id": "edge.549effce4d46b6f87c2b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9896d1e7eb7ccaf3019c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/monitoring.tf:20"
+      ],
+      "from": "node.a21586ce85e16d4d7935",
+      "id": "edge.561f471c0062a8298398",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1284bce3e0f7985b9f97",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/app-gateway.tf:15"
+      ],
+      "from": "node.0287f2db9ae04a86b20d",
+      "id": "edge.5cd52df1bd0bd35565af",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d0f9123fdba709eb1f28",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/key-vault.tf:82"
+      ],
+      "from": "node.c353703c044beefd8df1",
+      "id": "edge.5f6dad577e29da75bf18",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.38f4f31120dd121183f6",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:62"
+      ],
+      "from": "node.230b2ae954cad95472e4",
+      "id": "edge.5fd639225f9513ce1f1c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7dc5bae996377feedacf",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/monitoring.tf:30"
+      ],
+      "from": "node.8b1288919ad0d0dfb5b2",
+      "id": "edge.60eb81c25d0938272d66",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1284bce3e0f7985b9f97",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/monitoring.tf:5"
+      ],
+      "from": "node.1284bce3e0f7985b9f97",
+      "id": "edge.6320d7532ffe8b184652",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/rbac.tf:5"
+      ],
+      "from": "node.80aea48f0eeabf61bf40",
+      "id": "edge.6385c833e6b88ae6b8c6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.de210dc5348ad4942e1f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/monitoring.tf:54"
+      ],
+      "from": "node.75fee04f747a4270ce38",
+      "id": "edge.6822dce65009e7c80ede",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1284bce3e0f7985b9f97",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:14"
+      ],
+      "from": "node.d5a95896094839b4e14b",
+      "id": "edge.6e5051bdda2197f758ef",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/key-vault.tf:4"
+      ],
+      "from": "node.29d3b64ecdcf5af210e3",
+      "id": "edge.70a78fc85ee16c91fef2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/key-vault.tf:61"
+      ],
+      "from": "node.8858a40cccca48c90ab7",
+      "id": "edge.724fa4d5fadb6ac13518",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.29d3b64ecdcf5af210e3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:54"
+      ],
+      "from": "node.7dc5bae996377feedacf",
+      "id": "edge.763c68ee10fc8f1d348d",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.d5a95896094839b4e14b",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/key-vault.tf:5"
+      ],
+      "from": "node.29d3b64ecdcf5af210e3",
+      "id": "edge.7aaabaf3e01e61bbff01",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:51"
+      ],
+      "from": "node.7dc5bae996377feedacf",
+      "id": "edge.7abc02331061c779bf1e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:52"
+      ],
+      "from": "node.7dc5bae996377feedacf",
+      "id": "edge.7bddfd3ca2c88bc902b5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a21586ce85e16d4d7935",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/app-gateway.tf:5"
+      ],
+      "from": "node.0287f2db9ae04a86b20d",
+      "id": "edge.7ded0dc8d1a433dc927f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/key-vault.tf:63"
+      ],
+      "from": "node.8858a40cccca48c90ab7",
+      "id": "edge.81fbaf295225c2e6f1b3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.de210dc5348ad4942e1f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:23"
+      ],
+      "from": "node.0d338fdd93bbe99b35a3",
+      "id": "edge.83b4876ff4418ea7d6ec",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9896d1e7eb7ccaf3019c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:157"
+      ],
+      "from": "node.e8893cbd46747a8ea766",
+      "id": "edge.847281b8d121290df11c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9896d1e7eb7ccaf3019c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:136"
+      ],
+      "from": "node.f04678fc62265ab28a39",
+      "id": "edge.8679019360aa9ed6ed40",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/key-vault.tf:80"
+      ],
+      "from": "node.c353703c044beefd8df1",
+      "id": "edge.8abb62c743f6ba661cb5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.29d3b64ecdcf5af210e3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/monitoring.tf:69"
+      ],
+      "from": "node.1e5ea70e41a7743b602a",
+      "id": "edge.8ba40ac1facc25e0bfde",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.29d3b64ecdcf5af210e3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/app-gateway.tf:35"
+      ],
+      "from": "node.0287f2db9ae04a86b20d",
+      "id": "edge.8da8e2d634727805b83b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d5a95896094839b4e14b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:4"
+      ],
+      "from": "node.9896d1e7eb7ccaf3019c",
+      "id": "edge.99ed6068e99084908afe",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:46"
+      ],
+      "from": "node.cb08111569eb7cfe8c37",
+      "id": "edge.a0e42fb57a497ebf5243",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:28"
+      ],
+      "from": "node.d5a95896094839b4e14b",
+      "id": "edge.a4997c0cf7ed25fbd515",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.de210dc5348ad4942e1f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:13"
+      ],
+      "from": "node.d5a95896094839b4e14b",
+      "id": "edge.a79958ca5907352d3523",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:47"
+      ],
+      "from": "node.cb08111569eb7cfe8c37",
+      "id": "edge.acc27f3c9a2141dd3bea",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:92"
+      ],
+      "from": "node.a5e527cc41b4b1b1c634",
+      "id": "edge.acef3e264c5903c5e4b1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:91"
+      ],
+      "from": "node.a5e527cc41b4b1b1c634",
+      "id": "edge.b74e1d57a910bff34f1e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:38"
+      ],
+      "from": "node.55ccdfae3bf614b96f47",
+      "id": "edge.ba1efc208bad982c27c4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/rbac.tf:3"
+      ],
+      "from": "node.80aea48f0eeabf61bf40",
+      "id": "edge.c1b1643f12514cc184f8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.29d3b64ecdcf5af210e3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:61"
+      ],
+      "from": "node.230b2ae954cad95472e4",
+      "id": "edge.c39e1dcaa6a208cf08ad",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d5a95896094839b4e14b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:129"
+      ],
+      "from": "node.3589b86a298be96e6ca1",
+      "id": "edge.c90c0417b007ddf8ac96",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0d338fdd93bbe99b35a3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:123"
+      ],
+      "from": "node.4145dc53607d654e9823",
+      "id": "edge.c9e5763709c81b0719d5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d0f9123fdba709eb1f28",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:50"
+      ],
+      "from": "node.7dc5bae996377feedacf",
+      "id": "edge.ce00b3db6d22d452b750",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d5a95896094839b4e14b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/app-gateway.tf:4"
+      ],
+      "from": "node.0287f2db9ae04a86b20d",
+      "id": "edge.d4c593b6f0e888e23865",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/monitoring.tf:6"
+      ],
+      "from": "node.1284bce3e0f7985b9f97",
+      "id": "edge.e3105e8a901b53cef0e7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/monitoring.tf:18"
+      ],
+      "from": "node.a21586ce85e16d4d7935",
+      "id": "edge.ea0b11b497b1f08a778b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:22"
+      ],
+      "from": "node.0d338fdd93bbe99b35a3",
+      "id": "edge.ea88302598f22f68d4d9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:155"
+      ],
+      "from": "node.e8893cbd46747a8ea766",
+      "id": "edge.f6db6e960866e4e157e7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eb674fa84a51993c2249",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:37"
+      ],
+      "from": "node.1cb0c4dad62f59c8c0ce",
+      "id": "edge.fae130892e780e6ddab4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d5a95896094839b4e14b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/monitoring.tf:53"
+      ],
+      "from": "node.75fee04f747a4270ce38",
+      "id": "edge.fc0ac01660184d82cd89",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d5a95896094839b4e14b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/key-vault.tf:24"
+      ],
+      "from": "node.38f4f31120dd121183f6",
+      "id": "edge.fca31d47bd056131e824",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.29d3b64ecdcf5af210e3",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+    "Source references do not prove runtime traffic or effective permissions.",
+    "Configuration sheets are target-owned presentation; portable adapter coverage is unchanged."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:11"
+      ],
+      "groupId": null,
+      "id": "node.d5a95896094839b4e14b",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_api_management.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "api management"
+      },
+      "riskRefs": [],
+      "type": "azurerm_api_management"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:58"
+      ],
+      "groupId": null,
+      "id": "node.230b2ae954cad95472e4",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_api_management_diagnostic.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "api management diagnostic"
+      },
+      "riskRefs": [],
+      "type": "azurerm_api_management_diagnostic"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:48"
+      ],
+      "groupId": null,
+      "id": "node.7dc5bae996377feedacf",
+      "label": "appinsights",
+      "metadata": {
+        "address": "azurerm_api_management_logger.appinsights",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "api management logger"
+      },
+      "riskRefs": [],
+      "type": "azurerm_api_management_logger"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:35"
+      ],
+      "groupId": null,
+      "id": "node.1cb0c4dad62f59c8c0ce",
+      "label": "backend api",
+      "metadata": {
+        "address": "azurerm_api_management_product.backend_api",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "api management product"
+      },
+      "riskRefs": [],
+      "type": "azurerm_api_management_product"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/app-gateway.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.0287f2db9ae04a86b20d",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_application_gateway.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "application gateway"
+      },
+      "riskRefs": [],
+      "type": "azurerm_application_gateway"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/monitoring.tf:14"
+      ],
+      "groupId": null,
+      "id": "node.a21586ce85e16d4d7935",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_application_insights.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "application insights"
+      },
+      "riskRefs": [],
+      "type": "azurerm_application_insights"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/key-vault.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.29d3b64ecdcf5af210e3",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_key_vault.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/key-vault.tf:60"
+      ],
+      "groupId": null,
+      "id": "node.8858a40cccca48c90ab7",
+      "label": "apim",
+      "metadata": {
+        "address": "azurerm_key_vault_access_policy.apim",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault access policy"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_access_policy"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/key-vault.tf:23"
+      ],
+      "groupId": null,
+      "id": "node.38f4f31120dd121183f6",
+      "label": "current user",
+      "metadata": {
+        "address": "azurerm_key_vault_access_policy.current_user",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault access policy"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_access_policy"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/key-vault.tf:77"
+      ],
+      "groupId": null,
+      "id": "node.c353703c044beefd8df1",
+      "label": "example backend url",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.example_backend_url",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/monitoring.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.1284bce3e0f7985b9f97",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_log_analytics_workspace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "log analytics workspace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_log_analytics_workspace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/monitoring.tf:50"
+      ],
+      "groupId": null,
+      "id": "node.75fee04f747a4270ce38",
+      "label": "apim",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.apim",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/monitoring.tf:26"
+      ],
+      "groupId": null,
+      "id": "node.8b1288919ad0d0dfb5b2",
+      "label": "app gateway",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.app_gateway",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/monitoring.tf:66"
+      ],
+      "groupId": null,
+      "id": "node.1e5ea70e41a7743b602a",
+      "label": "key vault",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.key_vault",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:89"
+      ],
+      "groupId": null,
+      "id": "node.a5e527cc41b4b1b1c634",
+      "label": "apim",
+      "metadata": {
+        "address": "azurerm_network_security_group.apim",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:44"
+      ],
+      "groupId": null,
+      "id": "node.cb08111569eb7cfe8c37",
+      "label": "app gateway",
+      "metadata": {
+        "address": "azurerm_network_security_group.app_gateway",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:145"
+      ],
+      "groupId": null,
+      "id": "node.3b7471855bf184b2e862",
+      "label": "apim",
+      "metadata": {
+        "address": "azurerm_private_dns_zone.apim",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns zone"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_zone"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:153"
+      ],
+      "groupId": null,
+      "id": "node.e8893cbd46747a8ea766",
+      "label": "apim",
+      "metadata": {
+        "address": "azurerm_private_dns_zone_virtual_network_link.apim",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns zone virtual network link"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_zone_virtual_network_link"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:134"
+      ],
+      "groupId": null,
+      "id": "node.f04678fc62265ab28a39",
+      "label": "app gateway",
+      "metadata": {
+        "address": "azurerm_public_ip.app_gateway",
+        "evidenceKind": "declared-source",
+        "role": "public",
+        "typeLabel": "Public IP"
+      },
+      "riskRefs": [],
+      "type": "azurerm_public_ip"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/resource-group.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.eb674fa84a51993c2249",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/rbac.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.80aea48f0eeabf61bf40",
+      "label": "apim key vault secrets",
+      "metadata": {
+        "address": "azurerm_role_assignment.apim_key_vault_secrets",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:20"
+      ],
+      "groupId": null,
+      "id": "node.0d338fdd93bbe99b35a3",
+      "label": "apim",
+      "metadata": {
+        "address": "azurerm_subnet.apim",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:12"
+      ],
+      "groupId": null,
+      "id": "node.d0f9123fdba709eb1f28",
+      "label": "app gateway",
+      "metadata": {
+        "address": "azurerm_subnet.app_gateway",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:36"
+      ],
+      "groupId": null,
+      "id": "node.55ccdfae3bf614b96f47",
+      "label": "backend",
+      "metadata": {
+        "address": "azurerm_subnet.backend",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:128"
+      ],
+      "groupId": null,
+      "id": "node.3589b86a298be96e6ca1",
+      "label": "apim",
+      "metadata": {
+        "address": "azurerm_subnet_network_security_group_association.apim",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "Subnet NSG association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_network_security_group_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:122"
+      ],
+      "groupId": null,
+      "id": "node.4145dc53607d654e9823",
+      "label": "app gateway",
+      "metadata": {
+        "address": "azurerm_subnet_network_security_group_association.app_gateway",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "Subnet NSG association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_network_security_group_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/api-management.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.de210dc5348ad4942e1f",
+      "label": "apim",
+      "metadata": {
+        "address": "azurerm_user_assigned_identity.apim",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "user assigned identity"
+      },
+      "riskRefs": [],
+      "type": "azurerm_user_assigned_identity"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/networking.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.9896d1e7eb7ccaf3019c",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_virtual_network.main",
+        "evidenceKind": "declared-source",
+        "role": "network",
+        "typeLabel": "Virtual network"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_network"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/api-gateway-application-gateway/locals.tf:36"
+      ],
+      "groupId": null,
+      "id": "node.f0f492db38704bec169b",
+      "label": "suffix",
+      "metadata": {
+        "address": "random_string.suffix",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random string"
+      },
+      "riskRefs": [],
+      "type": "random_string"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-25T20:00:00Z",
+    "generator": "team-source-documentation/1.0.0",
+    "inputRefs": [
+      "integration/api-gateway-application-gateway/api-management.tf:11",
+      "integration/api-gateway-application-gateway/api-management.tf:13",
+      "integration/api-gateway-application-gateway/api-management.tf:14",
+      "integration/api-gateway-application-gateway/api-management.tf:2",
+      "integration/api-gateway-application-gateway/api-management.tf:23",
+      "integration/api-gateway-application-gateway/api-management.tf:28",
+      "integration/api-gateway-application-gateway/api-management.tf:3",
+      "integration/api-gateway-application-gateway/api-management.tf:35",
+      "integration/api-gateway-application-gateway/api-management.tf:37",
+      "integration/api-gateway-application-gateway/api-management.tf:38",
+      "integration/api-gateway-application-gateway/api-management.tf:4",
+      "integration/api-gateway-application-gateway/api-management.tf:44",
+      "integration/api-gateway-application-gateway/api-management.tf:48",
+      "integration/api-gateway-application-gateway/api-management.tf:50",
+      "integration/api-gateway-application-gateway/api-management.tf:51",
+      "integration/api-gateway-application-gateway/api-management.tf:52",
+      "integration/api-gateway-application-gateway/api-management.tf:54",
+      "integration/api-gateway-application-gateway/api-management.tf:58",
+      "integration/api-gateway-application-gateway/api-management.tf:60",
+      "integration/api-gateway-application-gateway/api-management.tf:61",
+      "integration/api-gateway-application-gateway/api-management.tf:62",
+      "integration/api-gateway-application-gateway/api-management.tf:86",
+      "integration/api-gateway-application-gateway/app-gateway.tf:15",
+      "integration/api-gateway-application-gateway/app-gateway.tf:2",
+      "integration/api-gateway-application-gateway/app-gateway.tf:30",
+      "integration/api-gateway-application-gateway/app-gateway.tf:35",
+      "integration/api-gateway-application-gateway/app-gateway.tf:4",
+      "integration/api-gateway-application-gateway/app-gateway.tf:5",
+      "integration/api-gateway-application-gateway/key-vault.tf:2",
+      "integration/api-gateway-application-gateway/key-vault.tf:23",
+      "integration/api-gateway-application-gateway/key-vault.tf:24",
+      "integration/api-gateway-application-gateway/key-vault.tf:4",
+      "integration/api-gateway-application-gateway/key-vault.tf:5",
+      "integration/api-gateway-application-gateway/key-vault.tf:60",
+      "integration/api-gateway-application-gateway/key-vault.tf:61",
+      "integration/api-gateway-application-gateway/key-vault.tf:63",
+      "integration/api-gateway-application-gateway/key-vault.tf:77",
+      "integration/api-gateway-application-gateway/key-vault.tf:80",
+      "integration/api-gateway-application-gateway/key-vault.tf:82",
+      "integration/api-gateway-application-gateway/locals.tf:36",
+      "integration/api-gateway-application-gateway/monitoring.tf:14",
+      "integration/api-gateway-application-gateway/monitoring.tf:17",
+      "integration/api-gateway-application-gateway/monitoring.tf:18",
+      "integration/api-gateway-application-gateway/monitoring.tf:2",
+      "integration/api-gateway-application-gateway/monitoring.tf:20",
+      "integration/api-gateway-application-gateway/monitoring.tf:26",
+      "integration/api-gateway-application-gateway/monitoring.tf:29",
+      "integration/api-gateway-application-gateway/monitoring.tf:30",
+      "integration/api-gateway-application-gateway/monitoring.tf:5",
+      "integration/api-gateway-application-gateway/monitoring.tf:50",
+      "integration/api-gateway-application-gateway/monitoring.tf:53",
+      "integration/api-gateway-application-gateway/monitoring.tf:54",
+      "integration/api-gateway-application-gateway/monitoring.tf:6",
+      "integration/api-gateway-application-gateway/monitoring.tf:66",
+      "integration/api-gateway-application-gateway/monitoring.tf:69",
+      "integration/api-gateway-application-gateway/monitoring.tf:70",
+      "integration/api-gateway-application-gateway/networking.tf:12",
+      "integration/api-gateway-application-gateway/networking.tf:122",
+      "integration/api-gateway-application-gateway/networking.tf:123",
+      "integration/api-gateway-application-gateway/networking.tf:124",
+      "integration/api-gateway-application-gateway/networking.tf:128",
+      "integration/api-gateway-application-gateway/networking.tf:129",
+      "integration/api-gateway-application-gateway/networking.tf:130",
+      "integration/api-gateway-application-gateway/networking.tf:134",
+      "integration/api-gateway-application-gateway/networking.tf:136",
+      "integration/api-gateway-application-gateway/networking.tf:137",
+      "integration/api-gateway-application-gateway/networking.tf:14",
+      "integration/api-gateway-application-gateway/networking.tf:145",
+      "integration/api-gateway-application-gateway/networking.tf:147",
+      "integration/api-gateway-application-gateway/networking.tf:15",
+      "integration/api-gateway-application-gateway/networking.tf:153",
+      "integration/api-gateway-application-gateway/networking.tf:155",
+      "integration/api-gateway-application-gateway/networking.tf:156",
+      "integration/api-gateway-application-gateway/networking.tf:157",
+      "integration/api-gateway-application-gateway/networking.tf:2",
+      "integration/api-gateway-application-gateway/networking.tf:20",
+      "integration/api-gateway-application-gateway/networking.tf:22",
+      "integration/api-gateway-application-gateway/networking.tf:23",
+      "integration/api-gateway-application-gateway/networking.tf:36",
+      "integration/api-gateway-application-gateway/networking.tf:38",
+      "integration/api-gateway-application-gateway/networking.tf:39",
+      "integration/api-gateway-application-gateway/networking.tf:4",
+      "integration/api-gateway-application-gateway/networking.tf:44",
+      "integration/api-gateway-application-gateway/networking.tf:46",
+      "integration/api-gateway-application-gateway/networking.tf:47",
+      "integration/api-gateway-application-gateway/networking.tf:5",
+      "integration/api-gateway-application-gateway/networking.tf:89",
+      "integration/api-gateway-application-gateway/networking.tf:91",
+      "integration/api-gateway-application-gateway/networking.tf:92",
+      "integration/api-gateway-application-gateway/rbac.tf:2",
+      "integration/api-gateway-application-gateway/rbac.tf:3",
+      "integration/api-gateway-application-gateway/rbac.tf:5",
+      "integration/api-gateway-application-gateway/resource-group.tf:1"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "integration/api-gateway-application-gateway"
+  },
+  "title": "Application Gateway and API Management"
+}

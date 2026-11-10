@@ -1,0 +1,245 @@
+[
+  {
+    "case": {
+      "id": "devops-delivery-platform",
+      "title": "CI/CD application hosting and data platform",
+      "source": "devops/cicd-pipeline-azure-devops",
+      "summary": "CI/CD application hosting and data platform with configured relationships and detailed source sheets.",
+      "reference": {
+        "original": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/devops-dotnet-baseline",
+        "reviewedOn": "2026-10-25",
+        "reviewStatus": "article-read",
+        "current": "https://learn.microsoft.com/en-us/azure/devops/pipelines/architectures/devops-pipelines-baseline-architecture?view=azure-devops"
+      },
+      "notes": [
+        "Scope: The selected Terraform provisions application hosting and dependencies. Pipeline YAML, release execution, slot swaps and a working SQL connection are outside this source document.",
+        "Configuration depth: Companion sheets include SQL firewall ranges, retention policies, web runtime/TLS, autoscale rules and alert thresholds. Undeclared local.environment remains a source error.",
+        "The original Microsoft URL redirects to https://learn.microsoft.com/en-us/azure/devops/pipelines/architectures/devops-pipelines-baseline-architecture?view=azure-devops. The local Terraform remains the diagram evidence."
+      ],
+      "teamVersion": "v1"
+    },
+    "sheets": 14,
+    "settings": 277,
+    "resources": 38,
+    "declarations": 38,
+    "status": "diagnostic-draft"
+  },
+  {
+    "case": {
+      "id": "batch-compute-platform",
+      "title": "Azure Batch compute and data platform",
+      "source": "compute/batch-processing-azure-batch",
+      "summary": "Azure Batch compute and data platform with configured relationships and detailed source sheets.",
+      "reference": {
+        "original": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/batch/batch-processing",
+        "reviewedOn": "2026-10-25",
+        "reviewStatus": "original-url-unavailable-in-browser-tool"
+      },
+      "notes": [
+        "Pool detail: The Batch pool is documented with its account and on a dedicated settings sheet. VM image, fixed/automatic scaling templates, endpoint ports and identity remain source definitions; no jobs or tasks are inventoried.",
+        "Evidence limit: Identity grants are distinct from successful registry pulls or storage operations. Credentials and start-task command bodies are excluded; field omissions remain listed.",
+        "The original Microsoft reference URL could not be retrieved during this review. It is preserved; no article-to-code parity claim is made."
+      ],
+      "teamVersion": "v1"
+    },
+    "sheets": 17,
+    "settings": 271,
+    "resources": 32,
+    "declarations": 32,
+    "status": "diagnostic-draft"
+  },
+  {
+    "case": {
+      "id": "private-endpoint-hub",
+      "title": "Private endpoint hub and DNS resolution",
+      "source": "networking/private-endpoint-hub",
+      "summary": "Private endpoint hub and DNS resolution with configured relationships and detailed source sheets.",
+      "reference": {
+        "original": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network",
+        "reviewedOn": "2026-10-25",
+        "reviewStatus": "article-read"
+      },
+      "notes": [
+        "External spokes: The source accepts external spoke IDs and names. No spoke resource instances, reciprocal peerings or on-premises networks are invented.",
+        "DNS scope: Inbound/outbound endpoint settings are on the DNS endpoint sheet. No DNS forwarding ruleset is declared. These bindings do not prove name resolution from any client."
+      ],
+      "teamVersion": "v1"
+    },
+    "sheets": 10,
+    "settings": 137,
+    "resources": 25,
+    "declarations": 25,
+    "status": "diagnostic-draft"
+  },
+  {
+    "case": {
+      "id": "virtual-desktop-platform",
+      "title": "Virtual Desktop control plane and session hosts",
+      "source": "compute/azure-virtual-desktop",
+      "summary": "Virtual Desktop control plane and session hosts with configured relationships and detailed source sheets.",
+      "reference": {
+        "original": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/wvd/windows-virtual-desktop",
+        "reviewedOn": "2026-10-25",
+        "reviewStatus": "article-read",
+        "current": "https://learn.microsoft.com/en-us/azure/architecture/landing-zones/azure-virtual-desktop/design-guide?tabs=baseline"
+      },
+      "notes": [
+        "Enrollment and profile gaps: The selected Terraform has no VM-to-host-pool registration extension, domain-join extension or FSLogix mount configuration. VM placement is supported by NIC/subnet references; a functioning desktop session is not established.",
+        "Source conflict: Two declarations use azurerm_log_analytics_workspace.main. Neither is selected as the winner; diagnostics and all conflicting declarations remain in the coverage ledger.",
+        "The original Microsoft URL redirects to https://learn.microsoft.com/en-us/azure/architecture/landing-zones/azure-virtual-desktop/design-guide?tabs=baseline. The local Terraform remains the diagram evidence."
+      ],
+      "teamVersion": "v1"
+    },
+    "sheets": 11,
+    "settings": 127,
+    "resources": 22,
+    "declarations": 24,
+    "status": "diagnostic-draft"
+  },
+  {
+    "case": {
+      "id": "arc-hybrid-platform",
+      "title": "Azure Arc hybrid management platform",
+      "source": "industry/azure-arc",
+      "summary": "Azure Arc hybrid management platform with configured relationships and detailed source sheets.",
+      "reference": {
+        "original": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/arc-hybrid-kubernetes",
+        "reviewedOn": "2026-10-25",
+        "reviewStatus": "article-read"
+      },
+      "notes": [
+        "GitOps and machine scope: Flux settings, source branch/path and sync intervals are documented on their own sheet. Machine extensions accept external machine IDs; no Arc machine resource or discovered Kubernetes workload is invented.",
+        "Governance is declared intent: A policy definition/assignment does not establish remediation or compliance. The policy JSON body and protected extension settings are omitted from the safe projection. A repeated count attribute remains a source error."
+      ],
+      "teamVersion": "v1"
+    },
+    "sheets": 9,
+    "settings": 127,
+    "resources": 23,
+    "declarations": 24,
+    "status": "diagnostic-draft"
+  },
+  {
+    "case": {
+      "id": "foundry-rag-platform",
+      "title": "Foundry RAG application infrastructure",
+      "source": "ai-ml/azure-ai-foundry-rag",
+      "summary": "Foundry RAG application infrastructure with configured relationships and detailed source sheets.",
+      "reference": {
+        "original": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/rag-solution-design-and-evaluation-guide",
+        "reviewedOn": "2026-10-25",
+        "reviewStatus": "original-url-unavailable-in-browser-tool"
+      },
+      "notes": [
+        "RAG implementation gap: There is no declared Search index, indexer, vector schema, embedding pipeline or running retrieval workload in the selected Terraform. Containers and endpoint references are infrastructure inputs.",
+        "Access scope: Exact role names and conditions are on the identity sheets. A role assignment does not prove effective permissions, a running agent, retrieval quality or successful data access.",
+        "The original Microsoft reference URL could not be retrieved during this review. It is preserved; no article-to-code parity claim is made."
+      ],
+      "teamVersion": "v1"
+    },
+    "sheets": 11,
+    "settings": 117,
+    "resources": 22,
+    "declarations": 22,
+    "status": "diagnostic-draft"
+  },
+  {
+    "case": {
+      "id": "container-apps-platform",
+      "title": "Container Apps microservices platform",
+      "source": "compute/container-apps-microservices",
+      "summary": "Container Apps microservices platform with configured relationships and detailed source sheets.",
+      "reference": {
+        "original": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/serverless/microservices-with-container-apps",
+        "reviewedOn": "2026-10-25",
+        "reviewStatus": "article-read"
+      },
+      "notes": [
+        "App family detail: The environment includes a for_each Container App family. The runtime sheet shows image, CPU, memory, replicas and ingress conditions. Registry and messaging grants are shown separately; no application traffic is inferred.",
+        "Source conflict: Duplicate Log Analytics declarations prevent choosing a monitoring workspace. The Container Apps environment retains that unresolved reference in its configuration sheet.",
+        "Access scope: Exact role names and conditions are on the identity sheets. A role assignment does not prove registry authentication, effective permissions or successful messaging operations.",
+        "User approved the Worker Container App icon with the explicit Container App family label. The for_each declaration remains a family, not an inventory of deployed apps."
+      ],
+      "teamVersion": "v2"
+    },
+    "sheets": 11,
+    "settings": 107,
+    "resources": 20,
+    "declarations": 22,
+    "status": "diagnostic-draft"
+  },
+  {
+    "case": {
+      "id": "nat-egress-platform",
+      "title": "NAT egress and management networking",
+      "source": "networking/nat-gateway-secure-egress",
+      "summary": "NAT egress and management networking with configured relationships and detailed source sheets.",
+      "reference": {
+        "original": "https://learn.microsoft.com/en-us/azure/nat-gateway/nat-overview",
+        "reviewedOn": "2026-10-25",
+        "reviewStatus": "article-read"
+      },
+      "notes": [
+        "Broken source attachment: The NAT association targets azurerm_subnet.main, which is not declared. The NSG association also targets undeclared .main resources. No NAT-to-workload or NSG-to-workload connection is drawn.",
+        "No repair implied: The flow-log resource references azurerm_network_security_group.main rather than the declared .workload. NSG rule definitions remain documented, without claiming association, effective filtering or successful logging.",
+        "The original link is Microsoft service documentation, not an Azure Architecture Center article."
+      ],
+      "teamVersion": "v1"
+    },
+    "sheets": 11,
+    "settings": 115,
+    "resources": 21,
+    "declarations": 21,
+    "status": "diagnostic-draft"
+  },
+  {
+    "case": {
+      "id": "foundry-agent-platform",
+      "title": "Foundry agent baseline infrastructure",
+      "source": "ai-ml/azure-ai-foundry-agent-baseline",
+      "summary": "Foundry agent baseline infrastructure with configured relationships and detailed source sheets.",
+      "reference": {
+        "original": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-baseline-landing-zone",
+        "reviewedOn": "2026-10-25",
+        "reviewStatus": "article-read",
+        "current": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-landing-zone"
+      },
+      "notes": [
+        "Foundry naming is not a resource relationship: Both resources are azurerm_machine_learning_workspace with no Hub/Project kind or hub-to-project association in these blocks. No Foundry agent, tool connection, conversation store or runtime workflow is declared.",
+        "Access scope: Exact role names and conditions are on the identity sheets. A role assignment does not prove effective permissions, a running agent, retrieval quality or successful data access.",
+        "The original Microsoft URL redirects to https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-landing-zone. The local Terraform remains the diagram evidence."
+      ],
+      "teamVersion": "v1"
+    },
+    "sheets": 11,
+    "settings": 105,
+    "resources": 21,
+    "declarations": 21,
+    "status": "diagnostic-draft"
+  },
+  {
+    "case": {
+      "id": "serverless-api-platform",
+      "title": "Serverless API and data platform",
+      "source": "integration/serverless-api",
+      "summary": "Serverless API and data platform with configured relationships and detailed source sheets.",
+      "reference": {
+        "original": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/serverless/web-app",
+        "reviewedOn": "2026-10-25",
+        "reviewStatus": "article-read",
+        "current": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-get-started"
+      },
+      "notes": [
+        "Configured backend, not a tested API: The code provides an APIM backend/API URL. Deployment of function code, route behavior, API authentication and Cosmos queries were not executed. APIM XML policy content remains in the omission ledger.",
+        "Companion sheets: Review Cosmos partition keys/indexing, Function runtime and CORS, APIM API subscription setting, budgets, diagnostics and Key Vault permissions on their source-linked sheets.",
+        "The original Microsoft URL redirects to https://learn.microsoft.com/en-us/azure/azure-functions/functions-get-started. The local Terraform remains the diagram evidence."
+      ],
+      "teamVersion": "v1"
+    },
+    "sheets": 10,
+    "settings": 122,
+    "resources": 20,
+    "declarations": 20,
+    "status": "source-qualified-draft"
+  }
+]

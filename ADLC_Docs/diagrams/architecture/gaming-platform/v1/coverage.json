@@ -1,0 +1,890 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_api_management.main",
+      "resourceType": "azurerm_api_management",
+      "source": {
+        "endLine": 16,
+        "line": 1,
+        "path": "industry/gaming-backend/api-management.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_api_management_api.game_api",
+      "resourceType": "azurerm_api_management_api",
+      "source": {
+        "endLine": 35,
+        "line": 22,
+        "path": "industry/gaming-backend/api-management.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_api_management_api.player_api",
+      "resourceType": "azurerm_api_management_api",
+      "source": {
+        "endLine": 50,
+        "line": 37,
+        "path": "industry/gaming-backend/api-management.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_api_management_api_policy.game_api_rate_limit",
+      "resourceType": "azurerm_api_management_api_policy",
+      "source": {
+        "endLine": 95,
+        "line": 56,
+        "path": "industry/gaming-backend/api-management.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_application_insights.main",
+      "resourceType": "azurerm_application_insights",
+      "source": {
+        "endLine": 19,
+        "line": 11,
+        "path": "industry/gaming-backend/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cdn_frontdoor_endpoint.game_assets",
+      "resourceType": "azurerm_cdn_frontdoor_endpoint",
+      "source": {
+        "endLine": 18,
+        "line": 11,
+        "path": "industry/gaming-backend/front-door.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cdn_frontdoor_origin.storage",
+      "resourceType": "azurerm_cdn_frontdoor_origin",
+      "source": {
+        "endLine": 56,
+        "line": 42,
+        "path": "industry/gaming-backend/front-door.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cdn_frontdoor_origin_group.game_assets",
+      "resourceType": "azurerm_cdn_frontdoor_origin_group",
+      "source": {
+        "endLine": 40,
+        "line": 20,
+        "path": "industry/gaming-backend/front-door.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cdn_frontdoor_profile.main",
+      "resourceType": "azurerm_cdn_frontdoor_profile",
+      "source": {
+        "endLine": 9,
+        "line": 1,
+        "path": "industry/gaming-backend/front-door.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cdn_frontdoor_route.game_assets",
+      "resourceType": "azurerm_cdn_frontdoor_route",
+      "source": {
+        "endLine": 97,
+        "line": 58,
+        "path": "industry/gaming-backend/front-door.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_account.main",
+      "resourceType": "azurerm_cosmosdb_account",
+      "source": {
+        "endLine": 42,
+        "line": 1,
+        "path": "industry/gaming-backend/cosmos-db.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_sql_container.game_sessions",
+      "resourceType": "azurerm_cosmosdb_sql_container",
+      "source": {
+        "endLine": 95,
+        "line": 80,
+        "path": "industry/gaming-backend/cosmos-db.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_sql_container.inventory",
+      "resourceType": "azurerm_cosmosdb_sql_container",
+      "source": {
+        "endLine": 138,
+        "line": 124,
+        "path": "industry/gaming-backend/cosmos-db.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_sql_container.leaderboard",
+      "resourceType": "azurerm_cosmosdb_sql_container",
+      "source": {
+        "endLine": 122,
+        "line": 97,
+        "path": "industry/gaming-backend/cosmos-db.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_sql_container.players",
+      "resourceType": "azurerm_cosmosdb_sql_container",
+      "source": {
+        "endLine": 78,
+        "line": 58,
+        "path": "industry/gaming-backend/cosmos-db.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_sql_database.game",
+      "resourceType": "azurerm_cosmosdb_sql_database",
+      "source": {
+        "endLine": 56,
+        "line": 48,
+        "path": "industry/gaming-backend/cosmos-db.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub.audit",
+      "resourceType": "azurerm_eventhub",
+      "source": {
+        "endLine": 39,
+        "line": 33,
+        "path": "industry/gaming-backend/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub.matchmaking",
+      "resourceType": "azurerm_eventhub",
+      "source": {
+        "endLine": 30,
+        "line": 24,
+        "path": "industry/gaming-backend/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub.telemetry",
+      "resourceType": "azurerm_eventhub",
+      "source": {
+        "endLine": 21,
+        "line": 15,
+        "path": "industry/gaming-backend/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub_consumer_group.telemetry_analytics",
+      "resourceType": "azurerm_eventhub_consumer_group",
+      "source": {
+        "endLine": 50,
+        "line": 45,
+        "path": "industry/gaming-backend/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub_consumer_group.telemetry_storage",
+      "resourceType": "azurerm_eventhub_consumer_group",
+      "source": {
+        "endLine": 57,
+        "line": 52,
+        "path": "industry/gaming-backend/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub_namespace.main",
+      "resourceType": "azurerm_eventhub_namespace",
+      "source": {
+        "endLine": 12,
+        "line": 1,
+        "path": "industry/gaming-backend/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub_namespace_authorization_rule.analytics_listen",
+      "resourceType": "azurerm_eventhub_namespace_authorization_rule",
+      "source": {
+        "endLine": 81,
+        "line": 73,
+        "path": "industry/gaming-backend/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub_namespace_authorization_rule.game_servers_send",
+      "resourceType": "azurerm_eventhub_namespace_authorization_rule",
+      "source": {
+        "endLine": 71,
+        "line": 63,
+        "path": "industry/gaming-backend/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 17,
+        "line": 1,
+        "path": "industry/gaming-backend/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.cosmos_connection_string",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 55,
+        "line": 49,
+        "path": "industry/gaming-backend/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.eventhub_send_connection_string",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 64,
+        "line": 58,
+        "path": "industry/gaming-backend/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.redis_connection_string",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 46,
+        "line": 40,
+        "path": "industry/gaming-backend/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_kubernetes_cluster.main",
+      "resourceType": "azurerm_kubernetes_cluster",
+      "source": {
+        "endLine": 40,
+        "line": 1,
+        "path": "industry/gaming-backend/game-servers.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_kubernetes_cluster_node_pool.game_servers",
+      "resourceType": "azurerm_kubernetes_cluster_node_pool",
+      "source": {
+        "endLine": 70,
+        "line": 46,
+        "path": "industry/gaming-backend/game-servers.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 9,
+        "line": 1,
+        "path": "industry/gaming-backend/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_action_group.ops",
+      "resourceType": "azurerm_monitor_action_group",
+      "source": {
+        "endLine": 111,
+        "line": 105,
+        "path": "industry/gaming-backend/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.aks",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 55,
+        "line": 25,
+        "path": "industry/gaming-backend/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.apim",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 116,
+        "line": 101,
+        "path": "industry/gaming-backend/api-management.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.cosmos",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 83,
+        "line": 61,
+        "path": "industry/gaming-backend/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.eventhub_ns",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 104,
+        "line": 87,
+        "path": "industry/gaming-backend/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.redis",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 99,
+        "line": 89,
+        "path": "industry/gaming-backend/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.storage_blob",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 80,
+        "line": 59,
+        "path": "industry/gaming-backend/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.cosmos_request_units",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 136,
+        "line": 113,
+        "path": "industry/gaming-backend/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.redis_memory",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 161,
+        "line": 138,
+        "path": "industry/gaming-backend/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.aks",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 41,
+        "line": 36,
+        "path": "industry/gaming-backend/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.data",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 57,
+        "line": 52,
+        "path": "industry/gaming-backend/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_rule.data_deny_internet_inbound",
+      "resourceType": "azurerm_network_security_rule",
+      "source": {
+        "endLine": 71,
+        "line": 59,
+        "path": "industry/gaming-backend/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_redis_cache.main",
+      "resourceType": "azurerm_redis_cache",
+      "source": {
+        "endLine": 27,
+        "line": 1,
+        "path": "industry/gaming-backend/redis.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "industry/gaming-backend/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.aks_law_monitoring",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 80,
+        "line": 76,
+        "path": "industry/gaming-backend/game-servers.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.kv_aks_secrets_user",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 29,
+        "line": 25,
+        "path": "industry/gaming-backend/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.kv_apim_secrets_user",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 37,
+        "line": 31,
+        "path": "industry/gaming-backend/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.kv_deployer_admin",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 23,
+        "line": 19,
+        "path": "industry/gaming-backend/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_account.assets",
+      "resourceType": "azurerm_storage_account",
+      "source": {
+        "endLine": 35,
+        "line": 1,
+        "path": "industry/gaming-backend/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.game_assets",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 41,
+        "line": 37,
+        "path": "industry/gaming-backend/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.player_saves",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 47,
+        "line": 43,
+        "path": "industry/gaming-backend/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.telemetry_archive",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 53,
+        "line": 49,
+        "path": "industry/gaming-backend/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.aks",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 14,
+        "line": 9,
+        "path": "industry/gaming-backend/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.apim",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 30,
+        "line": 25,
+        "path": "industry/gaming-backend/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.data",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 23,
+        "line": 16,
+        "path": "industry/gaming-backend/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.aks",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 46,
+        "line": 43,
+        "path": "industry/gaming-backend/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.data",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 76,
+        "line": 73,
+        "path": "industry/gaming-backend/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network.main",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 7,
+        "line": 1,
+        "path": "industry/gaming-backend/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_web_pubsub.main",
+      "resourceType": "azurerm_web_pubsub",
+      "source": {
+        "endLine": 19,
+        "line": 1,
+        "path": "industry/gaming-backend/web-pubsub.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_web_pubsub_hub.game_events",
+      "resourceType": "azurerm_web_pubsub_hub",
+      "source": {
+        "endLine": 36,
+        "line": 21,
+        "path": "industry/gaming-backend/web-pubsub.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 7,
+        "line": 3,
+        "path": "industry/gaming-backend/locals.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "views": [
+    {
+      "aggregations": [
+        {
+          "item": "front",
+          "resources": [
+            "azurerm_cdn_frontdoor_profile.main",
+            "azurerm_cdn_frontdoor_endpoint.game_assets",
+            "azurerm_cdn_frontdoor_origin_group.game_assets",
+            "azurerm_cdn_frontdoor_origin.storage",
+            "azurerm_cdn_frontdoor_route.game_assets"
+          ]
+        },
+        {
+          "item": "assets",
+          "resources": [
+            "azurerm_storage_account.assets",
+            "azurerm_storage_container.game_assets",
+            "azurerm_storage_container.player_saves",
+            "azurerm_storage_container.telemetry_archive"
+          ]
+        },
+        {
+          "item": "apim",
+          "resources": [
+            "azurerm_api_management.main",
+            "azurerm_api_management_api.game_api",
+            "azurerm_api_management_api.player_api"
+          ]
+        },
+        {
+          "item": "aks",
+          "resources": [
+            "azurerm_kubernetes_cluster.main",
+            "azurerm_kubernetes_cluster_node_pool.game_servers"
+          ]
+        },
+        {
+          "item": "cosmos",
+          "resources": [
+            "azurerm_cosmosdb_account.main",
+            "azurerm_cosmosdb_sql_database.game",
+            "azurerm_cosmosdb_sql_container.players",
+            "azurerm_cosmosdb_sql_container.game_sessions",
+            "azurerm_cosmosdb_sql_container.leaderboard",
+            "azurerm_cosmosdb_sql_container.inventory"
+          ]
+        },
+        {
+          "item": "events",
+          "resources": [
+            "azurerm_eventhub_namespace.main",
+            "azurerm_eventhub.telemetry",
+            "azurerm_eventhub.matchmaking",
+            "azurerm_eventhub.audit"
+          ]
+        },
+        {
+          "item": "pubsub",
+          "resources": [
+            "azurerm_web_pubsub.main",
+            "azurerm_web_pubsub_hub.game_events"
+          ]
+        }
+      ],
+      "omittedResources": [
+        "azurerm_api_management_api_policy.game_api_rate_limit",
+        "azurerm_application_insights.main",
+        "azurerm_eventhub_consumer_group.telemetry_analytics",
+        "azurerm_eventhub_consumer_group.telemetry_storage",
+        "azurerm_eventhub_namespace_authorization_rule.analytics_listen",
+        "azurerm_eventhub_namespace_authorization_rule.game_servers_send",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.cosmos_connection_string",
+        "azurerm_key_vault_secret.eventhub_send_connection_string",
+        "azurerm_key_vault_secret.redis_connection_string",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.ops",
+        "azurerm_monitor_diagnostic_setting.aks",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.cosmos",
+        "azurerm_monitor_diagnostic_setting.eventhub_ns",
+        "azurerm_monitor_diagnostic_setting.redis",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_monitor_metric_alert.cosmos_request_units",
+        "azurerm_monitor_metric_alert.redis_memory",
+        "azurerm_network_security_group.aks",
+        "azurerm_network_security_group.data",
+        "azurerm_network_security_rule.data_deny_internet_inbound",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aks_law_monitoring",
+        "azurerm_role_assignment.kv_aks_secrets_user",
+        "azurerm_role_assignment.kv_apim_secrets_user",
+        "azurerm_role_assignment.kv_deployer_admin",
+        "azurerm_subnet.aks",
+        "azurerm_subnet.apim",
+        "azurerm_subnet.data",
+        "azurerm_subnet_network_security_group_association.aks",
+        "azurerm_subnet_network_security_group_association.data",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "selectedResources": [
+        "azurerm_api_management.main",
+        "azurerm_api_management_api.game_api",
+        "azurerm_api_management_api.player_api",
+        "azurerm_cdn_frontdoor_endpoint.game_assets",
+        "azurerm_cdn_frontdoor_origin.storage",
+        "azurerm_cdn_frontdoor_origin_group.game_assets",
+        "azurerm_cdn_frontdoor_profile.main",
+        "azurerm_cdn_frontdoor_route.game_assets",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.game_sessions",
+        "azurerm_cosmosdb_sql_container.inventory",
+        "azurerm_cosmosdb_sql_container.leaderboard",
+        "azurerm_cosmosdb_sql_container.players",
+        "azurerm_cosmosdb_sql_database.game",
+        "azurerm_eventhub.audit",
+        "azurerm_eventhub.matchmaking",
+        "azurerm_eventhub.telemetry",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_kubernetes_cluster.main",
+        "azurerm_kubernetes_cluster_node_pool.game_servers",
+        "azurerm_redis_cache.main",
+        "azurerm_storage_account.assets",
+        "azurerm_storage_container.game_assets",
+        "azurerm_storage_container.player_saves",
+        "azurerm_storage_container.telemetry_archive",
+        "azurerm_web_pubsub.main",
+        "azurerm_web_pubsub_hub.game_events"
+      ],
+      "view": "overview"
+    },
+    {
+      "aggregations": [],
+      "omittedResources": [
+        "azurerm_api_management_api.game_api",
+        "azurerm_api_management_api.player_api",
+        "azurerm_api_management_api_policy.game_api_rate_limit",
+        "azurerm_application_insights.main",
+        "azurerm_cdn_frontdoor_endpoint.game_assets",
+        "azurerm_cdn_frontdoor_origin.storage",
+        "azurerm_cdn_frontdoor_origin_group.game_assets",
+        "azurerm_cdn_frontdoor_profile.main",
+        "azurerm_cdn_frontdoor_route.game_assets",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.game_sessions",
+        "azurerm_cosmosdb_sql_container.inventory",
+        "azurerm_cosmosdb_sql_container.leaderboard",
+        "azurerm_cosmosdb_sql_container.players",
+        "azurerm_cosmosdb_sql_database.game",
+        "azurerm_eventhub.audit",
+        "azurerm_eventhub.matchmaking",
+        "azurerm_eventhub.telemetry",
+        "azurerm_eventhub_consumer_group.telemetry_analytics",
+        "azurerm_eventhub_consumer_group.telemetry_storage",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_eventhub_namespace_authorization_rule.analytics_listen",
+        "azurerm_eventhub_namespace_authorization_rule.game_servers_send",
+        "azurerm_key_vault_secret.cosmos_connection_string",
+        "azurerm_key_vault_secret.eventhub_send_connection_string",
+        "azurerm_key_vault_secret.redis_connection_string",
+        "azurerm_kubernetes_cluster_node_pool.game_servers",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.ops",
+        "azurerm_monitor_diagnostic_setting.aks",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.cosmos",
+        "azurerm_monitor_diagnostic_setting.eventhub_ns",
+        "azurerm_monitor_diagnostic_setting.redis",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_monitor_metric_alert.cosmos_request_units",
+        "azurerm_monitor_metric_alert.redis_memory",
+        "azurerm_network_security_rule.data_deny_internet_inbound",
+        "azurerm_redis_cache.main",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aks_law_monitoring",
+        "azurerm_role_assignment.kv_aks_secrets_user",
+        "azurerm_role_assignment.kv_apim_secrets_user",
+        "azurerm_role_assignment.kv_deployer_admin",
+        "azurerm_storage_account.assets",
+        "azurerm_storage_container.game_assets",
+        "azurerm_storage_container.player_saves",
+        "azurerm_storage_container.telemetry_archive",
+        "azurerm_subnet_network_security_group_association.aks",
+        "azurerm_subnet_network_security_group_association.data",
+        "azurerm_web_pubsub.main",
+        "azurerm_web_pubsub_hub.game_events",
+        "random_string.suffix"
+      ],
+      "selectedResources": [
+        "azurerm_api_management.main",
+        "azurerm_key_vault.main",
+        "azurerm_kubernetes_cluster.main",
+        "azurerm_network_security_group.aks",
+        "azurerm_network_security_group.data",
+        "azurerm_subnet.aks",
+        "azurerm_subnet.apim",
+        "azurerm_subnet.data",
+        "azurerm_virtual_network.main"
+      ],
+      "view": "engineering"
+    }
+  ]
+}

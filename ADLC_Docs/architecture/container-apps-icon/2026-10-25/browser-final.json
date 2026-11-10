@@ -1,0 +1,11 @@
+[
+  {
+    "case": "container-apps-platform",
+    "sheetImagesLoaded": 11,
+    "failures": []
+  },
+  {
+    "case": "gallery",
+    "failures": []
+  }
+]

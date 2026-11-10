@@ -1,0 +1,112 @@
+{
+  "authoring": {
+    "cases.json": "d7c12d434d22fa217ca3da7f498de7e9149514deaee5669c482408ef74a35971",
+    "compose.py": "ee22466a47dc25c9ad85dcd3c4bda223f500e5b95aa6143c40e9dde7b303e9f6",
+    "icons.json": "c12fdec097bbeb8327567873c2e67922b8693d4fe7aac459f93362fc95f0f08d",
+    "portfolio.py": "173a2accbcec7b4520c248a2443d4bb191e2d996ebc59dfff4be310dfe50a9a4",
+    "recipes.py": "795b1586fad498be6dcbebfe567bdca97c51de8613707276b0bb50ddcd39ac1f",
+    "source-baseline.json": "112a00ec3a6a9b7b1eb5507dc585f0a5e000fe4447926574fe987dc6da89f552",
+    "validate.py": "e1412800be39d8ddf2e9539964310e7583ea782a1185d635c68daed68c23c49b"
+  },
+  "engine": "terraform",
+  "files": [
+    {
+      "bytes": 1109,
+      "path": "security/zero-trust-network-firewall/bastion.tf",
+      "sha256": "1f1320a55cce69503954e0d9d5f7ea8a25b29ccadbefbc58de964ff040b41818"
+    },
+    {
+      "bytes": 542,
+      "path": "security/zero-trust-network-firewall/ddos.tf",
+      "sha256": "e7a54e5361549b1f561dfdb48582a741541ed70e2b7dfa756c439e3f5fac28bb"
+    },
+    {
+      "bytes": 5845,
+      "path": "security/zero-trust-network-firewall/firewall.tf",
+      "sha256": "a7c97b119c7fd22f9cae5adf52ea17474ae1d926cac0897497a8d81bde3ff6cb"
+    },
+    {
+      "bytes": 457,
+      "path": "security/zero-trust-network-firewall/identity.tf",
+      "sha256": "e00f87da401022eaad2dfb6170265571164200b2f2278142bd763718cc8cbd54"
+    },
+    {
+      "bytes": 2944,
+      "path": "security/zero-trust-network-firewall/key-vault.tf",
+      "sha256": "2337ebd7fd73b1393031083ae059a1acec77a865242242c31dd3bc63c672bdad"
+    },
+    {
+      "bytes": 2189,
+      "path": "security/zero-trust-network-firewall/locals.tf",
+      "sha256": "e98621b8e5bd0f25d0ec0f9dca1df0ad05b93a56b99ac94e42b9c3b518403490"
+    },
+    {
+      "bytes": 1269,
+      "path": "security/zero-trust-network-firewall/main.tf",
+      "sha256": "d7112e66c71b7bbe05ec3792e42d49638f48c264c79af0942a8f129958b084ac"
+    },
+    {
+      "bytes": 5141,
+      "path": "security/zero-trust-network-firewall/monitoring.tf",
+      "sha256": "d8e233146ec4d372d707c33f765b664cb77cef264930637e54805f1730db3b01"
+    },
+    {
+      "bytes": 8532,
+      "path": "security/zero-trust-network-firewall/networking.tf",
+      "sha256": "9234fd4d1a86599c787666a8f234e3177a1f7fab6bee6cdfe309e260860524bb"
+    },
+    {
+      "bytes": 2657,
+      "path": "security/zero-trust-network-firewall/outputs.tf",
+      "sha256": "ba99b89775265d66bfd71f9b92d3c0c08e950174dee87e034c4b1a89b5f6c46d"
+    },
+    {
+      "bytes": 1489,
+      "path": "security/zero-trust-network-firewall/rbac.tf",
+      "sha256": "5f3205671e5dc0bab5ecb54c87024d21662eda12fa2d193f479d00e68e75166d"
+    },
+    {
+      "bytes": 197,
+      "path": "security/zero-trust-network-firewall/resource-group.tf",
+      "sha256": "780b8e249a8cb914bd697c6f319d7ff911d61c88fb12c04d2eb10e8083ad5b11"
+    },
+    {
+      "bytes": 5931,
+      "path": "security/zero-trust-network-firewall/variables.tf",
+      "sha256": "f0f49a16fc14af2f42a82c0317327244eae38abc411c8ab0d83fefae0effd028"
+    }
+  ],
+  "generatedAtUtc": "2026-10-24T18:00:00Z",
+  "ignored": [],
+  "parser": {
+    "lark": "1.3.1",
+    "python-hcl2": "7.3.1",
+    "regex": "2025.9.18"
+  },
+  "reference": {
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/application-gateway-before-azure-firewall",
+    "reviewedOn": "2026-10-24"
+  },
+  "runtime": {
+    "config/architecture/azure-network.json": "3752eacf04e6f1401bde15ba327aa9a8bed145c4aed98978e2370bde412dc796",
+    "config/architecture/view-definitions.json": "5d83e7aba002b2381daf0aaa7902d360f77056e5a4a18170dd0368eb1257fcfc",
+    "config/tool-neutral/diagram-kind-catalog.json": "21be3d42270f9cd14424b397ccdaaa91e6dc99dd7fa36470121c985a14e7ce0c",
+    "docs/schemas/architecture-presentation.schema.json": "29485ee5ec8dcf48127d9200e9ac2e87904b30a96f19fb834053c38283d7e38d",
+    "docs/schemas/architecture-view-manifest.schema.json": "0fe51e781bd5e61c3cc35fe4dced1aace55fb8df9fd7db6fb93b1ff42d85201d",
+    "docs/schemas/azure-iac-composition.schema.json": "a78e880e8aac0ecf849962b0f72ed13425762f9a8a1a691b67baf02cd78bdbce",
+    "docs/schemas/azure-iac-facts.schema.json": "befc5d1490a8a3216fd67535457ad63c14f906d26cc471115a40f1edb3822d4a",
+    "docs/schemas/azure-iac-source.schema.json": "efb75d286216512aec3672d0cf8a717becc1c42f0e6975f2a79e630c30cc275e",
+    "docs/schemas/diagram-kind-catalog.schema.json": "eab62c4af29a5acebf389ac84000421f32898f8a1ef4c815ee7e4a7c40e890eb",
+    "docs/schemas/evidence-diagram-model.schema.json": "c60579d5b667b99b07d523f00549ce9bfab1c389bc19c296095cbbf15f4589d2",
+    "requirements/azure-iac.txt": "0d010ab8afbe59a00a264afffaa77a19feedde95cb013d529d49e9a151858439",
+    "scripts/architecture_views.py": "255ef8da1a07b6600e2fcafa5f87c9520ee608626d768463aae9c9dcf7755ef4",
+    "scripts/azure_iac.py": "547562dceeb3bbe500f00df9d698d567ba5ededc6997254b382a40e6f6265c4a",
+    "scripts/azure_iac_render.py": "dfee924cb56bc9e13efc9155776166a68a14231a70b3edb1ae9688f15e81a6de",
+    "scripts/diagram_semantics.py": "be14f1b756685d156afecb96297364b6300575bfe98da87d5096b451d96e925d",
+    "scripts/diagram_tools.py": "cd794be6303a8eb7cd94d00c66c2ce1658b03622b4b6920719aa6952bbad7b97",
+    "scripts/validate_contract.py": "645b42ad8620e7d753bf9795cc8131ff8cffccd2ddde1009bddfb134d1624a7f"
+  },
+  "sourceDirectory": "security/zero-trust-network-firewall",
+  "sourceRevision": "9338f97fc2501a048a42cedaa063840f7ab07cb5",
+  "version": "1.0.0"
+}

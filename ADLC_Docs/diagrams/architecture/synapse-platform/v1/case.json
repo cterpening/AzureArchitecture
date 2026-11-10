@@ -1,0 +1,21 @@
+{
+  "domains": [
+    "analytics-data-engineering",
+    "nosql-storage-cache"
+  ],
+  "id": "synapse-platform",
+  "notes": [
+    "The original article now describes Microsoft Fabric. This source remains Synapse and ADLS Gen2; no Fabric resources are added.",
+    "The private-endpoint toggle changes public-access settings, but no private endpoint resource is declared. A flag name does not create a private path.",
+    "Duplicate Log Analytics and variable declarations remain source conflicts. Raw and curated filesystems are provisioned; no ETL pipeline or notebook is declared."
+  ],
+  "reference": {
+    "current": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end",
+    "originFile": "data/synapse-analytics-end-to-end/README.md",
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end",
+    "reviewedOn": "2026-10-25"
+  },
+  "source": "data/synapse-analytics-end-to-end",
+  "summary": "Synapse workspace, ADLS Gen2 filesystems, SQL and Spark pools, identity and network configuration.",
+  "title": "Synapse analytics platform"
+}

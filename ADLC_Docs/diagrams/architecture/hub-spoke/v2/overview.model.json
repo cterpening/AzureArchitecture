@@ -1,0 +1,384 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.d37f1e55a258029300cb.overview",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:31"
+      ],
+      "from": "node.bd40834541d35565141e",
+      "id": "edge.381191b793585c87ab1a",
+      "label": "NSG association",
+      "riskRefs": [],
+      "to": "node.74786d84ae474e555be4",
+      "type": "subnet-nsg-association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:55"
+      ],
+      "from": "node.bd40834541d35565141e",
+      "id": "edge.53d33e5f11a53f419eff",
+      "label": "Route table association",
+      "riskRefs": [],
+      "to": "node.7e0b1fa7fbd57a19608b",
+      "type": "subnet-route-table-association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:52"
+      ],
+      "from": "node.431e6bf0a9ae82770ca7",
+      "id": "edge.6f7db855ed0d9fc74da5",
+      "label": "NSG association",
+      "riskRefs": [],
+      "to": "node.a7cc3bce6706f6dd9702",
+      "type": "subnet-nsg-association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/firewall.tf:25"
+      ],
+      "from": "node.ba68a5d2e5be06bdcde0",
+      "id": "edge.ac40abd98c47c0dcd202",
+      "label": "Subnet reference",
+      "riskRefs": [],
+      "to": "node.79398e83007c280159d5",
+      "type": "configured-subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:46"
+      ],
+      "from": "node.7e0b1fa7fbd57a19608b",
+      "id": "edge.b998af1a8bc61d191d6d",
+      "label": "Next-hop reference",
+      "riskRefs": [],
+      "to": "node.ba68a5d2e5be06bdcde0",
+      "type": "configured-next-hop-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/peering.tf:3"
+      ],
+      "from": "node.c6051ee1ca96f58c4fa3",
+      "id": "edge.cc1c7c3f001ef57cbe41",
+      "label": "Configured peering",
+      "riskRefs": [],
+      "to": "node.ef0aa53e7e7d99af78f2",
+      "type": "configured-peering"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/peering.tf:15"
+      ],
+      "from": "node.ef0aa53e7e7d99af78f2",
+      "id": "edge.f2649a7aa5335321d615",
+      "label": "Configured peering",
+      "riskRefs": [],
+      "to": "node.c6051ee1ca96f58c4fa3",
+      "type": "configured-peering"
+    }
+  ],
+  "groups": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:2"
+      ],
+      "id": "group.0db74e749df37884ce68",
+      "label": "hub · VNet declarations",
+      "type": "network"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:3"
+      ],
+      "id": "group.f0e0d66db91b8dbd6593",
+      "label": "spoke · VNet declarations",
+      "type": "network"
+    }
+  ],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+    "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+    "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+    "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/firewall.tf:15"
+      ],
+      "groupId": null,
+      "id": "node.ba68a5d2e5be06bdcde0",
+      "label": "hub",
+      "metadata": {
+        "address": "azurerm_firewall.hub",
+        "evidenceKind": "declared-source",
+        "role": "firewall",
+        "typeLabel": "Azure Firewall"
+      },
+      "riskRefs": [],
+      "type": "azurerm_firewall"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:44"
+      ],
+      "groupId": null,
+      "id": "node.a7cc3bce6706f6dd9702",
+      "label": "hub shared services",
+      "metadata": {
+        "address": "azurerm_network_security_group.hub_shared_services",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:22"
+      ],
+      "groupId": null,
+      "id": "node.74786d84ae474e555be4",
+      "label": "spoke",
+      "metadata": {
+        "address": "azurerm_network_security_group.spoke",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:38"
+      ],
+      "groupId": null,
+      "id": "node.7e0b1fa7fbd57a19608b",
+      "label": "spoke",
+      "metadata": {
+        "address": "azurerm_route_table.spoke",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "Route table"
+      },
+      "riskRefs": [],
+      "type": "azurerm_route_table"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:28"
+      ],
+      "groupId": "group.0db74e749df37884ce68",
+      "id": "node.697444955551035eb61e",
+      "label": "bastion",
+      "metadata": {
+        "address": "azurerm_subnet.bastion",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:19"
+      ],
+      "groupId": "group.0db74e749df37884ce68",
+      "id": "node.79398e83007c280159d5",
+      "label": "firewall",
+      "metadata": {
+        "address": "azurerm_subnet.firewall",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:11"
+      ],
+      "groupId": "group.0db74e749df37884ce68",
+      "id": "node.ddb37339bbec37103b33",
+      "label": "gateway",
+      "metadata": {
+        "address": "azurerm_subnet.gateway",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:36"
+      ],
+      "groupId": "group.0db74e749df37884ce68",
+      "id": "node.431e6bf0a9ae82770ca7",
+      "label": "shared services",
+      "metadata": {
+        "address": "azurerm_subnet.shared_services",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:13"
+      ],
+      "groupId": "group.f0e0d66db91b8dbd6593",
+      "id": "node.bd40834541d35565141e",
+      "label": "spoke workload",
+      "metadata": {
+        "address": "azurerm_subnet.spoke_workload",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/hub-vnet.tf:2"
+      ],
+      "groupId": "group.0db74e749df37884ce68",
+      "id": "node.c6051ee1ca96f58c4fa3",
+      "label": "hub",
+      "metadata": {
+        "address": "azurerm_virtual_network.hub",
+        "evidenceKind": "declared-source",
+        "role": "network",
+        "typeLabel": "Virtual network"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_network"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/hub-spoke-topology/spokes.tf:3"
+      ],
+      "groupId": "group.f0e0d66db91b8dbd6593",
+      "id": "node.ef0aa53e7e7d99af78f2",
+      "label": "spoke",
+      "metadata": {
+        "address": "azurerm_virtual_network.spoke",
+        "evidenceKind": "declared-source",
+        "role": "network",
+        "typeLabel": "Virtual network"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_network"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-24T12:00:00Z",
+    "generator": "architecture-views/2.3.0",
+    "inputRefs": [
+      "networking/hub-spoke-topology/firewall.tf:15",
+      "networking/hub-spoke-topology/firewall.tf:19",
+      "networking/hub-spoke-topology/firewall.tf:25",
+      "networking/hub-spoke-topology/firewall.tf:3",
+      "networking/hub-spoke-topology/firewall.tf:7",
+      "networking/hub-spoke-topology/hub-vnet.tf:11",
+      "networking/hub-spoke-topology/hub-vnet.tf:13",
+      "networking/hub-spoke-topology/hub-vnet.tf:19",
+      "networking/hub-spoke-topology/hub-vnet.tf:2",
+      "networking/hub-spoke-topology/hub-vnet.tf:22",
+      "networking/hub-spoke-topology/hub-vnet.tf:28",
+      "networking/hub-spoke-topology/hub-vnet.tf:30",
+      "networking/hub-spoke-topology/hub-vnet.tf:36",
+      "networking/hub-spoke-topology/hub-vnet.tf:38",
+      "networking/hub-spoke-topology/hub-vnet.tf:44",
+      "networking/hub-spoke-topology/hub-vnet.tf:47",
+      "networking/hub-spoke-topology/hub-vnet.tf:5",
+      "networking/hub-spoke-topology/hub-vnet.tf:52",
+      "networking/hub-spoke-topology/peering.tf:15",
+      "networking/hub-spoke-topology/peering.tf:18",
+      "networking/hub-spoke-topology/peering.tf:3",
+      "networking/hub-spoke-topology/peering.tf:6",
+      "networking/hub-spoke-topology/resource-group.tf:2",
+      "networking/hub-spoke-topology/spokes.tf:13",
+      "networking/hub-spoke-topology/spokes.tf:16",
+      "networking/hub-spoke-topology/spokes.tf:22",
+      "networking/hub-spoke-topology/spokes.tf:26",
+      "networking/hub-spoke-topology/spokes.tf:3",
+      "networking/hub-spoke-topology/spokes.tf:31",
+      "networking/hub-spoke-topology/spokes.tf:38",
+      "networking/hub-spoke-topology/spokes.tf:42",
+      "networking/hub-spoke-topology/spokes.tf:46",
+      "networking/hub-spoke-topology/spokes.tf:55",
+      "networking/hub-spoke-topology/spokes.tf:7"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "networking/hub-spoke-topology"
+  },
+  "title": "Hub and spoke network · Overview"
+}

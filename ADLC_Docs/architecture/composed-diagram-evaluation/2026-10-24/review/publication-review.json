@@ -1,0 +1,45 @@
+{
+  "capture": {
+    "path": "ADLC_Docs/architecture/composed-diagram-evaluation/2026-10-24/review/gallery-v2.png",
+    "sha256": "7d87fc2f7b326380390da7729fc2446243b708b219c57a55260a0af88199d903"
+  },
+  "customerVisualAcceptance": "pending",
+  "galleryEncoding": "UTF-8 verified",
+  "galleryRebuild": "byte-identical",
+  "gallerySearchResetAndMobile": "passed",
+  "packages": [
+    {
+      "imagesLoaded": 5,
+      "links": 27,
+      "package": "ADLC_Docs/diagrams/architecture/composed-portfolio/v2"
+    },
+    {
+      "imagesLoaded": 2,
+      "links": 389,
+      "package": "ADLC_Docs/diagrams/architecture/zero-trust-firewall/v4"
+    },
+    {
+      "imagesLoaded": 2,
+      "links": 174,
+      "package": "ADLC_Docs/diagrams/architecture/hub-spoke/v4"
+    },
+    {
+      "imagesLoaded": 2,
+      "links": 421,
+      "package": "ADLC_Docs/diagrams/architecture/secure-hybrid/v4"
+    },
+    {
+      "imagesLoaded": 3,
+      "links": 252,
+      "package": "ADLC_Docs/diagrams/architecture/aks-secure-baseline/v2"
+    },
+    {
+      "imagesLoaded": 3,
+      "links": 702,
+      "package": "ADLC_Docs/diagrams/architecture/ai-chat-baseline/v2"
+    }
+  ],
+  "passed": true,
+  "sourceOfPriorInteractionChecks": "visual-review.json",
+  "unchangedDiagramHtmlAndDrawioBytes": "../replay-published.json"
+}

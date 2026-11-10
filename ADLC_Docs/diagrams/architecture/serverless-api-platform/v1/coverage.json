@@ -1,0 +1,957 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_api_management.main",
+      "resourceType": "azurerm_api_management",
+      "source": {
+        "endLine": 14,
+        "line": 2,
+        "path": "integration/serverless-api/api-management.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_api_management_api.main",
+      "resourceType": "azurerm_api_management_api",
+      "source": {
+        "endLine": 39,
+        "line": 29,
+        "path": "integration/serverless-api/api-management.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_api_management_api_policy.main",
+      "resourceType": "azurerm_api_management_api_policy",
+      "source": {
+        "endLine": 93,
+        "line": 57,
+        "path": "integration/serverless-api/api-management.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_api_management_backend.main",
+      "resourceType": "azurerm_api_management_backend",
+      "source": {
+        "endLine": 54,
+        "line": 42,
+        "path": "integration/serverless-api/api-management.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_api_management_logger.main",
+      "resourceType": "azurerm_api_management_logger",
+      "source": {
+        "endLine": 26,
+        "line": 17,
+        "path": "integration/serverless-api/api-management.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_application_insights.main",
+      "resourceType": "azurerm_application_insights",
+      "source": {
+        "endLine": 23,
+        "line": 14,
+        "path": "integration/serverless-api/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_consumption_budget_resource_group.main",
+      "resourceType": "azurerm_consumption_budget_resource_group",
+      "source": {
+        "endLine": 93,
+        "line": 62,
+        "path": "integration/serverless-api/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_account.main",
+      "resourceType": "azurerm_cosmosdb_account",
+      "source": {
+        "endLine": 19,
+        "line": 2,
+        "path": "integration/serverless-api/cosmos-db.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_sql_container.main",
+      "resourceType": "azurerm_cosmosdb_sql_container",
+      "source": {
+        "endLine": 44,
+        "line": 29,
+        "path": "integration/serverless-api/cosmos-db.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_sql_database.main",
+      "resourceType": "azurerm_cosmosdb_sql_database",
+      "source": {
+        "endLine": 27,
+        "line": 21,
+        "path": "integration/serverless-api/cosmos-db.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 11,
+        "line": 2,
+        "path": "integration/serverless-api/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_access_policy.function_app",
+      "resourceType": "azurerm_key_vault_access_policy",
+      "source": {
+        "endLine": 23,
+        "line": 14,
+        "path": "integration/serverless-api/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_linux_function_app.main",
+      "resourceType": "azurerm_linux_function_app",
+      "source": {
+        "endLine": 49,
+        "line": 12,
+        "path": "integration/serverless-api/function-app.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 11,
+        "line": 2,
+        "path": "integration/serverless-api/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.apim",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 59,
+        "line": 44,
+        "path": "integration/serverless-api/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.function_app",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 41,
+        "line": 26,
+        "path": "integration/serverless-api/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 6,
+        "line": 2,
+        "path": "integration/serverless-api/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_service_plan.main",
+      "resourceType": "azurerm_service_plan",
+      "source": {
+        "endLine": 9,
+        "line": 2,
+        "path": "integration/serverless-api/function-app.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_account.main",
+      "resourceType": "azurerm_storage_account",
+      "source": {
+        "endLine": 10,
+        "line": 2,
+        "path": "integration/serverless-api/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 14,
+        "line": 10,
+        "path": "integration/serverless-api/locals.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "fieldsUnprojected": [
+    {
+      "block": "resource",
+      "field": "publisher_email",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_api_management.main",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "integration/serverless-api/api-management.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "publisher_name",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_api_management.main",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "integration/serverless-api/api-management.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_api_management.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "integration/serverless-api/api-management.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "xml_content",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_api_management_api_policy.main",
+      "source": {
+        "endLine": 93,
+        "line": 62,
+        "path": "integration/serverless-api/api-management.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/credentials[@L49]",
+      "field": "header",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_api_management_backend.main",
+      "source": {
+        "endLine": 52,
+        "line": 50,
+        "path": "integration/serverless-api/api-management.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/application_insights[@L23]",
+      "field": "instrumentation_key",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_api_management_logger.main",
+      "source": {
+        "endLine": 24,
+        "line": 24,
+        "path": "integration/serverless-api/api-management.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "integration/serverless-api/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/notification[@L74]",
+      "field": "contact_emails",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_consumption_budget_resource_group.main",
+      "source": {
+        "endLine": 79,
+        "line": 79,
+        "path": "integration/serverless-api/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/notification[@L82]",
+      "field": "contact_emails",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_consumption_budget_resource_group.main",
+      "source": {
+        "endLine": 87,
+        "line": 87,
+        "path": "integration/serverless-api/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_cosmosdb_account.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "integration/serverless-api/cosmos-db.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "integration/serverless-api/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "integration/serverless-api/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "object_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_access_policy.function_app",
+      "source": {
+        "endLine": 17,
+        "line": 17,
+        "path": "integration/serverless-api/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_access_policy.function_app",
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "integration/serverless-api/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "app_settings",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_linux_function_app.main",
+      "source": {
+        "endLine": 48,
+        "line": 41,
+        "path": "integration/serverless-api/function-app.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "storage_account_access_key",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_linux_function_app.main",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "integration/serverless-api/function-app.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_linux_function_app.main",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "integration/serverless-api/function-app.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/site_config[@L26]",
+      "field": "application_insights_connection_string",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_linux_function_app.main",
+      "source": {
+        "endLine": 29,
+        "line": 29,
+        "path": "integration/serverless-api/function-app.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/site_config[@L26]",
+      "field": "application_insights_key",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_linux_function_app.main",
+      "source": {
+        "endLine": 28,
+        "line": 28,
+        "path": "integration/serverless-api/function-app.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "integration/serverless-api/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "integration/serverless-api/resource-group.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_service_plan.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "integration/serverless-api/function-app.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "integration/serverless-api/storage.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "integration/serverless-api/locals.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "omittedResources": [
+        "azurerm_api_management_logger.main",
+        "azurerm_application_insights.main",
+        "azurerm_consumption_budget_resource_group.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.function_app",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.function_app",
+        "azurerm_resource_group.main",
+        "azurerm_service_plan.main",
+        "random_string.suffix"
+      ],
+      "page": "map-overview",
+      "resources": [
+        "azurerm_api_management.main",
+        "azurerm_api_management_api.main",
+        "azurerm_api_management_api_policy.main",
+        "azurerm_api_management_backend.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.main",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_linux_function_app.main",
+        "azurerm_storage_account.main"
+      ],
+      "settings": [
+        "azurerm_api_management.main|resource/identity[@L11]|type|12",
+        "azurerm_api_management.main|resource|sku_name|8",
+        "azurerm_cosmosdb_account.main|resource|count|3",
+        "azurerm_cosmosdb_account.main|resource|kind|8",
+        "azurerm_cosmosdb_account.main|resource|offer_type|7",
+        "azurerm_linux_function_app.main|resource/identity[@L22]|type|23",
+        "azurerm_linux_function_app.main|resource/site_config[@L26]|always_on|27",
+        "azurerm_linux_function_app.main|resource|https_only|19",
+        "azurerm_linux_function_app.main|resource|storage_account_name|17",
+        "azurerm_storage_account.main|resource|account_replication_type|7",
+        "azurerm_storage_account.main|resource|account_tier|6",
+        "azurerm_storage_account.main|resource|min_tls_version|8"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_api_management_api.main",
+        "azurerm_api_management_api_policy.main",
+        "azurerm_api_management_backend.main",
+        "azurerm_api_management_logger.main",
+        "azurerm_consumption_budget_resource_group.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.main",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_key_vault_access_policy.function_app",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.function_app",
+        "azurerm_resource_group.main",
+        "azurerm_storage_account.main",
+        "random_string.suffix"
+      ],
+      "page": "map-engineering",
+      "resources": [
+        "azurerm_api_management.main",
+        "azurerm_application_insights.main",
+        "azurerm_key_vault.main",
+        "azurerm_linux_function_app.main",
+        "azurerm_service_plan.main"
+      ],
+      "settings": [
+        "azurerm_api_management.main|resource/identity[@L11]|type|12",
+        "azurerm_api_management.main|resource|sku_name|8",
+        "azurerm_application_insights.main|resource|application_type|21",
+        "azurerm_application_insights.main|resource|count|15",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|9",
+        "azurerm_key_vault.main|resource|sku_name|7",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|8",
+        "azurerm_linux_function_app.main|resource/identity[@L22]|type|23",
+        "azurerm_linux_function_app.main|resource/site_config[@L26]|always_on|27",
+        "azurerm_linux_function_app.main|resource|https_only|19",
+        "azurerm_linux_function_app.main|resource|storage_account_name|17",
+        "azurerm_service_plan.main|resource|os_type|6",
+        "azurerm_service_plan.main|resource|sku_name|7"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_api_management.main",
+        "azurerm_api_management_api.main",
+        "azurerm_api_management_api_policy.main",
+        "azurerm_api_management_backend.main",
+        "azurerm_api_management_logger.main",
+        "azurerm_application_insights.main",
+        "azurerm_consumption_budget_resource_group.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.function_app",
+        "azurerm_linux_function_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.function_app",
+        "azurerm_resource_group.main",
+        "azurerm_service_plan.main",
+        "azurerm_storage_account.main",
+        "random_string.suffix"
+      ],
+      "page": "data-entities-01",
+      "resources": [
+        "azurerm_cosmosdb_sql_container.main"
+      ],
+      "settings": [
+        "azurerm_cosmosdb_sql_container.main|resource|database_name|34",
+        "azurerm_cosmosdb_sql_container.main|resource|name|31",
+        "azurerm_cosmosdb_sql_container.main|resource|partition_key_path|35"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_consumption_budget_resource_group.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.main",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.function_app",
+        "azurerm_linux_function_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.function_app",
+        "azurerm_resource_group.main",
+        "azurerm_service_plan.main",
+        "azurerm_storage_account.main",
+        "random_string.suffix"
+      ],
+      "page": "application-01",
+      "resources": [
+        "azurerm_api_management.main",
+        "azurerm_api_management_api.main",
+        "azurerm_api_management_api_policy.main",
+        "azurerm_api_management_backend.main",
+        "azurerm_api_management_logger.main",
+        "azurerm_monitor_diagnostic_setting.apim"
+      ],
+      "settings": [
+        "azurerm_api_management.main|resource/identity[@L11]|type|12",
+        "azurerm_api_management.main|resource|location|4",
+        "azurerm_api_management.main|resource|name|3",
+        "azurerm_api_management.main|resource|resource_group_name|5",
+        "azurerm_api_management.main|resource|sku_name|8",
+        "azurerm_api_management_api.main|resource|api_management_name|32",
+        "azurerm_api_management_api.main|resource|display_name|34",
+        "azurerm_api_management_api.main|resource|name|30",
+        "azurerm_api_management_api.main|resource|path|35",
+        "azurerm_api_management_api.main|resource|protocols|36",
+        "azurerm_api_management_api.main|resource|resource_group_name|31",
+        "azurerm_api_management_api.main|resource|revision|33",
+        "azurerm_api_management_api.main|resource|service_url|37",
+        "azurerm_api_management_api.main|resource|subscription_required|38",
+        "azurerm_api_management_api_policy.main|resource|api_management_name|59",
+        "azurerm_api_management_api_policy.main|resource|api_name|58",
+        "azurerm_api_management_api_policy.main|resource|resource_group_name|60",
+        "azurerm_api_management_backend.main|resource|api_management_name|45",
+        "azurerm_api_management_backend.main|resource|name|43",
+        "azurerm_api_management_backend.main|resource|protocol|46",
+        "azurerm_api_management_backend.main|resource|resource_group_name|44",
+        "azurerm_api_management_backend.main|resource|url|47",
+        "azurerm_api_management_logger.main|resource|api_management_name|19",
+        "azurerm_api_management_logger.main|resource|name|18",
+        "azurerm_api_management_logger.main|resource|resource_group_name|20",
+        "azurerm_api_management_logger.main|resource|resource_id|21"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_api_management.main",
+        "azurerm_api_management_api.main",
+        "azurerm_api_management_api_policy.main",
+        "azurerm_api_management_backend.main",
+        "azurerm_api_management_logger.main",
+        "azurerm_application_insights.main",
+        "azurerm_consumption_budget_resource_group.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.main",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.function_app",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_resource_group.main",
+        "azurerm_storage_account.main",
+        "random_string.suffix"
+      ],
+      "page": "application-02",
+      "resources": [
+        "azurerm_linux_function_app.main",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.function_app",
+        "azurerm_service_plan.main"
+      ],
+      "settings": [
+        "azurerm_linux_function_app.main|resource/identity[@L22]|type|23",
+        "azurerm_linux_function_app.main|resource/site_config[@L26]/application_stack[@L31]|dotnet_version|32",
+        "azurerm_linux_function_app.main|resource/site_config[@L26]/application_stack[@L31]|use_dotnet_isolated_runtime|33",
+        "azurerm_linux_function_app.main|resource/site_config[@L26]/cors[@L36]|allowed_origins|37",
+        "azurerm_linux_function_app.main|resource/site_config[@L26]|always_on|27",
+        "azurerm_linux_function_app.main|resource|https_only|19",
+        "azurerm_linux_function_app.main|resource|location|14",
+        "azurerm_linux_function_app.main|resource|name|13",
+        "azurerm_linux_function_app.main|resource|resource_group_name|15",
+        "azurerm_linux_function_app.main|resource|service_plan_id|16",
+        "azurerm_linux_function_app.main|resource|storage_account_name|17",
+        "azurerm_monitor_diagnostic_setting.apim|resource/enabled_log[@L51]|category|52",
+        "azurerm_monitor_diagnostic_setting.apim|resource/metric[@L55]|category|56",
+        "azurerm_monitor_diagnostic_setting.apim|resource/metric[@L55]|enabled|57",
+        "azurerm_monitor_diagnostic_setting.apim|resource|count|45",
+        "azurerm_monitor_diagnostic_setting.apim|resource|log_analytics_workspace_id|49",
+        "azurerm_monitor_diagnostic_setting.apim|resource|name|47",
+        "azurerm_monitor_diagnostic_setting.apim|resource|target_resource_id|48",
+        "azurerm_monitor_diagnostic_setting.function_app|resource/enabled_log[@L33]|category|34",
+        "azurerm_monitor_diagnostic_setting.function_app|resource/metric[@L37]|category|38",
+        "azurerm_monitor_diagnostic_setting.function_app|resource/metric[@L37]|enabled|39",
+        "azurerm_monitor_diagnostic_setting.function_app|resource|count|27",
+        "azurerm_monitor_diagnostic_setting.function_app|resource|log_analytics_workspace_id|31",
+        "azurerm_monitor_diagnostic_setting.function_app|resource|name|29",
+        "azurerm_monitor_diagnostic_setting.function_app|resource|target_resource_id|30",
+        "azurerm_service_plan.main|resource|location|4"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_api_management.main",
+        "azurerm_api_management_api.main",
+        "azurerm_api_management_api_policy.main",
+        "azurerm_api_management_backend.main",
+        "azurerm_api_management_logger.main",
+        "azurerm_application_insights.main",
+        "azurerm_consumption_budget_resource_group.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.main",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.function_app",
+        "azurerm_linux_function_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.function_app",
+        "azurerm_resource_group.main",
+        "azurerm_storage_account.main",
+        "random_string.suffix"
+      ],
+      "page": "application-03",
+      "resources": [
+        "azurerm_service_plan.main"
+      ],
+      "settings": [
+        "azurerm_service_plan.main|resource|name|3",
+        "azurerm_service_plan.main|resource|os_type|6",
+        "azurerm_service_plan.main|resource|resource_group_name|5",
+        "azurerm_service_plan.main|resource|sku_name|7"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_api_management.main",
+        "azurerm_api_management_api.main",
+        "azurerm_api_management_api_policy.main",
+        "azurerm_api_management_backend.main",
+        "azurerm_api_management_logger.main",
+        "azurerm_application_insights.main",
+        "azurerm_consumption_budget_resource_group.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.function_app",
+        "azurerm_linux_function_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.function_app",
+        "azurerm_resource_group.main",
+        "azurerm_service_plan.main",
+        "random_string.suffix"
+      ],
+      "page": "data-01",
+      "resources": [
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.main",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_storage_account.main"
+      ],
+      "settings": [
+        "azurerm_cosmosdb_account.main|resource/consistency_policy[@L11]|consistency_level|12",
+        "azurerm_cosmosdb_account.main|resource/geo_location[@L15]|failover_priority|17",
+        "azurerm_cosmosdb_account.main|resource/geo_location[@L15]|location|16",
+        "azurerm_cosmosdb_account.main|resource|count|3",
+        "azurerm_cosmosdb_account.main|resource|kind|8",
+        "azurerm_cosmosdb_account.main|resource|location|5",
+        "azurerm_cosmosdb_account.main|resource|name|4",
+        "azurerm_cosmosdb_account.main|resource|offer_type|7",
+        "azurerm_cosmosdb_account.main|resource|resource_group_name|6",
+        "azurerm_cosmosdb_sql_container.main|resource/indexing_policy[@L37]/included_path[@L40]|path|41",
+        "azurerm_cosmosdb_sql_container.main|resource/indexing_policy[@L37]|indexing_mode|38",
+        "azurerm_cosmosdb_sql_container.main|resource|account_name|33",
+        "azurerm_cosmosdb_sql_container.main|resource|count|30",
+        "azurerm_cosmosdb_sql_container.main|resource|database_name|34",
+        "azurerm_cosmosdb_sql_container.main|resource|name|31",
+        "azurerm_cosmosdb_sql_container.main|resource|partition_key_path|35",
+        "azurerm_cosmosdb_sql_container.main|resource|resource_group_name|32",
+        "azurerm_cosmosdb_sql_database.main|resource|account_name|25",
+        "azurerm_cosmosdb_sql_database.main|resource|count|22",
+        "azurerm_cosmosdb_sql_database.main|resource|name|23",
+        "azurerm_cosmosdb_sql_database.main|resource|resource_group_name|24",
+        "azurerm_cosmosdb_sql_database.main|resource|throughput|26",
+        "azurerm_storage_account.main|resource|account_replication_type|7",
+        "azurerm_storage_account.main|resource|account_tier|6",
+        "azurerm_storage_account.main|resource|location|5",
+        "azurerm_storage_account.main|resource|min_tls_version|8",
+        "azurerm_storage_account.main|resource|name|3",
+        "azurerm_storage_account.main|resource|resource_group_name|4"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_api_management.main",
+        "azurerm_api_management_api.main",
+        "azurerm_api_management_api_policy.main",
+        "azurerm_api_management_backend.main",
+        "azurerm_api_management_logger.main",
+        "azurerm_application_insights.main",
+        "azurerm_consumption_budget_resource_group.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.main",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_linux_function_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.function_app",
+        "azurerm_resource_group.main",
+        "azurerm_service_plan.main",
+        "azurerm_storage_account.main",
+        "random_string.suffix"
+      ],
+      "page": "identity-01",
+      "resources": [
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.function_app"
+      ],
+      "settings": [
+        "azurerm_key_vault.main|resource|location|4",
+        "azurerm_key_vault.main|resource|name|3",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|9",
+        "azurerm_key_vault.main|resource|resource_group_name|5",
+        "azurerm_key_vault.main|resource|sku_name|7",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|8",
+        "azurerm_key_vault_access_policy.function_app|resource|key_vault_id|15",
+        "azurerm_key_vault_access_policy.function_app|resource|secret_permissions|19"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_api_management.main",
+        "azurerm_api_management_api.main",
+        "azurerm_api_management_api_policy.main",
+        "azurerm_api_management_backend.main",
+        "azurerm_api_management_logger.main",
+        "azurerm_consumption_budget_resource_group.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.main",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.function_app",
+        "azurerm_linux_function_app.main",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.function_app",
+        "azurerm_resource_group.main",
+        "azurerm_service_plan.main",
+        "azurerm_storage_account.main",
+        "random_string.suffix"
+      ],
+      "page": "operations-01",
+      "resources": [
+        "azurerm_application_insights.main",
+        "azurerm_log_analytics_workspace.main"
+      ],
+      "settings": [
+        "azurerm_application_insights.main|resource|application_type|21",
+        "azurerm_application_insights.main|resource|count|15",
+        "azurerm_application_insights.main|resource|location|18",
+        "azurerm_application_insights.main|resource|name|17",
+        "azurerm_application_insights.main|resource|resource_group_name|19",
+        "azurerm_application_insights.main|resource|workspace_id|20",
+        "azurerm_log_analytics_workspace.main|resource|count|3",
+        "azurerm_log_analytics_workspace.main|resource|location|6",
+        "azurerm_log_analytics_workspace.main|resource|name|5",
+        "azurerm_log_analytics_workspace.main|resource|resource_group_name|7",
+        "azurerm_log_analytics_workspace.main|resource|retention_in_days|9",
+        "azurerm_log_analytics_workspace.main|resource|sku|8"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_api_management.main",
+        "azurerm_api_management_api.main",
+        "azurerm_api_management_api_policy.main",
+        "azurerm_api_management_backend.main",
+        "azurerm_api_management_logger.main",
+        "azurerm_application_insights.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.main",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.function_app",
+        "azurerm_linux_function_app.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.function_app",
+        "azurerm_service_plan.main",
+        "azurerm_storage_account.main"
+      ],
+      "page": "supporting-01",
+      "resources": [
+        "azurerm_consumption_budget_resource_group.main",
+        "azurerm_resource_group.main",
+        "random_string.suffix"
+      ],
+      "settings": [
+        "azurerm_consumption_budget_resource_group.main|resource/notification[@L74]|enabled|75",
+        "azurerm_consumption_budget_resource_group.main|resource/notification[@L74]|operator|77",
+        "azurerm_consumption_budget_resource_group.main|resource/notification[@L74]|threshold_type|78",
+        "azurerm_consumption_budget_resource_group.main|resource/notification[@L74]|threshold|76",
+        "azurerm_consumption_budget_resource_group.main|resource/notification[@L82]|enabled|83",
+        "azurerm_consumption_budget_resource_group.main|resource/notification[@L82]|operator|85",
+        "azurerm_consumption_budget_resource_group.main|resource/notification[@L82]|threshold_type|86",
+        "azurerm_consumption_budget_resource_group.main|resource/notification[@L82]|threshold|84",
+        "azurerm_consumption_budget_resource_group.main|resource/time_period[@L70]|start_date|71",
+        "azurerm_consumption_budget_resource_group.main|resource|amount|67",
+        "azurerm_consumption_budget_resource_group.main|resource|count|63",
+        "azurerm_consumption_budget_resource_group.main|resource|name|65",
+        "azurerm_consumption_budget_resource_group.main|resource|resource_group_id|66",
+        "azurerm_consumption_budget_resource_group.main|resource|time_grain|68",
+        "azurerm_resource_group.main|resource|location|4",
+        "azurerm_resource_group.main|resource|name|3",
+        "random_string.suffix|resource|length|11",
+        "random_string.suffix|resource|upper|13"
+      ]
+    }
+  ],
+  "settingsProjected": 122
+}

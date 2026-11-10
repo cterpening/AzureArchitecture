@@ -1,0 +1,118 @@
+{
+  "date": "2026-10-25",
+  "targetRoot": "C:\\src-IBM\\AzureArchitecture",
+  "acceleratorRoot": "C:\\src-IBM\\AgenticDevelopment",
+  "cases": [
+    {
+      "case": "gaming-platform",
+      "checks": 132,
+      "failures": [],
+      "declarations": 62,
+      "cataloguedResources": 62,
+      "sourceStatus": "diagnostic-draft",
+      "views": 2,
+      "sourceFiles": 16
+    },
+    {
+      "case": "sap-platform",
+      "checks": 157,
+      "failures": [],
+      "declarations": 58,
+      "cataloguedResources": 56,
+      "sourceStatus": "diagnostic-draft",
+      "views": 2,
+      "sourceFiles": 12
+    },
+    {
+      "case": "iot-telemetry",
+      "checks": 135,
+      "failures": [],
+      "declarations": 47,
+      "cataloguedResources": 47,
+      "sourceStatus": "diagnostic-draft",
+      "views": 2,
+      "sourceFiles": 14
+    },
+    {
+      "case": "streaming-analytics",
+      "checks": 100,
+      "failures": [],
+      "declarations": 35,
+      "cataloguedResources": 35,
+      "sourceStatus": "diagnostic-draft",
+      "views": 2,
+      "sourceFiles": 12
+    },
+    {
+      "case": "event-integration",
+      "checks": 117,
+      "failures": [],
+      "declarations": 32,
+      "cataloguedResources": 32,
+      "sourceStatus": "diagnostic-draft",
+      "views": 2,
+      "sourceFiles": 13
+    },
+    {
+      "case": "api-gateway-platform",
+      "checks": 116,
+      "failures": [],
+      "declarations": 29,
+      "cataloguedResources": 29,
+      "sourceStatus": "source-qualified-draft",
+      "views": 2,
+      "sourceFiles": 11
+    },
+    {
+      "case": "mission-critical-platform",
+      "checks": 94,
+      "failures": [],
+      "declarations": 23,
+      "cataloguedResources": 21,
+      "sourceStatus": "diagnostic-draft",
+      "views": 2,
+      "sourceFiles": 5
+    },
+    {
+      "case": "mlops-platform",
+      "checks": 89,
+      "failures": [],
+      "declarations": 22,
+      "cataloguedResources": 22,
+      "sourceStatus": "diagnostic-draft",
+      "views": 2,
+      "sourceFiles": 11
+    },
+    {
+      "case": "synapse-platform",
+      "checks": 90,
+      "failures": [],
+      "declarations": 19,
+      "cataloguedResources": 17,
+      "sourceStatus": "diagnostic-draft",
+      "views": 2,
+      "sourceFiles": 6
+    },
+    {
+      "case": "postgresql-platform",
+      "checks": 74,
+      "failures": [],
+      "declarations": 19,
+      "cataloguedResources": 19,
+      "sourceStatus": "diagnostic-draft",
+      "views": 2,
+      "sourceFiles": 6
+    }
+  ],
+  "totals": {
+    "cases": 10,
+    "views": 20,
+    "declarations": 346,
+    "cataloguedResources": 340,
+    "sourceFiles": 106,
+    "checks": 1104
+  },
+  "providerValidation": "not-run",
+  "cloudValidation": "not-run",
+  "scope": "Pinned Terraform source, curated scenes, XML structure and deterministic in-memory builds; browser and visual review have separate receipts."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "nat-egress-platform",
+  "notes": [
+    "Broken source attachment: The NAT association targets azurerm_subnet.main, which is not declared. The NSG association also targets undeclared .main resources. No NAT-to-workload or NSG-to-workload connection is drawn.",
+    "No repair implied: The flow-log resource references azurerm_network_security_group.main rather than the declared .workload. NSG rule definitions remain documented, without claiming association, effective filtering or successful logging.",
+    "The original link is Microsoft service documentation, not an Azure Architecture Center article."
+  ],
+  "reference": {
+    "original": "https://learn.microsoft.com/en-us/azure/nat-gateway/nat-overview",
+    "reviewStatus": "article-read",
+    "reviewedOn": "2026-10-25"
+  },
+  "source": "networking/nat-gateway-secure-egress",
+  "summary": "NAT egress and management networking with configured relationships and detailed source sheets.",
+  "teamVersion": "v1",
+  "title": "NAT egress and management networking"
+}

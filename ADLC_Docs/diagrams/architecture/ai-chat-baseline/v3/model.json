@@ -1,0 +1,3827 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.6c68f1168f058420eb48",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/openai.tf:65"
+      ],
+      "from": "node.e7ad6577e1373fd826c6",
+      "id": "edge.012688a37c48b6670d2a",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.c7fc6b006f296a6d43d4",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/storage.tf:75"
+      ],
+      "from": "node.a0798e5867c31aa75d48",
+      "id": "edge.042db80dff4c1d3a8adc",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c6da671de39794ab0e2b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/content-safety.tf:60"
+      ],
+      "from": "node.b35ce1ff8b7c4e2cf16c",
+      "id": "edge.04f84af615d6c539a18f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/openai.tf:73"
+      ],
+      "from": "node.1eaff95a3845bf2eb2ce",
+      "id": "edge.05d463c5c8fbe64be051",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/search.tf:62"
+      ],
+      "from": "node.3e4fc882313fb8c57f8b",
+      "id": "edge.08aead97ea6fb8be7a6f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cbd37b691a17fc097aaa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:100"
+      ],
+      "from": "node.5f2ff28203a46e98b723",
+      "id": "edge.0d9115181a9ceaa9a55c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0deb60e53222739bc624",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:235"
+      ],
+      "from": "node.87737a81b75e8fded1ce",
+      "id": "edge.0daa67bfb20b15f95e65",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/openai.tf:85"
+      ],
+      "from": "node.1eaff95a3845bf2eb2ce",
+      "id": "edge.0f71bc1a3340fa1b5d20",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.af9fb8b4d822c29e01b3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:29"
+      ],
+      "from": "node.9bce064650f1831f851a",
+      "id": "edge.0fd1d867d64f6cfc885b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a22d5130d719bc6fd69e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:93"
+      ],
+      "from": "node.65ed162b9a20dbe5f547",
+      "id": "edge.10fa39b83e0acb0de8cf",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.0d8cfbb0c0d5981b8185",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:143"
+      ],
+      "from": "node.1805e987f55b781c0985",
+      "id": "edge.110acf09b9604cf6eacd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cbd37b691a17fc097aaa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:169"
+      ],
+      "from": "node.d1b4257deeb37eb778e1",
+      "id": "edge.13fa47cd620fd787686b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:81"
+      ],
+      "from": "node.652241ee0a70fea125b3",
+      "id": "edge.1473d09b1489c07a44ea",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a68fae569931e967bc5e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/content-safety.tf:21"
+      ],
+      "from": "node.0deb60e53222739bc624",
+      "id": "edge.154fac5dabc67a0377c7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.72e334bb923f60bc7dd1",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:42"
+      ],
+      "from": "node.79acc4366bfc12454ce9",
+      "id": "edge.1595debfe51c9f1bda72",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d8cb4804d624fd83560e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:129"
+      ],
+      "from": "node.d583834f84957a013294",
+      "id": "edge.15eb0b8d2eaf2ad432f9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:42"
+      ],
+      "from": "node.79acc4366bfc12454ce9",
+      "id": "edge.161e93379dce535950e7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.652241ee0a70fea125b3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/storage.tf:86"
+      ],
+      "from": "node.a0798e5867c31aa75d48",
+      "id": "edge.1a132fb51000dd3e9980",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c8d61fa92ab00b7f1495",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:107"
+      ],
+      "from": "node.eb508a499cc2aabc689e",
+      "id": "edge.1a32b9de35537af8934b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:88"
+      ],
+      "from": "node.b193b60c3b1337af17fb",
+      "id": "edge.1ab219080a05ef563d66",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a68fae569931e967bc5e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/content-safety.tf:50"
+      ],
+      "from": "node.ac9e159b7aefab14c5a6",
+      "id": "edge.1c68256d91b79cd1686a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.b35ce1ff8b7c4e2cf16c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:92"
+      ],
+      "from": "node.9357a3354cfd42bd45f8",
+      "id": "edge.1d162bdadaeab4753a6f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.2b5f4609e162f8bed743",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/storage.tf:104"
+      ],
+      "from": "node.fa3fd9aae62b68207ece",
+      "id": "edge.1d6cc54579569a03b1ad",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:50"
+      ],
+      "from": "node.cbb8238c0112fdfb81c5",
+      "id": "edge.1efdb7f5e7d24e9099e9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.80188d2f27e5b841d1c9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:42"
+      ],
+      "from": "node.79acc4366bfc12454ce9",
+      "id": "edge.21ec1a25e9cf22b0089b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.80188d2f27e5b841d1c9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/content-safety.tf:43"
+      ],
+      "from": "node.ac9e159b7aefab14c5a6",
+      "id": "edge.233993542adcb0784460",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0deb60e53222739bc624",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:41"
+      ],
+      "from": "node.ca34cd4972b114a84c01",
+      "id": "edge.23515bb8f7a7ad50599b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0deb60e53222739bc624",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:46"
+      ],
+      "from": "node.72e334bb923f60bc7dd1",
+      "id": "edge.25b78a370ce9d4124e8e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cbd37b691a17fc097aaa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:123"
+      ],
+      "from": "node.019da00ec5c18be581a6",
+      "id": "edge.2866eb92242c57b0f354",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.42ada6342fd7db85cf3f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:64"
+      ],
+      "from": "node.11665c215c7504607c73",
+      "id": "edge.286c86c9766c949e4ffc",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a68fae569931e967bc5e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:112"
+      ],
+      "from": "node.019da00ec5c18be581a6",
+      "id": "edge.2afed17597760afa5d66",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c6da671de39794ab0e2b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:73"
+      ],
+      "from": "node.7e1fb44e49f9162cf68f",
+      "id": "edge.2c12940b8c9a9849826a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ddb177757693d301e694",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:67"
+      ],
+      "from": "node.a557a7f8807b700465f8",
+      "id": "edge.2c3c398873cf90345752",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a68fae569931e967bc5e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:19"
+      ],
+      "from": "node.d8cb4804d624fd83560e",
+      "id": "edge.2c6b1b8684f64dde62fd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d8554ed9617b3410cc15",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:66"
+      ],
+      "from": "node.d09dbc2e6de8a3bd1914",
+      "id": "edge.2d79b56874b2c16fdfd2",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.0d8cfbb0c0d5981b8185",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:42"
+      ],
+      "from": "node.79acc4366bfc12454ce9",
+      "id": "edge.2ebf198a6e9bc1e41c0c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c7fc6b006f296a6d43d4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/openai.tf:105"
+      ],
+      "from": "node.895c7347cf7b34fa999e",
+      "id": "edge.2f0fda09f8a4eb93390a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cbd37b691a17fc097aaa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:57"
+      ],
+      "from": "node.a7d78c8f6970b29ccfce",
+      "id": "edge.2f754420e1b71ac183d6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a68fae569931e967bc5e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:19"
+      ],
+      "from": "node.e06b87ac4adaafe203a0",
+      "id": "edge.2f7957fdaf818d4a38d2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.79acc4366bfc12454ce9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/search.tf:35"
+      ],
+      "from": "node.9d52a8daaa2c6e7f6471",
+      "id": "edge.30a2d168b772c6bad294",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.80188d2f27e5b841d1c9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:68"
+      ],
+      "from": "node.a557a7f8807b700465f8",
+      "id": "edge.317615278f76822c2118",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d8554ed9617b3410cc15",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:12"
+      ],
+      "from": "node.e32c1721efd313ded8ae",
+      "id": "edge.31fb179300a7e88043c4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.79acc4366bfc12454ce9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:135"
+      ],
+      "from": "node.8e53c6cf9e0a4509992b",
+      "id": "edge.342cd66ff2779c9257b5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:163"
+      ],
+      "from": "node.52f1e6313650108e42e8",
+      "id": "edge.34e467262fccfbeda702",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e35a2963fc45cd795874",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:28"
+      ],
+      "from": "node.e35a2963fc45cd795874",
+      "id": "edge.35957654d75b40e0c75a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cbd37b691a17fc097aaa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/openai.tf:103"
+      ],
+      "from": "node.895c7347cf7b34fa999e",
+      "id": "edge.35fd8e40e70e86603b73",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:43"
+      ],
+      "from": "node.ca34cd4972b114a84c01",
+      "id": "edge.36ab5ed0cfd9d52153dc",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.79acc4366bfc12454ce9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/content-safety.tf:68"
+      ],
+      "from": "node.d243f50ce7a03c091cf0",
+      "id": "edge.36d652e8fa24631fa411",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:24"
+      ],
+      "from": "node.ae2ef2bb0ade9a1ba29b",
+      "id": "edge.382c5ab800bc3180dd7a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:101"
+      ],
+      "from": "node.5f2ff28203a46e98b723",
+      "id": "edge.3953cb0d62500a4b7960",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ddb177757693d301e694",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:164"
+      ],
+      "from": "node.52f1e6313650108e42e8",
+      "id": "edge.405acae4900f2a763bd0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7768a59694cb8e8f4da4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/content-safety.tf:39"
+      ],
+      "from": "node.ac9e159b7aefab14c5a6",
+      "id": "edge.4155e535a4de12de50e2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c6da671de39794ab0e2b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:192"
+      ],
+      "from": "node.ca4b3c2562028f700275",
+      "id": "edge.42054230f700148fe0f5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.79acc4366bfc12454ce9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:91"
+      ],
+      "from": "node.65ed162b9a20dbe5f547",
+      "id": "edge.4235516a425a255d8c1a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ddb177757693d301e694",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:42"
+      ],
+      "from": "node.79acc4366bfc12454ce9",
+      "id": "edge.44b038e7f2c19c03fc4c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d09dbc2e6de8a3bd1914",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:8"
+      ],
+      "from": "node.ddb177757693d301e694",
+      "id": "edge.4624ce452166c7c7d639",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:213"
+      ],
+      "from": "node.be31a67f487509f1881e",
+      "id": "edge.4abbdad67a040b2a5c4f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:51"
+      ],
+      "from": "node.cbb8238c0112fdfb81c5",
+      "id": "edge.4c1a1af76f8986362af1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d8554ed9617b3410cc15",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:79"
+      ],
+      "from": "node.39b9b458776182ae600b",
+      "id": "edge.4e688ad5da78bc46a40f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cbd37b691a17fc097aaa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:42"
+      ],
+      "from": "node.79acc4366bfc12454ce9",
+      "id": "edge.4e9cda45ef45f1253bc3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a68fae569931e967bc5e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/openai.tf:5"
+      ],
+      "from": "node.a22d5130d719bc6fd69e",
+      "id": "edge.509ba68a67132c057131",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/search.tf:60"
+      ],
+      "from": "node.3e4fc882313fb8c57f8b",
+      "id": "edge.54a770792e0fcd248b32",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:42"
+      ],
+      "from": "node.79acc4366bfc12454ce9",
+      "id": "edge.54db864cdc51de1c9ce0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e7ad6577e1373fd826c6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/storage.tf:51"
+      ],
+      "from": "node.1cf7a2e8938a62b4604e",
+      "id": "edge.56ad71b9e80e098b032a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.2b5f4609e162f8bed743",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/openai.tf:95"
+      ],
+      "from": "node.af9fb8b4d822c29e01b3",
+      "id": "edge.5cbec6abb0e58cff5f68",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:123"
+      ],
+      "from": "node.3d9f2e01569f1d75dfa2",
+      "id": "edge.5d6dfa1af0d6faa8c8c7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51b1e3fcd9733c2fd8c3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:27"
+      ],
+      "from": "node.e35a2963fc45cd795874",
+      "id": "edge.612e9db7cfa08897afb0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:50"
+      ],
+      "from": "node.394532e957e29c2b8cff",
+      "id": "edge.61fa901b45a30eced5ea",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.79acc4366bfc12454ce9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:147"
+      ],
+      "from": "node.2f24f0953d0ab378987c",
+      "id": "edge.627c86592e3ac1273a7d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:119"
+      ],
+      "from": "node.eb508a499cc2aabc689e",
+      "id": "edge.63c22fd1ab81ad60cbc0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d583834f84957a013294",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:133"
+      ],
+      "from": "node.42ada6342fd7db85cf3f",
+      "id": "edge.63fd7a466d4b2a47ed8e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:42"
+      ],
+      "from": "node.79acc4366bfc12454ce9",
+      "id": "edge.650ba2dcf371e87f4134",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7e1fb44e49f9162cf68f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/search.tf:31"
+      ],
+      "from": "node.9d52a8daaa2c6e7f6471",
+      "id": "edge.675356a5c971d9175557",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c6da671de39794ab0e2b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:72"
+      ],
+      "from": "node.7e1fb44e49f9162cf68f",
+      "id": "edge.6c4526f4d05967a52a73",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.80188d2f27e5b841d1c9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:75"
+      ],
+      "from": "node.7e1fb44e49f9162cf68f",
+      "id": "edge.6c4f199c4febf48e13e0",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.0d8cfbb0c0d5981b8185",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:138"
+      ],
+      "from": "node.9c86eae3ced42dbd2d60",
+      "id": "edge.6cf09b8e887b6d8effd4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d583834f84957a013294",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/openai.tf:52"
+      ],
+      "from": "node.e7ad6577e1373fd826c6",
+      "id": "edge.6d36c9f6cc44ef556a16",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a22d5130d719bc6fd69e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/storage.tf:58"
+      ],
+      "from": "node.289fdc57da8c60552fee",
+      "id": "edge.6f4760bf9adf67834055",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.2b5f4609e162f8bed743",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:78"
+      ],
+      "from": "node.39b9b458776182ae600b",
+      "id": "edge.7350ee451af3b3c592e2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:17"
+      ],
+      "from": "node.e06b87ac4adaafe203a0",
+      "id": "edge.7424447b8bb3bd04d35a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.80188d2f27e5b841d1c9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:191"
+      ],
+      "from": "node.ca4b3c2562028f700275",
+      "id": "edge.751a719a0ba84dbd956e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:82"
+      ],
+      "from": "node.652241ee0a70fea125b3",
+      "id": "edge.7615752f40411085fddf",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ddb177757693d301e694",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:48"
+      ],
+      "from": "node.394532e957e29c2b8cff",
+      "id": "edge.77378a6fc1dd7562f4fc",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ddb177757693d301e694",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:57"
+      ],
+      "from": "node.394532e957e29c2b8cff",
+      "id": "edge.7a7d62374f562bee72a2",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.0d8cfbb0c0d5981b8185",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:56"
+      ],
+      "from": "node.d559752d62e2752d4c65",
+      "id": "edge.7b31bec3936e6efa1016",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:42"
+      ],
+      "from": "node.79acc4366bfc12454ce9",
+      "id": "edge.7c18fea3bc1a3689fe38",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.11665c215c7504607c73",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:131"
+      ],
+      "from": "node.881c834c5e0dacb38f1d",
+      "id": "edge.7de99f991a2c065baa97",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d8554ed9617b3410cc15",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:56"
+      ],
+      "from": "node.424058a1f7e571bed609",
+      "id": "edge.7fb952efac8924faebaa",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a22d5130d719bc6fd69e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:3"
+      ],
+      "from": "node.b885bfc2b1c9b6bda414",
+      "id": "edge.80ef3255d23c593887d3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a22d5130d719bc6fd69e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:118"
+      ],
+      "from": "node.8c0225e1e9239cb9a3d1",
+      "id": "edge.815a1e46c5f982e41bbd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a68fae569931e967bc5e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:145"
+      ],
+      "from": "node.381b53e02d125d4e768e",
+      "id": "edge.81cc24d65a01743cb665",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cbd37b691a17fc097aaa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:87"
+      ],
+      "from": "node.b193b60c3b1337af17fb",
+      "id": "edge.83361f0980a2bfe4bfd9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:137"
+      ],
+      "from": "node.9c86eae3ced42dbd2d60",
+      "id": "edge.83a8d73ac21248deddd2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:33"
+      ],
+      "from": "node.a68fae569931e967bc5e",
+      "id": "edge.875c315fa41915023778",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d559752d62e2752d4c65",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:170"
+      ],
+      "from": "node.d1b4257deeb37eb778e1",
+      "id": "edge.877d6d8766b10595f6ae",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a22d5130d719bc6fd69e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/search.tf:52"
+      ],
+      "from": "node.4adeb82c7703e23b1061",
+      "id": "edge.886c2b54cc72414f15fb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:108"
+      ],
+      "from": "node.eb508a499cc2aabc689e",
+      "id": "edge.8c32f0f767917dc93b0e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c6da671de39794ab0e2b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:15"
+      ],
+      "from": "node.79acc4366bfc12454ce9",
+      "id": "edge.8ed869e0555350deddb0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:106"
+      ],
+      "from": "node.7381a0b56a62c9612e0b",
+      "id": "edge.8f2c0073efc2ed735285",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d8554ed9617b3410cc15",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:142"
+      ],
+      "from": "node.1805e987f55b781c0985",
+      "id": "edge.9099be138d92c3c5348b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.42ada6342fd7db85cf3f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/storage.tf:65"
+      ],
+      "from": "node.e6bc2ce494d4545ed13b",
+      "id": "edge.98d1aea592cff678f88c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.2b5f4609e162f8bed743",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:131"
+      ],
+      "from": "node.7768a59694cb8e8f4da4",
+      "id": "edge.9994bcba08807f3fd4b5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/storage.tf:106"
+      ],
+      "from": "node.fa3fd9aae62b68207ece",
+      "id": "edge.9a56c7d615e94dd448ef",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cbd37b691a17fc097aaa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:111"
+      ],
+      "from": "node.019da00ec5c18be581a6",
+      "id": "edge.9c769341566cfa0a0955",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:125"
+      ],
+      "from": "node.8c0225e1e9239cb9a3d1",
+      "id": "edge.9e7ba1dc9ebcefcc6533",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8e53c6cf9e0a4509992b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:18"
+      ],
+      "from": "node.d8cb4804d624fd83560e",
+      "id": "edge.a1f4f14b297bacd46779",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/content-safety.tf:6"
+      ],
+      "from": "node.0deb60e53222739bc624",
+      "id": "edge.a2c242740fffef2d19f3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:6"
+      ],
+      "from": "node.cbd37b691a17fc097aaa",
+      "id": "edge.a39e86e78c63ee9de7d3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:45"
+      ],
+      "from": "node.72e334bb923f60bc7dd1",
+      "id": "edge.a8697ddb95dffde6ecb0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/search.tf:4"
+      ],
+      "from": "node.80188d2f27e5b841d1c9",
+      "id": "edge.a9d85099245d4cb308fe",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:113"
+      ],
+      "from": "node.8c0225e1e9239cb9a3d1",
+      "id": "edge.ac8fb3119a153678f8c8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:105"
+      ],
+      "from": "node.7381a0b56a62c9612e0b",
+      "id": "edge.ad5a1bc6125c5b683c7f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.79acc4366bfc12454ce9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/storage.tf:74"
+      ],
+      "from": "node.a0798e5867c31aa75d48",
+      "id": "edge.b0cd8334ee7e893de485",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:10"
+      ],
+      "from": "node.e32c1721efd313ded8ae",
+      "id": "edge.b1d1fc8e05ab6764da71",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.80188d2f27e5b841d1c9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:5"
+      ],
+      "from": "node.a68fae569931e967bc5e",
+      "id": "edge.b2755f685d6f458272eb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:93"
+      ],
+      "from": "node.9357a3354cfd42bd45f8",
+      "id": "edge.b39a63feea51edba32f9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d8554ed9617b3410cc15",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:17"
+      ],
+      "from": "node.c6da671de39794ab0e2b",
+      "id": "edge.b51f7fb527da497d3457",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cbd37b691a17fc097aaa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:57"
+      ],
+      "from": "node.d559752d62e2752d4c65",
+      "id": "edge.b59b8425c92f976d1fe9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cbd37b691a17fc097aaa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:33"
+      ],
+      "from": "node.e7851f2757310f75ff81",
+      "id": "edge.b5e37ff161edced45ec9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.2b5f4609e162f8bed743",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:58"
+      ],
+      "from": "node.424058a1f7e571bed609",
+      "id": "edge.b62709d4d3c9be0d82ee",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.80188d2f27e5b841d1c9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:42"
+      ],
+      "from": "node.79acc4366bfc12454ce9",
+      "id": "edge.b62b13b86e4f12f5a0a8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a7d78c8f6970b29ccfce",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:130"
+      ],
+      "from": "node.881c834c5e0dacb38f1d",
+      "id": "edge.b6c5e831e21a14b6aa8f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ddb177757693d301e694",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/storage.tf:79"
+      ],
+      "from": "node.a0798e5867c31aa75d48",
+      "id": "edge.b73c0e67077b04f0d552",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.2b5f4609e162f8bed743",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:42"
+      ],
+      "from": "node.79acc4366bfc12454ce9",
+      "id": "edge.b78ca8ff22a9faae677b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a22d5130d719bc6fd69e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:56"
+      ],
+      "from": "node.a7d78c8f6970b29ccfce",
+      "id": "edge.b8425714f8dc69ac887c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:139"
+      ],
+      "from": "node.9c86eae3ced42dbd2d60",
+      "id": "edge.bfb55037c50cc48bec33",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cbd37b691a17fc097aaa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:64"
+      ],
+      "from": "node.d09dbc2e6de8a3bd1914",
+      "id": "edge.c0aed1ff33d307c7ccdf",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ddb177757693d301e694",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:236"
+      ],
+      "from": "node.87737a81b75e8fded1ce",
+      "id": "edge.c17703a3390d81ac019c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.80188d2f27e5b841d1c9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:42"
+      ],
+      "from": "node.79acc4366bfc12454ce9",
+      "id": "edge.c1d31f13d664003ada81",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.65ed162b9a20dbe5f547",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:5"
+      ],
+      "from": "node.b885bfc2b1c9b6bda414",
+      "id": "edge.c39baa65b3728f689a13",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.79acc4366bfc12454ce9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/content-safety.tf:70"
+      ],
+      "from": "node.d243f50ce7a03c091cf0",
+      "id": "edge.c6915aa03ec99fe3a703",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cbd37b691a17fc097aaa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:68"
+      ],
+      "from": "node.f8d25c98ced7d43d00c5",
+      "id": "edge.c7ebe90743a7c5fcb134",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cbd37b691a17fc097aaa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/openai.tf:20"
+      ],
+      "from": "node.a22d5130d719bc6fd69e",
+      "id": "edge.c90648c2bc5c0d62b840",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.72e334bb923f60bc7dd1",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:67"
+      ],
+      "from": "node.f8d25c98ced7d43d00c5",
+      "id": "edge.cca2c87f5bf3a7f77ac1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:42"
+      ],
+      "from": "node.79acc4366bfc12454ce9",
+      "id": "edge.ccb15f3051b5830510f3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.2b5f4609e162f8bed743",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:114"
+      ],
+      "from": "node.8c0225e1e9239cb9a3d1",
+      "id": "edge.cd3ea9a6d586e7252244",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c6da671de39794ab0e2b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/openai.tf:78"
+      ],
+      "from": "node.1eaff95a3845bf2eb2ce",
+      "id": "edge.ce702bd1039340fd0cbb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a22d5130d719bc6fd69e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/search.tf:42"
+      ],
+      "from": "node.9d52a8daaa2c6e7f6471",
+      "id": "edge.cf0c2c995e376264a126",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4adeb82c7703e23b1061",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/openai.tf:104"
+      ],
+      "from": "node.895c7347cf7b34fa999e",
+      "id": "edge.d07b7c24e6e8844c0444",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.af9fb8b4d822c29e01b3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:28"
+      ],
+      "from": "node.ae2ef2bb0ade9a1ba29b",
+      "id": "edge.d27aaa965f8fb6bfac68",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a68fae569931e967bc5e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:144"
+      ],
+      "from": "node.381b53e02d125d4e768e",
+      "id": "edge.d417348b7c37120252ea",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8e53c6cf9e0a4509992b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:30"
+      ],
+      "from": "node.9bce064650f1831f851a",
+      "id": "edge.d438a301d41af5953218",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d8554ed9617b3410cc15",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:6"
+      ],
+      "from": "node.d8554ed9617b3410cc15",
+      "id": "edge.d4bdf285196859b3fcc9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:42"
+      ],
+      "from": "node.79acc4366bfc12454ce9",
+      "id": "edge.d62f0bfe4ca94e486c9f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1cf7a2e8938a62b4604e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:65"
+      ],
+      "from": "node.11665c215c7504607c73",
+      "id": "edge.d6a60237684eab492232",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a7d78c8f6970b29ccfce",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/openai.tf:74"
+      ],
+      "from": "node.1eaff95a3845bf2eb2ce",
+      "id": "edge.d7277468d4a396fa6b95",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c6da671de39794ab0e2b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:143"
+      ],
+      "from": "node.381b53e02d125d4e768e",
+      "id": "edge.d7cc78e5c9180acfce20",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:17"
+      ],
+      "from": "node.79acc4366bfc12454ce9",
+      "id": "edge.d951c4fed59d43856db2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc1ebfe180b174239701",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:103"
+      ],
+      "from": "node.5f2ff28203a46e98b723",
+      "id": "edge.dc03ac9dc45a4a49d6c5",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.0d8cfbb0c0d5981b8185",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:35"
+      ],
+      "from": "node.e7851f2757310f75ff81",
+      "id": "edge.dcec0a2d521a3bbf9323",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.79acc4366bfc12454ce9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/storage.tf:24"
+      ],
+      "from": "node.2b5f4609e162f8bed743",
+      "id": "edge.df1c237eb6de3a3f1e6a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f8d25c98ced7d43d00c5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:27"
+      ],
+      "from": "node.ae2ef2bb0ade9a1ba29b",
+      "id": "edge.e1c1f820b45183ee74e8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.79acc4366bfc12454ce9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:89"
+      ],
+      "from": "node.b193b60c3b1337af17fb",
+      "id": "edge.e2ee60f163f6d9dd83c6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a7d78c8f6970b29ccfce",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:148"
+      ],
+      "from": "node.2f24f0953d0ab378987c",
+      "id": "edge.e322ea0597a9551d9c0b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a22d5130d719bc6fd69e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/content-safety.tf:69"
+      ],
+      "from": "node.d243f50ce7a03c091cf0",
+      "id": "edge.e33e0013af91c48ba40d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.b35ce1ff8b7c4e2cf16c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/storage.tf:96"
+      ],
+      "from": "node.c8d61fa92ab00b7f1495",
+      "id": "edge.e357ce319de6418ea5eb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/storage.tf:4"
+      ],
+      "from": "node.2b5f4609e162f8bed743",
+      "id": "edge.e374c802bb88e46b7080",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:51"
+      ],
+      "from": "node.251b25213440d9cf842a",
+      "id": "edge.e37c2d8e21d02afa7fb1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.80188d2f27e5b841d1c9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:90"
+      ],
+      "from": "node.65ed162b9a20dbe5f547",
+      "id": "edge.e4bc8596fc0386d4a993",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.2b5f4609e162f8bed743",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/content-safety.tf:38"
+      ],
+      "from": "node.ac9e159b7aefab14c5a6",
+      "id": "edge.e50367e1551ebe2c0a43",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:214"
+      ],
+      "from": "node.be31a67f487509f1881e",
+      "id": "edge.e8316b6ba9a882b3b44a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a68fae569931e967bc5e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:116"
+      ],
+      "from": "node.019da00ec5c18be581a6",
+      "id": "edge.ecdcb4781320d6107ab5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ddb177757693d301e694",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:90"
+      ],
+      "from": "node.51b1e3fcd9733c2fd8c3",
+      "id": "edge.ed3294e457b4ee211138",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:49"
+      ],
+      "from": "node.251b25213440d9cf842a",
+      "id": "edge.ed46587ef57981cd568e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.2b5f4609e162f8bed743",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:97"
+      ],
+      "from": "node.79acc4366bfc12454ce9",
+      "id": "edge.ed60145507b8d0454ded",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e35a2963fc45cd795874",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:112"
+      ],
+      "from": "node.eb508a499cc2aabc689e",
+      "id": "edge.edb0ea818c4aacff2587",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.79acc4366bfc12454ce9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:122"
+      ],
+      "from": "node.3d9f2e01569f1d75dfa2",
+      "id": "edge.efac6b2cbcbbb2439131",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c6da671de39794ab0e2b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:141"
+      ],
+      "from": "node.1805e987f55b781c0985",
+      "id": "edge.efb88d091241aec96723",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:84"
+      ],
+      "from": "node.652241ee0a70fea125b3",
+      "id": "edge.f085862d52f3c29c83b2",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.0d8cfbb0c0d5981b8185",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:42"
+      ],
+      "from": "node.79acc4366bfc12454ce9",
+      "id": "edge.f2a89f811c5c3b2e764e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.b193b60c3b1337af17fb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:16"
+      ],
+      "from": "node.c6da671de39794ab0e2b",
+      "id": "edge.f2cb45eaa79c44e3d1b3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:26"
+      ],
+      "from": "node.ae2ef2bb0ade9a1ba29b",
+      "id": "edge.f41e0abb9ba1d7d95157",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a68fae569931e967bc5e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:4"
+      ],
+      "from": "node.cc1ebfe180b174239701",
+      "id": "edge.f44b2a45ef1ae7b40cdd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/search.tf:30"
+      ],
+      "from": "node.9d52a8daaa2c6e7f6471",
+      "id": "edge.f46dd450f7c64eb632fb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:63"
+      ],
+      "from": "node.11665c215c7504607c73",
+      "id": "edge.f69bcf800c1648645825",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.28774bd2660f74b4b613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:42"
+      ],
+      "from": "node.79acc4366bfc12454ce9",
+      "id": "edge.f903493e9f4fb07ca358",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0deb60e53222739bc624",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/search.tf:61"
+      ],
+      "from": "node.3e4fc882313fb8c57f8b",
+      "id": "edge.f9b0d38967a5afcdde44",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4adeb82c7703e23b1061",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:23"
+      ],
+      "from": "node.ddb177757693d301e694",
+      "id": "edge.fb2a987972a614e34e64",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.39b9b458776182ae600b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:25"
+      ],
+      "from": "node.ae2ef2bb0ade9a1ba29b",
+      "id": "edge.fb6d915534f68b00f4bc",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a68fae569931e967bc5e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/storage.tf:105"
+      ],
+      "from": "node.fa3fd9aae62b68207ece",
+      "id": "edge.fbada9da41ef8ec159a0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c8d61fa92ab00b7f1495",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/openai.tf:35"
+      ],
+      "from": "node.c7fc6b006f296a6d43d4",
+      "id": "edge.fe2d079c88cb4e95e856",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a22d5130d719bc6fd69e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:32"
+      ],
+      "from": "node.0d8cfbb0c0d5981b8185",
+      "id": "edge.ff37f10f97ec4ae55c48",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ddb177757693d301e694",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:63"
+      ],
+      "from": "node.d09dbc2e6de8a3bd1914",
+      "id": "edge.fff621bc3789585f4c98",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a22d5130d719bc6fd69e",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+    "Source references do not prove runtime traffic or effective permissions.",
+    "Configuration sheets are target-owned presentation; portable adapter coverage is unchanged."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:14"
+      ],
+      "groupId": null,
+      "id": "node.d8cb4804d624fd83560e",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_application_insights.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "application insights"
+      },
+      "riskRefs": [],
+      "type": "azurerm_application_insights"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/content-safety.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.0deb60e53222739bc624",
+      "label": "content safety",
+      "metadata": {
+        "address": "azurerm_cognitive_account.content_safety",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cognitive account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cognitive_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/openai.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.a22d5130d719bc6fd69e",
+      "label": "openai",
+      "metadata": {
+        "address": "azurerm_cognitive_account.openai",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cognitive account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cognitive_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/openai.tf:50"
+      ],
+      "groupId": null,
+      "id": "node.e7ad6577e1373fd826c6",
+      "label": "embedding",
+      "metadata": {
+        "address": "azurerm_cognitive_deployment.embedding",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cognitive deployment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cognitive_deployment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/openai.tf:33"
+      ],
+      "groupId": null,
+      "id": "node.c7fc6b006f296a6d43d4",
+      "label": "gpt4",
+      "metadata": {
+        "address": "azurerm_cognitive_deployment.gpt4",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cognitive deployment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cognitive_deployment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.a68fae569931e967bc5e",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_cosmosdb_account.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cosmosdb account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cosmosdb_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:85"
+      ],
+      "groupId": null,
+      "id": "node.b193b60c3b1337af17fb",
+      "label": "messages",
+      "metadata": {
+        "address": "azurerm_cosmosdb_sql_container.messages",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cosmosdb sql container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cosmosdb_sql_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:61"
+      ],
+      "groupId": null,
+      "id": "node.11665c215c7504607c73",
+      "label": "sessions",
+      "metadata": {
+        "address": "azurerm_cosmosdb_sql_container.sessions",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cosmosdb sql container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cosmosdb_sql_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:54"
+      ],
+      "groupId": null,
+      "id": "node.a7d78c8f6970b29ccfce",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_cosmosdb_sql_database.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cosmosdb sql database"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cosmosdb_sql_database"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:23"
+      ],
+      "groupId": null,
+      "id": "node.ae2ef2bb0ade9a1ba29b",
+      "label": "app service to cosmos",
+      "metadata": {
+        "address": "azurerm_cosmosdb_sql_role_assignment.app_service_to_cosmos",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cosmosdb sql role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cosmosdb_sql_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.ddb177757693d301e694",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_key_vault.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:47"
+      ],
+      "groupId": null,
+      "id": "node.394532e957e29c2b8cff",
+      "label": "app service",
+      "metadata": {
+        "address": "azurerm_key_vault_access_policy.app_service",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault access policy"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_access_policy"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:31"
+      ],
+      "groupId": null,
+      "id": "node.0d8cfbb0c0d5981b8185",
+      "label": "terraform",
+      "metadata": {
+        "address": "azurerm_key_vault_access_policy.terraform",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault access policy"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_access_policy"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:97"
+      ],
+      "groupId": null,
+      "id": "node.5f2ff28203a46e98b723",
+      "label": "content safety key",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.content_safety_key",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:79"
+      ],
+      "groupId": null,
+      "id": "node.652241ee0a70fea125b3",
+      "label": "cosmos key",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.cosmos_key",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:61"
+      ],
+      "groupId": null,
+      "id": "node.d09dbc2e6de8a3bd1914",
+      "label": "openai key",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.openai_key",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:70"
+      ],
+      "groupId": null,
+      "id": "node.7e1fb44e49f9162cf68f",
+      "label": "search key",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.search_key",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:88"
+      ],
+      "groupId": null,
+      "id": "node.65ed162b9a20dbe5f547",
+      "label": "storage key",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.storage_key",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:13"
+      ],
+      "groupId": null,
+      "id": "node.79acc4366bfc12454ce9",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_linux_web_app.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "linux web app"
+      },
+      "riskRefs": [],
+      "type": "azurerm_linux_web_app"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.d8554ed9617b3410cc15",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_log_analytics_workspace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "log analytics workspace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_log_analytics_workspace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:102"
+      ],
+      "groupId": null,
+      "id": "node.7381a0b56a62c9612e0b",
+      "label": "app service",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.app_service",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:64"
+      ],
+      "groupId": null,
+      "id": "node.a557a7f8807b700465f8",
+      "label": "cosmos",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.cosmos",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:127"
+      ],
+      "groupId": null,
+      "id": "node.881c834c5e0dacb38f1d",
+      "label": "key vault",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.key_vault",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:26"
+      ],
+      "groupId": null,
+      "id": "node.9bce064650f1831f851a",
+      "label": "openai",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.openai",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:47"
+      ],
+      "groupId": null,
+      "id": "node.cbb8238c0112fdfb81c5",
+      "label": "search",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.search",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:89"
+      ],
+      "groupId": null,
+      "id": "node.9357a3354cfd42bd45f8",
+      "label": "storage",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.storage",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:188"
+      ],
+      "groupId": null,
+      "id": "node.ca4b3c2562028f700275",
+      "label": "app service response time",
+      "metadata": {
+        "address": "azurerm_monitor_metric_alert.app_service_response_time",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor metric alert"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_metric_alert"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:210"
+      ],
+      "groupId": null,
+      "id": "node.be31a67f487509f1881e",
+      "label": "cosmos ru",
+      "metadata": {
+        "address": "azurerm_monitor_metric_alert.cosmos_ru",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor metric alert"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_metric_alert"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:166"
+      ],
+      "groupId": null,
+      "id": "node.d1b4257deeb37eb778e1",
+      "label": "openai errors",
+      "metadata": {
+        "address": "azurerm_monitor_metric_alert.openai_errors",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor metric alert"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_metric_alert"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:144"
+      ],
+      "groupId": null,
+      "id": "node.2f24f0953d0ab378987c",
+      "label": "openai tokens",
+      "metadata": {
+        "address": "azurerm_monitor_metric_alert.openai_tokens",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor metric alert"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_metric_alert"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/monitoring.tf:232"
+      ],
+      "groupId": null,
+      "id": "node.87737a81b75e8fded1ce",
+      "label": "search throttling",
+      "metadata": {
+        "address": "azurerm_monitor_metric_alert.search_throttling",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor metric alert"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_metric_alert"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:127"
+      ],
+      "groupId": null,
+      "id": "node.7768a59694cb8e8f4da4",
+      "label": "app service",
+      "metadata": {
+        "address": "azurerm_network_security_group.app_service",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:86"
+      ],
+      "groupId": null,
+      "id": "node.51b1e3fcd9733c2fd8c3",
+      "label": "private endpoints",
+      "metadata": {
+        "address": "azurerm_network_security_group.private_endpoints",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:126"
+      ],
+      "groupId": null,
+      "id": "node.d583834f84957a013294",
+      "label": "app service",
+      "metadata": {
+        "address": "azurerm_private_dns_zone.app_service",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns zone"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_zone"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/content-safety.tf:57"
+      ],
+      "groupId": null,
+      "id": "node.b35ce1ff8b7c4e2cf16c",
+      "label": "content safety",
+      "metadata": {
+        "address": "azurerm_private_dns_zone.content_safety",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns zone"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_zone"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:132"
+      ],
+      "groupId": null,
+      "id": "node.8e53c6cf9e0a4509992b",
+      "label": "cosmos",
+      "metadata": {
+        "address": "azurerm_private_dns_zone.cosmos",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns zone"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_zone"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:130"
+      ],
+      "groupId": null,
+      "id": "node.42ada6342fd7db85cf3f",
+      "label": "key vault",
+      "metadata": {
+        "address": "azurerm_private_dns_zone.key_vault",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns zone"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_zone"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/openai.tf:92"
+      ],
+      "groupId": null,
+      "id": "node.af9fb8b4d822c29e01b3",
+      "label": "openai",
+      "metadata": {
+        "address": "azurerm_private_dns_zone.openai",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns zone"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_zone"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/search.tf:49"
+      ],
+      "groupId": null,
+      "id": "node.4adeb82c7703e23b1061",
+      "label": "search",
+      "metadata": {
+        "address": "azurerm_private_dns_zone.search",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns zone"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_zone"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/storage.tf:93"
+      ],
+      "groupId": null,
+      "id": "node.c8d61fa92ab00b7f1495",
+      "label": "storage blob",
+      "metadata": {
+        "address": "azurerm_private_dns_zone.storage_blob",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns zone"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_zone"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:134"
+      ],
+      "groupId": null,
+      "id": "node.9c86eae3ced42dbd2d60",
+      "label": "app service",
+      "metadata": {
+        "address": "azurerm_private_dns_zone_virtual_network_link.app_service",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns zone virtual network link"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_zone_virtual_network_link"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/content-safety.tf:65"
+      ],
+      "groupId": null,
+      "id": "node.d243f50ce7a03c091cf0",
+      "label": "content safety",
+      "metadata": {
+        "address": "azurerm_private_dns_zone_virtual_network_link.content_safety",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns zone virtual network link"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_zone_virtual_network_link"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:140"
+      ],
+      "groupId": null,
+      "id": "node.381b53e02d125d4e768e",
+      "label": "cosmos",
+      "metadata": {
+        "address": "azurerm_private_dns_zone_virtual_network_link.cosmos",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns zone virtual network link"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_zone_virtual_network_link"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:138"
+      ],
+      "groupId": null,
+      "id": "node.1805e987f55b781c0985",
+      "label": "key vault",
+      "metadata": {
+        "address": "azurerm_private_dns_zone_virtual_network_link.key_vault",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns zone virtual network link"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_zone_virtual_network_link"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/openai.tf:100"
+      ],
+      "groupId": null,
+      "id": "node.895c7347cf7b34fa999e",
+      "label": "openai",
+      "metadata": {
+        "address": "azurerm_private_dns_zone_virtual_network_link.openai",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns zone virtual network link"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_zone_virtual_network_link"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/search.tf:57"
+      ],
+      "groupId": null,
+      "id": "node.3e4fc882313fb8c57f8b",
+      "label": "search",
+      "metadata": {
+        "address": "azurerm_private_dns_zone_virtual_network_link.search",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns zone virtual network link"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_zone_virtual_network_link"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/storage.tf:101"
+      ],
+      "groupId": null,
+      "id": "node.fa3fd9aae62b68207ece",
+      "label": "storage blob",
+      "metadata": {
+        "address": "azurerm_private_dns_zone_virtual_network_link.storage_blob",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns zone virtual network link"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_zone_virtual_network_link"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:103"
+      ],
+      "groupId": null,
+      "id": "node.eb508a499cc2aabc689e",
+      "label": "app service",
+      "metadata": {
+        "address": "azurerm_private_endpoint.app_service",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private endpoint"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_endpoint"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/content-safety.tf:34"
+      ],
+      "groupId": null,
+      "id": "node.ac9e159b7aefab14c5a6",
+      "label": "content safety",
+      "metadata": {
+        "address": "azurerm_private_endpoint.content_safety",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private endpoint"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_endpoint"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:109"
+      ],
+      "groupId": null,
+      "id": "node.8c0225e1e9239cb9a3d1",
+      "label": "cosmos",
+      "metadata": {
+        "address": "azurerm_private_endpoint.cosmos",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private endpoint"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_endpoint"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/key-vault.tf:107"
+      ],
+      "groupId": null,
+      "id": "node.019da00ec5c18be581a6",
+      "label": "key vault",
+      "metadata": {
+        "address": "azurerm_private_endpoint.key_vault",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private endpoint"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_endpoint"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/openai.tf:69"
+      ],
+      "groupId": null,
+      "id": "node.1eaff95a3845bf2eb2ce",
+      "label": "openai",
+      "metadata": {
+        "address": "azurerm_private_endpoint.openai",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private endpoint"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_endpoint"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/search.tf:26"
+      ],
+      "groupId": null,
+      "id": "node.9d52a8daaa2c6e7f6471",
+      "label": "search",
+      "metadata": {
+        "address": "azurerm_private_endpoint.search",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private endpoint"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_endpoint"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/storage.tf:70"
+      ],
+      "groupId": null,
+      "id": "node.a0798e5867c31aa75d48",
+      "label": "storage blob",
+      "metadata": {
+        "address": "azurerm_private_endpoint.storage_blob",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private endpoint"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_endpoint"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/resource-group.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.28774bd2660f74b4b613",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:39"
+      ],
+      "groupId": null,
+      "id": "node.ca34cd4972b114a84c01",
+      "label": "app service to content safety",
+      "metadata": {
+        "address": "azurerm_role_assignment.app_service_to_content_safety",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.b885bfc2b1c9b6bda414",
+      "label": "app service to openai",
+      "metadata": {
+        "address": "azurerm_role_assignment.app_service_to_openai",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:16"
+      ],
+      "groupId": null,
+      "id": "node.e06b87ac4adaafe203a0",
+      "label": "app service to search contributor",
+      "metadata": {
+        "address": "azurerm_role_assignment.app_service_to_search_contributor",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:9"
+      ],
+      "groupId": null,
+      "id": "node.e32c1721efd313ded8ae",
+      "label": "app service to search reader",
+      "metadata": {
+        "address": "azurerm_role_assignment.app_service_to_search_reader",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:32"
+      ],
+      "groupId": null,
+      "id": "node.e7851f2757310f75ff81",
+      "label": "app service to storage",
+      "metadata": {
+        "address": "azurerm_role_assignment.app_service_to_storage",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:55"
+      ],
+      "groupId": null,
+      "id": "node.424058a1f7e571bed609",
+      "label": "search to openai",
+      "metadata": {
+        "address": "azurerm_role_assignment.search_to_openai",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/rbac.tf:48"
+      ],
+      "groupId": null,
+      "id": "node.251b25213440d9cf842a",
+      "label": "search to storage",
+      "metadata": {
+        "address": "azurerm_role_assignment.search_to_storage",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/search.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.80188d2f27e5b841d1c9",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_search_service.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "search service"
+      },
+      "riskRefs": [],
+      "type": "azurerm_search_service"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/app-service.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.cc1ebfe180b174239701",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_service_plan.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "service plan"
+      },
+      "riskRefs": [],
+      "type": "azurerm_service_plan"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/storage.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.2b5f4609e162f8bed743",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_storage_account.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/storage.tf:49"
+      ],
+      "groupId": null,
+      "id": "node.1cf7a2e8938a62b4604e",
+      "label": "documents",
+      "metadata": {
+        "address": "azurerm_storage_container.documents",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/storage.tf:63"
+      ],
+      "groupId": null,
+      "id": "node.e6bc2ce494d4545ed13b",
+      "label": "embeddings",
+      "metadata": {
+        "address": "azurerm_storage_container.embeddings",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/storage.tf:56"
+      ],
+      "groupId": null,
+      "id": "node.289fdc57da8c60552fee",
+      "label": "processed",
+      "metadata": {
+        "address": "azurerm_storage_container.processed",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:24"
+      ],
+      "groupId": null,
+      "id": "node.e35a2963fc45cd795874",
+      "label": "app service",
+      "metadata": {
+        "address": "azurerm_subnet.app_service",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:53"
+      ],
+      "groupId": null,
+      "id": "node.d559752d62e2752d4c65",
+      "label": "cosmos",
+      "metadata": {
+        "address": "azurerm_subnet.cosmos",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:75"
+      ],
+      "groupId": null,
+      "id": "node.39b9b458776182ae600b",
+      "label": "key vault",
+      "metadata": {
+        "address": "azurerm_subnet.key_vault",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:42"
+      ],
+      "groupId": null,
+      "id": "node.72e334bb923f60bc7dd1",
+      "label": "openai",
+      "metadata": {
+        "address": "azurerm_subnet.openai",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:13"
+      ],
+      "groupId": null,
+      "id": "node.c6da671de39794ab0e2b",
+      "label": "private endpoints",
+      "metadata": {
+        "address": "azurerm_subnet.private_endpoints",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:64"
+      ],
+      "groupId": null,
+      "id": "node.f8d25c98ced7d43d00c5",
+      "label": "storage",
+      "metadata": {
+        "address": "azurerm_subnet.storage",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:161"
+      ],
+      "groupId": null,
+      "id": "node.52f1e6313650108e42e8",
+      "label": "app service",
+      "metadata": {
+        "address": "azurerm_subnet_network_security_group_association.app_service",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "Subnet NSG association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_network_security_group_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:120"
+      ],
+      "groupId": null,
+      "id": "node.3d9f2e01569f1d75dfa2",
+      "label": "private endpoints",
+      "metadata": {
+        "address": "azurerm_subnet_network_security_group_association.private_endpoints",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "Subnet NSG association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_network_security_group_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/networking.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.cbd37b691a17fc097aaa",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_virtual_network.main",
+        "evidenceKind": "declared-source",
+        "role": "network",
+        "typeLabel": "Virtual network"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_network"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "ai-ml/azure-openai-chat-baseline/resource-group.tf:9"
+      ],
+      "groupId": null,
+      "id": "node.d247bad8588f4ddd6afa",
+      "label": "unique",
+      "metadata": {
+        "address": "random_string.unique",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random string"
+      },
+      "riskRefs": [],
+      "type": "random_string"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-25T20:00:00Z",
+    "generator": "team-source-documentation/1.0.0",
+    "inputRefs": [
+      "ai-ml/azure-openai-chat-baseline/app-service.tf:103",
+      "ai-ml/azure-openai-chat-baseline/app-service.tf:107",
+      "ai-ml/azure-openai-chat-baseline/app-service.tf:108",
+      "ai-ml/azure-openai-chat-baseline/app-service.tf:112",
+      "ai-ml/azure-openai-chat-baseline/app-service.tf:119",
+      "ai-ml/azure-openai-chat-baseline/app-service.tf:126",
+      "ai-ml/azure-openai-chat-baseline/app-service.tf:129",
+      "ai-ml/azure-openai-chat-baseline/app-service.tf:13",
+      "ai-ml/azure-openai-chat-baseline/app-service.tf:134",
+      "ai-ml/azure-openai-chat-baseline/app-service.tf:137",
+      "ai-ml/azure-openai-chat-baseline/app-service.tf:138",
+      "ai-ml/azure-openai-chat-baseline/app-service.tf:139",
+      "ai-ml/azure-openai-chat-baseline/app-service.tf:15",
+      "ai-ml/azure-openai-chat-baseline/app-service.tf:17",
+      "ai-ml/azure-openai-chat-baseline/app-service.tf:2",
+      "ai-ml/azure-openai-chat-baseline/app-service.tf:4",
+      "ai-ml/azure-openai-chat-baseline/app-service.tf:42",
+      "ai-ml/azure-openai-chat-baseline/app-service.tf:97",
+      "ai-ml/azure-openai-chat-baseline/content-safety.tf:2",
+      "ai-ml/azure-openai-chat-baseline/content-safety.tf:21",
+      "ai-ml/azure-openai-chat-baseline/content-safety.tf:34",
+      "ai-ml/azure-openai-chat-baseline/content-safety.tf:38",
+      "ai-ml/azure-openai-chat-baseline/content-safety.tf:39",
+      "ai-ml/azure-openai-chat-baseline/content-safety.tf:43",
+      "ai-ml/azure-openai-chat-baseline/content-safety.tf:50",
+      "ai-ml/azure-openai-chat-baseline/content-safety.tf:57",
+      "ai-ml/azure-openai-chat-baseline/content-safety.tf:6",
+      "ai-ml/azure-openai-chat-baseline/content-safety.tf:60",
+      "ai-ml/azure-openai-chat-baseline/content-safety.tf:65",
+      "ai-ml/azure-openai-chat-baseline/content-safety.tf:68",
+      "ai-ml/azure-openai-chat-baseline/content-safety.tf:69",
+      "ai-ml/azure-openai-chat-baseline/content-safety.tf:70",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:109",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:113",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:114",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:118",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:125",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:132",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:135",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:140",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:143",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:144",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:145",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:2",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:33",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:5",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:54",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:56",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:57",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:61",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:63",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:64",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:65",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:85",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:87",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:88",
+      "ai-ml/azure-openai-chat-baseline/cosmos-db.tf:89",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:100",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:101",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:103",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:107",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:111",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:112",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:116",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:123",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:130",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:133",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:138",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:141",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:142",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:143",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:23",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:31",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:32",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:47",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:48",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:5",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:50",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:57",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:61",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:63",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:64",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:66",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:70",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:72",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:73",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:75",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:79",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:8",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:81",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:82",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:84",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:88",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:90",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:91",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:93",
+      "ai-ml/azure-openai-chat-baseline/key-vault.tf:97",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:102",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:105",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:106",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:127",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:130",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:131",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:14",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:144",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:147",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:148",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:166",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:169",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:170",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:18",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:188",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:19",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:191",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:192",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:2",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:210",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:213",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:214",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:232",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:235",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:236",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:26",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:29",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:30",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:47",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:50",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:51",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:6",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:64",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:67",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:68",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:89",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:92",
+      "ai-ml/azure-openai-chat-baseline/monitoring.tf:93",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:120",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:122",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:123",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:127",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:13",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:131",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:16",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:161",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:163",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:164",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:17",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:2",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:24",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:27",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:28",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:42",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:45",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:46",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:53",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:56",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:57",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:6",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:64",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:67",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:68",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:75",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:78",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:79",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:86",
+      "ai-ml/azure-openai-chat-baseline/networking.tf:90",
+      "ai-ml/azure-openai-chat-baseline/openai.tf:100",
+      "ai-ml/azure-openai-chat-baseline/openai.tf:103",
+      "ai-ml/azure-openai-chat-baseline/openai.tf:104",
+      "ai-ml/azure-openai-chat-baseline/openai.tf:105",
+      "ai-ml/azure-openai-chat-baseline/openai.tf:2",
+      "ai-ml/azure-openai-chat-baseline/openai.tf:20",
+      "ai-ml/azure-openai-chat-baseline/openai.tf:33",
+      "ai-ml/azure-openai-chat-baseline/openai.tf:35",
+      "ai-ml/azure-openai-chat-baseline/openai.tf:5",
+      "ai-ml/azure-openai-chat-baseline/openai.tf:50",
+      "ai-ml/azure-openai-chat-baseline/openai.tf:52",
+      "ai-ml/azure-openai-chat-baseline/openai.tf:65",
+      "ai-ml/azure-openai-chat-baseline/openai.tf:69",
+      "ai-ml/azure-openai-chat-baseline/openai.tf:73",
+      "ai-ml/azure-openai-chat-baseline/openai.tf:74",
+      "ai-ml/azure-openai-chat-baseline/openai.tf:78",
+      "ai-ml/azure-openai-chat-baseline/openai.tf:85",
+      "ai-ml/azure-openai-chat-baseline/openai.tf:92",
+      "ai-ml/azure-openai-chat-baseline/openai.tf:95",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:10",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:12",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:16",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:17",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:19",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:2",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:23",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:24",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:25",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:26",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:27",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:28",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:3",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:32",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:33",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:35",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:39",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:41",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:43",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:48",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:49",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:5",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:51",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:55",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:56",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:58",
+      "ai-ml/azure-openai-chat-baseline/rbac.tf:9",
+      "ai-ml/azure-openai-chat-baseline/resource-group.tf:2",
+      "ai-ml/azure-openai-chat-baseline/resource-group.tf:9",
+      "ai-ml/azure-openai-chat-baseline/search.tf:2",
+      "ai-ml/azure-openai-chat-baseline/search.tf:26",
+      "ai-ml/azure-openai-chat-baseline/search.tf:30",
+      "ai-ml/azure-openai-chat-baseline/search.tf:31",
+      "ai-ml/azure-openai-chat-baseline/search.tf:35",
+      "ai-ml/azure-openai-chat-baseline/search.tf:4",
+      "ai-ml/azure-openai-chat-baseline/search.tf:42",
+      "ai-ml/azure-openai-chat-baseline/search.tf:49",
+      "ai-ml/azure-openai-chat-baseline/search.tf:52",
+      "ai-ml/azure-openai-chat-baseline/search.tf:57",
+      "ai-ml/azure-openai-chat-baseline/search.tf:60",
+      "ai-ml/azure-openai-chat-baseline/search.tf:61",
+      "ai-ml/azure-openai-chat-baseline/search.tf:62",
+      "ai-ml/azure-openai-chat-baseline/storage.tf:101",
+      "ai-ml/azure-openai-chat-baseline/storage.tf:104",
+      "ai-ml/azure-openai-chat-baseline/storage.tf:105",
+      "ai-ml/azure-openai-chat-baseline/storage.tf:106",
+      "ai-ml/azure-openai-chat-baseline/storage.tf:2",
+      "ai-ml/azure-openai-chat-baseline/storage.tf:24",
+      "ai-ml/azure-openai-chat-baseline/storage.tf:4",
+      "ai-ml/azure-openai-chat-baseline/storage.tf:49",
+      "ai-ml/azure-openai-chat-baseline/storage.tf:51",
+      "ai-ml/azure-openai-chat-baseline/storage.tf:56",
+      "ai-ml/azure-openai-chat-baseline/storage.tf:58",
+      "ai-ml/azure-openai-chat-baseline/storage.tf:63",
+      "ai-ml/azure-openai-chat-baseline/storage.tf:65",
+      "ai-ml/azure-openai-chat-baseline/storage.tf:70",
+      "ai-ml/azure-openai-chat-baseline/storage.tf:74",
+      "ai-ml/azure-openai-chat-baseline/storage.tf:75",
+      "ai-ml/azure-openai-chat-baseline/storage.tf:79",
+      "ai-ml/azure-openai-chat-baseline/storage.tf:86",
+      "ai-ml/azure-openai-chat-baseline/storage.tf:93",
+      "ai-ml/azure-openai-chat-baseline/storage.tf:96"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "ai-ml/azure-openai-chat-baseline"
+  },
+  "title": "Enterprise AI chat architecture"
+}

@@ -1,0 +1,45 @@
+{
+  "iconMap": {
+    "azurerm_application_insights": {
+      "path": "assets/icons/36c73dea8b1598fbfff84890a2b409600f1339eec8c1bf1a896439e9da8f9dca.svg",
+      "sha256": "36c73dea8b1598fbfff84890a2b409600f1339eec8c1bf1a896439e9da8f9dca",
+      "sourcePath": "Icons/monitor/00012-icon-service-Application-Insights.svg"
+    },
+    "azurerm_container_app_environment": {
+      "path": "assets/icons/3cf4ba9242e31496f778a27e92c9c2b2a09664f105c58325d5e2dcb142d3c3b9.svg",
+      "sha256": "3cf4ba9242e31496f778a27e92c9c2b2a09664f105c58325d5e2dcb142d3c3b9",
+      "sourcePath": "Icons/other/02989-icon-service-Container-Apps-Environments.svg"
+    },
+    "azurerm_container_registry": {
+      "path": "assets/icons/c134b0a442f203a7eeeb6f99a1f02ed34e51373d7fca59f96c9f125874c9d7d4.svg",
+      "sha256": "c134b0a442f203a7eeeb6f99a1f02ed34e51373d7fca59f96c9f125874c9d7d4",
+      "sourcePath": "Icons/containers/10105-icon-service-Container-Registries.svg"
+    },
+    "azurerm_key_vault": {
+      "path": "assets/icons/712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97.svg",
+      "sha256": "712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97",
+      "sourcePath": "Icons/security/10245-icon-service-Key-Vaults.svg"
+    },
+    "azurerm_servicebus_namespace": {
+      "path": "assets/icons/eaf42cb87aedf608f60d40b601eb86491daaa71b8eab40a935e8e7fa2e62a2cf.svg",
+      "sha256": "eaf42cb87aedf608f60d40b601eb86491daaa71b8eab40a935e8e7fa2e62a2cf",
+      "sourcePath": "Icons/integration/10836-icon-service-Azure-Service-Bus.svg"
+    },
+    "azurerm_subnet": {
+      "path": "assets/icons/f36f20495639268f84b6ab101949b630fc89923ed7e1b4c6242dbcca933e0e15.svg",
+      "sha256": "f36f20495639268f84b6ab101949b630fc89923ed7e1b4c6242dbcca933e0e15",
+      "sourcePath": "Icons/networking/02742-icon-service-Subnet.svg"
+    },
+    "azurerm_user_assigned_identity": {
+      "path": "assets/icons/fa2e0fb863e81d7923b5708bed196e19310867a194d23bea96dddc42e302693c.svg",
+      "sha256": "fa2e0fb863e81d7923b5708bed196e19310867a194d23bea96dddc42e302693c",
+      "sourcePath": "Icons/identity/10227-icon-service-Managed-Identities.svg"
+    },
+    "azurerm_virtual_network": {
+      "path": "assets/icons/64a5e75ecef2f9f69067faa2eb131266cb8f2858706f8ab74bfea5ad0d98b14d.svg",
+      "sha256": "64a5e75ecef2f9f69067faa2eb131266cb8f2858706f8ab74bfea5ad0d98b14d",
+      "sourcePath": "Icons/networking/10061-icon-service-Virtual-Networks.svg"
+    }
+  },
+  "version": "1.0.0"
+}

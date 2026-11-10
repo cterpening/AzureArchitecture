@@ -1,0 +1,2883 @@
+{
+  "format": "azure-iac-evaluation-expectations",
+  "version": "1.0.0",
+  "status": "source-reviewed-expectations-not-runtime-test-results",
+  "reviewedOn": "2026-10-24",
+  "sourceCommit": "9338f97fc2501a048a42cedaa063840f7ab07cb5",
+  "reviewMethod": "Expected facts were authored by Codex from direct source inspection, independently of the proposed extractor. This is not a second-person or human approval.",
+  "sourceContract": {
+    "engine": "terraform",
+    "basis": "declared-source",
+    "sourceSelection": "All top-level .tf files in each case root; no tfvars, plans, state, environment variables or provider execution.",
+    "inputAssumptions": "No overrides supplied. Defaults are documented separately and are not asserted to be effective inputs.",
+    "evidencePaths": "Relative to each case root; line ranges are inclusive.",
+    "resourceScope": "A selected Azure networking subset; every other declaration is retained in the source snapshot ledger.",
+    "parserCertification": false
+  },
+  "cases": [
+    {
+      "id": "zero-trust-firewall",
+      "root": "security/zero-trust-network-firewall",
+      "role": "primary-network-detail",
+      "reference": {
+        "origin": "azure-architecture-center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/application-gateway-before-azure-firewall",
+        "reviewedOn": "2026-10-24",
+        "repositoryEvidence": [
+          {
+            "file": "README.md",
+            "startLine": 7,
+            "endLine": 7
+          }
+        ]
+      },
+      "expectedDisposition": "Source-qualified declaration draft with explicit unknowns; provider validity and visual acceptance are separate.",
+      "inventory": {
+        "totalResourceDeclarations": 41,
+        "uniqueResourceAddresses": 41,
+        "selectedNetworkDeclarations": 20,
+        "scope": "Top-level resource declarations, including conditional ones; no instance expansion."
+      },
+      "resources": [
+        {
+          "address": "azurerm_resource_group.main",
+          "evidence": [
+            {
+              "file": "resource-group.tf",
+              "startLine": 1,
+              "endLine": 1
+            }
+          ]
+        },
+        {
+          "address": "azurerm_virtual_network.hub",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 5,
+              "endLine": 5
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet.firewall",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 26,
+              "endLine": 26
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet.firewall_mgmt",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 33,
+              "endLine": 33
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet.bastion",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 40,
+              "endLine": 40
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet.workload",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 48,
+              "endLine": 48
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet.management",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 55,
+              "endLine": 55
+            }
+          ]
+        },
+        {
+          "address": "azurerm_network_security_group.workload",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 66,
+              "endLine": 66
+            }
+          ]
+        },
+        {
+          "address": "azurerm_network_security_group.management",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 98,
+              "endLine": 98
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet_network_security_group_association.workload",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 134,
+              "endLine": 134
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet_network_security_group_association.management",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 139,
+              "endLine": 139
+            }
+          ]
+        },
+        {
+          "address": "azurerm_route_table.workload",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 148,
+              "endLine": 148
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet_route_table_association.workload",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 163,
+              "endLine": 163
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet_route_table_association.management",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 168,
+              "endLine": 168
+            }
+          ]
+        },
+        {
+          "address": "azurerm_public_ip.firewall",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 5,
+              "endLine": 5
+            }
+          ]
+        },
+        {
+          "address": "azurerm_public_ip.firewall_mgmt",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 15,
+              "endLine": 15
+            }
+          ]
+        },
+        {
+          "address": "azurerm_public_ip.bastion",
+          "evidence": [
+            {
+              "file": "bastion.tf",
+              "startLine": 5,
+              "endLine": 5
+            }
+          ]
+        },
+        {
+          "address": "azurerm_firewall_policy.main",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 29,
+              "endLine": 29
+            }
+          ]
+        },
+        {
+          "address": "azurerm_firewall_policy_rule_collection_group.baseline",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 63,
+              "endLine": 63
+            }
+          ]
+        },
+        {
+          "address": "azurerm_firewall.main",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 157,
+              "endLine": 157
+            }
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "id": "contains-firewall",
+          "kind": "contains",
+          "from": "azurerm_virtual_network.hub",
+          "to": "azurerm_subnet.firewall",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 26,
+              "endLine": 31
+            }
+          ]
+        },
+        {
+          "id": "contains-firewall_mgmt",
+          "kind": "contains",
+          "from": "azurerm_virtual_network.hub",
+          "to": "azurerm_subnet.firewall_mgmt",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 33,
+              "endLine": 38
+            }
+          ]
+        },
+        {
+          "id": "contains-bastion",
+          "kind": "contains",
+          "from": "azurerm_virtual_network.hub",
+          "to": "azurerm_subnet.bastion",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 40,
+              "endLine": 46
+            }
+          ]
+        },
+        {
+          "id": "contains-workload",
+          "kind": "contains",
+          "from": "azurerm_virtual_network.hub",
+          "to": "azurerm_subnet.workload",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 48,
+              "endLine": 53
+            }
+          ]
+        },
+        {
+          "id": "contains-management",
+          "kind": "contains",
+          "from": "azurerm_virtual_network.hub",
+          "to": "azurerm_subnet.management",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 55,
+              "endLine": 60
+            }
+          ]
+        },
+        {
+          "id": "policy-attached",
+          "kind": "firewall-policy-attachment",
+          "from": "azurerm_firewall.main",
+          "to": "azurerm_firewall_policy.main",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 164,
+              "endLine": 164
+            }
+          ]
+        },
+        {
+          "id": "policy-group",
+          "kind": "policy-contains-group",
+          "from": "azurerm_firewall_policy.main",
+          "to": "azurerm_firewall_policy_rule_collection_group.baseline",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 63,
+              "endLine": 66
+            }
+          ]
+        },
+        {
+          "id": "firewall-subnet",
+          "kind": "configured-subnet",
+          "from": "azurerm_firewall.main",
+          "to": "azurerm_subnet.firewall",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 167,
+              "endLine": 171
+            }
+          ]
+        },
+        {
+          "id": "firewall-management-subnet",
+          "kind": "configured-management-subnet",
+          "from": "azurerm_firewall.main",
+          "to": "azurerm_subnet.firewall_mgmt",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 173,
+              "endLine": 177
+            }
+          ]
+        },
+        {
+          "id": "firewall-public-ip",
+          "kind": "public-ip-reference",
+          "from": "azurerm_firewall.main",
+          "to": "azurerm_public_ip.firewall",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 170,
+              "endLine": 170
+            }
+          ]
+        },
+        {
+          "id": "firewall-management-public-ip",
+          "kind": "management-public-ip-reference",
+          "from": "azurerm_firewall.main",
+          "to": "azurerm_public_ip.firewall_mgmt",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 176,
+              "endLine": 176
+            }
+          ]
+        },
+        {
+          "id": "workload-nsg",
+          "kind": "subnet-nsg-association",
+          "from": "azurerm_subnet.workload",
+          "to": "azurerm_network_security_group.workload",
+          "via": "azurerm_subnet_network_security_group_association.workload",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 134,
+              "endLine": 137
+            }
+          ]
+        },
+        {
+          "id": "management-nsg",
+          "kind": "subnet-nsg-association",
+          "from": "azurerm_subnet.management",
+          "to": "azurerm_network_security_group.management",
+          "via": "azurerm_subnet_network_security_group_association.management",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 139,
+              "endLine": 142
+            }
+          ]
+        },
+        {
+          "id": "workload-route",
+          "kind": "subnet-route-table-association",
+          "from": "azurerm_subnet.workload",
+          "to": "azurerm_route_table.workload",
+          "via": "azurerm_subnet_route_table_association.workload",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 163,
+              "endLine": 166
+            }
+          ]
+        },
+        {
+          "id": "management-route",
+          "kind": "subnet-route-table-association",
+          "from": "azurerm_subnet.management",
+          "to": "azurerm_route_table.workload",
+          "via": "azurerm_subnet_route_table_association.management",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 168,
+              "endLine": 171
+            }
+          ]
+        },
+        {
+          "id": "default-next-hop",
+          "kind": "configured-next-hop-reference",
+          "from": "azurerm_route_table.workload",
+          "to": "azurerm_firewall.main",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 155,
+              "endLine": 160
+            }
+          ]
+        }
+      ],
+      "nsgRules": [
+        {
+          "nsg": "azurerm_network_security_group.workload",
+          "name": "DenyAllInbound",
+          "priority": 4096,
+          "direction": "Inbound",
+          "access": "Deny",
+          "protocol": "*",
+          "source": "*",
+          "destination": "*",
+          "sourcePorts": [
+            "*"
+          ],
+          "destinationPorts": [
+            "*"
+          ],
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 73,
+              "endLine": 83
+            }
+          ]
+        },
+        {
+          "nsg": "azurerm_network_security_group.workload",
+          "name": "AllowAzureLoadBalancer",
+          "priority": 100,
+          "direction": "Inbound",
+          "access": "Allow",
+          "protocol": "*",
+          "source": "AzureLoadBalancer",
+          "destination": "*",
+          "sourcePorts": [
+            "*"
+          ],
+          "destinationPorts": [
+            "*"
+          ],
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 85,
+              "endLine": 95
+            }
+          ]
+        },
+        {
+          "nsg": "azurerm_network_security_group.management",
+          "name": "AllowBastionInbound",
+          "priority": 100,
+          "direction": "Inbound",
+          "access": "Allow",
+          "protocol": "Tcp",
+          "source": {
+            "expression": "var.bastion_subnet_prefix"
+          },
+          "destination": {
+            "expression": "var.management_subnet_prefix"
+          },
+          "sourcePorts": [
+            "*"
+          ],
+          "destinationPorts": [
+            "3389",
+            "22"
+          ],
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 105,
+              "endLine": 115
+            }
+          ]
+        },
+        {
+          "nsg": "azurerm_network_security_group.management",
+          "name": "DenyInternetInbound",
+          "priority": 4096,
+          "direction": "Inbound",
+          "access": "Deny",
+          "protocol": "*",
+          "source": "Internet",
+          "destination": "*",
+          "sourcePorts": [
+            "*"
+          ],
+          "destinationPorts": [
+            "*"
+          ],
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 117,
+              "endLine": 127
+            }
+          ]
+        }
+      ],
+      "firewallRuleGroups": [
+        {
+          "address": "azurerm_firewall_policy_rule_collection_group.baseline",
+          "name": "rcg-baseline",
+          "priority": 100,
+          "policy": "azurerm_firewall_policy.main",
+          "collectionCount": 4,
+          "ruleCount": 4,
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 63,
+              "endLine": 151
+            }
+          ]
+        }
+      ],
+      "firewallCollections": [
+        {
+          "name": "arc-allow-windows-update",
+          "kind": "application",
+          "priority": 200,
+          "action": "Allow",
+          "rules": [
+            {
+              "name": "AllowWindowsUpdate",
+              "sourceExpressions": [
+                "var.workload_subnet_prefix",
+                "var.management_subnet_prefix"
+              ],
+              "destinationFqdns": [
+                "*.windowsupdate.microsoft.com",
+                "*.update.microsoft.com",
+                "*.windowsupdate.com",
+                "*.microsoft.com",
+                "*.msftconnecttest.com",
+                "*.msocsp.com",
+                "ocsp.msocsp.com",
+                "*.digicert.com",
+                "*.verisign.com"
+              ],
+              "protocols": [
+                {
+                  "type": "Https",
+                  "port": "443"
+                },
+                {
+                  "type": "Http",
+                  "port": "80"
+                }
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 69,
+              "endLine": 97
+            }
+          ]
+        },
+        {
+          "name": "arc-allow-azure-monitor",
+          "kind": "application",
+          "priority": 210,
+          "action": "Allow",
+          "rules": [
+            {
+              "name": "AllowAzureMonitor",
+              "sourceExpressions": [
+                "var.workload_subnet_prefix",
+                "var.management_subnet_prefix"
+              ],
+              "destinationFqdns": [
+                "*.ods.opinsights.azure.com",
+                "*.oms.opinsights.azure.com",
+                "*.blob.core.windows.net",
+                "*.azure-automation.net"
+              ],
+              "protocols": [
+                {
+                  "type": "Https",
+                  "port": "443"
+                }
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 99,
+              "endLine": 118
+            }
+          ]
+        },
+        {
+          "name": "nrc-allow-dns",
+          "kind": "network",
+          "priority": 100,
+          "action": "Allow",
+          "rules": [
+            {
+              "name": "AllowDNS",
+              "protocols": [
+                "UDP",
+                "TCP"
+              ],
+              "sourceExpressions": [
+                "var.workload_subnet_prefix",
+                "var.management_subnet_prefix"
+              ],
+              "destinationAddresses": [
+                "168.63.129.16",
+                "1.1.1.1"
+              ],
+              "destinationPorts": [
+                "53"
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 121,
+              "endLine": 133
+            }
+          ]
+        },
+        {
+          "name": "nrc-allow-ntp",
+          "kind": "network",
+          "priority": 110,
+          "action": "Allow",
+          "rules": [
+            {
+              "name": "AllowNTP",
+              "protocols": [
+                "UDP"
+              ],
+              "sourceExpressions": [
+                "var.workload_subnet_prefix",
+                "var.management_subnet_prefix"
+              ],
+              "destinationFqdns": [
+                "time.windows.com"
+              ],
+              "destinationPorts": [
+                "123"
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 135,
+              "endLine": 147
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "table": "azurerm_route_table.workload",
+          "name": "DefaultToFirewall",
+          "addressPrefix": "0.0.0.0/0",
+          "nextHopType": "VirtualAppliance",
+          "nextHopExpression": "azurerm_firewall.main.ip_configuration[0].private_ip_address",
+          "nextHopLiteralKnown": false,
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 155,
+              "endLine": 160
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "id": "propagation-setting",
+          "subject": "azurerm_route_table.workload",
+          "property": "bgp_route_propagation_enabled",
+          "value": false,
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 152,
+              "endLine": 152
+            }
+          ]
+        },
+        {
+          "id": "bastion-conditional",
+          "subject": "azurerm_subnet.bastion",
+          "property": "count",
+          "expression": "var.enable_bastion ? 1 : 0",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 41,
+              "endLine": 41
+            }
+          ]
+        },
+        {
+          "id": "idps-conditional",
+          "subject": "azurerm_firewall_policy.main",
+          "property": "intrusion_detection",
+          "expression": "(var.enable_idps && var.firewall_sku_tier == \"Premium\") ? [1] : []",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 42,
+              "endLine": 47
+            }
+          ]
+        },
+        {
+          "id": "tls-conditional",
+          "subject": "azurerm_firewall_policy.main",
+          "property": "tls_certificate",
+          "expression": "(var.enable_tls_inspection && var.firewall_sku_tier == \"Premium\") ? [1] : []",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 50,
+              "endLine": 56
+            }
+          ]
+        },
+        {
+          "id": "dns-proxy",
+          "subject": "azurerm_firewall_policy.main",
+          "property": "dns.proxy_enabled",
+          "expression": "var.enable_dns_proxy",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 36,
+              "endLine": 39
+            }
+          ]
+        },
+        {
+          "id": "unknown-name",
+          "subject": "local.resource_suffix",
+          "property": "value",
+          "expression": "var.resource_suffix != \"\" ? var.resource_suffix : random_string.suffix.result",
+          "literalKnown": false,
+          "evidence": [
+            {
+              "file": "locals.tf",
+              "startLine": 12,
+              "endLine": 12
+            }
+          ]
+        }
+      ],
+      "defaults": [
+        {
+          "variable": "hub_vnet_address_space",
+          "value": [
+            "10.0.0.0/16"
+          ],
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 67,
+              "endLine": 71
+            }
+          ]
+        },
+        {
+          "variable": "firewall_subnet_prefix",
+          "value": "10.0.1.0/26",
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 73,
+              "endLine": 77
+            }
+          ]
+        },
+        {
+          "variable": "firewall_mgmt_subnet_prefix",
+          "value": "10.0.1.64/26",
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 79,
+              "endLine": 83
+            }
+          ]
+        },
+        {
+          "variable": "bastion_subnet_prefix",
+          "value": "10.0.2.0/26",
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 85,
+              "endLine": 89
+            }
+          ]
+        },
+        {
+          "variable": "workload_subnet_prefix",
+          "value": "10.0.3.0/24",
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 91,
+              "endLine": 95
+            }
+          ]
+        },
+        {
+          "variable": "management_subnet_prefix",
+          "value": "10.0.4.0/24",
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 97,
+              "endLine": 101
+            }
+          ]
+        },
+        {
+          "variable": "firewall_sku_tier",
+          "value": "Premium",
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 107,
+              "endLine": 115
+            }
+          ]
+        },
+        {
+          "variable": "enable_idps",
+          "value": true,
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 124,
+              "endLine": 128
+            }
+          ]
+        },
+        {
+          "variable": "idps_mode",
+          "value": "Alert",
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 130,
+              "endLine": 139
+            }
+          ]
+        },
+        {
+          "variable": "enable_tls_inspection",
+          "value": false,
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 141,
+              "endLine": 145
+            }
+          ]
+        },
+        {
+          "variable": "enable_dns_proxy",
+          "value": true,
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 147,
+              "endLine": 151
+            }
+          ]
+        },
+        {
+          "variable": "enable_bastion",
+          "value": true,
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 167,
+              "endLine": 171
+            }
+          ]
+        }
+      ],
+      "requiredInputsUnspecified": [
+        {
+          "name": "project_name",
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 1,
+              "endLine": 9
+            }
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        {
+          "id": "no-nat-from-comment",
+          "claim": "A NAT collection or DNAT flow exists",
+          "reason": "Only a comment is present; no NAT collection is declared.",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 149,
+              "endLine": 151
+            }
+          ]
+        },
+        {
+          "id": "no-computed-ip",
+          "claim": "A concrete firewall private IP is known from this source",
+          "reason": "The route uses a computed attribute reference.",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 159,
+              "endLine": 159
+            }
+          ]
+        },
+        {
+          "id": "no-effective-flow",
+          "claim": "The workload NSG forces all inbound traffic through the firewall",
+          "reason": "A code comment and configured rules/routes do not prove effective paths.",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 72,
+              "endLine": 95
+            }
+          ]
+        }
+      ],
+      "futureBicepComparison": {
+        "acceptanceStage": "later-bicep-adapter",
+        "collectionCount": 2,
+        "ruleNames": [
+          "AllowWindowsUpdate",
+          "AllowDNS"
+        ],
+        "windowsUpdateFqdnCount": 5,
+        "missingComparedWithTerraform": [
+          "AllowAzureMonitor",
+          "AllowNTP"
+        ],
+        "evidence": [
+          {
+            "file": "bicep/main.bicep",
+            "startLine": 423,
+            "endLine": 471
+          }
+        ]
+      },
+      "referenceAlignment": {
+        "status": "partial",
+        "reason": "The linked article includes Application Gateway and a web workload. No Application Gateway or VM workload resource declarations are present in this module; do not add them to the source-derived diagram.",
+        "absenceBasis": "Complete top-level resource ledger in source-snapshot.json."
+      }
+    },
+    {
+      "id": "hub-spoke",
+      "root": "networking/hub-spoke-topology",
+      "role": "invalid-module-and-symbolic-repetition",
+      "reference": {
+        "origin": "azure-architecture-center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke",
+        "recordedUrl": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hub-spoke",
+        "reviewedOn": "2026-10-24",
+        "repositoryEvidence": [
+          {
+            "file": "README.md",
+            "startLine": 6,
+            "endLine": 9
+          }
+        ]
+      },
+      "expectedDisposition": "Diagnostics required; duplicate addresses block an accepted portfolio. Network-only observations below do not make the whole module valid.",
+      "inventory": {
+        "totalResourceDeclarations": 24,
+        "uniqueResourceAddresses": 22,
+        "selectedNetworkDeclarations": 18,
+        "scope": "Declaration counts, not instance counts."
+      },
+      "resources": [
+        {
+          "address": "azurerm_resource_group.network",
+          "evidence": [
+            {
+              "file": "resource-group.tf",
+              "startLine": 2,
+              "endLine": 2
+            }
+          ]
+        },
+        {
+          "address": "azurerm_virtual_network.hub",
+          "evidence": [
+            {
+              "file": "hub-vnet.tf",
+              "startLine": 2,
+              "endLine": 2
+            }
+          ]
+        },
+        {
+          "address": "azurerm_virtual_network.spoke",
+          "evidence": [
+            {
+              "file": "spokes.tf",
+              "startLine": 3,
+              "endLine": 3
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet.gateway",
+          "evidence": [
+            {
+              "file": "hub-vnet.tf",
+              "startLine": 11,
+              "endLine": 11
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet.firewall",
+          "evidence": [
+            {
+              "file": "hub-vnet.tf",
+              "startLine": 19,
+              "endLine": 19
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet.bastion",
+          "evidence": [
+            {
+              "file": "hub-vnet.tf",
+              "startLine": 28,
+              "endLine": 28
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet.shared_services",
+          "evidence": [
+            {
+              "file": "hub-vnet.tf",
+              "startLine": 36,
+              "endLine": 36
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet.spoke_workload",
+          "evidence": [
+            {
+              "file": "spokes.tf",
+              "startLine": 13,
+              "endLine": 13
+            }
+          ]
+        },
+        {
+          "address": "azurerm_network_security_group.hub_shared_services",
+          "evidence": [
+            {
+              "file": "hub-vnet.tf",
+              "startLine": 44,
+              "endLine": 44
+            }
+          ]
+        },
+        {
+          "address": "azurerm_network_security_group.spoke",
+          "evidence": [
+            {
+              "file": "spokes.tf",
+              "startLine": 22,
+              "endLine": 22
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet_network_security_group_association.hub_shared_services",
+          "evidence": [
+            {
+              "file": "hub-vnet.tf",
+              "startLine": 52,
+              "endLine": 52
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet_network_security_group_association.spoke",
+          "evidence": [
+            {
+              "file": "spokes.tf",
+              "startLine": 31,
+              "endLine": 31
+            }
+          ]
+        },
+        {
+          "address": "azurerm_route_table.spoke",
+          "evidence": [
+            {
+              "file": "spokes.tf",
+              "startLine": 38,
+              "endLine": 38
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet_route_table_association.spoke",
+          "evidence": [
+            {
+              "file": "spokes.tf",
+              "startLine": 55,
+              "endLine": 55
+            }
+          ]
+        },
+        {
+          "address": "azurerm_public_ip.firewall",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 3,
+              "endLine": 3
+            }
+          ]
+        },
+        {
+          "address": "azurerm_firewall.hub",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 15,
+              "endLine": 15
+            }
+          ]
+        },
+        {
+          "address": "azurerm_virtual_network_peering.hub_to_spoke",
+          "evidence": [
+            {
+              "file": "peering.tf",
+              "startLine": 3,
+              "endLine": 3
+            }
+          ]
+        },
+        {
+          "address": "azurerm_virtual_network_peering.spoke_to_hub",
+          "evidence": [
+            {
+              "file": "peering.tf",
+              "startLine": 15,
+              "endLine": 15
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "duplicate-resource-address",
+          "subject": "azurerm_log_analytics_workspace.main",
+          "severity": "error",
+          "evidence": [
+            {
+              "file": "main.tf",
+              "startLine": 34,
+              "endLine": 41
+            },
+            {
+              "file": "monitoring.tf",
+              "startLine": 6,
+              "endLine": 15
+            }
+          ]
+        },
+        {
+          "code": "duplicate-resource-address",
+          "subject": "azurerm_monitor_diagnostic_setting.main",
+          "severity": "error",
+          "evidence": [
+            {
+              "file": "main.tf",
+              "startLine": 43,
+              "endLine": 56
+            },
+            {
+              "file": "monitoring.tf",
+              "startLine": 17,
+              "endLine": 32
+            }
+          ]
+        },
+        {
+          "code": "undeclared-resource-reference",
+          "subject": "azurerm_resource_group.main",
+          "severity": "error",
+          "evidence": [
+            {
+              "file": "main.tf",
+              "startLine": 29,
+              "endLine": 30
+            },
+            {
+              "file": "resource-group.tf",
+              "startLine": 2,
+              "endLine": 6
+            }
+          ]
+        },
+        {
+          "code": "undeclared-resource-reference",
+          "subject": "azurerm_firewall.main",
+          "severity": "error",
+          "evidence": [
+            {
+              "file": "monitoring.tf",
+              "startLine": 21,
+              "endLine": 21
+            },
+            {
+              "file": "firewall.tf",
+              "startLine": 15,
+              "endLine": 15
+            }
+          ]
+        },
+        {
+          "code": "undeclared-variable-reference",
+          "subject": "var.environment",
+          "severity": "error",
+          "evidence": [
+            {
+              "file": "locals.tf",
+              "startLine": 5,
+              "endLine": 5
+            },
+            {
+              "file": "variables.tf",
+              "startLine": 1,
+              "endLine": 158
+            }
+          ]
+        },
+        {
+          "code": "undeclared-local-reference",
+          "subject": "local.tags",
+          "severity": "error",
+          "evidence": [
+            {
+              "file": "main.tf",
+              "startLine": 31,
+              "endLine": 31
+            },
+            {
+              "file": "locals.tf",
+              "startLine": 1,
+              "endLine": 23
+            }
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "id": "spoke-containment",
+          "kind": "contains",
+          "from": "azurerm_virtual_network.spoke[each.key]",
+          "to": "azurerm_subnet.spoke_workload[each.key]",
+          "evidence": [
+            {
+              "file": "spokes.tf",
+              "startLine": 13,
+              "endLine": 19
+            }
+          ]
+        },
+        {
+          "id": "spoke-nsg",
+          "kind": "subnet-nsg-association",
+          "from": "azurerm_subnet.spoke_workload[each.key]",
+          "to": "azurerm_network_security_group.spoke[each.key]",
+          "via": "azurerm_subnet_network_security_group_association.spoke",
+          "evidence": [
+            {
+              "file": "spokes.tf",
+              "startLine": 31,
+              "endLine": 35
+            }
+          ]
+        },
+        {
+          "id": "spoke-route",
+          "kind": "subnet-route-table-association",
+          "from": "azurerm_subnet.spoke_workload[each.key]",
+          "to": "azurerm_route_table.spoke[each.key]",
+          "via": "azurerm_subnet_route_table_association.spoke",
+          "evidence": [
+            {
+              "file": "spokes.tf",
+              "startLine": 55,
+              "endLine": 59
+            }
+          ]
+        },
+        {
+          "id": "hub-nsg",
+          "kind": "subnet-nsg-association",
+          "from": "azurerm_subnet.shared_services",
+          "to": "azurerm_network_security_group.hub_shared_services",
+          "via": "azurerm_subnet_network_security_group_association.hub_shared_services",
+          "evidence": [
+            {
+              "file": "hub-vnet.tf",
+              "startLine": 52,
+              "endLine": 55
+            }
+          ]
+        },
+        {
+          "id": "peer-out",
+          "kind": "configured-peering",
+          "from": "azurerm_virtual_network.hub",
+          "to": "azurerm_virtual_network.spoke[each.key]",
+          "via": "azurerm_virtual_network_peering.hub_to_spoke",
+          "evidence": [
+            {
+              "file": "peering.tf",
+              "startLine": 3,
+              "endLine": 12
+            }
+          ]
+        },
+        {
+          "id": "peer-back",
+          "kind": "configured-peering",
+          "from": "azurerm_virtual_network.spoke[each.key]",
+          "to": "azurerm_virtual_network.hub",
+          "via": "azurerm_virtual_network_peering.spoke_to_hub",
+          "evidence": [
+            {
+              "file": "peering.tf",
+              "startLine": 15,
+              "endLine": 24
+            }
+          ]
+        },
+        {
+          "id": "firewall-subnet",
+          "kind": "configured-subnet",
+          "from": "azurerm_firewall.hub[0]",
+          "to": "azurerm_subnet.firewall[0]",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 25,
+              "endLine": 29
+            }
+          ]
+        },
+        {
+          "id": "firewall-ip",
+          "kind": "public-ip-reference",
+          "from": "azurerm_firewall.hub[0]",
+          "to": "azurerm_public_ip.firewall[0]",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 25,
+              "endLine": 29
+            }
+          ]
+        }
+      ],
+      "nsgRules": [],
+      "firewallRuleGroups": [],
+      "firewallCollections": [],
+      "routes": [
+        {
+          "table": "azurerm_route_table.spoke",
+          "name": "default-to-firewall",
+          "addressPrefix": "0.0.0.0/0",
+          "nextHopType": "VirtualAppliance",
+          "nextHopExpression": "azurerm_firewall.hub[0].ip_configuration[0].private_ip_address",
+          "nextHopLiteralKnown": false,
+          "evidence": [
+            {
+              "file": "spokes.tf",
+              "startLine": 46,
+              "endLine": 51
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "id": "repeat-map",
+          "subject": "local.spokes_by_name",
+          "property": "value",
+          "expression": "{ for spoke in var.spokes : spoke.name => spoke }",
+          "evidence": [
+            {
+              "file": "locals.tf",
+              "startLine": 7,
+              "endLine": 9
+            }
+          ]
+        },
+        {
+          "id": "repeat-vnets",
+          "subject": "azurerm_virtual_network.spoke",
+          "property": "for_each",
+          "expression": "local.spokes_by_name",
+          "evidence": [
+            {
+              "file": "spokes.tf",
+              "startLine": 4,
+              "endLine": 4
+            }
+          ]
+        },
+        {
+          "id": "conditional-routes",
+          "subject": "azurerm_route_table.spoke",
+          "property": "for_each",
+          "expression": "var.enable_firewall ? local.spokes_by_name : {}",
+          "evidence": [
+            {
+              "file": "spokes.tf",
+              "startLine": 39,
+              "endLine": 39
+            }
+          ]
+        },
+        {
+          "id": "firewall-conditional",
+          "subject": "azurerm_firewall.hub",
+          "property": "count",
+          "expression": "var.enable_firewall ? 1 : 0",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 16,
+              "endLine": 16
+            }
+          ]
+        },
+        {
+          "id": "propagation",
+          "subject": "azurerm_route_table.spoke",
+          "property": "bgp_route_propagation_enabled",
+          "value": true,
+          "evidence": [
+            {
+              "file": "spokes.tf",
+              "startLine": 43,
+              "endLine": 43
+            }
+          ]
+        },
+        {
+          "id": "hub-peering-flags",
+          "subject": "azurerm_virtual_network_peering.hub_to_spoke",
+          "values": {
+            "allow_virtual_network_access": true,
+            "allow_forwarded_traffic": true
+          },
+          "expressionFields": {
+            "allow_gateway_transit": "var.enable_gateway_transit"
+          },
+          "evidence": [
+            {
+              "file": "peering.tf",
+              "startLine": 9,
+              "endLine": 11
+            }
+          ]
+        },
+        {
+          "id": "spoke-peering-flags",
+          "subject": "azurerm_virtual_network_peering.spoke_to_hub",
+          "values": {
+            "allow_virtual_network_access": true,
+            "allow_forwarded_traffic": true
+          },
+          "expressionFields": {
+            "use_remote_gateways": "var.allow_gateway_transit_to_spokes"
+          },
+          "evidence": [
+            {
+              "file": "peering.tf",
+              "startLine": 21,
+              "endLine": 23
+            }
+          ]
+        }
+      ],
+      "defaults": [
+        {
+          "variable": "enable_firewall",
+          "value": true,
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 48,
+              "endLine": 52
+            }
+          ]
+        },
+        {
+          "variable": "spokes",
+          "selectedFields": [
+            {
+              "name": "app1",
+              "vnet_name": "vnet-spoke-app1-prod",
+              "address_space": "10.1.0.0/16",
+              "subnet_prefix": "10.1.1.0/24"
+            },
+            {
+              "name": "app2",
+              "vnet_name": "vnet-spoke-app2-prod",
+              "address_space": "10.2.0.0/16",
+              "subnet_prefix": "10.2.1.0/24"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 95,
+              "endLine": 133
+            }
+          ]
+        }
+      ],
+      "requiredInputsUnspecified": [
+        {
+          "name": "resource_group_name",
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 1,
+              "endLine": 4
+            }
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        {
+          "id": "no-fixed-instance-count",
+          "claim": "Two deployed spoke networks are proven",
+          "reason": "Two objects are variable defaults; repeated resources remain declarations.",
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 106,
+              "endLine": 127
+            },
+            {
+              "file": "spokes.tf",
+              "startLine": 3,
+              "endLine": 10
+            }
+          ]
+        },
+        {
+          "id": "no-default-nsg-invention",
+          "claim": "The source declares Azure default NSG rules",
+          "reason": "The two NSG blocks contain no custom rules. Platform defaults are separate evidence.",
+          "evidence": [
+            {
+              "file": "hub-vnet.tf",
+              "startLine": 44,
+              "endLine": 49
+            },
+            {
+              "file": "spokes.tf",
+              "startLine": 22,
+              "endLine": 28
+            }
+          ]
+        },
+        {
+          "id": "no-policy-invention",
+          "claim": "A firewall policy or custom firewall rule is attached",
+          "reason": "No policy reference or rule collections are declared.",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 15,
+              "endLine": 30
+            }
+          ]
+        }
+      ],
+      "referenceAlignment": {
+        "status": "partial-and-source-invalid",
+        "reason": "The article supplies hub-spoke design context. Peer declarations and subnet definitions are present, but the module has conflicting declarations; the article cannot resolve those conflicts."
+      }
+    },
+    {
+      "id": "secure-hybrid",
+      "root": "networking/secure-hybrid-network",
+      "role": "attachment-negative-and-network-detail",
+      "reference": {
+        "origin": "azure-architecture-center",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/secure-vnet-dmz",
+        "reviewedOn": "2026-10-24",
+        "repositoryEvidence": [
+          {
+            "file": "README.md",
+            "startLine": 7,
+            "endLine": 7
+          }
+        ]
+      },
+      "expectedDisposition": "Source diagnostics and a qualified partial network model; undeclared input reference prevents a clean-source acceptance claim.",
+      "inventory": {
+        "totalResourceDeclarations": 41,
+        "uniqueResourceAddresses": 41,
+        "selectedNetworkDeclarations": 23,
+        "scope": "Declaration counts include conditional public IP/subnet resources."
+      },
+      "resources": [
+        {
+          "address": "azurerm_resource_group.main",
+          "evidence": [
+            {
+              "file": "resource-group.tf",
+              "startLine": 1,
+              "endLine": 1
+            }
+          ]
+        },
+        {
+          "address": "azurerm_virtual_network.main",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 2,
+              "endLine": 2
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet.gateway",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 28,
+              "endLine": 28
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet.firewall",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 36,
+              "endLine": 36
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet.dmz",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 44,
+              "endLine": 44
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet.internal",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 52,
+              "endLine": 52
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet.bastion",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 60,
+              "endLine": 60
+            }
+          ]
+        },
+        {
+          "address": "azurerm_network_security_group.dmz",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 69,
+              "endLine": 69
+            }
+          ]
+        },
+        {
+          "address": "azurerm_network_security_group.internal",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 129,
+              "endLine": 129
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet_network_security_group_association.dmz",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 189,
+              "endLine": 189
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet_network_security_group_association.internal",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 195,
+              "endLine": 195
+            }
+          ]
+        },
+        {
+          "address": "azurerm_route_table.dmz",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 201,
+              "endLine": 201
+            }
+          ]
+        },
+        {
+          "address": "azurerm_route_table.internal",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 226,
+              "endLine": 226
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet_route_table_association.dmz",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 250,
+              "endLine": 250
+            }
+          ]
+        },
+        {
+          "address": "azurerm_subnet_route_table_association.internal",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 256,
+              "endLine": 256
+            }
+          ]
+        },
+        {
+          "address": "azurerm_public_ip.firewall",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 2,
+              "endLine": 2
+            }
+          ]
+        },
+        {
+          "address": "azurerm_public_ip.bastion",
+          "evidence": [
+            {
+              "file": "bastion.tf",
+              "startLine": 2,
+              "endLine": 2
+            }
+          ]
+        },
+        {
+          "address": "azurerm_public_ip.vpn_gateway",
+          "evidence": [
+            {
+              "file": "vpn-gateway.tf",
+              "startLine": 2,
+              "endLine": 2
+            }
+          ]
+        },
+        {
+          "address": "azurerm_public_ip.vpn_gateway_secondary",
+          "evidence": [
+            {
+              "file": "vpn-gateway.tf",
+              "startLine": 12,
+              "endLine": 12
+            }
+          ]
+        },
+        {
+          "address": "azurerm_firewall.main",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 12,
+              "endLine": 12
+            }
+          ]
+        },
+        {
+          "address": "azurerm_firewall_policy.main",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 30,
+              "endLine": 30
+            }
+          ]
+        },
+        {
+          "address": "azurerm_firewall_policy_rule_collection_group.main",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 45,
+              "endLine": 45
+            }
+          ]
+        },
+        {
+          "address": "azurerm_firewall_policy_rule_collection_group.firewall_association",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 148,
+              "endLine": 148
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "undeclared-variable-reference",
+          "subject": "var.log_retention_days",
+          "severity": "error",
+          "evidence": [
+            {
+              "file": "locals.tf",
+              "startLine": 2,
+              "endLine": 2
+            },
+            {
+              "file": "variables.tf",
+              "startLine": 181,
+              "endLine": 190
+            }
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "id": "contains-gateway",
+          "kind": "contains",
+          "from": "azurerm_virtual_network.main",
+          "to": "azurerm_subnet.gateway",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 28,
+              "endLine": 33
+            }
+          ]
+        },
+        {
+          "id": "contains-firewall",
+          "kind": "contains",
+          "from": "azurerm_virtual_network.main",
+          "to": "azurerm_subnet.firewall",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 36,
+              "endLine": 41
+            }
+          ]
+        },
+        {
+          "id": "contains-dmz",
+          "kind": "contains",
+          "from": "azurerm_virtual_network.main",
+          "to": "azurerm_subnet.dmz",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 44,
+              "endLine": 49
+            }
+          ]
+        },
+        {
+          "id": "contains-internal",
+          "kind": "contains",
+          "from": "azurerm_virtual_network.main",
+          "to": "azurerm_subnet.internal",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 52,
+              "endLine": 57
+            }
+          ]
+        },
+        {
+          "id": "contains-bastion",
+          "kind": "contains",
+          "from": "azurerm_virtual_network.main",
+          "to": "azurerm_subnet.bastion",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 60,
+              "endLine": 66
+            }
+          ]
+        },
+        {
+          "id": "firewall-subnet",
+          "kind": "configured-subnet",
+          "from": "azurerm_firewall.main",
+          "to": "azurerm_subnet.firewall",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 22,
+              "endLine": 26
+            }
+          ]
+        },
+        {
+          "id": "firewall-public-ip",
+          "kind": "public-ip-reference",
+          "from": "azurerm_firewall.main",
+          "to": "azurerm_public_ip.firewall",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 25,
+              "endLine": 25
+            }
+          ]
+        },
+        {
+          "id": "policy-main-group",
+          "kind": "policy-contains-group",
+          "from": "azurerm_firewall_policy.main",
+          "to": "azurerm_firewall_policy_rule_collection_group.main",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 45,
+              "endLine": 48
+            }
+          ]
+        },
+        {
+          "id": "policy-empty-group",
+          "kind": "policy-contains-group",
+          "from": "azurerm_firewall_policy.main",
+          "to": "azurerm_firewall_policy_rule_collection_group.firewall_association",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 148,
+              "endLine": 151
+            }
+          ]
+        },
+        {
+          "id": "ordering-firewall",
+          "kind": "deployment-dependency",
+          "from": "azurerm_firewall_policy_rule_collection_group.firewall_association",
+          "to": "azurerm_firewall.main",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 153,
+              "endLine": 156
+            }
+          ]
+        },
+        {
+          "id": "ordering-policy",
+          "kind": "deployment-dependency",
+          "from": "azurerm_firewall_policy_rule_collection_group.firewall_association",
+          "to": "azurerm_firewall_policy.main",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 153,
+              "endLine": 156
+            }
+          ]
+        },
+        {
+          "id": "dmz-nsg",
+          "kind": "subnet-nsg-association",
+          "from": "azurerm_subnet.dmz",
+          "to": "azurerm_network_security_group.dmz",
+          "via": "azurerm_subnet_network_security_group_association.dmz",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 189,
+              "endLine": 192
+            }
+          ]
+        },
+        {
+          "id": "internal-nsg",
+          "kind": "subnet-nsg-association",
+          "from": "azurerm_subnet.internal",
+          "to": "azurerm_network_security_group.internal",
+          "via": "azurerm_subnet_network_security_group_association.internal",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 195,
+              "endLine": 198
+            }
+          ]
+        },
+        {
+          "id": "dmz-route",
+          "kind": "subnet-route-table-association",
+          "from": "azurerm_subnet.dmz",
+          "to": "azurerm_route_table.dmz",
+          "via": "azurerm_subnet_route_table_association.dmz",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 250,
+              "endLine": 253
+            }
+          ]
+        },
+        {
+          "id": "internal-route",
+          "kind": "subnet-route-table-association",
+          "from": "azurerm_subnet.internal",
+          "to": "azurerm_route_table.internal",
+          "via": "azurerm_subnet_route_table_association.internal",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 256,
+              "endLine": 259
+            }
+          ]
+        }
+      ],
+      "nsgRules": [
+        {
+          "nsg": "azurerm_network_security_group.dmz",
+          "name": "AllowVpnGatewayInbound",
+          "priority": 100,
+          "direction": "Inbound",
+          "access": "Allow",
+          "protocol": "*",
+          "source": {
+            "expression": "var.gateway_subnet_prefix"
+          },
+          "destination": {
+            "expression": "var.dmz_subnet_prefix"
+          },
+          "sourcePorts": [
+            "*"
+          ],
+          "destinationPorts": [
+            "*"
+          ],
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 76,
+              "endLine": 86
+            }
+          ]
+        },
+        {
+          "nsg": "azurerm_network_security_group.dmz",
+          "name": "AllowFirewallInbound",
+          "priority": 110,
+          "direction": "Inbound",
+          "access": "Allow",
+          "protocol": "*",
+          "source": {
+            "expression": "var.firewall_subnet_prefix"
+          },
+          "destination": {
+            "expression": "var.dmz_subnet_prefix"
+          },
+          "sourcePorts": [
+            "*"
+          ],
+          "destinationPorts": [
+            "*"
+          ],
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 89,
+              "endLine": 99
+            }
+          ]
+        },
+        {
+          "nsg": "azurerm_network_security_group.dmz",
+          "name": "AllowInternalOutbound",
+          "priority": 100,
+          "direction": "Outbound",
+          "access": "Allow",
+          "protocol": "*",
+          "source": {
+            "expression": "var.dmz_subnet_prefix"
+          },
+          "destination": {
+            "expression": "var.internal_subnet_prefix"
+          },
+          "sourcePorts": [
+            "*"
+          ],
+          "destinationPorts": [
+            "*"
+          ],
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 102,
+              "endLine": 112
+            }
+          ]
+        },
+        {
+          "nsg": "azurerm_network_security_group.dmz",
+          "name": "AllowInternetOutbound",
+          "priority": 110,
+          "direction": "Outbound",
+          "access": "Allow",
+          "protocol": "*",
+          "source": {
+            "expression": "var.dmz_subnet_prefix"
+          },
+          "destination": "Internet",
+          "sourcePorts": [
+            "*"
+          ],
+          "destinationPorts": [
+            "*"
+          ],
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 115,
+              "endLine": 125
+            }
+          ]
+        },
+        {
+          "nsg": "azurerm_network_security_group.internal",
+          "name": "AllowDmzInbound",
+          "priority": 100,
+          "direction": "Inbound",
+          "access": "Allow",
+          "protocol": "*",
+          "source": {
+            "expression": "var.dmz_subnet_prefix"
+          },
+          "destination": {
+            "expression": "var.internal_subnet_prefix"
+          },
+          "sourcePorts": [
+            "*"
+          ],
+          "destinationPorts": [
+            "*"
+          ],
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 136,
+              "endLine": 146
+            }
+          ]
+        },
+        {
+          "nsg": "azurerm_network_security_group.internal",
+          "name": "AllowVpnGatewayInbound",
+          "priority": 110,
+          "direction": "Inbound",
+          "access": "Allow",
+          "protocol": "*",
+          "source": {
+            "expression": "var.gateway_subnet_prefix"
+          },
+          "destination": {
+            "expression": "var.internal_subnet_prefix"
+          },
+          "sourcePorts": [
+            "*"
+          ],
+          "destinationPorts": [
+            "*"
+          ],
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 149,
+              "endLine": 159
+            }
+          ]
+        },
+        {
+          "nsg": "azurerm_network_security_group.internal",
+          "name": "AllowDmzOutbound",
+          "priority": 100,
+          "direction": "Outbound",
+          "access": "Allow",
+          "protocol": "*",
+          "source": {
+            "expression": "var.internal_subnet_prefix"
+          },
+          "destination": {
+            "expression": "var.dmz_subnet_prefix"
+          },
+          "sourcePorts": [
+            "*"
+          ],
+          "destinationPorts": [
+            "*"
+          ],
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 162,
+              "endLine": 172
+            }
+          ]
+        },
+        {
+          "nsg": "azurerm_network_security_group.internal",
+          "name": "AllowInternetOutbound",
+          "priority": 110,
+          "direction": "Outbound",
+          "access": "Allow",
+          "protocol": "*",
+          "source": {
+            "expression": "var.internal_subnet_prefix"
+          },
+          "destination": "Internet",
+          "sourcePorts": [
+            "*"
+          ],
+          "destinationPorts": [
+            "*"
+          ],
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 175,
+              "endLine": 185
+            }
+          ]
+        }
+      ],
+      "firewallRuleGroups": [
+        {
+          "address": "azurerm_firewall_policy_rule_collection_group.main",
+          "name": "DefaultRuleCollectionGroup",
+          "priority": 100,
+          "policy": "azurerm_firewall_policy.main",
+          "collectionCount": 3,
+          "ruleCount": 6,
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 45,
+              "endLine": 145
+            }
+          ]
+        },
+        {
+          "address": "azurerm_firewall_policy_rule_collection_group.firewall_association",
+          "name": "FirewallPolicyAssociation",
+          "priority": 500,
+          "policy": "azurerm_firewall_policy.main",
+          "collectionCount": 0,
+          "ruleCount": 0,
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 148,
+              "endLine": 157
+            }
+          ]
+        }
+      ],
+      "firewallCollections": [
+        {
+          "name": "AllowInternetOutbound",
+          "kind": "network",
+          "priority": 100,
+          "action": "Allow",
+          "rules": [
+            {
+              "name": "AllowHTTP",
+              "protocols": [
+                "TCP"
+              ],
+              "sourceAddresses": [
+                "*"
+              ],
+              "destinationAddresses": [
+                "*"
+              ],
+              "destinationPorts": [
+                "80"
+              ]
+            },
+            {
+              "name": "AllowHTTPS",
+              "protocols": [
+                "TCP"
+              ],
+              "sourceAddresses": [
+                "*"
+              ],
+              "destinationAddresses": [
+                "*"
+              ],
+              "destinationPorts": [
+                "443"
+              ]
+            },
+            {
+              "name": "AllowDNS",
+              "protocols": [
+                "UDP"
+              ],
+              "sourceAddresses": [
+                "*"
+              ],
+              "destinationAddresses": [
+                "*"
+              ],
+              "destinationPorts": [
+                "53"
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 51,
+              "endLine": 79
+            }
+          ]
+        },
+        {
+          "name": "AllowVpnToInternal",
+          "kind": "network",
+          "priority": 110,
+          "action": "Allow",
+          "rules": [
+            {
+              "name": "AllowAllVpnToInternal",
+              "protocols": [
+                "Any"
+              ],
+              "sourceExpression": "var.on_premises_address_space",
+              "destinationExpressions": [
+                "var.internal_subnet_prefix"
+              ],
+              "destinationPorts": [
+                "*"
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 82,
+              "endLine": 94
+            }
+          ]
+        },
+        {
+          "name": "AllowSpecificFQDNs",
+          "kind": "application",
+          "priority": 200,
+          "action": "Allow",
+          "rules": [
+            {
+              "name": "AllowMicrosoft",
+              "protocols": [
+                {
+                  "type": "Https",
+                  "port": 443
+                },
+                {
+                  "type": "Http",
+                  "port": 80
+                }
+              ],
+              "sourceAddresses": [
+                "*"
+              ],
+              "destinationFqdns": [
+                "*.microsoft.com",
+                "*.windows.net",
+                "*.azure.com",
+                "*.azure.net"
+              ]
+            },
+            {
+              "name": "AllowWindowsUpdate",
+              "protocols": [
+                {
+                  "type": "Https",
+                  "port": 443
+                },
+                {
+                  "type": "Http",
+                  "port": 80
+                }
+              ],
+              "sourceAddresses": [
+                "*"
+              ],
+              "destinationFqdnTags": [
+                "WindowsUpdate"
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 97,
+              "endLine": 144
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "table": "azurerm_route_table.dmz",
+          "name": "InternetViaFirewall",
+          "addressPrefix": "0.0.0.0/0",
+          "nextHopType": "VirtualAppliance",
+          "nextHopExpression": "azurerm_firewall.main.ip_configuration[0].private_ip_address",
+          "nextHopLiteralKnown": false,
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 209,
+              "endLine": 214
+            }
+          ]
+        },
+        {
+          "table": "azurerm_route_table.dmz",
+          "name": "InternalViaFirewall",
+          "addressPrefixExpression": "var.internal_subnet_prefix",
+          "nextHopType": "VirtualAppliance",
+          "nextHopExpression": "azurerm_firewall.main.ip_configuration[0].private_ip_address",
+          "nextHopLiteralKnown": false,
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 217,
+              "endLine": 222
+            }
+          ]
+        },
+        {
+          "table": "azurerm_route_table.internal",
+          "name": "InternetViaFirewall",
+          "addressPrefix": "0.0.0.0/0",
+          "nextHopType": "VirtualAppliance",
+          "nextHopExpression": "azurerm_firewall.main.ip_configuration[0].private_ip_address",
+          "nextHopLiteralKnown": false,
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 234,
+              "endLine": 239
+            }
+          ]
+        },
+        {
+          "table": "azurerm_route_table.internal",
+          "name": "OnPremisesViaVpn",
+          "addressPrefixExpression": "var.on_premises_address_space[0]",
+          "nextHopType": "VirtualNetworkGateway",
+          "nextHopLiteralKnown": false,
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 242,
+              "endLine": 246
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "id": "dmz-propagation",
+          "subject": "azurerm_route_table.dmz",
+          "property": "disable_bgp_route_propagation",
+          "value": false,
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 205,
+              "endLine": 205
+            }
+          ]
+        },
+        {
+          "id": "internal-propagation",
+          "subject": "azurerm_route_table.internal",
+          "property": "disable_bgp_route_propagation",
+          "value": false,
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 230,
+              "endLine": 230
+            }
+          ]
+        },
+        {
+          "id": "bastion-conditional",
+          "subject": "azurerm_subnet.bastion",
+          "property": "count",
+          "expression": "var.enable_bastion ? 1 : 0",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 61,
+              "endLine": 61
+            }
+          ]
+        },
+        {
+          "id": "no-policy-attachment",
+          "subject": "azurerm_firewall.main",
+          "property": "firewall_policy_id",
+          "present": false,
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 12,
+              "endLine": 27
+            }
+          ]
+        }
+      ],
+      "defaults": [
+        {
+          "variable": "vnet_address_space",
+          "value": [
+            "10.0.0.0/16"
+          ],
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 31,
+              "endLine": 35
+            }
+          ]
+        },
+        {
+          "variable": "firewall_sku_tier",
+          "value": "Standard",
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 127,
+              "endLine": 136
+            }
+          ]
+        },
+        {
+          "variable": "on_premises_address_space",
+          "value": [
+            "192.168.0.0/16"
+          ],
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 114,
+              "endLine": 118
+            }
+          ]
+        }
+      ],
+      "requiredInputsUnspecified": [
+        {
+          "name": "on_premises_gateway_ip",
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 109,
+              "endLine": 112
+            }
+          ]
+        },
+        {
+          "name": "vpn_shared_key",
+          "sensitive": true,
+          "publishValue": false,
+          "evidence": [
+            {
+              "file": "variables.tf",
+              "startLine": 120,
+              "endLine": 124
+            }
+          ]
+        }
+      ],
+      "forbiddenClaims": [
+        {
+          "id": "no-comment-attachment",
+          "claim": "azurerm_firewall.main uses azurerm_firewall_policy.main",
+          "reason": "The firewall has no policy reference. The group named firewall_association contains ordering dependencies only.",
+          "evidence": [
+            {
+              "file": "firewall.tf",
+              "startLine": 12,
+              "endLine": 27
+            },
+            {
+              "file": "firewall.tf",
+              "startLine": 147,
+              "endLine": 157
+            }
+          ]
+        },
+        {
+          "id": "no-all-onprem-prefixes",
+          "claim": "The OnPremisesViaVpn route covers every supplied on-premises prefix",
+          "reason": "The declaration selects index zero only.",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 242,
+              "endLine": 246
+            }
+          ]
+        },
+        {
+          "id": "no-effective-route-proof",
+          "claim": "These UDRs prove all traffic traverses the firewall",
+          "reason": "Configured routes are not observed/effective routes; source also declares a VirtualNetworkGateway next-hop type.",
+          "evidence": [
+            {
+              "file": "networking.tf",
+              "startLine": 201,
+              "endLine": 259
+            }
+          ]
+        }
+      ],
+      "referenceAlignment": {
+        "status": "partial",
+        "reason": "The current reference describes a hub/spoke secure hybrid design with a VM scale set and load balancer. This module declares one VNet, DMZ/internal subnets and no VM scale set or load balancer. Preserve the source topology.",
+        "absenceBasis": "Complete top-level resource ledger in source-snapshot.json."
+      }
+    }
+  ],
+  "mutationPlan": [
+    {
+      "id": "rule-priority",
+      "caseId": "zero-trust-firewall",
+      "change": "In an isolated copy, change workload DenyAllInbound priority from 4096 to 4000.",
+      "expected": "Only the relevant rule facts/sort order and source freshness change; node IDs and curated positions remain stable.",
+      "status": "not-run"
+    },
+    {
+      "id": "subnet-association",
+      "caseId": "zero-trust-firewall",
+      "change": "In an isolated copy, point management subnet NSG association to the workload NSG.",
+      "expected": "Exactly that typed association changes; table and both formats agree; no traffic claim appears.",
+      "status": "not-run"
+    },
+    {
+      "id": "remove-firewall",
+      "caseId": "zero-trust-firewall",
+      "change": "Remove only the firewall declaration in an isolated copy.",
+      "expected": "Dangling route/policy-context references become diagnostics; no firewall is reconstructed from comments or article.",
+      "status": "not-run"
+    },
+    {
+      "id": "comment-only-nat",
+      "caseId": "zero-trust-firewall",
+      "change": "Add a comment claiming a DNAT rule in an isolated copy.",
+      "expected": "Source hash changes; no NAT resource, rule or traffic edge is created.",
+      "status": "not-run"
+    },
+    {
+      "id": "reorder-declarations",
+      "caseId": "zero-trust-firewall",
+      "change": "Reorder declarations without changing semantics in an isolated copy.",
+      "expected": "Stable graph/rule identities and curated positions; source hashes/locations update; semantic facts stay equivalent.",
+      "status": "not-run"
+    },
+    {
+      "id": "unchanged-replay",
+      "caseId": "zero-trust-firewall",
+      "change": "Repeat generation with the same logical timestamp, inputs, runtime, assets and composition.",
+      "expected": "Identical authoritative model and rendering bytes; execution receipts may record separate wall-clock times.",
+      "status": "not-run"
+    },
+    {
+      "id": "duplicate-monitoring",
+      "caseId": "hub-spoke",
+      "change": "Use the unchanged whole root module.",
+      "expected": "Both duplicate resource addresses and both locations are reported; no accepted full-module portfolio.",
+      "status": "not-run"
+    },
+    {
+      "id": "policy-reference-added",
+      "caseId": "secure-hybrid",
+      "change": "In an isolated copy, add the explicit firewall_policy_id reference to the firewall block.",
+      "expected": "One new attachment edge; existing ordering edges remain different kinds. The undeclared variable diagnostic remains.",
+      "status": "not-run"
+    },
+    {
+      "id": "source-stale",
+      "caseId": "zero-trust-firewall",
+      "change": "Edit a source rule after a model has been saved, then request reuse.",
+      "expected": "Fingerprint mismatch blocks representing old facts as current; previous version remains intact.",
+      "status": "not-run"
+    },
+    {
+      "id": "layout-add-remove",
+      "caseId": "zero-trust-firewall",
+      "change": "Add and remove a neutral resource in an isolated copy after saving curated positions.",
+      "expected": "Surviving stable IDs keep positions; new/removed IDs are reported; formats share the revised composition.",
+      "status": "not-run"
+    }
+  ],
+  "supplementaryFixtures": [
+    {
+      "topic": "OpenTofu selection",
+      "requirement": "Same-name .tf/.tofu and JSON variants; ignored-file content must not enter graph; verify against declared engine version."
+    },
+    {
+      "topic": "Parser fidelity",
+      "requirement": "Nested syntax, heredocs, quoted braces, malformed input, dynamic blocks, duplicate declarations and JSON source mapping."
+    },
+    {
+      "topic": "Module boundaries",
+      "requirement": "Selected local module sources remain separate addresses; missing/remote modules are explicit gaps; no fetch or execution."
+    },
+    {
+      "topic": "Sensitive content and HTML",
+      "requirement": "Synthetic secret markers and script-like labels never execute or leak into diagrams, tables, errors or validation summaries."
+    },
+    {
+      "topic": "Override files",
+      "requirement": "Unsupported override merge semantics must be diagnosed before accepted publication."
+    },
+    {
+      "topic": "Expanded networking",
+      "requirement": "NAT collections, standalone routes/NSG rules, ASG/IP groups and inherited policies when their mappings enter scope."
+    }
+  ],
+  "heldBackEvaluation": {
+    "status": "not-started",
+    "selection": "Choose additional catalog examples after the first mappings work; do not reuse their generated output as the expected answer.",
+    "requiredResults": [
+      "source-accuracy",
+      "unsupported-coverage",
+      "reference-alignment",
+      "visual-review",
+      "format-parity",
+      "regeneration"
+    ]
+  },
+  "execution": {
+    "extractor": "not-implemented",
+    "rendering": "not-run",
+    "engineValidation": "not-run",
+    "liveAzure": "not-collected"
+  }
+}

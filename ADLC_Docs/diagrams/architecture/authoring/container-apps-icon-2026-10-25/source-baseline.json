@@ -1,0 +1,13 @@
+{
+  "container-apps-platform": {
+    "compute/container-apps-microservices/container-apps.tf": "2938d3bd68ba3409c6c4ed505fb2778739f550804ad438b352cf20e451d989e3",
+    "compute/container-apps-microservices/identity.tf": "bc4662ebd882bbf701466c71a033c98275787f7bcc875e59be224f0661c55110",
+    "compute/container-apps-microservices/locals.tf": "607b6a0086e471df4ac1ebe78436b62cfd7c6d55a8fd3b65ec7cc8e9fc446591",
+    "compute/container-apps-microservices/main.tf": "1b4338b1208f514562cb1a10d97533c23a750aba16f8fa40cea6456ad01f7d02",
+    "compute/container-apps-microservices/monitoring.tf": "cfa40d38924cc2990316763cc7c42cc7c7baa586a861c64f1997edcc183e27be",
+    "compute/container-apps-microservices/outputs.tf": "a2318b3362661f0e36899ba61240dc15de6490a589be20a71f02d47129c34ef5",
+    "compute/container-apps-microservices/resource-group.tf": "1fd1934524b937385ebf98475738cede946b15e46bc2d3d1fe4aff3f3e4f22e8",
+    "compute/container-apps-microservices/supporting-services.tf": "5ca7332cf3af7aaf3e945dba01b4206cc12bbe1ae6ca8ec051b4eb6bdc0dca9a",
+    "compute/container-apps-microservices/variables.tf": "111cc565e85499b8e906897eab931977a2f64d08e7f5a64ff468b7d4f99fc59c"
+  }
+}

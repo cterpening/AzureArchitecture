@@ -1,0 +1,17 @@
+{
+  "id": "zero-trust-firewall",
+  "notes": [
+    "This source declares no Application Gateway or application workload. Those components appear in the Microsoft reference, but are not added to this drawing.",
+    "Source errors include undeclared local.environment and a duplicate count attribute. Conditional declarations remain symbolic.",
+    "The shared workload route points at the firewall's computed private address. The code does not provide that address or prove effective routing."
+  ],
+  "previousVersion": "v4",
+  "reference": {
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/application-gateway-before-azure-firewall",
+    "reviewedOn": "2026-10-24"
+  },
+  "source": "security/zero-trust-network-firewall",
+  "summary": "A segmented virtual network with a central firewall, a shared egress route and separate workload and management controls.",
+  "teamVersion": "v5",
+  "title": "Zero-trust firewall architecture"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "private-endpoint-hub",
+  "notes": [
+    "External spokes: The source accepts external spoke IDs and names. No spoke resource instances, reciprocal peerings or on-premises networks are invented.",
+    "DNS scope: Inbound/outbound endpoint settings are on the DNS endpoint sheet. No DNS forwarding ruleset is declared. These bindings do not prove name resolution from any client."
+  ],
+  "reference": {
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network",
+    "reviewStatus": "article-read",
+    "reviewedOn": "2026-10-25"
+  },
+  "source": "networking/private-endpoint-hub",
+  "summary": "Private endpoint hub and DNS resolution with configured relationships and detailed source sheets.",
+  "teamVersion": "v1",
+  "title": "Private endpoint hub and DNS resolution"
+}

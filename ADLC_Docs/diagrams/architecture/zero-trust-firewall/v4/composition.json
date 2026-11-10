@@ -1,0 +1,894 @@
+{
+  "scenes": [
+    {
+      "edges": [
+        {
+          "badge": [
+            581.0,
+            459.0
+          ],
+          "evidence": [
+            {
+              "field": "subnet_id",
+              "owner": "azurerm_subnet_route_table_association.workload",
+              "source": {
+                "endLine": 164,
+                "line": 164,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_subnet.workload"
+            },
+            {
+              "field": "route_table_id",
+              "owner": "azurerm_subnet_route_table_association.workload",
+              "source": {
+                "endLine": 165,
+                "line": 165,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_route_table.workload"
+            },
+            {
+              "field": "next_hop_in_ip_address",
+              "owner": "azurerm_route_table.workload",
+              "source": {
+                "endLine": 159,
+                "line": 159,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_firewall.main"
+            }
+          ],
+          "from": "workload",
+          "id": "edge.1",
+          "label": "Shared route table: 0.0.0.0/0 selects firewall private-IP reference",
+          "points": [
+            [
+              385,
+              365
+            ],
+            [
+              495,
+              365
+            ],
+            [
+              495,
+              459
+            ],
+            [
+              667,
+              459
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_route_table.workload",
+            "azurerm_subnet_route_table_association.workload"
+          ],
+          "to": "firewall",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            546.6,
+            459.0
+          ],
+          "evidence": [
+            {
+              "field": "subnet_id",
+              "owner": "azurerm_subnet_route_table_association.management",
+              "source": {
+                "endLine": 169,
+                "line": 169,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_subnet.management"
+            },
+            {
+              "field": "route_table_id",
+              "owner": "azurerm_subnet_route_table_association.management",
+              "source": {
+                "endLine": 170,
+                "line": 170,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_route_table.workload"
+            },
+            {
+              "field": "next_hop_in_ip_address",
+              "owner": "azurerm_route_table.workload",
+              "source": {
+                "endLine": 159,
+                "line": 159,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_firewall.main"
+            }
+          ],
+          "from": "management",
+          "id": "edge.2",
+          "label": "Shared route table: 0.0.0.0/0 selects firewall private-IP reference",
+          "points": [
+            [
+              385,
+              610
+            ],
+            [
+              495,
+              610
+            ],
+            [
+              495,
+              459
+            ],
+            [
+              667,
+              459
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_route_table.workload",
+            "azurerm_subnet_route_table_association.management"
+          ],
+          "to": "firewall",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            959.0,
+            459.0
+          ],
+          "evidence": [
+            {
+              "field": "firewall_policy_id",
+              "owner": "azurerm_firewall.main",
+              "source": {
+                "endLine": 164,
+                "line": 164,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_firewall_policy.main"
+            }
+          ],
+          "from": "firewall",
+          "id": "edge.3",
+          "label": "Firewall explicitly attaches this policy",
+          "points": [
+            [
+              843,
+              459
+            ],
+            [
+              1075,
+              459
+            ],
+            [
+              1075,
+              359
+            ],
+            [
+              1160,
+              359
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_firewall.main"
+          ],
+          "to": "policy",
+          "tone": "policy"
+        }
+      ],
+      "height": 1120,
+      "id": "overview",
+      "items": [
+        {
+          "detail": "Declared address-space default: 10.0.0.0/16",
+          "icon": "azurerm_virtual_network",
+          "id": "vnet",
+          "kind": "boundary",
+          "label": "Hub virtual network",
+          "parent": null,
+          "rect": [
+            45,
+            165,
+            1000,
+            820
+          ],
+          "refs": [
+            "azurerm_virtual_network.hub"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Default: 10.0.3.0/24",
+          "icon": "azurerm_subnet",
+          "id": "workload",
+          "kind": "boundary",
+          "label": "Workload subnet",
+          "parent": "vnet",
+          "rect": [
+            85,
+            270,
+            300,
+            190
+          ],
+          "refs": [
+            "azurerm_subnet.workload"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Default: 10.0.4.0/24",
+          "icon": "azurerm_subnet",
+          "id": "management",
+          "kind": "boundary",
+          "label": "Management subnet",
+          "parent": "vnet",
+          "rect": [
+            85,
+            520,
+            300,
+            180
+          ],
+          "refs": [
+            "azurerm_subnet.management"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Default: 10.0.1.0/26",
+          "icon": "azurerm_subnet",
+          "id": "fw-subnet",
+          "kind": "boundary",
+          "label": "AzureFirewallSubnet",
+          "parent": "vnet",
+          "rect": [
+            585,
+            300,
+            340,
+            270
+          ],
+          "refs": [
+            "azurerm_subnet.firewall"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Premium SKU default",
+          "icon": "azurerm_firewall",
+          "id": "firewall",
+          "kind": "symbol",
+          "label": "Azure Firewall",
+          "parent": "fw-subnet",
+          "rect": [
+            667,
+            400,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_firewall.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Default: 10.0.1.64/26",
+          "icon": "azurerm_subnet",
+          "id": "fw-mgmt",
+          "kind": "boundary",
+          "label": "Firewall management subnet",
+          "parent": "vnet",
+          "rect": [
+            585,
+            650,
+            340,
+            175
+          ],
+          "refs": [
+            "azurerm_subnet.firewall_mgmt"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Conditional declaration",
+          "icon": "azurerm_subnet",
+          "id": "bastion-subnet",
+          "kind": "boundary",
+          "label": "Bastion subnet",
+          "parent": "vnet",
+          "rect": [
+            85,
+            750,
+            300,
+            210
+          ],
+          "refs": [
+            "azurerm_subnet.bastion"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Conditional",
+          "icon": "azurerm_bastion_host",
+          "id": "bastion",
+          "kind": "symbol",
+          "label": "Azure Bastion",
+          "parent": "bastion-subnet",
+          "rect": [
+            147,
+            828,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_bastion_host.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Four collections / four rules",
+          "icon": "azurerm_firewall_policy",
+          "id": "policy",
+          "kind": "symbol",
+          "label": "Firewall Policy",
+          "parent": null,
+          "rect": [
+            1160,
+            300,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_firewall_policy.main",
+            "azurerm_firewall_policy_rule_collection_group.baseline"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "Subnet declared; application compute is outside this source scope.",
+          "title": "Workload placement",
+          "tone": "network",
+          "width": 265,
+          "x": 105,
+          "y": 365
+        },
+        {
+          "body": "Dedicated NSG; shares the workload route table.",
+          "title": "Separate controls",
+          "tone": "network",
+          "width": 265,
+          "x": 105,
+          "y": 615
+        },
+        {
+          "body": "Separate configured management IP block.",
+          "title": "Management interface",
+          "tone": "network",
+          "width": 290,
+          "x": 605,
+          "y": 745
+        },
+        {
+          "body": "The firewall is placed in its declared subnet. The two amber connections summarize the shared configured default route.",
+          "title": "Read this view first",
+          "tone": "control",
+          "width": 360,
+          "x": 1115,
+          "y": 535
+        },
+        {
+          "body": "No Application Gateway or application workload is declared. Those reference-architecture components are not added.",
+          "title": "Design boundary",
+          "tone": "dependency",
+          "width": 360,
+          "x": 1115,
+          "y": 735
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "One virtual network · workload and management separation · source declarations",
+      "title": "Segmentation and firewall egress",
+      "width": 1560
+    },
+    {
+      "edges": [
+        {
+          "badge": [
+            385.0,
+            300.0
+          ],
+          "evidence": [
+            {
+              "field": "subnet_id",
+              "owner": "azurerm_subnet_network_security_group_association.workload",
+              "source": {
+                "endLine": 135,
+                "line": 135,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_subnet.workload"
+            },
+            {
+              "field": "network_security_group_id",
+              "owner": "azurerm_subnet_network_security_group_association.workload",
+              "source": {
+                "endLine": 136,
+                "line": 136,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_network_security_group.workload"
+            }
+          ],
+          "from": "workload",
+          "id": "edge.1",
+          "label": "Subnet NSG association",
+          "points": [
+            [
+              360,
+              300
+            ],
+            [
+              410,
+              300
+            ],
+            [
+              410,
+              294
+            ],
+            [
+              445,
+              294
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_subnet_network_security_group_association.workload"
+          ],
+          "to": "nsg-w",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            385.0,
+            705.0
+          ],
+          "evidence": [
+            {
+              "field": "subnet_id",
+              "owner": "azurerm_subnet_network_security_group_association.management",
+              "source": {
+                "endLine": 140,
+                "line": 140,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_subnet.management"
+            },
+            {
+              "field": "network_security_group_id",
+              "owner": "azurerm_subnet_network_security_group_association.management",
+              "source": {
+                "endLine": 141,
+                "line": 141,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_network_security_group.management"
+            }
+          ],
+          "from": "management",
+          "id": "edge.2",
+          "label": "Subnet NSG association",
+          "points": [
+            [
+              360,
+              705
+            ],
+            [
+              410,
+              705
+            ],
+            [
+              410,
+              714
+            ],
+            [
+              445,
+              714
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_subnet_network_security_group_association.management"
+          ],
+          "to": "nsg-m",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            525.0,
+            400.0
+          ],
+          "evidence": [
+            {
+              "field": "route_table_id",
+              "owner": "azurerm_subnet_route_table_association.workload",
+              "source": {
+                "endLine": 165,
+                "line": 165,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_route_table.workload"
+            }
+          ],
+          "from": "workload",
+          "id": "edge.3",
+          "label": "Workload subnet uses the shared route table",
+          "points": [
+            [
+              360,
+              400
+            ],
+            [
+              690,
+              400
+            ],
+            [
+              690,
+              529
+            ],
+            [
+              755,
+              529
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_subnet_route_table_association.workload"
+          ],
+          "to": "route",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            525.0,
+            790.0
+          ],
+          "evidence": [
+            {
+              "field": "route_table_id",
+              "owner": "azurerm_subnet_route_table_association.management",
+              "source": {
+                "endLine": 170,
+                "line": 170,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_route_table.workload"
+            }
+          ],
+          "from": "management",
+          "id": "edge.4",
+          "label": "Management subnet uses the same route table",
+          "points": [
+            [
+              360,
+              790
+            ],
+            [
+              690,
+              790
+            ],
+            [
+              690,
+              549
+            ],
+            [
+              755,
+              549
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_subnet_route_table_association.management"
+          ],
+          "to": "route",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            1000.5,
+            529.0
+          ],
+          "evidence": [
+            {
+              "field": "next_hop_in_ip_address",
+              "owner": "azurerm_route_table.workload",
+              "source": {
+                "endLine": 159,
+                "line": 159,
+                "path": "security/zero-trust-network-firewall/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_firewall.main"
+            }
+          ],
+          "from": "route",
+          "id": "edge.5",
+          "label": "0.0.0.0/0 -> VirtualAppliance; private IP remains a source expression",
+          "points": [
+            [
+              931,
+              529
+            ],
+            [
+              1070,
+              529
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_route_table.workload"
+          ],
+          "to": "firewall",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            1158.0,
+            399.0
+          ],
+          "evidence": [
+            {
+              "field": "firewall_policy_id",
+              "owner": "azurerm_firewall.main",
+              "source": {
+                "endLine": 164,
+                "line": 164,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_firewall_policy.main"
+            }
+          ],
+          "from": "firewall",
+          "id": "edge.6",
+          "label": "firewall_policy_id attachment",
+          "points": [
+            [
+              1158,
+              470
+            ],
+            [
+              1158,
+              328
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_firewall.main"
+          ],
+          "to": "policy",
+          "tone": "policy"
+        },
+        {
+          "badge": [
+            1280.5,
+            269.0
+          ],
+          "evidence": [
+            {
+              "field": "firewall_policy_id",
+              "owner": "azurerm_firewall_policy_rule_collection_group.baseline",
+              "source": {
+                "endLine": 65,
+                "line": 65,
+                "path": "security/zero-trust-network-firewall/firewall.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_firewall_policy.main"
+            }
+          ],
+          "from": "policy",
+          "id": "edge.7",
+          "label": "Rule group references this policy",
+          "points": [
+            [
+              1246,
+              269
+            ],
+            [
+              1315,
+              269
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_firewall_policy_rule_collection_group.baseline"
+          ],
+          "to": "rule-group",
+          "tone": "policy"
+        }
+      ],
+      "height": 1040,
+      "id": "engineering",
+      "items": [
+        {
+          "detail": "10.0.3.0/24 default",
+          "icon": "azurerm_subnet",
+          "id": "workload",
+          "kind": "boundary",
+          "label": "Workload subnet",
+          "parent": null,
+          "rect": [
+            60,
+            230,
+            300,
+            230
+          ],
+          "refs": [
+            "azurerm_subnet.workload"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "10.0.4.0/24 default",
+          "icon": "azurerm_subnet",
+          "id": "management",
+          "kind": "boundary",
+          "label": "Management subnet",
+          "parent": null,
+          "rect": [
+            60,
+            590,
+            300,
+            230
+          ],
+          "refs": [
+            "azurerm_subnet.management"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "2 custom rules",
+          "icon": "azurerm_network_security_group",
+          "id": "nsg-w",
+          "kind": "symbol",
+          "label": "Workload NSG",
+          "parent": null,
+          "rect": [
+            445,
+            235,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_network_security_group.workload"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "2 custom rules",
+          "icon": "azurerm_network_security_group",
+          "id": "nsg-m",
+          "kind": "symbol",
+          "label": "Management NSG",
+          "parent": null,
+          "rect": [
+            445,
+            655,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_network_security_group.management"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "1 declared default route",
+          "icon": "azurerm_route_table",
+          "id": "route",
+          "kind": "symbol",
+          "label": "Shared route table",
+          "parent": null,
+          "rect": [
+            755,
+            470,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_route_table.workload"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Computed next-hop IP",
+          "icon": "azurerm_firewall",
+          "id": "firewall",
+          "kind": "symbol",
+          "label": "Azure Firewall",
+          "parent": null,
+          "rect": [
+            1070,
+            470,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_firewall.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Explicit attachment",
+          "icon": "azurerm_firewall_policy",
+          "id": "policy",
+          "kind": "symbol",
+          "label": "Firewall Policy",
+          "parent": null,
+          "rect": [
+            1070,
+            210,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_firewall_policy.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "4 collections / 4 rules",
+          "icon": "azurerm_firewall_policy_rule_collection_group",
+          "id": "rule-group",
+          "kind": "symbol",
+          "label": "Policy rule group",
+          "parent": null,
+          "rect": [
+            1315,
+            210,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_firewall_policy_rule_collection_group.baseline"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "Windows Update, Azure Monitor, DNS and NTP. Inspect sources, FQDN lists, ports and priorities below; this is not an effective firewall-policy evaluation.",
+          "title": "Four permitted rule declarations",
+          "tone": "control",
+          "width": 650,
+          "x": 755,
+          "y": 745
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "NSG bindings, shared UDR and policy hierarchy · exact rules in the configuration explorer",
+      "title": "Security controls and routing",
+      "width": 1560
+    }
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,970 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.1c18d17e1bf4b0cb6512",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:139"
+      ],
+      "from": "node.0b7ac1b0198eff57924e",
+      "id": "edge.0a28086a067a637e5b52",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.5fe6365b8004c55c0220",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:79"
+      ],
+      "from": "node.b726cddb92711bef3569",
+      "id": "edge.1646d2a8774878fb3987",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:48"
+      ],
+      "from": "node.19618c450911e367deb3",
+      "id": "edge.1e9d79c45b776549a267",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eba96d39abce1c398613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:132"
+      ],
+      "from": "node.0b7ac1b0198eff57924e",
+      "id": "edge.1fea99b87b1603fdfb41",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:74"
+      ],
+      "from": "node.5f212f386178022a28ca",
+      "id": "edge.20014cf6b09204382e06",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eba96d39abce1c398613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:145"
+      ],
+      "from": "node.8f070e48d0719bba2f68",
+      "id": "edge.213b666ed523e1f4b714",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:179"
+      ],
+      "from": "node.2591d131ce0f0f5b731c",
+      "id": "edge.26a38a4ab628c5d91a11",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.42580e82c6f5f4c66489",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:161"
+      ],
+      "from": "node.2591d131ce0f0f5b731c",
+      "id": "edge.29b1deebac8a075bb05a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8f070e48d0719bba2f68",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:67"
+      ],
+      "from": "node.79d9e4f9ebf697de2968",
+      "id": "edge.2cce3d75fdcd891e90e2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/monitoring.tf:8"
+      ],
+      "from": "node.42580e82c6f5f4c66489",
+      "id": "edge.35cc7f7f855321e3d72b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:19"
+      ],
+      "from": "node.453441232ab76039cb81",
+      "id": "edge.3ac65f04617769a15def",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:146"
+      ],
+      "from": "node.8f070e48d0719bba2f68",
+      "id": "edge.3d36beb935e2c3349219",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:80"
+      ],
+      "from": "node.b726cddb92711bef3569",
+      "id": "edge.51b089040fa6ba1b8c86",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.41011cbc227d6fd2b170",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:60"
+      ],
+      "from": "node.41011cbc227d6fd2b170",
+      "id": "edge.529db61e7a87053dc837",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:59"
+      ],
+      "from": "node.41011cbc227d6fd2b170",
+      "id": "edge.5d2bcf30c508cbd589c1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:166"
+      ],
+      "from": "node.2591d131ce0f0f5b731c",
+      "id": "edge.6724043d29909670bcf8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c1a36f7b6b7bb4b0903c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:68"
+      ],
+      "from": "node.79d9e4f9ebf697de2968",
+      "id": "edge.688ef7ffb0011d75ee17",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.41011cbc227d6fd2b170",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:178"
+      ],
+      "from": "node.2591d131ce0f0f5b731c",
+      "id": "edge.7615972d5c684614f151",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.42580e82c6f5f4c66489",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:29"
+      ],
+      "from": "node.956c9e86f63bc2841528",
+      "id": "edge.776012d7c682c98f08b0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:87"
+      ],
+      "from": "node.2bc6ba19a8cecbeccc5b",
+      "id": "edge.78c1d773576e570a1156",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:123"
+      ],
+      "from": "node.5fe6365b8004c55c0220",
+      "id": "edge.816d2150db6a224cdceb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:152"
+      ],
+      "from": "node.c1a36f7b6b7bb4b0903c",
+      "id": "edge.83251ac713d6606e50d7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:39"
+      ],
+      "from": "node.eba96d39abce1c398613",
+      "id": "edge.84f4b09e7a135dfd1d3a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:177"
+      ],
+      "from": "node.2591d131ce0f0f5b731c",
+      "id": "edge.8539c1dceaf890929b86",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.42580e82c6f5f4c66489",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:49"
+      ],
+      "from": "node.19618c450911e367deb3",
+      "id": "edge.86d29d9fd62779bad868",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.956c9e86f63bc2841528",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:86"
+      ],
+      "from": "node.2bc6ba19a8cecbeccc5b",
+      "id": "edge.88a31f8462439091a628",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:122"
+      ],
+      "from": "node.5fe6365b8004c55c0220",
+      "id": "edge.92026f48b1b630ba7555",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/monitoring.tf:27"
+      ],
+      "from": "node.96a023bf791b6be24c38",
+      "id": "edge.94d14a5522a2a358c6f7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.42580e82c6f5f4c66489",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:20"
+      ],
+      "from": "node.453441232ab76039cb81",
+      "id": "edge.94fcd5fd1b4cafc448c6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:30"
+      ],
+      "from": "node.956c9e86f63bc2841528",
+      "id": "edge.98317247a480abdb9b7b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/monitoring.tf:9"
+      ],
+      "from": "node.42580e82c6f5f4c66489",
+      "id": "edge.9a100d9e1ff5c6c09d5d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:138"
+      ],
+      "from": "node.0b7ac1b0198eff57924e",
+      "id": "edge.9d8f2dde9e43ba1331ad",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.b726cddb92711bef3569",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/monitoring.tf:19"
+      ],
+      "from": "node.0c174bdadf9fd205e8d5",
+      "id": "edge.a0eb6818fde86e8dbef5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:54"
+      ],
+      "from": "node.f733b5a48f21934ef26d",
+      "id": "edge.a2745e7374e3fcb2f0ef",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.453441232ab76039cb81",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/monitoring.tf:18"
+      ],
+      "from": "node.0c174bdadf9fd205e8d5",
+      "id": "edge.ab41d89a605207f6afd7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:40"
+      ],
+      "from": "node.eba96d39abce1c398613",
+      "id": "edge.b3ebeb2747bbbb37aa5c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/monitoring.tf:26"
+      ],
+      "from": "node.96a023bf791b6be24c38",
+      "id": "edge.bf3fcc46cc3c87d045b0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eba96d39abce1c398613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:162"
+      ],
+      "from": "node.2591d131ce0f0f5b731c",
+      "id": "edge.c2ddb08fa2ad40d10616",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:133"
+      ],
+      "from": "node.0b7ac1b0198eff57924e",
+      "id": "edge.c7045e805a514bfe5337",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:53"
+      ],
+      "from": "node.f733b5a48f21934ef26d",
+      "id": "edge.e134d488be832d02f04a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eba96d39abce1c398613",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:153"
+      ],
+      "from": "node.c1a36f7b6b7bb4b0903c",
+      "id": "edge.fec36c0ac8427e490296",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cc2b83d4b01ef4a4fa95",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+    "Source references do not prove runtime traffic or effective permissions.",
+    "Configuration sheets are target-owned presentation; portable adapter coverage is unchanged."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:130"
+      ],
+      "groupId": null,
+      "id": "node.0b7ac1b0198eff57924e",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_bastion_host.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "bastion host"
+      },
+      "riskRefs": [],
+      "type": "azurerm_bastion_host"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/monitoring.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.42580e82c6f5f4c66489",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_log_analytics_workspace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "log analytics workspace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_log_analytics_workspace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/monitoring.tf:23"
+      ],
+      "groupId": null,
+      "id": "node.96a023bf791b6be24c38",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:37"
+      ],
+      "groupId": null,
+      "id": "node.eba96d39abce1c398613",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_nat_gateway.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "nat gateway"
+      },
+      "riskRefs": [],
+      "type": "azurerm_nat_gateway"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:47"
+      ],
+      "groupId": null,
+      "id": "node.19618c450911e367deb3",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_nat_gateway_public_ip_association.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "nat gateway public ip association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_nat_gateway_public_ip_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:52"
+      ],
+      "groupId": null,
+      "id": "node.f733b5a48f21934ef26d",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_nat_gateway_public_ip_prefix_association.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "nat gateway public ip prefix association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_nat_gateway_public_ip_prefix_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:84"
+      ],
+      "groupId": null,
+      "id": "node.2bc6ba19a8cecbeccc5b",
+      "label": "workload",
+      "metadata": {
+        "address": "azurerm_network_security_group.workload",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:143"
+      ],
+      "groupId": null,
+      "id": "node.8f070e48d0719bba2f68",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_network_watcher.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "network watcher"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_watcher"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:160"
+      ],
+      "groupId": null,
+      "id": "node.2591d131ce0f0f5b731c",
+      "label": "workload",
+      "metadata": {
+        "address": "azurerm_network_watcher_flow_log.workload",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "network watcher flow log"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_watcher_flow_log"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:120"
+      ],
+      "groupId": null,
+      "id": "node.5fe6365b8004c55c0220",
+      "label": "bastion",
+      "metadata": {
+        "address": "azurerm_public_ip.bastion",
+        "evidenceKind": "declared-source",
+        "role": "public",
+        "typeLabel": "Public IP"
+      },
+      "riskRefs": [],
+      "type": "azurerm_public_ip"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:27"
+      ],
+      "groupId": null,
+      "id": "node.956c9e86f63bc2841528",
+      "label": "nat",
+      "metadata": {
+        "address": "azurerm_public_ip.nat",
+        "evidenceKind": "declared-source",
+        "role": "public",
+        "typeLabel": "Public IP"
+      },
+      "riskRefs": [],
+      "type": "azurerm_public_ip"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:17"
+      ],
+      "groupId": null,
+      "id": "node.453441232ab76039cb81",
+      "label": "nat",
+      "metadata": {
+        "address": "azurerm_public_ip_prefix.nat",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "public ip prefix"
+      },
+      "riskRefs": [],
+      "type": "azurerm_public_ip_prefix"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:11"
+      ],
+      "groupId": null,
+      "id": "node.cc2b83d4b01ef4a4fa95",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:150"
+      ],
+      "groupId": null,
+      "id": "node.c1a36f7b6b7bb4b0903c",
+      "label": "flow logs",
+      "metadata": {
+        "address": "azurerm_storage_account.flow_logs",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:77"
+      ],
+      "groupId": null,
+      "id": "node.b726cddb92711bef3569",
+      "label": "bastion",
+      "metadata": {
+        "address": "azurerm_subnet.bastion",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:65"
+      ],
+      "groupId": null,
+      "id": "node.79d9e4f9ebf697de2968",
+      "label": "workload",
+      "metadata": {
+        "address": "azurerm_subnet.workload",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:72"
+      ],
+      "groupId": null,
+      "id": "node.5f212f386178022a28ca",
+      "label": "workload",
+      "metadata": {
+        "address": "azurerm_subnet_nat_gateway_association.workload",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "subnet nat gateway association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_nat_gateway_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:115"
+      ],
+      "groupId": null,
+      "id": "node.061735ed950ce8c33df1",
+      "label": "workload",
+      "metadata": {
+        "address": "azurerm_subnet_network_security_group_association.workload",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "Subnet NSG association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_network_security_group_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/monitoring.tf:15"
+      ],
+      "groupId": null,
+      "id": "node.0c174bdadf9fd205e8d5",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_user_assigned_identity.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "user assigned identity"
+      },
+      "riskRefs": [],
+      "type": "azurerm_user_assigned_identity"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:57"
+      ],
+      "groupId": null,
+      "id": "node.41011cbc227d6fd2b170",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_virtual_network.main",
+        "evidenceKind": "declared-source",
+        "role": "network",
+        "typeLabel": "Virtual network"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_network"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.be76d88c1ab70c765e80",
+      "label": "suffix",
+      "metadata": {
+        "address": "random_string.suffix",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random string"
+      },
+      "riskRefs": [],
+      "type": "random_string"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-25T22:00:00Z",
+    "generator": "team-source-documentation/1.0.0",
+    "inputRefs": [
+      "networking/nat-gateway-secure-egress/monitoring.tf:15",
+      "networking/nat-gateway-secure-egress/monitoring.tf:18",
+      "networking/nat-gateway-secure-egress/monitoring.tf:19",
+      "networking/nat-gateway-secure-egress/monitoring.tf:23",
+      "networking/nat-gateway-secure-egress/monitoring.tf:26",
+      "networking/nat-gateway-secure-egress/monitoring.tf:27",
+      "networking/nat-gateway-secure-egress/monitoring.tf:5",
+      "networking/nat-gateway-secure-egress/monitoring.tf:8",
+      "networking/nat-gateway-secure-egress/monitoring.tf:9",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:11",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:115",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:120",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:122",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:123",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:130",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:132",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:133",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:138",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:139",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:143",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:145",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:146",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:150",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:152",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:153",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:160",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:161",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:162",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:166",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:17",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:177",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:178",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:179",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:19",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:20",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:27",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:29",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:30",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:37",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:39",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:40",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:47",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:48",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:49",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:5",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:52",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:53",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:54",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:57",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:59",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:60",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:65",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:67",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:68",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:72",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:74",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:77",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:79",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:80",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:84",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:86",
+      "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf:87"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "networking/nat-gateway-secure-egress"
+  },
+  "title": "NAT egress and management networking"
+}

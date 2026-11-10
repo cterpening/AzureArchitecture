@@ -1,0 +1,127 @@
+{
+  "authoring": {
+    "cases.json": "315e5519c8bf0a396b5934672089506671f9bf93c1fe4f3c9031109284239923",
+    "gallery.py": "770377e3f0480cfb11341bcd79d74f1bc2d9b0e014dbd92071bc1968f01e6202",
+    "icons.json": "f6314a8205813652f84350e2c2e1bd442df3e70aa005ba8a84a5143a30ff5fdf",
+    "recipes.py": "0b9231b69b4d45e0099776ebfb81dfefad953ece26d361be95e4cc1c55b98229",
+    "run.py": "50e764ea96482b735e18f6706c25170e9e3d3489e5a51d3b7a550f53a7f5797b",
+    "source-baseline.json": "4fcf7108a453893f130dcc17f6c6a6f961544b3aca180f8ef51a1f933c8c1759",
+    "validate.py": "dbbc56e50c7212203df2594dc867e9a63e7ee2d11e68a98a1021e77e50cf7d06"
+  },
+  "engine": "terraform",
+  "files": [
+    {
+      "bytes": 3436,
+      "path": "industry/iot-hub-architecture/cosmos-db.tf",
+      "sha256": "438299b2befa6f74e6dcb0ed8103bccccc21cdcd97612b067f126e6a3dbba0f3"
+    },
+    {
+      "bytes": 3678,
+      "path": "industry/iot-hub-architecture/event-hubs.tf",
+      "sha256": "a3845b1bbeb741426e0638d35927c0f518abf27394c7635f63f49e0dc899031e"
+    },
+    {
+      "bytes": 3311,
+      "path": "industry/iot-hub-architecture/functions.tf",
+      "sha256": "6db401d100406ffaef7cbd0981e5a96d113fc10a5a8ef5b649ee332cd12dfd01"
+    },
+    {
+      "bytes": 4110,
+      "path": "industry/iot-hub-architecture/iot-hub.tf",
+      "sha256": "2d17f1155917266f49bd5859f18b6ac052c5be0846e595eaa430b59b6b5a61c9"
+    },
+    {
+      "bytes": 1366,
+      "path": "industry/iot-hub-architecture/key-vault.tf",
+      "sha256": "8afa44e2291a1b61e7447f60dc6a78183d79b7817c3148fd904d85f9bd0138eb"
+    },
+    {
+      "bytes": 653,
+      "path": "industry/iot-hub-architecture/locals.tf",
+      "sha256": "eaa255228a417d1127dbcd52365ce4ded17d081a8bc93f7d7c53710614cd40e3"
+    },
+    {
+      "bytes": 1390,
+      "path": "industry/iot-hub-architecture/main.tf",
+      "sha256": "7d8881356210762ad39ac314d12c5164c016b6b7e8f8606702646ebbdd16b077"
+    },
+    {
+      "bytes": 5018,
+      "path": "industry/iot-hub-architecture/monitoring.tf",
+      "sha256": "316f662e5cb5ebe0ab748cc7dd61d4e76c8d1c9ac434ba65d2bcfd9d6ce53697"
+    },
+    {
+      "bytes": 3769,
+      "path": "industry/iot-hub-architecture/outputs.tf",
+      "sha256": "1b3e7166247eaa6fc0db07a2098058a6f9599826866f0375ab2ca3d022ee2aa0"
+    },
+    {
+      "bytes": 2233,
+      "path": "industry/iot-hub-architecture/rbac.tf",
+      "sha256": "9601a9b3e12961be2786a81a1afb4dd39138a80e4d903018e9b615434f53441d"
+    },
+    {
+      "bytes": 196,
+      "path": "industry/iot-hub-architecture/resource-group.tf",
+      "sha256": "e9f6f740ec4bdc9f7097ea7d338647f88e2068c950ce50b1426df52f6a329083"
+    },
+    {
+      "bytes": 2610,
+      "path": "industry/iot-hub-architecture/storage.tf",
+      "sha256": "fbe4892e83713a2c8421eb2adeea0878aa578ee23b99a7a974b63db7f7b4df17"
+    },
+    {
+      "bytes": 5324,
+      "path": "industry/iot-hub-architecture/stream-analytics.tf",
+      "sha256": "3053bae6bf4bda7bf9453d5f5b626fc488ae293461a374974c9930c18557d2d9"
+    },
+    {
+      "bytes": 6192,
+      "path": "industry/iot-hub-architecture/variables.tf",
+      "sha256": "44e8fcc3990653832648374c7baa6f711fdbb93b03a48f3cee701903a9b0525c"
+    }
+  ],
+  "generatedAtUtc": "2026-10-25T12:00:00Z",
+  "ignored": [],
+  "parser": {
+    "lark": "1.3.1",
+    "python-hcl2": "7.3.1",
+    "regex": "2025.9.18"
+  },
+  "reference": {
+    "current": "https://learn.microsoft.com/en-us/azure/iot/iot-introduction",
+    "originFile": "industry/iot-hub-architecture/README.md",
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/iot",
+    "reviewedOn": "2026-10-25"
+  },
+  "referenceOrigin": {
+    "path": "industry/iot-hub-architecture/README.md",
+    "sha256": "637203dcc12af39ecb64a8fe6d080f52be609d1e0b57dc04d450c2e04ed62f91"
+  },
+  "runtime": {
+    "config/architecture/azure-network.json": "3752eacf04e6f1401bde15ba327aa9a8bed145c4aed98978e2370bde412dc796",
+    "config/architecture/view-definitions.json": "5d83e7aba002b2381daf0aaa7902d360f77056e5a4a18170dd0368eb1257fcfc",
+    "config/tool-neutral/diagram-kind-catalog.json": "21be3d42270f9cd14424b397ccdaaa91e6dc99dd7fa36470121c985a14e7ce0c",
+    "docs/schemas/architecture-presentation.schema.json": "29485ee5ec8dcf48127d9200e9ac2e87904b30a96f19fb834053c38283d7e38d",
+    "docs/schemas/architecture-view-manifest.schema.json": "0fe51e781bd5e61c3cc35fe4dced1aace55fb8df9fd7db6fb93b1ff42d85201d",
+    "docs/schemas/azure-iac-composition.schema.json": "a78e880e8aac0ecf849962b0f72ed13425762f9a8a1a691b67baf02cd78bdbce",
+    "docs/schemas/azure-iac-facts.schema.json": "befc5d1490a8a3216fd67535457ad63c14f906d26cc471115a40f1edb3822d4a",
+    "docs/schemas/azure-iac-source.schema.json": "efb75d286216512aec3672d0cf8a717becc1c42f0e6975f2a79e630c30cc275e",
+    "docs/schemas/diagram-kind-catalog.schema.json": "eab62c4af29a5acebf389ac84000421f32898f8a1ef4c815ee7e4a7c40e890eb",
+    "docs/schemas/evidence-diagram-model.schema.json": "c60579d5b667b99b07d523f00549ce9bfab1c389bc19c296095cbbf15f4589d2",
+    "requirements/azure-iac.txt": "0d010ab8afbe59a00a264afffaa77a19feedde95cb013d529d49e9a151858439",
+    "scripts/architecture_views.py": "255ef8da1a07b6600e2fcafa5f87c9520ee608626d768463aae9c9dcf7755ef4",
+    "scripts/azure_iac.py": "547562dceeb3bbe500f00df9d698d567ba5ededc6997254b382a40e6f6265c4a",
+    "scripts/azure_iac_render.py": "dfee924cb56bc9e13efc9155776166a68a14231a70b3edb1ae9688f15e81a6de",
+    "scripts/diagram_semantics.py": "be14f1b756685d156afecb96297364b6300575bfe98da87d5096b451d96e925d",
+    "scripts/diagram_tools.py": "cd794be6303a8eb7cd94d00c66c2ce1658b03622b4b6920719aa6952bbad7b97",
+    "scripts/validate_contract.py": "645b42ad8620e7d753bf9795cc8131ff8cffccd2ddde1009bddfb134d1624a7f"
+  },
+  "sharedRenderer": {
+    "path": "ADLC_Docs/diagrams/architecture/authoring/composed-azure/compose.py",
+    "sha256": "ee22466a47dc25c9ad85dcd3c4bda223f500e5b95aa6143c40e9dde7b303e9f6"
+  },
+  "sourceDirectory": "industry/iot-hub-architecture",
+  "sourceRevision": "9338f97fc2501a048a42cedaa063840f7ab07cb5",
+  "version": "1.0.0"
+}

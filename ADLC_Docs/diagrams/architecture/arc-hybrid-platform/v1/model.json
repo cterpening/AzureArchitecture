@@ -1,0 +1,1045 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.a647e91b4651373668e2",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/key-vault.tf:26"
+      ],
+      "from": "node.ed2305d5c57380cce6e3",
+      "id": "edge.07c856afe2f1e5c95ebc",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4e13933654e642dee8b9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/key-vault.tf:4"
+      ],
+      "from": "node.4e13933654e642dee8b9",
+      "id": "edge.092cb51221d99c79e57a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.591e4d975336e920c483",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/monitoring.tf:31"
+      ],
+      "from": "node.6ef1191fa3e4d2d984b6",
+      "id": "edge.1d969795f1b498722b92",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.591e4d975336e920c483",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/monitoring.tf:16"
+      ],
+      "from": "node.ee409775e2a4533743bb",
+      "id": "edge.2191c4e852c016954a04",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.09897b33a3ae927a6011",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/policy.tf:72"
+      ],
+      "from": "node.8c346ebd452e8c0af793",
+      "id": "edge.37e55572e6a02dbea8f7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.591e4d975336e920c483",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/monitoring.tf:33"
+      ],
+      "from": "node.6ef1191fa3e4d2d984b6",
+      "id": "edge.3d5d9957fa35610d81e5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.09897b33a3ae927a6011",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/key-vault.tf:20"
+      ],
+      "from": "node.cf29efbaf921ca3c0037",
+      "id": "edge.3dcc26b1a7348abd1587",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4e13933654e642dee8b9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/monitoring.tf:14"
+      ],
+      "from": "node.ee409775e2a4533743bb",
+      "id": "edge.4009ad572c1d1a6238a8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.591e4d975336e920c483",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/policy.tf:32"
+      ],
+      "from": "node.40fbce50eab275cd7143",
+      "id": "edge.44da58c4709b86d98fde",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.76cd7a4a3e072442a15b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-kubernetes.tf:41"
+      ],
+      "from": "node.9ad7396389d57cb9a22a",
+      "id": "edge.57d329411b809e3fb108",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.74e3ebda7b87dd38c446",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/monitoring.tf:5"
+      ],
+      "from": "node.09897b33a3ae927a6011",
+      "id": "edge.5a711c19c0ba8e2f02d5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.591e4d975336e920c483",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-servers.tf:13"
+      ],
+      "from": "node.759007eb6849fa7120de",
+      "id": "edge.5d68a7ebcfa6ae604be7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.591e4d975336e920c483",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-servers.tf:21"
+      ],
+      "from": "node.9f1e3c1cdcd6fb8e0740",
+      "id": "edge.5edbaa550697051c19f4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.09cfb6695d55edbc1065",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-kubernetes.tf:17"
+      ],
+      "from": "node.74e3ebda7b87dd38c446",
+      "id": "edge.604eeb2568e72ed0e5c9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.591e4d975336e920c483",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/monitoring.tf:64"
+      ],
+      "from": "node.89e5c56cb0be321b93ad",
+      "id": "edge.69097a32a1cc96211390",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4e13933654e642dee8b9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/key-vault.tf:28"
+      ],
+      "from": "node.ed2305d5c57380cce6e3",
+      "id": "edge.6da5f8a7d7d54e5aa706",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.09cfb6695d55edbc1065",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-kubernetes.tf:48"
+      ],
+      "from": "node.9ad7396389d57cb9a22a",
+      "id": "edge.70211f5c3850bd8a4a0f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.09897b33a3ae927a6011",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/automation.tf:27"
+      ],
+      "from": "node.4f34f8d6be1d9d74d8be",
+      "id": "edge.77449512f795d4ad03d2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.591e4d975336e920c483",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/monitoring.tf:65"
+      ],
+      "from": "node.89e5c56cb0be321b93ad",
+      "id": "edge.7b0afababf4a3dd3d0d8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.09897b33a3ae927a6011",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/automation.tf:5"
+      ],
+      "from": "node.e5a3974f570876ccf128",
+      "id": "edge.7c484e86f2d5f22cd941",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.591e4d975336e920c483",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/policy.tf:14"
+      ],
+      "from": "node.76cd7a4a3e072442a15b",
+      "id": "edge.860248eb00289c69703a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.591e4d975336e920c483",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-servers.tf:84"
+      ],
+      "from": "node.b529cecc52f82ccdcd43",
+      "id": "edge.93bac24c3df83263741c",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.07b65b3aeb89814bf4a0",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/automation.tf:20"
+      ],
+      "from": "node.cca18c10e8ea60bec202",
+      "id": "edge.95d37b897e790fa7d75f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.09897b33a3ae927a6011",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/monitoring.tf:32"
+      ],
+      "from": "node.6ef1191fa3e4d2d984b6",
+      "id": "edge.97b75c4899f490a307c6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.09897b33a3ae927a6011",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/monitoring.tf:4"
+      ],
+      "from": "node.09897b33a3ae927a6011",
+      "id": "edge.97d4126c473155adc1e7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.591e4d975336e920c483",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-kubernetes.tf:84"
+      ],
+      "from": "node.39a1c7e67db5327404ad",
+      "id": "edge.986a3a93ee943653d4d8",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.9ad7396389d57cb9a22a",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/automation.tf:6"
+      ],
+      "from": "node.e5a3974f570876ccf128",
+      "id": "edge.9ebf1f330fabe36e6b35",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.591e4d975336e920c483",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-servers.tf:7"
+      ],
+      "from": "node.09cfb6695d55edbc1065",
+      "id": "edge.a86ea799fa8bb8f53d39",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.591e4d975336e920c483",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/automation.tf:29"
+      ],
+      "from": "node.4f34f8d6be1d9d74d8be",
+      "id": "edge.ad7ada9c52a48c79fee0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e5a3974f570876ccf128",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-servers.tf:8"
+      ],
+      "from": "node.09cfb6695d55edbc1065",
+      "id": "edge.b1a80651037756a78d5a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.591e4d975336e920c483",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/automation.tf:19"
+      ],
+      "from": "node.cca18c10e8ea60bec202",
+      "id": "edge.b7def3428adfd32375d0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.591e4d975336e920c483",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/policy.tf:30"
+      ],
+      "from": "node.40fbce50eab275cd7143",
+      "id": "edge.bebb3af1364e379d3a2b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.591e4d975336e920c483",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/monitoring.tf:17"
+      ],
+      "from": "node.ee409775e2a4533743bb",
+      "id": "edge.c0ee003b590e6bef99fa",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.09897b33a3ae927a6011",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/key-vault.tf:3"
+      ],
+      "from": "node.4e13933654e642dee8b9",
+      "id": "edge.cc7819bb6a1427811c51",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.591e4d975336e920c483",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/monitoring.tf:15"
+      ],
+      "from": "node.ee409775e2a4533743bb",
+      "id": "edge.d407af6b197a43998196",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.591e4d975336e920c483",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-servers.tf:15"
+      ],
+      "from": "node.759007eb6849fa7120de",
+      "id": "edge.d574042fe2982ca7f394",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.09cfb6695d55edbc1065",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-kubernetes.tf:64"
+      ],
+      "from": "node.39a1c7e67db5327404ad",
+      "id": "edge.d6c85483bc238bc5aeb0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.74e3ebda7b87dd38c446",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/monitoring.tf:30"
+      ],
+      "from": "node.6ef1191fa3e4d2d984b6",
+      "id": "edge.d7be4c778b1d79defab3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.591e4d975336e920c483",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-servers.tf:19"
+      ],
+      "from": "node.9f1e3c1cdcd6fb8e0740",
+      "id": "edge.dafa1bf87c7f846c8640",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.09897b33a3ae927a6011",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-servers.tf:60"
+      ],
+      "from": "node.07b65b3aeb89814bf4a0",
+      "id": "edge.ef8482e5a69469dd9bf5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.09897b33a3ae927a6011",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-servers.tf:56"
+      ],
+      "from": "node.07b65b3aeb89814bf4a0",
+      "id": "edge.f97f916eb8c91f22de6c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.09897b33a3ae927a6011",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/policy.tf:73"
+      ],
+      "from": "node.8c346ebd452e8c0af793",
+      "id": "edge.fa3fd8129b8d8effab52",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f5415a38d6dc042909e3",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-kubernetes.tf:53"
+      ],
+      "from": "node.9ad7396389d57cb9a22a",
+      "id": "edge.fdfe71c2bb2a3692b2e3",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.74e3ebda7b87dd38c446",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/automation.tf:21"
+      ],
+      "from": "node.cca18c10e8ea60bec202",
+      "id": "edge.ff6871750b54592948a4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e5a3974f570876ccf128",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+    "Source references do not prove runtime traffic or effective permissions.",
+    "Configuration sheets are target-owned presentation; portable adapter coverage is unchanged."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-kubernetes.tf:13"
+      ],
+      "groupId": null,
+      "id": "node.74e3ebda7b87dd38c446",
+      "label": "clusters",
+      "metadata": {
+        "address": "azurerm_arc_kubernetes_cluster.clusters",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "arc kubernetes cluster"
+      },
+      "riskRefs": [],
+      "type": "azurerm_arc_kubernetes_cluster"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-kubernetes.tf:37"
+      ],
+      "groupId": null,
+      "id": "node.9ad7396389d57cb9a22a",
+      "label": "container insights",
+      "metadata": {
+        "address": "azurerm_arc_kubernetes_cluster_extension.container_insights",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "arc kubernetes cluster extension"
+      },
+      "riskRefs": [],
+      "type": "azurerm_arc_kubernetes_cluster_extension"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-kubernetes.tf:60"
+      ],
+      "groupId": null,
+      "id": "node.39a1c7e67db5327404ad",
+      "label": "gitops",
+      "metadata": {
+        "address": "azurerm_arc_kubernetes_flux_configuration.gitops",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "arc kubernetes flux configuration"
+      },
+      "riskRefs": [],
+      "type": "azurerm_arc_kubernetes_flux_configuration"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-servers.tf:73"
+      ],
+      "groupId": null,
+      "id": "node.b529cecc52f82ccdcd43",
+      "label": "dependency agent",
+      "metadata": {
+        "address": "azurerm_arc_machine_extension.dependency_agent",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "arc machine extension"
+      },
+      "riskRefs": [],
+      "type": "azurerm_arc_machine_extension"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-servers.tf:47"
+      ],
+      "groupId": null,
+      "id": "node.07b65b3aeb89814bf4a0",
+      "label": "mma",
+      "metadata": {
+        "address": "azurerm_arc_machine_extension.mma",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "arc machine extension"
+      },
+      "riskRefs": [],
+      "type": "azurerm_arc_machine_extension"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/automation.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.e5a3974f570876ccf128",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_automation_account.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "automation account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_automation_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/key-vault.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.4e13933654e642dee8b9",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_key_vault.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/automation.tf:16"
+      ],
+      "groupId": null,
+      "id": "node.cca18c10e8ea60bec202",
+      "label": "automation",
+      "metadata": {
+        "address": "azurerm_log_analytics_linked_service.automation",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "log analytics linked service"
+      },
+      "riskRefs": [],
+      "type": "azurerm_log_analytics_linked_service"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/monitoring.tf:27"
+      ],
+      "groupId": null,
+      "id": "node.6ef1191fa3e4d2d984b6",
+      "label": "change tracking",
+      "metadata": {
+        "address": "azurerm_log_analytics_solution.change_tracking",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "log analytics solution"
+      },
+      "riskRefs": [],
+      "type": "azurerm_log_analytics_solution"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/monitoring.tf:11"
+      ],
+      "groupId": null,
+      "id": "node.ee409775e2a4533743bb",
+      "label": "vm insights",
+      "metadata": {
+        "address": "azurerm_log_analytics_solution.vm_insights",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "log analytics solution"
+      },
+      "riskRefs": [],
+      "type": "azurerm_log_analytics_solution"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/monitoring.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.09897b33a3ae927a6011",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_log_analytics_workspace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "log analytics workspace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_log_analytics_workspace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/monitoring.tf:61"
+      ],
+      "groupId": null,
+      "id": "node.89e5c56cb0be321b93ad",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/policy.tf:39"
+      ],
+      "groupId": null,
+      "id": "node.f5415a38d6dc042909e3",
+      "label": "require mma",
+      "metadata": {
+        "address": "azurerm_policy_definition.require_mma",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "policy definition"
+      },
+      "riskRefs": [],
+      "type": "azurerm_policy_definition"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/resource-group.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.591e4d975336e920c483",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/policy.tf:10"
+      ],
+      "groupId": null,
+      "id": "node.76cd7a4a3e072442a15b",
+      "label": "arc governance",
+      "metadata": {
+        "address": "azurerm_resource_group_policy_assignment.arc_governance",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "resource group policy assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group_policy_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/policy.tf:70"
+      ],
+      "groupId": null,
+      "id": "node.8c346ebd452e8c0af793",
+      "label": "require mma",
+      "metadata": {
+        "address": "azurerm_resource_group_policy_assignment.require_mma",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "resource group policy assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group_policy_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-servers.tf:18"
+      ],
+      "groupId": null,
+      "id": "node.9f1e3c1cdcd6fb8e0740",
+      "label": "arc law contributor",
+      "metadata": {
+        "address": "azurerm_role_assignment.arc_law_contributor",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-servers.tf:12"
+      ],
+      "groupId": null,
+      "id": "node.759007eb6849fa7120de",
+      "label": "arc onboarding role",
+      "metadata": {
+        "address": "azurerm_role_assignment.arc_onboarding_role",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/automation.tf:24"
+      ],
+      "groupId": null,
+      "id": "node.4f34f8d6be1d9d74d8be",
+      "label": "automation contributor",
+      "metadata": {
+        "address": "azurerm_role_assignment.automation_contributor",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/key-vault.tf:25"
+      ],
+      "groupId": null,
+      "id": "node.ed2305d5c57380cce6e3",
+      "label": "kv arc secrets user",
+      "metadata": {
+        "address": "azurerm_role_assignment.kv_arc_secrets_user",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/key-vault.tf:19"
+      ],
+      "groupId": null,
+      "id": "node.cf29efbaf921ca3c0037",
+      "label": "kv deployer admin",
+      "metadata": {
+        "address": "azurerm_role_assignment.kv_deployer_admin",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/policy.tf:27"
+      ],
+      "groupId": null,
+      "id": "node.40fbce50eab275cd7143",
+      "label": "policy contributor",
+      "metadata": {
+        "address": "azurerm_role_assignment.policy_contributor",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/azure-arc/arc-servers.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.09cfb6695d55edbc1065",
+      "label": "arc onboarding",
+      "metadata": {
+        "address": "azurerm_user_assigned_identity.arc_onboarding",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "user assigned identity"
+      },
+      "riskRefs": [],
+      "type": "azurerm_user_assigned_identity"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-25T22:00:00Z",
+    "generator": "team-source-documentation/1.0.0",
+    "inputRefs": [
+      "industry/azure-arc/arc-kubernetes.tf:13",
+      "industry/azure-arc/arc-kubernetes.tf:17",
+      "industry/azure-arc/arc-kubernetes.tf:37",
+      "industry/azure-arc/arc-kubernetes.tf:41",
+      "industry/azure-arc/arc-kubernetes.tf:48",
+      "industry/azure-arc/arc-kubernetes.tf:53",
+      "industry/azure-arc/arc-kubernetes.tf:60",
+      "industry/azure-arc/arc-kubernetes.tf:64",
+      "industry/azure-arc/arc-kubernetes.tf:84",
+      "industry/azure-arc/arc-servers.tf:12",
+      "industry/azure-arc/arc-servers.tf:13",
+      "industry/azure-arc/arc-servers.tf:15",
+      "industry/azure-arc/arc-servers.tf:18",
+      "industry/azure-arc/arc-servers.tf:19",
+      "industry/azure-arc/arc-servers.tf:21",
+      "industry/azure-arc/arc-servers.tf:47",
+      "industry/azure-arc/arc-servers.tf:5",
+      "industry/azure-arc/arc-servers.tf:56",
+      "industry/azure-arc/arc-servers.tf:60",
+      "industry/azure-arc/arc-servers.tf:7",
+      "industry/azure-arc/arc-servers.tf:73",
+      "industry/azure-arc/arc-servers.tf:8",
+      "industry/azure-arc/arc-servers.tf:84",
+      "industry/azure-arc/automation.tf:1",
+      "industry/azure-arc/automation.tf:16",
+      "industry/azure-arc/automation.tf:19",
+      "industry/azure-arc/automation.tf:20",
+      "industry/azure-arc/automation.tf:21",
+      "industry/azure-arc/automation.tf:24",
+      "industry/azure-arc/automation.tf:27",
+      "industry/azure-arc/automation.tf:29",
+      "industry/azure-arc/automation.tf:5",
+      "industry/azure-arc/automation.tf:6",
+      "industry/azure-arc/key-vault.tf:1",
+      "industry/azure-arc/key-vault.tf:19",
+      "industry/azure-arc/key-vault.tf:20",
+      "industry/azure-arc/key-vault.tf:25",
+      "industry/azure-arc/key-vault.tf:26",
+      "industry/azure-arc/key-vault.tf:28",
+      "industry/azure-arc/key-vault.tf:3",
+      "industry/azure-arc/key-vault.tf:4",
+      "industry/azure-arc/monitoring.tf:1",
+      "industry/azure-arc/monitoring.tf:11",
+      "industry/azure-arc/monitoring.tf:14",
+      "industry/azure-arc/monitoring.tf:15",
+      "industry/azure-arc/monitoring.tf:16",
+      "industry/azure-arc/monitoring.tf:17",
+      "industry/azure-arc/monitoring.tf:27",
+      "industry/azure-arc/monitoring.tf:30",
+      "industry/azure-arc/monitoring.tf:31",
+      "industry/azure-arc/monitoring.tf:32",
+      "industry/azure-arc/monitoring.tf:33",
+      "industry/azure-arc/monitoring.tf:4",
+      "industry/azure-arc/monitoring.tf:5",
+      "industry/azure-arc/monitoring.tf:61",
+      "industry/azure-arc/monitoring.tf:64",
+      "industry/azure-arc/monitoring.tf:65",
+      "industry/azure-arc/policy.tf:10",
+      "industry/azure-arc/policy.tf:14",
+      "industry/azure-arc/policy.tf:27",
+      "industry/azure-arc/policy.tf:30",
+      "industry/azure-arc/policy.tf:32",
+      "industry/azure-arc/policy.tf:39",
+      "industry/azure-arc/policy.tf:70",
+      "industry/azure-arc/policy.tf:72",
+      "industry/azure-arc/policy.tf:73",
+      "industry/azure-arc/resource-group.tf:1"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "industry/azure-arc"
+  },
+  "title": "Azure Arc hybrid management platform"
+}

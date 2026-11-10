@@ -1,0 +1,1594 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.fa14a8f440c101a1c12b",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/function-apps.tf:53"
+      ],
+      "from": "node.8782249824ae009fd2eb",
+      "id": "edge.001803d08c2ccbc6b1a9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8124c928039acf939374",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/service-bus.tf:8"
+      ],
+      "from": "node.72cf6a5c7b2f3c79ddc9",
+      "id": "edge.02a105d62ba5cb5abb00",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51faa22a50a2405ad8a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/function-apps.tf:23"
+      ],
+      "from": "node.f081d0214fd5025eaedd",
+      "id": "edge.0a0eb83b911ea9dc8e98",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0ceaeee29fdd03c999de",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/monitoring.tf:61"
+      ],
+      "from": "node.729a0bd36f360cb0b72a",
+      "id": "edge.1e01856eed80e2d35250",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.114a87dee38afa26be66",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/storage.tf:32"
+      ],
+      "from": "node.62786ce14cb4b6a482eb",
+      "id": "edge.20646779bafe10f92832",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0ceaeee29fdd03c999de",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/monitoring.tf:28"
+      ],
+      "from": "node.8f78fd21e81e62f2b6ac",
+      "id": "edge.210fecc37f5127ef7a94",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.742d9fbbfaf7a43440df",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/monitoring.tf:62"
+      ],
+      "from": "node.729a0bd36f360cb0b72a",
+      "id": "edge.24b757e9f6f88793219c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.742d9fbbfaf7a43440df",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/storage.tf:5"
+      ],
+      "from": "node.0ceaeee29fdd03c999de",
+      "id": "edge.2a3be8cf3770c4082101",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51faa22a50a2405ad8a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/rbac.tf:23"
+      ],
+      "from": "node.74094d2499953cd15c80",
+      "id": "edge.30cc5e703a8155bc1538",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8782249824ae009fd2eb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/rbac.tf:50"
+      ],
+      "from": "node.db8cdc4dd2d9236bd12c",
+      "id": "edge.314b621e7c5eebb12bce",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.72cf6a5c7b2f3c79ddc9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/monitoring.tf:27"
+      ],
+      "from": "node.8f78fd21e81e62f2b6ac",
+      "id": "edge.31fbecb53999237cffd1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.72cf6a5c7b2f3c79ddc9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/logic-apps.tf:10"
+      ],
+      "from": "node.dd5aa3a6d0d653ceefd9",
+      "id": "edge.335ccd4afd7e4f04d022",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51faa22a50a2405ad8a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/event-grid.tf:50"
+      ],
+      "from": "node.43879fcf526378723b25",
+      "id": "edge.36af0ade7e91586cdb1c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.62786ce14cb4b6a482eb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/event-grid.tf:30"
+      ],
+      "from": "node.f8cb2a4fd7c35a205fad",
+      "id": "edge.3d2be6225e603e5f7449",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f081d0214fd5025eaedd",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/function-apps.tf:21"
+      ],
+      "from": "node.f081d0214fd5025eaedd",
+      "id": "edge.3ec2d3b855c014470485",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8124c928039acf939374",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/function-apps.tf:64"
+      ],
+      "from": "node.8782249824ae009fd2eb",
+      "id": "edge.450518c6161673d978f7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.13afec0dbf4db4c8460e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/function-apps.tf:54"
+      ],
+      "from": "node.8782249824ae009fd2eb",
+      "id": "edge.45847a2d8375c9be14bd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0ceaeee29fdd03c999de",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/monitoring.tf:44"
+      ],
+      "from": "node.d767af83a7f04b7106af",
+      "id": "edge.45956f1259575623ff5c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f081d0214fd5025eaedd",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/function-apps.tf:20"
+      ],
+      "from": "node.f081d0214fd5025eaedd",
+      "id": "edge.46d5745cb3b14848f0fe",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51faa22a50a2405ad8a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/rbac.tf:44"
+      ],
+      "from": "node.9c0dfe0a27afc02c458c",
+      "id": "edge.483c377e895ba6e64a85",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8782249824ae009fd2eb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/key-vault.tf:41"
+      ],
+      "from": "node.bd90ea916daf5ad1480a",
+      "id": "edge.4865381a62a596578463",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1a6cbbfded614b680a26",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/event-grid.tf:22"
+      ],
+      "from": "node.f8cb2a4fd7c35a205fad",
+      "id": "edge.4e2958a6ba1d5630235d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.114a87dee38afa26be66",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/function-apps.tf:51"
+      ],
+      "from": "node.8782249824ae009fd2eb",
+      "id": "edge.4f98b504fa97a58ec8e2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51faa22a50a2405ad8a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/function-apps.tf:8"
+      ],
+      "from": "node.8124c928039acf939374",
+      "id": "edge.534f4d06cda11ab1ba13",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51faa22a50a2405ad8a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/service-bus.tf:22"
+      ],
+      "from": "node.c759994f1a74fb8d1d77",
+      "id": "edge.54f7427051a169f7ee0e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.72cf6a5c7b2f3c79ddc9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/rbac.tf:21"
+      ],
+      "from": "node.74094d2499953cd15c80",
+      "id": "edge.59cebe83f188e1ab584a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.72cf6a5c7b2f3c79ddc9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/rbac.tf:14"
+      ],
+      "from": "node.6c014d7e109191f07f57",
+      "id": "edge.5a966d9a5fbe992f1822",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.72cf6a5c7b2f3c79ddc9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/function-apps.tf:19"
+      ],
+      "from": "node.f081d0214fd5025eaedd",
+      "id": "edge.5d4f3cc3decfd491bec2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51faa22a50a2405ad8a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/rbac.tf:35"
+      ],
+      "from": "node.e109d5b64207ffb5adc5",
+      "id": "edge.5e19497a622ec0ecb315",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1a6cbbfded614b680a26",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/rbac.tf:30"
+      ],
+      "from": "node.a6dbd5a6b1a33b059ee4",
+      "id": "edge.5fa254d845b0a54248a2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f081d0214fd5025eaedd",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/event-grid.tf:8"
+      ],
+      "from": "node.114a87dee38afa26be66",
+      "id": "edge.64acde51275914a2983a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51faa22a50a2405ad8a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/function-apps.tf:9"
+      ],
+      "from": "node.8124c928039acf939374",
+      "id": "edge.65522cf5d01c54c0a75e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51faa22a50a2405ad8a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/rbac.tf:9"
+      ],
+      "from": "node.c999725c24884e544c35",
+      "id": "edge.658abf6848a463ec2bd4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f081d0214fd5025eaedd",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/function-apps.tf:55"
+      ],
+      "from": "node.8782249824ae009fd2eb",
+      "id": "edge.6794119092b961c9fe20",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0ceaeee29fdd03c999de",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/key-vault.tf:29"
+      ],
+      "from": "node.da89a4b7772969db80b3",
+      "id": "edge.6995ffef60cbea0aab9d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1a6cbbfded614b680a26",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/event-grid.tf:9"
+      ],
+      "from": "node.114a87dee38afa26be66",
+      "id": "edge.7dfeddbb2994f038a134",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51faa22a50a2405ad8a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/rbac.tf:37"
+      ],
+      "from": "node.e109d5b64207ffb5adc5",
+      "id": "edge.80d7fc0d24773106499e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f081d0214fd5025eaedd",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/monitoring.tf:45"
+      ],
+      "from": "node.d767af83a7f04b7106af",
+      "id": "edge.88323f57e370efc712ea",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.742d9fbbfaf7a43440df",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/service-bus.tf:9"
+      ],
+      "from": "node.72cf6a5c7b2f3c79ddc9",
+      "id": "edge.8b262c24e9702a5bf81a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51faa22a50a2405ad8a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/storage.tf:25"
+      ],
+      "from": "node.9b73c144649d8c933155",
+      "id": "edge.8e08d378a67dbbc17fbe",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0ceaeee29fdd03c999de",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/service-bus.tf:38"
+      ],
+      "from": "node.23dc83043b7feb8392b7",
+      "id": "edge.8e46dfca88373cdb8313",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.72cf6a5c7b2f3c79ddc9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/key-vault.tf:43"
+      ],
+      "from": "node.bd90ea916daf5ad1480a",
+      "id": "edge.90c661a91c5e494b45e8",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.e109d5b64207ffb5adc5",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/key-vault.tf:28"
+      ],
+      "from": "node.da89a4b7772969db80b3",
+      "id": "edge.91f2dc0ea98924abe377",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.114a87dee38afa26be66",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/rbac.tf:7"
+      ],
+      "from": "node.c999725c24884e544c35",
+      "id": "edge.926d13a18089f957d87b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.114a87dee38afa26be66",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/monitoring.tf:16"
+      ],
+      "from": "node.13afec0dbf4db4c8460e",
+      "id": "edge.99232026f0bfd200bb43",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51faa22a50a2405ad8a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/rbac.tf:52"
+      ],
+      "from": "node.db8cdc4dd2d9236bd12c",
+      "id": "edge.996477b6fa2b081363a6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.dd5aa3a6d0d653ceefd9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/monitoring.tf:5"
+      ],
+      "from": "node.742d9fbbfaf7a43440df",
+      "id": "edge.a17c85a60006b4887e30",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51faa22a50a2405ad8a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/function-apps.tf:35"
+      ],
+      "from": "node.f081d0214fd5025eaedd",
+      "id": "edge.a3b1d64a8fd9764207fb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.72cf6a5c7b2f3c79ddc9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/key-vault.tf:8"
+      ],
+      "from": "node.1a6cbbfded614b680a26",
+      "id": "edge.a40fb6620df14e030d7e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51faa22a50a2405ad8a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/key-vault.tf:31"
+      ],
+      "from": "node.da89a4b7772969db80b3",
+      "id": "edge.aaa8dc9a6c8ea3ded1e3",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.e109d5b64207ffb5adc5",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/storage.tf:4"
+      ],
+      "from": "node.0ceaeee29fdd03c999de",
+      "id": "edge.b5ef21a4aa46f8e32b89",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51faa22a50a2405ad8a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/key-vault.tf:40"
+      ],
+      "from": "node.bd90ea916daf5ad1480a",
+      "id": "edge.b99291a2f7c00a3c2177",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.72cf6a5c7b2f3c79ddc9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/event-grid.tf:46"
+      ],
+      "from": "node.43879fcf526378723b25",
+      "id": "edge.be863460ed6a8aebbe76",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c759994f1a74fb8d1d77",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/monitoring.tf:17"
+      ],
+      "from": "node.13afec0dbf4db4c8460e",
+      "id": "edge.bf0364aee28b77789ad7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51faa22a50a2405ad8a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/key-vault.tf:31"
+      ],
+      "from": "node.da89a4b7772969db80b3",
+      "id": "edge.c2362f8b70e6fc9d3720",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.9c0dfe0a27afc02c458c",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/function-apps.tf:22"
+      ],
+      "from": "node.f081d0214fd5025eaedd",
+      "id": "edge.c26dae77728bbe36f5a0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0ceaeee29fdd03c999de",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/monitoring.tf:18"
+      ],
+      "from": "node.13afec0dbf4db4c8460e",
+      "id": "edge.c7a593844ade5e3e0526",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.742d9fbbfaf7a43440df",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/monitoring.tf:6"
+      ],
+      "from": "node.742d9fbbfaf7a43440df",
+      "id": "edge.cb9e475bcf04fe987025",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51faa22a50a2405ad8a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/rbac.tf:42"
+      ],
+      "from": "node.9c0dfe0a27afc02c458c",
+      "id": "edge.cc6ada74dccfda0425f0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1a6cbbfded614b680a26",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/key-vault.tf:9"
+      ],
+      "from": "node.1a6cbbfded614b680a26",
+      "id": "edge.cdd9568c1bff291b627a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51faa22a50a2405ad8a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/event-grid.tf:25"
+      ],
+      "from": "node.f8cb2a4fd7c35a205fad",
+      "id": "edge.d05b7402abb8ae1214d8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0ceaeee29fdd03c999de",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/event-grid.tf:44"
+      ],
+      "from": "node.43879fcf526378723b25",
+      "id": "edge.d2e2806f879f62280e6c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.114a87dee38afa26be66",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/event-grid.tf:26"
+      ],
+      "from": "node.f8cb2a4fd7c35a205fad",
+      "id": "edge.d33bc9fc1c9fb8abdc3f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.62786ce14cb4b6a482eb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/function-apps.tf:52"
+      ],
+      "from": "node.8782249824ae009fd2eb",
+      "id": "edge.d699bd2d78452a6755e9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51faa22a50a2405ad8a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/function-apps.tf:67"
+      ],
+      "from": "node.8782249824ae009fd2eb",
+      "id": "edge.d71e9045a1b86d60c5e0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.72cf6a5c7b2f3c79ddc9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/event-grid.tf:49"
+      ],
+      "from": "node.43879fcf526378723b25",
+      "id": "edge.dc7ff4ae06cae553be6e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0ceaeee29fdd03c999de",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/logic-apps.tf:9"
+      ],
+      "from": "node.dd5aa3a6d0d653ceefd9",
+      "id": "edge.dd7d923324ffdf9963d1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51faa22a50a2405ad8a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/key-vault.tf:43"
+      ],
+      "from": "node.bd90ea916daf5ad1480a",
+      "id": "edge.e277dbc776f758cc6416",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.9c0dfe0a27afc02c458c",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/function-apps.tf:32"
+      ],
+      "from": "node.f081d0214fd5025eaedd",
+      "id": "edge.e3b1e45aa29140ba7ef5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.13afec0dbf4db4c8460e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/rbac.tf:28"
+      ],
+      "from": "node.a6dbd5a6b1a33b059ee4",
+      "id": "edge.ee65c9f76c8d4e695d8c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0ceaeee29fdd03c999de",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/function-apps.tf:35"
+      ],
+      "from": "node.f081d0214fd5025eaedd",
+      "id": "edge.f27516d6fca865398720",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.114a87dee38afa26be66",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/rbac.tf:16"
+      ],
+      "from": "node.6c014d7e109191f07f57",
+      "id": "edge.f444f1a03ea799fb1511",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f081d0214fd5025eaedd",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/service-bus.tf:47"
+      ],
+      "from": "node.0cc70d709484358fc8c3",
+      "id": "edge.fa5c545a90b27e4a76d8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.23dc83043b7feb8392b7",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/service-bus.tf:31"
+      ],
+      "from": "node.8f8c069482d53a24a62b",
+      "id": "edge.faebb32d6273afe00611",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c759994f1a74fb8d1d77",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Ten-case target-owned composition pilot; safe service field projection and complete declaration ledger. No portable all-Azure adapter claim.",
+    "Source only; providers and deployment inputs were not evaluated.",
+    "Curated compositions; visual acceptance remains separate from source checks."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/monitoring.tf:13"
+      ],
+      "groupId": null,
+      "id": "node.13afec0dbf4db4c8460e",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_application_insights.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "application insights"
+      },
+      "riskRefs": [],
+      "type": "azurerm_application_insights"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/event-grid.tf:19"
+      ],
+      "groupId": null,
+      "id": "node.f8cb2a4fd7c35a205fad",
+      "label": "archive",
+      "metadata": {
+        "address": "azurerm_eventgrid_event_subscription.archive",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventgrid event subscription"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventgrid_event_subscription"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/event-grid.tf:42"
+      ],
+      "groupId": null,
+      "id": "node.43879fcf526378723b25",
+      "label": "servicebus",
+      "metadata": {
+        "address": "azurerm_eventgrid_event_subscription.servicebus",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventgrid event subscription"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventgrid_event_subscription"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/event-grid.tf:6"
+      ],
+      "groupId": null,
+      "id": "node.114a87dee38afa26be66",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_eventgrid_topic.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventgrid topic"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventgrid_topic"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/key-vault.tf:6"
+      ],
+      "groupId": null,
+      "id": "node.1a6cbbfded614b680a26",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_key_vault.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/key-vault.tf:26"
+      ],
+      "groupId": null,
+      "id": "node.da89a4b7772969db80b3",
+      "label": "eventgrid key",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.eventgrid_key",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/key-vault.tf:38"
+      ],
+      "groupId": null,
+      "id": "node.bd90ea916daf5ad1480a",
+      "label": "servicebus connection",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.servicebus_connection",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/function-apps.tf:17"
+      ],
+      "groupId": null,
+      "id": "node.f081d0214fd5025eaedd",
+      "label": "eventgrid processor",
+      "metadata": {
+        "address": "azurerm_linux_function_app.eventgrid_processor",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "linux function app"
+      },
+      "riskRefs": [],
+      "type": "azurerm_linux_function_app"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/function-apps.tf:49"
+      ],
+      "groupId": null,
+      "id": "node.8782249824ae009fd2eb",
+      "label": "servicebus processor",
+      "metadata": {
+        "address": "azurerm_linux_function_app.servicebus_processor",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "linux function app"
+      },
+      "riskRefs": [],
+      "type": "azurerm_linux_function_app"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/monitoring.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.742d9fbbfaf7a43440df",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_log_analytics_workspace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "log analytics workspace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_log_analytics_workspace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/logic-apps.tf:6"
+      ],
+      "groupId": null,
+      "id": "node.dd5aa3a6d0d653ceefd9",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_logic_app_workflow.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "logic app workflow"
+      },
+      "riskRefs": [],
+      "type": "azurerm_logic_app_workflow"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/monitoring.tf:58"
+      ],
+      "groupId": null,
+      "id": "node.729a0bd36f360cb0b72a",
+      "label": "event grid",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.event_grid",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/monitoring.tf:41"
+      ],
+      "groupId": null,
+      "id": "node.d767af83a7f04b7106af",
+      "label": "function app",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.function_app",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/monitoring.tf:24"
+      ],
+      "groupId": null,
+      "id": "node.8f78fd21e81e62f2b6ac",
+      "label": "service bus",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.service_bus",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/resource-group.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.51faa22a50a2405ad8a4",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/rbac.tf:6"
+      ],
+      "groupId": null,
+      "id": "node.c999725c24884e544c35",
+      "label": "eventgrid sender",
+      "metadata": {
+        "address": "azurerm_role_assignment.eventgrid_sender",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/rbac.tf:34"
+      ],
+      "groupId": null,
+      "id": "node.e109d5b64207ffb5adc5",
+      "label": "keyvault secrets eg",
+      "metadata": {
+        "address": "azurerm_role_assignment.keyvault_secrets_eg",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/rbac.tf:41"
+      ],
+      "groupId": null,
+      "id": "node.9c0dfe0a27afc02c458c",
+      "label": "keyvault secrets sb",
+      "metadata": {
+        "address": "azurerm_role_assignment.keyvault_secrets_sb",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/rbac.tf:48"
+      ],
+      "groupId": null,
+      "id": "node.db8cdc4dd2d9236bd12c",
+      "label": "logic app servicebus",
+      "metadata": {
+        "address": "azurerm_role_assignment.logic_app_servicebus",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/rbac.tf:13"
+      ],
+      "groupId": null,
+      "id": "node.6c014d7e109191f07f57",
+      "label": "servicebus owner eg",
+      "metadata": {
+        "address": "azurerm_role_assignment.servicebus_owner_eg",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/rbac.tf:20"
+      ],
+      "groupId": null,
+      "id": "node.74094d2499953cd15c80",
+      "label": "servicebus owner sb",
+      "metadata": {
+        "address": "azurerm_role_assignment.servicebus_owner_sb",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/rbac.tf:27"
+      ],
+      "groupId": null,
+      "id": "node.a6dbd5a6b1a33b059ee4",
+      "label": "storage contributor",
+      "metadata": {
+        "address": "azurerm_role_assignment.storage_contributor",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/function-apps.tf:6"
+      ],
+      "groupId": null,
+      "id": "node.8124c928039acf939374",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_service_plan.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "service plan"
+      },
+      "riskRefs": [],
+      "type": "azurerm_service_plan"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/service-bus.tf:6"
+      ],
+      "groupId": null,
+      "id": "node.72cf6a5c7b2f3c79ddc9",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_servicebus_namespace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "servicebus namespace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_servicebus_namespace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/service-bus.tf:45"
+      ],
+      "groupId": null,
+      "id": "node.0cc70d709484358fc8c3",
+      "label": "command handler",
+      "metadata": {
+        "address": "azurerm_servicebus_subscription.command_handler",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "servicebus subscription"
+      },
+      "riskRefs": [],
+      "type": "azurerm_servicebus_subscription"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/service-bus.tf:29"
+      ],
+      "groupId": null,
+      "id": "node.8f8c069482d53a24a62b",
+      "label": "processor",
+      "metadata": {
+        "address": "azurerm_servicebus_subscription.processor",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "servicebus subscription"
+      },
+      "riskRefs": [],
+      "type": "azurerm_servicebus_subscription"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/service-bus.tf:36"
+      ],
+      "groupId": null,
+      "id": "node.23dc83043b7feb8392b7",
+      "label": "commands",
+      "metadata": {
+        "address": "azurerm_servicebus_topic.commands",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "servicebus topic"
+      },
+      "riskRefs": [],
+      "type": "azurerm_servicebus_topic"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/service-bus.tf:20"
+      ],
+      "groupId": null,
+      "id": "node.c759994f1a74fb8d1d77",
+      "label": "events",
+      "metadata": {
+        "address": "azurerm_servicebus_topic.events",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "servicebus topic"
+      },
+      "riskRefs": [],
+      "type": "azurerm_servicebus_topic"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/storage.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.0ceaeee29fdd03c999de",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_storage_account.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/storage.tf:30"
+      ],
+      "groupId": null,
+      "id": "node.62786ce14cb4b6a482eb",
+      "label": "deadletter",
+      "metadata": {
+        "address": "azurerm_storage_container.deadletter",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/storage.tf:22"
+      ],
+      "groupId": null,
+      "id": "node.9b73c144649d8c933155",
+      "label": "event archive",
+      "metadata": {
+        "address": "azurerm_storage_container.event_archive",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/event-driven-architecture/locals.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.32493b803c2789c0fbb6",
+      "label": "suffix",
+      "metadata": {
+        "address": "random_string.suffix",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random string"
+      },
+      "riskRefs": [],
+      "type": "random_string"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-25T12:00:00Z",
+    "generator": "target-composition-pilot/1.0.0",
+    "inputRefs": [
+      "integration/event-driven-architecture/event-grid.tf:19",
+      "integration/event-driven-architecture/event-grid.tf:22",
+      "integration/event-driven-architecture/event-grid.tf:25",
+      "integration/event-driven-architecture/event-grid.tf:26",
+      "integration/event-driven-architecture/event-grid.tf:30",
+      "integration/event-driven-architecture/event-grid.tf:42",
+      "integration/event-driven-architecture/event-grid.tf:44",
+      "integration/event-driven-architecture/event-grid.tf:46",
+      "integration/event-driven-architecture/event-grid.tf:49",
+      "integration/event-driven-architecture/event-grid.tf:50",
+      "integration/event-driven-architecture/event-grid.tf:6",
+      "integration/event-driven-architecture/event-grid.tf:8",
+      "integration/event-driven-architecture/event-grid.tf:9",
+      "integration/event-driven-architecture/function-apps.tf:17",
+      "integration/event-driven-architecture/function-apps.tf:19",
+      "integration/event-driven-architecture/function-apps.tf:20",
+      "integration/event-driven-architecture/function-apps.tf:21",
+      "integration/event-driven-architecture/function-apps.tf:22",
+      "integration/event-driven-architecture/function-apps.tf:23",
+      "integration/event-driven-architecture/function-apps.tf:32",
+      "integration/event-driven-architecture/function-apps.tf:35",
+      "integration/event-driven-architecture/function-apps.tf:49",
+      "integration/event-driven-architecture/function-apps.tf:51",
+      "integration/event-driven-architecture/function-apps.tf:52",
+      "integration/event-driven-architecture/function-apps.tf:53",
+      "integration/event-driven-architecture/function-apps.tf:54",
+      "integration/event-driven-architecture/function-apps.tf:55",
+      "integration/event-driven-architecture/function-apps.tf:6",
+      "integration/event-driven-architecture/function-apps.tf:64",
+      "integration/event-driven-architecture/function-apps.tf:67",
+      "integration/event-driven-architecture/function-apps.tf:8",
+      "integration/event-driven-architecture/function-apps.tf:9",
+      "integration/event-driven-architecture/key-vault.tf:26",
+      "integration/event-driven-architecture/key-vault.tf:28",
+      "integration/event-driven-architecture/key-vault.tf:29",
+      "integration/event-driven-architecture/key-vault.tf:31",
+      "integration/event-driven-architecture/key-vault.tf:38",
+      "integration/event-driven-architecture/key-vault.tf:40",
+      "integration/event-driven-architecture/key-vault.tf:41",
+      "integration/event-driven-architecture/key-vault.tf:43",
+      "integration/event-driven-architecture/key-vault.tf:6",
+      "integration/event-driven-architecture/key-vault.tf:8",
+      "integration/event-driven-architecture/key-vault.tf:9",
+      "integration/event-driven-architecture/locals.tf:5",
+      "integration/event-driven-architecture/logic-apps.tf:10",
+      "integration/event-driven-architecture/logic-apps.tf:6",
+      "integration/event-driven-architecture/logic-apps.tf:9",
+      "integration/event-driven-architecture/monitoring.tf:13",
+      "integration/event-driven-architecture/monitoring.tf:16",
+      "integration/event-driven-architecture/monitoring.tf:17",
+      "integration/event-driven-architecture/monitoring.tf:18",
+      "integration/event-driven-architecture/monitoring.tf:2",
+      "integration/event-driven-architecture/monitoring.tf:24",
+      "integration/event-driven-architecture/monitoring.tf:27",
+      "integration/event-driven-architecture/monitoring.tf:28",
+      "integration/event-driven-architecture/monitoring.tf:41",
+      "integration/event-driven-architecture/monitoring.tf:44",
+      "integration/event-driven-architecture/monitoring.tf:45",
+      "integration/event-driven-architecture/monitoring.tf:5",
+      "integration/event-driven-architecture/monitoring.tf:58",
+      "integration/event-driven-architecture/monitoring.tf:6",
+      "integration/event-driven-architecture/monitoring.tf:61",
+      "integration/event-driven-architecture/monitoring.tf:62",
+      "integration/event-driven-architecture/rbac.tf:13",
+      "integration/event-driven-architecture/rbac.tf:14",
+      "integration/event-driven-architecture/rbac.tf:16",
+      "integration/event-driven-architecture/rbac.tf:20",
+      "integration/event-driven-architecture/rbac.tf:21",
+      "integration/event-driven-architecture/rbac.tf:23",
+      "integration/event-driven-architecture/rbac.tf:27",
+      "integration/event-driven-architecture/rbac.tf:28",
+      "integration/event-driven-architecture/rbac.tf:30",
+      "integration/event-driven-architecture/rbac.tf:34",
+      "integration/event-driven-architecture/rbac.tf:35",
+      "integration/event-driven-architecture/rbac.tf:37",
+      "integration/event-driven-architecture/rbac.tf:41",
+      "integration/event-driven-architecture/rbac.tf:42",
+      "integration/event-driven-architecture/rbac.tf:44",
+      "integration/event-driven-architecture/rbac.tf:48",
+      "integration/event-driven-architecture/rbac.tf:50",
+      "integration/event-driven-architecture/rbac.tf:52",
+      "integration/event-driven-architecture/rbac.tf:6",
+      "integration/event-driven-architecture/rbac.tf:7",
+      "integration/event-driven-architecture/rbac.tf:9",
+      "integration/event-driven-architecture/resource-group.tf:2",
+      "integration/event-driven-architecture/service-bus.tf:20",
+      "integration/event-driven-architecture/service-bus.tf:22",
+      "integration/event-driven-architecture/service-bus.tf:29",
+      "integration/event-driven-architecture/service-bus.tf:31",
+      "integration/event-driven-architecture/service-bus.tf:36",
+      "integration/event-driven-architecture/service-bus.tf:38",
+      "integration/event-driven-architecture/service-bus.tf:45",
+      "integration/event-driven-architecture/service-bus.tf:47",
+      "integration/event-driven-architecture/service-bus.tf:6",
+      "integration/event-driven-architecture/service-bus.tf:8",
+      "integration/event-driven-architecture/service-bus.tf:9",
+      "integration/event-driven-architecture/storage.tf:2",
+      "integration/event-driven-architecture/storage.tf:22",
+      "integration/event-driven-architecture/storage.tf:25",
+      "integration/event-driven-architecture/storage.tf:30",
+      "integration/event-driven-architecture/storage.tf:32",
+      "integration/event-driven-architecture/storage.tf:4",
+      "integration/event-driven-architecture/storage.tf:5"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "integration/event-driven-architecture"
+  },
+  "title": "Event-driven integration"
+}

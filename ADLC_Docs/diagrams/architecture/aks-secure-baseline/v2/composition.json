@@ -1,0 +1,1002 @@
+{
+  "scenes": [
+    {
+      "edges": [
+        {
+          "badge": [
+            478.0,
+            429.0
+          ],
+          "evidence": [
+            {
+              "field": "subnet_id",
+              "owner": "azurerm_subnet_route_table_association.aks_nodes",
+              "source": {
+                "endLine": 160,
+                "line": 160,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_subnet.aks_nodes"
+            },
+            {
+              "field": "route_table_id",
+              "owner": "azurerm_subnet_route_table_association.aks_nodes",
+              "source": {
+                "endLine": 161,
+                "line": 161,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_route_table.aks"
+            },
+            {
+              "field": "next_hop_in_ip_address",
+              "owner": "azurerm_route_table.aks",
+              "source": {
+                "endLine": 155,
+                "line": 155,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_firewall.main"
+            }
+          ],
+          "from": "aks",
+          "id": "edge.1",
+          "label": "Node subnet UDR selects firewall for 0.0.0.0/0",
+          "points": [
+            [
+              376,
+              429
+            ],
+            [
+              580,
+              429
+            ],
+            [
+              737,
+              429
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_route_table.aks",
+            "azurerm_subnet_route_table_association.aks_nodes"
+          ],
+          "to": "firewall",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            288.0,
+            579.0
+          ],
+          "evidence": [
+            {
+              "field": "pod_subnet_id",
+              "owner": "azurerm_kubernetes_cluster.main",
+              "source": {
+                "endLine": 19,
+                "line": 19,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_subnet.aks_pods"
+            }
+          ],
+          "from": "aks",
+          "id": "edge.2",
+          "label": "default_node_pool pod_subnet_id reference; not proof of effective pod networking",
+          "points": [
+            [
+              288,
+              488
+            ],
+            [
+              288,
+              670
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_kubernetes_cluster.main"
+          ],
+          "to": "pods",
+          "tone": "network"
+        },
+        {
+          "badge": [
+            709.0,
+            235.0
+          ],
+          "evidence": [
+            {
+              "field": "principal_id",
+              "owner": "azurerm_role_assignment.aks_acr_pull",
+              "source": {
+                "endLine": 14,
+                "line": 14,
+                "path": "compute/aks-secure-baseline-pci/acr.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_kubernetes_cluster.main"
+            },
+            {
+              "field": "scope",
+              "owner": "azurerm_role_assignment.aks_acr_pull",
+              "source": {
+                "endLine": 12,
+                "line": 12,
+                "path": "compute/aks-secure-baseline-pci/acr.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_container_registry.main"
+            }
+          ],
+          "from": "aks",
+          "id": "edge.3",
+          "label": "Kubelet identity has an AcrPull role assignment; network path is unverified",
+          "points": [
+            [
+              288,
+              370
+            ],
+            [
+              288,
+              235
+            ],
+            [
+              1130,
+              235
+            ],
+            [
+              1130,
+              299
+            ],
+            [
+              1175,
+              299
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_role_assignment.aks_acr_pull"
+          ],
+          "to": "acr",
+          "tone": "identity"
+        },
+        {
+          "badge": [
+            837.5,
+            605.0
+          ],
+          "evidence": [
+            {
+              "field": "identity_ids",
+              "owner": "azurerm_kubernetes_cluster.main",
+              "source": {
+                "endLine": 26,
+                "line": 26,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_user_assigned_identity.aks"
+            }
+          ],
+          "from": "aks",
+          "id": "edge.4",
+          "label": "AKS identity block references this user-assigned identity",
+          "points": [
+            [
+              376,
+              467
+            ],
+            [
+              555,
+              467
+            ],
+            [
+              555,
+              605
+            ],
+            [
+              1120,
+              605
+            ],
+            [
+              1120,
+              529
+            ],
+            [
+              1175,
+              529
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_kubernetes_cluster.main"
+          ],
+          "to": "identity",
+          "tone": "identity"
+        }
+      ],
+      "height": 1120,
+      "id": "overview",
+      "items": [
+        {
+          "detail": "Declared default: 10.20.0.0/16",
+          "icon": "azurerm_virtual_network",
+          "id": "vnet",
+          "kind": "boundary",
+          "label": "Platform virtual network",
+          "parent": null,
+          "rect": [
+            45,
+            170,
+            1020,
+            780
+          ],
+          "refs": [
+            "azurerm_virtual_network.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Default: 10.20.1.0/24",
+          "icon": "azurerm_subnet",
+          "id": "nodes",
+          "kind": "boundary",
+          "label": "AKS node subnet",
+          "parent": "vnet",
+          "rect": [
+            85,
+            270,
+            405,
+            280
+          ],
+          "refs": [
+            "azurerm_subnet.aks_nodes"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "System + user node pools",
+          "icon": "azurerm_kubernetes_cluster",
+          "id": "aks",
+          "kind": "symbol",
+          "label": "Private AKS cluster",
+          "parent": "nodes",
+          "rect": [
+            200,
+            370,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_kubernetes_cluster.main",
+            "azurerm_kubernetes_cluster_node_pool.user"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Default: 10.20.2.0/24",
+          "icon": "azurerm_subnet",
+          "id": "pods",
+          "kind": "boundary",
+          "label": "AKS pod subnet",
+          "parent": "vnet",
+          "rect": [
+            85,
+            670,
+            405,
+            200
+          ],
+          "refs": [
+            "azurerm_subnet.aks_pods"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Default: 10.20.3.0/26",
+          "icon": "azurerm_subnet",
+          "id": "fw-subnet",
+          "kind": "boundary",
+          "label": "AzureFirewallSubnet",
+          "parent": "vnet",
+          "rect": [
+            650,
+            270,
+            350,
+            280
+          ],
+          "refs": [
+            "azurerm_subnet.firewall"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Standard / explicit policy",
+          "icon": "azurerm_firewall",
+          "id": "firewall",
+          "kind": "symbol",
+          "label": "Azure Firewall",
+          "parent": "fw-subnet",
+          "rect": [
+            737,
+            370,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_firewall.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Default: 10.20.3.64/26",
+          "icon": "azurerm_subnet",
+          "id": "mgmt",
+          "kind": "boundary",
+          "label": "Firewall management",
+          "parent": "vnet",
+          "rect": [
+            650,
+            670,
+            350,
+            200
+          ],
+          "refs": [
+            "azurerm_subnet.firewall_mgmt"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Premium; public access off",
+          "icon": "azurerm_container_registry",
+          "id": "acr",
+          "kind": "symbol",
+          "label": "Container Registry",
+          "parent": null,
+          "rect": [
+            1175,
+            240,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_container_registry.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Cluster identity",
+          "icon": "azurerm_user_assigned_identity",
+          "id": "identity",
+          "kind": "symbol",
+          "label": "Managed identity",
+          "parent": null,
+          "rect": [
+            1175,
+            470,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_user_assigned_identity.aks"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Premium; network deny",
+          "icon": "azurerm_key_vault",
+          "id": "vault",
+          "kind": "symbol",
+          "label": "Key Vault",
+          "parent": null,
+          "rect": [
+            1175,
+            700,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_key_vault.main"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "Overlay mode is also set; provider validation is still required.",
+          "title": "Declared pod subnet reference",
+          "tone": "network",
+          "width": 350,
+          "x": 110,
+          "y": 770
+        },
+        {
+          "body": "Management subnet and public IP are declared.",
+          "title": "Separate interface",
+          "tone": "network",
+          "width": 300,
+          "x": 675,
+          "y": 770
+        },
+        {
+          "body": "ACR has public network access disabled and an AcrPull assignment, but this module declares no ACR private endpoint. No image-pull reachability is claimed.",
+          "title": "Important source gap",
+          "tone": "control",
+          "width": 1420,
+          "x": 55,
+          "y": 1020
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "Cluster infrastructure and dependencies · application workloads are not declared in this module",
+      "title": "Private AKS and controlled egress",
+      "width": 1560
+    },
+    {
+      "edges": [
+        {
+          "badge": [
+            432.5,
+            364.0
+          ],
+          "evidence": [
+            {
+              "field": "route_table_id",
+              "owner": "azurerm_subnet_route_table_association.aks_nodes",
+              "source": {
+                "endLine": 161,
+                "line": 161,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_route_table.aks"
+            }
+          ],
+          "from": "nodes",
+          "id": "edge.1",
+          "label": "Node subnet route-table association",
+          "points": [
+            [
+              375,
+              364
+            ],
+            [
+              490,
+              364
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_subnet_route_table_association.aks_nodes"
+          ],
+          "to": "route",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            740.5,
+            364.0
+          ],
+          "evidence": [
+            {
+              "field": "next_hop_in_ip_address",
+              "owner": "azurerm_route_table.aks",
+              "source": {
+                "endLine": 155,
+                "line": 155,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_firewall.main"
+            }
+          ],
+          "from": "route",
+          "id": "edge.2",
+          "label": "0.0.0.0/0 -> VirtualAppliance at computed firewall private IP",
+          "points": [
+            [
+              666,
+              364
+            ],
+            [
+              815,
+              364
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_route_table.aks"
+          ],
+          "to": "firewall",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            1063.0,
+            364.0
+          ],
+          "evidence": [
+            {
+              "field": "firewall_policy_id",
+              "owner": "azurerm_firewall.main",
+              "source": {
+                "endLine": 128,
+                "line": 128,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_firewall_policy.main"
+            }
+          ],
+          "from": "firewall",
+          "id": "edge.3",
+          "label": "Explicit firewall_policy_id attachment",
+          "points": [
+            [
+              991,
+              364
+            ],
+            [
+              1135,
+              364
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_firewall.main"
+          ],
+          "to": "policy",
+          "tone": "policy"
+        },
+        {
+          "badge": [
+            1223.0,
+            506.5
+          ],
+          "evidence": [
+            {
+              "field": "firewall_policy_id",
+              "owner": "azurerm_firewall_policy_rule_collection_group.aks",
+              "source": {
+                "endLine": 74,
+                "line": 74,
+                "path": "compute/aks-secure-baseline-pci/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_firewall_policy.main"
+            }
+          ],
+          "from": "policy",
+          "id": "edge.4",
+          "label": "AKS rule group belongs to this policy",
+          "points": [
+            [
+              1223,
+              423
+            ],
+            [
+              1223,
+              590
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_firewall_policy_rule_collection_group.aks"
+          ],
+          "to": "rules",
+          "tone": "policy"
+        },
+        {
+          "badge": [
+            903.0,
+            551.5
+          ],
+          "evidence": [
+            {
+              "field": "target_resource_id",
+              "owner": "azurerm_monitor_diagnostic_setting.firewall",
+              "source": {
+                "endLine": 33,
+                "line": 33,
+                "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_firewall.main"
+            },
+            {
+              "field": "log_analytics_workspace_id",
+              "owner": "azurerm_monitor_diagnostic_setting.firewall",
+              "source": {
+                "endLine": 34,
+                "line": 34,
+                "path": "compute/aks-secure-baseline-pci/monitoring.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_log_analytics_workspace.main"
+            }
+          ],
+          "from": "firewall",
+          "id": "edge.5",
+          "label": "Diagnostic setting targets Firewall and Log Analytics",
+          "points": [
+            [
+              903,
+              423
+            ],
+            [
+              903,
+              680
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_monitor_diagnostic_setting.firewall"
+          ],
+          "to": "logs",
+          "tone": "dependency"
+        }
+      ],
+      "height": 1010,
+      "id": "engineering",
+      "items": [
+        {
+          "detail": "10.20.1.0/24 default",
+          "icon": "azurerm_subnet",
+          "id": "nodes",
+          "kind": "boundary",
+          "label": "AKS node subnet",
+          "parent": null,
+          "rect": [
+            65,
+            240,
+            310,
+            250
+          ],
+          "refs": [
+            "azurerm_subnet.aks_nodes"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "BGP propagation disabled",
+          "icon": "azurerm_route_table",
+          "id": "route",
+          "kind": "symbol",
+          "label": "AKS route table",
+          "parent": null,
+          "rect": [
+            490,
+            305,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_route_table.aks"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Standard / zones 1, 2, 3",
+          "icon": "azurerm_firewall",
+          "id": "firewall",
+          "kind": "symbol",
+          "label": "Azure Firewall",
+          "parent": null,
+          "rect": [
+            815,
+            305,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_firewall.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "DNS proxy enabled",
+          "icon": "azurerm_firewall_policy",
+          "id": "policy",
+          "kind": "symbol",
+          "label": "Firewall Policy",
+          "parent": null,
+          "rect": [
+            1135,
+            305,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_firewall_policy.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "HTTPS/HTTP FQDNs + NTP",
+          "icon": "azurerm_firewall_policy_rule_collection_group",
+          "id": "rules",
+          "kind": "symbol",
+          "label": "Policy rule group",
+          "parent": null,
+          "rect": [
+            1135,
+            590,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_firewall_policy_rule_collection_group.aks"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "90-day input default",
+          "icon": "azurerm_log_analytics_workspace",
+          "id": "logs",
+          "kind": "symbol",
+          "label": "Log Analytics",
+          "parent": null,
+          "rect": [
+            815,
+            680,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "outbound_type = userDefinedRouting. One application rule collection permits named AKS FQDNs; a network rule permits UDP 123 to ntp.ubuntu.com.",
+          "title": "Egress configuration",
+          "tone": "control",
+          "width": 580,
+          "x": 70,
+          "y": 630
+        },
+        {
+          "body": "Allowed destinations, rule priorities and source addresses are declarations. Effective access also depends on provider validity, input values, routing and live policy state.",
+          "title": "Evidence limit",
+          "tone": "dependency",
+          "width": 1410,
+          "x": 70,
+          "y": 900
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "Configuration relationships, not an effective security or compliance assessment",
+      "title": "Firewall egress and private platform dependencies",
+      "width": 1560
+    },
+    {
+      "edges": [
+        {
+          "badge": [
+            1155.0,
+            329.0
+          ],
+          "evidence": [
+            {
+              "field": "identity_ids",
+              "owner": "azurerm_kubernetes_cluster.main",
+              "source": {
+                "endLine": 26,
+                "line": 26,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_user_assigned_identity.aks"
+            }
+          ],
+          "from": "cluster",
+          "id": "edge.1",
+          "label": "Cluster identity_ids explicitly references user-assigned identity",
+          "points": [
+            [
+              1095,
+              329
+            ],
+            [
+              1215,
+              329
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_kubernetes_cluster.main"
+          ],
+          "to": "identity",
+          "tone": "identity"
+        },
+        {
+          "badge": [
+            1155.0,
+            614.0
+          ],
+          "evidence": [
+            {
+              "field": "log_analytics_workspace_id",
+              "owner": "azurerm_kubernetes_cluster.main",
+              "source": {
+                "endLine": 37,
+                "line": 37,
+                "path": "compute/aks-secure-baseline-pci/aks.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_log_analytics_workspace.main"
+            }
+          ],
+          "from": "cluster",
+          "id": "edge.2",
+          "label": "OMS agent workspace reference; monitoring is conditional",
+          "points": [
+            [
+              1095,
+              614
+            ],
+            [
+              1215,
+              614
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_kubernetes_cluster.main"
+          ],
+          "to": "logs",
+          "tone": "dependency"
+        }
+      ],
+      "height": 1030,
+      "id": "cluster-detail",
+      "items": [
+        {
+          "detail": "Control plane declaration; node-pool settings shown below",
+          "icon": "azurerm_kubernetes_cluster",
+          "id": "cluster",
+          "kind": "zone",
+          "label": "Private AKS cluster",
+          "parent": null,
+          "rect": [
+            55,
+            180,
+            1040,
+            660
+          ],
+          "refs": [
+            "azurerm_kubernetes_cluster.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "binding": {
+            "endLine": 22,
+            "line": 10,
+            "path": "compute/aks-secure-baseline-pci/aks.tf",
+            "precision": "block"
+          },
+          "detail": "default_node_pool block",
+          "icon": "aks-system-pool",
+          "id": "system",
+          "kind": "symbol",
+          "label": "System node pool",
+          "parent": "cluster",
+          "rect": [
+            120,
+            310,
+            250,
+            118
+          ],
+          "refs": [
+            "azurerm_kubernetes_cluster.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Separate resource declaration",
+          "icon": "azurerm_kubernetes_cluster_node_pool",
+          "id": "user",
+          "kind": "symbol",
+          "label": "User node pool",
+          "parent": "cluster",
+          "rect": [
+            700,
+            310,
+            250,
+            118
+          ],
+          "refs": [
+            "azurerm_kubernetes_cluster_node_pool.user"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "UserAssigned",
+          "icon": "azurerm_user_assigned_identity",
+          "id": "identity",
+          "kind": "symbol",
+          "label": "Cluster identity",
+          "parent": null,
+          "rect": [
+            1215,
+            270,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_user_assigned_identity.aks"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "OMS agent reference",
+          "icon": "azurerm_log_analytics_workspace",
+          "id": "logs",
+          "kind": "symbol",
+          "label": "Log Analytics",
+          "parent": null,
+          "rect": [
+            1215,
+            555,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "Zones 1, 2, 3; only critical add-ons enabled; 128 GiB OS disk; node and pod subnet references. VM size and autoscaling come from inputs.",
+          "title": "System pool settings",
+          "tone": "network",
+          "width": 390,
+          "x": 110,
+          "y": 515
+        },
+        {
+          "body": "Same VM-size input, autoscaling inputs, disk size and zones. This does not declare any application Deployment, Service or Ingress.",
+          "title": "User pool settings",
+          "tone": "network",
+          "width": 380,
+          "x": 665,
+          "y": 515
+        },
+        {
+          "body": "Standard_D4s_v3; autoscaling enabled; minimum 2, maximum 10; fixed node-count input 3. These defaults are not deployed node counts.",
+          "title": "Declared input defaults",
+          "tone": "control",
+          "width": 850,
+          "x": 110,
+          "y": 715
+        },
+        {
+          "body": "Azure Policy and Azure RBAC are enabled. Key Vault CSI rotation is set to 2m. The cluster block does not enable OIDC/workload identity; the source README claim is not promoted into this view.",
+          "title": "Platform features",
+          "tone": "control",
+          "width": 1430,
+          "x": 65,
+          "y": 925
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "Pool declarations, platform features and explicit gaps · no Kubernetes object discovery",
+      "title": "Inside the AKS configuration",
+      "width": 1560
+    }
+  ],
+  "version": "1.0.0"
+}

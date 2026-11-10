@@ -1,0 +1,20 @@
+{
+  "id": "aks-secure-baseline",
+  "notes": [
+    "The code declares a private cluster and an AcrPull role. ACR public access is disabled, but no ACR private endpoint is declared. Image-pull reachability is not established.",
+    "No Kubernetes Deployment, Service, Ingress or application workload manifests exist in this selected Terraform module. Node pools are infrastructure configuration, not discovered workloads.",
+    "network_plugin_mode is overlay while pod_subnet_id is also supplied. Provider compatibility was not tested; preserve both declarations and validate this combination before deployment.",
+    "OIDC/workload identity are claimed in the README but are not enabled by attributes in this cluster block. The diagram only shows its declared user-assigned cluster identity.",
+    "local.environment is referenced but not declared. The repository's PCI-oriented name is not evidence of compliance."
+  ],
+  "previousVersion": "v2",
+  "reference": {
+    "current": "https://learn.microsoft.com/en-us/azure/aks/pci-intro",
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-pci/aks-pci-intro",
+    "reviewedOn": "2026-10-24"
+  },
+  "source": "compute/aks-secure-baseline-pci",
+  "summary": "A private AKS cluster, system and user pools, dedicated node/pod subnets, firewall egress, registry access and platform controls across three complementary views.",
+  "teamVersion": "v3",
+  "title": "Private AKS platform architecture"
+}

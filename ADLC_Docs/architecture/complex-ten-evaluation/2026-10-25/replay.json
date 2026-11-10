@@ -1,0 +1,112 @@
+{
+  "date": "2026-10-25",
+  "results": [
+    {
+      "case": "gaming-platform",
+      "package": "ADLC_Docs/diagrams/architecture/gaming-platform/v1",
+      "byteIdentical": true,
+      "files": 24,
+      "source": "new batch"
+    },
+    {
+      "case": "sap-platform",
+      "package": "ADLC_Docs/diagrams/architecture/sap-platform/v1",
+      "byteIdentical": true,
+      "files": 21,
+      "source": "new batch"
+    },
+    {
+      "case": "iot-telemetry",
+      "package": "ADLC_Docs/diagrams/architecture/iot-telemetry/v1",
+      "byteIdentical": true,
+      "files": 20,
+      "source": "new batch"
+    },
+    {
+      "case": "streaming-analytics",
+      "package": "ADLC_Docs/diagrams/architecture/streaming-analytics/v1",
+      "byteIdentical": true,
+      "files": 18,
+      "source": "new batch"
+    },
+    {
+      "case": "event-integration",
+      "package": "ADLC_Docs/diagrams/architecture/event-integration/v1",
+      "byteIdentical": true,
+      "files": 18,
+      "source": "new batch"
+    },
+    {
+      "case": "api-gateway-platform",
+      "package": "ADLC_Docs/diagrams/architecture/api-gateway-platform/v1",
+      "byteIdentical": true,
+      "files": 21,
+      "source": "new batch"
+    },
+    {
+      "case": "mission-critical-platform",
+      "package": "ADLC_Docs/diagrams/architecture/mission-critical-platform/v1",
+      "byteIdentical": true,
+      "files": 18,
+      "source": "new batch"
+    },
+    {
+      "case": "mlops-platform",
+      "package": "ADLC_Docs/diagrams/architecture/mlops-platform/v1",
+      "byteIdentical": true,
+      "files": 16,
+      "source": "new batch"
+    },
+    {
+      "case": "synapse-platform",
+      "package": "ADLC_Docs/diagrams/architecture/synapse-platform/v1",
+      "byteIdentical": true,
+      "files": 17,
+      "source": "new batch"
+    },
+    {
+      "case": "postgresql-platform",
+      "package": "ADLC_Docs/diagrams/architecture/postgresql-platform/v1",
+      "byteIdentical": true,
+      "files": 18,
+      "source": "new batch"
+    },
+    {
+      "case": "zero-trust-firewall",
+      "byteIdentical": true,
+      "files": 19,
+      "package": "ADLC_Docs/diagrams/architecture/zero-trust-firewall/v4",
+      "source": "earlier preserved batch"
+    },
+    {
+      "case": "hub-spoke",
+      "byteIdentical": true,
+      "files": 18,
+      "package": "ADLC_Docs/diagrams/architecture/hub-spoke/v4",
+      "source": "earlier preserved batch"
+    },
+    {
+      "case": "secure-hybrid",
+      "byteIdentical": true,
+      "files": 20,
+      "package": "ADLC_Docs/diagrams/architecture/secure-hybrid/v4",
+      "source": "earlier preserved batch"
+    },
+    {
+      "case": "aks-secure-baseline",
+      "byteIdentical": true,
+      "files": 23,
+      "package": "ADLC_Docs/diagrams/architecture/aks-secure-baseline/v2",
+      "source": "earlier preserved batch"
+    },
+    {
+      "case": "ai-chat-baseline",
+      "byteIdentical": true,
+      "files": 25,
+      "package": "ADLC_Docs/diagrams/architecture/ai-chat-baseline/v2",
+      "source": "earlier preserved batch"
+    }
+  ],
+  "newGalleryByteIdentical": true,
+  "mode": "read-only rebuild with packaged icons; no source/provider/cloud execution"
+}

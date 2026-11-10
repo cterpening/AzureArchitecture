@@ -1,0 +1,21 @@
+{
+  "domains": [
+    "ai-ml-search",
+    "identity-secrets"
+  ],
+  "id": "mlops-platform",
+  "notes": [
+    "This scope supplies ML infrastructure. It does not declare a training pipeline, model registration, serving endpoint or CI/CD execution.",
+    "Workspace and compute identities have separate role assignments. Grants do not establish network access, executed jobs or successful artifact publishing.",
+    "The development compute instance is conditional; autoscaling inputs and idle timeout are configuration, not observed capacity."
+  ],
+  "reference": {
+    "current": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2",
+    "originFile": "ai-ml/mlops-v2/README.md",
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2",
+    "reviewedOn": "2026-10-25"
+  },
+  "source": "ai-ml/mlops-v2",
+  "summary": "Azure Machine Learning workspace, training and development compute, container registry, data containers and identity grants.",
+  "title": "MLOps workspace and compute"
+}

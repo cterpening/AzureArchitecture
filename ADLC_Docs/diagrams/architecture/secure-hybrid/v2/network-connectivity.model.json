@@ -1,0 +1,576 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.816b63d85ab7992f161b.network-connectivity",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/networking.tf:256"
+      ],
+      "from": "node.cc3e321e59df61d5b77e",
+      "id": "edge.0650847c1f0d4920b9a3",
+      "label": "Route table association",
+      "riskRefs": [],
+      "to": "node.ca13da6e9599df538269",
+      "type": "subnet-route-table-association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/networking.tf:195"
+      ],
+      "from": "node.cc3e321e59df61d5b77e",
+      "id": "edge.126ade95aa1681e59237",
+      "label": "NSG association",
+      "riskRefs": [],
+      "to": "node.83c3437a28d645995bdb",
+      "type": "subnet-nsg-association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/networking.tf:234"
+      ],
+      "from": "node.ca13da6e9599df538269",
+      "id": "edge.24c31753611414369176",
+      "label": "Next-hop reference",
+      "riskRefs": [],
+      "to": "node.74d44af69e1251363b4d",
+      "type": "configured-next-hop-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/firewall.tf:45"
+      ],
+      "from": "node.b3c922ebea867e8ed195",
+      "id": "edge.31c6564159f73de422e3",
+      "label": "Rule collection group",
+      "riskRefs": [],
+      "to": "node.2f2a8fcb36357c58059c",
+      "type": "policy-contains-group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/firewall.tf:153"
+      ],
+      "from": "node.c5e98268d6974f474743",
+      "id": "edge.350c446d130c70e9a1fe",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.74d44af69e1251363b4d",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/networking.tf:209"
+      ],
+      "from": "node.b0d07042376e7073c84c",
+      "id": "edge.55e0304e0f40c8f6aaeb",
+      "label": "Next-hop reference",
+      "riskRefs": [],
+      "to": "node.74d44af69e1251363b4d",
+      "type": "configured-next-hop-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/networking.tf:217"
+      ],
+      "from": "node.b0d07042376e7073c84c",
+      "id": "edge.6b264d306d4fa6ce3f05",
+      "label": "Next-hop reference",
+      "riskRefs": [],
+      "to": "node.74d44af69e1251363b4d",
+      "type": "configured-next-hop-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/networking.tf:250"
+      ],
+      "from": "node.7fd8ffa0945a9bd2d3ba",
+      "id": "edge.6ce90868be2243a2b80c",
+      "label": "Route table association",
+      "riskRefs": [],
+      "to": "node.b0d07042376e7073c84c",
+      "type": "subnet-route-table-association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/firewall.tf:22"
+      ],
+      "from": "node.74d44af69e1251363b4d",
+      "id": "edge.75825ee6215e29798f85",
+      "label": "Public IP reference",
+      "riskRefs": [],
+      "to": "node.42b54db4a99991b74760",
+      "type": "public-ip-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/firewall.tf:153"
+      ],
+      "from": "node.c5e98268d6974f474743",
+      "id": "edge.bf47ca949adce09f1c04",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.b3c922ebea867e8ed195",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/networking.tf:189"
+      ],
+      "from": "node.7fd8ffa0945a9bd2d3ba",
+      "id": "edge.c87437a3dfb145a828c9",
+      "label": "NSG association",
+      "riskRefs": [],
+      "to": "node.6ce0311f58f7113696ed",
+      "type": "subnet-nsg-association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/firewall.tf:148"
+      ],
+      "from": "node.b3c922ebea867e8ed195",
+      "id": "edge.f2ea5db12212dba6a0a7",
+      "label": "Rule collection group",
+      "riskRefs": [],
+      "to": "node.c5e98268d6974f474743",
+      "type": "policy-contains-group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/firewall.tf:22"
+      ],
+      "from": "node.74d44af69e1251363b4d",
+      "id": "edge.fa6cab43ee8f01515fd1",
+      "label": "Subnet reference",
+      "riskRefs": [],
+      "to": "node.b54aae9129928267b568",
+      "type": "configured-subnet"
+    }
+  ],
+  "groups": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/networking.tf:2"
+      ],
+      "id": "group.6e5fedddf640ed71a670",
+      "label": "main · VNet declarations",
+      "type": "network"
+    }
+  ],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+    "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+    "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+    "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/firewall.tf:12"
+      ],
+      "groupId": null,
+      "id": "node.74d44af69e1251363b4d",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_firewall.main",
+        "evidenceKind": "declared-source",
+        "role": "firewall",
+        "typeLabel": "Azure Firewall"
+      },
+      "riskRefs": [],
+      "type": "azurerm_firewall"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/firewall.tf:30"
+      ],
+      "groupId": null,
+      "id": "node.b3c922ebea867e8ed195",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_firewall_policy.main",
+        "evidenceKind": "declared-source",
+        "role": "policy",
+        "typeLabel": "Firewall policy"
+      },
+      "riskRefs": [],
+      "type": "azurerm_firewall_policy"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/firewall.tf:148"
+      ],
+      "groupId": null,
+      "id": "node.c5e98268d6974f474743",
+      "label": "firewall association",
+      "metadata": {
+        "address": "azurerm_firewall_policy_rule_collection_group.firewall_association",
+        "evidenceKind": "declared-source",
+        "role": "policy",
+        "typeLabel": "Policy rule group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_firewall_policy_rule_collection_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/firewall.tf:45"
+      ],
+      "groupId": null,
+      "id": "node.2f2a8fcb36357c58059c",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_firewall_policy_rule_collection_group.main",
+        "evidenceKind": "declared-source",
+        "role": "policy",
+        "typeLabel": "Policy rule group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_firewall_policy_rule_collection_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/networking.tf:69"
+      ],
+      "groupId": null,
+      "id": "node.6ce0311f58f7113696ed",
+      "label": "dmz",
+      "metadata": {
+        "address": "azurerm_network_security_group.dmz",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/networking.tf:129"
+      ],
+      "groupId": null,
+      "id": "node.83c3437a28d645995bdb",
+      "label": "internal",
+      "metadata": {
+        "address": "azurerm_network_security_group.internal",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/bastion.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.a43e29d48dac1cb73803",
+      "label": "bastion",
+      "metadata": {
+        "address": "azurerm_public_ip.bastion",
+        "evidenceKind": "declared-source",
+        "role": "public",
+        "typeLabel": "Public IP"
+      },
+      "riskRefs": [],
+      "type": "azurerm_public_ip"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/firewall.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.42b54db4a99991b74760",
+      "label": "firewall",
+      "metadata": {
+        "address": "azurerm_public_ip.firewall",
+        "evidenceKind": "declared-source",
+        "role": "public",
+        "typeLabel": "Public IP"
+      },
+      "riskRefs": [],
+      "type": "azurerm_public_ip"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/vpn-gateway.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.d237310216c24c53eb07",
+      "label": "vpn gateway",
+      "metadata": {
+        "address": "azurerm_public_ip.vpn_gateway",
+        "evidenceKind": "declared-source",
+        "role": "public",
+        "typeLabel": "Public IP"
+      },
+      "riskRefs": [],
+      "type": "azurerm_public_ip"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/vpn-gateway.tf:12"
+      ],
+      "groupId": null,
+      "id": "node.77e61d431673c09c7655",
+      "label": "vpn gateway secondary",
+      "metadata": {
+        "address": "azurerm_public_ip.vpn_gateway_secondary",
+        "evidenceKind": "declared-source",
+        "role": "public",
+        "typeLabel": "Public IP"
+      },
+      "riskRefs": [],
+      "type": "azurerm_public_ip"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/networking.tf:201"
+      ],
+      "groupId": null,
+      "id": "node.b0d07042376e7073c84c",
+      "label": "dmz",
+      "metadata": {
+        "address": "azurerm_route_table.dmz",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "Route table"
+      },
+      "riskRefs": [],
+      "type": "azurerm_route_table"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/networking.tf:226"
+      ],
+      "groupId": null,
+      "id": "node.ca13da6e9599df538269",
+      "label": "internal",
+      "metadata": {
+        "address": "azurerm_route_table.internal",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "Route table"
+      },
+      "riskRefs": [],
+      "type": "azurerm_route_table"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/networking.tf:60"
+      ],
+      "groupId": "group.6e5fedddf640ed71a670",
+      "id": "node.680498b929680647133d",
+      "label": "bastion",
+      "metadata": {
+        "address": "azurerm_subnet.bastion",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/networking.tf:44"
+      ],
+      "groupId": "group.6e5fedddf640ed71a670",
+      "id": "node.7fd8ffa0945a9bd2d3ba",
+      "label": "dmz",
+      "metadata": {
+        "address": "azurerm_subnet.dmz",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/networking.tf:36"
+      ],
+      "groupId": "group.6e5fedddf640ed71a670",
+      "id": "node.b54aae9129928267b568",
+      "label": "firewall",
+      "metadata": {
+        "address": "azurerm_subnet.firewall",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/networking.tf:28"
+      ],
+      "groupId": "group.6e5fedddf640ed71a670",
+      "id": "node.35ea11b86c7efda1a233",
+      "label": "gateway",
+      "metadata": {
+        "address": "azurerm_subnet.gateway",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/networking.tf:52"
+      ],
+      "groupId": "group.6e5fedddf640ed71a670",
+      "id": "node.cc3e321e59df61d5b77e",
+      "label": "internal",
+      "metadata": {
+        "address": "azurerm_subnet.internal",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/secure-hybrid-network/networking.tf:2"
+      ],
+      "groupId": "group.6e5fedddf640ed71a670",
+      "id": "node.56af45cd73c6ea187d57",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_virtual_network.main",
+        "evidenceKind": "declared-source",
+        "role": "network",
+        "typeLabel": "Virtual network"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_network"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-24T12:00:00Z",
+    "generator": "architecture-views/2.3.0",
+    "inputRefs": [
+      "networking/secure-hybrid-network/bastion.tf:2",
+      "networking/secure-hybrid-network/bastion.tf:6",
+      "networking/secure-hybrid-network/firewall.tf:12",
+      "networking/secure-hybrid-network/firewall.tf:148",
+      "networking/secure-hybrid-network/firewall.tf:15",
+      "networking/secure-hybrid-network/firewall.tf:153",
+      "networking/secure-hybrid-network/firewall.tf:2",
+      "networking/secure-hybrid-network/firewall.tf:22",
+      "networking/secure-hybrid-network/firewall.tf:30",
+      "networking/secure-hybrid-network/firewall.tf:33",
+      "networking/secure-hybrid-network/firewall.tf:45",
+      "networking/secure-hybrid-network/firewall.tf:5",
+      "networking/secure-hybrid-network/networking.tf:129",
+      "networking/secure-hybrid-network/networking.tf:132",
+      "networking/secure-hybrid-network/networking.tf:189",
+      "networking/secure-hybrid-network/networking.tf:195",
+      "networking/secure-hybrid-network/networking.tf:2",
+      "networking/secure-hybrid-network/networking.tf:201",
+      "networking/secure-hybrid-network/networking.tf:204",
+      "networking/secure-hybrid-network/networking.tf:209",
+      "networking/secure-hybrid-network/networking.tf:217",
+      "networking/secure-hybrid-network/networking.tf:226",
+      "networking/secure-hybrid-network/networking.tf:229",
+      "networking/secure-hybrid-network/networking.tf:234",
+      "networking/secure-hybrid-network/networking.tf:250",
+      "networking/secure-hybrid-network/networking.tf:256",
+      "networking/secure-hybrid-network/networking.tf:28",
+      "networking/secure-hybrid-network/networking.tf:30",
+      "networking/secure-hybrid-network/networking.tf:36",
+      "networking/secure-hybrid-network/networking.tf:38",
+      "networking/secure-hybrid-network/networking.tf:44",
+      "networking/secure-hybrid-network/networking.tf:46",
+      "networking/secure-hybrid-network/networking.tf:5",
+      "networking/secure-hybrid-network/networking.tf:52",
+      "networking/secure-hybrid-network/networking.tf:54",
+      "networking/secure-hybrid-network/networking.tf:60",
+      "networking/secure-hybrid-network/networking.tf:63",
+      "networking/secure-hybrid-network/networking.tf:69",
+      "networking/secure-hybrid-network/networking.tf:72",
+      "networking/secure-hybrid-network/resource-group.tf:1",
+      "networking/secure-hybrid-network/vpn-gateway.tf:12",
+      "networking/secure-hybrid-network/vpn-gateway.tf:16",
+      "networking/secure-hybrid-network/vpn-gateway.tf:2",
+      "networking/secure-hybrid-network/vpn-gateway.tf:5"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "networking/secure-hybrid-network"
+  },
+  "title": "Secure hybrid network · Network & controls"
+}

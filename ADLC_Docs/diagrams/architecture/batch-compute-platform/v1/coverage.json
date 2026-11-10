@@ -1,0 +1,1807 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_application_insights.main",
+      "resourceType": "azurerm_application_insights",
+      "source": {
+        "endLine": 23,
+        "line": 14,
+        "path": "compute/batch-processing-azure-batch/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_batch_account.main",
+      "resourceType": "azurerm_batch_account",
+      "source": {
+        "endLine": 15,
+        "line": 2,
+        "path": "compute/batch-processing-azure-batch/batch-account.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_batch_pool.main",
+      "resourceType": "azurerm_batch_pool",
+      "source": {
+        "endLine": 99,
+        "line": 2,
+        "path": "compute/batch-processing-azure-batch/batch-pools.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_container_registry.main",
+      "resourceType": "azurerm_container_registry",
+      "source": {
+        "endLine": 35,
+        "line": 2,
+        "path": "compute/batch-processing-azure-batch/container-registry.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 19,
+        "line": 2,
+        "path": "compute/batch-processing-azure-batch/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_access_policy.batch",
+      "resourceType": "azurerm_key_vault_access_policy",
+      "source": {
+        "endLine": 31,
+        "line": 22,
+        "path": "compute/batch-processing-azure-batch/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_access_policy.batch_pool",
+      "resourceType": "azurerm_key_vault_access_policy",
+      "source": {
+        "endLine": 43,
+        "line": 34,
+        "path": "compute/batch-processing-azure-batch/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_access_policy.current",
+      "resourceType": "azurerm_key_vault_access_policy",
+      "source": {
+        "endLine": 68,
+        "line": 46,
+        "path": "compute/batch-processing-azure-batch/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.storage_connection_string",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 90,
+        "line": 82,
+        "path": "compute/batch-processing-azure-batch/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.storage_key",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 79,
+        "line": 71,
+        "path": "compute/batch-processing-azure-batch/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 11,
+        "line": 2,
+        "path": "compute/batch-processing-azure-batch/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_action_group.main",
+      "resourceType": "azurerm_monitor_action_group",
+      "source": {
+        "endLine": 38,
+        "line": 26,
+        "path": "compute/batch-processing-azure-batch/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.acr",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 65,
+        "line": 47,
+        "path": "compute/batch-processing-azure-batch/container-registry.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.batch",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 35,
+        "line": 18,
+        "path": "compute/batch-processing-azure-batch/batch-account.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.key_vault",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 107,
+        "line": 93,
+        "path": "compute/batch-processing-azure-batch/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.storage",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 72,
+        "line": 46,
+        "path": "compute/batch-processing-azure-batch/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.core_count",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 116,
+        "line": 93,
+        "path": "compute/batch-processing-azure-batch/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.pool_allocation_failures",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 90,
+        "line": 67,
+        "path": "compute/batch-processing-azure-batch/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.storage_availability",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 142,
+        "line": 119,
+        "path": "compute/batch-processing-azure-batch/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.task_failures",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 64,
+        "line": 41,
+        "path": "compute/batch-processing-azure-batch/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.batch",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 100,
+        "line": 40,
+        "path": "compute/batch-processing-azure-batch/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 6,
+        "line": 2,
+        "path": "compute/batch-processing-azure-batch/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.batch_pool_acr",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 44,
+        "line": 38,
+        "path": "compute/batch-processing-azure-batch/container-registry.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.batch_pool_storage",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 13,
+        "line": 9,
+        "path": "compute/batch-processing-azure-batch/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.batch_storage",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 6,
+        "line": 2,
+        "path": "compute/batch-processing-azure-batch/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_account.main",
+      "resourceType": "azurerm_storage_account",
+      "source": {
+        "endLine": 34,
+        "line": 2,
+        "path": "compute/batch-processing-azure-batch/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.containers",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 43,
+        "line": 37,
+        "path": "compute/batch-processing-azure-batch/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.batch",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 37,
+        "line": 14,
+        "path": "compute/batch-processing-azure-batch/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.batch",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 108,
+        "line": 103,
+        "path": "compute/batch-processing-azure-batch/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.batch_pool",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 107,
+        "line": 102,
+        "path": "compute/batch-processing-azure-batch/batch-pools.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network.main",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 11,
+        "line": 2,
+        "path": "compute/batch-processing-azure-batch/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.unique",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 65,
+        "line": 61,
+        "path": "compute/batch-processing-azure-batch/locals.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "fieldsUnprojected": [
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "compute/batch-processing-azure-batch/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_batch_account.main",
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "compute/batch-processing-azure-batch/batch-account.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/dynamic[start_task]/content[@L39]",
+      "field": "command_line",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_batch_pool.main",
+      "source": {
+        "endLine": 40,
+        "line": 40,
+        "path": "compute/batch-processing-azure-batch/batch-pools.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/dynamic[container_configuration]/content[@L76]/container_registries[@L79]",
+      "field": "password",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_batch_pool.main",
+      "source": {
+        "endLine": 82,
+        "line": 82,
+        "path": "compute/batch-processing-azure-batch/batch-pools.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/dynamic[container_configuration]/content[@L76]/container_registries[@L79]",
+      "field": "user_name",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_batch_pool.main",
+      "source": {
+        "endLine": 81,
+        "line": 81,
+        "path": "compute/batch-processing-azure-batch/batch-pools.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_container_registry.main",
+      "source": {
+        "endLine": 34,
+        "line": 34,
+        "path": "compute/batch-processing-azure-batch/container-registry.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "compute/batch-processing-azure-batch/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "compute/batch-processing-azure-batch/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "object_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_access_policy.batch",
+      "source": {
+        "endLine": 25,
+        "line": 25,
+        "path": "compute/batch-processing-azure-batch/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_access_policy.batch",
+      "source": {
+        "endLine": 24,
+        "line": 24,
+        "path": "compute/batch-processing-azure-batch/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "object_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_access_policy.batch_pool",
+      "source": {
+        "endLine": 37,
+        "line": 37,
+        "path": "compute/batch-processing-azure-batch/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_access_policy.batch_pool",
+      "source": {
+        "endLine": 36,
+        "line": 36,
+        "path": "compute/batch-processing-azure-batch/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "object_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_access_policy.current",
+      "source": {
+        "endLine": 49,
+        "line": 49,
+        "path": "compute/batch-processing-azure-batch/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_access_policy.current",
+      "source": {
+        "endLine": 48,
+        "line": 48,
+        "path": "compute/batch-processing-azure-batch/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "value",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_secret.storage_connection_string",
+      "source": {
+        "endLine": 84,
+        "line": 84,
+        "path": "compute/batch-processing-azure-batch/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "value",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_secret.storage_key",
+      "source": {
+        "endLine": 73,
+        "line": 73,
+        "path": "compute/batch-processing-azure-batch/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "compute/batch-processing-azure-batch/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_action_group.main",
+      "source": {
+        "endLine": 37,
+        "line": 37,
+        "path": "compute/batch-processing-azure-batch/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/email_receiver[sendtoadmin]",
+      "field": "email_address",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_action_group.main",
+      "source": {
+        "endLine": 34,
+        "line": 34,
+        "path": "compute/batch-processing-azure-batch/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "description",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.core_count",
+      "source": {
+        "endLine": 98,
+        "line": 98,
+        "path": "compute/batch-processing-azure-batch/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.core_count",
+      "source": {
+        "endLine": 115,
+        "line": 115,
+        "path": "compute/batch-processing-azure-batch/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "description",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.pool_allocation_failures",
+      "source": {
+        "endLine": 72,
+        "line": 72,
+        "path": "compute/batch-processing-azure-batch/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.pool_allocation_failures",
+      "source": {
+        "endLine": 89,
+        "line": 89,
+        "path": "compute/batch-processing-azure-batch/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "description",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.storage_availability",
+      "source": {
+        "endLine": 124,
+        "line": 124,
+        "path": "compute/batch-processing-azure-batch/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.storage_availability",
+      "source": {
+        "endLine": 141,
+        "line": 141,
+        "path": "compute/batch-processing-azure-batch/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "description",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.task_failures",
+      "source": {
+        "endLine": 46,
+        "line": 46,
+        "path": "compute/batch-processing-azure-batch/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_monitor_metric_alert.task_failures",
+      "source": {
+        "endLine": 63,
+        "line": 63,
+        "path": "compute/batch-processing-azure-batch/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_network_security_group.batch",
+      "source": {
+        "endLine": 99,
+        "line": 99,
+        "path": "compute/batch-processing-azure-batch/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "compute/batch-processing-azure-batch/resource-group.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "https_traffic_only_enabled",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "compute/batch-processing-azure-batch/storage.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 33,
+        "line": 33,
+        "path": "compute/batch-processing-azure-batch/storage.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_user_assigned_identity.batch_pool",
+      "source": {
+        "endLine": 106,
+        "line": 106,
+        "path": "compute/batch-processing-azure-batch/batch-pools.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "compute/batch-processing-azure-batch/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_string.unique",
+      "source": {
+        "endLine": 63,
+        "line": 63,
+        "path": "compute/batch-processing-azure-batch/locals.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.batch",
+        "azurerm_key_vault_access_policy.batch_pool",
+        "azurerm_key_vault_access_policy.current",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_key_vault_secret.storage_key",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.batch",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.core_count",
+        "azurerm_monitor_metric_alert.pool_allocation_failures",
+        "azurerm_monitor_metric_alert.storage_availability",
+        "azurerm_monitor_metric_alert.task_failures",
+        "azurerm_network_security_group.batch",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.batch_pool_acr",
+        "azurerm_role_assignment.batch_pool_storage",
+        "azurerm_role_assignment.batch_storage",
+        "azurerm_subnet_network_security_group_association.batch",
+        "azurerm_user_assigned_identity.batch_pool",
+        "random_string.unique"
+      ],
+      "page": "map-overview",
+      "resources": [
+        "azurerm_batch_account.main",
+        "azurerm_batch_pool.main",
+        "azurerm_container_registry.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.containers",
+        "azurerm_subnet.batch",
+        "azurerm_virtual_network.main"
+      ],
+      "settings": [
+        "azurerm_batch_account.main|resource|pool_allocation_mode|6",
+        "azurerm_batch_account.main|resource|storage_account_authentication_mode|8",
+        "azurerm_container_registry.main|resource|admin_enabled|9",
+        "azurerm_container_registry.main|resource|count|3",
+        "azurerm_container_registry.main|resource|sku|8",
+        "azurerm_storage_account.main|resource|account_kind|8",
+        "azurerm_storage_account.main|resource|account_replication_type|7",
+        "azurerm_storage_account.main|resource|account_tier|6",
+        "azurerm_subnet.batch|resource|address_prefixes|20",
+        "azurerm_virtual_network.main|resource|address_space|8"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_key_vault_access_policy.batch",
+        "azurerm_key_vault_access_policy.batch_pool",
+        "azurerm_key_vault_access_policy.current",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_key_vault_secret.storage_key",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.batch",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.core_count",
+        "azurerm_monitor_metric_alert.pool_allocation_failures",
+        "azurerm_monitor_metric_alert.storage_availability",
+        "azurerm_monitor_metric_alert.task_failures",
+        "azurerm_network_security_group.batch",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.batch_pool_acr",
+        "azurerm_role_assignment.batch_pool_storage",
+        "azurerm_role_assignment.batch_storage",
+        "azurerm_storage_container.containers",
+        "azurerm_subnet.batch",
+        "azurerm_subnet_network_security_group_association.batch",
+        "azurerm_virtual_network.main",
+        "random_string.unique"
+      ],
+      "page": "map-engineering",
+      "resources": [
+        "azurerm_batch_account.main",
+        "azurerm_batch_pool.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_storage_account.main",
+        "azurerm_user_assigned_identity.batch_pool"
+      ],
+      "settings": [
+        "azurerm_batch_account.main|resource|pool_allocation_mode|6",
+        "azurerm_batch_account.main|resource|storage_account_authentication_mode|8",
+        "azurerm_container_registry.main|resource|admin_enabled|9",
+        "azurerm_container_registry.main|resource|count|3",
+        "azurerm_container_registry.main|resource|sku|8",
+        "azurerm_key_vault.main|resource/network_acls[@L11]|bypass|13",
+        "azurerm_key_vault.main|resource/network_acls[@L11]|ip_rules|14",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|9",
+        "azurerm_key_vault.main|resource|sku_name|7",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|8",
+        "azurerm_storage_account.main|resource|account_kind|8",
+        "azurerm_storage_account.main|resource|account_replication_type|7",
+        "azurerm_storage_account.main|resource|account_tier|6",
+        "azurerm_storage_account.main|resource|allow_nested_items_to_be_public|12",
+        "azurerm_storage_account.main|resource|min_tls_version|10"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_batch_account.main",
+        "azurerm_batch_pool.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.batch",
+        "azurerm_key_vault_access_policy.batch_pool",
+        "azurerm_key_vault_access_policy.current",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_key_vault_secret.storage_key",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.batch",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.core_count",
+        "azurerm_monitor_metric_alert.pool_allocation_failures",
+        "azurerm_monitor_metric_alert.storage_availability",
+        "azurerm_monitor_metric_alert.task_failures",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.batch_pool_acr",
+        "azurerm_role_assignment.batch_pool_storage",
+        "azurerm_role_assignment.batch_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.containers",
+        "azurerm_subnet.batch",
+        "azurerm_subnet_network_security_group_association.batch",
+        "azurerm_user_assigned_identity.batch_pool",
+        "azurerm_virtual_network.main",
+        "random_string.unique"
+      ],
+      "page": "rules-01",
+      "resources": [
+        "azurerm_network_security_group.batch"
+      ],
+      "settings": [
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchInbound]|access|91",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchInbound]|destination_address_prefix|96",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchInbound]|destination_port_ranges|94",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchInbound]|direction|90",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchInbound]|name|88",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchInbound]|priority|89",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchInbound]|protocol|92",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchInbound]|source_address_prefix|95",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchInbound]|source_port_range|93",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchOutbound]|access|65",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchOutbound]|destination_address_prefix|70",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchOutbound]|destination_port_range|68",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchOutbound]|direction|64",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchOutbound]|name|62",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchOutbound]|priority|63",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchOutbound]|protocol|66",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchOutbound]|source_address_prefix|69",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchOutbound]|source_port_range|67",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowKeyVaultOutbound]|access|78",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowKeyVaultOutbound]|destination_address_prefix|83",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowKeyVaultOutbound]|destination_port_range|81",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowKeyVaultOutbound]|direction|77",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowKeyVaultOutbound]|name|75",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowKeyVaultOutbound]|priority|76",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowKeyVaultOutbound]|protocol|79",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowKeyVaultOutbound]|source_address_prefix|82",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowKeyVaultOutbound]|source_port_range|80",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowStorageOutbound]|access|52",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowStorageOutbound]|destination_address_prefix|57",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowStorageOutbound]|destination_port_range|55",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowStorageOutbound]|direction|51",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowStorageOutbound]|name|49",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowStorageOutbound]|priority|50",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowStorageOutbound]|protocol|53",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowStorageOutbound]|source_address_prefix|56",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowStorageOutbound]|source_port_range|54"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_batch_account.main",
+        "azurerm_batch_pool.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.batch",
+        "azurerm_key_vault_access_policy.batch_pool",
+        "azurerm_key_vault_access_policy.current",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_key_vault_secret.storage_key",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.batch",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.core_count",
+        "azurerm_monitor_metric_alert.pool_allocation_failures",
+        "azurerm_monitor_metric_alert.storage_availability",
+        "azurerm_monitor_metric_alert.task_failures",
+        "azurerm_network_security_group.batch",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.batch_pool_acr",
+        "azurerm_role_assignment.batch_pool_storage",
+        "azurerm_role_assignment.batch_storage",
+        "azurerm_storage_account.main",
+        "azurerm_subnet.batch",
+        "azurerm_subnet_network_security_group_association.batch",
+        "azurerm_user_assigned_identity.batch_pool",
+        "azurerm_virtual_network.main",
+        "random_string.unique"
+      ],
+      "page": "data-entities-01",
+      "resources": [
+        "azurerm_storage_container.containers"
+      ],
+      "settings": [
+        "azurerm_storage_container.containers|resource|container_access_type|42",
+        "azurerm_storage_container.containers|resource|name|40"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_batch_account.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.batch",
+        "azurerm_key_vault_access_policy.batch_pool",
+        "azurerm_key_vault_access_policy.current",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_key_vault_secret.storage_key",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.batch",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.core_count",
+        "azurerm_monitor_metric_alert.pool_allocation_failures",
+        "azurerm_monitor_metric_alert.storage_availability",
+        "azurerm_monitor_metric_alert.task_failures",
+        "azurerm_network_security_group.batch",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.batch_pool_acr",
+        "azurerm_role_assignment.batch_pool_storage",
+        "azurerm_role_assignment.batch_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.containers",
+        "azurerm_subnet.batch",
+        "azurerm_subnet_network_security_group_association.batch",
+        "azurerm_user_assigned_identity.batch_pool",
+        "azurerm_virtual_network.main",
+        "random_string.unique"
+      ],
+      "page": "batch-pools-01",
+      "resources": [
+        "azurerm_batch_pool.main"
+      ],
+      "settings": [
+        "azurerm_batch_pool.main|resource/dynamic[auto_scale]/content[@L21]|evaluation_interval|22",
+        "azurerm_batch_pool.main|resource/dynamic[fixed_scale]/content[@L29]|resize_timeout|32",
+        "azurerm_batch_pool.main|resource/dynamic[fixed_scale]/content[@L29]|target_dedicated_nodes|30",
+        "azurerm_batch_pool.main|resource/dynamic[fixed_scale]/content[@L29]|target_low_priority_nodes|31",
+        "azurerm_batch_pool.main|resource/dynamic[network_configuration]/content[@L55]|subnet_id|56",
+        "azurerm_batch_pool.main|resource|node_agent_sku_id|8",
+        "azurerm_batch_pool.main|resource|vm_size|7"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_batch_account.main",
+        "azurerm_batch_pool.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.batch",
+        "azurerm_key_vault_access_policy.batch_pool",
+        "azurerm_key_vault_access_policy.current",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_key_vault_secret.storage_key",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.batch",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.core_count",
+        "azurerm_monitor_metric_alert.pool_allocation_failures",
+        "azurerm_monitor_metric_alert.storage_availability",
+        "azurerm_monitor_metric_alert.task_failures",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.batch_pool_acr",
+        "azurerm_role_assignment.batch_pool_storage",
+        "azurerm_role_assignment.batch_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.containers",
+        "azurerm_subnet.batch",
+        "azurerm_subnet_network_security_group_association.batch",
+        "azurerm_user_assigned_identity.batch_pool",
+        "azurerm_virtual_network.main",
+        "random_string.unique"
+      ],
+      "page": "network-01",
+      "resources": [
+        "azurerm_network_security_group.batch"
+      ],
+      "settings": [
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchInbound]|access|91",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchInbound]|destination_address_prefix|96",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchInbound]|destination_port_ranges|94",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchInbound]|direction|90",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchInbound]|name|88",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchInbound]|priority|89",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchInbound]|protocol|92",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchOutbound]|access|65",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchOutbound]|destination_address_prefix|70",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchOutbound]|destination_port_range|68",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchOutbound]|direction|64",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchOutbound]|name|62",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchOutbound]|priority|63",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchOutbound]|protocol|66",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchOutbound]|source_address_prefix|69",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchOutbound]|source_port_range|67",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowKeyVaultOutbound]|access|78",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowKeyVaultOutbound]|destination_address_prefix|83",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowKeyVaultOutbound]|destination_port_range|81",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowKeyVaultOutbound]|direction|77",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowKeyVaultOutbound]|name|75",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowKeyVaultOutbound]|priority|76",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowKeyVaultOutbound]|protocol|79",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowKeyVaultOutbound]|source_address_prefix|82",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowKeyVaultOutbound]|source_port_range|80",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowStorageOutbound]|access|52",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowStorageOutbound]|destination_address_prefix|57",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowStorageOutbound]|destination_port_range|55",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowStorageOutbound]|direction|51",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowStorageOutbound]|name|49",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowStorageOutbound]|priority|50",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowStorageOutbound]|protocol|53",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowStorageOutbound]|source_address_prefix|56",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowStorageOutbound]|source_port_range|54",
+        "azurerm_network_security_group.batch|resource|count|41",
+        "azurerm_network_security_group.batch|resource|location|45",
+        "azurerm_network_security_group.batch|resource|name|43",
+        "azurerm_network_security_group.batch|resource|resource_group_name|44"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_batch_account.main",
+        "azurerm_batch_pool.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.batch",
+        "azurerm_key_vault_access_policy.batch_pool",
+        "azurerm_key_vault_access_policy.current",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_key_vault_secret.storage_key",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.batch",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.core_count",
+        "azurerm_monitor_metric_alert.pool_allocation_failures",
+        "azurerm_monitor_metric_alert.storage_availability",
+        "azurerm_monitor_metric_alert.task_failures",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.batch_pool_acr",
+        "azurerm_role_assignment.batch_pool_storage",
+        "azurerm_role_assignment.batch_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.containers",
+        "azurerm_user_assigned_identity.batch_pool",
+        "random_string.unique"
+      ],
+      "page": "network-02",
+      "resources": [
+        "azurerm_network_security_group.batch",
+        "azurerm_subnet.batch",
+        "azurerm_subnet_network_security_group_association.batch",
+        "azurerm_virtual_network.main"
+      ],
+      "settings": [
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchInbound]|source_address_prefix|95",
+        "azurerm_network_security_group.batch|resource/security_rule[AllowBatchInbound]|source_port_range|93",
+        "azurerm_subnet.batch|resource/delegation[batch-delegation]/service_delegation[Microsoft.Batch/batchAccounts]|actions|32",
+        "azurerm_subnet.batch|resource/delegation[batch-delegation]/service_delegation[Microsoft.Batch/batchAccounts]|name|31",
+        "azurerm_subnet.batch|resource/delegation[batch-delegation]|name|28",
+        "azurerm_subnet.batch|resource|address_prefixes|20",
+        "azurerm_subnet.batch|resource|count|15",
+        "azurerm_subnet.batch|resource|name|17",
+        "azurerm_subnet.batch|resource|resource_group_name|18",
+        "azurerm_subnet.batch|resource|service_endpoints|22",
+        "azurerm_subnet.batch|resource|virtual_network_name|19",
+        "azurerm_subnet_network_security_group_association.batch|resource|count|104",
+        "azurerm_subnet_network_security_group_association.batch|resource|network_security_group_id|107",
+        "azurerm_subnet_network_security_group_association.batch|resource|subnet_id|106",
+        "azurerm_virtual_network.main|resource|address_space|8",
+        "azurerm_virtual_network.main|resource|count|3",
+        "azurerm_virtual_network.main|resource|location|7",
+        "azurerm_virtual_network.main|resource|name|5",
+        "azurerm_virtual_network.main|resource|resource_group_name|6"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.batch",
+        "azurerm_key_vault_access_policy.batch_pool",
+        "azurerm_key_vault_access_policy.current",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_key_vault_secret.storage_key",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.batch",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.core_count",
+        "azurerm_monitor_metric_alert.pool_allocation_failures",
+        "azurerm_monitor_metric_alert.storage_availability",
+        "azurerm_monitor_metric_alert.task_failures",
+        "azurerm_network_security_group.batch",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.batch_pool_acr",
+        "azurerm_role_assignment.batch_pool_storage",
+        "azurerm_role_assignment.batch_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.containers",
+        "azurerm_subnet.batch",
+        "azurerm_subnet_network_security_group_association.batch",
+        "azurerm_user_assigned_identity.batch_pool",
+        "azurerm_virtual_network.main",
+        "random_string.unique"
+      ],
+      "page": "compute-01",
+      "resources": [
+        "azurerm_batch_account.main",
+        "azurerm_batch_pool.main"
+      ],
+      "settings": [
+        "azurerm_batch_account.main|resource/identity[@L10]|type|11",
+        "azurerm_batch_account.main|resource|location|5",
+        "azurerm_batch_account.main|resource|name|3",
+        "azurerm_batch_account.main|resource|pool_allocation_mode|6",
+        "azurerm_batch_account.main|resource|resource_group_name|4",
+        "azurerm_batch_account.main|resource|storage_account_authentication_mode|8",
+        "azurerm_batch_account.main|resource|storage_account_id|7",
+        "azurerm_batch_pool.main|resource/dynamic[auto_scale]/content[@L21]|evaluation_interval|22",
+        "azurerm_batch_pool.main|resource/dynamic[auto_scale]/content[@L21]|formula|23",
+        "azurerm_batch_pool.main|resource/dynamic[auto_scale]|for_each|20",
+        "azurerm_batch_pool.main|resource/dynamic[fixed_scale]/content[@L29]|resize_timeout|32",
+        "azurerm_batch_pool.main|resource/dynamic[fixed_scale]/content[@L29]|target_dedicated_nodes|30",
+        "azurerm_batch_pool.main|resource/dynamic[fixed_scale]/content[@L29]|target_low_priority_nodes|31",
+        "azurerm_batch_pool.main|resource/dynamic[fixed_scale]|for_each|28",
+        "azurerm_batch_pool.main|resource/dynamic[network_configuration]/content[@L55]|subnet_id|56",
+        "azurerm_batch_pool.main|resource/dynamic[network_configuration]|for_each|54",
+        "azurerm_batch_pool.main|resource/dynamic[start_task]/content[@L39]/user_identity[@L43]/auto_user[@L44]|elevation_level|45",
+        "azurerm_batch_pool.main|resource/dynamic[start_task]/content[@L39]/user_identity[@L43]/auto_user[@L44]|scope|46",
+        "azurerm_batch_pool.main|resource/dynamic[start_task]/content[@L39]|wait_for_success|41",
+        "azurerm_batch_pool.main|resource/dynamic[start_task]|for_each|38",
+        "azurerm_batch_pool.main|resource/storage_image_reference[@L11]|offer|13",
+        "azurerm_batch_pool.main|resource/storage_image_reference[@L11]|publisher|12",
+        "azurerm_batch_pool.main|resource/storage_image_reference[@L11]|sku|14",
+        "azurerm_batch_pool.main|resource/storage_image_reference[@L11]|version|15",
+        "azurerm_batch_pool.main|resource|account_name|5",
+        "azurerm_batch_pool.main|resource|depends_on|95",
+        "azurerm_batch_pool.main|resource|display_name|6",
+        "azurerm_batch_pool.main|resource|name|3",
+        "azurerm_batch_pool.main|resource|node_agent_sku_id|8",
+        "azurerm_batch_pool.main|resource|resource_group_name|4",
+        "azurerm_batch_pool.main|resource|vm_size|7"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_batch_account.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.batch",
+        "azurerm_key_vault_access_policy.batch_pool",
+        "azurerm_key_vault_access_policy.current",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_key_vault_secret.storage_key",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.core_count",
+        "azurerm_monitor_metric_alert.pool_allocation_failures",
+        "azurerm_monitor_metric_alert.storage_availability",
+        "azurerm_monitor_metric_alert.task_failures",
+        "azurerm_network_security_group.batch",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.batch_pool_acr",
+        "azurerm_role_assignment.batch_pool_storage",
+        "azurerm_role_assignment.batch_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.containers",
+        "azurerm_subnet.batch",
+        "azurerm_subnet_network_security_group_association.batch",
+        "azurerm_user_assigned_identity.batch_pool",
+        "azurerm_virtual_network.main",
+        "random_string.unique"
+      ],
+      "page": "compute-02",
+      "resources": [
+        "azurerm_batch_pool.main",
+        "azurerm_monitor_diagnostic_setting.batch"
+      ],
+      "settings": [
+        "azurerm_batch_pool.main|resource/dynamic[container_configuration]/content[@L76]/container_registries[@L79]|registry_server|80",
+        "azurerm_batch_pool.main|resource/dynamic[container_configuration]/content[@L76]|type|77",
+        "azurerm_batch_pool.main|resource/dynamic[container_configuration]|for_each|75",
+        "azurerm_batch_pool.main|resource/dynamic[network_configuration]/content[@L55]/endpoint_configuration[batch-endpoint]/network_security_group_rules[@L64]|access|66",
+        "azurerm_batch_pool.main|resource/dynamic[network_configuration]/content[@L55]/endpoint_configuration[batch-endpoint]/network_security_group_rules[@L64]|priority|65",
+        "azurerm_batch_pool.main|resource/dynamic[network_configuration]/content[@L55]/endpoint_configuration[batch-endpoint]/network_security_group_rules[@L64]|source_address_prefix|67",
+        "azurerm_batch_pool.main|resource/dynamic[network_configuration]/content[@L55]/endpoint_configuration[batch-endpoint]|backend_port|61",
+        "azurerm_batch_pool.main|resource/dynamic[network_configuration]/content[@L55]/endpoint_configuration[batch-endpoint]|frontend_port_range|62",
+        "azurerm_batch_pool.main|resource/dynamic[network_configuration]/content[@L55]/endpoint_configuration[batch-endpoint]|name|59",
+        "azurerm_batch_pool.main|resource/dynamic[network_configuration]/content[@L55]/endpoint_configuration[batch-endpoint]|protocol|60",
+        "azurerm_batch_pool.main|resource/identity[@L88]|identity_ids|90",
+        "azurerm_batch_pool.main|resource/identity[@L88]|type|89",
+        "azurerm_monitor_diagnostic_setting.batch|resource/dynamic[enabled_log]/content[@L27]|category|28",
+        "azurerm_monitor_diagnostic_setting.batch|resource/dynamic[enabled_log]|for_each|26",
+        "azurerm_monitor_diagnostic_setting.batch|resource/metric[@L32]|category|33",
+        "azurerm_monitor_diagnostic_setting.batch|resource|count|19",
+        "azurerm_monitor_diagnostic_setting.batch|resource|log_analytics_workspace_id|23",
+        "azurerm_monitor_diagnostic_setting.batch|resource|name|21",
+        "azurerm_monitor_diagnostic_setting.batch|resource|target_resource_id|22"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_batch_account.main",
+        "azurerm_batch_pool.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.batch",
+        "azurerm_key_vault_access_policy.batch_pool",
+        "azurerm_key_vault_access_policy.current",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_key_vault_secret.storage_key",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.batch",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.core_count",
+        "azurerm_monitor_metric_alert.pool_allocation_failures",
+        "azurerm_monitor_metric_alert.storage_availability",
+        "azurerm_monitor_metric_alert.task_failures",
+        "azurerm_network_security_group.batch",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.batch_pool_storage",
+        "azurerm_role_assignment.batch_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.containers",
+        "azurerm_subnet.batch",
+        "azurerm_subnet_network_security_group_association.batch",
+        "azurerm_user_assigned_identity.batch_pool",
+        "azurerm_virtual_network.main",
+        "random_string.unique"
+      ],
+      "page": "application-01",
+      "resources": [
+        "azurerm_container_registry.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_role_assignment.batch_pool_acr"
+      ],
+      "settings": [
+        "azurerm_container_registry.main|resource/dynamic[network_rule_set]/content[@L13]/dynamic[ip_rule]/content[@L26]|action|27",
+        "azurerm_container_registry.main|resource/dynamic[network_rule_set]/content[@L13]/dynamic[ip_rule]/content[@L26]|ip_range|28",
+        "azurerm_container_registry.main|resource/dynamic[network_rule_set]/content[@L13]/dynamic[ip_rule]|for_each|25",
+        "azurerm_container_registry.main|resource/dynamic[network_rule_set]/content[@L13]/dynamic[virtual_network]/content[@L18]|action|19",
+        "azurerm_container_registry.main|resource/dynamic[network_rule_set]/content[@L13]/dynamic[virtual_network]/content[@L18]|subnet_id|20",
+        "azurerm_container_registry.main|resource/dynamic[network_rule_set]/content[@L13]/dynamic[virtual_network]|for_each|17",
+        "azurerm_container_registry.main|resource/dynamic[network_rule_set]/content[@L13]|default_action|14",
+        "azurerm_container_registry.main|resource/dynamic[network_rule_set]|for_each|12",
+        "azurerm_container_registry.main|resource|admin_enabled|9",
+        "azurerm_container_registry.main|resource|count|3",
+        "azurerm_container_registry.main|resource|location|7",
+        "azurerm_container_registry.main|resource|name|5",
+        "azurerm_container_registry.main|resource|resource_group_name|6",
+        "azurerm_container_registry.main|resource|sku|8",
+        "azurerm_monitor_diagnostic_setting.acr|resource/enabled_log[@L54]|category|55",
+        "azurerm_monitor_diagnostic_setting.acr|resource/enabled_log[@L58]|category|59",
+        "azurerm_monitor_diagnostic_setting.acr|resource/metric[@L62]|category|63",
+        "azurerm_monitor_diagnostic_setting.acr|resource|count|48",
+        "azurerm_monitor_diagnostic_setting.acr|resource|log_analytics_workspace_id|52",
+        "azurerm_monitor_diagnostic_setting.acr|resource|name|50",
+        "azurerm_monitor_diagnostic_setting.acr|resource|target_resource_id|51",
+        "azurerm_role_assignment.batch_pool_acr|resource|count|39",
+        "azurerm_role_assignment.batch_pool_acr|resource|principal_id|43",
+        "azurerm_role_assignment.batch_pool_acr|resource|role_definition_name|42",
+        "azurerm_role_assignment.batch_pool_acr|resource|scope|41"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_batch_account.main",
+        "azurerm_batch_pool.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.batch",
+        "azurerm_key_vault_access_policy.batch_pool",
+        "azurerm_key_vault_access_policy.current",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_key_vault_secret.storage_key",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.batch",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_metric_alert.core_count",
+        "azurerm_monitor_metric_alert.pool_allocation_failures",
+        "azurerm_monitor_metric_alert.storage_availability",
+        "azurerm_monitor_metric_alert.task_failures",
+        "azurerm_network_security_group.batch",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.batch_pool_acr",
+        "azurerm_storage_container.containers",
+        "azurerm_subnet.batch",
+        "azurerm_subnet_network_security_group_association.batch",
+        "azurerm_user_assigned_identity.batch_pool",
+        "azurerm_virtual_network.main",
+        "random_string.unique"
+      ],
+      "page": "data-01",
+      "resources": [
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_role_assignment.batch_pool_storage",
+        "azurerm_role_assignment.batch_storage",
+        "azurerm_storage_account.main"
+      ],
+      "settings": [
+        "azurerm_monitor_diagnostic_setting.storage|resource/enabled_log[@L53]|category|54",
+        "azurerm_monitor_diagnostic_setting.storage|resource/enabled_log[@L57]|category|58",
+        "azurerm_monitor_diagnostic_setting.storage|resource/enabled_log[@L61]|category|62",
+        "azurerm_monitor_diagnostic_setting.storage|resource/metric[@L65]|category|66",
+        "azurerm_monitor_diagnostic_setting.storage|resource/metric[@L69]|category|70",
+        "azurerm_monitor_diagnostic_setting.storage|resource|count|47",
+        "azurerm_monitor_diagnostic_setting.storage|resource|log_analytics_workspace_id|51",
+        "azurerm_monitor_diagnostic_setting.storage|resource|name|49",
+        "azurerm_monitor_diagnostic_setting.storage|resource|target_resource_id|50",
+        "azurerm_role_assignment.batch_pool_storage|resource|principal_id|12",
+        "azurerm_role_assignment.batch_pool_storage|resource|role_definition_name|11",
+        "azurerm_role_assignment.batch_pool_storage|resource|scope|10",
+        "azurerm_role_assignment.batch_storage|resource|principal_id|5",
+        "azurerm_storage_account.main|resource/blob_properties[@L14]/container_delete_retention_policy[@L21]|days|22",
+        "azurerm_storage_account.main|resource/blob_properties[@L14]/delete_retention_policy[@L17]|days|18",
+        "azurerm_storage_account.main|resource/blob_properties[@L14]|versioning_enabled|15",
+        "azurerm_storage_account.main|resource/network_rules[@L26]|bypass|28",
+        "azurerm_storage_account.main|resource/network_rules[@L26]|default_action|27",
+        "azurerm_storage_account.main|resource/network_rules[@L26]|ip_rules|29",
+        "azurerm_storage_account.main|resource/network_rules[@L26]|virtual_network_subnet_ids|30",
+        "azurerm_storage_account.main|resource|account_kind|8",
+        "azurerm_storage_account.main|resource|account_replication_type|7",
+        "azurerm_storage_account.main|resource|account_tier|6",
+        "azurerm_storage_account.main|resource|allow_nested_items_to_be_public|12",
+        "azurerm_storage_account.main|resource|location|5",
+        "azurerm_storage_account.main|resource|min_tls_version|10",
+        "azurerm_storage_account.main|resource|name|3",
+        "azurerm_storage_account.main|resource|resource_group_name|4"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_batch_account.main",
+        "azurerm_batch_pool.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.batch",
+        "azurerm_key_vault_access_policy.batch_pool",
+        "azurerm_key_vault_access_policy.current",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_key_vault_secret.storage_key",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.batch",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.core_count",
+        "azurerm_monitor_metric_alert.pool_allocation_failures",
+        "azurerm_monitor_metric_alert.storage_availability",
+        "azurerm_monitor_metric_alert.task_failures",
+        "azurerm_network_security_group.batch",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.batch_pool_acr",
+        "azurerm_role_assignment.batch_pool_storage",
+        "azurerm_storage_account.main",
+        "azurerm_subnet.batch",
+        "azurerm_subnet_network_security_group_association.batch",
+        "azurerm_user_assigned_identity.batch_pool",
+        "azurerm_virtual_network.main",
+        "random_string.unique"
+      ],
+      "page": "data-02",
+      "resources": [
+        "azurerm_role_assignment.batch_storage",
+        "azurerm_storage_container.containers"
+      ],
+      "settings": [
+        "azurerm_role_assignment.batch_storage|resource|role_definition_name|4",
+        "azurerm_role_assignment.batch_storage|resource|scope|3",
+        "azurerm_storage_container.containers|resource|container_access_type|42",
+        "azurerm_storage_container.containers|resource|for_each|38",
+        "azurerm_storage_container.containers|resource|name|40",
+        "azurerm_storage_container.containers|resource|storage_account_name|41"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_batch_account.main",
+        "azurerm_batch_pool.main",
+        "azurerm_container_registry.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.batch",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.core_count",
+        "azurerm_monitor_metric_alert.pool_allocation_failures",
+        "azurerm_monitor_metric_alert.storage_availability",
+        "azurerm_monitor_metric_alert.task_failures",
+        "azurerm_network_security_group.batch",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.batch_pool_acr",
+        "azurerm_role_assignment.batch_pool_storage",
+        "azurerm_role_assignment.batch_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.containers",
+        "azurerm_subnet.batch",
+        "azurerm_subnet_network_security_group_association.batch",
+        "azurerm_user_assigned_identity.batch_pool",
+        "azurerm_virtual_network.main",
+        "random_string.unique"
+      ],
+      "page": "identity-01",
+      "resources": [
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.batch",
+        "azurerm_key_vault_access_policy.batch_pool",
+        "azurerm_key_vault_access_policy.current",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_key_vault_secret.storage_key",
+        "azurerm_monitor_diagnostic_setting.key_vault"
+      ],
+      "settings": [
+        "azurerm_key_vault.main|resource/network_acls[@L11]|bypass|13",
+        "azurerm_key_vault.main|resource/network_acls[@L11]|default_action|12",
+        "azurerm_key_vault.main|resource/network_acls[@L11]|ip_rules|14",
+        "azurerm_key_vault.main|resource/network_acls[@L11]|virtual_network_subnet_ids|15",
+        "azurerm_key_vault.main|resource|location|5",
+        "azurerm_key_vault.main|resource|name|3",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|9",
+        "azurerm_key_vault.main|resource|resource_group_name|4",
+        "azurerm_key_vault.main|resource|sku_name|7",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|8",
+        "azurerm_key_vault_access_policy.batch_pool|resource|key_vault_id|35",
+        "azurerm_key_vault_access_policy.batch_pool|resource|secret_permissions|39",
+        "azurerm_key_vault_access_policy.batch|resource|key_vault_id|23",
+        "azurerm_key_vault_access_policy.batch|resource|secret_permissions|27",
+        "azurerm_key_vault_access_policy.current|resource|key_permissions|60",
+        "azurerm_key_vault_access_policy.current|resource|key_vault_id|47",
+        "azurerm_key_vault_access_policy.current|resource|secret_permissions|51",
+        "azurerm_key_vault_secret.storage_connection_string|resource|depends_on|87",
+        "azurerm_key_vault_secret.storage_connection_string|resource|key_vault_id|85",
+        "azurerm_key_vault_secret.storage_connection_string|resource|name|83",
+        "azurerm_key_vault_secret.storage_key|resource|depends_on|76",
+        "azurerm_key_vault_secret.storage_key|resource|key_vault_id|74",
+        "azurerm_key_vault_secret.storage_key|resource|name|72"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_batch_account.main",
+        "azurerm_batch_pool.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.batch",
+        "azurerm_key_vault_access_policy.batch_pool",
+        "azurerm_key_vault_access_policy.current",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_key_vault_secret.storage_key",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.batch",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.core_count",
+        "azurerm_monitor_metric_alert.pool_allocation_failures",
+        "azurerm_monitor_metric_alert.storage_availability",
+        "azurerm_monitor_metric_alert.task_failures",
+        "azurerm_network_security_group.batch",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.batch_pool_acr",
+        "azurerm_role_assignment.batch_pool_storage",
+        "azurerm_role_assignment.batch_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.containers",
+        "azurerm_subnet.batch",
+        "azurerm_subnet_network_security_group_association.batch",
+        "azurerm_virtual_network.main",
+        "random_string.unique"
+      ],
+      "page": "identity-02",
+      "resources": [
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_user_assigned_identity.batch_pool"
+      ],
+      "settings": [
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/enabled_log[@L100]|category|101",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/metric[@L104]|category|105",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|count|94",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|log_analytics_workspace_id|98",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|name|96",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|target_resource_id|97",
+        "azurerm_user_assigned_identity.batch_pool|resource|location|105",
+        "azurerm_user_assigned_identity.batch_pool|resource|name|103",
+        "azurerm_user_assigned_identity.batch_pool|resource|resource_group_name|104"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_batch_account.main",
+        "azurerm_batch_pool.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.batch",
+        "azurerm_key_vault_access_policy.batch_pool",
+        "azurerm_key_vault_access_policy.current",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_key_vault_secret.storage_key",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.batch",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.core_count",
+        "azurerm_monitor_metric_alert.pool_allocation_failures",
+        "azurerm_monitor_metric_alert.storage_availability",
+        "azurerm_monitor_metric_alert.task_failures",
+        "azurerm_network_security_group.batch",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.batch_pool_acr",
+        "azurerm_role_assignment.batch_pool_storage",
+        "azurerm_role_assignment.batch_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.containers",
+        "azurerm_subnet.batch",
+        "azurerm_subnet_network_security_group_association.batch",
+        "azurerm_user_assigned_identity.batch_pool",
+        "azurerm_virtual_network.main",
+        "random_string.unique"
+      ],
+      "page": "operations-01",
+      "resources": [
+        "azurerm_application_insights.main",
+        "azurerm_log_analytics_workspace.main"
+      ],
+      "settings": [
+        "azurerm_application_insights.main|resource|application_type|19",
+        "azurerm_application_insights.main|resource|count|15",
+        "azurerm_application_insights.main|resource|location|18",
+        "azurerm_application_insights.main|resource|name|16",
+        "azurerm_application_insights.main|resource|resource_group_name|17",
+        "azurerm_application_insights.main|resource|workspace_id|20",
+        "azurerm_log_analytics_workspace.main|resource|count|3",
+        "azurerm_log_analytics_workspace.main|resource|location|6",
+        "azurerm_log_analytics_workspace.main|resource|name|4",
+        "azurerm_log_analytics_workspace.main|resource|resource_group_name|5",
+        "azurerm_log_analytics_workspace.main|resource|retention_in_days|8",
+        "azurerm_log_analytics_workspace.main|resource|sku|7"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_batch_account.main",
+        "azurerm_batch_pool.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.batch",
+        "azurerm_key_vault_access_policy.batch_pool",
+        "azurerm_key_vault_access_policy.current",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_key_vault_secret.storage_key",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.batch",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.task_failures",
+        "azurerm_network_security_group.batch",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.batch_pool_acr",
+        "azurerm_role_assignment.batch_pool_storage",
+        "azurerm_role_assignment.batch_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.containers",
+        "azurerm_subnet.batch",
+        "azurerm_subnet_network_security_group_association.batch",
+        "azurerm_user_assigned_identity.batch_pool",
+        "azurerm_virtual_network.main",
+        "random_string.unique"
+      ],
+      "page": "supporting-01",
+      "resources": [
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_metric_alert.core_count",
+        "azurerm_monitor_metric_alert.pool_allocation_failures",
+        "azurerm_monitor_metric_alert.storage_availability"
+      ],
+      "settings": [
+        "azurerm_monitor_action_group.main|resource/email_receiver[sendtoadmin]|name|33",
+        "azurerm_monitor_action_group.main|resource|count|27",
+        "azurerm_monitor_action_group.main|resource|name|28",
+        "azurerm_monitor_action_group.main|resource|resource_group_name|29",
+        "azurerm_monitor_action_group.main|resource|short_name|30",
+        "azurerm_monitor_metric_alert.core_count|resource/action[@L111]|action_group_id|112",
+        "azurerm_monitor_metric_alert.core_count|resource/criteria[@L103]|aggregation|106",
+        "azurerm_monitor_metric_alert.core_count|resource/criteria[@L103]|metric_namespace|104",
+        "azurerm_monitor_metric_alert.core_count|resource/criteria[@L103]|metric_name|105",
+        "azurerm_monitor_metric_alert.core_count|resource/criteria[@L103]|operator|107",
+        "azurerm_monitor_metric_alert.core_count|resource/criteria[@L103]|threshold|108",
+        "azurerm_monitor_metric_alert.core_count|resource|count|94",
+        "azurerm_monitor_metric_alert.core_count|resource|frequency|100",
+        "azurerm_monitor_metric_alert.core_count|resource|name|95",
+        "azurerm_monitor_metric_alert.core_count|resource|resource_group_name|96",
+        "azurerm_monitor_metric_alert.core_count|resource|scopes|97",
+        "azurerm_monitor_metric_alert.core_count|resource|severity|99",
+        "azurerm_monitor_metric_alert.core_count|resource|window_size|101",
+        "azurerm_monitor_metric_alert.pool_allocation_failures|resource/action[@L85]|action_group_id|86",
+        "azurerm_monitor_metric_alert.pool_allocation_failures|resource/criteria[@L77]|aggregation|80",
+        "azurerm_monitor_metric_alert.pool_allocation_failures|resource/criteria[@L77]|metric_namespace|78",
+        "azurerm_monitor_metric_alert.pool_allocation_failures|resource/criteria[@L77]|metric_name|79",
+        "azurerm_monitor_metric_alert.pool_allocation_failures|resource/criteria[@L77]|operator|81",
+        "azurerm_monitor_metric_alert.pool_allocation_failures|resource/criteria[@L77]|threshold|82",
+        "azurerm_monitor_metric_alert.pool_allocation_failures|resource|count|68",
+        "azurerm_monitor_metric_alert.pool_allocation_failures|resource|frequency|74",
+        "azurerm_monitor_metric_alert.pool_allocation_failures|resource|name|69",
+        "azurerm_monitor_metric_alert.pool_allocation_failures|resource|resource_group_name|70",
+        "azurerm_monitor_metric_alert.pool_allocation_failures|resource|scopes|71",
+        "azurerm_monitor_metric_alert.pool_allocation_failures|resource|severity|73",
+        "azurerm_monitor_metric_alert.pool_allocation_failures|resource|window_size|75"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_batch_account.main",
+        "azurerm_batch_pool.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.batch",
+        "azurerm_key_vault_access_policy.batch_pool",
+        "azurerm_key_vault_access_policy.current",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_key_vault_secret.storage_key",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_action_group.main",
+        "azurerm_monitor_diagnostic_setting.acr",
+        "azurerm_monitor_diagnostic_setting.batch",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.core_count",
+        "azurerm_monitor_metric_alert.pool_allocation_failures",
+        "azurerm_network_security_group.batch",
+        "azurerm_role_assignment.batch_pool_acr",
+        "azurerm_role_assignment.batch_pool_storage",
+        "azurerm_role_assignment.batch_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.containers",
+        "azurerm_subnet.batch",
+        "azurerm_subnet_network_security_group_association.batch",
+        "azurerm_user_assigned_identity.batch_pool",
+        "azurerm_virtual_network.main"
+      ],
+      "page": "supporting-02",
+      "resources": [
+        "azurerm_monitor_metric_alert.storage_availability",
+        "azurerm_monitor_metric_alert.task_failures",
+        "azurerm_resource_group.main",
+        "random_string.unique"
+      ],
+      "settings": [
+        "azurerm_monitor_metric_alert.storage_availability|resource/action[@L137]|action_group_id|138",
+        "azurerm_monitor_metric_alert.storage_availability|resource/criteria[@L129]|aggregation|132",
+        "azurerm_monitor_metric_alert.storage_availability|resource/criteria[@L129]|metric_namespace|130",
+        "azurerm_monitor_metric_alert.storage_availability|resource/criteria[@L129]|metric_name|131",
+        "azurerm_monitor_metric_alert.storage_availability|resource/criteria[@L129]|operator|133",
+        "azurerm_monitor_metric_alert.storage_availability|resource/criteria[@L129]|threshold|134",
+        "azurerm_monitor_metric_alert.storage_availability|resource|count|120",
+        "azurerm_monitor_metric_alert.storage_availability|resource|frequency|126",
+        "azurerm_monitor_metric_alert.storage_availability|resource|name|121",
+        "azurerm_monitor_metric_alert.storage_availability|resource|resource_group_name|122",
+        "azurerm_monitor_metric_alert.storage_availability|resource|scopes|123",
+        "azurerm_monitor_metric_alert.storage_availability|resource|severity|125",
+        "azurerm_monitor_metric_alert.storage_availability|resource|window_size|127",
+        "azurerm_monitor_metric_alert.task_failures|resource/action[@L59]|action_group_id|60",
+        "azurerm_monitor_metric_alert.task_failures|resource/criteria[@L51]|aggregation|54",
+        "azurerm_monitor_metric_alert.task_failures|resource/criteria[@L51]|metric_namespace|52",
+        "azurerm_monitor_metric_alert.task_failures|resource/criteria[@L51]|metric_name|53",
+        "azurerm_monitor_metric_alert.task_failures|resource/criteria[@L51]|operator|55",
+        "azurerm_monitor_metric_alert.task_failures|resource/criteria[@L51]|threshold|56",
+        "azurerm_monitor_metric_alert.task_failures|resource|count|42",
+        "azurerm_monitor_metric_alert.task_failures|resource|frequency|48",
+        "azurerm_monitor_metric_alert.task_failures|resource|name|43",
+        "azurerm_monitor_metric_alert.task_failures|resource|resource_group_name|44",
+        "azurerm_monitor_metric_alert.task_failures|resource|scopes|45",
+        "azurerm_monitor_metric_alert.task_failures|resource|severity|47",
+        "azurerm_monitor_metric_alert.task_failures|resource|window_size|49",
+        "azurerm_resource_group.main|resource|location|4",
+        "azurerm_resource_group.main|resource|name|3",
+        "random_string.unique|resource|length|62",
+        "random_string.unique|resource|upper|64"
+      ]
+    }
+  ],
+  "settingsProjected": 271
+}

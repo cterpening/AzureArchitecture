@@ -1,0 +1,824 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_availability_set.app",
+      "resourceType": "azurerm_availability_set",
+      "source": {
+        "endLine": 14,
+        "line": 5,
+        "path": "industry/sap-on-azure/compute-app.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_availability_set.ascs",
+      "resourceType": "azurerm_availability_set",
+      "source": {
+        "endLine": 25,
+        "line": 16,
+        "path": "industry/sap-on-azure/compute-ascs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_availability_set.hana",
+      "resourceType": "azurerm_availability_set",
+      "source": {
+        "endLine": 14,
+        "line": 5,
+        "path": "industry/sap-on-azure/compute-hana.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_bastion_host.main",
+      "resourceType": "azurerm_bastion_host",
+      "source": {
+        "endLine": 226,
+        "line": 213,
+        "path": "industry/sap-on-azure/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 22,
+        "line": 1,
+        "path": "industry/sap-on-azure/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_lb.ascs",
+      "resourceType": "azurerm_lb",
+      "source": {
+        "endLine": 45,
+        "line": 31,
+        "path": "industry/sap-on-azure/compute-ascs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_lb.hana",
+      "resourceType": "azurerm_lb",
+      "source": {
+        "endLine": 34,
+        "line": 20,
+        "path": "industry/sap-on-azure/compute-hana.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_lb_backend_address_pool.ascs",
+      "resourceType": "azurerm_lb_backend_address_pool",
+      "source": {
+        "endLine": 52,
+        "line": 47,
+        "path": "industry/sap-on-azure/compute-ascs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_lb_backend_address_pool.hana",
+      "resourceType": "azurerm_lb_backend_address_pool",
+      "source": {
+        "endLine": 41,
+        "line": 36,
+        "path": "industry/sap-on-azure/compute-hana.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_lb_probe.ascs",
+      "resourceType": "azurerm_lb_probe",
+      "source": {
+        "endLine": 61,
+        "line": 54,
+        "path": "industry/sap-on-azure/compute-ascs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_lb_probe.hana",
+      "resourceType": "azurerm_lb_probe",
+      "source": {
+        "endLine": 50,
+        "line": 43,
+        "path": "industry/sap-on-azure/compute-hana.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_lb_rule.ascs",
+      "resourceType": "azurerm_lb_rule",
+      "source": {
+        "endLine": 76,
+        "line": 63,
+        "path": "industry/sap-on-azure/compute-ascs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_lb_rule.hana",
+      "resourceType": "azurerm_lb_rule",
+      "source": {
+        "endLine": 65,
+        "line": 52,
+        "path": "industry/sap-on-azure/compute-hana.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_linux_virtual_machine.app",
+      "resourceType": "azurerm_linux_virtual_machine",
+      "source": {
+        "endLine": 75,
+        "line": 39,
+        "path": "industry/sap-on-azure/compute-app.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_linux_virtual_machine.ascs",
+      "resourceType": "azurerm_linux_virtual_machine",
+      "source": {
+        "endLine": 146,
+        "line": 110,
+        "path": "industry/sap-on-azure/compute-ascs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_linux_virtual_machine.hana",
+      "resourceType": "azurerm_linux_virtual_machine",
+      "source": {
+        "endLine": 134,
+        "line": 98,
+        "path": "industry/sap-on-azure/compute-hana.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 9,
+        "line": 1,
+        "path": "industry/sap-on-azure/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_managed_disk.hana_backup",
+      "resourceType": "azurerm_managed_disk",
+      "source": {
+        "endLine": 213,
+        "line": 203,
+        "path": "industry/sap-on-azure/compute-hana.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_managed_disk.hana_data",
+      "resourceType": "azurerm_managed_disk",
+      "source": {
+        "endLine": 150,
+        "line": 140,
+        "path": "industry/sap-on-azure/compute-hana.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_managed_disk.hana_log",
+      "resourceType": "azurerm_managed_disk",
+      "source": {
+        "endLine": 171,
+        "line": 161,
+        "path": "industry/sap-on-azure/compute-hana.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_managed_disk.hana_shared",
+      "resourceType": "azurerm_managed_disk",
+      "source": {
+        "endLine": 192,
+        "line": 182,
+        "path": "industry/sap-on-azure/compute-hana.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.ilb_ascs",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 47,
+        "line": 35,
+        "path": "industry/sap-on-azure/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.ilb_hana",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 65,
+        "line": 53,
+        "path": "industry/sap-on-azure/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.key_vault",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 29,
+        "line": 15,
+        "path": "industry/sap-on-azure/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_netapp_account.main",
+      "resourceType": "azurerm_netapp_account",
+      "source": {
+        "endLine": 8,
+        "line": 1,
+        "path": "industry/sap-on-azure/storage-anf.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_netapp_pool.main",
+      "resourceType": "azurerm_netapp_pool",
+      "source": {
+        "endLine": 20,
+        "line": 10,
+        "path": "industry/sap-on-azure/storage-anf.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_netapp_volume.hana_data",
+      "resourceType": "azurerm_netapp_volume",
+      "source": {
+        "endLine": 52,
+        "line": 38,
+        "path": "industry/sap-on-azure/storage-anf.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_netapp_volume.hana_log",
+      "resourceType": "azurerm_netapp_volume",
+      "source": {
+        "endLine": 68,
+        "line": 54,
+        "path": "industry/sap-on-azure/storage-anf.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_netapp_volume.hana_shared",
+      "resourceType": "azurerm_netapp_volume",
+      "source": {
+        "endLine": 84,
+        "line": 70,
+        "path": "industry/sap-on-azure/storage-anf.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_netapp_volume.sapmnt",
+      "resourceType": "azurerm_netapp_volume",
+      "source": {
+        "endLine": 36,
+        "line": 22,
+        "path": "industry/sap-on-azure/storage-anf.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_interface.app",
+      "resourceType": "azurerm_network_interface",
+      "source": {
+        "endLine": 33,
+        "line": 20,
+        "path": "industry/sap-on-azure/compute-app.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_interface.ascs",
+      "resourceType": "azurerm_network_interface",
+      "source": {
+        "endLine": 96,
+        "line": 82,
+        "path": "industry/sap-on-azure/compute-ascs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_interface.hana",
+      "resourceType": "azurerm_network_interface",
+      "source": {
+        "endLine": 84,
+        "line": 71,
+        "path": "industry/sap-on-azure/compute-hana.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_interface_backend_address_pool_association.ascs",
+      "resourceType": "azurerm_network_interface_backend_address_pool_association",
+      "source": {
+        "endLine": 104,
+        "line": 98,
+        "path": "industry/sap-on-azure/compute-ascs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_interface_backend_address_pool_association.hana",
+      "resourceType": "azurerm_network_interface_backend_address_pool_association",
+      "source": {
+        "endLine": 92,
+        "line": 86,
+        "path": "industry/sap-on-azure/compute-hana.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.app",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 103,
+        "line": 62,
+        "path": "industry/sap-on-azure/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.db",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 158,
+        "line": 105,
+        "path": "industry/sap-on-azure/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.mgmt",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 177,
+        "line": 160,
+        "path": "industry/sap-on-azure/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_proximity_placement_group.main",
+      "resourceType": "azurerm_proximity_placement_group",
+      "source": {
+        "endLine": 10,
+        "line": 5,
+        "path": "industry/sap-on-azure/compute-ascs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_public_ip.bastion",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 211,
+        "line": 202,
+        "path": "industry/sap-on-azure/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "industry/sap-on-azure/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.kv_ascs_secrets_user",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 44,
+        "line": 38,
+        "path": "industry/sap-on-azure/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.kv_deployer_secrets_officer",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 32,
+        "line": 28,
+        "path": "industry/sap-on-azure/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.kv_hana_secrets_user",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 56,
+        "line": 50,
+        "path": "industry/sap-on-azure/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.anf",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 47,
+        "line": 34,
+        "path": "industry/sap-on-azure/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.app",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 18,
+        "line": 13,
+        "path": "industry/sap-on-azure/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.bastion",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 56,
+        "line": 49,
+        "path": "industry/sap-on-azure/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.db",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 25,
+        "line": 20,
+        "path": "industry/sap-on-azure/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.mgmt",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 32,
+        "line": 27,
+        "path": "industry/sap-on-azure/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.app",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 186,
+        "line": 183,
+        "path": "industry/sap-on-azure/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.db",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 191,
+        "line": 188,
+        "path": "industry/sap-on-azure/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.mgmt",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 196,
+        "line": 193,
+        "path": "industry/sap-on-azure/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_machine_data_disk_attachment.hana_backup",
+      "resourceType": "azurerm_virtual_machine_data_disk_attachment",
+      "source": {
+        "endLine": 222,
+        "line": 215,
+        "path": "industry/sap-on-azure/compute-hana.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_machine_data_disk_attachment.hana_data",
+      "resourceType": "azurerm_virtual_machine_data_disk_attachment",
+      "source": {
+        "endLine": 159,
+        "line": 152,
+        "path": "industry/sap-on-azure/compute-hana.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_machine_data_disk_attachment.hana_log",
+      "resourceType": "azurerm_virtual_machine_data_disk_attachment",
+      "source": {
+        "endLine": 180,
+        "line": 173,
+        "path": "industry/sap-on-azure/compute-hana.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_machine_data_disk_attachment.hana_shared",
+      "resourceType": "azurerm_virtual_machine_data_disk_attachment",
+      "source": {
+        "endLine": 201,
+        "line": 194,
+        "path": "industry/sap-on-azure/compute-hana.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network.main",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 7,
+        "line": 1,
+        "path": "industry/sap-on-azure/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 7,
+        "line": 3,
+        "path": "industry/sap-on-azure/locals.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "views": [
+    {
+      "aggregations": [
+        {
+          "item": "ascs",
+          "resources": [
+            "azurerm_linux_virtual_machine.ascs",
+            "azurerm_network_interface.ascs"
+          ]
+        },
+        {
+          "item": "apps",
+          "resources": [
+            "azurerm_linux_virtual_machine.app",
+            "azurerm_network_interface.app"
+          ]
+        },
+        {
+          "item": "ascslb",
+          "resources": [
+            "azurerm_lb.ascs",
+            "azurerm_lb_backend_address_pool.ascs",
+            "azurerm_lb_probe.ascs",
+            "azurerm_lb_rule.ascs"
+          ]
+        },
+        {
+          "item": "hana",
+          "resources": [
+            "azurerm_linux_virtual_machine.hana",
+            "azurerm_network_interface.hana"
+          ]
+        },
+        {
+          "item": "hanalb",
+          "resources": [
+            "azurerm_lb.hana",
+            "azurerm_lb_backend_address_pool.hana",
+            "azurerm_lb_probe.hana",
+            "azurerm_lb_rule.hana"
+          ]
+        }
+      ],
+      "omittedResources": [
+        "azurerm_availability_set.app",
+        "azurerm_availability_set.ascs",
+        "azurerm_availability_set.hana",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_managed_disk.hana_backup",
+        "azurerm_managed_disk.hana_data",
+        "azurerm_managed_disk.hana_log",
+        "azurerm_managed_disk.hana_shared",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_netapp_account.main",
+        "azurerm_netapp_pool.main",
+        "azurerm_netapp_volume.hana_data",
+        "azurerm_netapp_volume.hana_log",
+        "azurerm_netapp_volume.hana_shared",
+        "azurerm_netapp_volume.sapmnt",
+        "azurerm_network_interface_backend_address_pool_association.ascs",
+        "azurerm_network_interface_backend_address_pool_association.hana",
+        "azurerm_network_security_group.app",
+        "azurerm_network_security_group.db",
+        "azurerm_network_security_group.mgmt",
+        "azurerm_proximity_placement_group.main",
+        "azurerm_public_ip.bastion",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.kv_ascs_secrets_user",
+        "azurerm_role_assignment.kv_deployer_secrets_officer",
+        "azurerm_role_assignment.kv_hana_secrets_user",
+        "azurerm_subnet_network_security_group_association.app",
+        "azurerm_subnet_network_security_group_association.db",
+        "azurerm_subnet_network_security_group_association.mgmt",
+        "azurerm_virtual_machine_data_disk_attachment.hana_backup",
+        "azurerm_virtual_machine_data_disk_attachment.hana_data",
+        "azurerm_virtual_machine_data_disk_attachment.hana_log",
+        "azurerm_virtual_machine_data_disk_attachment.hana_shared",
+        "random_string.suffix"
+      ],
+      "selectedResources": [
+        "azurerm_bastion_host.main",
+        "azurerm_key_vault.main",
+        "azurerm_lb.ascs",
+        "azurerm_lb.hana",
+        "azurerm_lb_backend_address_pool.ascs",
+        "azurerm_lb_backend_address_pool.hana",
+        "azurerm_lb_probe.ascs",
+        "azurerm_lb_probe.hana",
+        "azurerm_lb_rule.ascs",
+        "azurerm_lb_rule.hana",
+        "azurerm_linux_virtual_machine.app",
+        "azurerm_linux_virtual_machine.ascs",
+        "azurerm_linux_virtual_machine.hana",
+        "azurerm_network_interface.app",
+        "azurerm_network_interface.ascs",
+        "azurerm_network_interface.hana",
+        "azurerm_subnet.anf",
+        "azurerm_subnet.app",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.db",
+        "azurerm_subnet.mgmt",
+        "azurerm_virtual_network.main"
+      ],
+      "view": "overview"
+    },
+    {
+      "aggregations": [
+        {
+          "item": "anf",
+          "resources": [
+            "azurerm_netapp_account.main",
+            "azurerm_netapp_pool.main",
+            "azurerm_netapp_volume.sapmnt",
+            "azurerm_netapp_volume.hana_data",
+            "azurerm_netapp_volume.hana_log",
+            "azurerm_netapp_volume.hana_shared"
+          ]
+        }
+      ],
+      "omittedResources": [
+        "azurerm_availability_set.app",
+        "azurerm_availability_set.ascs",
+        "azurerm_availability_set.hana",
+        "azurerm_bastion_host.main",
+        "azurerm_key_vault.main",
+        "azurerm_lb.ascs",
+        "azurerm_lb.hana",
+        "azurerm_lb_backend_address_pool.ascs",
+        "azurerm_lb_backend_address_pool.hana",
+        "azurerm_lb_probe.ascs",
+        "azurerm_lb_probe.hana",
+        "azurerm_lb_rule.ascs",
+        "azurerm_lb_rule.hana",
+        "azurerm_linux_virtual_machine.app",
+        "azurerm_linux_virtual_machine.ascs",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_network_interface.app",
+        "azurerm_network_interface.ascs",
+        "azurerm_network_interface.hana",
+        "azurerm_network_interface_backend_address_pool_association.ascs",
+        "azurerm_network_interface_backend_address_pool_association.hana",
+        "azurerm_network_security_group.app",
+        "azurerm_network_security_group.db",
+        "azurerm_network_security_group.mgmt",
+        "azurerm_public_ip.bastion",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.kv_ascs_secrets_user",
+        "azurerm_role_assignment.kv_deployer_secrets_officer",
+        "azurerm_role_assignment.kv_hana_secrets_user",
+        "azurerm_subnet.anf",
+        "azurerm_subnet.app",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.db",
+        "azurerm_subnet.mgmt",
+        "azurerm_subnet_network_security_group_association.app",
+        "azurerm_subnet_network_security_group_association.db",
+        "azurerm_subnet_network_security_group_association.mgmt",
+        "azurerm_virtual_machine_data_disk_attachment.hana_backup",
+        "azurerm_virtual_machine_data_disk_attachment.hana_data",
+        "azurerm_virtual_machine_data_disk_attachment.hana_log",
+        "azurerm_virtual_machine_data_disk_attachment.hana_shared",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "selectedResources": [
+        "azurerm_linux_virtual_machine.hana",
+        "azurerm_managed_disk.hana_backup",
+        "azurerm_managed_disk.hana_data",
+        "azurerm_managed_disk.hana_log",
+        "azurerm_managed_disk.hana_shared",
+        "azurerm_netapp_account.main",
+        "azurerm_netapp_pool.main",
+        "azurerm_netapp_volume.hana_data",
+        "azurerm_netapp_volume.hana_log",
+        "azurerm_netapp_volume.hana_shared",
+        "azurerm_netapp_volume.sapmnt",
+        "azurerm_proximity_placement_group.main"
+      ],
+      "view": "engineering"
+    }
+  ]
+}

@@ -1,0 +1,848 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.60fcda4d733f0fc43247",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/supporting-services.tf:40"
+      ],
+      "from": "node.9d7a41e496cda6942fc6",
+      "id": "edge.08fcefb6192d9156cb27",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ebe811668ff1e7b2a61a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/container-apps.tf:46"
+      ],
+      "from": "node.de83194ac759b0a9130c",
+      "id": "edge.1d0422a3bc983ca7eb47",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ebe811668ff1e7b2a61a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/identity.tf:29"
+      ],
+      "from": "node.4a9bd82ad6b4c1517907",
+      "id": "edge.240437ce52a3bfa0b41c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ebe811668ff1e7b2a61a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/supporting-services.tf:41"
+      ],
+      "from": "node.9d7a41e496cda6942fc6",
+      "id": "edge.25fd19c19ed32ac79293",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ebe811668ff1e7b2a61a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/container-apps.tf:59"
+      ],
+      "from": "node.615fdfd333c7b1eb9837",
+      "id": "edge.2997701ba0aefcca6b3c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ebe811668ff1e7b2a61a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/container-apps.tf:61"
+      ],
+      "from": "node.615fdfd333c7b1eb9837",
+      "id": "edge.3031bdceb7d74e23c8d3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d2b32e884563cef457b5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/supporting-services.tf:8"
+      ],
+      "from": "node.75d5e1a1b4220981c72b",
+      "id": "edge.33df26764e1d971a86fc",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ebe811668ff1e7b2a61a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/identity.tf:7"
+      ],
+      "from": "node.159bf85082decc289a41",
+      "id": "edge.3e98f036894c55d8142c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ebe811668ff1e7b2a61a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/identity.tf:42"
+      ],
+      "from": "node.b75001d360cd09bfc352",
+      "id": "edge.4951e08e42c1887ae2bd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4a9bd82ad6b4c1517907",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/container-apps.tf:72"
+      ],
+      "from": "node.7f3247489765cfebb1cd",
+      "id": "edge.517ae91c8f284614463e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ebe811668ff1e7b2a61a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/supporting-services.tf:61"
+      ],
+      "from": "node.6e61f1dc35f208c9ce30",
+      "id": "edge.5dbf6528f248fcfc14f5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9d7a41e496cda6942fc6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/container-apps.tf:7"
+      ],
+      "from": "node.95f9d075cad5f526613d",
+      "id": "edge.6879b465537a3d679648",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ebe811668ff1e7b2a61a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/container-apps.tf:73"
+      ],
+      "from": "node.7f3247489765cfebb1cd",
+      "id": "edge.696f1293a44086eb7fbe",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.615fdfd333c7b1eb9837",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/identity.tf:36"
+      ],
+      "from": "node.090daee338af68930794",
+      "id": "edge.6f17b34e35982404b3a5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4a9bd82ad6b4c1517907",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/identity.tf:40"
+      ],
+      "from": "node.b75001d360cd09bfc352",
+      "id": "edge.70f28d0a40095fc95c27",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.159bf85082decc289a41",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/identity.tf:49"
+      ],
+      "from": "node.a3c3a8b75288cbf23c0e",
+      "id": "edge.80749fc2664dcdcd5623",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4a9bd82ad6b4c1517907",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/container-apps.tf:79"
+      ],
+      "from": "node.7f3247489765cfebb1cd",
+      "id": "edge.81a912c956d98b49b0c7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4a9bd82ad6b4c1517907",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/container-apps.tf:8"
+      ],
+      "from": "node.95f9d075cad5f526613d",
+      "id": "edge.85483593fa4e29e2ba72",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ebe811668ff1e7b2a61a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/identity.tf:47"
+      ],
+      "from": "node.a3c3a8b75288cbf23c0e",
+      "id": "edge.86058daa2e66f827f270",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9d7a41e496cda6942fc6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/identity.tf:28"
+      ],
+      "from": "node.4a9bd82ad6b4c1517907",
+      "id": "edge.8ed04f3c900342a29264",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ebe811668ff1e7b2a61a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/supporting-services.tf:7"
+      ],
+      "from": "node.75d5e1a1b4220981c72b",
+      "id": "edge.a0982198ef0d94a031ca",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ebe811668ff1e7b2a61a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/identity.tf:8"
+      ],
+      "from": "node.159bf85082decc289a41",
+      "id": "edge.b0037cf0eb743bcb0e08",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ebe811668ff1e7b2a61a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/supporting-services.tf:16"
+      ],
+      "from": "node.cb02848f694dd4d38e1e",
+      "id": "edge.b0e1712c0f0d54de0f67",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.75d5e1a1b4220981c72b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/monitoring.tf:21"
+      ],
+      "from": "node.0aeaf716626d4e3bf155",
+      "id": "edge.b81a7523fd1db774af41",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.615fdfd333c7b1eb9837",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/identity.tf:56"
+      ],
+      "from": "node.b86efaf6267ee9434776",
+      "id": "edge.b8813b9edcd9a58615fa",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4a9bd82ad6b4c1517907",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/container-apps.tf:45"
+      ],
+      "from": "node.de83194ac759b0a9130c",
+      "id": "edge.c90f9b09c21bc7e70078",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ebe811668ff1e7b2a61a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/supporting-services.tf:49"
+      ],
+      "from": "node.565aa2aeb07a195008fb",
+      "id": "edge.ca609d1613255c3bc291",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9d7a41e496cda6942fc6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/identity.tf:34"
+      ],
+      "from": "node.090daee338af68930794",
+      "id": "edge.cc5ad45780714674d7c9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.75d5e1a1b4220981c72b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/container-apps.tf:58"
+      ],
+      "from": "node.615fdfd333c7b1eb9837",
+      "id": "edge.dc490094c8dcb2ec9d4f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ebe811668ff1e7b2a61a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/container-apps.tf:15"
+      ],
+      "from": "node.d2b32e884563cef457b5",
+      "id": "edge.dfc4c062379af3993841",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ebe811668ff1e7b2a61a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/container-apps.tf:16"
+      ],
+      "from": "node.d2b32e884563cef457b5",
+      "id": "edge.e32faf55c9447367102a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.95f9d075cad5f526613d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/supporting-services.tf:55"
+      ],
+      "from": "node.16a0c8b57ab53a9b6926",
+      "id": "edge.ed2936bed5df2490b283",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9d7a41e496cda6942fc6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/identity.tf:54"
+      ],
+      "from": "node.b86efaf6267ee9434776",
+      "id": "edge.f6f135286d5935a5755a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9d7a41e496cda6942fc6",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+    "Source references do not prove runtime traffic or effective permissions.",
+    "Configuration sheets are target-owned presentation; portable adapter coverage is unchanged."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/container-apps.tf:43"
+      ],
+      "groupId": null,
+      "id": "node.de83194ac759b0a9130c",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_application_insights.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "application insights"
+      },
+      "riskRefs": [],
+      "type": "azurerm_application_insights"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/container-apps.tf:69"
+      ],
+      "groupId": null,
+      "id": "node.7f3247489765cfebb1cd",
+      "label": "apps",
+      "metadata": {
+        "address": "azurerm_container_app.apps",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "container app"
+      },
+      "riskRefs": [],
+      "type": "azurerm_container_app"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/container-apps.tf:56"
+      ],
+      "groupId": null,
+      "id": "node.615fdfd333c7b1eb9837",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_container_app_environment.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "container app environment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_container_app_environment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/supporting-services.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.75d5e1a1b4220981c72b",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_container_registry.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "container registry"
+      },
+      "riskRefs": [],
+      "type": "azurerm_container_registry"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/identity.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.159bf85082decc289a41",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_key_vault.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/supporting-services.tf:14"
+      ],
+      "groupId": null,
+      "id": "node.cb02848f694dd4d38e1e",
+      "label": "acr",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.acr",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/monitoring.tf:17"
+      ],
+      "groupId": null,
+      "id": "node.0aeaf716626d4e3bf155",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/supporting-services.tf:58"
+      ],
+      "groupId": null,
+      "id": "node.6e61f1dc35f208c9ce30",
+      "label": "servicebus",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.servicebus",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/resource-group.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.ebe811668ff1e7b2a61a",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/identity.tf:33"
+      ],
+      "groupId": null,
+      "id": "node.090daee338af68930794",
+      "label": "identity acr pull",
+      "metadata": {
+        "address": "azurerm_role_assignment.identity_acr_pull",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/identity.tf:39"
+      ],
+      "groupId": null,
+      "id": "node.b75001d360cd09bfc352",
+      "label": "identity kv secrets",
+      "metadata": {
+        "address": "azurerm_role_assignment.identity_kv_secrets",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/identity.tf:52"
+      ],
+      "groupId": null,
+      "id": "node.b86efaf6267ee9434776",
+      "label": "identity sb receiver",
+      "metadata": {
+        "address": "azurerm_role_assignment.identity_sb_receiver",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/identity.tf:45"
+      ],
+      "groupId": null,
+      "id": "node.a3c3a8b75288cbf23c0e",
+      "label": "identity sb sender",
+      "metadata": {
+        "address": "azurerm_role_assignment.identity_sb_sender",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/supporting-services.tf:37"
+      ],
+      "groupId": null,
+      "id": "node.9d7a41e496cda6942fc6",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_servicebus_namespace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "servicebus namespace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_servicebus_namespace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/supporting-services.tf:52"
+      ],
+      "groupId": null,
+      "id": "node.16a0c8b57ab53a9b6926",
+      "label": "notifications",
+      "metadata": {
+        "address": "azurerm_servicebus_queue.notifications",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "servicebus queue"
+      },
+      "riskRefs": [],
+      "type": "azurerm_servicebus_queue"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/supporting-services.tf:46"
+      ],
+      "groupId": null,
+      "id": "node.565aa2aeb07a195008fb",
+      "label": "orders",
+      "metadata": {
+        "address": "azurerm_servicebus_queue.orders",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "servicebus queue"
+      },
+      "riskRefs": [],
+      "type": "azurerm_servicebus_queue"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/container-apps.tf:13"
+      ],
+      "groupId": null,
+      "id": "node.d2b32e884563cef457b5",
+      "label": "cae",
+      "metadata": {
+        "address": "azurerm_subnet.cae",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/identity.tf:26"
+      ],
+      "groupId": null,
+      "id": "node.4a9bd82ad6b4c1517907",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_user_assigned_identity.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "user assigned identity"
+      },
+      "riskRefs": [],
+      "type": "azurerm_user_assigned_identity"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/container-apps.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.95f9d075cad5f526613d",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_virtual_network.main",
+        "evidenceKind": "declared-source",
+        "role": "network",
+        "typeLabel": "Virtual network"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_network"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/container-apps-microservices/locals.tf:3"
+      ],
+      "groupId": null,
+      "id": "node.f7f8a6ad3e8617eb4109",
+      "label": "suffix",
+      "metadata": {
+        "address": "random_string.suffix",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random string"
+      },
+      "riskRefs": [],
+      "type": "random_string"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-25T22:00:00Z",
+    "generator": "team-source-documentation/1.0.0",
+    "inputRefs": [
+      "compute/container-apps-microservices/container-apps.tf:13",
+      "compute/container-apps-microservices/container-apps.tf:15",
+      "compute/container-apps-microservices/container-apps.tf:16",
+      "compute/container-apps-microservices/container-apps.tf:43",
+      "compute/container-apps-microservices/container-apps.tf:45",
+      "compute/container-apps-microservices/container-apps.tf:46",
+      "compute/container-apps-microservices/container-apps.tf:5",
+      "compute/container-apps-microservices/container-apps.tf:56",
+      "compute/container-apps-microservices/container-apps.tf:58",
+      "compute/container-apps-microservices/container-apps.tf:59",
+      "compute/container-apps-microservices/container-apps.tf:61",
+      "compute/container-apps-microservices/container-apps.tf:69",
+      "compute/container-apps-microservices/container-apps.tf:7",
+      "compute/container-apps-microservices/container-apps.tf:72",
+      "compute/container-apps-microservices/container-apps.tf:73",
+      "compute/container-apps-microservices/container-apps.tf:79",
+      "compute/container-apps-microservices/container-apps.tf:8",
+      "compute/container-apps-microservices/identity.tf:26",
+      "compute/container-apps-microservices/identity.tf:28",
+      "compute/container-apps-microservices/identity.tf:29",
+      "compute/container-apps-microservices/identity.tf:33",
+      "compute/container-apps-microservices/identity.tf:34",
+      "compute/container-apps-microservices/identity.tf:36",
+      "compute/container-apps-microservices/identity.tf:39",
+      "compute/container-apps-microservices/identity.tf:40",
+      "compute/container-apps-microservices/identity.tf:42",
+      "compute/container-apps-microservices/identity.tf:45",
+      "compute/container-apps-microservices/identity.tf:47",
+      "compute/container-apps-microservices/identity.tf:49",
+      "compute/container-apps-microservices/identity.tf:5",
+      "compute/container-apps-microservices/identity.tf:52",
+      "compute/container-apps-microservices/identity.tf:54",
+      "compute/container-apps-microservices/identity.tf:56",
+      "compute/container-apps-microservices/identity.tf:7",
+      "compute/container-apps-microservices/identity.tf:8",
+      "compute/container-apps-microservices/locals.tf:3",
+      "compute/container-apps-microservices/monitoring.tf:17",
+      "compute/container-apps-microservices/monitoring.tf:21",
+      "compute/container-apps-microservices/resource-group.tf:1",
+      "compute/container-apps-microservices/supporting-services.tf:14",
+      "compute/container-apps-microservices/supporting-services.tf:16",
+      "compute/container-apps-microservices/supporting-services.tf:37",
+      "compute/container-apps-microservices/supporting-services.tf:40",
+      "compute/container-apps-microservices/supporting-services.tf:41",
+      "compute/container-apps-microservices/supporting-services.tf:46",
+      "compute/container-apps-microservices/supporting-services.tf:49",
+      "compute/container-apps-microservices/supporting-services.tf:5",
+      "compute/container-apps-microservices/supporting-services.tf:52",
+      "compute/container-apps-microservices/supporting-services.tf:55",
+      "compute/container-apps-microservices/supporting-services.tf:58",
+      "compute/container-apps-microservices/supporting-services.tf:61",
+      "compute/container-apps-microservices/supporting-services.tf:7",
+      "compute/container-apps-microservices/supporting-services.tf:8"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "compute/container-apps-microservices"
+  },
+  "title": "Container Apps microservices platform"
+}

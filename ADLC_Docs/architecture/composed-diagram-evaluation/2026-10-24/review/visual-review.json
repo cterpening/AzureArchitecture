@@ -1,0 +1,157 @@
+{
+  "format": "composed-pilot-browser-review",
+  "reviewedOn": "2026-10-24",
+  "browser": "Microsoft Edge / Playwright",
+  "passed": true,
+  "cases": [
+    {
+      "case": "zero-trust-firewall",
+      "htmlLinksChecked": 389,
+      "loadedViews": 2,
+      "configurationSearch": "passed",
+      "detailsAndNavigation": "passed",
+      "mobileWidth": 390,
+      "mobileOverflow": false,
+      "consoleErrors": [],
+      "externalAssetRequests": [],
+      "captures": [
+        {
+          "path": "ADLC_Docs/architecture/composed-diagram-evaluation/2026-10-24/review/zero-trust-firewall-html.png",
+          "sha256": "38fbfc0c43cc8ec0fa2558c72ad348df4f47ba32c0ae434483735099e62e1554"
+        },
+        {
+          "path": "ADLC_Docs/architecture/composed-diagram-evaluation/2026-10-24/review/zero-trust-firewall-overview.png",
+          "sha256": "a920a57b6ed7a8274cc9cccae3005ab254e619266132d42bb2c2c6030edc6072"
+        },
+        {
+          "path": "ADLC_Docs/architecture/composed-diagram-evaluation/2026-10-24/review/zero-trust-firewall-engineering.png",
+          "sha256": "24ec046b6e70b91e4edf2dd8a6153c3c1ff15e4ab72229f91f4f36691f32f817"
+        }
+      ]
+    },
+    {
+      "case": "hub-spoke",
+      "htmlLinksChecked": 174,
+      "loadedViews": 2,
+      "configurationSearch": "passed",
+      "detailsAndNavigation": "passed",
+      "mobileWidth": 390,
+      "mobileOverflow": false,
+      "consoleErrors": [],
+      "externalAssetRequests": [],
+      "captures": [
+        {
+          "path": "ADLC_Docs/architecture/composed-diagram-evaluation/2026-10-24/review/hub-spoke-html.png",
+          "sha256": "1e0ce6c30d5dc7a8eccd1916e8e1591d4ad23ca06a3e00d9817d170990db103f"
+        },
+        {
+          "path": "ADLC_Docs/architecture/composed-diagram-evaluation/2026-10-24/review/hub-spoke-overview.png",
+          "sha256": "0731b0f28afc29f6b9dc1e7787966876a83107490c829ab6d274a31cbb0bfa29"
+        },
+        {
+          "path": "ADLC_Docs/architecture/composed-diagram-evaluation/2026-10-24/review/hub-spoke-engineering.png",
+          "sha256": "e27ea609eb2ebe95c4c16fd9784438f90da9953d5747798a661dbfe44ed6771c"
+        }
+      ]
+    },
+    {
+      "case": "secure-hybrid",
+      "htmlLinksChecked": 421,
+      "loadedViews": 2,
+      "configurationSearch": "passed",
+      "detailsAndNavigation": "passed",
+      "mobileWidth": 390,
+      "mobileOverflow": false,
+      "consoleErrors": [],
+      "externalAssetRequests": [],
+      "captures": [
+        {
+          "path": "ADLC_Docs/architecture/composed-diagram-evaluation/2026-10-24/review/secure-hybrid-html.png",
+          "sha256": "b9559cabac68ad4dfbf08c524da3ca70ac17a59479e31921f2343ce24e4d0fde"
+        },
+        {
+          "path": "ADLC_Docs/architecture/composed-diagram-evaluation/2026-10-24/review/secure-hybrid-overview.png",
+          "sha256": "68170758cca6491698156825f47ca270474b1f4d050d3e93c8e8a6895863dab2"
+        },
+        {
+          "path": "ADLC_Docs/architecture/composed-diagram-evaluation/2026-10-24/review/secure-hybrid-engineering.png",
+          "sha256": "b65055893a6234ede6a9cb0934e148fcd9aab5fe44b2acae1da4f8bb0d5f9279"
+        }
+      ]
+    },
+    {
+      "case": "aks-secure-baseline",
+      "htmlLinksChecked": 252,
+      "loadedViews": 3,
+      "configurationSearch": "passed",
+      "detailsAndNavigation": "passed",
+      "mobileWidth": 390,
+      "mobileOverflow": false,
+      "consoleErrors": [],
+      "externalAssetRequests": [],
+      "captures": [
+        {
+          "path": "ADLC_Docs/architecture/composed-diagram-evaluation/2026-10-24/review/aks-secure-baseline-html.png",
+          "sha256": "e39b455ce044bad18be777464ed4254425ce8a164f27608ab2699d03bc17b116"
+        },
+        {
+          "path": "ADLC_Docs/architecture/composed-diagram-evaluation/2026-10-24/review/aks-secure-baseline-overview.png",
+          "sha256": "ed88463e01ecf00e1f90dadeb118ea128889e923fffb886d60435d0614ac6909"
+        },
+        {
+          "path": "ADLC_Docs/architecture/composed-diagram-evaluation/2026-10-24/review/aks-secure-baseline-engineering.png",
+          "sha256": "5718c00a2e5f538644c75f4f0098f6fc3873b972d8e8905cf6f0d7aa16c1a40c"
+        },
+        {
+          "path": "ADLC_Docs/architecture/composed-diagram-evaluation/2026-10-24/review/aks-secure-baseline-cluster-detail.png",
+          "sha256": "709b488b21d32f52bf09f6eeb9894c9b2b58e30f0fd8524b4294f15117108ac0"
+        }
+      ]
+    },
+    {
+      "case": "ai-chat-baseline",
+      "htmlLinksChecked": 702,
+      "loadedViews": 3,
+      "configurationSearch": "passed",
+      "detailsAndNavigation": "passed",
+      "mobileWidth": 390,
+      "mobileOverflow": false,
+      "consoleErrors": [],
+      "externalAssetRequests": [],
+      "captures": [
+        {
+          "path": "ADLC_Docs/architecture/composed-diagram-evaluation/2026-10-24/review/ai-chat-baseline-html.png",
+          "sha256": "193b5892fefc680e286f5b2a0e59049395de8948752b50c439e868ebb4c1b32d"
+        },
+        {
+          "path": "ADLC_Docs/architecture/composed-diagram-evaluation/2026-10-24/review/ai-chat-baseline-overview.png",
+          "sha256": "7532902dbf738e7b553818fb5b8cd4c0d0aa3c0033166f2a4f666f3243e91dde"
+        },
+        {
+          "path": "ADLC_Docs/architecture/composed-diagram-evaluation/2026-10-24/review/ai-chat-baseline-engineering.png",
+          "sha256": "24836d4cf238f14455742b21f174fa51697aca44a99e7cea1cc2d06f82ffedf1"
+        },
+        {
+          "path": "ADLC_Docs/architecture/composed-diagram-evaluation/2026-10-24/review/ai-chat-baseline-data-access.png",
+          "sha256": "11afda15db870dcee0db71b2cff3f2c5400df77ec5c09c9ba57d4914f35741f1"
+        }
+      ]
+    }
+  ],
+  "gallery": {
+    "linksChecked": 27,
+    "searchAndReset": "passed",
+    "loadedPreviews": 5,
+    "mobileWidth": 390,
+    "mobileOverflow": false,
+    "capture": {
+      "path": "ADLC_Docs/architecture/composed-diagram-evaluation/2026-10-24/review/gallery.png",
+      "sha256": "1aa727031eceabbd26cd5af7294ab276bb25ad021f1744748ab4e0bb752bb2dd"
+    }
+  },
+  "visualReview": "Twelve compositions inspected at useful zoom; final SVG relationship-key additions reviewed separately. Customer acceptance remains pending.",
+  "limits": [
+    "No provider or live Azure validation",
+    "Draw.io XML, sheet structure, icon embeddings, source bindings and connected endpoints checked; desktop editor not opened"
+  ]
+}

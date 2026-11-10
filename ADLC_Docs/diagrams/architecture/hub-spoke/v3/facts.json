@@ -1,0 +1,3588 @@
+{
+  "basis": "declared-source",
+  "coverage": [
+    {
+      "address": "azurerm_firewall.hub",
+      "resourceType": "azurerm_firewall",
+      "source": {
+        "endLine": 30,
+        "line": 15,
+        "path": "networking/hub-spoke-topology/firewall.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 41,
+        "line": 34,
+        "path": "networking/hub-spoke-topology/main.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 15,
+        "line": 6,
+        "path": "networking/hub-spoke-topology/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_management_lock.resource_group",
+      "resourceType": "azurerm_management_lock",
+      "source": {
+        "endLine": 8,
+        "line": 2,
+        "path": "networking/hub-spoke-topology/management-lock.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.main",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 56,
+        "line": 43,
+        "path": "networking/hub-spoke-topology/main.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.main",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 32,
+        "line": 17,
+        "path": "networking/hub-spoke-topology/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_network_security_group.hub_shared_services",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 49,
+        "line": 44,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.spoke",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 28,
+        "line": 22,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_public_ip.firewall",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 12,
+        "line": 3,
+        "path": "networking/hub-spoke-topology/firewall.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.network",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 6,
+        "line": 2,
+        "path": "networking/hub-spoke-topology/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_route_table.spoke",
+      "resourceType": "azurerm_route_table",
+      "source": {
+        "endLine": 52,
+        "line": 38,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.bastion",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 33,
+        "line": 28,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.firewall",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 25,
+        "line": 19,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.gateway",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 16,
+        "line": 11,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.shared_services",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 41,
+        "line": 36,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.spoke_workload",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 19,
+        "line": 13,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.hub_shared_services",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 55,
+        "line": 52,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.spoke",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 35,
+        "line": 31,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_route_table_association.spoke",
+      "resourceType": "azurerm_subnet_route_table_association",
+      "source": {
+        "endLine": 59,
+        "line": 55,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 32,
+        "line": 27,
+        "path": "networking/hub-spoke-topology/main.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network.hub",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 8,
+        "line": 2,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network.spoke",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 10,
+        "line": 3,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network_peering.hub_to_spoke",
+      "resourceType": "azurerm_virtual_network_peering",
+      "source": {
+        "endLine": 12,
+        "line": 3,
+        "path": "networking/hub-spoke-topology/peering.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network_peering.spoke_to_hub",
+      "resourceType": "azurerm_virtual_network_peering",
+      "source": {
+        "endLine": 24,
+        "line": 15,
+        "path": "networking/hub-spoke-topology/peering.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "defaults": [
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 86,
+          "line": 86,
+          "path": "networking/hub-spoke-topology/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": false
+      },
+      "name": "allow_gateway_transit_to_spokes",
+      "required": false,
+      "source": {
+        "endLine": 87,
+        "line": 83,
+        "path": "networking/hub-spoke-topology/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 39,
+          "line": 39,
+          "path": "networking/hub-spoke-topology/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.0.2.0/24"
+      },
+      "name": "azure_bastion_subnet_prefix",
+      "required": false,
+      "source": {
+        "endLine": 40,
+        "line": 36,
+        "path": "networking/hub-spoke-topology/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 33,
+          "line": 33,
+          "path": "networking/hub-spoke-topology/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.0.1.0/24"
+      },
+      "name": "azure_firewall_subnet_prefix",
+      "required": false,
+      "source": {
+        "endLine": 34,
+        "line": 30,
+        "path": "networking/hub-spoke-topology/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 51,
+          "line": 51,
+          "path": "networking/hub-spoke-topology/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      },
+      "name": "enable_firewall",
+      "required": false,
+      "source": {
+        "endLine": 52,
+        "line": 48,
+        "path": "networking/hub-spoke-topology/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 80,
+          "line": 80,
+          "path": "networking/hub-spoke-topology/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": false
+      },
+      "name": "enable_gateway_transit",
+      "required": false,
+      "source": {
+        "endLine": 81,
+        "line": 77,
+        "path": "networking/hub-spoke-topology/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 151,
+          "line": 151,
+          "path": "networking/hub-spoke-topology/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      },
+      "name": "enable_monitoring",
+      "required": false,
+      "source": {
+        "endLine": 152,
+        "line": 148,
+        "path": "networking/hub-spoke-topology/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 92,
+          "line": 92,
+          "path": "networking/hub-spoke-topology/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": false
+      },
+      "name": "enable_resource_lock",
+      "required": false,
+      "source": {
+        "endLine": 93,
+        "line": 89,
+        "path": "networking/hub-spoke-topology/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 57,
+          "line": 57,
+          "path": "networking/hub-spoke-topology/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "afw-hub-prod"
+      },
+      "name": "firewall_name",
+      "required": false,
+      "source": {
+        "endLine": 58,
+        "line": 54,
+        "path": "networking/hub-spoke-topology/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 63,
+          "line": 63,
+          "path": "networking/hub-spoke-topology/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Standard"
+      },
+      "name": "firewall_sku_tier",
+      "required": false,
+      "source": {
+        "endLine": 69,
+        "line": 60,
+        "path": "networking/hub-spoke-topology/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 74,
+          "line": 74,
+          "path": "networking/hub-spoke-topology/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "name": "firewall_zones",
+      "required": false,
+      "source": {
+        "endLine": 75,
+        "line": 71,
+        "path": "networking/hub-spoke-topology/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 27,
+          "line": 27,
+          "path": "networking/hub-spoke-topology/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.0.0.0/24"
+      },
+      "name": "gateway_subnet_prefix",
+      "required": false,
+      "source": {
+        "endLine": 28,
+        "line": 24,
+        "path": "networking/hub-spoke-topology/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 21,
+          "line": 21,
+          "path": "networking/hub-spoke-topology/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.0.0.0/16"
+      },
+      "name": "hub_address_space",
+      "required": false,
+      "source": {
+        "endLine": 22,
+        "line": 18,
+        "path": "networking/hub-spoke-topology/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 15,
+          "line": 15,
+          "path": "networking/hub-spoke-topology/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "vnet-hub-prod"
+      },
+      "name": "hub_vnet_name",
+      "required": false,
+      "source": {
+        "endLine": 16,
+        "line": 12,
+        "path": "networking/hub-spoke-topology/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 9,
+          "line": 9,
+          "path": "networking/hub-spoke-topology/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "eastus"
+      },
+      "name": "location",
+      "required": false,
+      "source": {
+        "endLine": 10,
+        "line": 6,
+        "path": "networking/hub-spoke-topology/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 157,
+          "line": 157,
+          "path": "networking/hub-spoke-topology/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 30
+      },
+      "name": "log_retention_days",
+      "required": false,
+      "source": {
+        "endLine": 158,
+        "line": 154,
+        "path": "networking/hub-spoke-topology/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": null,
+      "name": "resource_group_name",
+      "required": true,
+      "source": {
+        "endLine": 4,
+        "line": 1,
+        "path": "networking/hub-spoke-topology/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 45,
+          "line": 45,
+          "path": "networking/hub-spoke-topology/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.0.10.0/24"
+      },
+      "name": "shared_services_subnet_prefix",
+      "required": false,
+      "source": {
+        "endLine": 46,
+        "line": 42,
+        "path": "networking/hub-spoke-topology/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 127,
+          "line": 106,
+          "path": "networking/hub-spoke-topology/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": [
+          {
+            "address_space": "10.1.0.0/16",
+            "name": "app1",
+            "subnet_name": "workload",
+            "subnet_prefix": "10.1.1.0/24",
+            "tags": {
+              "Workload": "App1"
+            },
+            "vnet_name": "vnet-spoke-app1-prod"
+          },
+          {
+            "address_space": "10.2.0.0/16",
+            "name": "app2",
+            "subnet_name": "workload",
+            "subnet_prefix": "10.2.1.0/24",
+            "tags": {
+              "Workload": "App2"
+            },
+            "vnet_name": "vnet-spoke-app2-prod"
+          }
+        ]
+      },
+      "name": "spokes",
+      "required": false,
+      "source": {
+        "endLine": 133,
+        "line": 95,
+        "path": "networking/hub-spoke-topology/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 146,
+          "line": 138,
+          "path": "networking/hub-spoke-topology/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": {
+          "CostCenter": "Networking",
+          "DataClassification": "Internal",
+          "Environment": "Production",
+          "ManagedBy": "Terraform",
+          "Owner": "Platform-Team",
+          "Pattern": "Hub-Spoke-Topology",
+          "Workload": "HubSpokeNetwork"
+        }
+      },
+      "name": "tags",
+      "required": false,
+      "source": {
+        "endLine": 147,
+        "line": 135,
+        "path": "networking/hub-spoke-topology/variables.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "networking/hub-spoke-topology/locals.tf",
+        "precision": "block"
+      },
+      "subject": "var.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 29,
+        "line": 29,
+        "path": "networking/hub-spoke-topology/main.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_resource_group.main"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "networking/hub-spoke-topology/main.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_resource_group.main"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 31,
+        "line": 31,
+        "path": "networking/hub-spoke-topology/main.tf",
+        "precision": "block"
+      },
+      "subject": "local.tags"
+    },
+    {
+      "code": "duplicate-declaration",
+      "relatedSources": [
+        {
+          "endLine": 15,
+          "line": 6,
+          "path": "networking/hub-spoke-topology/monitoring.tf",
+          "precision": "block"
+        }
+      ],
+      "severity": "error",
+      "source": {
+        "endLine": 41,
+        "line": 34,
+        "path": "networking/hub-spoke-topology/main.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_log_analytics_workspace.main"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 36,
+        "line": 36,
+        "path": "networking/hub-spoke-topology/main.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_resource_group.main"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 37,
+        "line": 37,
+        "path": "networking/hub-spoke-topology/main.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_resource_group.main"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 40,
+        "line": 40,
+        "path": "networking/hub-spoke-topology/main.tf",
+        "precision": "block"
+      },
+      "subject": "local.tags"
+    },
+    {
+      "code": "duplicate-declaration",
+      "relatedSources": [
+        {
+          "endLine": 32,
+          "line": 17,
+          "path": "networking/hub-spoke-topology/monitoring.tf",
+          "precision": "block"
+        }
+      ],
+      "severity": "error",
+      "source": {
+        "endLine": 56,
+        "line": 43,
+        "path": "networking/hub-spoke-topology/main.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_monitor_diagnostic_setting.main"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "networking/hub-spoke-topology/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_resource_group.main"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "networking/hub-spoke-topology/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_resource_group.main"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "networking/hub-spoke-topology/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "local.tags"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 21,
+        "line": 21,
+        "path": "networking/hub-spoke-topology/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_firewall.main"
+    }
+  ],
+  "engine": "terraform",
+  "locals": [
+    {
+      "name": "local.location",
+      "value": {
+        "display": "var.location",
+        "references": [
+          "var.location"
+        ],
+        "source": {
+          "endLine": 4,
+          "line": 4,
+          "path": "networking/hub-spoke-topology/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.naming",
+      "value": {
+        "display": "Unresolved expression; references: var.firewall_name, var.hub_vnet_name",
+        "references": [
+          "var.firewall_name",
+          "var.hub_vnet_name"
+        ],
+        "source": {
+          "endLine": 15,
+          "line": 12,
+          "path": "networking/hub-spoke-topology/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.spokes_by_name",
+      "value": {
+        "display": "{for spoke in var.spokes : spoke.name => spoke}",
+        "references": [
+          "spoke.name",
+          "var.spokes"
+        ],
+        "source": {
+          "endLine": 9,
+          "line": 7,
+          "path": "networking/hub-spoke-topology/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.subnet_names",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 22,
+          "line": 18,
+          "path": "networking/hub-spoke-topology/locals.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": {
+          "bastion": "AzureBastionSubnet",
+          "firewall": "AzureFirewallSubnet",
+          "gateway": "GatewaySubnet"
+        }
+      }
+    }
+  ],
+  "modules": [],
+  "projection": "Target-specific reviewed composition catalog; safe field allowlist, complete declaration ledger. No general Azure adapter claim.",
+  "relationships": [
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_network_security_group.spoke",
+      "id": "edge.04960cf97bc92b3fc5ed",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 25,
+        "line": 25,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_network_security_group.spoke"
+    },
+    {
+      "detailId": "detail.5e812801e53c9f904b9a",
+      "from": "azurerm_firewall.hub",
+      "id": "edge.05eebc483bc600715cc2",
+      "kind": "public-ip-reference",
+      "source": {
+        "endLine": 29,
+        "line": 25,
+        "path": "networking/hub-spoke-topology/firewall.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_public_ip.firewall",
+      "via": "azurerm_firewall.hub"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.hub",
+      "id": "edge.07e4908a74a67c797724",
+      "kind": "contains",
+      "source": {
+        "endLine": 33,
+        "line": 28,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.bastion",
+      "via": "azurerm_subnet.bastion"
+    },
+    {
+      "detailId": "",
+      "field": "public_ip_address_id",
+      "from": "azurerm_firewall.hub",
+      "id": "edge.0806d281e0f160358ac7",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 28,
+        "line": 28,
+        "path": "networking/hub-spoke-topology/firewall.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_public_ip.firewall",
+      "via": "azurerm_firewall.hub"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_virtual_network_peering.hub_to_spoke",
+      "id": "edge.09aa99e76d2b8b92c28f",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "networking/hub-spoke-topology/peering.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_virtual_network_peering.hub_to_spoke"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network_peering.hub_to_spoke",
+      "id": "edge.0b3789830992bb12ece5",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "networking/hub-spoke-topology/peering.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_virtual_network_peering.hub_to_spoke"
+    },
+    {
+      "detailId": "",
+      "field": "virtual_network_name",
+      "from": "azurerm_subnet.shared_services",
+      "id": "edge.101ed273391f45f09088",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 39,
+        "line": 39,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.hub",
+      "via": "azurerm_subnet.shared_services"
+    },
+    {
+      "detailId": "",
+      "field": "virtual_network_name",
+      "from": "azurerm_subnet.gateway",
+      "id": "edge.10fc535da203fe34181e",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.hub",
+      "via": "azurerm_subnet.gateway"
+    },
+    {
+      "detailId": "",
+      "field": "next_hop_in_ip_address",
+      "from": "azurerm_route_table.spoke",
+      "id": "edge.15f686884202e6a51257",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 50,
+        "line": 50,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_firewall.hub",
+      "via": "azurerm_route_table.spoke"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.firewall",
+      "id": "edge.16afa473df00442efd4c",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_subnet.firewall"
+    },
+    {
+      "detailId": "",
+      "field": "subnet_id",
+      "from": "azurerm_firewall.hub",
+      "id": "edge.1bd5d13f9803c063a529",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 27,
+        "line": 27,
+        "path": "networking/hub-spoke-topology/firewall.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.firewall",
+      "via": "azurerm_firewall.hub"
+    },
+    {
+      "detailId": "",
+      "field": "virtual_network_name",
+      "from": "azurerm_subnet.bastion",
+      "id": "edge.1df6612dc318b69658cf",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 31,
+        "line": 31,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.hub",
+      "via": "azurerm_subnet.bastion"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.hub",
+      "id": "edge.25dd08f562df42dfd944",
+      "kind": "contains",
+      "source": {
+        "endLine": 16,
+        "line": 11,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.gateway",
+      "via": "azurerm_subnet.gateway"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.hub",
+      "id": "edge.2cdc49746755f756f9ab",
+      "kind": "contains",
+      "source": {
+        "endLine": 25,
+        "line": 19,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.firewall",
+      "via": "azurerm_subnet.firewall"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.shared_services",
+      "id": "edge.336ce9c53a8ac81ef876",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 38,
+        "line": 38,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_subnet.shared_services"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_subnet.gateway",
+      "id": "edge.34e2984d388539d8d3b9",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 13,
+        "line": 13,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_subnet.gateway"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.spoke_workload",
+      "id": "edge.381191b793585c87ab1a",
+      "kind": "subnet-nsg-association",
+      "source": {
+        "endLine": 35,
+        "line": 31,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_network_security_group.spoke",
+      "via": "azurerm_subnet_network_security_group_association.spoke"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_subnet.bastion",
+      "id": "edge.3b43ba60b2325832f9b9",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_subnet.bastion"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_network_security_group.hub_shared_services",
+      "id": "edge.3bff1e156cda2f46f0ee",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 47,
+        "line": 47,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_network_security_group.hub_shared_services"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_network_security_group.spoke",
+      "id": "edge.40a1c56b481c63e44047",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 26,
+        "line": 26,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_network_security_group.spoke"
+    },
+    {
+      "detailId": "",
+      "field": "name",
+      "from": "azurerm_virtual_network_peering.hub_to_spoke",
+      "id": "edge.447e5b5b7b0f8e14bdac",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "networking/hub-spoke-topology/peering.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.spoke",
+      "via": "azurerm_virtual_network_peering.hub_to_spoke"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_virtual_network.spoke",
+      "id": "edge.4a61c4101197e894df99",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_virtual_network.spoke"
+    },
+    {
+      "detailId": "",
+      "field": "name",
+      "from": "azurerm_route_table.spoke",
+      "id": "edge.51b7348ba4b6817325b1",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 40,
+        "line": 40,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.spoke",
+      "via": "azurerm_route_table.spoke"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.spoke_workload",
+      "id": "edge.53d33e5f11a53f419eff",
+      "kind": "subnet-route-table-association",
+      "source": {
+        "endLine": 59,
+        "line": 55,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_route_table.spoke",
+      "via": "azurerm_subnet_route_table_association.spoke"
+    },
+    {
+      "detailId": "",
+      "field": "subnet_id",
+      "from": "azurerm_subnet_network_security_group_association.spoke",
+      "id": "edge.578fa7b9ef81c456df78",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 33,
+        "line": 33,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.spoke_workload",
+      "via": "azurerm_subnet_network_security_group_association.spoke"
+    },
+    {
+      "detailId": "",
+      "field": "network_security_group_id",
+      "from": "azurerm_subnet_network_security_group_association.spoke",
+      "id": "edge.590d413cf6c790cccaa0",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 34,
+        "line": 34,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_network_security_group.spoke",
+      "via": "azurerm_subnet_network_security_group_association.spoke"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_virtual_network.hub",
+      "id": "edge.617fa8b1e99fb52dcd71",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_virtual_network.hub"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_route_table.spoke",
+      "id": "edge.61bc58871b35967d52b6",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 42,
+        "line": 42,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_route_table.spoke"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_subnet.shared_services",
+      "id": "edge.65be44e97965ff317128",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 38,
+        "line": 38,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_subnet.shared_services"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.spoke",
+      "id": "edge.67db960cd5c254c36e9f",
+      "kind": "contains",
+      "source": {
+        "endLine": 19,
+        "line": 13,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.spoke_workload",
+      "via": "azurerm_subnet.spoke_workload"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.shared_services",
+      "id": "edge.6f7db855ed0d9fc74da5",
+      "kind": "subnet-nsg-association",
+      "source": {
+        "endLine": 55,
+        "line": 52,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_network_security_group.hub_shared_services",
+      "via": "azurerm_subnet_network_security_group_association.hub_shared_services"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_firewall.hub",
+      "id": "edge.74bcdf5c57c4da9cdda3",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "networking/hub-spoke-topology/firewall.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_firewall.hub"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_firewall.hub",
+      "id": "edge.7c834be0dbf3b8049ce8",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "networking/hub-spoke-topology/firewall.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_firewall.hub"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.hub",
+      "id": "edge.83f2f6848de1ee2a9492",
+      "kind": "contains",
+      "source": {
+        "endLine": 41,
+        "line": 36,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.shared_services",
+      "via": "azurerm_subnet.shared_services"
+    },
+    {
+      "detailId": "",
+      "field": "remote_virtual_network_id",
+      "from": "azurerm_virtual_network_peering.hub_to_spoke",
+      "id": "edge.86e25a2467481392a463",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "networking/hub-spoke-topology/peering.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.spoke",
+      "via": "azurerm_virtual_network_peering.hub_to_spoke"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_firewall.hub",
+      "id": "edge.873183a23090bc2365e1",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "networking/hub-spoke-topology/firewall.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_firewall.hub"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_subnet.firewall",
+      "id": "edge.89a38ed6938e480c9445",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_subnet.firewall"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_virtual_network.spoke",
+      "id": "edge.8b893a1c6319fcffc93a",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_virtual_network.spoke"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_public_ip.firewall",
+      "id": "edge.8c5cdc6cb8eca4b27364",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "networking/hub-spoke-topology/firewall.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_public_ip.firewall"
+    },
+    {
+      "detailId": "",
+      "field": "virtual_network_name",
+      "from": "azurerm_subnet.firewall",
+      "id": "edge.8d315699de7293e6cddc",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 23,
+        "line": 23,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.hub",
+      "via": "azurerm_subnet.firewall"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.hub",
+      "id": "edge.94156b0034f122edb1e4",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_virtual_network.hub"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_virtual_network_peering.spoke_to_hub",
+      "id": "edge.9c318f4b4697d7929aba",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "networking/hub-spoke-topology/peering.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_virtual_network_peering.spoke_to_hub"
+    },
+    {
+      "detailId": "",
+      "field": "virtual_network_name",
+      "from": "azurerm_subnet.spoke_workload",
+      "id": "edge.a7e432e762476ca0b8b7",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 17,
+        "line": 17,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.spoke",
+      "via": "azurerm_subnet.spoke_workload"
+    },
+    {
+      "detailId": "detail.5e812801e53c9f904b9a",
+      "from": "azurerm_firewall.hub",
+      "id": "edge.ac40abd98c47c0dcd202",
+      "kind": "configured-subnet",
+      "source": {
+        "endLine": 29,
+        "line": 25,
+        "path": "networking/hub-spoke-topology/firewall.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.firewall",
+      "via": "azurerm_firewall.hub"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_public_ip.firewall",
+      "id": "edge.aeab708b78ae5e397110",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "networking/hub-spoke-topology/firewall.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_public_ip.firewall"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_network_security_group.spoke",
+      "id": "edge.b6bd54ff86d321f0781f",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 26,
+        "line": 26,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_network_security_group.spoke"
+    },
+    {
+      "detailId": "",
+      "field": "subnet_id",
+      "from": "azurerm_subnet_network_security_group_association.hub_shared_services",
+      "id": "edge.b920dc4e1b4b33402385",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 53,
+        "line": 53,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.shared_services",
+      "via": "azurerm_subnet_network_security_group_association.hub_shared_services"
+    },
+    {
+      "detailId": "detail.db53df806147a5804453",
+      "from": "azurerm_route_table.spoke",
+      "id": "edge.b998af1a8bc61d191d6d",
+      "kind": "configured-next-hop-reference",
+      "source": {
+        "endLine": 51,
+        "line": 46,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_firewall.hub",
+      "via": "azurerm_route_table.spoke"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_network_security_group.hub_shared_services",
+      "id": "edge.bca6edc3ab9a8c91c2ec",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 47,
+        "line": 47,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_network_security_group.hub_shared_services"
+    },
+    {
+      "detailId": "",
+      "field": "virtual_network_name",
+      "from": "azurerm_virtual_network_peering.spoke_to_hub",
+      "id": "edge.c733014b98a12300cfe7",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "networking/hub-spoke-topology/peering.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.spoke",
+      "via": "azurerm_virtual_network_peering.spoke_to_hub"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_route_table.spoke",
+      "id": "edge.cb1a630484e6bebca15b",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 42,
+        "line": 42,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_route_table.spoke"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_route_table.spoke",
+      "id": "edge.cbd3278ddbaecf40960e",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 41,
+        "line": 41,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_route_table.spoke"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.hub",
+      "id": "edge.cc1c7c3f001ef57cbe41",
+      "kind": "configured-peering",
+      "source": {
+        "endLine": 12,
+        "line": 3,
+        "path": "networking/hub-spoke-topology/peering.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.spoke",
+      "via": "azurerm_virtual_network_peering.hub_to_spoke"
+    },
+    {
+      "detailId": "",
+      "field": "remote_virtual_network_id",
+      "from": "azurerm_virtual_network_peering.spoke_to_hub",
+      "id": "edge.cfb79694432f507d351e",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "networking/hub-spoke-topology/peering.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.hub",
+      "via": "azurerm_virtual_network_peering.spoke_to_hub"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.bastion",
+      "id": "edge.d2cba819bc3a39f479df",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_subnet.bastion"
+    },
+    {
+      "detailId": "",
+      "field": "name",
+      "from": "azurerm_virtual_network_peering.spoke_to_hub",
+      "id": "edge.dd36a2e2d084b183c8d3",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 17,
+        "line": 17,
+        "path": "networking/hub-spoke-topology/peering.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.spoke",
+      "via": "azurerm_virtual_network_peering.spoke_to_hub"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.spoke",
+      "id": "edge.e0ccd4f3c7058352c2c3",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_virtual_network.spoke"
+    },
+    {
+      "detailId": "",
+      "field": "route_table_id",
+      "from": "azurerm_subnet_route_table_association.spoke",
+      "id": "edge.e6f09a4c5a2151799619",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 58,
+        "line": 58,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_route_table.spoke",
+      "via": "azurerm_subnet_route_table_association.spoke"
+    },
+    {
+      "detailId": "",
+      "field": "scope",
+      "from": "azurerm_management_lock.resource_group",
+      "id": "edge.e7612a8773eee8fc19e6",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "networking/hub-spoke-topology/management-lock.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_management_lock.resource_group"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_subnet.spoke_workload",
+      "id": "edge.e77985f1d0463b841844",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_subnet.spoke_workload"
+    },
+    {
+      "detailId": "",
+      "field": "virtual_network_name",
+      "from": "azurerm_virtual_network_peering.hub_to_spoke",
+      "id": "edge.e8f75494006c81ceb0e1",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "networking/hub-spoke-topology/peering.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.hub",
+      "via": "azurerm_virtual_network_peering.hub_to_spoke"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network_peering.spoke_to_hub",
+      "id": "edge.e95307d45f8952b584d7",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "networking/hub-spoke-topology/peering.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_virtual_network_peering.spoke_to_hub"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_virtual_network.hub",
+      "id": "edge.eba3172d3016e68ae2a8",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_virtual_network.hub"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.gateway",
+      "id": "edge.efcc1bd51cac440bf001",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 13,
+        "line": 13,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_subnet.gateway"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_virtual_network.spoke",
+      "id": "edge.f2649a7aa5335321d615",
+      "kind": "configured-peering",
+      "source": {
+        "endLine": 24,
+        "line": 15,
+        "path": "networking/hub-spoke-topology/peering.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.hub",
+      "via": "azurerm_virtual_network_peering.spoke_to_hub"
+    },
+    {
+      "detailId": "",
+      "field": "subnet_id",
+      "from": "azurerm_subnet_route_table_association.spoke",
+      "id": "edge.f2a45b7f4169f8c9cf5a",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 57,
+        "line": 57,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.spoke_workload",
+      "via": "azurerm_subnet_route_table_association.spoke"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_network_security_group.hub_shared_services",
+      "id": "edge.f53b1fecad70ee88edfa",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 46,
+        "line": 46,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_network_security_group.hub_shared_services"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_public_ip.firewall",
+      "id": "edge.f688cdcd07057ca654c9",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "networking/hub-spoke-topology/firewall.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_public_ip.firewall"
+    },
+    {
+      "detailId": "",
+      "from": "azurerm_subnet.spoke_workload",
+      "id": "edge.f81a7778c6e775d5f463",
+      "kind": "resource-group-reference",
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.network",
+      "via": "azurerm_subnet.spoke_workload"
+    },
+    {
+      "detailId": "",
+      "field": "network_security_group_id",
+      "from": "azurerm_subnet_network_security_group_association.hub_shared_services",
+      "id": "edge.fb36d8e15642fb721349",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 54,
+        "line": 54,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_network_security_group.hub_shared_services",
+      "via": "azurerm_subnet_network_security_group_association.hub_shared_services"
+    }
+  ],
+  "resources": [
+    {
+      "address": "azurerm_firewall.hub",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.5e812801e53c9f904b9a",
+          "kind": "ip_configuration",
+          "source": {
+            "endLine": 29,
+            "line": 25,
+            "path": "networking/hub-spoke-topology/firewall.tf",
+            "precision": "block"
+          },
+          "values": {
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 26,
+                "line": 26,
+                "path": "networking/hub-spoke-topology/firewall.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "configuration"
+            },
+            "public_ip_address_id": {
+              "display": "azurerm_public_ip.firewall[0].id",
+              "references": [
+                "azurerm_public_ip.firewall"
+              ],
+              "source": {
+                "endLine": 28,
+                "line": 28,
+                "path": "networking/hub-spoke-topology/firewall.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "subnet_id": {
+              "display": "azurerm_subnet.firewall[0].id",
+              "references": [
+                "azurerm_subnet.firewall"
+              ],
+              "source": {
+                "endLine": 27,
+                "line": 27,
+                "path": "networking/hub-spoke-topology/firewall.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.ba68a5d2e5be06bdcde0",
+      "localName": "hub",
+      "resourceType": "azurerm_firewall",
+      "role": "firewall",
+      "source": {
+        "endLine": 30,
+        "line": 15,
+        "path": "networking/hub-spoke-topology/firewall.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Azure Firewall",
+      "values": {
+        "count": {
+          "display": "var.enable_firewall ? 1 : 0",
+          "references": [
+            "var.enable_firewall"
+          ],
+          "source": {
+            "endLine": 16,
+            "line": 16,
+            "path": "networking/hub-spoke-topology/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.network.location",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 18,
+            "line": 18,
+            "path": "networking/hub-spoke-topology/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "var.firewall_name",
+          "references": [
+            "var.firewall_name"
+          ],
+          "source": {
+            "endLine": 17,
+            "line": 17,
+            "path": "networking/hub-spoke-topology/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.network.name",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 19,
+            "line": 19,
+            "path": "networking/hub-spoke-topology/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku_name": {
+          "references": [],
+          "source": {
+            "endLine": 20,
+            "line": 20,
+            "path": "networking/hub-spoke-topology/firewall.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "AZFW_VNet"
+        },
+        "sku_tier": {
+          "display": "var.firewall_sku_tier",
+          "references": [
+            "var.firewall_sku_tier"
+          ],
+          "source": {
+            "endLine": 21,
+            "line": 21,
+            "path": "networking/hub-spoke-topology/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "zones": {
+          "display": "var.firewall_zones",
+          "references": [
+            "var.firewall_zones"
+          ],
+          "source": {
+            "endLine": 22,
+            "line": 22,
+            "path": "networking/hub-spoke-topology/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_management_lock.resource_group",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.b541c296381bc1e169cf",
+      "localName": "resource_group",
+      "resourceType": "azurerm_management_lock",
+      "role": "service",
+      "source": {
+        "endLine": 8,
+        "line": 2,
+        "path": "networking/hub-spoke-topology/management-lock.tf",
+        "precision": "block"
+      },
+      "typeLabel": "management lock",
+      "values": {
+        "count": {
+          "display": "var.enable_resource_lock ? 1 : 0",
+          "references": [
+            "var.enable_resource_lock"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "networking/hub-spoke-topology/management-lock.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "networking/hub-spoke-topology/management-lock.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "lock-network-topology"
+        },
+        "scope": {
+          "display": "azurerm_resource_group.network.id",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "networking/hub-spoke-topology/management-lock.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_network_security_group.hub_shared_services",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.a7cc3bce6706f6dd9702",
+      "localName": "hub_shared_services",
+      "resourceType": "azurerm_network_security_group",
+      "role": "control",
+      "source": {
+        "endLine": 49,
+        "line": 44,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "typeLabel": "NSG",
+      "values": {
+        "location": {
+          "display": "azurerm_resource_group.network.location",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 46,
+            "line": 46,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.naming.hub_nsg_shared_services",
+          "references": [
+            "local.naming"
+          ],
+          "source": {
+            "endLine": 45,
+            "line": 45,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.network.name",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 47,
+            "line": 47,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_network_security_group.spoke",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.74786d84ae474e555be4",
+      "localName": "spoke",
+      "resourceType": "azurerm_network_security_group",
+      "role": "control",
+      "source": {
+        "endLine": 28,
+        "line": 22,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "typeLabel": "NSG",
+      "values": {
+        "for_each": {
+          "display": "local.spokes_by_name",
+          "references": [
+            "local.spokes_by_name"
+          ],
+          "source": {
+            "endLine": 23,
+            "line": 23,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.network.location",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 25,
+            "line": 25,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: each.value",
+          "references": [
+            "each.value"
+          ],
+          "source": {
+            "endLine": 24,
+            "line": 24,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.network.name",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 26,
+            "line": 26,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_public_ip.firewall",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.41a8ffddf7e93f80a0ee",
+      "localName": "firewall",
+      "resourceType": "azurerm_public_ip",
+      "role": "public",
+      "source": {
+        "endLine": 12,
+        "line": 3,
+        "path": "networking/hub-spoke-topology/firewall.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Public IP",
+      "values": {
+        "allocation_method": {
+          "references": [],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "networking/hub-spoke-topology/firewall.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Static"
+        },
+        "count": {
+          "display": "var.enable_firewall ? 1 : 0",
+          "references": [
+            "var.enable_firewall"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "networking/hub-spoke-topology/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.network.location",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "networking/hub-spoke-topology/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.naming.firewall_pip",
+          "references": [
+            "local.naming"
+          ],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "networking/hub-spoke-topology/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.network.name",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "networking/hub-spoke-topology/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "references": [],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "networking/hub-spoke-topology/firewall.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Standard"
+        },
+        "zones": {
+          "display": "var.firewall_zones",
+          "references": [
+            "var.firewall_zones"
+          ],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "networking/hub-spoke-topology/firewall.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_resource_group.network",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.00128f11542c9bb35182",
+      "localName": "network",
+      "resourceType": "azurerm_resource_group",
+      "role": "scope",
+      "source": {
+        "endLine": 6,
+        "line": 2,
+        "path": "networking/hub-spoke-topology/resource-group.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Resource group",
+      "values": {
+        "location": {
+          "display": "local.location",
+          "references": [
+            "local.location"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "networking/hub-spoke-topology/resource-group.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "var.resource_group_name",
+          "references": [
+            "var.resource_group_name"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "networking/hub-spoke-topology/resource-group.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_route_table.spoke",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.db53df806147a5804453",
+          "kind": "route",
+          "source": {
+            "endLine": 51,
+            "line": 46,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "values": {
+            "address_prefix": {
+              "references": [],
+              "source": {
+                "endLine": 48,
+                "line": 48,
+                "path": "networking/hub-spoke-topology/spokes.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "0.0.0.0/0"
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 47,
+                "line": 47,
+                "path": "networking/hub-spoke-topology/spokes.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "default-to-firewall"
+            },
+            "next_hop_in_ip_address": {
+              "display": "azurerm_firewall.hub[0].ip_configuration[0].private_ip_address",
+              "references": [
+                "azurerm_firewall.hub"
+              ],
+              "source": {
+                "endLine": 50,
+                "line": 50,
+                "path": "networking/hub-spoke-topology/spokes.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "next_hop_type": {
+              "references": [],
+              "source": {
+                "endLine": 49,
+                "line": 49,
+                "path": "networking/hub-spoke-topology/spokes.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "VirtualAppliance"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.7e0b1fa7fbd57a19608b",
+      "localName": "spoke",
+      "resourceType": "azurerm_route_table",
+      "role": "control",
+      "source": {
+        "endLine": 52,
+        "line": 38,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Route table",
+      "values": {
+        "bgp_route_propagation_enabled": {
+          "references": [],
+          "source": {
+            "endLine": 43,
+            "line": 43,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "for_each": {
+          "display": "var.enable_firewall ? local.spokes_by_name : {}",
+          "references": [
+            "local.spokes_by_name",
+            "var.enable_firewall"
+          ],
+          "source": {
+            "endLine": 39,
+            "line": 39,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.network.location",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 41,
+            "line": 41,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: azurerm_virtual_network.spoke, each.key",
+          "references": [
+            "azurerm_virtual_network.spoke",
+            "each.key"
+          ],
+          "source": {
+            "endLine": 40,
+            "line": 40,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.network.name",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 42,
+            "line": 42,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.bastion",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.697444955551035eb61e",
+      "localName": "bastion",
+      "resourceType": "azurerm_subnet",
+      "role": "subnet",
+      "source": {
+        "endLine": 33,
+        "line": 28,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet",
+      "values": {
+        "address_prefixes": {
+          "display": "[var.azure_bastion_subnet_prefix]",
+          "references": [
+            "var.azure_bastion_subnet_prefix"
+          ],
+          "source": {
+            "endLine": 32,
+            "line": 32,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.subnet_names.bastion",
+          "references": [
+            "local.subnet_names"
+          ],
+          "source": {
+            "endLine": 29,
+            "line": 29,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.network.name",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 30,
+            "line": 30,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.hub.name",
+          "references": [
+            "azurerm_virtual_network.hub"
+          ],
+          "source": {
+            "endLine": 31,
+            "line": 31,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.firewall",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.79398e83007c280159d5",
+      "localName": "firewall",
+      "resourceType": "azurerm_subnet",
+      "role": "subnet",
+      "source": {
+        "endLine": 25,
+        "line": 19,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet",
+      "values": {
+        "address_prefixes": {
+          "display": "[var.azure_firewall_subnet_prefix]",
+          "references": [
+            "var.azure_firewall_subnet_prefix"
+          ],
+          "source": {
+            "endLine": 24,
+            "line": 24,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "count": {
+          "display": "var.enable_firewall ? 1 : 0",
+          "references": [
+            "var.enable_firewall"
+          ],
+          "source": {
+            "endLine": 20,
+            "line": 20,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.subnet_names.firewall",
+          "references": [
+            "local.subnet_names"
+          ],
+          "source": {
+            "endLine": 21,
+            "line": 21,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.network.name",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 22,
+            "line": 22,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.hub.name",
+          "references": [
+            "azurerm_virtual_network.hub"
+          ],
+          "source": {
+            "endLine": 23,
+            "line": 23,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.gateway",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.ddb37339bbec37103b33",
+      "localName": "gateway",
+      "resourceType": "azurerm_subnet",
+      "role": "subnet",
+      "source": {
+        "endLine": 16,
+        "line": 11,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet",
+      "values": {
+        "address_prefixes": {
+          "display": "[var.gateway_subnet_prefix]",
+          "references": [
+            "var.gateway_subnet_prefix"
+          ],
+          "source": {
+            "endLine": 15,
+            "line": 15,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.subnet_names.gateway",
+          "references": [
+            "local.subnet_names"
+          ],
+          "source": {
+            "endLine": 12,
+            "line": 12,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.network.name",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 13,
+            "line": 13,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.hub.name",
+          "references": [
+            "azurerm_virtual_network.hub"
+          ],
+          "source": {
+            "endLine": 14,
+            "line": 14,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.shared_services",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.431e6bf0a9ae82770ca7",
+      "localName": "shared_services",
+      "resourceType": "azurerm_subnet",
+      "role": "subnet",
+      "source": {
+        "endLine": 41,
+        "line": 36,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet",
+      "values": {
+        "address_prefixes": {
+          "display": "[var.shared_services_subnet_prefix]",
+          "references": [
+            "var.shared_services_subnet_prefix"
+          ],
+          "source": {
+            "endLine": 40,
+            "line": 40,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 37,
+            "line": 37,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "shared-services"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.network.name",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 38,
+            "line": 38,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.hub.name",
+          "references": [
+            "azurerm_virtual_network.hub"
+          ],
+          "source": {
+            "endLine": 39,
+            "line": 39,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.spoke_workload",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.bd40834541d35565141e",
+      "localName": "spoke_workload",
+      "resourceType": "azurerm_subnet",
+      "role": "subnet",
+      "source": {
+        "endLine": 19,
+        "line": 13,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet",
+      "values": {
+        "address_prefixes": {
+          "display": "[each.value.subnet_prefix]",
+          "references": [
+            "each.value"
+          ],
+          "source": {
+            "endLine": 18,
+            "line": 18,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "for_each": {
+          "display": "local.spokes_by_name",
+          "references": [
+            "local.spokes_by_name"
+          ],
+          "source": {
+            "endLine": 14,
+            "line": 14,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "each.value.subnet_name",
+          "references": [
+            "each.value"
+          ],
+          "source": {
+            "endLine": 15,
+            "line": 15,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.network.name",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 16,
+            "line": 16,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.spoke[each.key].name",
+          "references": [
+            "azurerm_virtual_network.spoke",
+            "each.key"
+          ],
+          "source": {
+            "endLine": 17,
+            "line": 17,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.hub_shared_services",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.4bfca4953799f5ffca83",
+      "localName": "hub_shared_services",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "role": "association",
+      "source": {
+        "endLine": 55,
+        "line": 52,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet NSG association",
+      "values": {
+        "network_security_group_id": {
+          "display": "azurerm_network_security_group.hub_shared_services.id",
+          "references": [
+            "azurerm_network_security_group.hub_shared_services"
+          ],
+          "source": {
+            "endLine": 54,
+            "line": 54,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "subnet_id": {
+          "display": "azurerm_subnet.shared_services.id",
+          "references": [
+            "azurerm_subnet.shared_services"
+          ],
+          "source": {
+            "endLine": 53,
+            "line": 53,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.spoke",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.d348419825ab67d3e746",
+      "localName": "spoke",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "role": "association",
+      "source": {
+        "endLine": 35,
+        "line": 31,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet NSG association",
+      "values": {
+        "for_each": {
+          "display": "local.spokes_by_name",
+          "references": [
+            "local.spokes_by_name"
+          ],
+          "source": {
+            "endLine": 32,
+            "line": 32,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "network_security_group_id": {
+          "display": "azurerm_network_security_group.spoke[each.key].id",
+          "references": [
+            "azurerm_network_security_group.spoke",
+            "each.key"
+          ],
+          "source": {
+            "endLine": 34,
+            "line": 34,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "subnet_id": {
+          "display": "azurerm_subnet.spoke_workload[each.key].id",
+          "references": [
+            "azurerm_subnet.spoke_workload",
+            "each.key"
+          ],
+          "source": {
+            "endLine": 33,
+            "line": 33,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet_route_table_association.spoke",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.d3dcc93a1a7ba46f18b1",
+      "localName": "spoke",
+      "resourceType": "azurerm_subnet_route_table_association",
+      "role": "association",
+      "source": {
+        "endLine": 59,
+        "line": 55,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet route association",
+      "values": {
+        "for_each": {
+          "display": "var.enable_firewall ? local.spokes_by_name : {}",
+          "references": [
+            "local.spokes_by_name",
+            "var.enable_firewall"
+          ],
+          "source": {
+            "endLine": 56,
+            "line": 56,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "route_table_id": {
+          "display": "azurerm_route_table.spoke[each.key].id",
+          "references": [
+            "azurerm_route_table.spoke",
+            "each.key"
+          ],
+          "source": {
+            "endLine": 58,
+            "line": 58,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "subnet_id": {
+          "display": "azurerm_subnet.spoke_workload[each.key].id",
+          "references": [
+            "azurerm_subnet.spoke_workload",
+            "each.key"
+          ],
+          "source": {
+            "endLine": 57,
+            "line": 57,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.d19cda3a9715e1113bfe",
+      "localName": "main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "role": "service",
+      "source": {
+        "endLine": 32,
+        "line": 27,
+        "path": "networking/hub-spoke-topology/main.tf",
+        "precision": "block"
+      },
+      "typeLabel": "user assigned identity",
+      "values": {
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 30,
+            "line": 30,
+            "path": "networking/hub-spoke-topology/main.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 28,
+            "line": 28,
+            "path": "networking/hub-spoke-topology/main.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "id-hub-spoke-topology"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 29,
+            "line": 29,
+            "path": "networking/hub-spoke-topology/main.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_virtual_network.hub",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.c6051ee1ca96f58c4fa3",
+      "localName": "hub",
+      "resourceType": "azurerm_virtual_network",
+      "role": "network",
+      "source": {
+        "endLine": 8,
+        "line": 2,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Virtual network",
+      "values": {
+        "address_space": {
+          "display": "[var.hub_address_space]",
+          "references": [
+            "var.hub_address_space"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.network.location",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "var.hub_vnet_name",
+          "references": [
+            "var.hub_vnet_name"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.network.name",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "networking/hub-spoke-topology/hub-vnet.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_virtual_network.spoke",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.ef0aa53e7e7d99af78f2",
+      "localName": "spoke",
+      "resourceType": "azurerm_virtual_network",
+      "role": "network",
+      "source": {
+        "endLine": 10,
+        "line": 3,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Virtual network",
+      "values": {
+        "address_space": {
+          "display": "[each.value.address_space]",
+          "references": [
+            "each.value"
+          ],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "for_each": {
+          "display": "local.spokes_by_name",
+          "references": [
+            "local.spokes_by_name"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.network.location",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "each.value.vnet_name",
+          "references": [
+            "each.value"
+          ],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.network.name",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "networking/hub-spoke-topology/spokes.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_virtual_network_peering.hub_to_spoke",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.1044af2ff1ad0e94f06b",
+      "localName": "hub_to_spoke",
+      "resourceType": "azurerm_virtual_network_peering",
+      "role": "association",
+      "source": {
+        "endLine": 12,
+        "line": 3,
+        "path": "networking/hub-spoke-topology/peering.tf",
+        "precision": "block"
+      },
+      "typeLabel": "VNet peering",
+      "values": {
+        "allow_forwarded_traffic": {
+          "references": [],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "networking/hub-spoke-topology/peering.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "allow_gateway_transit": {
+          "display": "var.enable_gateway_transit",
+          "references": [
+            "var.enable_gateway_transit"
+          ],
+          "source": {
+            "endLine": 11,
+            "line": 11,
+            "path": "networking/hub-spoke-topology/peering.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "allow_virtual_network_access": {
+          "references": [],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "networking/hub-spoke-topology/peering.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "for_each": {
+          "display": "local.spokes_by_name",
+          "references": [
+            "local.spokes_by_name"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "networking/hub-spoke-topology/peering.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: azurerm_virtual_network.spoke, each.key, var.hub_vnet_name",
+          "references": [
+            "azurerm_virtual_network.spoke",
+            "each.key",
+            "var.hub_vnet_name"
+          ],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "networking/hub-spoke-topology/peering.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "remote_virtual_network_id": {
+          "display": "azurerm_virtual_network.spoke[each.key].id",
+          "references": [
+            "azurerm_virtual_network.spoke",
+            "each.key"
+          ],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "networking/hub-spoke-topology/peering.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.network.name",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "networking/hub-spoke-topology/peering.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.hub.name",
+          "references": [
+            "azurerm_virtual_network.hub"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "networking/hub-spoke-topology/peering.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_virtual_network_peering.spoke_to_hub",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.0805df0aad74484f6f8b",
+      "localName": "spoke_to_hub",
+      "resourceType": "azurerm_virtual_network_peering",
+      "role": "association",
+      "source": {
+        "endLine": 24,
+        "line": 15,
+        "path": "networking/hub-spoke-topology/peering.tf",
+        "precision": "block"
+      },
+      "typeLabel": "VNet peering",
+      "values": {
+        "allow_forwarded_traffic": {
+          "references": [],
+          "source": {
+            "endLine": 22,
+            "line": 22,
+            "path": "networking/hub-spoke-topology/peering.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "allow_virtual_network_access": {
+          "references": [],
+          "source": {
+            "endLine": 21,
+            "line": 21,
+            "path": "networking/hub-spoke-topology/peering.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "for_each": {
+          "display": "local.spokes_by_name",
+          "references": [
+            "local.spokes_by_name"
+          ],
+          "source": {
+            "endLine": 16,
+            "line": 16,
+            "path": "networking/hub-spoke-topology/peering.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: azurerm_virtual_network.spoke, each.key, var.hub_vnet_name",
+          "references": [
+            "azurerm_virtual_network.spoke",
+            "each.key",
+            "var.hub_vnet_name"
+          ],
+          "source": {
+            "endLine": 17,
+            "line": 17,
+            "path": "networking/hub-spoke-topology/peering.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "remote_virtual_network_id": {
+          "display": "azurerm_virtual_network.hub.id",
+          "references": [
+            "azurerm_virtual_network.hub"
+          ],
+          "source": {
+            "endLine": 20,
+            "line": 20,
+            "path": "networking/hub-spoke-topology/peering.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.network.name",
+          "references": [
+            "azurerm_resource_group.network"
+          ],
+          "source": {
+            "endLine": 18,
+            "line": 18,
+            "path": "networking/hub-spoke-topology/peering.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "use_remote_gateways": {
+          "display": "var.allow_gateway_transit_to_spokes",
+          "references": [
+            "var.allow_gateway_transit_to_spokes"
+          ],
+          "source": {
+            "endLine": 23,
+            "line": 23,
+            "path": "networking/hub-spoke-topology/peering.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.spoke[each.key].name",
+          "references": [
+            "azurerm_virtual_network.spoke",
+            "each.key"
+          ],
+          "source": {
+            "endLine": 19,
+            "line": 19,
+            "path": "networking/hub-spoke-topology/peering.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    }
+  ],
+  "sourceDirectory": "networking/hub-spoke-topology",
+  "status": "diagnostic-draft",
+  "version": "1.0.0"
+}

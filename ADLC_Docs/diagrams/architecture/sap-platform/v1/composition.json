@@ -1,0 +1,889 @@
+{
+  "scenes": [
+    {
+      "edges": [
+        {
+          "badge": [
+            282.5,
+            579.0
+          ],
+          "evidence": [
+            {
+              "field": "network_interface_id",
+              "owner": "azurerm_network_interface_backend_address_pool_association.ascs",
+              "source": {
+                "endLine": 101,
+                "line": 101,
+                "path": "industry/sap-on-azure/compute-ascs.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_network_interface.ascs"
+            },
+            {
+              "field": "backend_address_pool_id",
+              "owner": "azurerm_network_interface_backend_address_pool_association.ascs",
+              "source": {
+                "endLine": 103,
+                "line": 103,
+                "path": "industry/sap-on-azure/compute-ascs.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_lb_backend_address_pool.ascs"
+            },
+            {
+              "field": "loadbalancer_id",
+              "owner": "azurerm_lb_backend_address_pool.ascs",
+              "source": {
+                "endLine": 51,
+                "line": 51,
+                "path": "industry/sap-on-azure/compute-ascs.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_lb.ascs"
+            },
+            {
+              "field": "network_interface_ids",
+              "owner": "azurerm_linux_virtual_machine.ascs",
+              "source": {
+                "endLine": 122,
+                "line": 122,
+                "path": "industry/sap-on-azure/compute-ascs.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_network_interface.ascs"
+            }
+          ],
+          "from": "ascslb",
+          "id": "edge.1",
+          "label": "Internal LB backend pool is associated with ASCS VM network interfaces",
+          "points": [
+            [
+              355,
+              579
+            ],
+            [
+              210,
+              579
+            ],
+            [
+              210,
+              473
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_lb_backend_address_pool.ascs",
+            "azurerm_linux_virtual_machine.ascs",
+            "azurerm_network_interface_backend_address_pool_association.ascs"
+          ],
+          "to": "ascs",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            995.0,
+            496.5
+          ],
+          "evidence": [
+            {
+              "field": "network_interface_id",
+              "owner": "azurerm_network_interface_backend_address_pool_association.hana",
+              "source": {
+                "endLine": 89,
+                "line": 89,
+                "path": "industry/sap-on-azure/compute-hana.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_network_interface.hana"
+            },
+            {
+              "field": "backend_address_pool_id",
+              "owner": "azurerm_network_interface_backend_address_pool_association.hana",
+              "source": {
+                "endLine": 91,
+                "line": 91,
+                "path": "industry/sap-on-azure/compute-hana.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_lb_backend_address_pool.hana"
+            },
+            {
+              "field": "loadbalancer_id",
+              "owner": "azurerm_lb_backend_address_pool.hana",
+              "source": {
+                "endLine": 40,
+                "line": 40,
+                "path": "industry/sap-on-azure/compute-hana.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_lb.hana"
+            },
+            {
+              "field": "network_interface_ids",
+              "owner": "azurerm_linux_virtual_machine.hana",
+              "source": {
+                "endLine": 110,
+                "line": 110,
+                "path": "industry/sap-on-azure/compute-hana.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_network_interface.hana"
+            }
+          ],
+          "from": "hanalb",
+          "id": "edge.2",
+          "label": "Internal LB backend pool is associated with HANA VM network interfaces",
+          "points": [
+            [
+              995,
+              520
+            ],
+            [
+              995,
+              473
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_lb_backend_address_pool.hana",
+            "azurerm_linux_virtual_machine.hana",
+            "azurerm_network_interface_backend_address_pool_association.hana"
+          ],
+          "to": "hana",
+          "tone": "control"
+        }
+      ],
+      "height": 1180,
+      "id": "overview",
+      "items": [
+        {
+          "detail": "Five declared subnets",
+          "icon": "azurerm_virtual_network",
+          "id": "vnet",
+          "kind": "boundary",
+          "label": "SAP virtual network",
+          "parent": null,
+          "rect": [
+            45,
+            170,
+            1200,
+            870
+          ],
+          "refs": [
+            "azurerm_virtual_network.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "",
+          "icon": "azurerm_subnet",
+          "id": "appnet",
+          "kind": "boundary",
+          "label": "Application subnet",
+          "parent": "vnet",
+          "rect": [
+            80,
+            260,
+            680,
+            390
+          ],
+          "refs": [
+            "azurerm_subnet.app"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Via ASCS network interfaces",
+          "icon": "azurerm_linux_virtual_machine",
+          "id": "ascs",
+          "kind": "symbol",
+          "label": "ASCS VM family",
+          "parent": "appnet",
+          "rect": [
+            115,
+            355,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_linux_virtual_machine.ascs",
+            "azurerm_network_interface.ascs"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Via application NICs",
+          "icon": "azurerm_linux_virtual_machine",
+          "id": "apps",
+          "kind": "symbol",
+          "label": "Application VM family",
+          "parent": "appnet",
+          "rect": [
+            495,
+            355,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_linux_virtual_machine.app",
+            "azurerm_network_interface.app"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Conditional backend binding",
+          "icon": "azurerm_lb",
+          "id": "ascslb",
+          "kind": "symbol",
+          "label": "ASCS internal LB",
+          "parent": "appnet",
+          "rect": [
+            355,
+            520,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_lb.ascs",
+            "azurerm_lb_backend_address_pool.ascs",
+            "azurerm_lb_probe.ascs",
+            "azurerm_lb_rule.ascs"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "",
+          "icon": "azurerm_subnet",
+          "id": "dbnet",
+          "kind": "boundary",
+          "label": "Database subnet",
+          "parent": "vnet",
+          "rect": [
+            805,
+            260,
+            400,
+            390
+          ],
+          "refs": [
+            "azurerm_subnet.db"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Via HANA network interfaces",
+          "icon": "azurerm_linux_virtual_machine",
+          "id": "hana",
+          "kind": "symbol",
+          "label": "HANA VM family",
+          "parent": "dbnet",
+          "rect": [
+            900,
+            355,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_linux_virtual_machine.hana",
+            "azurerm_network_interface.hana"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Conditional backend binding",
+          "icon": "azurerm_lb",
+          "id": "hanalb",
+          "kind": "symbol",
+          "label": "HANA internal LB",
+          "parent": "dbnet",
+          "rect": [
+            900,
+            520,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_lb.hana",
+            "azurerm_lb_backend_address_pool.hana",
+            "azurerm_lb_probe.hana",
+            "azurerm_lb_rule.hana"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Declared management boundary",
+          "icon": "azurerm_subnet",
+          "id": "mgmt",
+          "kind": "boundary",
+          "label": "Management subnet",
+          "parent": "vnet",
+          "rect": [
+            80,
+            700,
+            310,
+            250
+          ],
+          "refs": [
+            "azurerm_subnet.mgmt"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Optional volume declarations",
+          "icon": "azurerm_subnet",
+          "id": "anfnet",
+          "kind": "boundary",
+          "label": "NetApp subnet",
+          "parent": "vnet",
+          "rect": [
+            425,
+            700,
+            370,
+            250
+          ],
+          "refs": [
+            "azurerm_subnet.anf"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Conditional host",
+          "icon": "azurerm_subnet",
+          "id": "bastionnet",
+          "kind": "boundary",
+          "label": "Bastion subnet",
+          "parent": "vnet",
+          "rect": [
+            830,
+            700,
+            375,
+            250
+          ],
+          "refs": [
+            "azurerm_subnet.bastion"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Conditional",
+          "icon": "azurerm_bastion_host",
+          "id": "bastion",
+          "kind": "symbol",
+          "label": "Azure Bastion",
+          "parent": "bastionnet",
+          "rect": [
+            920,
+            795,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_bastion_host.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Network ACL references",
+          "icon": "azurerm_key_vault",
+          "id": "vault",
+          "kind": "symbol",
+          "label": "Key Vault",
+          "parent": null,
+          "rect": [
+            1300,
+            365,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_key_vault.main"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "ANF volumes reference this subnet. Mounts and NFS reachability are not proven.",
+          "title": "Volume placement",
+          "tone": "network",
+          "width": 295,
+          "x": 460,
+          "y": 810
+        },
+        {
+          "body": "VM families are not expanded from count. NIC bindings support the shown placement; no application-to-HANA request path or clustering behavior is fabricated.",
+          "title": "Interpretation",
+          "tone": "control",
+          "width": 1450,
+          "x": 60,
+          "y": 1080
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "Count-based VM families; source references establish placement, not SAP installation",
+      "title": "SAP: application and database infrastructure",
+      "width": 1560
+    },
+    {
+      "edges": [
+        {
+          "badge": [
+            545.0,
+            240.0
+          ],
+          "evidence": [
+            {
+              "field": "managed_disk_id",
+              "owner": "azurerm_virtual_machine_data_disk_attachment.hana_data",
+              "source": {
+                "endLine": 155,
+                "line": 155,
+                "path": "industry/sap-on-azure/compute-hana.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_managed_disk.hana_data"
+            },
+            {
+              "field": "virtual_machine_id",
+              "owner": "azurerm_virtual_machine_data_disk_attachment.hana_data",
+              "source": {
+                "endLine": 156,
+                "line": 156,
+                "path": "industry/sap-on-azure/compute-hana.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_linux_virtual_machine.hana"
+            }
+          ],
+          "from": "data",
+          "id": "edge.1",
+          "label": "HANA data disk attachment",
+          "points": [
+            [
+              280,
+              364
+            ],
+            [
+              350,
+              364
+            ],
+            [
+              350,
+              240
+            ],
+            [
+              740,
+              240
+            ],
+            [
+              740,
+              480
+            ],
+            [
+              800,
+              480
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_virtual_machine_data_disk_attachment.hana_data"
+          ],
+          "to": "hana",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            710.0,
+            432.0
+          ],
+          "evidence": [
+            {
+              "field": "managed_disk_id",
+              "owner": "azurerm_virtual_machine_data_disk_attachment.hana_log",
+              "source": {
+                "endLine": 176,
+                "line": 176,
+                "path": "industry/sap-on-azure/compute-hana.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_managed_disk.hana_log"
+            },
+            {
+              "field": "virtual_machine_id",
+              "owner": "azurerm_virtual_machine_data_disk_attachment.hana_log",
+              "source": {
+                "endLine": 177,
+                "line": 177,
+                "path": "industry/sap-on-azure/compute-hana.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_linux_virtual_machine.hana"
+            }
+          ],
+          "from": "log",
+          "id": "edge.2",
+          "label": "HANA log disk attachment",
+          "points": [
+            [
+              615,
+              364
+            ],
+            [
+              710,
+              364
+            ],
+            [
+              710,
+              500
+            ],
+            [
+              800,
+              500
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_virtual_machine_data_disk_attachment.hana_log"
+          ],
+          "to": "hana",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            545.0,
+            900.0
+          ],
+          "evidence": [
+            {
+              "field": "managed_disk_id",
+              "owner": "azurerm_virtual_machine_data_disk_attachment.hana_shared",
+              "source": {
+                "endLine": 197,
+                "line": 197,
+                "path": "industry/sap-on-azure/compute-hana.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_managed_disk.hana_shared"
+            },
+            {
+              "field": "virtual_machine_id",
+              "owner": "azurerm_virtual_machine_data_disk_attachment.hana_shared",
+              "source": {
+                "endLine": 198,
+                "line": 198,
+                "path": "industry/sap-on-azure/compute-hana.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_linux_virtual_machine.hana"
+            }
+          ],
+          "from": "shared",
+          "id": "edge.3",
+          "label": "HANA shared disk attachment",
+          "points": [
+            [
+              280,
+              674
+            ],
+            [
+              350,
+              674
+            ],
+            [
+              350,
+              900
+            ],
+            [
+              740,
+              900
+            ],
+            [
+              740,
+              550
+            ],
+            [
+              800,
+              550
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_virtual_machine_data_disk_attachment.hana_shared"
+          ],
+          "to": "hana",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            710.0,
+            602.0
+          ],
+          "evidence": [
+            {
+              "field": "managed_disk_id",
+              "owner": "azurerm_virtual_machine_data_disk_attachment.hana_backup",
+              "source": {
+                "endLine": 218,
+                "line": 218,
+                "path": "industry/sap-on-azure/compute-hana.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_managed_disk.hana_backup"
+            },
+            {
+              "field": "virtual_machine_id",
+              "owner": "azurerm_virtual_machine_data_disk_attachment.hana_backup",
+              "source": {
+                "endLine": 219,
+                "line": 219,
+                "path": "industry/sap-on-azure/compute-hana.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_linux_virtual_machine.hana"
+            }
+          ],
+          "from": "backup",
+          "id": "edge.4",
+          "label": "HANA backup disk attachment",
+          "points": [
+            [
+              615,
+              674
+            ],
+            [
+              710,
+              674
+            ],
+            [
+              710,
+              530
+            ],
+            [
+              800,
+              530
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_virtual_machine_data_disk_attachment.hana_backup"
+          ],
+          "to": "hana",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            1100.0,
+            419.0
+          ],
+          "evidence": [
+            {
+              "field": "proximity_placement_group_id",
+              "owner": "azurerm_linux_virtual_machine.hana",
+              "source": {
+                "endLine": 107,
+                "line": 107,
+                "path": "industry/sap-on-azure/compute-hana.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_proximity_placement_group.main"
+            }
+          ],
+          "from": "hana",
+          "id": "edge.5",
+          "label": "HANA VM proximity_placement_group_id reference",
+          "points": [
+            [
+              990,
+              514
+            ],
+            [
+              1100,
+              514
+            ],
+            [
+              1100,
+              324
+            ],
+            [
+              1200,
+              324
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_linux_virtual_machine.hana"
+          ],
+          "to": "ppg",
+          "tone": "control"
+        }
+      ],
+      "height": 1120,
+      "id": "engineering",
+      "items": [
+        {
+          "detail": "Four disk families; explicit VM attachments",
+          "icon": null,
+          "id": "diskzone",
+          "kind": "zone",
+          "label": "HANA managed disks",
+          "parent": null,
+          "rect": [
+            50,
+            180,
+            650,
+            670
+          ],
+          "refs": [],
+          "tone": "network"
+        },
+        {
+          "detail": "Symbolic disk family",
+          "icon": "azurerm_managed_disk",
+          "id": "data",
+          "kind": "symbol",
+          "label": "Data disks",
+          "parent": "diskzone",
+          "rect": [
+            90,
+            305,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_managed_disk.hana_data"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Symbolic disk family",
+          "icon": "azurerm_managed_disk",
+          "id": "log",
+          "kind": "symbol",
+          "label": "Log disks",
+          "parent": "diskzone",
+          "rect": [
+            425,
+            305,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_managed_disk.hana_log"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Symbolic disk family",
+          "icon": "azurerm_managed_disk",
+          "id": "shared",
+          "kind": "symbol",
+          "label": "Shared disks",
+          "parent": "diskzone",
+          "rect": [
+            90,
+            615,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_managed_disk.hana_shared"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Symbolic disk family",
+          "icon": "azurerm_managed_disk",
+          "id": "backup",
+          "kind": "symbol",
+          "label": "Backup disks",
+          "parent": "diskzone",
+          "rect": [
+            425,
+            615,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_managed_disk.hana_backup"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Disk attachment target",
+          "icon": "azurerm_linux_virtual_machine",
+          "id": "hana",
+          "kind": "symbol",
+          "label": "HANA VM family",
+          "parent": null,
+          "rect": [
+            800,
+            455,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_linux_virtual_machine.hana"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Referenced by VM families",
+          "icon": "azurerm_proximity_placement_group",
+          "id": "ppg",
+          "kind": "symbol",
+          "label": "Placement group",
+          "parent": null,
+          "rect": [
+            1200,
+            265,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_proximity_placement_group.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Optional pool and volumes",
+          "icon": "azurerm_netapp_account",
+          "id": "anf",
+          "kind": "symbol",
+          "label": "Azure NetApp Files",
+          "parent": null,
+          "rect": [
+            1200,
+            655,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_netapp_account.main",
+            "azurerm_netapp_pool.main",
+            "azurerm_netapp_volume.sapmnt",
+            "azurerm_netapp_volume.hana_data",
+            "azurerm_netapp_volume.hana_log",
+            "azurerm_netapp_volume.hana_shared"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "Internal load balancer rules and probes remain in the configuration explorer. They do not establish a Pacemaker cluster, HANA replication or NetApp mounts. The separate managed-disk attachments are explicit in source.",
+          "title": "HA and NFS limits",
+          "tone": "control",
+          "width": 1410,
+          "x": 65,
+          "y": 965
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "Declared disk attachments, placement groups and optional shared storage",
+      "title": "SAP: HANA storage and availability controls",
+      "width": 1560
+    }
+  ],
+  "version": "1.0.0"
+}

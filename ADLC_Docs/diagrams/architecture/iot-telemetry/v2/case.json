@@ -1,0 +1,25 @@
+{
+  "domains": [
+    "integration-messaging-api-management",
+    "serverless-event-driven",
+    "analytics-data-engineering",
+    "nosql-storage-cache"
+  ],
+  "id": "iot-telemetry",
+  "notes": [
+    "Connections show configured IoT endpoints, Stream Analytics bindings and Function app settings, not observed telemetry delivery or deployed function triggers.",
+    "IoT and DPS credential references are represented only by resource-reference proofs; credential values are excluded.",
+    "The original IoT architecture link now redirects to the Azure IoT introduction. No device inventory or IoT Edge deployment is inferred."
+  ],
+  "previousVersion": "v1",
+  "reference": {
+    "current": "https://learn.microsoft.com/en-us/azure/iot/iot-introduction",
+    "originFile": "industry/iot-hub-architecture/README.md",
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/iot",
+    "reviewedOn": "2026-10-25"
+  },
+  "source": "industry/iot-hub-architecture",
+  "summary": "IoT Hub routing, device provisioning, Event Hubs, Stream Analytics, Functions and warm/cold data destinations.",
+  "teamVersion": "v2",
+  "title": "IoT telemetry processing"
+}

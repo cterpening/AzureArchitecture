@@ -1,0 +1,23 @@
+{
+  "domains": [
+    "analytics-data-engineering",
+    "relational-data"
+  ],
+  "id": "streaming-analytics",
+  "notes": [
+    "Many variables and locals referenced by this module are undeclared, including the transformation query. A structurally connected pipeline is not a runnable deployment.",
+    "This source declares SQL and blob outputs. The Microsoft reference uses a different streaming scenario; Cosmos DB and Power BI are not invented here.",
+    "Conditional output resources remain symbolic. SQL firewall and retention settings are declarations, not effective security or retention evidence."
+  ],
+  "previousVersion": "v1",
+  "reference": {
+    "current": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/data/stream-processing-stream-analytics",
+    "originFile": "data/real-time-analytics-stream-analytics/README.md",
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/data/stream-processing-stream-analytics",
+    "reviewedOn": "2026-10-25"
+  },
+  "source": "data/real-time-analytics-stream-analytics",
+  "summary": "Event Hubs input bindings, Stream Analytics, conditional SQL and blob outputs, and declared data controls.",
+  "teamVersion": "v2",
+  "title": "Streaming analytics and SQL outputs"
+}

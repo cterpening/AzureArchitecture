@@ -1,0 +1,35 @@
+{
+  "cloudValidation": "not-run",
+  "declarations": 41,
+  "files": {
+    "architecture.drawio": "03138db918552de411aa19e97c0ef3bc8a0b61a102fc3dca5524fa833f2491e3",
+    "assets/icons/154c416cc15b95b7c6c1ab61a5ecb33f14845197b7d163bd9dc6f1968c14be1e.svg": "154c416cc15b95b7c6c1ab61a5ecb33f14845197b7d163bd9dc6f1968c14be1e",
+    "assets/icons/17ba16b418d7110c555190e7265eb5441b5058132727fb83df57f6384bc0db22.svg": "17ba16b418d7110c555190e7265eb5441b5058132727fb83df57f6384bc0db22",
+    "assets/icons/64a5e75ecef2f9f69067faa2eb131266cb8f2858706f8ab74bfea5ad0d98b14d.svg": "64a5e75ecef2f9f69067faa2eb131266cb8f2858706f8ab74bfea5ad0d98b14d",
+    "assets/icons/6a42c15570ee4715c73a44e47f451f4c3ebb6db197862a54da0802700a5a99c9.svg": "6a42c15570ee4715c73a44e47f451f4c3ebb6db197862a54da0802700a5a99c9",
+    "assets/icons/7d3c33e355b9e180bb96491492ff856e379c27b3e7920526e2552c9b1593d3cb.svg": "7d3c33e355b9e180bb96491492ff856e379c27b3e7920526e2552c9b1593d3cb",
+    "assets/icons/cf4023ddaa11961904e1e4601864ccd20b9f60686cb38ad7f8ff8385d855c4de.svg": "cf4023ddaa11961904e1e4601864ccd20b9f60686cb38ad7f8ff8385d855c4de",
+    "assets/icons/f36f20495639268f84b6ab101949b630fc89923ed7e1b4c6242dbcca933e0e15.svg": "f36f20495639268f84b6ab101949b630fc89923ed7e1b4c6242dbcca933e0e15",
+    "case.json": "cef2d952eba2ca31a033da87dd4368cfd2c747ddf6005775edd763bb36947e6a",
+    "composition.json": "6df06c67e3e03f68c01bafe3f4cfab12d175e876c9249e80d304c9dc37d47f06",
+    "coverage.json": "d4f466aa076282162fc732677da4e62d9b6fdc3819d9ca38d21842c1fae4b408",
+    "engineering.svg": "1fd5f22fd39370425fd21c28be1a6dfdfd46b299df2be8605c57fed0a08d9968",
+    "facts.json": "287bbce1d9d8cf43dff0c6dbacf1840dd794b85eafde15598ab2ae278e9ae1c1",
+    "icon-manifest.json": "709bff724e23c227f756ce19d9fc3f591454f704ded367bfd7f4a927732b2fdf",
+    "index.html": "7777d75999b78c67e02d4d03ad62395a4abe93f5bfea75a4ea7f26ca89e4be43",
+    "model.json": "0043326531737ab527be044800d1f9cfee7734f3ea9dd1982a2e97aa176399f0",
+    "overview.svg": "61a0bf95d3caeb85638304b1bf8d2a6f87aec7d27586ae5c33d488c4ee463236",
+    "source-manifest.json": "4b11e7ed528f03bc30811a2946f7ec3dc37213fd5231f8aee6f264b7ec8e45e1"
+  },
+  "generator": "target-composition-pilot/1.0.0",
+  "graphContract": "passed",
+  "icons": "complete",
+  "providerValidation": "not-run",
+  "resources": 40,
+  "status": "diagnostic-draft",
+  "views": [
+    "overview",
+    "engineering"
+  ],
+  "visualReview": "separate receipt"
+}

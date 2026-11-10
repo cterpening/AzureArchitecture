@@ -1,0 +1,966 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_arc_kubernetes_cluster.clusters",
+      "resourceType": "azurerm_arc_kubernetes_cluster",
+      "source": {
+        "endLine": 31,
+        "line": 13,
+        "path": "industry/azure-arc/arc-kubernetes.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_arc_kubernetes_cluster_extension.container_insights",
+      "resourceType": "azurerm_arc_kubernetes_cluster_extension",
+      "source": {
+        "endLine": 54,
+        "line": 37,
+        "path": "industry/azure-arc/arc-kubernetes.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_arc_kubernetes_flux_configuration.gitops",
+      "resourceType": "azurerm_arc_kubernetes_flux_configuration",
+      "source": {
+        "endLine": 85,
+        "line": 60,
+        "path": "industry/azure-arc/arc-kubernetes.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_arc_machine_extension.dependency_agent",
+      "resourceType": "azurerm_arc_machine_extension",
+      "source": {
+        "endLine": 85,
+        "line": 73,
+        "path": "industry/azure-arc/arc-servers.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_arc_machine_extension.mma",
+      "resourceType": "azurerm_arc_machine_extension",
+      "source": {
+        "endLine": 67,
+        "line": 47,
+        "path": "industry/azure-arc/arc-servers.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_automation_account.main",
+      "resourceType": "azurerm_automation_account",
+      "source": {
+        "endLine": 14,
+        "line": 1,
+        "path": "industry/azure-arc/automation.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 17,
+        "line": 1,
+        "path": "industry/azure-arc/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_linked_service.automation",
+      "resourceType": "azurerm_log_analytics_linked_service",
+      "source": {
+        "endLine": 22,
+        "line": 16,
+        "path": "industry/azure-arc/automation.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_solution.change_tracking",
+      "resourceType": "azurerm_log_analytics_solution",
+      "source": {
+        "endLine": 41,
+        "line": 27,
+        "path": "industry/azure-arc/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_solution.update_management",
+      "resourceType": "azurerm_log_analytics_solution",
+      "source": {
+        "endLine": 59,
+        "line": 43,
+        "path": "industry/azure-arc/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_log_analytics_solution.vm_insights",
+      "resourceType": "azurerm_log_analytics_solution",
+      "source": {
+        "endLine": 25,
+        "line": 11,
+        "path": "industry/azure-arc/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 9,
+        "line": 1,
+        "path": "industry/azure-arc/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.main",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 75,
+        "line": 61,
+        "path": "industry/azure-arc/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_policy_definition.require_mma",
+      "resourceType": "azurerm_policy_definition",
+      "source": {
+        "endLine": 68,
+        "line": 39,
+        "path": "industry/azure-arc/policy.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "industry/azure-arc/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group_policy_assignment.arc_governance",
+      "resourceType": "azurerm_resource_group_policy_assignment",
+      "source": {
+        "endLine": 24,
+        "line": 10,
+        "path": "industry/azure-arc/policy.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group_policy_assignment.require_mma",
+      "resourceType": "azurerm_resource_group_policy_assignment",
+      "source": {
+        "endLine": 75,
+        "line": 70,
+        "path": "industry/azure-arc/policy.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.arc_law_contributor",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 22,
+        "line": 18,
+        "path": "industry/azure-arc/arc-servers.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.arc_onboarding_role",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 16,
+        "line": 12,
+        "path": "industry/azure-arc/arc-servers.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.automation_contributor",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 30,
+        "line": 24,
+        "path": "industry/azure-arc/automation.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.kv_arc_secrets_user",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 29,
+        "line": 25,
+        "path": "industry/azure-arc/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.kv_deployer_admin",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 23,
+        "line": 19,
+        "path": "industry/azure-arc/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.policy_contributor",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 33,
+        "line": 27,
+        "path": "industry/azure-arc/policy.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.arc_onboarding",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 10,
+        "line": 5,
+        "path": "industry/azure-arc/arc-servers.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "fieldsUnprojected": [
+    {
+      "block": "resource",
+      "field": "agent_public_key_certificate",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_arc_kubernetes_cluster.clusters",
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "industry/azure-arc/arc-kubernetes.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_arc_kubernetes_cluster.clusters",
+      "source": {
+        "endLine": 25,
+        "line": 25,
+        "path": "industry/azure-arc/arc-kubernetes.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "configuration_settings",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_arc_kubernetes_cluster_extension.container_insights",
+      "source": {
+        "endLine": 51,
+        "line": 48,
+        "path": "industry/azure-arc/arc-kubernetes.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_arc_machine_extension.dependency_agent",
+      "source": {
+        "endLine": 82,
+        "line": 82,
+        "path": "industry/azure-arc/arc-servers.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "protected_settings",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_arc_machine_extension.mma",
+      "source": {
+        "endLine": 62,
+        "line": 60,
+        "path": "industry/azure-arc/arc-servers.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "settings",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_arc_machine_extension.mma",
+      "source": {
+        "endLine": 58,
+        "line": 56,
+        "path": "industry/azure-arc/arc-servers.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_arc_machine_extension.mma",
+      "source": {
+        "endLine": 64,
+        "line": 64,
+        "path": "industry/azure-arc/arc-servers.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_automation_account.main",
+      "source": {
+        "endLine": 13,
+        "line": 13,
+        "path": "industry/azure-arc/automation.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "industry/azure-arc/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "industry/azure-arc/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_log_analytics_solution.change_tracking",
+      "source": {
+        "endLine": 40,
+        "line": 40,
+        "path": "industry/azure-arc/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/plan[@L35]",
+      "field": "product",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_log_analytics_solution.change_tracking",
+      "source": {
+        "endLine": 37,
+        "line": 37,
+        "path": "industry/azure-arc/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_log_analytics_solution.vm_insights",
+      "source": {
+        "endLine": 24,
+        "line": 24,
+        "path": "industry/azure-arc/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/plan[@L19]",
+      "field": "product",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_log_analytics_solution.vm_insights",
+      "source": {
+        "endLine": 21,
+        "line": 21,
+        "path": "industry/azure-arc/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "industry/azure-arc/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "description",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_policy_definition.require_mma",
+      "source": {
+        "endLine": 44,
+        "line": 44,
+        "path": "industry/azure-arc/policy.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "metadata",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_policy_definition.require_mma",
+      "source": {
+        "endLine": 49,
+        "line": 46,
+        "path": "industry/azure-arc/policy.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "policy_rule",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_policy_definition.require_mma",
+      "source": {
+        "endLine": 67,
+        "line": 51,
+        "path": "industry/azure-arc/policy.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "industry/azure-arc/resource-group.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "description",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group_policy_assignment.arc_governance",
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "industry/azure-arc/policy.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_user_assigned_identity.arc_onboarding",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "industry/azure-arc/arc-servers.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "omittedResources": [
+        "azurerm_arc_machine_extension.dependency_agent",
+        "azurerm_arc_machine_extension.mma",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_linked_service.automation",
+        "azurerm_log_analytics_solution.change_tracking",
+        "azurerm_log_analytics_solution.vm_insights",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_policy_definition.require_mma",
+        "azurerm_resource_group.main",
+        "azurerm_resource_group_policy_assignment.arc_governance",
+        "azurerm_resource_group_policy_assignment.require_mma",
+        "azurerm_role_assignment.arc_law_contributor",
+        "azurerm_role_assignment.arc_onboarding_role",
+        "azurerm_role_assignment.automation_contributor",
+        "azurerm_role_assignment.kv_arc_secrets_user",
+        "azurerm_role_assignment.kv_deployer_admin",
+        "azurerm_role_assignment.policy_contributor",
+        "azurerm_user_assigned_identity.arc_onboarding"
+      ],
+      "page": "map-overview",
+      "resources": [
+        "azurerm_arc_kubernetes_cluster.clusters",
+        "azurerm_arc_kubernetes_cluster_extension.container_insights",
+        "azurerm_arc_kubernetes_flux_configuration.gitops",
+        "azurerm_automation_account.main",
+        "azurerm_log_analytics_workspace.main"
+      ],
+      "settings": [
+        "azurerm_arc_kubernetes_cluster.clusters|resource/identity[@L21]|type|22",
+        "azurerm_arc_kubernetes_cluster.clusters|resource|for_each|14",
+        "azurerm_automation_account.main|resource/identity[@L9]|type|10",
+        "azurerm_automation_account.main|resource|count|2",
+        "azurerm_automation_account.main|resource|sku_name|7",
+        "azurerm_log_analytics_workspace.main|resource|count|2",
+        "azurerm_log_analytics_workspace.main|resource|retention_in_days|7",
+        "azurerm_log_analytics_workspace.main|resource|sku|6"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_arc_kubernetes_cluster.clusters",
+        "azurerm_arc_kubernetes_cluster_extension.container_insights",
+        "azurerm_arc_kubernetes_flux_configuration.gitops",
+        "azurerm_arc_machine_extension.dependency_agent",
+        "azurerm_arc_machine_extension.mma",
+        "azurerm_automation_account.main",
+        "azurerm_log_analytics_linked_service.automation",
+        "azurerm_log_analytics_solution.change_tracking",
+        "azurerm_log_analytics_solution.vm_insights",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_resource_group.main",
+        "azurerm_resource_group_policy_assignment.arc_governance",
+        "azurerm_role_assignment.arc_law_contributor",
+        "azurerm_role_assignment.arc_onboarding_role",
+        "azurerm_role_assignment.automation_contributor",
+        "azurerm_role_assignment.kv_arc_secrets_user",
+        "azurerm_role_assignment.kv_deployer_admin",
+        "azurerm_role_assignment.policy_contributor"
+      ],
+      "page": "map-engineering",
+      "resources": [
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_policy_definition.require_mma",
+        "azurerm_resource_group_policy_assignment.require_mma",
+        "azurerm_user_assigned_identity.arc_onboarding"
+      ],
+      "settings": [
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|9",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|7",
+        "azurerm_key_vault.main|resource|sku_name|6",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|8",
+        "azurerm_log_analytics_workspace.main|resource|count|2",
+        "azurerm_log_analytics_workspace.main|resource|retention_in_days|7",
+        "azurerm_log_analytics_workspace.main|resource|sku|6",
+        "azurerm_policy_definition.require_mma|resource|display_name|43",
+        "azurerm_policy_definition.require_mma|resource|mode|42",
+        "azurerm_policy_definition.require_mma|resource|policy_type|41"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_arc_kubernetes_cluster.clusters",
+        "azurerm_arc_kubernetes_cluster_extension.container_insights",
+        "azurerm_arc_machine_extension.dependency_agent",
+        "azurerm_arc_machine_extension.mma",
+        "azurerm_automation_account.main",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_linked_service.automation",
+        "azurerm_log_analytics_solution.change_tracking",
+        "azurerm_log_analytics_solution.vm_insights",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_policy_definition.require_mma",
+        "azurerm_resource_group.main",
+        "azurerm_resource_group_policy_assignment.arc_governance",
+        "azurerm_resource_group_policy_assignment.require_mma",
+        "azurerm_role_assignment.arc_law_contributor",
+        "azurerm_role_assignment.arc_onboarding_role",
+        "azurerm_role_assignment.automation_contributor",
+        "azurerm_role_assignment.kv_arc_secrets_user",
+        "azurerm_role_assignment.kv_deployer_admin",
+        "azurerm_role_assignment.policy_contributor",
+        "azurerm_user_assigned_identity.arc_onboarding"
+      ],
+      "page": "gitops-config-01",
+      "resources": [
+        "azurerm_arc_kubernetes_flux_configuration.gitops"
+      ],
+      "settings": [
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource/git_repository[@L68]|reference_type|70",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource/git_repository[@L68]|reference_value|71",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource/git_repository[@L68]|sync_interval_in_seconds|72",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource/git_repository[@L68]|url|69",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource/kustomizations[apps]|path|78",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource/kustomizations[apps]|sync_interval_in_seconds|79",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource|namespace|65",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource|scope|66"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_arc_kubernetes_cluster.clusters",
+        "azurerm_arc_kubernetes_cluster_extension.container_insights",
+        "azurerm_arc_kubernetes_flux_configuration.gitops",
+        "azurerm_arc_machine_extension.dependency_agent",
+        "azurerm_arc_machine_extension.mma",
+        "azurerm_automation_account.main",
+        "azurerm_log_analytics_linked_service.automation",
+        "azurerm_log_analytics_solution.change_tracking",
+        "azurerm_log_analytics_solution.vm_insights",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_policy_definition.require_mma",
+        "azurerm_resource_group.main",
+        "azurerm_resource_group_policy_assignment.arc_governance",
+        "azurerm_resource_group_policy_assignment.require_mma",
+        "azurerm_role_assignment.arc_law_contributor",
+        "azurerm_role_assignment.arc_onboarding_role",
+        "azurerm_role_assignment.automation_contributor",
+        "azurerm_role_assignment.policy_contributor"
+      ],
+      "page": "identity-01",
+      "resources": [
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_role_assignment.kv_arc_secrets_user",
+        "azurerm_role_assignment.kv_deployer_admin",
+        "azurerm_user_assigned_identity.arc_onboarding"
+      ],
+      "settings": [
+        "azurerm_key_vault.main|resource/network_acls[@L11]|bypass|13",
+        "azurerm_key_vault.main|resource/network_acls[@L11]|default_action|12",
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|9",
+        "azurerm_key_vault.main|resource|location|4",
+        "azurerm_key_vault.main|resource|name|2",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|7",
+        "azurerm_key_vault.main|resource|resource_group_name|3",
+        "azurerm_key_vault.main|resource|sku_name|6",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|8",
+        "azurerm_monitor_diagnostic_setting.main|resource/enabled_log[@L67]|category_group|68",
+        "azurerm_monitor_diagnostic_setting.main|resource/metric[@L71]|category|72",
+        "azurerm_monitor_diagnostic_setting.main|resource/metric[@L71]|enabled|73",
+        "azurerm_monitor_diagnostic_setting.main|resource|count|62",
+        "azurerm_monitor_diagnostic_setting.main|resource|log_analytics_workspace_id|65",
+        "azurerm_monitor_diagnostic_setting.main|resource|name|63",
+        "azurerm_monitor_diagnostic_setting.main|resource|target_resource_id|64",
+        "azurerm_role_assignment.kv_arc_secrets_user|resource|principal_id|28",
+        "azurerm_role_assignment.kv_arc_secrets_user|resource|role_definition_name|27",
+        "azurerm_role_assignment.kv_arc_secrets_user|resource|scope|26",
+        "azurerm_role_assignment.kv_deployer_admin|resource|principal_id|22",
+        "azurerm_role_assignment.kv_deployer_admin|resource|role_definition_name|21",
+        "azurerm_role_assignment.kv_deployer_admin|resource|scope|20",
+        "azurerm_user_assigned_identity.arc_onboarding|resource|location|8",
+        "azurerm_user_assigned_identity.arc_onboarding|resource|name|6",
+        "azurerm_user_assigned_identity.arc_onboarding|resource|resource_group_name|7"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_arc_machine_extension.dependency_agent",
+        "azurerm_arc_machine_extension.mma",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_linked_service.automation",
+        "azurerm_log_analytics_solution.change_tracking",
+        "azurerm_log_analytics_solution.vm_insights",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_policy_definition.require_mma",
+        "azurerm_resource_group.main",
+        "azurerm_resource_group_policy_assignment.arc_governance",
+        "azurerm_resource_group_policy_assignment.require_mma",
+        "azurerm_role_assignment.arc_law_contributor",
+        "azurerm_role_assignment.arc_onboarding_role",
+        "azurerm_role_assignment.automation_contributor",
+        "azurerm_role_assignment.kv_arc_secrets_user",
+        "azurerm_role_assignment.kv_deployer_admin",
+        "azurerm_role_assignment.policy_contributor",
+        "azurerm_user_assigned_identity.arc_onboarding"
+      ],
+      "page": "operations-01",
+      "resources": [
+        "azurerm_arc_kubernetes_cluster.clusters",
+        "azurerm_arc_kubernetes_cluster_extension.container_insights",
+        "azurerm_arc_kubernetes_flux_configuration.gitops",
+        "azurerm_automation_account.main"
+      ],
+      "settings": [
+        "azurerm_arc_kubernetes_cluster.clusters|resource/identity[@L21]|type|22",
+        "azurerm_arc_kubernetes_cluster.clusters|resource|for_each|14",
+        "azurerm_arc_kubernetes_cluster.clusters|resource|location|18",
+        "azurerm_arc_kubernetes_cluster.clusters|resource|name|16",
+        "azurerm_arc_kubernetes_cluster.clusters|resource|resource_group_name|17",
+        "azurerm_arc_kubernetes_cluster_extension.container_insights|resource/identity[@L44]|type|45",
+        "azurerm_arc_kubernetes_cluster_extension.container_insights|resource|cluster_id|41",
+        "azurerm_arc_kubernetes_cluster_extension.container_insights|resource|depends_on|53",
+        "azurerm_arc_kubernetes_cluster_extension.container_insights|resource|extension_type|42",
+        "azurerm_arc_kubernetes_cluster_extension.container_insights|resource|for_each|38",
+        "azurerm_arc_kubernetes_cluster_extension.container_insights|resource|name|40",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource/git_repository[@L68]|reference_type|70",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource/git_repository[@L68]|reference_value|71",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource/git_repository[@L68]|sync_interval_in_seconds|72",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource/git_repository[@L68]|timeout_in_seconds|73",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource/git_repository[@L68]|url|69",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource/kustomizations[apps]|garbage_collection_enabled|81",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource/kustomizations[apps]|name|77",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource/kustomizations[apps]|path|78",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource/kustomizations[apps]|retry_interval_in_seconds|80",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource/kustomizations[apps]|sync_interval_in_seconds|79",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource|cluster_id|64",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource|depends_on|84",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource|for_each|61",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource|namespace|65",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource|name|63",
+        "azurerm_arc_kubernetes_flux_configuration.gitops|resource|scope|66",
+        "azurerm_automation_account.main|resource|count|2",
+        "azurerm_automation_account.main|resource|location|6",
+        "azurerm_automation_account.main|resource|name|4"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_arc_kubernetes_cluster.clusters",
+        "azurerm_arc_kubernetes_cluster_extension.container_insights",
+        "azurerm_arc_kubernetes_flux_configuration.gitops",
+        "azurerm_arc_machine_extension.dependency_agent",
+        "azurerm_arc_machine_extension.mma",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_linked_service.automation",
+        "azurerm_log_analytics_solution.change_tracking",
+        "azurerm_log_analytics_solution.vm_insights",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_resource_group.main",
+        "azurerm_resource_group_policy_assignment.arc_governance",
+        "azurerm_resource_group_policy_assignment.require_mma",
+        "azurerm_role_assignment.arc_onboarding_role",
+        "azurerm_role_assignment.automation_contributor",
+        "azurerm_role_assignment.kv_arc_secrets_user",
+        "azurerm_role_assignment.kv_deployer_admin",
+        "azurerm_role_assignment.policy_contributor",
+        "azurerm_user_assigned_identity.arc_onboarding"
+      ],
+      "page": "operations-02",
+      "resources": [
+        "azurerm_automation_account.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_policy_definition.require_mma",
+        "azurerm_role_assignment.arc_law_contributor"
+      ],
+      "settings": [
+        "azurerm_automation_account.main|resource/identity[@L9]|type|10",
+        "azurerm_automation_account.main|resource|resource_group_name|5",
+        "azurerm_automation_account.main|resource|sku_name|7",
+        "azurerm_log_analytics_workspace.main|resource|count|2",
+        "azurerm_log_analytics_workspace.main|resource|location|5",
+        "azurerm_log_analytics_workspace.main|resource|name|3",
+        "azurerm_log_analytics_workspace.main|resource|resource_group_name|4",
+        "azurerm_log_analytics_workspace.main|resource|retention_in_days|7",
+        "azurerm_log_analytics_workspace.main|resource|sku|6",
+        "azurerm_policy_definition.require_mma|resource|display_name|43",
+        "azurerm_policy_definition.require_mma|resource|mode|42",
+        "azurerm_policy_definition.require_mma|resource|name|40",
+        "azurerm_policy_definition.require_mma|resource|policy_type|41",
+        "azurerm_role_assignment.arc_law_contributor|resource|principal_id|21",
+        "azurerm_role_assignment.arc_law_contributor|resource|role_definition_name|20",
+        "azurerm_role_assignment.arc_law_contributor|resource|scope|19"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_arc_kubernetes_cluster.clusters",
+        "azurerm_arc_kubernetes_cluster_extension.container_insights",
+        "azurerm_arc_kubernetes_flux_configuration.gitops",
+        "azurerm_automation_account.main",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_policy_definition.require_mma",
+        "azurerm_resource_group.main",
+        "azurerm_resource_group_policy_assignment.arc_governance",
+        "azurerm_resource_group_policy_assignment.require_mma",
+        "azurerm_role_assignment.arc_law_contributor",
+        "azurerm_role_assignment.arc_onboarding_role",
+        "azurerm_role_assignment.automation_contributor",
+        "azurerm_role_assignment.kv_arc_secrets_user",
+        "azurerm_role_assignment.kv_deployer_admin",
+        "azurerm_role_assignment.policy_contributor",
+        "azurerm_user_assigned_identity.arc_onboarding"
+      ],
+      "page": "supporting-01",
+      "resources": [
+        "azurerm_arc_machine_extension.dependency_agent",
+        "azurerm_arc_machine_extension.mma",
+        "azurerm_log_analytics_linked_service.automation",
+        "azurerm_log_analytics_solution.change_tracking",
+        "azurerm_log_analytics_solution.vm_insights"
+      ],
+      "settings": [
+        "azurerm_arc_machine_extension.dependency_agent|resource|arc_machine_id|77",
+        "azurerm_arc_machine_extension.dependency_agent|resource|depends_on|84",
+        "azurerm_arc_machine_extension.dependency_agent|resource|for_each|74",
+        "azurerm_arc_machine_extension.dependency_agent|resource|location|78",
+        "azurerm_arc_machine_extension.dependency_agent|resource|name|76",
+        "azurerm_arc_machine_extension.dependency_agent|resource|publisher|79",
+        "azurerm_arc_machine_extension.dependency_agent|resource|type|80",
+        "azurerm_arc_machine_extension.mma|resource|arc_machine_id|51",
+        "azurerm_arc_machine_extension.mma|resource|depends_on|66",
+        "azurerm_arc_machine_extension.mma|resource|for_each|48",
+        "azurerm_arc_machine_extension.mma|resource|location|52",
+        "azurerm_arc_machine_extension.mma|resource|name|50",
+        "azurerm_arc_machine_extension.mma|resource|publisher|53",
+        "azurerm_arc_machine_extension.mma|resource|type|54",
+        "azurerm_log_analytics_linked_service.automation|resource|count|17",
+        "azurerm_log_analytics_linked_service.automation|resource|read_access_id|21",
+        "azurerm_log_analytics_linked_service.automation|resource|resource_group_name|19",
+        "azurerm_log_analytics_linked_service.automation|resource|workspace_id|20",
+        "azurerm_log_analytics_solution.change_tracking|resource/plan[@L35]|publisher|36",
+        "azurerm_log_analytics_solution.change_tracking|resource|count|28",
+        "azurerm_log_analytics_solution.change_tracking|resource|location|30",
+        "azurerm_log_analytics_solution.change_tracking|resource|resource_group_name|31",
+        "azurerm_log_analytics_solution.change_tracking|resource|solution_name|29",
+        "azurerm_log_analytics_solution.change_tracking|resource|workspace_name|33",
+        "azurerm_log_analytics_solution.change_tracking|resource|workspace_resource_id|32",
+        "azurerm_log_analytics_solution.vm_insights|resource|count|12",
+        "azurerm_log_analytics_solution.vm_insights|resource|location|14"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_arc_kubernetes_cluster.clusters",
+        "azurerm_arc_kubernetes_cluster_extension.container_insights",
+        "azurerm_arc_kubernetes_flux_configuration.gitops",
+        "azurerm_arc_machine_extension.dependency_agent",
+        "azurerm_arc_machine_extension.mma",
+        "azurerm_automation_account.main",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_linked_service.automation",
+        "azurerm_log_analytics_solution.change_tracking",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_policy_definition.require_mma",
+        "azurerm_role_assignment.arc_law_contributor",
+        "azurerm_role_assignment.kv_arc_secrets_user",
+        "azurerm_role_assignment.kv_deployer_admin",
+        "azurerm_user_assigned_identity.arc_onboarding"
+      ],
+      "page": "supporting-02",
+      "resources": [
+        "azurerm_log_analytics_solution.vm_insights",
+        "azurerm_resource_group.main",
+        "azurerm_resource_group_policy_assignment.arc_governance",
+        "azurerm_resource_group_policy_assignment.require_mma",
+        "azurerm_role_assignment.arc_onboarding_role",
+        "azurerm_role_assignment.automation_contributor",
+        "azurerm_role_assignment.policy_contributor"
+      ],
+      "settings": [
+        "azurerm_log_analytics_solution.vm_insights|resource/plan[@L19]|publisher|20",
+        "azurerm_log_analytics_solution.vm_insights|resource|resource_group_name|15",
+        "azurerm_log_analytics_solution.vm_insights|resource|solution_name|13",
+        "azurerm_log_analytics_solution.vm_insights|resource|workspace_name|17",
+        "azurerm_log_analytics_solution.vm_insights|resource|workspace_resource_id|16",
+        "azurerm_resource_group.main|resource|location|3",
+        "azurerm_resource_group.main|resource|name|2",
+        "azurerm_resource_group_policy_assignment.arc_governance|resource/identity[@L19]|type|20",
+        "azurerm_resource_group_policy_assignment.arc_governance|resource|count|11",
+        "azurerm_resource_group_policy_assignment.arc_governance|resource|display_name|17",
+        "azurerm_resource_group_policy_assignment.arc_governance|resource|location|23",
+        "azurerm_resource_group_policy_assignment.arc_governance|resource|name|13",
+        "azurerm_resource_group_policy_assignment.arc_governance|resource|policy_definition_id|15",
+        "azurerm_resource_group_policy_assignment.arc_governance|resource|resource_group_id|14",
+        "azurerm_resource_group_policy_assignment.require_mma|resource|display_name|74",
+        "azurerm_resource_group_policy_assignment.require_mma|resource|name|71",
+        "azurerm_resource_group_policy_assignment.require_mma|resource|policy_definition_id|73",
+        "azurerm_resource_group_policy_assignment.require_mma|resource|resource_group_id|72",
+        "azurerm_role_assignment.arc_onboarding_role|resource|principal_id|15",
+        "azurerm_role_assignment.arc_onboarding_role|resource|role_definition_name|14",
+        "azurerm_role_assignment.arc_onboarding_role|resource|scope|13",
+        "azurerm_role_assignment.automation_contributor|resource|count|25",
+        "azurerm_role_assignment.automation_contributor|resource|principal_id|29",
+        "azurerm_role_assignment.automation_contributor|resource|role_definition_name|28",
+        "azurerm_role_assignment.automation_contributor|resource|scope|27"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_arc_kubernetes_cluster.clusters",
+        "azurerm_arc_kubernetes_cluster_extension.container_insights",
+        "azurerm_arc_kubernetes_flux_configuration.gitops",
+        "azurerm_arc_machine_extension.dependency_agent",
+        "azurerm_arc_machine_extension.mma",
+        "azurerm_automation_account.main",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_linked_service.automation",
+        "azurerm_log_analytics_solution.change_tracking",
+        "azurerm_log_analytics_solution.vm_insights",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_policy_definition.require_mma",
+        "azurerm_resource_group.main",
+        "azurerm_resource_group_policy_assignment.arc_governance",
+        "azurerm_resource_group_policy_assignment.require_mma",
+        "azurerm_role_assignment.arc_law_contributor",
+        "azurerm_role_assignment.arc_onboarding_role",
+        "azurerm_role_assignment.automation_contributor",
+        "azurerm_role_assignment.kv_arc_secrets_user",
+        "azurerm_role_assignment.kv_deployer_admin",
+        "azurerm_user_assigned_identity.arc_onboarding"
+      ],
+      "page": "supporting-03",
+      "resources": [
+        "azurerm_role_assignment.policy_contributor"
+      ],
+      "settings": [
+        "azurerm_role_assignment.policy_contributor|resource|count|28",
+        "azurerm_role_assignment.policy_contributor|resource|principal_id|32",
+        "azurerm_role_assignment.policy_contributor|resource|role_definition_name|31",
+        "azurerm_role_assignment.policy_contributor|resource|scope|30"
+      ]
+    }
+  ],
+  "settingsProjected": 127
+}

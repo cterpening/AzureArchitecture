@@ -1,0 +1,16 @@
+{
+  "id": "arc-hybrid-platform",
+  "notes": [
+    "GitOps and machine scope: Flux settings, source branch/path and sync intervals are documented on their own sheet. Machine extensions accept external machine IDs; no Arc machine resource or discovered Kubernetes workload is invented.",
+    "Governance is declared intent: A policy definition/assignment does not establish remediation or compliance. The policy JSON body and protected extension settings are omitted from the safe projection. A repeated count attribute remains a source error."
+  ],
+  "reference": {
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/arc-hybrid-kubernetes",
+    "reviewStatus": "article-read",
+    "reviewedOn": "2026-10-25"
+  },
+  "source": "industry/azure-arc",
+  "summary": "Azure Arc hybrid management platform with configured relationships and detailed source sheets.",
+  "teamVersion": "v1",
+  "title": "Azure Arc hybrid management platform"
+}

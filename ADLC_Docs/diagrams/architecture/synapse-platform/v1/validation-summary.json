@@ -1,0 +1,33 @@
+{
+  "cloudValidation": "not-run",
+  "declarations": 19,
+  "files": {
+    "architecture.drawio": "58d9a479711a1c945c6889b333b92b8ac1c1e225f8d45e455062ce4a26748926",
+    "assets/icons/712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97.svg": "712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97",
+    "assets/icons/7190d3bb14ce30ce74bd0af873915830fe821e8c5f6ef6f3149e6f7cfb2aa4f7.svg": "7190d3bb14ce30ce74bd0af873915830fe821e8c5f6ef6f3149e6f7cfb2aa4f7",
+    "assets/icons/7eacb3ab0ffd5b76cc06e34ff41333aed79db0d41852397468486ddb63c2c314.svg": "7eacb3ab0ffd5b76cc06e34ff41333aed79db0d41852397468486ddb63c2c314",
+    "assets/icons/cc9bc01d8cbe638e550f39b6cd23259b6f943d32ede85883112796d1b70e2a58.svg": "cc9bc01d8cbe638e550f39b6cd23259b6f943d32ede85883112796d1b70e2a58",
+    "assets/icons/fa2e0fb863e81d7923b5708bed196e19310867a194d23bea96dddc42e302693c.svg": "fa2e0fb863e81d7923b5708bed196e19310867a194d23bea96dddc42e302693c",
+    "case.json": "79cd6586c3b1212fdde9730a5d1dcf9a6bb3655c7641e2b23aa10fa793e96003",
+    "composition.json": "0e9a302facaf73a47fad3207e04d668eabbf07aa6396c14261de926c79f5e5d7",
+    "coverage.json": "f2a0ce5b48ad591ecadb3bc9b0ae68e1c3b093179cff71758decca9591ad61c7",
+    "engineering.svg": "045e5fac92dc4fcd40d47d33c9ff3da926c35d740eb8a19f8d773329788356e8",
+    "facts.json": "078de52c21f5c46601733e761ebf56a310c3c28917900992d290f552a7cc45b2",
+    "icon-manifest.json": "442dc5b386f6a333d38f4c38d697944547572a67b20728272e9b710f8c809b02",
+    "index.html": "70729a6ad2b9ad2008e532db267eb27a1ac10d9864ef2a0f12a11c53e0d1e6ce",
+    "model.json": "f1ca0042290cf7f16ecd669b630e2109cbed8cd350271a1952a9437d81628456",
+    "overview.svg": "a71189e9be57d9a0061b93dd43c2263eebd21c85c43712d8ebe3966a67578413",
+    "source-manifest.json": "1c02663f55a738ffb2959d1f40e6805f151d1397a585a455d9e0295cd24e7dd5"
+  },
+  "generator": "target-composition-pilot/1.0.0",
+  "graphContract": "passed",
+  "icons": "complete",
+  "providerValidation": "not-run",
+  "resources": 17,
+  "status": "diagnostic-draft",
+  "views": [
+    "overview",
+    "engineering"
+  ],
+  "visualReview": "separate receipt"
+}

@@ -1,0 +1,35 @@
+{
+  "iconMap": {
+    "azurerm_eventhub_namespace": {
+      "path": "assets/icons/55187fecea1de7b135e53cc100bc765ad06ab419365263456bf548906c3107f8.svg",
+      "sha256": "55187fecea1de7b135e53cc100bc765ad06ab419365263456bf548906c3107f8",
+      "sourcePath": "Icons/analytics/00039-icon-service-Event-Hubs.svg"
+    },
+    "azurerm_log_analytics_workspace": {
+      "path": "assets/icons/7a244a8d7260e84be5c904185db7b04994fe6ed345e2b224163bc5f7e3d97ce0.svg",
+      "sha256": "7a244a8d7260e84be5c904185db7b04994fe6ed345e2b224163bc5f7e3d97ce0",
+      "sourcePath": "Icons/monitor/00009-icon-service-Log-Analytics-Workspaces.svg"
+    },
+    "azurerm_mssql_database": {
+      "path": "assets/icons/a26124a2b188ccf910520c935c726f7364e0f5935d7a4319ebcab9c80a40e475.svg",
+      "sha256": "a26124a2b188ccf910520c935c726f7364e0f5935d7a4319ebcab9c80a40e475",
+      "sourcePath": "Icons/databases/10130-icon-service-SQL-Database.svg"
+    },
+    "azurerm_mssql_server": {
+      "path": "assets/icons/72c6104c5f2199f6eaebbc215c5cb78dea9c1d571b95f470341ca7f83eee5be8.svg",
+      "sha256": "72c6104c5f2199f6eaebbc215c5cb78dea9c1d571b95f470341ca7f83eee5be8",
+      "sourcePath": "Icons/databases/10132-icon-service-SQL-Server.svg"
+    },
+    "azurerm_storage_account": {
+      "path": "assets/icons/7190d3bb14ce30ce74bd0af873915830fe821e8c5f6ef6f3149e6f7cfb2aa4f7.svg",
+      "sha256": "7190d3bb14ce30ce74bd0af873915830fe821e8c5f6ef6f3149e6f7cfb2aa4f7",
+      "sourcePath": "Icons/storage/10086-icon-service-Storage-Accounts.svg"
+    },
+    "azurerm_stream_analytics_job": {
+      "path": "assets/icons/4a3377b4e4100ed087bd659abd8d22a014703947a74cb33b3b5cffb1a3803ca0.svg",
+      "sha256": "4a3377b4e4100ed087bd659abd8d22a014703947a74cb33b3b5cffb1a3803ca0",
+      "sourcePath": "Icons/analytics/00042-icon-service-Stream-Analytics-Jobs.svg"
+    }
+  },
+  "version": "1.0.0"
+}

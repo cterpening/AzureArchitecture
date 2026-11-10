@@ -1,0 +1,326 @@
+{
+  "scenes": [
+    {
+      "edges": [
+        {
+          "badge": [
+            805.0,
+            539.0
+          ],
+          "evidence": [
+            {
+              "field": "private_dns_zone_id",
+              "owner": "azurerm_postgresql_flexible_server.main",
+              "source": {
+                "endLine": 100,
+                "line": 100,
+                "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_private_dns_zone.pg"
+            }
+          ],
+          "from": "pg",
+          "id": "edge.1",
+          "label": "PostgreSQL private_dns_zone_id reference",
+          "points": [
+            [
+              580,
+              539
+            ],
+            [
+              1030,
+              539
+            ],
+            [
+              1030,
+              349
+            ],
+            [
+              1180,
+              349
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_postgresql_flexible_server.main"
+          ],
+          "to": "dns",
+          "tone": "network"
+        }
+      ],
+      "height": 1100,
+      "id": "overview",
+      "items": [
+        {
+          "detail": "Address space is an input",
+          "icon": "azurerm_virtual_network",
+          "id": "vnet",
+          "kind": "boundary",
+          "label": "Database virtual network",
+          "parent": null,
+          "rect": [
+            50,
+            190,
+            900,
+            650
+          ],
+          "refs": [
+            "azurerm_virtual_network.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Microsoft.DBforPostgreSQL/flexibleServers",
+          "icon": "azurerm_subnet",
+          "id": "subnet",
+          "kind": "boundary",
+          "label": "PostgreSQL delegated subnet",
+          "parent": "vnet",
+          "rect": [
+            115,
+            320,
+            760,
+            420
+          ],
+          "refs": [
+            "azurerm_subnet.pg"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Zone 1; HA configured by input",
+          "icon": "azurerm_postgresql_flexible_server",
+          "id": "pg",
+          "kind": "symbol",
+          "label": "PostgreSQL server",
+          "parent": "subnet",
+          "rect": [
+            390,
+            480,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_postgresql_flexible_server.main",
+            "azurerm_postgresql_flexible_server_database.app"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "VNet link declaration",
+          "icon": "azurerm_private_dns_zone",
+          "id": "dns",
+          "kind": "symbol",
+          "label": "Private DNS zone",
+          "parent": null,
+          "rect": [
+            1180,
+            290,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_private_dns_zone.pg"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Administrator secret destination",
+          "icon": "azurerm_key_vault",
+          "id": "vault",
+          "kind": "symbol",
+          "label": "Key Vault",
+          "parent": null,
+          "rect": [
+            1180,
+            690,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_key_vault.main"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "The companion explorer includes database collation/charset, server inputs, backup/HA settings and four PostgreSQL tunables. No tables, schemas, rows or file metadata were collected. Administrator secret values are excluded.",
+          "title": "Database depth",
+          "tone": "control",
+          "width": 1410,
+          "x": 70,
+          "y": 960
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "Database service placement is declared; no runtime connectivity or schema discovery",
+      "title": "PostgreSQL: delegated subnet and private DNS",
+      "width": 1560
+    },
+    {
+      "edges": [
+        {
+          "badge": [
+            925.0,
+            354.0
+          ],
+          "evidence": [
+            {
+              "field": "target_resource_id",
+              "owner": "azurerm_monitor_diagnostic_setting.pg_diag",
+              "source": {
+                "endLine": 18,
+                "line": 18,
+                "path": "database/postgresql-flexible-server/monitoring.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_postgresql_flexible_server.main"
+            },
+            {
+              "field": "log_analytics_workspace_id",
+              "owner": "azurerm_monitor_diagnostic_setting.pg_diag",
+              "source": {
+                "endLine": 19,
+                "line": 19,
+                "path": "database/postgresql-flexible-server/monitoring.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_log_analytics_workspace.main"
+            }
+          ],
+          "from": "pg",
+          "id": "edge.1",
+          "label": "PostgreSQL diagnostics target Log Analytics",
+          "points": [
+            [
+              640,
+              354
+            ],
+            [
+              1210,
+              354
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_monitor_diagnostic_setting.pg_diag"
+          ],
+          "to": "logs",
+          "tone": "dependency"
+        }
+      ],
+      "height": 1170,
+      "id": "engineering",
+      "items": [
+        {
+          "detail": "Server and database settings",
+          "icon": null,
+          "id": "config",
+          "kind": "zone",
+          "label": "PostgreSQL configuration",
+          "parent": null,
+          "rect": [
+            50,
+            190,
+            1020,
+            790
+          ],
+          "refs": [],
+          "tone": "network"
+        },
+        {
+          "detail": "Declared version input",
+          "icon": "azurerm_postgresql_flexible_server",
+          "id": "pg",
+          "kind": "symbol",
+          "label": "PostgreSQL server",
+          "parent": "config",
+          "rect": [
+            450,
+            295,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_postgresql_flexible_server.main",
+            "azurerm_postgresql_flexible_server_configuration.ssl_min_version",
+            "azurerm_postgresql_flexible_server_configuration.log_connections",
+            "azurerm_postgresql_flexible_server_configuration.log_disconnections",
+            "azurerm_postgresql_flexible_server_configuration.log_duration",
+            "azurerm_postgresql_flexible_server_database.app"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Conditional monitoring",
+          "icon": "azurerm_log_analytics_workspace",
+          "id": "logs",
+          "kind": "symbol",
+          "label": "Log Analytics",
+          "parent": null,
+          "rect": [
+            1210,
+            295,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "HA-mode default: Disabled. Backup retention default: 7 days. Geo-redundant-backup default: false.",
+          "title": "HA and backups",
+          "tone": "network",
+          "width": 425,
+          "x": 90,
+          "y": 505
+        },
+        {
+          "body": "Both Entra authentication and password authentication are enabled in source. No Entra administrator resource is declared. Secret values are excluded.",
+          "title": "Authentication",
+          "tone": "network",
+          "width": 425,
+          "x": 595,
+          "y": 505
+        },
+        {
+          "body": "ssl_min_protocol_version = TLSv1.2. log_connections, log_disconnections and log_duration are set to on.",
+          "title": "PostgreSQL tunables",
+          "tone": "network",
+          "width": 425,
+          "x": 90,
+          "y": 755
+        },
+        {
+          "body": "Maintenance window: day_of_week 0 at 02:00. Application database uses UTF8 charset and en_US.utf8 collation. Database name is an input.",
+          "title": "Maintenance and database",
+          "tone": "network",
+          "width": 425,
+          "x": 595,
+          "y": 755
+        },
+        {
+          "body": "Backup retention and HA inputs describe intended configuration. Failover, restore time, restore-point freshness and connectivity require separate validation against the deployed database.",
+          "title": "Recovery boundary",
+          "tone": "control",
+          "width": 1410,
+          "x": 70,
+          "y": 1070
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "Exact settings remain linked to source; restoration and effective access are untested",
+      "title": "PostgreSQL: availability, authentication and tuning",
+      "width": 1560
+    }
+  ],
+  "version": "1.0.0"
+}

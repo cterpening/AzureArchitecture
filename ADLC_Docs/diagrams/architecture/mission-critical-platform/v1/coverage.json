@@ -1,0 +1,354 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_cdn_frontdoor_endpoint.main",
+      "resourceType": "azurerm_cdn_frontdoor_endpoint",
+      "source": {
+        "endLine": 51,
+        "line": 47,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cdn_frontdoor_firewall_policy.main",
+      "resourceType": "azurerm_cdn_frontdoor_firewall_policy",
+      "source": {
+        "endLine": 68,
+        "line": 53,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cdn_frontdoor_profile.main",
+      "resourceType": "azurerm_cdn_frontdoor_profile",
+      "source": {
+        "endLine": 45,
+        "line": 40,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cdn_frontdoor_security_policy.main",
+      "resourceType": "azurerm_cdn_frontdoor_security_policy",
+      "source": {
+        "endLine": 85,
+        "line": 70,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_account.main",
+      "resourceType": "azurerm_cosmosdb_account",
+      "source": {
+        "endLine": 238,
+        "line": 207,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_sql_container.events",
+      "resourceType": "azurerm_cosmosdb_sql_container",
+      "source": {
+        "endLine": 252,
+        "line": 246,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_sql_database.main",
+      "resourceType": "azurerm_cosmosdb_sql_database",
+      "source": {
+        "endLine": 244,
+        "line": 240,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub.health_events",
+      "resourceType": "azurerm_eventhub",
+      "source": {
+        "endLine": 277,
+        "line": 271,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub_namespace.main",
+      "resourceType": "azurerm_eventhub_namespace",
+      "source": {
+        "endLine": 269,
+        "line": 258,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 105,
+        "line": 91,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_access_policy.aks_primary",
+      "resourceType": "azurerm_key_vault_access_policy",
+      "source": {
+        "endLine": 114,
+        "line": 107,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_kubernetes_cluster.primary",
+      "resourceType": "azurerm_kubernetes_cluster",
+      "source": {
+        "endLine": 151,
+        "line": 120,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_kubernetes_cluster.secondary",
+      "resourceType": "azurerm_kubernetes_cluster",
+      "source": {
+        "endLine": 201,
+        "line": 170,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_kubernetes_cluster_node_pool.user_primary",
+      "resourceType": "azurerm_kubernetes_cluster_node_pool",
+      "source": {
+        "endLine": 164,
+        "line": 154,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 15,
+        "line": 6,
+        "path": "reliability/mission-critical-baseline/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 34,
+        "line": 27,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.aks_primary_diag",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 298,
+        "line": 283,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.cosmos_diag",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 312,
+        "line": 300,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.main",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 32,
+        "line": 17,
+        "path": "reliability/mission-critical-baseline/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.global",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 21,
+        "line": 17,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.primary",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 9,
+        "line": 5,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.secondary",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 15,
+        "line": 11,
+        "path": "reliability/mission-critical-baseline/resources.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 32,
+        "line": 28,
+        "path": "reliability/mission-critical-baseline/main.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "views": [
+    {
+      "aggregations": [
+        {
+          "item": "front",
+          "resources": [
+            "azurerm_cdn_frontdoor_profile.main",
+            "azurerm_cdn_frontdoor_endpoint.main"
+          ]
+        },
+        {
+          "item": "waf",
+          "resources": [
+            "azurerm_cdn_frontdoor_firewall_policy.main",
+            "azurerm_cdn_frontdoor_security_policy.main"
+          ]
+        },
+        {
+          "item": "primaryaks",
+          "resources": [
+            "azurerm_kubernetes_cluster.primary",
+            "azurerm_kubernetes_cluster_node_pool.user_primary"
+          ]
+        },
+        {
+          "item": "cosmos",
+          "resources": [
+            "azurerm_cosmosdb_account.main",
+            "azurerm_cosmosdb_sql_database.main",
+            "azurerm_cosmosdb_sql_container.events"
+          ]
+        },
+        {
+          "item": "events",
+          "resources": [
+            "azurerm_eventhub_namespace.main",
+            "azurerm_eventhub.health_events"
+          ]
+        }
+      ],
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.aks_primary",
+        "azurerm_monitor_diagnostic_setting.aks_primary_diag",
+        "azurerm_monitor_diagnostic_setting.cosmos_diag",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_resource_group.global",
+        "azurerm_resource_group.primary",
+        "azurerm_resource_group.secondary",
+        "random_string.suffix"
+      ],
+      "selectedResources": [
+        "azurerm_cdn_frontdoor_endpoint.main",
+        "azurerm_cdn_frontdoor_firewall_policy.main",
+        "azurerm_cdn_frontdoor_profile.main",
+        "azurerm_cdn_frontdoor_security_policy.main",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.events",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_eventhub.health_events",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_kubernetes_cluster.primary",
+        "azurerm_kubernetes_cluster.secondary",
+        "azurerm_kubernetes_cluster_node_pool.user_primary"
+      ],
+      "view": "overview"
+    },
+    {
+      "aggregations": [],
+      "omittedResources": [
+        "azurerm_cdn_frontdoor_endpoint.main",
+        "azurerm_cdn_frontdoor_firewall_policy.main",
+        "azurerm_cdn_frontdoor_profile.main",
+        "azurerm_cdn_frontdoor_security_policy.main",
+        "azurerm_cosmosdb_sql_container.events",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_eventhub.health_events",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault_access_policy.aks_primary",
+        "azurerm_kubernetes_cluster.secondary",
+        "azurerm_monitor_diagnostic_setting.aks_primary_diag",
+        "azurerm_monitor_diagnostic_setting.cosmos_diag",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_resource_group.global",
+        "azurerm_resource_group.primary",
+        "azurerm_resource_group.secondary",
+        "random_string.suffix"
+      ],
+      "selectedResources": [
+        "azurerm_cosmosdb_account.main",
+        "azurerm_key_vault.main",
+        "azurerm_kubernetes_cluster.primary",
+        "azurerm_kubernetes_cluster_node_pool.user_primary"
+      ],
+      "view": "engineering"
+    }
+  ]
+}

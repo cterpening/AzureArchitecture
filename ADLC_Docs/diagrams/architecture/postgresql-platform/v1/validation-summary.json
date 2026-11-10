@@ -1,0 +1,34 @@
+{
+  "cloudValidation": "not-run",
+  "declarations": 19,
+  "files": {
+    "architecture.drawio": "1e10303142ea8ab243cfb49bb6e1599c00bba64be152286f305dcb12118e13af",
+    "assets/icons/64a5e75ecef2f9f69067faa2eb131266cb8f2858706f8ab74bfea5ad0d98b14d.svg": "64a5e75ecef2f9f69067faa2eb131266cb8f2858706f8ab74bfea5ad0d98b14d",
+    "assets/icons/712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97.svg": "712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97",
+    "assets/icons/7a244a8d7260e84be5c904185db7b04994fe6ed345e2b224163bc5f7e3d97ce0.svg": "7a244a8d7260e84be5c904185db7b04994fe6ed345e2b224163bc5f7e3d97ce0",
+    "assets/icons/8232e8ecfbd607ce3b54646199805a823646d71e552f9aa71e7a3952cde35620.svg": "8232e8ecfbd607ce3b54646199805a823646d71e552f9aa71e7a3952cde35620",
+    "assets/icons/e6aaa1380e974af7d0aba1bb8380ecfab3f95182a595a28692aa3f963bcf9fac.svg": "e6aaa1380e974af7d0aba1bb8380ecfab3f95182a595a28692aa3f963bcf9fac",
+    "assets/icons/f36f20495639268f84b6ab101949b630fc89923ed7e1b4c6242dbcca933e0e15.svg": "f36f20495639268f84b6ab101949b630fc89923ed7e1b4c6242dbcca933e0e15",
+    "case.json": "0184f0cb95974163a48415ccc9eb66a1719f3dc496b061c22caf7011a476019d",
+    "composition.json": "12bfd80e321bc6f70a7ea411f7a9040f966e9645f67c393fb7750ce5aa62d8cc",
+    "coverage.json": "534dcbe44f62de3cc6d51d8809b8d355a709fcea3da8cf1cc4f0fbbe2b5287d0",
+    "engineering.svg": "bcf093b48e65013065bed6e255b64a62b662350a18cbfa432d4fe1ea7d50bea2",
+    "facts.json": "98b3d97a680fbe23df09660d7dd69a2f102d5a41df19277f4ce51fab97ff44e5",
+    "icon-manifest.json": "5bc9fb000fa6e0780ae7d441f67a7a11b5e46b79256eee387e666c0f0fa4bd77",
+    "index.html": "35be99b66e5bdec4b1ca19692da57033d796ccd71c784dfebfa61832c3c01805",
+    "model.json": "484d9d4b3d40cbd41b69896bd4e95c1e832168ef129db00381c9da6cfc12ac15",
+    "overview.svg": "03d6e4364f34f6b321559ae20ba94074ad84a5c8f9528bc6e5ba5ef707e38ebb",
+    "source-manifest.json": "20324d6b384f5dd4f023ac95b2d7f9a9937a074dfd06d1a2fd891680865d74eb"
+  },
+  "generator": "target-composition-pilot/1.0.0",
+  "graphContract": "passed",
+  "icons": "complete",
+  "providerValidation": "not-run",
+  "resources": 19,
+  "status": "diagnostic-draft",
+  "views": [
+    "overview",
+    "engineering"
+  ],
+  "visualReview": "separate receipt"
+}

@@ -1,0 +1,22 @@
+{
+  "domains": [
+    "relational-data",
+    "network-edge-connectivity",
+    "reliability-bcdr"
+  ],
+  "id": "postgresql-platform",
+  "notes": [
+    "The server references a delegated subnet and private DNS zone. Database names and tunables come from IaC; schemas, tables and data were not queried.",
+    "High availability, backup retention and geo-redundant backup are declared inputs, not tested recovery capabilities.",
+    "The original source reference is PostgreSQL product documentation, not a specific Architecture Center blueprint. Both Entra and password authentication are declared; no Entra administrator resource is present."
+  ],
+  "reference": {
+    "current": "https://learn.microsoft.com/en-us/azure/postgresql/overview",
+    "originFile": "database/postgresql-flexible-server/README.md",
+    "original": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/overview",
+    "reviewedOn": "2026-10-25"
+  },
+  "source": "database/postgresql-flexible-server",
+  "summary": "Delegated database subnet, private DNS, high-availability/backup inputs, authentication and PostgreSQL tuning.",
+  "title": "PostgreSQL private database platform"
+}

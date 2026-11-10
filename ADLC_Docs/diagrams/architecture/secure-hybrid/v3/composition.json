@@ -1,0 +1,960 @@
+{
+  "scenes": [
+    {
+      "edges": [
+        {
+          "badge": [
+            326.0,
+            404.0
+          ],
+          "evidence": [
+            {
+              "field": "local_network_gateway_id",
+              "owner": "azurerm_virtual_network_gateway_connection.onpremises",
+              "source": {
+                "endLine": 78,
+                "line": 78,
+                "path": "networking/secure-hybrid-network/vpn-gateway.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_local_network_gateway.onpremises"
+            },
+            {
+              "field": "virtual_network_gateway_id",
+              "owner": "azurerm_virtual_network_gateway_connection.onpremises",
+              "source": {
+                "endLine": 77,
+                "line": 77,
+                "path": "networking/secure-hybrid-network/vpn-gateway.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_virtual_network_gateway.vpn"
+            }
+          ],
+          "from": "onprem",
+          "id": "edge.1",
+          "label": "IPsec connection references both gateways; tunnel operation unverified",
+          "points": [
+            [
+              245,
+              404
+            ],
+            [
+              407,
+              404
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_virtual_network_gateway_connection.onpremises"
+          ],
+          "to": "vpn",
+          "tone": "network"
+        },
+        {
+          "badge": [
+            765.0,
+            559.5
+          ],
+          "evidence": [
+            {
+              "field": "route_table_id",
+              "owner": "azurerm_subnet_route_table_association.dmz",
+              "source": {
+                "endLine": 252,
+                "line": 252,
+                "path": "networking/secure-hybrid-network/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_route_table.dmz"
+            },
+            {
+              "field": "next_hop_in_ip_address",
+              "owner": "azurerm_route_table.dmz",
+              "source": {
+                "endLine": 213,
+                "line": 213,
+                "path": "networking/secure-hybrid-network/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_firewall.main"
+            }
+          ],
+          "from": "dmz",
+          "id": "edge.2",
+          "label": "DMZ route table selects the firewall private IP",
+          "points": [
+            [
+              705,
+              685
+            ],
+            [
+              765,
+              685
+            ],
+            [
+              765,
+              434
+            ],
+            [
+              912,
+              434
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_route_table.dmz",
+            "azurerm_subnet_route_table_association.dmz"
+          ],
+          "to": "firewall",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            1000.0,
+            564.0
+          ],
+          "evidence": [
+            {
+              "field": "route_table_id",
+              "owner": "azurerm_subnet_route_table_association.internal",
+              "source": {
+                "endLine": 258,
+                "line": 258,
+                "path": "networking/secure-hybrid-network/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_route_table.internal"
+            },
+            {
+              "field": "next_hop_in_ip_address",
+              "owner": "azurerm_route_table.internal",
+              "source": {
+                "endLine": 238,
+                "line": 238,
+                "path": "networking/secure-hybrid-network/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_firewall.main"
+            }
+          ],
+          "from": "internal",
+          "id": "edge.3",
+          "label": "Internal route table selects the firewall private IP",
+          "points": [
+            [
+              1000,
+              635
+            ],
+            [
+              1000,
+              493
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_route_table.internal",
+            "azurerm_subnet_route_table_association.internal"
+          ],
+          "to": "firewall",
+          "tone": "control"
+        }
+      ],
+      "height": 1120,
+      "id": "overview",
+      "items": [
+        {
+          "detail": "On-premises inputs required",
+          "icon": "azurerm_local_network_gateway",
+          "id": "onprem",
+          "kind": "symbol",
+          "label": "Local network gateway",
+          "parent": null,
+          "rect": [
+            35,
+            345,
+            210,
+            118
+          ],
+          "refs": [
+            "azurerm_local_network_gateway.onpremises"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Declared address-space default: 10.0.0.0/16",
+          "icon": "azurerm_virtual_network",
+          "id": "vnet",
+          "kind": "boundary",
+          "label": "Azure virtual network",
+          "parent": null,
+          "rect": [
+            315,
+            170,
+            920,
+            805
+          ],
+          "refs": [
+            "azurerm_virtual_network.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Prefix expression unresolved",
+          "icon": "azurerm_subnet",
+          "id": "gateway-subnet",
+          "kind": "boundary",
+          "label": "GatewaySubnet",
+          "parent": "vnet",
+          "rect": [
+            355,
+            275,
+            280,
+            245
+          ],
+          "refs": [
+            "azurerm_subnet.gateway"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Route-based VPN",
+          "icon": "azurerm_virtual_network_gateway",
+          "id": "vpn",
+          "kind": "symbol",
+          "label": "VPN Gateway",
+          "parent": "gateway-subnet",
+          "rect": [
+            407,
+            375,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_virtual_network_gateway.vpn"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Prefix expression unresolved",
+          "icon": "azurerm_subnet",
+          "id": "firewall-subnet",
+          "kind": "boundary",
+          "label": "AzureFirewallSubnet",
+          "parent": "vnet",
+          "rect": [
+            825,
+            275,
+            350,
+            245
+          ],
+          "refs": [
+            "azurerm_subnet.firewall"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Standard SKU default",
+          "icon": "azurerm_firewall",
+          "id": "firewall",
+          "kind": "symbol",
+          "label": "Azure Firewall",
+          "parent": "firewall-subnet",
+          "rect": [
+            912,
+            375,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_firewall.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Separate NSG and route table",
+          "icon": "azurerm_subnet",
+          "id": "dmz",
+          "kind": "boundary",
+          "label": "DMZ subnet",
+          "parent": "vnet",
+          "rect": [
+            355,
+            635,
+            350,
+            190
+          ],
+          "refs": [
+            "azurerm_subnet.dmz"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Separate NSG and route table",
+          "icon": "azurerm_subnet",
+          "id": "internal",
+          "kind": "boundary",
+          "label": "Internal subnet",
+          "parent": "vnet",
+          "rect": [
+            825,
+            635,
+            350,
+            190
+          ],
+          "refs": [
+            "azurerm_subnet.internal"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "No attachment declared",
+          "icon": "azurerm_firewall_policy",
+          "id": "policy",
+          "kind": "symbol",
+          "label": "Firewall Policy",
+          "parent": null,
+          "rect": [
+            1310,
+            295,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_firewall_policy.main",
+            "azurerm_firewall_policy_rule_collection_group.main",
+            "azurerm_firewall_policy_rule_collection_group.firewall_association"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "Subnet declared; no DMZ VM is added.",
+          "title": "Workload scope",
+          "tone": "network",
+          "width": 290,
+          "x": 385,
+          "y": 735
+        },
+        {
+          "body": "Selects first address-space element.",
+          "title": "On-premises route",
+          "tone": "network",
+          "width": 290,
+          "x": 850,
+          "y": 735
+        },
+        {
+          "body": "The firewall has no policy ID. Rule-group depends_on is ordering only.",
+          "title": "Material gap",
+          "tone": "policy",
+          "width": 240,
+          "x": 1285,
+          "y": 510
+        },
+        {
+          "body": "Conditional Bastion subnet/host and public IPs remain in the configuration explorer. This overview prioritizes VPN and workload segmentation.",
+          "title": "Additional placement",
+          "tone": "dependency",
+          "width": 780,
+          "x": 360,
+          "y": 910
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "One VNet · VPN connectivity declaration · firewall routing · separate policy intent",
+      "title": "Hybrid connectivity with segmented workloads",
+      "width": 1560
+    },
+    {
+      "edges": [
+        {
+          "badge": [
+            345.0,
+            299.5
+          ],
+          "evidence": [
+            {
+              "field": "network_security_group_id",
+              "owner": "azurerm_subnet_network_security_group_association.dmz",
+              "source": {
+                "endLine": 191,
+                "line": 191,
+                "path": "networking/secure-hybrid-network/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_network_security_group.dmz"
+            }
+          ],
+          "from": "dmz",
+          "id": "edge.1",
+          "label": "Subnet NSG association",
+          "points": [
+            [
+              315,
+              325
+            ],
+            [
+              345,
+              325
+            ],
+            [
+              345,
+              274
+            ],
+            [
+              370,
+              274
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_subnet_network_security_group_association.dmz"
+          ],
+          "to": "nsg-d",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            462.5,
+            390.0
+          ],
+          "evidence": [
+            {
+              "field": "route_table_id",
+              "owner": "azurerm_subnet_route_table_association.dmz",
+              "source": {
+                "endLine": 252,
+                "line": 252,
+                "path": "networking/secure-hybrid-network/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_route_table.dmz"
+            }
+          ],
+          "from": "dmz",
+          "id": "edge.2",
+          "label": "Subnet route-table association",
+          "points": [
+            [
+              315,
+              390
+            ],
+            [
+              610,
+              390
+            ],
+            [
+              610,
+              319
+            ],
+            [
+              665,
+              319
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_subnet_route_table_association.dmz"
+          ],
+          "to": "route-d",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            900.0,
+            414.0
+          ],
+          "evidence": [
+            {
+              "field": "next_hop_in_ip_address",
+              "owner": "azurerm_route_table.dmz",
+              "source": {
+                "endLine": 213,
+                "line": 213,
+                "path": "networking/secure-hybrid-network/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_firewall.main"
+            }
+          ],
+          "from": "route-d",
+          "id": "edge.3",
+          "label": "Configured next-hop reference to firewall",
+          "points": [
+            [
+              841,
+              319
+            ],
+            [
+              900,
+              319
+            ],
+            [
+              900,
+              509
+            ],
+            [
+              970,
+              509
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_route_table.dmz"
+          ],
+          "to": "firewall",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            345.0,
+            689.5
+          ],
+          "evidence": [
+            {
+              "field": "network_security_group_id",
+              "owner": "azurerm_subnet_network_security_group_association.internal",
+              "source": {
+                "endLine": 197,
+                "line": 197,
+                "path": "networking/secure-hybrid-network/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_network_security_group.internal"
+            }
+          ],
+          "from": "internal",
+          "id": "edge.4",
+          "label": "Subnet NSG association",
+          "points": [
+            [
+              315,
+              715
+            ],
+            [
+              345,
+              715
+            ],
+            [
+              345,
+              664
+            ],
+            [
+              370,
+              664
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_subnet_network_security_group_association.internal"
+          ],
+          "to": "nsg-i",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            477.5,
+            840.0
+          ],
+          "evidence": [
+            {
+              "field": "route_table_id",
+              "owner": "azurerm_subnet_route_table_association.internal",
+              "source": {
+                "endLine": 258,
+                "line": 258,
+                "path": "networking/secure-hybrid-network/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_route_table.internal"
+            }
+          ],
+          "from": "internal",
+          "id": "edge.5",
+          "label": "Subnet route-table association",
+          "points": [
+            [
+              315,
+              795
+            ],
+            [
+              345,
+              795
+            ],
+            [
+              345,
+              840
+            ],
+            [
+              610,
+              840
+            ],
+            [
+              610,
+              709
+            ],
+            [
+              665,
+              709
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_subnet_route_table_association.internal"
+          ],
+          "to": "route-i",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            900.0,
+            609.0
+          ],
+          "evidence": [
+            {
+              "field": "next_hop_in_ip_address",
+              "owner": "azurerm_route_table.internal",
+              "source": {
+                "endLine": 238,
+                "line": 238,
+                "path": "networking/secure-hybrid-network/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_firewall.main"
+            }
+          ],
+          "from": "route-i",
+          "id": "edge.6",
+          "label": "Configured next-hop reference to firewall",
+          "points": [
+            [
+              841,
+              709
+            ],
+            [
+              900,
+              709
+            ],
+            [
+              900,
+              509
+            ],
+            [
+              970,
+              509
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_route_table.internal"
+          ],
+          "to": "firewall",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            1375.0,
+            424.0
+          ],
+          "evidence": [
+            {
+              "field": "firewall_policy_id",
+              "owner": "azurerm_firewall_policy_rule_collection_group.main",
+              "source": {
+                "endLine": 47,
+                "line": 47,
+                "path": "networking/secure-hybrid-network/firewall.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_firewall_policy.main"
+            }
+          ],
+          "from": "policy",
+          "id": "edge.7",
+          "label": "Main rule collection group belongs to policy",
+          "points": [
+            [
+              1375,
+              393
+            ],
+            [
+              1375,
+              455
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_firewall_policy_rule_collection_group.main"
+          ],
+          "to": "rules",
+          "tone": "policy"
+        },
+        {
+          "badge": [
+            1190.0,
+            621.5
+          ],
+          "evidence": [
+            {
+              "field": "depends_on",
+              "owner": "azurerm_firewall_policy_rule_collection_group.firewall_association",
+              "source": {
+                "endLine": 156,
+                "line": 153,
+                "path": "networking/secure-hybrid-network/firewall.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_firewall.main"
+            }
+          ],
+          "from": "ordering",
+          "id": "edge.8",
+          "label": "depends_on only: deployment ordering; no policy attachment",
+          "points": [
+            [
+              1287,
+              694
+            ],
+            [
+              1190,
+              694
+            ],
+            [
+              1190,
+              549
+            ],
+            [
+              1146,
+              549
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_firewall_policy_rule_collection_group.firewall_association"
+          ],
+          "to": "firewall",
+          "tone": "dependency"
+        }
+      ],
+      "height": 1080,
+      "id": "engineering",
+      "items": [
+        {
+          "detail": "",
+          "icon": "azurerm_subnet",
+          "id": "dmz",
+          "kind": "boundary",
+          "label": "DMZ subnet",
+          "parent": null,
+          "rect": [
+            45,
+            225,
+            270,
+            200
+          ],
+          "refs": [
+            "azurerm_subnet.dmz"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "",
+          "icon": "azurerm_subnet",
+          "id": "internal",
+          "kind": "boundary",
+          "label": "Internal subnet",
+          "parent": null,
+          "rect": [
+            45,
+            615,
+            270,
+            200
+          ],
+          "refs": [
+            "azurerm_subnet.internal"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "4 custom rules",
+          "icon": "azurerm_network_security_group",
+          "id": "nsg-d",
+          "kind": "symbol",
+          "label": "DMZ NSG",
+          "parent": null,
+          "rect": [
+            370,
+            215,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_network_security_group.dmz"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "4 custom rules",
+          "icon": "azurerm_network_security_group",
+          "id": "nsg-i",
+          "kind": "symbol",
+          "label": "Internal NSG",
+          "parent": null,
+          "rect": [
+            370,
+            680,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_network_security_group.internal"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "2 route declarations",
+          "icon": "azurerm_route_table",
+          "id": "route-d",
+          "kind": "symbol",
+          "label": "DMZ route table",
+          "parent": null,
+          "rect": [
+            665,
+            260,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_route_table.dmz"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "2 route declarations",
+          "icon": "azurerm_route_table",
+          "id": "route-i",
+          "kind": "symbol",
+          "label": "Internal route table",
+          "parent": null,
+          "rect": [
+            665,
+            650,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_route_table.internal"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "No firewall_policy_id",
+          "icon": "azurerm_firewall",
+          "id": "firewall",
+          "kind": "symbol",
+          "label": "Azure Firewall",
+          "parent": null,
+          "rect": [
+            970,
+            450,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_firewall.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Not attached to firewall",
+          "icon": null,
+          "id": "policy-scope",
+          "kind": "zone",
+          "label": "Policy configuration",
+          "parent": null,
+          "rect": [
+            1230,
+            180,
+            290,
+            600
+          ],
+          "refs": [],
+          "tone": "policy"
+        },
+        {
+          "detail": "Standard default",
+          "icon": "azurerm_firewall_policy",
+          "id": "policy",
+          "kind": "symbol",
+          "label": "Firewall Policy",
+          "parent": "policy-scope",
+          "rect": [
+            1287,
+            275,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_firewall_policy.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "3 collections / 6 rules",
+          "icon": "azurerm_firewall_policy_rule_collection_group",
+          "id": "rules",
+          "kind": "symbol",
+          "label": "Policy rule group",
+          "parent": "policy-scope",
+          "rect": [
+            1287,
+            455,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_firewall_policy_rule_collection_group.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "0 collections; ordering only",
+          "icon": "azurerm_firewall_policy_rule_collection_group",
+          "id": "ordering",
+          "kind": "symbol",
+          "label": "Policy rule group",
+          "parent": "policy-scope",
+          "rect": [
+            1287,
+            635,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_firewall_policy_rule_collection_group.firewall_association"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "Both tables declare disable_bgp_route_propagation = false. Source expressions and rule ports remain in the explorer; no effective route table or reachable path is asserted.",
+          "title": "Route interpretation",
+          "tone": "control",
+          "width": 1400,
+          "x": 55,
+          "y": 930
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "Control associations are explicit; deployment dependencies never become policy attachments",
+      "title": "Routing and an unattached policy",
+      "width": 1560
+    }
+  ],
+  "version": "1.0.0"
+}

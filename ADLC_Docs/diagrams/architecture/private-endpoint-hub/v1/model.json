@@ -1,0 +1,1224 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.29bbb64a36f28f0fadda",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/monitoring.tf:8"
+      ],
+      "from": "node.c97bf47553e248df01b5",
+      "id": "edge.039cf71c80ad81486b61",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:70"
+      ],
+      "from": "node.fe8474608da1cc4fd378",
+      "id": "edge.04036bfd8fc4895b236b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/services.tf:53"
+      ],
+      "from": "node.e808d05c5545f837ba1e",
+      "id": "edge.05b537428bfbf8e7e267",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/services.tf:41"
+      ],
+      "from": "node.3a39421c1e6287eef80e",
+      "id": "edge.0ad6c4fdab44313fc303",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.22d726d510e41cf46baa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:77"
+      ],
+      "from": "node.2684af4fc6eccf673757",
+      "id": "edge.0dbe29f7089f0e02c3cb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.fe8474608da1cc4fd378",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:19"
+      ],
+      "from": "node.1641fe9b35fa174522a5",
+      "id": "edge.0ff6673dcbab7d9b8e26",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/identity.tf:21"
+      ],
+      "from": "node.19c0e55e3591a508ddb5",
+      "id": "edge.1585cdda0575f2e1c2be",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a1fa6f500b500cd6feb2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/dns-zones.tf:31"
+      ],
+      "from": "node.d1440cf70047960942e1",
+      "id": "edge.17cf9d9e8b834dfe6aa2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.22d726d510e41cf46baa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/services.tf:28"
+      ],
+      "from": "node.3a39421c1e6287eef80e",
+      "id": "edge.1adb250408b70f359323",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/dns-zones.tf:17"
+      ],
+      "from": "node.2eaaf30a746328fc0860",
+      "id": "edge.1d90a939c503b34b1cd7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.22d726d510e41cf46baa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/identity.tf:15"
+      ],
+      "from": "node.58b26b798170e3b5b89b",
+      "id": "edge.2682cbbdb24bcb9d7998",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a1fa6f500b500cd6feb2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/dns-resolver.tf:31"
+      ],
+      "from": "node.78ea9a2e952fe5e75203",
+      "id": "edge.271eb9cec4f6c0e5ac33",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.75b5af6650243cd74d97",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/services.tf:88"
+      ],
+      "from": "node.662907bb57d31070082c",
+      "id": "edge.31603232c4406b781d40",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.22d726d510e41cf46baa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:33"
+      ],
+      "from": "node.eeb90613de3ab8aef877",
+      "id": "edge.328ee800b32b7460a748",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/services.tf:74"
+      ],
+      "from": "node.662907bb57d31070082c",
+      "id": "edge.36057972cc92eaa0488b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/dns-resolver.tf:32"
+      ],
+      "from": "node.78ea9a2e952fe5e75203",
+      "id": "edge.3946452de669060d07df",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/services.tf:34"
+      ],
+      "from": "node.3a39421c1e6287eef80e",
+      "id": "edge.3dd39f6381dbf8d35ae0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.70ea725df31680183f60",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/dns-zones.tf:8"
+      ],
+      "from": "node.22d726d510e41cf46baa",
+      "id": "edge.4332ca39afe2cd6e1deb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:53"
+      ],
+      "from": "node.ceaf32afe77a9b1fdae0",
+      "id": "edge.4485aacc055829e1fb60",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a9fbbb217597e1e9de57",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/monitoring.tf:23"
+      ],
+      "from": "node.31d731b013d740b38f4d",
+      "id": "edge.4a962513d0c1547ae873",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c97bf47553e248df01b5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/services.tf:75"
+      ],
+      "from": "node.662907bb57d31070082c",
+      "id": "edge.5259a14adcae1e54f7c8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:76"
+      ],
+      "from": "node.2684af4fc6eccf673757",
+      "id": "edge.5527a05356660ebbcc18",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1641fe9b35fa174522a5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/identity.tf:7"
+      ],
+      "from": "node.a1fa6f500b500cd6feb2",
+      "id": "edge.5a96ab5649d6d7644146",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/dns-resolver.tf:11"
+      ],
+      "from": "node.75b5af6650243cd74d97",
+      "id": "edge.5f2c1060600ee2cf393c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a9fbbb217597e1e9de57",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/monitoring.tf:9"
+      ],
+      "from": "node.c97bf47553e248df01b5",
+      "id": "edge.62954ff7c433f1860590",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/dns-zones.tf:21"
+      ],
+      "from": "node.2eaaf30a746328fc0860",
+      "id": "edge.62bc877c04a0ad6daf89",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a9fbbb217597e1e9de57",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:82"
+      ],
+      "from": "node.964db5bdc9b657c20200",
+      "id": "edge.6622542c75fb1cb114da",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.fe8474608da1cc4fd378",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:8"
+      ],
+      "from": "node.a9fbbb217597e1e9de57",
+      "id": "edge.718d395c938e2d52999a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/dns-resolver.tf:19"
+      ],
+      "from": "node.c1b1d36947639dff5e06",
+      "id": "edge.7461e4df93574392fb88",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/services.tf:81"
+      ],
+      "from": "node.662907bb57d31070082c",
+      "id": "edge.794aeb4b44e9b4ede0d9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e808d05c5545f837ba1e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/dns-resolver.tf:33"
+      ],
+      "from": "node.78ea9a2e952fe5e75203",
+      "id": "edge.82e8d75bce2e880a84d1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ceaf32afe77a9b1fdae0",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/dns-resolver.tf:24"
+      ],
+      "from": "node.c1b1d36947639dff5e06",
+      "id": "edge.84286c73d7abd518af86",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eeb90613de3ab8aef877",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:7"
+      ],
+      "from": "node.a9fbbb217597e1e9de57",
+      "id": "edge.85536f7266a106ed2983",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/services.tf:29"
+      ],
+      "from": "node.3a39421c1e6287eef80e",
+      "id": "edge.8a38f90be29cf61b3b0a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1641fe9b35fa174522a5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/identity.tf:13"
+      ],
+      "from": "node.58b26b798170e3b5b89b",
+      "id": "edge.8c2f4fd2fce5645ad587",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e808d05c5545f837ba1e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/dns-resolver.tf:9"
+      ],
+      "from": "node.75b5af6650243cd74d97",
+      "id": "edge.914fefe18360fa194338",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/identity.tf:8"
+      ],
+      "from": "node.a1fa6f500b500cd6feb2",
+      "id": "edge.a2cbd73ce81906c4867e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/dns-resolver.tf:18"
+      ],
+      "from": "node.c1b1d36947639dff5e06",
+      "id": "edge.a5e32a075c6deed5e1a6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.75b5af6650243cd74d97",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/services.tf:27"
+      ],
+      "from": "node.3a39421c1e6287eef80e",
+      "id": "edge.acc178f69b07fbfeefea",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/monitoring.tf:22"
+      ],
+      "from": "node.31d731b013d740b38f4d",
+      "id": "edge.b2f62fe22ea71de4ac00",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.70ea725df31680183f60",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:20"
+      ],
+      "from": "node.1641fe9b35fa174522a5",
+      "id": "edge.be27d7e4476b2c8a5afd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a9fbbb217597e1e9de57",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:71"
+      ],
+      "from": "node.fe8474608da1cc4fd378",
+      "id": "edge.bffb8c9ad9c62e3de911",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/dns-zones.tf:19"
+      ],
+      "from": "node.2eaaf30a746328fc0860",
+      "id": "edge.c57e0d01cfce57ff13d3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:101"
+      ],
+      "from": "node.7f1b1ac97925fd2c1d0f",
+      "id": "edge.cbb763e8fab9322193d8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/services.tf:7"
+      ],
+      "from": "node.70ea725df31680183f60",
+      "id": "edge.d0290948156b2d335975",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:102"
+      ],
+      "from": "node.7f1b1ac97925fd2c1d0f",
+      "id": "edge.d39de95e1ba5a3eb5e7b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a9fbbb217597e1e9de57",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:83"
+      ],
+      "from": "node.964db5bdc9b657c20200",
+      "id": "edge.d62737d94802f788ce71",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c97bf47553e248df01b5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:34"
+      ],
+      "from": "node.eeb90613de3ab8aef877",
+      "id": "edge.d7e0fc2d51c834dc6ed2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a9fbbb217597e1e9de57",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/dns-resolver.tf:10"
+      ],
+      "from": "node.75b5af6650243cd74d97",
+      "id": "edge.da82fe019aef023c7d6a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:52"
+      ],
+      "from": "node.ceaf32afe77a9b1fdae0",
+      "id": "edge.e128ed6582ce376e9360",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/services.tf:54"
+      ],
+      "from": "node.e808d05c5545f837ba1e",
+      "id": "edge.e1417e9fed75a1c2dd27",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/dns-zones.tf:44"
+      ],
+      "from": "node.d1440cf70047960942e1",
+      "id": "edge.e824bffd390b6ddbe1d6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/services.tf:8"
+      ],
+      "from": "node.70ea725df31680183f60",
+      "id": "edge.ec0a93574385006b5141",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c95bf0642f86a3f73d33",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/services.tf:76"
+      ],
+      "from": "node.662907bb57d31070082c",
+      "id": "edge.febf4decec518b0a4464",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1641fe9b35fa174522a5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/identity.tf:19"
+      ],
+      "from": "node.19c0e55e3591a508ddb5",
+      "id": "edge.ff7c6822b62cc4cbfd4b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.70ea725df31680183f60",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+    "Source references do not prove runtime traffic or effective permissions.",
+    "Configuration sheets are target-owned presentation; portable adapter coverage is unchanged."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/services.tf:51"
+      ],
+      "groupId": null,
+      "id": "node.e808d05c5545f837ba1e",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_key_vault.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/monitoring.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.c97bf47553e248df01b5",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_log_analytics_workspace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "log analytics workspace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_log_analytics_workspace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:80"
+      ],
+      "groupId": null,
+      "id": "node.964db5bdc9b657c20200",
+      "label": "nsg pe",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.nsg_pe",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/monitoring.tf:19"
+      ],
+      "groupId": null,
+      "id": "node.31d731b013d740b38f4d",
+      "label": "storage",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.storage",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:68"
+      ],
+      "groupId": null,
+      "id": "node.fe8474608da1cc4fd378",
+      "label": "pe",
+      "metadata": {
+        "address": "azurerm_network_security_group.pe",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/dns-resolver.tf:6"
+      ],
+      "groupId": null,
+      "id": "node.75b5af6650243cd74d97",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_private_dns_resolver.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns resolver"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_resolver"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/dns-resolver.tf:15"
+      ],
+      "groupId": null,
+      "id": "node.c1b1d36947639dff5e06",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_private_dns_resolver_inbound_endpoint.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns resolver inbound endpoint"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_resolver_inbound_endpoint"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/dns-resolver.tf:28"
+      ],
+      "groupId": null,
+      "id": "node.78ea9a2e952fe5e75203",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_private_dns_resolver_outbound_endpoint.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns resolver outbound endpoint"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_resolver_outbound_endpoint"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/dns-zones.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.22d726d510e41cf46baa",
+      "label": "zones",
+      "metadata": {
+        "address": "azurerm_private_dns_zone.zones",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns zone"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_zone"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/dns-zones.tf:16"
+      ],
+      "groupId": null,
+      "id": "node.2eaaf30a746328fc0860",
+      "label": "hub",
+      "metadata": {
+        "address": "azurerm_private_dns_zone_virtual_network_link.hub",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns zone virtual network link"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_zone_virtual_network_link"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/dns-zones.tf:30"
+      ],
+      "groupId": null,
+      "id": "node.d1440cf70047960942e1",
+      "label": "spokes",
+      "metadata": {
+        "address": "azurerm_private_dns_zone_virtual_network_link.spokes",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns zone virtual network link"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_zone_virtual_network_link"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/services.tf:72"
+      ],
+      "groupId": null,
+      "id": "node.662907bb57d31070082c",
+      "label": "key vault",
+      "metadata": {
+        "address": "azurerm_private_endpoint.key_vault",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private endpoint"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_endpoint"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/services.tf:25"
+      ],
+      "groupId": null,
+      "id": "node.3a39421c1e6287eef80e",
+      "label": "storage blob",
+      "metadata": {
+        "address": "azurerm_private_endpoint.storage_blob",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private endpoint"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_endpoint"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/resource-group.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.c95bf0642f86a3f73d33",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/identity.tf:12"
+      ],
+      "groupId": null,
+      "id": "node.58b26b798170e3b5b89b",
+      "label": "identity kv secrets",
+      "metadata": {
+        "address": "azurerm_role_assignment.identity_kv_secrets",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/identity.tf:18"
+      ],
+      "groupId": null,
+      "id": "node.19c0e55e3591a508ddb5",
+      "label": "identity storage blob",
+      "metadata": {
+        "address": "azurerm_role_assignment.identity_storage_blob",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/services.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.70ea725df31680183f60",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_storage_account.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:30"
+      ],
+      "groupId": null,
+      "id": "node.eeb90613de3ab8aef877",
+      "label": "dns inbound",
+      "metadata": {
+        "address": "azurerm_subnet.dns_inbound",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:49"
+      ],
+      "groupId": null,
+      "id": "node.ceaf32afe77a9b1fdae0",
+      "label": "dns outbound",
+      "metadata": {
+        "address": "azurerm_subnet.dns_outbound",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:17"
+      ],
+      "groupId": null,
+      "id": "node.1641fe9b35fa174522a5",
+      "label": "private endpoints",
+      "metadata": {
+        "address": "azurerm_subnet.private_endpoints",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:75"
+      ],
+      "groupId": null,
+      "id": "node.2684af4fc6eccf673757",
+      "label": "pe",
+      "metadata": {
+        "address": "azurerm_subnet_network_security_group_association.pe",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "Subnet NSG association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_network_security_group_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/identity.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.a1fa6f500b500cd6feb2",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_user_assigned_identity.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "user assigned identity"
+      },
+      "riskRefs": [],
+      "type": "azurerm_user_assigned_identity"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.a9fbbb217597e1e9de57",
+      "label": "hub",
+      "metadata": {
+        "address": "azurerm_virtual_network.hub",
+        "evidenceKind": "declared-source",
+        "role": "network",
+        "typeLabel": "Virtual network"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_network"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/network.tf:98"
+      ],
+      "groupId": null,
+      "id": "node.7f1b1ac97925fd2c1d0f",
+      "label": "hub to spoke",
+      "metadata": {
+        "address": "azurerm_virtual_network_peering.hub_to_spoke",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "VNet peering"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_network_peering"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "networking/private-endpoint-hub/locals.tf:3"
+      ],
+      "groupId": null,
+      "id": "node.846999b34fdbcedcd4cc",
+      "label": "suffix",
+      "metadata": {
+        "address": "random_string.suffix",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random string"
+      },
+      "riskRefs": [],
+      "type": "random_string"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-25T22:00:00Z",
+    "generator": "team-source-documentation/1.0.0",
+    "inputRefs": [
+      "networking/private-endpoint-hub/dns-resolver.tf:10",
+      "networking/private-endpoint-hub/dns-resolver.tf:11",
+      "networking/private-endpoint-hub/dns-resolver.tf:15",
+      "networking/private-endpoint-hub/dns-resolver.tf:18",
+      "networking/private-endpoint-hub/dns-resolver.tf:19",
+      "networking/private-endpoint-hub/dns-resolver.tf:24",
+      "networking/private-endpoint-hub/dns-resolver.tf:28",
+      "networking/private-endpoint-hub/dns-resolver.tf:31",
+      "networking/private-endpoint-hub/dns-resolver.tf:32",
+      "networking/private-endpoint-hub/dns-resolver.tf:33",
+      "networking/private-endpoint-hub/dns-resolver.tf:6",
+      "networking/private-endpoint-hub/dns-resolver.tf:9",
+      "networking/private-endpoint-hub/dns-zones.tf:16",
+      "networking/private-endpoint-hub/dns-zones.tf:17",
+      "networking/private-endpoint-hub/dns-zones.tf:19",
+      "networking/private-endpoint-hub/dns-zones.tf:21",
+      "networking/private-endpoint-hub/dns-zones.tf:30",
+      "networking/private-endpoint-hub/dns-zones.tf:31",
+      "networking/private-endpoint-hub/dns-zones.tf:44",
+      "networking/private-endpoint-hub/dns-zones.tf:5",
+      "networking/private-endpoint-hub/dns-zones.tf:8",
+      "networking/private-endpoint-hub/identity.tf:12",
+      "networking/private-endpoint-hub/identity.tf:13",
+      "networking/private-endpoint-hub/identity.tf:15",
+      "networking/private-endpoint-hub/identity.tf:18",
+      "networking/private-endpoint-hub/identity.tf:19",
+      "networking/private-endpoint-hub/identity.tf:21",
+      "networking/private-endpoint-hub/identity.tf:5",
+      "networking/private-endpoint-hub/identity.tf:7",
+      "networking/private-endpoint-hub/identity.tf:8",
+      "networking/private-endpoint-hub/locals.tf:3",
+      "networking/private-endpoint-hub/monitoring.tf:19",
+      "networking/private-endpoint-hub/monitoring.tf:22",
+      "networking/private-endpoint-hub/monitoring.tf:23",
+      "networking/private-endpoint-hub/monitoring.tf:5",
+      "networking/private-endpoint-hub/monitoring.tf:8",
+      "networking/private-endpoint-hub/monitoring.tf:9",
+      "networking/private-endpoint-hub/network.tf:101",
+      "networking/private-endpoint-hub/network.tf:102",
+      "networking/private-endpoint-hub/network.tf:17",
+      "networking/private-endpoint-hub/network.tf:19",
+      "networking/private-endpoint-hub/network.tf:20",
+      "networking/private-endpoint-hub/network.tf:30",
+      "networking/private-endpoint-hub/network.tf:33",
+      "networking/private-endpoint-hub/network.tf:34",
+      "networking/private-endpoint-hub/network.tf:49",
+      "networking/private-endpoint-hub/network.tf:5",
+      "networking/private-endpoint-hub/network.tf:52",
+      "networking/private-endpoint-hub/network.tf:53",
+      "networking/private-endpoint-hub/network.tf:68",
+      "networking/private-endpoint-hub/network.tf:7",
+      "networking/private-endpoint-hub/network.tf:70",
+      "networking/private-endpoint-hub/network.tf:71",
+      "networking/private-endpoint-hub/network.tf:75",
+      "networking/private-endpoint-hub/network.tf:76",
+      "networking/private-endpoint-hub/network.tf:77",
+      "networking/private-endpoint-hub/network.tf:8",
+      "networking/private-endpoint-hub/network.tf:80",
+      "networking/private-endpoint-hub/network.tf:82",
+      "networking/private-endpoint-hub/network.tf:83",
+      "networking/private-endpoint-hub/network.tf:98",
+      "networking/private-endpoint-hub/resource-group.tf:1",
+      "networking/private-endpoint-hub/services.tf:25",
+      "networking/private-endpoint-hub/services.tf:27",
+      "networking/private-endpoint-hub/services.tf:28",
+      "networking/private-endpoint-hub/services.tf:29",
+      "networking/private-endpoint-hub/services.tf:34",
+      "networking/private-endpoint-hub/services.tf:41",
+      "networking/private-endpoint-hub/services.tf:5",
+      "networking/private-endpoint-hub/services.tf:51",
+      "networking/private-endpoint-hub/services.tf:53",
+      "networking/private-endpoint-hub/services.tf:54",
+      "networking/private-endpoint-hub/services.tf:7",
+      "networking/private-endpoint-hub/services.tf:72",
+      "networking/private-endpoint-hub/services.tf:74",
+      "networking/private-endpoint-hub/services.tf:75",
+      "networking/private-endpoint-hub/services.tf:76",
+      "networking/private-endpoint-hub/services.tf:8",
+      "networking/private-endpoint-hub/services.tf:81",
+      "networking/private-endpoint-hub/services.tf:88"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "networking/private-endpoint-hub"
+  },
+  "title": "Private endpoint hub and DNS resolution"
+}

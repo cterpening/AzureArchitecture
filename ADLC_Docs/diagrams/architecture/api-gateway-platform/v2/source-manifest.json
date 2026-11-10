@@ -1,0 +1,111 @@
+{
+  "authoring": {
+    "build.py": "3bb0b6111a76f855dc68f543bfff523b1569025d789dfb48398e719ce4482fbc",
+    "cases.json": "c2ddaaf7b5bd1b9d3cfc4bfe6e49f0cdfb423b2d24bd6141ea2f5a49ca406c7b",
+    "icons.json": "2fd0459ded4dd27fa7915c389c788080de20c097ef7f14201737952ca3b16376",
+    "layout.py": "48bd5e9e4fdcaaa5a3aeb22de56b1139e7ec36e09b6ca1c4b4b5da2717cca65d",
+    "render.py": "2c264099017c010f8caea4ec2924e893ae89b788b5ab42cd83e505b52ba8408d",
+    "source-baseline.json": "53137fa3bc53cafd238948d79b9947c3dbdf964d9df717a5029b42d27275f028",
+    "source.py": "d6321495fa42ae52db228f0176e8cbbd2f3e302ab903e8a6348aa6bad051a77e",
+    "verify.py": "c520c7231ab42a0b6dce689ecd4fbff72140dfc5d70bb63c54ba9033e2d7e835"
+  },
+  "engine": "terraform",
+  "files": [
+    {
+      "bytes": 2586,
+      "path": "integration/api-gateway-application-gateway/api-management.tf",
+      "sha256": "088ec41cf1492404d23103b7a0362f23c5bc7e8dceea4dbce0cffc8705742545"
+    },
+    {
+      "bytes": 2442,
+      "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+      "sha256": "cf7022aa25ba1be5efdb0e755642eea93acd135fb3f3c088d7595307ab873267"
+    },
+    {
+      "bytes": 2049,
+      "path": "integration/api-gateway-application-gateway/key-vault.tf",
+      "sha256": "0b8d3c09cae7f9bc2ad1d38e0db7232199d2fad560489e4fdfb2c080117270ae"
+    },
+    {
+      "bytes": 1160,
+      "path": "integration/api-gateway-application-gateway/locals.tf",
+      "sha256": "554a4dde2933635a8c0ca946c39677dbe2214272680f1ec72600acb3ecacc77c"
+    },
+    {
+      "bytes": 460,
+      "path": "integration/api-gateway-application-gateway/main.tf",
+      "sha256": "9e294c194176baf2aecd3c0bebac457c4d604c72ca5cc87556520d2087bd4505"
+    },
+    {
+      "bytes": 2329,
+      "path": "integration/api-gateway-application-gateway/monitoring.tf",
+      "sha256": "8fd9c1a00943364c848c6bb5eb8547bd11a4cb5a82e8c0a2b6a87ed96690a2b2"
+    },
+    {
+      "bytes": 5610,
+      "path": "integration/api-gateway-application-gateway/networking.tf",
+      "sha256": "bdee2469f2c11f64437b2e3ef2198e27c5d705d6e8a990a9c84f5d78ab9e0c03"
+    },
+    {
+      "bytes": 3269,
+      "path": "integration/api-gateway-application-gateway/outputs.tf",
+      "sha256": "37d3ad0153314c91eda3c5d794740a4260bd8b4b3fd55d3625a01beb8b056cd5"
+    },
+    {
+      "bytes": 311,
+      "path": "integration/api-gateway-application-gateway/rbac.tf",
+      "sha256": "3a35c4896d2957037be943bd9b3b9b2599fbd5398145e06ff437d01cc5902db8"
+    },
+    {
+      "bytes": 147,
+      "path": "integration/api-gateway-application-gateway/resource-group.tf",
+      "sha256": "585529069282ee1b998635a7f0b86ce0813245437ff6777a12f191580acbcd79"
+    },
+    {
+      "bytes": 3820,
+      "path": "integration/api-gateway-application-gateway/variables.tf",
+      "sha256": "0e1a30cfaf06bce71bdfe68d317ea7fec71cc30f365d865d9f9b914802a0ba7d"
+    }
+  ],
+  "generatedAtUtc": "2026-10-25T20:00:00Z",
+  "ignored": [],
+  "parser": {
+    "lark": "1.3.1",
+    "python-hcl2": "7.3.1",
+    "regex": "2025.9.18"
+  },
+  "reference": {
+    "current": "https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway",
+    "originFile": "integration/api-gateway-application-gateway/README.md",
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway",
+    "reviewedOn": "2026-10-25"
+  },
+  "runtime": {
+    "config/architecture/azure-network.json": "3752eacf04e6f1401bde15ba327aa9a8bed145c4aed98978e2370bde412dc796",
+    "config/architecture/view-definitions.json": "5d83e7aba002b2381daf0aaa7902d360f77056e5a4a18170dd0368eb1257fcfc",
+    "config/tool-neutral/diagram-kind-catalog.json": "21be3d42270f9cd14424b397ccdaaa91e6dc99dd7fa36470121c985a14e7ce0c",
+    "docs/schemas/architecture-presentation.schema.json": "29485ee5ec8dcf48127d9200e9ac2e87904b30a96f19fb834053c38283d7e38d",
+    "docs/schemas/architecture-view-manifest.schema.json": "0fe51e781bd5e61c3cc35fe4dced1aace55fb8df9fd7db6fb93b1ff42d85201d",
+    "docs/schemas/azure-iac-composition.schema.json": "a78e880e8aac0ecf849962b0f72ed13425762f9a8a1a691b67baf02cd78bdbce",
+    "docs/schemas/azure-iac-facts.schema.json": "befc5d1490a8a3216fd67535457ad63c14f906d26cc471115a40f1edb3822d4a",
+    "docs/schemas/azure-iac-source.schema.json": "efb75d286216512aec3672d0cf8a717becc1c42f0e6975f2a79e630c30cc275e",
+    "docs/schemas/diagram-kind-catalog.schema.json": "eab62c4af29a5acebf389ac84000421f32898f8a1ef4c815ee7e4a7c40e890eb",
+    "docs/schemas/evidence-diagram-model.schema.json": "c60579d5b667b99b07d523f00549ce9bfab1c389bc19c296095cbbf15f4589d2",
+    "requirements/azure-iac.txt": "0d010ab8afbe59a00a264afffaa77a19feedde95cb013d529d49e9a151858439",
+    "scripts/architecture_views.py": "255ef8da1a07b6600e2fcafa5f87c9520ee608626d768463aae9c9dcf7755ef4",
+    "scripts/azure_iac.py": "547562dceeb3bbe500f00df9d698d567ba5ededc6997254b382a40e6f6265c4a",
+    "scripts/azure_iac_render.py": "dfee924cb56bc9e13efc9155776166a68a14231a70b3edb1ae9688f15e81a6de",
+    "scripts/diagram_semantics.py": "be14f1b756685d156afecb96297364b6300575bfe98da87d5096b451d96e925d",
+    "scripts/diagram_tools.py": "cd794be6303a8eb7cd94d00c66c2ce1658b03622b4b6920719aa6952bbad7b97",
+    "scripts/validate_contract.py": "645b42ad8620e7d753bf9795cc8131ff8cffccd2ddde1009bddfb134d1624a7f"
+  },
+  "sharedAuthoring": {
+    "ADLC_Docs/diagrams/architecture/authoring/complex-ten-2026-10-25/recipes.py": "0b9231b69b4d45e0099776ebfb81dfefad953ece26d361be95e4cc1c55b98229",
+    "ADLC_Docs/diagrams/architecture/authoring/complex-ten-2026-10-25/run.py": "50e764ea96482b735e18f6706c25170e9e3d3489e5a51d3b7a550f53a7f5797b",
+    "ADLC_Docs/diagrams/architecture/authoring/composed-azure/compose.py": "ee22466a47dc25c9ad85dcd3c4bda223f500e5b95aa6143c40e9dde7b303e9f6",
+    "ADLC_Docs/diagrams/architecture/authoring/composed-azure/recipes.py": "795b1586fad498be6dcbebfe567bdca97c51de8613707276b0bb50ddcd39ac1f"
+  },
+  "sourceDirectory": "integration/api-gateway-application-gateway",
+  "sourceRevision": "9338f97fc2501a048a42cedaa063840f7ab07cb5",
+  "version": "1.0.0"
+}

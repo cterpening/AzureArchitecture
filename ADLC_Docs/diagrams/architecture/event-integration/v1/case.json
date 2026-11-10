@@ -1,0 +1,21 @@
+{
+  "domains": [
+    "serverless-event-driven",
+    "integration-messaging-api-management"
+  ],
+  "id": "event-integration",
+  "notes": [
+    "Event Grid subscriptions reference a Function endpoint and a Service Bus topic. Function code and trigger bindings are not included in the selected Terraform.",
+    "The Logic App workflow declaration and its role assignment do not establish an implemented business workflow.",
+    "An archive-named subscription targets a function; dead-letter destinations are storage references, not proof that archive writes occur."
+  ],
+  "reference": {
+    "current": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven",
+    "originFile": "integration/event-driven-architecture/README.md",
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven",
+    "reviewedOn": "2026-10-25"
+  },
+  "source": "integration/event-driven-architecture",
+  "summary": "Event Grid delivery, Service Bus topics/subscriptions, two Function apps, workflow identity and dead-letter storage.",
+  "title": "Event-driven integration"
+}

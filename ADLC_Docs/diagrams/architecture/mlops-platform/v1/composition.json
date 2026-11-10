@@ -1,0 +1,502 @@
+{
+  "scenes": [
+    {
+      "edges": [
+        {
+          "badge": [
+            872.5,
+            339.0
+          ],
+          "evidence": [
+            {
+              "field": "storage_account_id",
+              "owner": "azurerm_machine_learning_workspace.main",
+              "source": {
+                "endLine": 7,
+                "line": 7,
+                "path": "ai-ml/mlops-v2/machine-learning.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_storage_account.main"
+            }
+          ],
+          "from": "workspace",
+          "id": "edge.1",
+          "label": "Workspace storage_account_id reference",
+          "points": [
+            [
+              555,
+              339
+            ],
+            [
+              1190,
+              339
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_machine_learning_workspace.main"
+          ],
+          "to": "storage",
+          "tone": "service"
+        },
+        {
+          "badge": [
+            765.0,
+            369.0
+          ],
+          "evidence": [
+            {
+              "field": "container_registry_id",
+              "owner": "azurerm_machine_learning_workspace.main",
+              "source": {
+                "endLine": 8,
+                "line": 8,
+                "path": "ai-ml/mlops-v2/machine-learning.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_container_registry.main"
+            }
+          ],
+          "from": "workspace",
+          "id": "edge.2",
+          "label": "Workspace container_registry_id reference",
+          "points": [
+            [
+              555,
+              369
+            ],
+            [
+              975,
+              369
+            ],
+            [
+              975,
+              559
+            ],
+            [
+              1190,
+              559
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_machine_learning_workspace.main"
+          ],
+          "to": "acr",
+          "tone": "service"
+        },
+        {
+          "badge": [
+            705.0,
+            455.0
+          ],
+          "evidence": [
+            {
+              "field": "key_vault_id",
+              "owner": "azurerm_machine_learning_workspace.main",
+              "source": {
+                "endLine": 6,
+                "line": 6,
+                "path": "ai-ml/mlops-v2/machine-learning.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_key_vault.main"
+            }
+          ],
+          "from": "workspace",
+          "id": "edge.3",
+          "label": "Workspace key_vault_id reference",
+          "points": [
+            [
+              460,
+              398
+            ],
+            [
+              460,
+              455
+            ],
+            [
+              950,
+              455
+            ],
+            [
+              950,
+              789
+            ],
+            [
+              1190,
+              789
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_machine_learning_workspace.main"
+          ],
+          "to": "vault",
+          "tone": "service"
+        }
+      ],
+      "height": 1130,
+      "id": "overview",
+      "items": [
+        {
+          "detail": "Workspace and its compute configuration",
+          "icon": null,
+          "id": "compute",
+          "kind": "zone",
+          "label": "Azure Machine Learning",
+          "parent": null,
+          "rect": [
+            45,
+            200,
+            940,
+            700
+          ],
+          "refs": [],
+          "tone": "network"
+        },
+        {
+          "detail": "System-assigned identity",
+          "icon": "azurerm_machine_learning_workspace",
+          "id": "workspace",
+          "kind": "symbol",
+          "label": "ML workspace",
+          "parent": "compute",
+          "rect": [
+            365,
+            280,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_machine_learning_workspace.main",
+            "azurerm_machine_learning_compute_cluster.main",
+            "azurerm_machine_learning_compute_instance.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Configuration references; not executed jobs",
+          "icon": null,
+          "id": "artifacts",
+          "kind": "zone",
+          "label": "Workspace dependencies",
+          "parent": null,
+          "rect": [
+            1080,
+            180,
+            430,
+            720
+          ],
+          "refs": [],
+          "tone": "service"
+        },
+        {
+          "detail": "Raw / processed / models",
+          "icon": "azurerm_storage_account",
+          "id": "storage",
+          "kind": "symbol",
+          "label": "Blob storage",
+          "parent": "artifacts",
+          "rect": [
+            1190,
+            270,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_storage_account.main",
+            "azurerm_storage_container.raw_data",
+            "azurerm_storage_container.processed_data",
+            "azurerm_storage_container.models"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Workspace registry reference",
+          "icon": "azurerm_container_registry",
+          "id": "acr",
+          "kind": "symbol",
+          "label": "Container Registry",
+          "parent": "artifacts",
+          "rect": [
+            1190,
+            500,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_container_registry.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Workspace vault reference",
+          "icon": "azurerm_key_vault",
+          "id": "vault",
+          "kind": "symbol",
+          "label": "Key Vault",
+          "parent": "artifacts",
+          "rect": [
+            1190,
+            730,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_key_vault.main"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "Cluster belongs to this workspace. Minimum 0, maximum 4 nodes (input defaults); idle scale-down after PT15M.",
+          "title": "Training compute",
+          "tone": "network",
+          "width": 350,
+          "x": 95,
+          "y": 560
+        },
+        {
+          "body": "Compute instance belongs to this workspace. Conditional resource; enablement default: false. Size and authentication configuration remain in the explorer.",
+          "title": "Development compute",
+          "tone": "network",
+          "width": 350,
+          "x": 550,
+          "y": 560
+        },
+        {
+          "body": "Azure ML infrastructure supports an MLOps design, but no experiment run, model version, managed endpoint, CI/CD workflow or retraining behavior is inferred. The referenced Microsoft architecture covers a wider lifecycle.",
+          "title": "Pipeline boundary",
+          "tone": "control",
+          "width": 1430,
+          "x": 60,
+          "y": 1010
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "Provisioned ML foundations; no training, registration or serving pipeline is declared",
+      "title": "MLOps: workspace, compute and artifact services",
+      "width": 1560
+    },
+    {
+      "edges": [
+        {
+          "badge": [
+            482.5,
+            334.0
+          ],
+          "evidence": [
+            {
+              "field": "principal_id",
+              "owner": "azurerm_role_assignment.aml_workspace_storage",
+              "source": {
+                "endLine": 17,
+                "line": 17,
+                "path": "ai-ml/mlops-v2/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_machine_learning_workspace.main"
+            },
+            {
+              "field": "scope",
+              "owner": "azurerm_role_assignment.aml_workspace_storage",
+              "source": {
+                "endLine": 15,
+                "line": 15,
+                "path": "ai-ml/mlops-v2/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_storage_account.main"
+            }
+          ],
+          "from": "workspace",
+          "id": "edge.1",
+          "label": "Workspace identity role on storage",
+          "points": [
+            [
+              285,
+              334
+            ],
+            [
+              680,
+              334
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_role_assignment.aml_workspace_storage"
+          ],
+          "to": "storage",
+          "tone": "identity"
+        },
+        {
+          "badge": [
+            665.0,
+            175.0
+          ],
+          "evidence": [
+            {
+              "field": "principal_id",
+              "owner": "azurerm_role_assignment.aml_workspace_key_vault",
+              "source": {
+                "endLine": 31,
+                "line": 31,
+                "path": "ai-ml/mlops-v2/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_machine_learning_workspace.main"
+            },
+            {
+              "field": "scope",
+              "owner": "azurerm_role_assignment.aml_workspace_key_vault",
+              "source": {
+                "endLine": 29,
+                "line": 29,
+                "path": "ai-ml/mlops-v2/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_key_vault.main"
+            }
+          ],
+          "from": "workspace",
+          "id": "edge.2",
+          "label": "Workspace identity role on Key Vault",
+          "points": [
+            [
+              190,
+              275
+            ],
+            [
+              190,
+              175
+            ],
+            [
+              1140,
+              175
+            ],
+            [
+              1140,
+              534
+            ],
+            [
+              1220,
+              534
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_role_assignment.aml_workspace_key_vault"
+          ],
+          "to": "vault",
+          "tone": "identity"
+        }
+      ],
+      "height": 1120,
+      "id": "engineering",
+      "items": [
+        {
+          "detail": "Workspace identity",
+          "icon": "azurerm_machine_learning_workspace",
+          "id": "workspace",
+          "kind": "symbol",
+          "label": "ML workspace",
+          "parent": null,
+          "rect": [
+            95,
+            275,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_machine_learning_workspace.main",
+            "azurerm_machine_learning_compute_cluster.main",
+            "azurerm_machine_learning_compute_instance.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Identity role scope",
+          "icon": "azurerm_storage_account",
+          "id": "storage",
+          "kind": "symbol",
+          "label": "Blob storage",
+          "parent": null,
+          "rect": [
+            680,
+            275,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_storage_account.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Identity role scope",
+          "icon": "azurerm_container_registry",
+          "id": "acr",
+          "kind": "symbol",
+          "label": "Container Registry",
+          "parent": null,
+          "rect": [
+            680,
+            695,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_container_registry.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Workspace identity scope",
+          "icon": "azurerm_key_vault",
+          "id": "vault",
+          "kind": "symbol",
+          "label": "Key Vault",
+          "parent": null,
+          "rect": [
+            1220,
+            475,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_key_vault.main"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "The training cluster has its own managed identity. Source role assignments grant it storage and registry roles; these are separate from the workspace grants shown above. Inspect exact role definitions and scope references in the explorer.",
+          "title": "Separate compute identity",
+          "tone": "identity",
+          "width": 510,
+          "x": 70,
+          "y": 580
+        },
+        {
+          "body": "Training cluster: minimum 0, maximum 4 (input defaults); idle scale-down after PT15M. Compute-instance enablement default: false. Role names and scope evidence are in the explorer.",
+          "title": "Scaling declarations",
+          "tone": "control",
+          "width": 1410,
+          "x": 70,
+          "y": 970
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "Independent role scopes and scaling settings",
+      "title": "MLOps: workspace and compute identities",
+      "width": 1560
+    }
+  ],
+  "version": "1.0.0"
+}

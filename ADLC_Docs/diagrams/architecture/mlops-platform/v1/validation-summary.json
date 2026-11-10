@@ -1,0 +1,32 @@
+{
+  "cloudValidation": "not-run",
+  "declarations": 22,
+  "files": {
+    "architecture.drawio": "f3f43c807998872b164c83170793f43cd13fd7e639b478ca973f8f11e15b5dde",
+    "assets/icons/66af628f9dd7e49def76a4f6d90f262a5b47866098bc7b97042b541017992ad2.svg": "66af628f9dd7e49def76a4f6d90f262a5b47866098bc7b97042b541017992ad2",
+    "assets/icons/712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97.svg": "712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97",
+    "assets/icons/7190d3bb14ce30ce74bd0af873915830fe821e8c5f6ef6f3149e6f7cfb2aa4f7.svg": "7190d3bb14ce30ce74bd0af873915830fe821e8c5f6ef6f3149e6f7cfb2aa4f7",
+    "assets/icons/c134b0a442f203a7eeeb6f99a1f02ed34e51373d7fca59f96c9f125874c9d7d4.svg": "c134b0a442f203a7eeeb6f99a1f02ed34e51373d7fca59f96c9f125874c9d7d4",
+    "case.json": "2c3f501612e7a8029bb078b96c7a2305a82af0532771da6506174b51aa602203",
+    "composition.json": "d3d15b03a4479b2eb24da7457ca76ab463c1cec9a638a2d87dbbfa7d1a08d8d3",
+    "coverage.json": "d3f4fc798665b9e0e8a91736d5ffac5d3f65a0b69373ddaa94343f0406115ca2",
+    "engineering.svg": "3ea606a18b9380bd697d24b2484e22d4ea4c420e698fe8fc57fa23db609cb62e",
+    "facts.json": "c53fdeff728ac5c492f37fe92e9aff69eb026fd0653c46911ee71001fb7124c9",
+    "icon-manifest.json": "e108886f13152c3f8fa110e92e3a3d76d323810b3bbd13d9adf199c636534a6c",
+    "index.html": "f55a9c202e77a0816593cfc0b292a7e3c9531d29bd94b39aafa8786db94427e0",
+    "model.json": "b18299f501f5441e3993b5750c2e9bb26f3c85403af2f50cc2ba7c7b6e55fca9",
+    "overview.svg": "214d1361058c096a1f2b64c3f237d32a257bf81c1b258bfc2235876d4ca501b9",
+    "source-manifest.json": "422e968a42099f2f5f5dbbd22498f74874ac5d7b31e558ca58e397d86452ebf8"
+  },
+  "generator": "target-composition-pilot/1.0.0",
+  "graphContract": "passed",
+  "icons": "complete",
+  "providerValidation": "not-run",
+  "resources": 22,
+  "status": "diagnostic-draft",
+  "views": [
+    "overview",
+    "engineering"
+  ],
+  "visualReview": "separate receipt"
+}

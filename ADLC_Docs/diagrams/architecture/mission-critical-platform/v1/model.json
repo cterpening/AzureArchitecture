@@ -1,0 +1,827 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.7a0649f30de71073ec53",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:72"
+      ],
+      "from": "node.012e9c1656d9d5103fbf",
+      "id": "edge.0c4bb501930571ba49a6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ed2dac853329fb25899f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:273"
+      ],
+      "from": "node.1410bccc0e48ebee25e2",
+      "id": "edge.2a999563617be3618a5e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.43e9e3efab9c3e7fe585",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:172"
+      ],
+      "from": "node.75907af76262daaa507c",
+      "id": "edge.43912dcbf1959ff584a2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c2da0296620bc0caf071",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:249"
+      ],
+      "from": "node.8c8598d8f58d286d1892",
+      "id": "edge.4710b6c71c510ecf4419",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3f5a80371ab21e80c134",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:248"
+      ],
+      "from": "node.8c8598d8f58d286d1892",
+      "id": "edge.480c17ddd52cae99a721",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3f5a80371ab21e80c134",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:42"
+      ],
+      "from": "node.ed2dac853329fb25899f",
+      "id": "edge.498208ef6fad1e12aeb1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e1cc6f749c2f93b231ca",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/monitoring.tf:21"
+      ],
+      "from": "node.8203bcf21fa0f04b9006",
+      "id": "edge.53441fae95905a745ff6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ed2dac853329fb25899f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:123"
+      ],
+      "from": "node.bce7ef52cd7350b5d158",
+      "id": "edge.55d3e549a52ed784254c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8769e6b904849777c258",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:274"
+      ],
+      "from": "node.1410bccc0e48ebee25e2",
+      "id": "edge.5b62e7b0b89aba62781f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e1cc6f749c2f93b231ca",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:243"
+      ],
+      "from": "node.72427d0395b00a2e1fe2",
+      "id": "edge.5d2edb1d6ea94fe2d970",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3f5a80371ab21e80c134",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:250"
+      ],
+      "from": "node.8c8598d8f58d286d1892",
+      "id": "edge.5ea49ae8edf789392569",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.72427d0395b00a2e1fe2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:209"
+      ],
+      "from": "node.3f5a80371ab21e80c134",
+      "id": "edge.72d5a5f88a6d30505ad5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e1cc6f749c2f93b231ca",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:79"
+      ],
+      "from": "node.012e9c1656d9d5103fbf",
+      "id": "edge.807f698c2baebdaf3858",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.36474e485b35555fa7d6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:76"
+      ],
+      "from": "node.012e9c1656d9d5103fbf",
+      "id": "edge.88ced8e45c7352f9bb47",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.01ea3baae95cc9be45c0",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:110"
+      ],
+      "from": "node.4bdeffbcaf5748a82de3",
+      "id": "edge.894c580ad5aecdca9bb4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.bce7ef52cd7350b5d158",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:302"
+      ],
+      "from": "node.dac3cf99378fe83c96cd",
+      "id": "edge.918555438c2d37be4468",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3f5a80371ab21e80c134",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:285"
+      ],
+      "from": "node.a9abc85b7fd431c91aba",
+      "id": "edge.9829e076315b721768c1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.bce7ef52cd7350b5d158",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:55"
+      ],
+      "from": "node.01ea3baae95cc9be45c0",
+      "id": "edge.a1fb6c6263793de8f470",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e1cc6f749c2f93b231ca",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:261"
+      ],
+      "from": "node.43e9e3efab9c3e7fe585",
+      "id": "edge.a570bab50af01d7db5c4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e1cc6f749c2f93b231ca",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:156"
+      ],
+      "from": "node.0f009fd91df53cc2eb77",
+      "id": "edge.b154e81a5b592c8af8d6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.bce7ef52cd7350b5d158",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:210"
+      ],
+      "from": "node.3f5a80371ab21e80c134",
+      "id": "edge.b8c7fce3499ebc890111",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e1cc6f749c2f93b231ca",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:49"
+      ],
+      "from": "node.36474e485b35555fa7d6",
+      "id": "edge.b9880924706ff3a40099",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ed2dac853329fb25899f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:260"
+      ],
+      "from": "node.43e9e3efab9c3e7fe585",
+      "id": "edge.cc5613b3625a3ea2a3f7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e1cc6f749c2f93b231ca",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:108"
+      ],
+      "from": "node.4bdeffbcaf5748a82de3",
+      "id": "edge.d34a750bb156798f83a9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.964e419bddb393025fff",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:93"
+      ],
+      "from": "node.964e419bddb393025fff",
+      "id": "edge.d366e1ddbcceeedc17ec",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8769e6b904849777c258",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:56"
+      ],
+      "from": "node.01ea3baae95cc9be45c0",
+      "id": "edge.d43031e7698a4239a307",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ed2dac853329fb25899f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:173"
+      ],
+      "from": "node.75907af76262daaa507c",
+      "id": "edge.dedc8184c97a798b45d0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c2da0296620bc0caf071",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:94"
+      ],
+      "from": "node.964e419bddb393025fff",
+      "id": "edge.e72fb9c2772e6cc69dc1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8769e6b904849777c258",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:122"
+      ],
+      "from": "node.bce7ef52cd7350b5d158",
+      "id": "edge.ed5a5dfba16bc9582c46",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8769e6b904849777c258",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:242"
+      ],
+      "from": "node.72427d0395b00a2e1fe2",
+      "id": "edge.fcc19489e4331aa3a69d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3f5a80371ab21e80c134",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Ten-case target-owned composition pilot; safe service field projection and complete declaration ledger. No portable all-Azure adapter claim.",
+    "Source only; providers and deployment inputs were not evaluated.",
+    "Curated compositions; visual acceptance remains separate from source checks."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:47"
+      ],
+      "groupId": null,
+      "id": "node.36474e485b35555fa7d6",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_cdn_frontdoor_endpoint.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cdn frontdoor endpoint"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cdn_frontdoor_endpoint"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:53"
+      ],
+      "groupId": null,
+      "id": "node.01ea3baae95cc9be45c0",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_cdn_frontdoor_firewall_policy.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cdn frontdoor firewall policy"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cdn_frontdoor_firewall_policy"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:40"
+      ],
+      "groupId": null,
+      "id": "node.ed2dac853329fb25899f",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_cdn_frontdoor_profile.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cdn frontdoor profile"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cdn_frontdoor_profile"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:70"
+      ],
+      "groupId": null,
+      "id": "node.012e9c1656d9d5103fbf",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_cdn_frontdoor_security_policy.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cdn frontdoor security policy"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cdn_frontdoor_security_policy"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:207"
+      ],
+      "groupId": null,
+      "id": "node.3f5a80371ab21e80c134",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_cosmosdb_account.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cosmosdb account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cosmosdb_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:246"
+      ],
+      "groupId": null,
+      "id": "node.8c8598d8f58d286d1892",
+      "label": "events",
+      "metadata": {
+        "address": "azurerm_cosmosdb_sql_container.events",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cosmosdb sql container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cosmosdb_sql_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:240"
+      ],
+      "groupId": null,
+      "id": "node.72427d0395b00a2e1fe2",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_cosmosdb_sql_database.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cosmosdb sql database"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cosmosdb_sql_database"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:271"
+      ],
+      "groupId": null,
+      "id": "node.1410bccc0e48ebee25e2",
+      "label": "health events",
+      "metadata": {
+        "address": "azurerm_eventhub.health_events",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:258"
+      ],
+      "groupId": null,
+      "id": "node.43e9e3efab9c3e7fe585",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_eventhub_namespace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub namespace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub_namespace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:91"
+      ],
+      "groupId": null,
+      "id": "node.964e419bddb393025fff",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_key_vault.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:107"
+      ],
+      "groupId": null,
+      "id": "node.4bdeffbcaf5748a82de3",
+      "label": "aks primary",
+      "metadata": {
+        "address": "azurerm_key_vault_access_policy.aks_primary",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault access policy"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_access_policy"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:120"
+      ],
+      "groupId": null,
+      "id": "node.bce7ef52cd7350b5d158",
+      "label": "primary",
+      "metadata": {
+        "address": "azurerm_kubernetes_cluster.primary",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "kubernetes cluster"
+      },
+      "riskRefs": [],
+      "type": "azurerm_kubernetes_cluster"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:170"
+      ],
+      "groupId": null,
+      "id": "node.75907af76262daaa507c",
+      "label": "secondary",
+      "metadata": {
+        "address": "azurerm_kubernetes_cluster.secondary",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "kubernetes cluster"
+      },
+      "riskRefs": [],
+      "type": "azurerm_kubernetes_cluster"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:154"
+      ],
+      "groupId": null,
+      "id": "node.0f009fd91df53cc2eb77",
+      "label": "user primary",
+      "metadata": {
+        "address": "azurerm_kubernetes_cluster_node_pool.user_primary",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "kubernetes cluster node pool"
+      },
+      "riskRefs": [],
+      "type": "azurerm_kubernetes_cluster_node_pool"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:283"
+      ],
+      "groupId": null,
+      "id": "node.a9abc85b7fd431c91aba",
+      "label": "aks primary diag",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.aks_primary_diag",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:300"
+      ],
+      "groupId": null,
+      "id": "node.dac3cf99378fe83c96cd",
+      "label": "cosmos diag",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.cosmos_diag",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/monitoring.tf:17"
+      ],
+      "groupId": null,
+      "id": "node.8203bcf21fa0f04b9006",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:17"
+      ],
+      "groupId": null,
+      "id": "node.e1cc6f749c2f93b231ca",
+      "label": "global",
+      "metadata": {
+        "address": "azurerm_resource_group.global",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.8769e6b904849777c258",
+      "label": "primary",
+      "metadata": {
+        "address": "azurerm_resource_group.primary",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/resources.tf:11"
+      ],
+      "groupId": null,
+      "id": "node.c2da0296620bc0caf071",
+      "label": "secondary",
+      "metadata": {
+        "address": "azurerm_resource_group.secondary",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "reliability/mission-critical-baseline/main.tf:28"
+      ],
+      "groupId": null,
+      "id": "node.21287e3450a33e48361f",
+      "label": "suffix",
+      "metadata": {
+        "address": "random_string.suffix",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random string"
+      },
+      "riskRefs": [],
+      "type": "random_string"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-25T12:00:00Z",
+    "generator": "target-composition-pilot/1.0.0",
+    "inputRefs": [
+      "reliability/mission-critical-baseline/main.tf:28",
+      "reliability/mission-critical-baseline/monitoring.tf:17",
+      "reliability/mission-critical-baseline/monitoring.tf:21",
+      "reliability/mission-critical-baseline/resources.tf:107",
+      "reliability/mission-critical-baseline/resources.tf:108",
+      "reliability/mission-critical-baseline/resources.tf:11",
+      "reliability/mission-critical-baseline/resources.tf:110",
+      "reliability/mission-critical-baseline/resources.tf:120",
+      "reliability/mission-critical-baseline/resources.tf:122",
+      "reliability/mission-critical-baseline/resources.tf:123",
+      "reliability/mission-critical-baseline/resources.tf:154",
+      "reliability/mission-critical-baseline/resources.tf:156",
+      "reliability/mission-critical-baseline/resources.tf:17",
+      "reliability/mission-critical-baseline/resources.tf:170",
+      "reliability/mission-critical-baseline/resources.tf:172",
+      "reliability/mission-critical-baseline/resources.tf:173",
+      "reliability/mission-critical-baseline/resources.tf:207",
+      "reliability/mission-critical-baseline/resources.tf:209",
+      "reliability/mission-critical-baseline/resources.tf:210",
+      "reliability/mission-critical-baseline/resources.tf:240",
+      "reliability/mission-critical-baseline/resources.tf:242",
+      "reliability/mission-critical-baseline/resources.tf:243",
+      "reliability/mission-critical-baseline/resources.tf:246",
+      "reliability/mission-critical-baseline/resources.tf:248",
+      "reliability/mission-critical-baseline/resources.tf:249",
+      "reliability/mission-critical-baseline/resources.tf:250",
+      "reliability/mission-critical-baseline/resources.tf:258",
+      "reliability/mission-critical-baseline/resources.tf:260",
+      "reliability/mission-critical-baseline/resources.tf:261",
+      "reliability/mission-critical-baseline/resources.tf:271",
+      "reliability/mission-critical-baseline/resources.tf:273",
+      "reliability/mission-critical-baseline/resources.tf:274",
+      "reliability/mission-critical-baseline/resources.tf:283",
+      "reliability/mission-critical-baseline/resources.tf:285",
+      "reliability/mission-critical-baseline/resources.tf:300",
+      "reliability/mission-critical-baseline/resources.tf:302",
+      "reliability/mission-critical-baseline/resources.tf:40",
+      "reliability/mission-critical-baseline/resources.tf:42",
+      "reliability/mission-critical-baseline/resources.tf:47",
+      "reliability/mission-critical-baseline/resources.tf:49",
+      "reliability/mission-critical-baseline/resources.tf:5",
+      "reliability/mission-critical-baseline/resources.tf:53",
+      "reliability/mission-critical-baseline/resources.tf:55",
+      "reliability/mission-critical-baseline/resources.tf:56",
+      "reliability/mission-critical-baseline/resources.tf:70",
+      "reliability/mission-critical-baseline/resources.tf:72",
+      "reliability/mission-critical-baseline/resources.tf:76",
+      "reliability/mission-critical-baseline/resources.tf:79",
+      "reliability/mission-critical-baseline/resources.tf:91",
+      "reliability/mission-critical-baseline/resources.tf:93",
+      "reliability/mission-critical-baseline/resources.tf:94"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "reliability/mission-critical-baseline"
+  },
+  "title": "Mission-critical regional platform"
+}

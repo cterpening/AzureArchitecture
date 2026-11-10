@@ -1,0 +1,1221 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_application_insights.main",
+      "resourceType": "azurerm_application_insights",
+      "source": {
+        "endLine": 23,
+        "line": 14,
+        "path": "ai-ml/azure-openai-chat-baseline/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cognitive_account.content_safety",
+      "resourceType": "azurerm_cognitive_account",
+      "source": {
+        "endLine": 31,
+        "line": 2,
+        "path": "ai-ml/azure-openai-chat-baseline/content-safety.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cognitive_account.openai",
+      "resourceType": "azurerm_cognitive_account",
+      "source": {
+        "endLine": 30,
+        "line": 2,
+        "path": "ai-ml/azure-openai-chat-baseline/openai.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cognitive_deployment.embedding",
+      "resourceType": "azurerm_cognitive_deployment",
+      "source": {
+        "endLine": 66,
+        "line": 50,
+        "path": "ai-ml/azure-openai-chat-baseline/openai.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cognitive_deployment.gpt4",
+      "resourceType": "azurerm_cognitive_deployment",
+      "source": {
+        "endLine": 47,
+        "line": 33,
+        "path": "ai-ml/azure-openai-chat-baseline/openai.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_account.main",
+      "resourceType": "azurerm_cosmosdb_account",
+      "source": {
+        "endLine": 51,
+        "line": 2,
+        "path": "ai-ml/azure-openai-chat-baseline/cosmos-db.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_sql_container.messages",
+      "resourceType": "azurerm_cosmosdb_sql_container",
+      "source": {
+        "endLine": 106,
+        "line": 85,
+        "path": "ai-ml/azure-openai-chat-baseline/cosmos-db.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_sql_container.sessions",
+      "resourceType": "azurerm_cosmosdb_sql_container",
+      "source": {
+        "endLine": 82,
+        "line": 61,
+        "path": "ai-ml/azure-openai-chat-baseline/cosmos-db.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_sql_database.main",
+      "resourceType": "azurerm_cosmosdb_sql_database",
+      "source": {
+        "endLine": 58,
+        "line": 54,
+        "path": "ai-ml/azure-openai-chat-baseline/cosmos-db.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cosmosdb_sql_role_assignment.app_service_to_cosmos",
+      "resourceType": "azurerm_cosmosdb_sql_role_assignment",
+      "source": {
+        "endLine": 29,
+        "line": 23,
+        "path": "ai-ml/azure-openai-chat-baseline/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 28,
+        "line": 5,
+        "path": "ai-ml/azure-openai-chat-baseline/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_access_policy.app_service",
+      "resourceType": "azurerm_key_vault_access_policy",
+      "source": {
+        "endLine": 58,
+        "line": 47,
+        "path": "ai-ml/azure-openai-chat-baseline/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_access_policy.terraform",
+      "resourceType": "azurerm_key_vault_access_policy",
+      "source": {
+        "endLine": 44,
+        "line": 31,
+        "path": "ai-ml/azure-openai-chat-baseline/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.content_safety_key",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 104,
+        "line": 97,
+        "path": "ai-ml/azure-openai-chat-baseline/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.cosmos_key",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 85,
+        "line": 79,
+        "path": "ai-ml/azure-openai-chat-baseline/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.openai_key",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 67,
+        "line": 61,
+        "path": "ai-ml/azure-openai-chat-baseline/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.search_key",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 76,
+        "line": 70,
+        "path": "ai-ml/azure-openai-chat-baseline/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.storage_key",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 94,
+        "line": 88,
+        "path": "ai-ml/azure-openai-chat-baseline/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_linux_web_app.main",
+      "resourceType": "azurerm_linux_web_app",
+      "source": {
+        "endLine": 100,
+        "line": 13,
+        "path": "ai-ml/azure-openai-chat-baseline/app-service.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 11,
+        "line": 2,
+        "path": "ai-ml/azure-openai-chat-baseline/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.app_service",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 124,
+        "line": 102,
+        "path": "ai-ml/azure-openai-chat-baseline/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.cosmos",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 86,
+        "line": 64,
+        "path": "ai-ml/azure-openai-chat-baseline/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.key_vault",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 141,
+        "line": 127,
+        "path": "ai-ml/azure-openai-chat-baseline/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.openai",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 44,
+        "line": 26,
+        "path": "ai-ml/azure-openai-chat-baseline/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.search",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 61,
+        "line": 47,
+        "path": "ai-ml/azure-openai-chat-baseline/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.storage",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 99,
+        "line": 89,
+        "path": "ai-ml/azure-openai-chat-baseline/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.app_service_response_time",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 207,
+        "line": 188,
+        "path": "ai-ml/azure-openai-chat-baseline/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.cosmos_ru",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 229,
+        "line": 210,
+        "path": "ai-ml/azure-openai-chat-baseline/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.openai_errors",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 185,
+        "line": 166,
+        "path": "ai-ml/azure-openai-chat-baseline/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.openai_tokens",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 163,
+        "line": 144,
+        "path": "ai-ml/azure-openai-chat-baseline/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_metric_alert.search_throttling",
+      "resourceType": "azurerm_monitor_metric_alert",
+      "source": {
+        "endLine": 251,
+        "line": 232,
+        "path": "ai-ml/azure-openai-chat-baseline/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.app_service",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 158,
+        "line": 127,
+        "path": "ai-ml/azure-openai-chat-baseline/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.private_endpoints",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 117,
+        "line": 86,
+        "path": "ai-ml/azure-openai-chat-baseline/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone.app_service",
+      "resourceType": "azurerm_private_dns_zone",
+      "source": {
+        "endLine": 131,
+        "line": 126,
+        "path": "ai-ml/azure-openai-chat-baseline/app-service.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone.content_safety",
+      "resourceType": "azurerm_private_dns_zone",
+      "source": {
+        "endLine": 62,
+        "line": 57,
+        "path": "ai-ml/azure-openai-chat-baseline/content-safety.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone.cosmos",
+      "resourceType": "azurerm_private_dns_zone",
+      "source": {
+        "endLine": 137,
+        "line": 132,
+        "path": "ai-ml/azure-openai-chat-baseline/cosmos-db.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone.key_vault",
+      "resourceType": "azurerm_private_dns_zone",
+      "source": {
+        "endLine": 135,
+        "line": 130,
+        "path": "ai-ml/azure-openai-chat-baseline/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone.openai",
+      "resourceType": "azurerm_private_dns_zone",
+      "source": {
+        "endLine": 97,
+        "line": 92,
+        "path": "ai-ml/azure-openai-chat-baseline/openai.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone.search",
+      "resourceType": "azurerm_private_dns_zone",
+      "source": {
+        "endLine": 54,
+        "line": 49,
+        "path": "ai-ml/azure-openai-chat-baseline/search.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone.storage_blob",
+      "resourceType": "azurerm_private_dns_zone",
+      "source": {
+        "endLine": 98,
+        "line": 93,
+        "path": "ai-ml/azure-openai-chat-baseline/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone_virtual_network_link.app_service",
+      "resourceType": "azurerm_private_dns_zone_virtual_network_link",
+      "source": {
+        "endLine": 141,
+        "line": 134,
+        "path": "ai-ml/azure-openai-chat-baseline/app-service.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone_virtual_network_link.content_safety",
+      "resourceType": "azurerm_private_dns_zone_virtual_network_link",
+      "source": {
+        "endLine": 72,
+        "line": 65,
+        "path": "ai-ml/azure-openai-chat-baseline/content-safety.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone_virtual_network_link.cosmos",
+      "resourceType": "azurerm_private_dns_zone_virtual_network_link",
+      "source": {
+        "endLine": 147,
+        "line": 140,
+        "path": "ai-ml/azure-openai-chat-baseline/cosmos-db.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone_virtual_network_link.key_vault",
+      "resourceType": "azurerm_private_dns_zone_virtual_network_link",
+      "source": {
+        "endLine": 145,
+        "line": 138,
+        "path": "ai-ml/azure-openai-chat-baseline/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone_virtual_network_link.openai",
+      "resourceType": "azurerm_private_dns_zone_virtual_network_link",
+      "source": {
+        "endLine": 107,
+        "line": 100,
+        "path": "ai-ml/azure-openai-chat-baseline/openai.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone_virtual_network_link.search",
+      "resourceType": "azurerm_private_dns_zone_virtual_network_link",
+      "source": {
+        "endLine": 64,
+        "line": 57,
+        "path": "ai-ml/azure-openai-chat-baseline/search.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone_virtual_network_link.storage_blob",
+      "resourceType": "azurerm_private_dns_zone_virtual_network_link",
+      "source": {
+        "endLine": 108,
+        "line": 101,
+        "path": "ai-ml/azure-openai-chat-baseline/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_endpoint.app_service",
+      "resourceType": "azurerm_private_endpoint",
+      "source": {
+        "endLine": 123,
+        "line": 103,
+        "path": "ai-ml/azure-openai-chat-baseline/app-service.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_endpoint.content_safety",
+      "resourceType": "azurerm_private_endpoint",
+      "source": {
+        "endLine": 54,
+        "line": 34,
+        "path": "ai-ml/azure-openai-chat-baseline/content-safety.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_endpoint.cosmos",
+      "resourceType": "azurerm_private_endpoint",
+      "source": {
+        "endLine": 129,
+        "line": 109,
+        "path": "ai-ml/azure-openai-chat-baseline/cosmos-db.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_endpoint.key_vault",
+      "resourceType": "azurerm_private_endpoint",
+      "source": {
+        "endLine": 127,
+        "line": 107,
+        "path": "ai-ml/azure-openai-chat-baseline/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_endpoint.openai",
+      "resourceType": "azurerm_private_endpoint",
+      "source": {
+        "endLine": 89,
+        "line": 69,
+        "path": "ai-ml/azure-openai-chat-baseline/openai.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_endpoint.search",
+      "resourceType": "azurerm_private_endpoint",
+      "source": {
+        "endLine": 46,
+        "line": 26,
+        "path": "ai-ml/azure-openai-chat-baseline/search.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_endpoint.storage_blob",
+      "resourceType": "azurerm_private_endpoint",
+      "source": {
+        "endLine": 90,
+        "line": 70,
+        "path": "ai-ml/azure-openai-chat-baseline/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 6,
+        "line": 2,
+        "path": "ai-ml/azure-openai-chat-baseline/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.app_service_to_content_safety",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 44,
+        "line": 39,
+        "path": "ai-ml/azure-openai-chat-baseline/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.app_service_to_openai",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 6,
+        "line": 2,
+        "path": "ai-ml/azure-openai-chat-baseline/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.app_service_to_search_contributor",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 20,
+        "line": 16,
+        "path": "ai-ml/azure-openai-chat-baseline/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.app_service_to_search_reader",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 13,
+        "line": 9,
+        "path": "ai-ml/azure-openai-chat-baseline/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.app_service_to_storage",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 36,
+        "line": 32,
+        "path": "ai-ml/azure-openai-chat-baseline/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.search_to_openai",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 59,
+        "line": 55,
+        "path": "ai-ml/azure-openai-chat-baseline/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.search_to_storage",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 52,
+        "line": 48,
+        "path": "ai-ml/azure-openai-chat-baseline/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_search_service.main",
+      "resourceType": "azurerm_search_service",
+      "source": {
+        "endLine": 23,
+        "line": 2,
+        "path": "ai-ml/azure-openai-chat-baseline/search.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_service_plan.main",
+      "resourceType": "azurerm_service_plan",
+      "source": {
+        "endLine": 10,
+        "line": 2,
+        "path": "ai-ml/azure-openai-chat-baseline/app-service.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_account.main",
+      "resourceType": "azurerm_storage_account",
+      "source": {
+        "endLine": 46,
+        "line": 2,
+        "path": "ai-ml/azure-openai-chat-baseline/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.documents",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 53,
+        "line": 49,
+        "path": "ai-ml/azure-openai-chat-baseline/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.embeddings",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 67,
+        "line": 63,
+        "path": "ai-ml/azure-openai-chat-baseline/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.processed",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 60,
+        "line": 56,
+        "path": "ai-ml/azure-openai-chat-baseline/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.app_service",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 39,
+        "line": 24,
+        "path": "ai-ml/azure-openai-chat-baseline/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.cosmos",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 61,
+        "line": 53,
+        "path": "ai-ml/azure-openai-chat-baseline/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.key_vault",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 83,
+        "line": 75,
+        "path": "ai-ml/azure-openai-chat-baseline/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.openai",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 50,
+        "line": 42,
+        "path": "ai-ml/azure-openai-chat-baseline/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.private_endpoints",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 21,
+        "line": 13,
+        "path": "ai-ml/azure-openai-chat-baseline/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.storage",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 72,
+        "line": 64,
+        "path": "ai-ml/azure-openai-chat-baseline/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.app_service",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 165,
+        "line": 161,
+        "path": "ai-ml/azure-openai-chat-baseline/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.private_endpoints",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 124,
+        "line": 120,
+        "path": "ai-ml/azure-openai-chat-baseline/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network.main",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 10,
+        "line": 2,
+        "path": "ai-ml/azure-openai-chat-baseline/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.unique",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 13,
+        "line": 9,
+        "path": "ai-ml/azure-openai-chat-baseline/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "views": [
+    {
+      "aggregations": [
+        {
+          "item": "app",
+          "resources": [
+            "azurerm_linux_web_app.main",
+            "azurerm_service_plan.main"
+          ]
+        },
+        {
+          "item": "openai",
+          "resources": [
+            "azurerm_cognitive_account.openai",
+            "azurerm_cognitive_deployment.gpt4",
+            "azurerm_cognitive_deployment.embedding"
+          ]
+        },
+        {
+          "item": "cosmos",
+          "resources": [
+            "azurerm_cosmosdb_account.main",
+            "azurerm_cosmosdb_sql_database.main",
+            "azurerm_cosmosdb_sql_container.sessions",
+            "azurerm_cosmosdb_sql_container.messages"
+          ]
+        },
+        {
+          "item": "storage",
+          "resources": [
+            "azurerm_storage_account.main",
+            "azurerm_storage_container.documents",
+            "azurerm_storage_container.processed",
+            "azurerm_storage_container.embeddings"
+          ]
+        }
+      ],
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cognitive_account.content_safety",
+        "azurerm_cosmosdb_sql_role_assignment.app_service_to_cosmos",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.app_service",
+        "azurerm_key_vault_access_policy.terraform",
+        "azurerm_key_vault_secret.content_safety_key",
+        "azurerm_key_vault_secret.cosmos_key",
+        "azurerm_key_vault_secret.openai_key",
+        "azurerm_key_vault_secret.search_key",
+        "azurerm_key_vault_secret.storage_key",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.app_service",
+        "azurerm_monitor_diagnostic_setting.cosmos",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.openai",
+        "azurerm_monitor_diagnostic_setting.search",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.app_service_response_time",
+        "azurerm_monitor_metric_alert.cosmos_ru",
+        "azurerm_monitor_metric_alert.openai_errors",
+        "azurerm_monitor_metric_alert.openai_tokens",
+        "azurerm_monitor_metric_alert.search_throttling",
+        "azurerm_network_security_group.app_service",
+        "azurerm_network_security_group.private_endpoints",
+        "azurerm_private_dns_zone.app_service",
+        "azurerm_private_dns_zone.content_safety",
+        "azurerm_private_dns_zone.cosmos",
+        "azurerm_private_dns_zone.key_vault",
+        "azurerm_private_dns_zone.openai",
+        "azurerm_private_dns_zone.search",
+        "azurerm_private_dns_zone.storage_blob",
+        "azurerm_private_dns_zone_virtual_network_link.app_service",
+        "azurerm_private_dns_zone_virtual_network_link.content_safety",
+        "azurerm_private_dns_zone_virtual_network_link.cosmos",
+        "azurerm_private_dns_zone_virtual_network_link.key_vault",
+        "azurerm_private_dns_zone_virtual_network_link.openai",
+        "azurerm_private_dns_zone_virtual_network_link.search",
+        "azurerm_private_dns_zone_virtual_network_link.storage_blob",
+        "azurerm_private_endpoint.app_service",
+        "azurerm_private_endpoint.content_safety",
+        "azurerm_private_endpoint.cosmos",
+        "azurerm_private_endpoint.key_vault",
+        "azurerm_private_endpoint.openai",
+        "azurerm_private_endpoint.search",
+        "azurerm_private_endpoint.storage_blob",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.app_service_to_content_safety",
+        "azurerm_role_assignment.app_service_to_openai",
+        "azurerm_role_assignment.app_service_to_search_contributor",
+        "azurerm_role_assignment.app_service_to_search_reader",
+        "azurerm_role_assignment.app_service_to_storage",
+        "azurerm_role_assignment.search_to_openai",
+        "azurerm_role_assignment.search_to_storage",
+        "azurerm_subnet.app_service",
+        "azurerm_subnet.cosmos",
+        "azurerm_subnet.key_vault",
+        "azurerm_subnet.openai",
+        "azurerm_subnet.private_endpoints",
+        "azurerm_subnet.storage",
+        "azurerm_subnet_network_security_group_association.app_service",
+        "azurerm_subnet_network_security_group_association.private_endpoints",
+        "azurerm_virtual_network.main",
+        "random_string.unique"
+      ],
+      "selectedResources": [
+        "azurerm_cognitive_account.openai",
+        "azurerm_cognitive_deployment.embedding",
+        "azurerm_cognitive_deployment.gpt4",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.messages",
+        "azurerm_cosmosdb_sql_container.sessions",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_linux_web_app.main",
+        "azurerm_search_service.main",
+        "azurerm_service_plan.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.documents",
+        "azurerm_storage_container.embeddings",
+        "azurerm_storage_container.processed"
+      ],
+      "view": "overview"
+    },
+    {
+      "aggregations": [
+        {
+          "item": "pe-ai",
+          "resources": [
+            "azurerm_private_endpoint.openai",
+            "azurerm_private_endpoint.search",
+            "azurerm_private_endpoint.content_safety"
+          ]
+        },
+        {
+          "item": "pe-data",
+          "resources": [
+            "azurerm_private_endpoint.cosmos",
+            "azurerm_private_endpoint.storage_blob",
+            "azurerm_private_endpoint.key_vault"
+          ]
+        },
+        {
+          "item": "service-subnets",
+          "resources": [
+            "azurerm_subnet.openai",
+            "azurerm_subnet.cosmos",
+            "azurerm_subnet.storage",
+            "azurerm_subnet.key_vault"
+          ]
+        },
+        {
+          "item": "dns",
+          "resources": [
+            "azurerm_private_dns_zone.openai",
+            "azurerm_private_dns_zone.app_service",
+            "azurerm_private_dns_zone.content_safety",
+            "azurerm_private_dns_zone.cosmos",
+            "azurerm_private_dns_zone.key_vault",
+            "azurerm_private_dns_zone.search",
+            "azurerm_private_dns_zone.storage_blob"
+          ]
+        }
+      ],
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cognitive_account.content_safety",
+        "azurerm_cognitive_deployment.embedding",
+        "azurerm_cognitive_deployment.gpt4",
+        "azurerm_cosmosdb_sql_container.messages",
+        "azurerm_cosmosdb_sql_container.sessions",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_cosmosdb_sql_role_assignment.app_service_to_cosmos",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.app_service",
+        "azurerm_key_vault_access_policy.terraform",
+        "azurerm_key_vault_secret.content_safety_key",
+        "azurerm_key_vault_secret.cosmos_key",
+        "azurerm_key_vault_secret.openai_key",
+        "azurerm_key_vault_secret.search_key",
+        "azurerm_key_vault_secret.storage_key",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.app_service",
+        "azurerm_monitor_diagnostic_setting.cosmos",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.openai",
+        "azurerm_monitor_diagnostic_setting.search",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.app_service_response_time",
+        "azurerm_monitor_metric_alert.cosmos_ru",
+        "azurerm_monitor_metric_alert.openai_errors",
+        "azurerm_monitor_metric_alert.openai_tokens",
+        "azurerm_monitor_metric_alert.search_throttling",
+        "azurerm_network_security_group.app_service",
+        "azurerm_network_security_group.private_endpoints",
+        "azurerm_private_dns_zone_virtual_network_link.app_service",
+        "azurerm_private_dns_zone_virtual_network_link.content_safety",
+        "azurerm_private_dns_zone_virtual_network_link.cosmos",
+        "azurerm_private_dns_zone_virtual_network_link.key_vault",
+        "azurerm_private_dns_zone_virtual_network_link.openai",
+        "azurerm_private_dns_zone_virtual_network_link.search",
+        "azurerm_private_dns_zone_virtual_network_link.storage_blob",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.app_service_to_content_safety",
+        "azurerm_role_assignment.app_service_to_openai",
+        "azurerm_role_assignment.app_service_to_search_contributor",
+        "azurerm_role_assignment.app_service_to_search_reader",
+        "azurerm_role_assignment.app_service_to_storage",
+        "azurerm_role_assignment.search_to_openai",
+        "azurerm_role_assignment.search_to_storage",
+        "azurerm_service_plan.main",
+        "azurerm_storage_container.documents",
+        "azurerm_storage_container.embeddings",
+        "azurerm_storage_container.processed",
+        "azurerm_subnet_network_security_group_association.app_service",
+        "azurerm_subnet_network_security_group_association.private_endpoints",
+        "random_string.unique"
+      ],
+      "selectedResources": [
+        "azurerm_cognitive_account.openai",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_linux_web_app.main",
+        "azurerm_private_dns_zone.app_service",
+        "azurerm_private_dns_zone.content_safety",
+        "azurerm_private_dns_zone.cosmos",
+        "azurerm_private_dns_zone.key_vault",
+        "azurerm_private_dns_zone.openai",
+        "azurerm_private_dns_zone.search",
+        "azurerm_private_dns_zone.storage_blob",
+        "azurerm_private_endpoint.app_service",
+        "azurerm_private_endpoint.content_safety",
+        "azurerm_private_endpoint.cosmos",
+        "azurerm_private_endpoint.key_vault",
+        "azurerm_private_endpoint.openai",
+        "azurerm_private_endpoint.search",
+        "azurerm_private_endpoint.storage_blob",
+        "azurerm_search_service.main",
+        "azurerm_storage_account.main",
+        "azurerm_subnet.app_service",
+        "azurerm_subnet.cosmos",
+        "azurerm_subnet.key_vault",
+        "azurerm_subnet.openai",
+        "azurerm_subnet.private_endpoints",
+        "azurerm_subnet.storage",
+        "azurerm_virtual_network.main"
+      ],
+      "view": "engineering"
+    },
+    {
+      "aggregations": [
+        {
+          "item": "openai",
+          "resources": [
+            "azurerm_cognitive_account.openai",
+            "azurerm_cognitive_deployment.gpt4",
+            "azurerm_cognitive_deployment.embedding"
+          ]
+        },
+        {
+          "item": "cosmos",
+          "resources": [
+            "azurerm_cosmosdb_account.main",
+            "azurerm_cosmosdb_sql_database.main",
+            "azurerm_cosmosdb_sql_container.sessions",
+            "azurerm_cosmosdb_sql_container.messages"
+          ]
+        },
+        {
+          "item": "storage",
+          "resources": [
+            "azurerm_storage_account.main",
+            "azurerm_storage_container.documents",
+            "azurerm_storage_container.processed",
+            "azurerm_storage_container.embeddings"
+          ]
+        }
+      ],
+      "omittedResources": [
+        "azurerm_cosmosdb_sql_role_assignment.app_service_to_cosmos",
+        "azurerm_key_vault_access_policy.app_service",
+        "azurerm_key_vault_access_policy.terraform",
+        "azurerm_key_vault_secret.content_safety_key",
+        "azurerm_key_vault_secret.cosmos_key",
+        "azurerm_key_vault_secret.openai_key",
+        "azurerm_key_vault_secret.search_key",
+        "azurerm_key_vault_secret.storage_key",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.app_service",
+        "azurerm_monitor_diagnostic_setting.cosmos",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.openai",
+        "azurerm_monitor_diagnostic_setting.search",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_monitor_metric_alert.app_service_response_time",
+        "azurerm_monitor_metric_alert.cosmos_ru",
+        "azurerm_monitor_metric_alert.openai_errors",
+        "azurerm_monitor_metric_alert.openai_tokens",
+        "azurerm_monitor_metric_alert.search_throttling",
+        "azurerm_network_security_group.app_service",
+        "azurerm_network_security_group.private_endpoints",
+        "azurerm_private_dns_zone.app_service",
+        "azurerm_private_dns_zone.content_safety",
+        "azurerm_private_dns_zone.cosmos",
+        "azurerm_private_dns_zone.key_vault",
+        "azurerm_private_dns_zone.openai",
+        "azurerm_private_dns_zone.search",
+        "azurerm_private_dns_zone.storage_blob",
+        "azurerm_private_dns_zone_virtual_network_link.app_service",
+        "azurerm_private_dns_zone_virtual_network_link.content_safety",
+        "azurerm_private_dns_zone_virtual_network_link.cosmos",
+        "azurerm_private_dns_zone_virtual_network_link.key_vault",
+        "azurerm_private_dns_zone_virtual_network_link.openai",
+        "azurerm_private_dns_zone_virtual_network_link.search",
+        "azurerm_private_dns_zone_virtual_network_link.storage_blob",
+        "azurerm_private_endpoint.app_service",
+        "azurerm_private_endpoint.content_safety",
+        "azurerm_private_endpoint.cosmos",
+        "azurerm_private_endpoint.key_vault",
+        "azurerm_private_endpoint.openai",
+        "azurerm_private_endpoint.search",
+        "azurerm_private_endpoint.storage_blob",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.app_service_to_content_safety",
+        "azurerm_role_assignment.app_service_to_openai",
+        "azurerm_role_assignment.app_service_to_search_contributor",
+        "azurerm_role_assignment.app_service_to_search_reader",
+        "azurerm_role_assignment.app_service_to_storage",
+        "azurerm_role_assignment.search_to_openai",
+        "azurerm_role_assignment.search_to_storage",
+        "azurerm_service_plan.main",
+        "azurerm_subnet.app_service",
+        "azurerm_subnet.cosmos",
+        "azurerm_subnet.key_vault",
+        "azurerm_subnet.openai",
+        "azurerm_subnet.private_endpoints",
+        "azurerm_subnet.storage",
+        "azurerm_subnet_network_security_group_association.app_service",
+        "azurerm_subnet_network_security_group_association.private_endpoints",
+        "azurerm_virtual_network.main",
+        "random_string.unique"
+      ],
+      "selectedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_cognitive_account.content_safety",
+        "azurerm_cognitive_account.openai",
+        "azurerm_cognitive_deployment.embedding",
+        "azurerm_cognitive_deployment.gpt4",
+        "azurerm_cosmosdb_account.main",
+        "azurerm_cosmosdb_sql_container.messages",
+        "azurerm_cosmosdb_sql_container.sessions",
+        "azurerm_cosmosdb_sql_database.main",
+        "azurerm_key_vault.main",
+        "azurerm_linux_web_app.main",
+        "azurerm_search_service.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.documents",
+        "azurerm_storage_container.embeddings",
+        "azurerm_storage_container.processed"
+      ],
+      "view": "data-access"
+    }
+  ]
+}

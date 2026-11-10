@@ -1,0 +1,453 @@
+{
+  "scenes": [
+    {
+      "edges": [
+        {
+          "badge": [
+            772.5,
+            344.0
+          ],
+          "evidence": [
+            {
+              "field": "cdn_frontdoor_profile_id",
+              "owner": "azurerm_cdn_frontdoor_security_policy.main",
+              "source": {
+                "endLine": 72,
+                "line": 72,
+                "path": "reliability/mission-critical-baseline/resources.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_cdn_frontdoor_profile.main"
+            },
+            {
+              "field": "cdn_frontdoor_firewall_policy_id",
+              "owner": "azurerm_cdn_frontdoor_security_policy.main",
+              "source": {
+                "endLine": 76,
+                "line": 76,
+                "path": "reliability/mission-critical-baseline/resources.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_cdn_frontdoor_firewall_policy.main"
+            }
+          ],
+          "from": "front",
+          "id": "edge.1",
+          "label": "Security policy binds Front Door profile/endpoint to WAF policy",
+          "points": [
+            [
+              380,
+              344
+            ],
+            [
+              1165,
+              344
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_cdn_frontdoor_security_policy.main"
+          ],
+          "to": "waf",
+          "tone": "control"
+        }
+      ],
+      "height": 1120,
+      "id": "overview",
+      "items": [
+        {
+          "detail": "Front Door endpoint and WAF; origin groups, origins and routes are absent",
+          "icon": null,
+          "id": "global",
+          "kind": "zone",
+          "label": "Global edge",
+          "parent": null,
+          "rect": [
+            50,
+            180,
+            1460,
+            270
+          ],
+          "refs": [],
+          "tone": "service"
+        },
+        {
+          "detail": "Endpoint declaration only",
+          "icon": "azurerm_cdn_frontdoor_profile",
+          "id": "front",
+          "kind": "symbol",
+          "label": "Azure Front Door",
+          "parent": "global",
+          "rect": [
+            190,
+            285,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_cdn_frontdoor_profile.main",
+            "azurerm_cdn_frontdoor_endpoint.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Security-policy binding",
+          "icon": "azurerm_cdn_frontdoor_firewall_policy",
+          "id": "waf",
+          "kind": "symbol",
+          "label": "Front Door WAF",
+          "parent": "global",
+          "rect": [
+            1165,
+            285,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_cdn_frontdoor_firewall_policy.main",
+            "azurerm_cdn_frontdoor_security_policy.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Region is an input; not a discovered deployment",
+          "icon": null,
+          "id": "primary",
+          "kind": "zone",
+          "label": "Primary region",
+          "parent": null,
+          "rect": [
+            50,
+            515,
+            460,
+            350
+          ],
+          "refs": [],
+          "tone": "network"
+        },
+        {
+          "detail": "Separate AKS resource declaration",
+          "icon": null,
+          "id": "secondary",
+          "kind": "zone",
+          "label": "Secondary region",
+          "parent": null,
+          "rect": [
+            550,
+            515,
+            460,
+            350
+          ],
+          "refs": [],
+          "tone": "network"
+        },
+        {
+          "detail": "System + user pool",
+          "icon": "azurerm_kubernetes_cluster",
+          "id": "primaryaks",
+          "kind": "symbol",
+          "label": "Primary AKS",
+          "parent": "primary",
+          "rect": [
+            185,
+            650,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_kubernetes_cluster.primary",
+            "azurerm_kubernetes_cluster_node_pool.user_primary"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "System pool declaration",
+          "icon": "azurerm_kubernetes_cluster",
+          "id": "secondaryaks",
+          "kind": "symbol",
+          "label": "Secondary AKS",
+          "parent": "secondary",
+          "rect": [
+            685,
+            650,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_kubernetes_cluster.secondary"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Geo-location blocks declared",
+          "icon": "azurerm_cosmosdb_account",
+          "id": "cosmos",
+          "kind": "symbol",
+          "label": "Cosmos DB",
+          "parent": null,
+          "rect": [
+            1215,
+            535,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_cosmosdb_account.main",
+            "azurerm_cosmosdb_sql_database.main",
+            "azurerm_cosmosdb_sql_container.events"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Health-events entity",
+          "icon": "azurerm_eventhub_namespace",
+          "id": "events",
+          "kind": "symbol",
+          "label": "Event Hubs",
+          "parent": null,
+          "rect": [
+            1215,
+            745,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_eventhub_namespace.main",
+            "azurerm_eventhub.health_events"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "There is no Front Door origin or route referencing either AKS cluster. Application workloads and cluster-to-data bindings are absent too. Two regional resource blocks do not prove active-active behavior or failover.",
+          "title": "The absent line is meaningful",
+          "tone": "control",
+          "width": 1410,
+          "x": 65,
+          "y": 985
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "Global services and two regional cluster declarations; no fabricated origin routes",
+      "title": "Regional AKS foundations and the missing ingress link",
+      "width": 1560
+    },
+    {
+      "edges": [
+        {
+          "badge": [
+            350.0,
+            506.5
+          ],
+          "evidence": [
+            {
+              "field": "kubernetes_cluster_id",
+              "owner": "azurerm_kubernetes_cluster_node_pool.user_primary",
+              "source": {
+                "endLine": 156,
+                "line": 156,
+                "path": "reliability/mission-critical-baseline/resources.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_kubernetes_cluster.primary"
+            }
+          ],
+          "from": "user",
+          "id": "edge.1",
+          "label": "User node pool kubernetes_cluster_id references primary AKS",
+          "points": [
+            [
+              430,
+              649
+            ],
+            [
+              350,
+              649
+            ],
+            [
+              350,
+              364
+            ],
+            [
+              310,
+              364
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_kubernetes_cluster_node_pool.user_primary"
+          ],
+          "to": "primary",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            710.0,
+            340.0
+          ],
+          "evidence": [
+            {
+              "field": "object_id",
+              "owner": "azurerm_key_vault_access_policy.aks_primary",
+              "source": {
+                "endLine": 110,
+                "line": 110,
+                "path": "reliability/mission-critical-baseline/resources.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_kubernetes_cluster.primary"
+            },
+            {
+              "field": "key_vault_id",
+              "owner": "azurerm_key_vault_access_policy.aks_primary",
+              "source": {
+                "endLine": 108,
+                "line": 108,
+                "path": "reliability/mission-critical-baseline/resources.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_key_vault.main"
+            }
+          ],
+          "from": "primary",
+          "id": "edge.2",
+          "label": "Key Vault access policy object_id references the primary cluster identity",
+          "points": [
+            [
+              310,
+              340
+            ],
+            [
+              1110,
+              340
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_key_vault_access_policy.aks_primary"
+          ],
+          "to": "vault",
+          "tone": "identity"
+        }
+      ],
+      "height": 1110,
+      "id": "engineering",
+      "items": [
+        {
+          "detail": "Source roles and pool ownership",
+          "icon": null,
+          "id": "p",
+          "kind": "zone",
+          "label": "Primary cluster configuration",
+          "parent": null,
+          "rect": [
+            50,
+            190,
+            650,
+            560
+          ],
+          "refs": [],
+          "tone": "network"
+        },
+        {
+          "detail": "Three availability zones",
+          "icon": "azurerm_kubernetes_cluster",
+          "id": "primary",
+          "kind": "symbol",
+          "label": "Primary AKS",
+          "parent": "p",
+          "rect": [
+            120,
+            305,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_kubernetes_cluster.primary"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Autoscaling input range",
+          "icon": "azurerm_kubernetes_cluster_node_pool",
+          "id": "user",
+          "kind": "symbol",
+          "label": "User node pool",
+          "parent": "p",
+          "rect": [
+            430,
+            590,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_kubernetes_cluster_node_pool.user_primary"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Primary-cluster access policy",
+          "icon": "azurerm_key_vault",
+          "id": "vault",
+          "kind": "symbol",
+          "label": "Key Vault",
+          "parent": null,
+          "rect": [
+            1110,
+            300,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_key_vault.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Failover priorities in explorer",
+          "icon": "azurerm_cosmosdb_account",
+          "id": "cosmos",
+          "kind": "symbol",
+          "label": "Cosmos DB",
+          "parent": null,
+          "rect": [
+            1110,
+            680,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_cosmosdb_account.main"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "Node-count default: 3. Pool autoscaling uses the input as minimum and three times the input as maximum; these are not observed node counts.",
+          "title": "Declared capacity inputs",
+          "tone": "network",
+          "width": 650,
+          "x": 80,
+          "y": 850
+        },
+        {
+          "body": "Duplicate Log Analytics declarations and undeclared resource-group references remain errors. No monitoring workspace is selected by guessing which duplicate is intended.",
+          "title": "Source conflicts",
+          "tone": "control",
+          "width": 650,
+          "x": 810,
+          "y": 930
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "Pool relationships and global data configuration, with source conflicts retained",
+      "title": "Regional platform: capacity and access details",
+      "width": 1560
+    }
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,1492 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.ab674114636d007fedc0",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:97"
+      ],
+      "from": "node.bd3deb92150e0b652122",
+      "id": "edge.03bdcc5a87972c634e52",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3343ac7539b5def94582",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:73"
+      ],
+      "from": "node.bd6e41ccbca32e8c8d8e",
+      "id": "edge.0751dcdb0a53014b1868",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d0da33d1fe998615c0f6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:44"
+      ],
+      "from": "node.de61483057c9958fdf2a",
+      "id": "edge.087fd18fd980d854cd40",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.61c9a57f012778245d13",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/batch-account.tf:7"
+      ],
+      "from": "node.7f0a0e82baeb3243a351",
+      "id": "edge.09e26a84fd94e76d3aa2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d0da33d1fe998615c0f6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/storage.tf:30"
+      ],
+      "from": "node.d0da33d1fe998615c0f6",
+      "id": "edge.0d35dee260d0ce9f8962",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cf19edb3ebb17c931ce2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/rbac.tf:12"
+      ],
+      "from": "node.56cc379184807f745d69",
+      "id": "edge.1f6731310b34082d6eb1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d472e4cae0afdd132bb5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/batch-account.tf:4"
+      ],
+      "from": "node.7f0a0e82baeb3243a351",
+      "id": "edge.1fa1af27a3ec283c6667",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.61c9a57f012778245d13",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:74"
+      ],
+      "from": "node.bd6e41ccbca32e8c8d8e",
+      "id": "edge.228fec8f4788316ef15e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3343ac7539b5def94582",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/networking.tf:106"
+      ],
+      "from": "node.dcea54a94aad74b6468c",
+      "id": "edge.2577beef3dc37b695fe5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cf19edb3ebb17c931ce2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/container-registry.tf:51"
+      ],
+      "from": "node.03ec014e9a0b72cbe3a5",
+      "id": "edge.2b425fe4c082937c1042",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.126cbf4661562e6e5936",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:60"
+      ],
+      "from": "node.de61483057c9958fdf2a",
+      "id": "edge.2ce036292826722604b2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d09b630ad9ce8f3d3392",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/networking.tf:44"
+      ],
+      "from": "node.fcd81c88253d5602c549",
+      "id": "edge.30c28a8469ce08cf7fcf",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.61c9a57f012778245d13",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/batch-pools.tf:95"
+      ],
+      "from": "node.497569df19d00a8720da",
+      "id": "edge.326e0fc81db25b422b89",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.cf19edb3ebb17c931ce2",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/storage.tf:4"
+      ],
+      "from": "node.d0da33d1fe998615c0f6",
+      "id": "edge.3536f02c1d3a7a05c0a1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.61c9a57f012778245d13",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:123"
+      ],
+      "from": "node.f1ae8c486a5ad0f7085d",
+      "id": "edge.3a59e0c8a065d9df338e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d0da33d1fe998615c0f6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/batch-account.tf:23"
+      ],
+      "from": "node.3de1202a5e1e0fc6f530",
+      "id": "edge.41ca27cb74469be46175",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.160e84156602e8bb6e96",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:23"
+      ],
+      "from": "node.a29e3cb4d6b648a95099",
+      "id": "edge.41f94d73b4e82e6260eb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3343ac7539b5def94582",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:4"
+      ],
+      "from": "node.3343ac7539b5def94582",
+      "id": "edge.45e864741a96e00833f1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.61c9a57f012778245d13",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/container-registry.tf:6"
+      ],
+      "from": "node.126cbf4661562e6e5936",
+      "id": "edge.4600c885c94df310171a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.61c9a57f012778245d13",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/batch-pools.tf:104"
+      ],
+      "from": "node.d472e4cae0afdd132bb5",
+      "id": "edge.4c5ccb89af4f5c0491e0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.61c9a57f012778245d13",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:85"
+      ],
+      "from": "node.5b1dc06e71592b4dc06a",
+      "id": "edge.4f025f506db83616b346",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3343ac7539b5def94582",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/rbac.tf:3"
+      ],
+      "from": "node.3657c5b8c3e5f8b4f3ca",
+      "id": "edge.5003d70c24c6ddb8c9ab",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d0da33d1fe998615c0f6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:5"
+      ],
+      "from": "node.160e84156602e8bb6e96",
+      "id": "edge.52bf1bc319a8648d4024",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.61c9a57f012778245d13",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:70"
+      ],
+      "from": "node.e66b1628df70855e5999",
+      "id": "edge.59d41c3343a72fc6581c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.61c9a57f012778245d13",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/storage.tf:51"
+      ],
+      "from": "node.4d90d4f1b8fc40e1e7c3",
+      "id": "edge.5a530fc1388e4cb7cbb9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.160e84156602e8bb6e96",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:138"
+      ],
+      "from": "node.f1ae8c486a5ad0f7085d",
+      "id": "edge.60d768dc152a979c4704",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d09b630ad9ce8f3d3392",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/batch-pools.tf:90"
+      ],
+      "from": "node.497569df19d00a8720da",
+      "id": "edge.6b3c1ef547397f0afbe0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d472e4cae0afdd132bb5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:112"
+      ],
+      "from": "node.7d9fd511cf9e2f28e50f",
+      "id": "edge.6b7fb83f9819bbcc02b1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d09b630ad9ce8f3d3392",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/rbac.tf:5"
+      ],
+      "from": "node.3657c5b8c3e5f8b4f3ca",
+      "id": "edge.6f372b37c3cf2b5176ec",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f0a0e82baeb3243a351",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/networking.tf:107"
+      ],
+      "from": "node.dcea54a94aad74b6468c",
+      "id": "edge.7281b681517bbd7d0f3b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.fcd81c88253d5602c549",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/batch-pools.tf:95"
+      ],
+      "from": "node.497569df19d00a8720da",
+      "id": "edge.801e8b5be2feadd1e20e",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.7f0a0e82baeb3243a351",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:87"
+      ],
+      "from": "node.5b1dc06e71592b4dc06a",
+      "id": "edge.8230134e63744ecdb9fe",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.0391de79226c45a68afb",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/batch-pools.tf:5"
+      ],
+      "from": "node.497569df19d00a8720da",
+      "id": "edge.84f50d2be815c2606aff",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f0a0e82baeb3243a351",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/container-registry.tf:20"
+      ],
+      "from": "node.126cbf4661562e6e5936",
+      "id": "edge.8d6fa71bbc8ee023f218",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cf19edb3ebb17c931ce2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/batch-pools.tf:56"
+      ],
+      "from": "node.497569df19d00a8720da",
+      "id": "edge.999875ea7510a40dfcf4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cf19edb3ebb17c931ce2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:98"
+      ],
+      "from": "node.bd3deb92150e0b652122",
+      "id": "edge.9dcb00408ef3bf60c5bf",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.160e84156602e8bb6e96",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/networking.tf:18"
+      ],
+      "from": "node.cf19edb3ebb17c931ce2",
+      "id": "edge.a10edfaba6fe194c862a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.61c9a57f012778245d13",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:37"
+      ],
+      "from": "node.1bddcb3fd13429a07441",
+      "id": "edge.a184f4aa28db5a616492",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d472e4cae0afdd132bb5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:84"
+      ],
+      "from": "node.5b1dc06e71592b4dc06a",
+      "id": "edge.a189dd91b4dc673ee90d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d0da33d1fe998615c0f6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/storage.tf:50"
+      ],
+      "from": "node.4d90d4f1b8fc40e1e7c3",
+      "id": "edge.a3e37a7773fea2c7242d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d0da33d1fe998615c0f6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:45"
+      ],
+      "from": "node.de61483057c9958fdf2a",
+      "id": "edge.a878f5c407030cee16fa",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f0a0e82baeb3243a351",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:29"
+      ],
+      "from": "node.d09b630ad9ce8f3d3392",
+      "id": "edge.af0b637f1540cd76a460",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.61c9a57f012778245d13",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/batch-pools.tf:80"
+      ],
+      "from": "node.497569df19d00a8720da",
+      "id": "edge.baa3d76a2864d101d3f4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.126cbf4661562e6e5936",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:96"
+      ],
+      "from": "node.7d9fd511cf9e2f28e50f",
+      "id": "edge.bb7c4decc30b1b8b7db8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.61c9a57f012778245d13",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/networking.tf:19"
+      ],
+      "from": "node.cf19edb3ebb17c931ce2",
+      "id": "edge.c0af305824d5f01d3a6a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.af882b18495ca4f52e77",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:97"
+      ],
+      "from": "node.7d9fd511cf9e2f28e50f",
+      "id": "edge.c85765c5f32c243076de",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f0a0e82baeb3243a351",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:47"
+      ],
+      "from": "node.0391de79226c45a68afb",
+      "id": "edge.c90e32d6db2fe470dcc5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3343ac7539b5def94582",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/container-registry.tf:52"
+      ],
+      "from": "node.03ec014e9a0b72cbe3a5",
+      "id": "edge.c93863e92e996886ff1b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.160e84156602e8bb6e96",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:17"
+      ],
+      "from": "node.409d2b070a5d4bcfb712",
+      "id": "edge.cb78421d1916816e60b1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.61c9a57f012778245d13",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/storage.tf:41"
+      ],
+      "from": "node.aa36a3eed4db4a036231",
+      "id": "edge.cd1ead7e38f02f4e160e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d0da33d1fe998615c0f6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/batch-pools.tf:82"
+      ],
+      "from": "node.497569df19d00a8720da",
+      "id": "edge.cfb8c530bb7f8e942fb6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.126cbf4661562e6e5936",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:25"
+      ],
+      "from": "node.a29e3cb4d6b648a95099",
+      "id": "edge.d1fc2cedb7627d501095",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f0a0e82baeb3243a351",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:76"
+      ],
+      "from": "node.bd6e41ccbca32e8c8d8e",
+      "id": "edge.d213b82c0f9c7d68bd3f",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.0391de79226c45a68afb",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/networking.tf:6"
+      ],
+      "from": "node.af882b18495ca4f52e77",
+      "id": "edge.d2cd9f9674062b0c5257",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.61c9a57f012778245d13",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/rbac.tf:10"
+      ],
+      "from": "node.56cc379184807f745d69",
+      "id": "edge.d3775ee339833918d017",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d0da33d1fe998615c0f6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:86"
+      ],
+      "from": "node.e66b1628df70855e5999",
+      "id": "edge.d5d1682320adfdaf6cb9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d09b630ad9ce8f3d3392",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/batch-pools.tf:4"
+      ],
+      "from": "node.497569df19d00a8720da",
+      "id": "edge.d9dab6ffaa1baa50b665",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.61c9a57f012778245d13",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:122"
+      ],
+      "from": "node.f1ae8c486a5ad0f7085d",
+      "id": "edge.db0f573d024785f65111",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.61c9a57f012778245d13",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/container-registry.tf:41"
+      ],
+      "from": "node.4eec09a03c4948982636",
+      "id": "edge.dc6ba23892c2ca85894c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.126cbf4661562e6e5936",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:15"
+      ],
+      "from": "node.3343ac7539b5def94582",
+      "id": "edge.e4755f73f9d981c36bd0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.cf19edb3ebb17c931ce2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/batch-pools.tf:81"
+      ],
+      "from": "node.497569df19d00a8720da",
+      "id": "edge.e8ad3ddb77d1f8ec372f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.126cbf4661562e6e5936",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:71"
+      ],
+      "from": "node.e66b1628df70855e5999",
+      "id": "edge.ea55bda8bbdc7fbeb849",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f0a0e82baeb3243a351",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/batch-account.tf:22"
+      ],
+      "from": "node.3de1202a5e1e0fc6f530",
+      "id": "edge.ec6cf2f1ca0328a04386",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7f0a0e82baeb3243a351",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/container-registry.tf:43"
+      ],
+      "from": "node.4eec09a03c4948982636",
+      "id": "edge.eebeb0434c10fadfab5f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d472e4cae0afdd132bb5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:35"
+      ],
+      "from": "node.1bddcb3fd13429a07441",
+      "id": "edge.eff23fd16b57ba9fafdb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.3343ac7539b5def94582",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:20"
+      ],
+      "from": "node.409d2b070a5d4bcfb712",
+      "id": "edge.fb12fa48cbeab5e7cd73",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.160e84156602e8bb6e96",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+    "Source references do not prove runtime traffic or effective permissions.",
+    "Configuration sheets are target-owned presentation; portable adapter coverage is unchanged."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:14"
+      ],
+      "groupId": null,
+      "id": "node.409d2b070a5d4bcfb712",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_application_insights.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "application insights"
+      },
+      "riskRefs": [],
+      "type": "azurerm_application_insights"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/batch-account.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.7f0a0e82baeb3243a351",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_batch_account.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "batch account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_batch_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/batch-pools.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.497569df19d00a8720da",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_batch_pool.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "batch pool"
+      },
+      "riskRefs": [],
+      "type": "azurerm_batch_pool"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/container-registry.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.126cbf4661562e6e5936",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_container_registry.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "container registry"
+      },
+      "riskRefs": [],
+      "type": "azurerm_container_registry"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.3343ac7539b5def94582",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_key_vault.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:22"
+      ],
+      "groupId": null,
+      "id": "node.a29e3cb4d6b648a95099",
+      "label": "batch",
+      "metadata": {
+        "address": "azurerm_key_vault_access_policy.batch",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault access policy"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_access_policy"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:34"
+      ],
+      "groupId": null,
+      "id": "node.1bddcb3fd13429a07441",
+      "label": "batch pool",
+      "metadata": {
+        "address": "azurerm_key_vault_access_policy.batch_pool",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault access policy"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_access_policy"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:46"
+      ],
+      "groupId": null,
+      "id": "node.0391de79226c45a68afb",
+      "label": "current",
+      "metadata": {
+        "address": "azurerm_key_vault_access_policy.current",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault access policy"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_access_policy"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:82"
+      ],
+      "groupId": null,
+      "id": "node.5b1dc06e71592b4dc06a",
+      "label": "storage connection string",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.storage_connection_string",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:71"
+      ],
+      "groupId": null,
+      "id": "node.bd6e41ccbca32e8c8d8e",
+      "label": "storage key",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.storage_key",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.160e84156602e8bb6e96",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_log_analytics_workspace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "log analytics workspace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_log_analytics_workspace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:26"
+      ],
+      "groupId": null,
+      "id": "node.d09b630ad9ce8f3d3392",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_monitor_action_group.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor action group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_action_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/container-registry.tf:47"
+      ],
+      "groupId": null,
+      "id": "node.03ec014e9a0b72cbe3a5",
+      "label": "acr",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.acr",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/batch-account.tf:18"
+      ],
+      "groupId": null,
+      "id": "node.3de1202a5e1e0fc6f530",
+      "label": "batch",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.batch",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/key-vault.tf:93"
+      ],
+      "groupId": null,
+      "id": "node.bd3deb92150e0b652122",
+      "label": "key vault",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.key_vault",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/storage.tf:46"
+      ],
+      "groupId": null,
+      "id": "node.4d90d4f1b8fc40e1e7c3",
+      "label": "storage",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.storage",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:93"
+      ],
+      "groupId": null,
+      "id": "node.7d9fd511cf9e2f28e50f",
+      "label": "core count",
+      "metadata": {
+        "address": "azurerm_monitor_metric_alert.core_count",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor metric alert"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_metric_alert"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:67"
+      ],
+      "groupId": null,
+      "id": "node.e66b1628df70855e5999",
+      "label": "pool allocation failures",
+      "metadata": {
+        "address": "azurerm_monitor_metric_alert.pool_allocation_failures",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor metric alert"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_metric_alert"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:119"
+      ],
+      "groupId": null,
+      "id": "node.f1ae8c486a5ad0f7085d",
+      "label": "storage availability",
+      "metadata": {
+        "address": "azurerm_monitor_metric_alert.storage_availability",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor metric alert"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_metric_alert"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/monitoring.tf:41"
+      ],
+      "groupId": null,
+      "id": "node.de61483057c9958fdf2a",
+      "label": "task failures",
+      "metadata": {
+        "address": "azurerm_monitor_metric_alert.task_failures",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor metric alert"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_metric_alert"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/networking.tf:40"
+      ],
+      "groupId": null,
+      "id": "node.fcd81c88253d5602c549",
+      "label": "batch",
+      "metadata": {
+        "address": "azurerm_network_security_group.batch",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/resource-group.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.61c9a57f012778245d13",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/container-registry.tf:38"
+      ],
+      "groupId": null,
+      "id": "node.4eec09a03c4948982636",
+      "label": "batch pool acr",
+      "metadata": {
+        "address": "azurerm_role_assignment.batch_pool_acr",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/rbac.tf:9"
+      ],
+      "groupId": null,
+      "id": "node.56cc379184807f745d69",
+      "label": "batch pool storage",
+      "metadata": {
+        "address": "azurerm_role_assignment.batch_pool_storage",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/rbac.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.3657c5b8c3e5f8b4f3ca",
+      "label": "batch storage",
+      "metadata": {
+        "address": "azurerm_role_assignment.batch_storage",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/storage.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.d0da33d1fe998615c0f6",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_storage_account.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/storage.tf:37"
+      ],
+      "groupId": null,
+      "id": "node.aa36a3eed4db4a036231",
+      "label": "containers",
+      "metadata": {
+        "address": "azurerm_storage_container.containers",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/networking.tf:14"
+      ],
+      "groupId": null,
+      "id": "node.cf19edb3ebb17c931ce2",
+      "label": "batch",
+      "metadata": {
+        "address": "azurerm_subnet.batch",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/networking.tf:103"
+      ],
+      "groupId": null,
+      "id": "node.dcea54a94aad74b6468c",
+      "label": "batch",
+      "metadata": {
+        "address": "azurerm_subnet_network_security_group_association.batch",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "Subnet NSG association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_network_security_group_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/batch-pools.tf:102"
+      ],
+      "groupId": null,
+      "id": "node.d472e4cae0afdd132bb5",
+      "label": "batch pool",
+      "metadata": {
+        "address": "azurerm_user_assigned_identity.batch_pool",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "user assigned identity"
+      },
+      "riskRefs": [],
+      "type": "azurerm_user_assigned_identity"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/networking.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.af882b18495ca4f52e77",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_virtual_network.main",
+        "evidenceKind": "declared-source",
+        "role": "network",
+        "typeLabel": "Virtual network"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_network"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "compute/batch-processing-azure-batch/locals.tf:61"
+      ],
+      "groupId": null,
+      "id": "node.39dfca12674d41b7ed24",
+      "label": "unique",
+      "metadata": {
+        "address": "random_string.unique",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random string"
+      },
+      "riskRefs": [],
+      "type": "random_string"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-25T22:00:00Z",
+    "generator": "team-source-documentation/1.0.0",
+    "inputRefs": [
+      "compute/batch-processing-azure-batch/batch-account.tf:18",
+      "compute/batch-processing-azure-batch/batch-account.tf:2",
+      "compute/batch-processing-azure-batch/batch-account.tf:22",
+      "compute/batch-processing-azure-batch/batch-account.tf:23",
+      "compute/batch-processing-azure-batch/batch-account.tf:4",
+      "compute/batch-processing-azure-batch/batch-account.tf:7",
+      "compute/batch-processing-azure-batch/batch-pools.tf:102",
+      "compute/batch-processing-azure-batch/batch-pools.tf:104",
+      "compute/batch-processing-azure-batch/batch-pools.tf:2",
+      "compute/batch-processing-azure-batch/batch-pools.tf:4",
+      "compute/batch-processing-azure-batch/batch-pools.tf:5",
+      "compute/batch-processing-azure-batch/batch-pools.tf:56",
+      "compute/batch-processing-azure-batch/batch-pools.tf:80",
+      "compute/batch-processing-azure-batch/batch-pools.tf:81",
+      "compute/batch-processing-azure-batch/batch-pools.tf:82",
+      "compute/batch-processing-azure-batch/batch-pools.tf:90",
+      "compute/batch-processing-azure-batch/batch-pools.tf:95",
+      "compute/batch-processing-azure-batch/container-registry.tf:2",
+      "compute/batch-processing-azure-batch/container-registry.tf:20",
+      "compute/batch-processing-azure-batch/container-registry.tf:38",
+      "compute/batch-processing-azure-batch/container-registry.tf:41",
+      "compute/batch-processing-azure-batch/container-registry.tf:43",
+      "compute/batch-processing-azure-batch/container-registry.tf:47",
+      "compute/batch-processing-azure-batch/container-registry.tf:51",
+      "compute/batch-processing-azure-batch/container-registry.tf:52",
+      "compute/batch-processing-azure-batch/container-registry.tf:6",
+      "compute/batch-processing-azure-batch/key-vault.tf:15",
+      "compute/batch-processing-azure-batch/key-vault.tf:2",
+      "compute/batch-processing-azure-batch/key-vault.tf:22",
+      "compute/batch-processing-azure-batch/key-vault.tf:23",
+      "compute/batch-processing-azure-batch/key-vault.tf:25",
+      "compute/batch-processing-azure-batch/key-vault.tf:34",
+      "compute/batch-processing-azure-batch/key-vault.tf:35",
+      "compute/batch-processing-azure-batch/key-vault.tf:37",
+      "compute/batch-processing-azure-batch/key-vault.tf:4",
+      "compute/batch-processing-azure-batch/key-vault.tf:46",
+      "compute/batch-processing-azure-batch/key-vault.tf:47",
+      "compute/batch-processing-azure-batch/key-vault.tf:71",
+      "compute/batch-processing-azure-batch/key-vault.tf:73",
+      "compute/batch-processing-azure-batch/key-vault.tf:74",
+      "compute/batch-processing-azure-batch/key-vault.tf:76",
+      "compute/batch-processing-azure-batch/key-vault.tf:82",
+      "compute/batch-processing-azure-batch/key-vault.tf:84",
+      "compute/batch-processing-azure-batch/key-vault.tf:85",
+      "compute/batch-processing-azure-batch/key-vault.tf:87",
+      "compute/batch-processing-azure-batch/key-vault.tf:93",
+      "compute/batch-processing-azure-batch/key-vault.tf:97",
+      "compute/batch-processing-azure-batch/key-vault.tf:98",
+      "compute/batch-processing-azure-batch/locals.tf:61",
+      "compute/batch-processing-azure-batch/monitoring.tf:112",
+      "compute/batch-processing-azure-batch/monitoring.tf:119",
+      "compute/batch-processing-azure-batch/monitoring.tf:122",
+      "compute/batch-processing-azure-batch/monitoring.tf:123",
+      "compute/batch-processing-azure-batch/monitoring.tf:138",
+      "compute/batch-processing-azure-batch/monitoring.tf:14",
+      "compute/batch-processing-azure-batch/monitoring.tf:17",
+      "compute/batch-processing-azure-batch/monitoring.tf:2",
+      "compute/batch-processing-azure-batch/monitoring.tf:20",
+      "compute/batch-processing-azure-batch/monitoring.tf:26",
+      "compute/batch-processing-azure-batch/monitoring.tf:29",
+      "compute/batch-processing-azure-batch/monitoring.tf:41",
+      "compute/batch-processing-azure-batch/monitoring.tf:44",
+      "compute/batch-processing-azure-batch/monitoring.tf:45",
+      "compute/batch-processing-azure-batch/monitoring.tf:5",
+      "compute/batch-processing-azure-batch/monitoring.tf:60",
+      "compute/batch-processing-azure-batch/monitoring.tf:67",
+      "compute/batch-processing-azure-batch/monitoring.tf:70",
+      "compute/batch-processing-azure-batch/monitoring.tf:71",
+      "compute/batch-processing-azure-batch/monitoring.tf:86",
+      "compute/batch-processing-azure-batch/monitoring.tf:93",
+      "compute/batch-processing-azure-batch/monitoring.tf:96",
+      "compute/batch-processing-azure-batch/monitoring.tf:97",
+      "compute/batch-processing-azure-batch/networking.tf:103",
+      "compute/batch-processing-azure-batch/networking.tf:106",
+      "compute/batch-processing-azure-batch/networking.tf:107",
+      "compute/batch-processing-azure-batch/networking.tf:14",
+      "compute/batch-processing-azure-batch/networking.tf:18",
+      "compute/batch-processing-azure-batch/networking.tf:19",
+      "compute/batch-processing-azure-batch/networking.tf:2",
+      "compute/batch-processing-azure-batch/networking.tf:40",
+      "compute/batch-processing-azure-batch/networking.tf:44",
+      "compute/batch-processing-azure-batch/networking.tf:6",
+      "compute/batch-processing-azure-batch/rbac.tf:10",
+      "compute/batch-processing-azure-batch/rbac.tf:12",
+      "compute/batch-processing-azure-batch/rbac.tf:2",
+      "compute/batch-processing-azure-batch/rbac.tf:3",
+      "compute/batch-processing-azure-batch/rbac.tf:5",
+      "compute/batch-processing-azure-batch/rbac.tf:9",
+      "compute/batch-processing-azure-batch/resource-group.tf:2",
+      "compute/batch-processing-azure-batch/storage.tf:2",
+      "compute/batch-processing-azure-batch/storage.tf:30",
+      "compute/batch-processing-azure-batch/storage.tf:37",
+      "compute/batch-processing-azure-batch/storage.tf:4",
+      "compute/batch-processing-azure-batch/storage.tf:41",
+      "compute/batch-processing-azure-batch/storage.tf:46",
+      "compute/batch-processing-azure-batch/storage.tf:50",
+      "compute/batch-processing-azure-batch/storage.tf:51"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "compute/batch-processing-azure-batch"
+  },
+  "title": "Azure Batch compute and data platform"
+}

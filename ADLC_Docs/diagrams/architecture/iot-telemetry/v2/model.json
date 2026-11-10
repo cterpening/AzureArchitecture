@@ -1,0 +1,2598 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.213816f52847e698f397",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/cosmos-db.tf:70"
+      ],
+      "from": "node.359c149a299024cd693f",
+      "id": "edge.01ea801b06889a288513",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4d957a87c10b115bbc53",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/rbac.tf:14"
+      ],
+      "from": "node.f58109a18d1e407183e1",
+      "id": "edge.0249d67c356128472771",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6cc1fe9089fff39936a5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/iot-hub.tf:103"
+      ],
+      "from": "node.d7425528eaa0beab3f05",
+      "id": "edge.05018305645d41e76b43",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/storage.tf:37"
+      ],
+      "from": "node.0b30a127253b42cd132a",
+      "id": "edge.0645a775f5bd1a72d3c1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8b6a8b2742df01692ac9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/key-vault.tf:8"
+      ],
+      "from": "node.1a3e76f8368097ec215d",
+      "id": "edge.0bee9d233b30b9d7abbe",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:27"
+      ],
+      "from": "node.eeea765684664989ec89",
+      "id": "edge.0cf27253897f941e69ed",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6dbb7b94a8ca92836219",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/cosmos-db.tf:68"
+      ],
+      "from": "node.359c149a299024cd693f",
+      "id": "edge.102b12b3bde5887c1965",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/iot-hub.tf:62"
+      ],
+      "from": "node.c4d13e237121ceaabba0",
+      "id": "edge.10b943ccf468229b941c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0b30a127253b42cd132a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:45"
+      ],
+      "from": "node.2713abba7e39ed7339e9",
+      "id": "edge.14f58338d6cefb7671ec",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6cc1fe9089fff39936a5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/rbac.tf:37"
+      ],
+      "from": "node.7dc732e6d97fd1311851",
+      "id": "edge.15c5c5213cea0e6c2ade",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eeea765684664989ec89",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/cosmos-db.tf:37"
+      ],
+      "from": "node.4d957a87c10b115bbc53",
+      "id": "edge.18ce4615c30d4555bf5c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0e500c9f30efb01315bd",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:66"
+      ],
+      "from": "node.d3cf9c5d8c33c51ab484",
+      "id": "edge.18d18c530c28f47636ae",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/cosmos-db.tf:69"
+      ],
+      "from": "node.359c149a299024cd693f",
+      "id": "edge.18f845d4d32926607e96",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0e500c9f30efb01315bd",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:46"
+      ],
+      "from": "node.2713abba7e39ed7339e9",
+      "id": "edge.1c754c2ad57c647af3dd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0854336f67e14f9edd38",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/key-vault.tf:27"
+      ],
+      "from": "node.b6f2c7a602d514ada235",
+      "id": "edge.1ffc438a04eac6e7611c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ea596eee914caa3259fa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:7"
+      ],
+      "from": "node.6cc1fe9089fff39936a5",
+      "id": "edge.20c6ad8c2f7c40844904",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:60"
+      ],
+      "from": "node.15500c0989c15a515f85",
+      "id": "edge.20fdbbeb63c13c610df6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8e32e122a28b4e4c5cf2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:94"
+      ],
+      "from": "node.498a9e3e8c42f517d0e6",
+      "id": "edge.2545651fcf9192710ab4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6cc1fe9089fff39936a5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/iot-hub.tf:77"
+      ],
+      "from": "node.a194160925cf7721efc9",
+      "id": "edge.2568f342b1bd094d5f47",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ea596eee914caa3259fa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:58"
+      ],
+      "from": "node.7019a367f3a9e7863f43",
+      "id": "edge.26cb56ce22c48f9a94f7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0854336f67e14f9edd38",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:66"
+      ],
+      "from": "node.954e9ea40e5d73e50b85",
+      "id": "edge.2792fc02359a41b1d929",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eeea765684664989ec89",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:122"
+      ],
+      "from": "node.f13d8d17bcfc6a67f90c",
+      "id": "edge.27976d0b9fb8aa65af22",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:76"
+      ],
+      "from": "node.827886089b0073b7b317",
+      "id": "edge.2ace5fbd5549e6689404",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ea596eee914caa3259fa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/cosmos-db.tf:90"
+      ],
+      "from": "node.fc4075af94cb9089ed80",
+      "id": "edge.31583a4a18a66467d31d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ea596eee914caa3259fa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:20"
+      ],
+      "from": "node.0854336f67e14f9edd38",
+      "id": "edge.321937c5f30817685a49",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:27"
+      ],
+      "from": "node.eeea765684664989ec89",
+      "id": "edge.3425382a15a9bd9eeb45",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.2713abba7e39ed7339e9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:9"
+      ],
+      "from": "node.ea596eee914caa3259fa",
+      "id": "edge.35844625b437c5fb5b1d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/cosmos-db.tf:45"
+      ],
+      "from": "node.22dce1ea4ab2db8de579",
+      "id": "edge.37a4e684bc5bd686e369",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4d957a87c10b115bbc53",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:8"
+      ],
+      "from": "node.ea596eee914caa3259fa",
+      "id": "edge.37ec821f5422e28d00e4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/storage.tf:8"
+      ],
+      "from": "node.8b6a8b2742df01692ac9",
+      "id": "edge.380cbe4e67b6c554f355",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/iot-hub.tf:7"
+      ],
+      "from": "node.c4d13e237121ceaabba0",
+      "id": "edge.3ce1fd978c5f1b956106",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:20"
+      ],
+      "from": "node.eeea765684664989ec89",
+      "id": "edge.4153d1e97bba1fb662cd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8b6a8b2742df01692ac9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:18"
+      ],
+      "from": "node.eeea765684664989ec89",
+      "id": "edge.4249cb0302913e978a0d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:52"
+      ],
+      "from": "node.eeea765684664989ec89",
+      "id": "edge.440bea93808c9d788ea2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6dbb7b94a8ca92836219",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:27"
+      ],
+      "from": "node.eeea765684664989ec89",
+      "id": "edge.49a6f1d8eb5eb6b5aa7d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8b6a8b2742df01692ac9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/iot-hub.tf:114"
+      ],
+      "from": "node.d7425528eaa0beab3f05",
+      "id": "edge.4a11944c5e8ca0dee625",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c4d13e237121ceaabba0",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:71"
+      ],
+      "from": "node.e93aeb9b41ddce127899",
+      "id": "edge.4a4a1bf310749423a98f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1be7ac4e5a08293683ea",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:27"
+      ],
+      "from": "node.eeea765684664989ec89",
+      "id": "edge.4a693cab0505a1f882e4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c4d13e237121ceaabba0",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:110"
+      ],
+      "from": "node.73b49fd71ec8a6d2ec95",
+      "id": "edge.4b817834a6b31e7ad583",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4d957a87c10b115bbc53",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:28"
+      ],
+      "from": "node.c92043375fec409ec53f",
+      "id": "edge.4c1e636cb1f853794bd3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6cc1fe9089fff39936a5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/rbac.tf:35"
+      ],
+      "from": "node.7dc732e6d97fd1311851",
+      "id": "edge.4cb5c0baa3de5b358d8c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1a3e76f8368097ec215d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/storage.tf:68"
+      ],
+      "from": "node.4ba92c2970001b135782",
+      "id": "edge.4f983c022fba7f19786e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ea596eee914caa3259fa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/rbac.tf:30"
+      ],
+      "from": "node.7048da298d41b058ee40",
+      "id": "edge.52e696dbd0c272f9b00f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eeea765684664989ec89",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/storage.tf:67"
+      ],
+      "from": "node.4ba92c2970001b135782",
+      "id": "edge.55eff91d9bafcc104e6a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8b6a8b2742df01692ac9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:91"
+      ],
+      "from": "node.498a9e3e8c42f517d0e6",
+      "id": "edge.5c031e59854f75d42fc9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1be7ac4e5a08293683ea",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:123"
+      ],
+      "from": "node.f13d8d17bcfc6a67f90c",
+      "id": "edge.5c87b9f18c7981f01e87",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6cc1fe9089fff39936a5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/iot-hub.tf:45"
+      ],
+      "from": "node.c4d13e237121ceaabba0",
+      "id": "edge.5de320d29e6289a27a3d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.53541505ba9d708772fd",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:20"
+      ],
+      "from": "node.6dbb7b94a8ca92836219",
+      "id": "edge.5e87ea01a824c9e1c6f8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/cosmos-db.tf:7"
+      ],
+      "from": "node.0e500c9f30efb01315bd",
+      "id": "edge.5f122da6fb81061e7b6c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:74"
+      ],
+      "from": "node.8ac1d78e2f286bb6baef",
+      "id": "edge.662e2685b8e3cfedd382",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8b6a8b2742df01692ac9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/storage.tf:43"
+      ],
+      "from": "node.07a372cf8ad4abd8a1fb",
+      "id": "edge.6717bcaf895585e271d9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8b6a8b2742df01692ac9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:8"
+      ],
+      "from": "node.9a8cc3f5e3af9f62f078",
+      "id": "edge.67d7e681eda99d83d475",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/rbac.tf:23"
+      ],
+      "from": "node.e70bb38d228603ea627f",
+      "id": "edge.6973e5e206f133c3af3f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eeea765684664989ec89",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:57"
+      ],
+      "from": "node.7019a367f3a9e7863f43",
+      "id": "edge.6acee0db518b5557ac37",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c8daf810f5cbd1b367de",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:96"
+      ],
+      "from": "node.f874a565a3c4728c03fc",
+      "id": "edge.6c18552edaabada1a438",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/rbac.tf:42"
+      ],
+      "from": "node.be0171c7b6fbefbbbb1d",
+      "id": "edge.6c9951c79cd396116752",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1a3e76f8368097ec215d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:27"
+      ],
+      "from": "node.eeea765684664989ec89",
+      "id": "edge.6dd85279a54e93254216",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1a3e76f8368097ec215d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:119"
+      ],
+      "from": "node.52ca9b74651ea4ccfdb5",
+      "id": "edge.7535c8e39b8223ef6383",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ea596eee914caa3259fa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:67"
+      ],
+      "from": "node.954e9ea40e5d73e50b85",
+      "id": "edge.75af822ab52887fcb3ab",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ea596eee914caa3259fa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/iot-hub.tf:76"
+      ],
+      "from": "node.a194160925cf7721efc9",
+      "id": "edge.76c3a16296d39f08c79b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c4d13e237121ceaabba0",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/storage.tf:30"
+      ],
+      "from": "node.e783259a543be0314e5d",
+      "id": "edge.76fc1412afb2ed71b360",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8b6a8b2742df01692ac9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/cosmos-db.tf:43"
+      ],
+      "from": "node.22dce1ea4ab2db8de579",
+      "id": "edge.7d7ab0f9de148ea79094",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:55"
+      ],
+      "from": "node.7019a367f3a9e7863f43",
+      "id": "edge.7d917781af238a9ca475",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1be7ac4e5a08293683ea",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/cosmos-db.tf:8"
+      ],
+      "from": "node.0e500c9f30efb01315bd",
+      "id": "edge.7fc8b885561ec1d3b4ab",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/rbac.tf:28"
+      ],
+      "from": "node.7048da298d41b058ee40",
+      "id": "edge.8301596d8e0b795e1ce2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0e500c9f30efb01315bd",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:70"
+      ],
+      "from": "node.e93aeb9b41ddce127899",
+      "id": "edge.868d0257070d3ce4448b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:53"
+      ],
+      "from": "node.53541505ba9d708772fd",
+      "id": "edge.8824d834f512f7f64d04",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6cc1fe9089fff39936a5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/rbac.tf:21"
+      ],
+      "from": "node.e70bb38d228603ea627f",
+      "id": "edge.897123c32afa42b5664d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6cc1fe9089fff39936a5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:64"
+      ],
+      "from": "node.d3cf9c5d8c33c51ab484",
+      "id": "edge.93ae9b03edd270be422d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6cc1fe9089fff39936a5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:44"
+      ],
+      "from": "node.15500c0989c15a515f85",
+      "id": "edge.942c987fa463808f9374",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/key-vault.tf:26"
+      ],
+      "from": "node.b6f2c7a602d514ada235",
+      "id": "edge.99c811d248f673e071ba",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1a3e76f8368097ec215d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:38"
+      ],
+      "from": "node.c8daf810f5cbd1b367de",
+      "id": "edge.9acef32009d8717bdec7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0854336f67e14f9edd38",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:37"
+      ],
+      "from": "node.c8daf810f5cbd1b367de",
+      "id": "edge.9b2d5168f5547b6b130f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6cc1fe9089fff39936a5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:8"
+      ],
+      "from": "node.1be7ac4e5a08293683ea",
+      "id": "edge.9e84831b78ae90bf9084",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/iot-hub.tf:104"
+      ],
+      "from": "node.d7425528eaa0beab3f05",
+      "id": "edge.a01dfb79b9ab39708f8a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:17"
+      ],
+      "from": "node.eeea765684664989ec89",
+      "id": "edge.a330b73ec3160cba4b51",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:21"
+      ],
+      "from": "node.6dbb7b94a8ca92836219",
+      "id": "edge.a5eb385120b70e4f92fa",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ea596eee914caa3259fa",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:56"
+      ],
+      "from": "node.7019a367f3a9e7863f43",
+      "id": "edge.a7fc49d1b311285c06c1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:54"
+      ],
+      "from": "node.53541505ba9d708772fd",
+      "id": "edge.a984b008a6bcceda918f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0854336f67e14f9edd38",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:86"
+      ],
+      "from": "node.e93aeb9b41ddce127899",
+      "id": "edge.aba3cf102fbcc03b4a05",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8e32e122a28b4e4c5cf2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:27"
+      ],
+      "from": "node.eeea765684664989ec89",
+      "id": "edge.ae1498435b0094f4e617",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0854336f67e14f9edd38",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:65"
+      ],
+      "from": "node.d3cf9c5d8c33c51ab484",
+      "id": "edge.aed4190cc0abc8a67a50",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0854336f67e14f9edd38",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:21"
+      ],
+      "from": "node.eeea765684664989ec89",
+      "id": "edge.aef8a9526749b9ad6705",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8b6a8b2742df01692ac9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:27"
+      ],
+      "from": "node.eeea765684664989ec89",
+      "id": "edge.b16a02872880bd973bd1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6cc1fe9089fff39936a5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:27"
+      ],
+      "from": "node.eeea765684664989ec89",
+      "id": "edge.b256146eb0c30b054b7c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.359c149a299024cd693f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:92"
+      ],
+      "from": "node.498a9e3e8c42f517d0e6",
+      "id": "edge.b66167cf2284bd12a82a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/rbac.tf:7"
+      ],
+      "from": "node.e5f2c2a524e86453e8b1",
+      "id": "edge.b7e80b98ac3aa99dbd30",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8b6a8b2742df01692ac9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/key-vault.tf:7"
+      ],
+      "from": "node.1a3e76f8368097ec215d",
+      "id": "edge.b9b12d121da51e3d51a8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:8"
+      ],
+      "from": "node.6cc1fe9089fff39936a5",
+      "id": "edge.bc10e395a31c0ec86ee3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:76"
+      ],
+      "from": "node.8ac1d78e2f286bb6baef",
+      "id": "edge.bdfe619679d484b6c7ed",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e783259a543be0314e5d",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:53"
+      ],
+      "from": "node.eeea765684664989ec89",
+      "id": "edge.bf99f286e80c6828b891",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6dbb7b94a8ca92836219",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:7"
+      ],
+      "from": "node.9a8cc3f5e3af9f62f078",
+      "id": "edge.bff67517955de0d1fa41",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/rbac.tf:16"
+      ],
+      "from": "node.f58109a18d1e407183e1",
+      "id": "edge.c111b7931eb4ed68b43c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eeea765684664989ec89",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:75"
+      ],
+      "from": "node.8ac1d78e2f286bb6baef",
+      "id": "edge.c3f2723c3a37e365c375",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8b6a8b2742df01692ac9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:27"
+      ],
+      "from": "node.eeea765684664989ec89",
+      "id": "edge.c5364b65500fe6e3bf02",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4d957a87c10b115bbc53",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/rbac.tf:9"
+      ],
+      "from": "node.e5f2c2a524e86453e8b1",
+      "id": "edge.c6255a1be609dda53671",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.eeea765684664989ec89",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:47"
+      ],
+      "from": "node.2713abba7e39ed7339e9",
+      "id": "edge.c7ee091956a94fb56c82",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:72"
+      ],
+      "from": "node.8ac1d78e2f286bb6baef",
+      "id": "edge.cb5d21a6a1f5df3c71e6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1be7ac4e5a08293683ea",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/storage.tf:7"
+      ],
+      "from": "node.8b6a8b2742df01692ac9",
+      "id": "edge.cb61b2836c834db74fdc",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/iot-hub.tf:115"
+      ],
+      "from": "node.d7425528eaa0beab3f05",
+      "id": "edge.cd1cd46f1bd195a6128c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:27"
+      ],
+      "from": "node.eeea765684664989ec89",
+      "id": "edge.cdc25ef6280b5ba07f10",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0e500c9f30efb01315bd",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:61"
+      ],
+      "from": "node.7019a367f3a9e7863f43",
+      "id": "edge.cfe38754fa4457047846",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d3cf9c5d8c33c51ab484",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:19"
+      ],
+      "from": "node.eeea765684664989ec89",
+      "id": "edge.d1ed3a7bcdef6b2e53f3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9a8cc3f5e3af9f62f078",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:108"
+      ],
+      "from": "node.73b49fd71ec8a6d2ec95",
+      "id": "edge.d3c8d2ab9e6c0c7c84a7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1be7ac4e5a08293683ea",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/iot-hub.tf:8"
+      ],
+      "from": "node.c4d13e237121ceaabba0",
+      "id": "edge.d44e4e9a2d5d8218b2c1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:95"
+      ],
+      "from": "node.498a9e3e8c42f517d0e6",
+      "id": "edge.d5c9fd4a6905365d0add",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6cc1fe9089fff39936a5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/iot-hub.tf:61"
+      ],
+      "from": "node.c4d13e237121ceaabba0",
+      "id": "edge.d7bd96f27792586b0ba8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8b6a8b2742df01692ac9",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:111"
+      ],
+      "from": "node.73b49fd71ec8a6d2ec95",
+      "id": "edge.da01bb77e26a29a0f4bb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.22dce1ea4ab2db8de579",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/cosmos-db.tf:89"
+      ],
+      "from": "node.fc4075af94cb9089ed80",
+      "id": "edge.db1cab2223ebdfc90518",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0e500c9f30efb01315bd",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:7"
+      ],
+      "from": "node.1be7ac4e5a08293683ea",
+      "id": "edge.dd820eae4d6af39d4a2e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/cosmos-db.tf:44"
+      ],
+      "from": "node.22dce1ea4ab2db8de579",
+      "id": "edge.de95920569db7b48e2d9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0e500c9f30efb01315bd",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:60"
+      ],
+      "from": "node.7019a367f3a9e7863f43",
+      "id": "edge.e0933861f89323d4a65a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d3cf9c5d8c33c51ab484",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:109"
+      ],
+      "from": "node.73b49fd71ec8a6d2ec95",
+      "id": "edge.e10244508261e6d8ce25",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0e500c9f30efb01315bd",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:118"
+      ],
+      "from": "node.52ca9b74651ea4ccfdb5",
+      "id": "edge.e2fcbbc7e890ec9bdf4b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1be7ac4e5a08293683ea",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:112"
+      ],
+      "from": "node.f874a565a3c4728c03fc",
+      "id": "edge.e600a6ab6610873aa9b5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8e32e122a28b4e4c5cf2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/cosmos-db.tf:36"
+      ],
+      "from": "node.4d957a87c10b115bbc53",
+      "id": "edge.e7aca93c189a5f9587bb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:34"
+      ],
+      "from": "node.8e32e122a28b4e4c5cf2",
+      "id": "edge.e95bac5cef8827ccf43b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:55"
+      ],
+      "from": "node.53541505ba9d708772fd",
+      "id": "edge.ea69490b98b7899ae4ae",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:27"
+      ],
+      "from": "node.eeea765684664989ec89",
+      "id": "edge.f09e5687fa2c5cf0ef82",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c92043375fec409ec53f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:59"
+      ],
+      "from": "node.7019a367f3a9e7863f43",
+      "id": "edge.f2731304f418944c77dd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6cc1fe9089fff39936a5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:75"
+      ],
+      "from": "node.827886089b0073b7b317",
+      "id": "edge.f4e599226dbe3c683a86",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6cc1fe9089fff39936a5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:97"
+      ],
+      "from": "node.f874a565a3c4728c03fc",
+      "id": "edge.f685fc02564d63849af7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.1be7ac4e5a08293683ea",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/cosmos-db.tf:19"
+      ],
+      "from": "node.0e500c9f30efb01315bd",
+      "id": "edge.f7d02b8aa8f55de6f1db",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:19"
+      ],
+      "from": "node.0854336f67e14f9edd38",
+      "id": "edge.f7f075e012a991db9692",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6cc1fe9089fff39936a5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:19"
+      ],
+      "from": "node.6dbb7b94a8ca92836219",
+      "id": "edge.fa701838733fdb515500",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:39"
+      ],
+      "from": "node.c8daf810f5cbd1b367de",
+      "id": "edge.fb3db90b522fd26a44ef",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:93"
+      ],
+      "from": "node.498a9e3e8c42f517d0e6",
+      "id": "edge.fba6720da43d259a5e97",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c92043375fec409ec53f",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:29"
+      ],
+      "from": "node.c92043375fec409ec53f",
+      "id": "edge.fbfb0f881287594ed2dd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:73"
+      ],
+      "from": "node.8ac1d78e2f286bb6baef",
+      "id": "edge.fc6673493e523eef4720",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.f500c2e492be4f380044",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:138"
+      ],
+      "from": "node.f13d8d17bcfc6a67f90c",
+      "id": "edge.ff485b235dcf6862b50a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8e32e122a28b4e4c5cf2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:45"
+      ],
+      "from": "node.15500c0989c15a515f85",
+      "id": "edge.ffc050bc8714d058f180",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c4d13e237121ceaabba0",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+    "Source references do not prove runtime traffic or effective permissions.",
+    "Configuration sheets are target-owned presentation; portable adapter coverage is unchanged."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:16"
+      ],
+      "groupId": null,
+      "id": "node.6dbb7b94a8ca92836219",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_application_insights.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "application insights"
+      },
+      "riskRefs": [],
+      "type": "azurerm_application_insights"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/cosmos-db.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.0e500c9f30efb01315bd",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_cosmosdb_account.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cosmosdb account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cosmosdb_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/cosmos-db.tf:66"
+      ],
+      "groupId": null,
+      "id": "node.359c149a299024cd693f",
+      "label": "device events",
+      "metadata": {
+        "address": "azurerm_cosmosdb_sql_container.device_events",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cosmosdb sql container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cosmosdb_sql_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/cosmos-db.tf:41"
+      ],
+      "groupId": null,
+      "id": "node.22dce1ea4ab2db8de579",
+      "label": "device state",
+      "metadata": {
+        "address": "azurerm_cosmosdb_sql_container.device_state",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cosmosdb sql container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cosmosdb_sql_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/cosmos-db.tf:34"
+      ],
+      "groupId": null,
+      "id": "node.4d957a87c10b115bbc53",
+      "label": "iot",
+      "metadata": {
+        "address": "azurerm_cosmosdb_sql_database.iot",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cosmosdb sql database"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cosmosdb_sql_database"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:26"
+      ],
+      "groupId": null,
+      "id": "node.c92043375fec409ec53f",
+      "label": "alerts",
+      "metadata": {
+        "address": "azurerm_eventhub.alerts",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:17"
+      ],
+      "groupId": null,
+      "id": "node.0854336f67e14f9edd38",
+      "label": "telemetry",
+      "metadata": {
+        "address": "azurerm_eventhub.telemetry",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:51"
+      ],
+      "groupId": null,
+      "id": "node.53541505ba9d708772fd",
+      "label": "iothub send",
+      "metadata": {
+        "address": "azurerm_eventhub_authorization_rule.iothub_send",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub authorization rule"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub_authorization_rule"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:62"
+      ],
+      "groupId": null,
+      "id": "node.d3cf9c5d8c33c51ab484",
+      "label": "streamanalytics listen",
+      "metadata": {
+        "address": "azurerm_eventhub_authorization_rule.streamanalytics_listen",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub authorization rule"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub_authorization_rule"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:43"
+      ],
+      "groupId": null,
+      "id": "node.2713abba7e39ed7339e9",
+      "label": "functions",
+      "metadata": {
+        "address": "azurerm_eventhub_consumer_group.functions",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub consumer group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub_consumer_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:35"
+      ],
+      "groupId": null,
+      "id": "node.c8daf810f5cbd1b367de",
+      "label": "stream analytics",
+      "metadata": {
+        "address": "azurerm_eventhub_consumer_group.stream_analytics",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub consumer group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub_consumer_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.6cc1fe9089fff39936a5",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_eventhub_namespace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub namespace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub_namespace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/iot-hub.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.c4d13e237121ceaabba0",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_iothub.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "iothub"
+      },
+      "riskRefs": [],
+      "type": "azurerm_iothub"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/iot-hub.tf:101"
+      ],
+      "groupId": null,
+      "id": "node.d7425528eaa0beab3f05",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_iothub_dps.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "iothub dps"
+      },
+      "riskRefs": [],
+      "type": "azurerm_iothub_dps"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/key-vault.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.1a3e76f8368097ec215d",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_key_vault.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:15"
+      ],
+      "groupId": null,
+      "id": "node.eeea765684664989ec89",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_linux_function_app.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "linux function app"
+      },
+      "riskRefs": [],
+      "type": "azurerm_linux_function_app"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.ea596eee914caa3259fa",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_log_analytics_workspace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "log analytics workspace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_log_analytics_workspace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:31"
+      ],
+      "groupId": null,
+      "id": "node.8e32e122a28b4e4c5cf2",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_monitor_action_group.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor action group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_action_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/cosmos-db.tf:87"
+      ],
+      "groupId": null,
+      "id": "node.fc4075af94cb9089ed80",
+      "label": "cosmosdb",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.cosmosdb",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/event-hubs.tf:73"
+      ],
+      "groupId": null,
+      "id": "node.827886089b0073b7b317",
+      "label": "eventhub namespace",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:64"
+      ],
+      "groupId": null,
+      "id": "node.954e9ea40e5d73e50b85",
+      "label": "functions",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.functions",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/iot-hub.tf:74"
+      ],
+      "groupId": null,
+      "id": "node.a194160925cf7721efc9",
+      "label": "iothub",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.iothub",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/key-vault.tf:24"
+      ],
+      "groupId": null,
+      "id": "node.b6f2c7a602d514ada235",
+      "label": "key vault",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.key_vault",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/storage.tf:65"
+      ],
+      "groupId": null,
+      "id": "node.4ba92c2970001b135782",
+      "label": "storage blob",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.storage_blob",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:116"
+      ],
+      "groupId": null,
+      "id": "node.52ca9b74651ea4ccfdb5",
+      "label": "stream analytics",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:93"
+      ],
+      "groupId": null,
+      "id": "node.f874a565a3c4728c03fc",
+      "label": "asa errors",
+      "metadata": {
+        "address": "azurerm_monitor_metric_alert.asa_errors",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor metric alert"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_metric_alert"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:67"
+      ],
+      "groupId": null,
+      "id": "node.e93aeb9b41ddce127899",
+      "label": "asa input events",
+      "metadata": {
+        "address": "azurerm_monitor_metric_alert.asa_input_events",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor metric alert"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_metric_alert"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:119"
+      ],
+      "groupId": null,
+      "id": "node.f13d8d17bcfc6a67f90c",
+      "label": "eventhub throttled",
+      "metadata": {
+        "address": "azurerm_monitor_metric_alert.eventhub_throttled",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor metric alert"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_metric_alert"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/monitoring.tf:41"
+      ],
+      "groupId": null,
+      "id": "node.15500c0989c15a515f85",
+      "label": "iothub connection failures",
+      "metadata": {
+        "address": "azurerm_monitor_metric_alert.iothub_connection_failures",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor metric alert"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_metric_alert"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/resource-group.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.f500c2e492be4f380044",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/rbac.tf:41"
+      ],
+      "groupId": null,
+      "id": "node.be0171c7b6fbefbbbb1d",
+      "label": "deployer keyvault admin",
+      "metadata": {
+        "address": "azurerm_role_assignment.deployer_keyvault_admin",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/rbac.tf:27"
+      ],
+      "groupId": null,
+      "id": "node.7048da298d41b058ee40",
+      "label": "functions cosmosdb",
+      "metadata": {
+        "address": "azurerm_role_assignment.functions_cosmosdb",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/rbac.tf:13"
+      ],
+      "groupId": null,
+      "id": "node.f58109a18d1e407183e1",
+      "label": "functions eventhub receiver",
+      "metadata": {
+        "address": "azurerm_role_assignment.functions_eventhub_receiver",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/rbac.tf:20"
+      ],
+      "groupId": null,
+      "id": "node.e70bb38d228603ea627f",
+      "label": "functions eventhub sender",
+      "metadata": {
+        "address": "azurerm_role_assignment.functions_eventhub_sender",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/rbac.tf:34"
+      ],
+      "groupId": null,
+      "id": "node.7dc732e6d97fd1311851",
+      "label": "functions keyvault secrets",
+      "metadata": {
+        "address": "azurerm_role_assignment.functions_keyvault_secrets",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/rbac.tf:6"
+      ],
+      "groupId": null,
+      "id": "node.e5f2c2a524e86453e8b1",
+      "label": "functions storage blob",
+      "metadata": {
+        "address": "azurerm_role_assignment.functions_storage_blob",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/functions.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.9a8cc3f5e3af9f62f078",
+      "label": "functions",
+      "metadata": {
+        "address": "azurerm_service_plan.functions",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "service plan"
+      },
+      "riskRefs": [],
+      "type": "azurerm_service_plan"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/storage.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.8b6a8b2742df01692ac9",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_storage_account.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/storage.tf:35"
+      ],
+      "groupId": null,
+      "id": "node.0b30a127253b42cd132a",
+      "label": "iothub uploads",
+      "metadata": {
+        "address": "azurerm_storage_container.iothub_uploads",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/storage.tf:28"
+      ],
+      "groupId": null,
+      "id": "node.e783259a543be0314e5d",
+      "label": "telemetry",
+      "metadata": {
+        "address": "azurerm_storage_container.telemetry",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/storage.tf:42"
+      ],
+      "groupId": null,
+      "id": "node.07a372cf8ad4abd8a1fb",
+      "label": "telemetry",
+      "metadata": {
+        "address": "azurerm_storage_management_policy.telemetry",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage management policy"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_management_policy"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.1be7ac4e5a08293683ea",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_stream_analytics_job.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "stream analytics job"
+      },
+      "riskRefs": [],
+      "type": "azurerm_stream_analytics_job"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:70"
+      ],
+      "groupId": null,
+      "id": "node.8ac1d78e2f286bb6baef",
+      "label": "cold storage",
+      "metadata": {
+        "address": "azurerm_stream_analytics_output_blob.cold_storage",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "stream analytics output blob"
+      },
+      "riskRefs": [],
+      "type": "azurerm_stream_analytics_output_blob"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:106"
+      ],
+      "groupId": null,
+      "id": "node.73b49fd71ec8a6d2ec95",
+      "label": "device state",
+      "metadata": {
+        "address": "azurerm_stream_analytics_output_cosmosdb.device_state",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "stream analytics output cosmosdb"
+      },
+      "riskRefs": [],
+      "type": "azurerm_stream_analytics_output_cosmosdb"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:89"
+      ],
+      "groupId": null,
+      "id": "node.498a9e3e8c42f517d0e6",
+      "label": "alerts",
+      "metadata": {
+        "address": "azurerm_stream_analytics_output_eventhub.alerts",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "stream analytics output eventhub"
+      },
+      "riskRefs": [],
+      "type": "azurerm_stream_analytics_output_eventhub"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/stream-analytics.tf:53"
+      ],
+      "groupId": null,
+      "id": "node.7019a367f3a9e7863f43",
+      "label": "iothub",
+      "metadata": {
+        "address": "azurerm_stream_analytics_stream_input_eventhub.iothub",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "stream analytics stream input eventhub"
+      },
+      "riskRefs": [],
+      "type": "azurerm_stream_analytics_stream_input_eventhub"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/iot-hub-architecture/locals.tf:3"
+      ],
+      "groupId": null,
+      "id": "node.ba9a40273b1a5679d893",
+      "label": "suffix",
+      "metadata": {
+        "address": "random_string.suffix",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random string"
+      },
+      "riskRefs": [],
+      "type": "random_string"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-25T20:00:00Z",
+    "generator": "team-source-documentation/1.0.0",
+    "inputRefs": [
+      "industry/iot-hub-architecture/cosmos-db.tf:19",
+      "industry/iot-hub-architecture/cosmos-db.tf:34",
+      "industry/iot-hub-architecture/cosmos-db.tf:36",
+      "industry/iot-hub-architecture/cosmos-db.tf:37",
+      "industry/iot-hub-architecture/cosmos-db.tf:41",
+      "industry/iot-hub-architecture/cosmos-db.tf:43",
+      "industry/iot-hub-architecture/cosmos-db.tf:44",
+      "industry/iot-hub-architecture/cosmos-db.tf:45",
+      "industry/iot-hub-architecture/cosmos-db.tf:5",
+      "industry/iot-hub-architecture/cosmos-db.tf:66",
+      "industry/iot-hub-architecture/cosmos-db.tf:68",
+      "industry/iot-hub-architecture/cosmos-db.tf:69",
+      "industry/iot-hub-architecture/cosmos-db.tf:7",
+      "industry/iot-hub-architecture/cosmos-db.tf:70",
+      "industry/iot-hub-architecture/cosmos-db.tf:8",
+      "industry/iot-hub-architecture/cosmos-db.tf:87",
+      "industry/iot-hub-architecture/cosmos-db.tf:89",
+      "industry/iot-hub-architecture/cosmos-db.tf:90",
+      "industry/iot-hub-architecture/event-hubs.tf:17",
+      "industry/iot-hub-architecture/event-hubs.tf:19",
+      "industry/iot-hub-architecture/event-hubs.tf:20",
+      "industry/iot-hub-architecture/event-hubs.tf:26",
+      "industry/iot-hub-architecture/event-hubs.tf:28",
+      "industry/iot-hub-architecture/event-hubs.tf:29",
+      "industry/iot-hub-architecture/event-hubs.tf:35",
+      "industry/iot-hub-architecture/event-hubs.tf:37",
+      "industry/iot-hub-architecture/event-hubs.tf:38",
+      "industry/iot-hub-architecture/event-hubs.tf:39",
+      "industry/iot-hub-architecture/event-hubs.tf:43",
+      "industry/iot-hub-architecture/event-hubs.tf:45",
+      "industry/iot-hub-architecture/event-hubs.tf:46",
+      "industry/iot-hub-architecture/event-hubs.tf:47",
+      "industry/iot-hub-architecture/event-hubs.tf:5",
+      "industry/iot-hub-architecture/event-hubs.tf:51",
+      "industry/iot-hub-architecture/event-hubs.tf:53",
+      "industry/iot-hub-architecture/event-hubs.tf:54",
+      "industry/iot-hub-architecture/event-hubs.tf:55",
+      "industry/iot-hub-architecture/event-hubs.tf:62",
+      "industry/iot-hub-architecture/event-hubs.tf:64",
+      "industry/iot-hub-architecture/event-hubs.tf:65",
+      "industry/iot-hub-architecture/event-hubs.tf:66",
+      "industry/iot-hub-architecture/event-hubs.tf:7",
+      "industry/iot-hub-architecture/event-hubs.tf:73",
+      "industry/iot-hub-architecture/event-hubs.tf:75",
+      "industry/iot-hub-architecture/event-hubs.tf:76",
+      "industry/iot-hub-architecture/event-hubs.tf:8",
+      "industry/iot-hub-architecture/functions.tf:15",
+      "industry/iot-hub-architecture/functions.tf:17",
+      "industry/iot-hub-architecture/functions.tf:18",
+      "industry/iot-hub-architecture/functions.tf:19",
+      "industry/iot-hub-architecture/functions.tf:20",
+      "industry/iot-hub-architecture/functions.tf:21",
+      "industry/iot-hub-architecture/functions.tf:27",
+      "industry/iot-hub-architecture/functions.tf:5",
+      "industry/iot-hub-architecture/functions.tf:52",
+      "industry/iot-hub-architecture/functions.tf:53",
+      "industry/iot-hub-architecture/functions.tf:64",
+      "industry/iot-hub-architecture/functions.tf:66",
+      "industry/iot-hub-architecture/functions.tf:67",
+      "industry/iot-hub-architecture/functions.tf:7",
+      "industry/iot-hub-architecture/functions.tf:8",
+      "industry/iot-hub-architecture/iot-hub.tf:101",
+      "industry/iot-hub-architecture/iot-hub.tf:103",
+      "industry/iot-hub-architecture/iot-hub.tf:104",
+      "industry/iot-hub-architecture/iot-hub.tf:114",
+      "industry/iot-hub-architecture/iot-hub.tf:115",
+      "industry/iot-hub-architecture/iot-hub.tf:45",
+      "industry/iot-hub-architecture/iot-hub.tf:5",
+      "industry/iot-hub-architecture/iot-hub.tf:61",
+      "industry/iot-hub-architecture/iot-hub.tf:62",
+      "industry/iot-hub-architecture/iot-hub.tf:7",
+      "industry/iot-hub-architecture/iot-hub.tf:74",
+      "industry/iot-hub-architecture/iot-hub.tf:76",
+      "industry/iot-hub-architecture/iot-hub.tf:77",
+      "industry/iot-hub-architecture/iot-hub.tf:8",
+      "industry/iot-hub-architecture/key-vault.tf:24",
+      "industry/iot-hub-architecture/key-vault.tf:26",
+      "industry/iot-hub-architecture/key-vault.tf:27",
+      "industry/iot-hub-architecture/key-vault.tf:5",
+      "industry/iot-hub-architecture/key-vault.tf:7",
+      "industry/iot-hub-architecture/key-vault.tf:8",
+      "industry/iot-hub-architecture/locals.tf:3",
+      "industry/iot-hub-architecture/monitoring.tf:112",
+      "industry/iot-hub-architecture/monitoring.tf:119",
+      "industry/iot-hub-architecture/monitoring.tf:122",
+      "industry/iot-hub-architecture/monitoring.tf:123",
+      "industry/iot-hub-architecture/monitoring.tf:138",
+      "industry/iot-hub-architecture/monitoring.tf:16",
+      "industry/iot-hub-architecture/monitoring.tf:19",
+      "industry/iot-hub-architecture/monitoring.tf:20",
+      "industry/iot-hub-architecture/monitoring.tf:21",
+      "industry/iot-hub-architecture/monitoring.tf:31",
+      "industry/iot-hub-architecture/monitoring.tf:34",
+      "industry/iot-hub-architecture/monitoring.tf:41",
+      "industry/iot-hub-architecture/monitoring.tf:44",
+      "industry/iot-hub-architecture/monitoring.tf:45",
+      "industry/iot-hub-architecture/monitoring.tf:5",
+      "industry/iot-hub-architecture/monitoring.tf:60",
+      "industry/iot-hub-architecture/monitoring.tf:67",
+      "industry/iot-hub-architecture/monitoring.tf:70",
+      "industry/iot-hub-architecture/monitoring.tf:71",
+      "industry/iot-hub-architecture/monitoring.tf:8",
+      "industry/iot-hub-architecture/monitoring.tf:86",
+      "industry/iot-hub-architecture/monitoring.tf:9",
+      "industry/iot-hub-architecture/monitoring.tf:93",
+      "industry/iot-hub-architecture/monitoring.tf:96",
+      "industry/iot-hub-architecture/monitoring.tf:97",
+      "industry/iot-hub-architecture/rbac.tf:13",
+      "industry/iot-hub-architecture/rbac.tf:14",
+      "industry/iot-hub-architecture/rbac.tf:16",
+      "industry/iot-hub-architecture/rbac.tf:20",
+      "industry/iot-hub-architecture/rbac.tf:21",
+      "industry/iot-hub-architecture/rbac.tf:23",
+      "industry/iot-hub-architecture/rbac.tf:27",
+      "industry/iot-hub-architecture/rbac.tf:28",
+      "industry/iot-hub-architecture/rbac.tf:30",
+      "industry/iot-hub-architecture/rbac.tf:34",
+      "industry/iot-hub-architecture/rbac.tf:35",
+      "industry/iot-hub-architecture/rbac.tf:37",
+      "industry/iot-hub-architecture/rbac.tf:41",
+      "industry/iot-hub-architecture/rbac.tf:42",
+      "industry/iot-hub-architecture/rbac.tf:6",
+      "industry/iot-hub-architecture/rbac.tf:7",
+      "industry/iot-hub-architecture/rbac.tf:9",
+      "industry/iot-hub-architecture/resource-group.tf:1",
+      "industry/iot-hub-architecture/storage.tf:28",
+      "industry/iot-hub-architecture/storage.tf:30",
+      "industry/iot-hub-architecture/storage.tf:35",
+      "industry/iot-hub-architecture/storage.tf:37",
+      "industry/iot-hub-architecture/storage.tf:42",
+      "industry/iot-hub-architecture/storage.tf:43",
+      "industry/iot-hub-architecture/storage.tf:5",
+      "industry/iot-hub-architecture/storage.tf:65",
+      "industry/iot-hub-architecture/storage.tf:67",
+      "industry/iot-hub-architecture/storage.tf:68",
+      "industry/iot-hub-architecture/storage.tf:7",
+      "industry/iot-hub-architecture/storage.tf:8",
+      "industry/iot-hub-architecture/stream-analytics.tf:106",
+      "industry/iot-hub-architecture/stream-analytics.tf:108",
+      "industry/iot-hub-architecture/stream-analytics.tf:109",
+      "industry/iot-hub-architecture/stream-analytics.tf:110",
+      "industry/iot-hub-architecture/stream-analytics.tf:111",
+      "industry/iot-hub-architecture/stream-analytics.tf:116",
+      "industry/iot-hub-architecture/stream-analytics.tf:118",
+      "industry/iot-hub-architecture/stream-analytics.tf:119",
+      "industry/iot-hub-architecture/stream-analytics.tf:5",
+      "industry/iot-hub-architecture/stream-analytics.tf:53",
+      "industry/iot-hub-architecture/stream-analytics.tf:55",
+      "industry/iot-hub-architecture/stream-analytics.tf:56",
+      "industry/iot-hub-architecture/stream-analytics.tf:57",
+      "industry/iot-hub-architecture/stream-analytics.tf:58",
+      "industry/iot-hub-architecture/stream-analytics.tf:59",
+      "industry/iot-hub-architecture/stream-analytics.tf:60",
+      "industry/iot-hub-architecture/stream-analytics.tf:61",
+      "industry/iot-hub-architecture/stream-analytics.tf:7",
+      "industry/iot-hub-architecture/stream-analytics.tf:70",
+      "industry/iot-hub-architecture/stream-analytics.tf:72",
+      "industry/iot-hub-architecture/stream-analytics.tf:73",
+      "industry/iot-hub-architecture/stream-analytics.tf:74",
+      "industry/iot-hub-architecture/stream-analytics.tf:75",
+      "industry/iot-hub-architecture/stream-analytics.tf:76",
+      "industry/iot-hub-architecture/stream-analytics.tf:8",
+      "industry/iot-hub-architecture/stream-analytics.tf:89",
+      "industry/iot-hub-architecture/stream-analytics.tf:91",
+      "industry/iot-hub-architecture/stream-analytics.tf:92",
+      "industry/iot-hub-architecture/stream-analytics.tf:93",
+      "industry/iot-hub-architecture/stream-analytics.tf:94",
+      "industry/iot-hub-architecture/stream-analytics.tf:95"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "industry/iot-hub-architecture"
+  },
+  "title": "IoT telemetry processing"
+}

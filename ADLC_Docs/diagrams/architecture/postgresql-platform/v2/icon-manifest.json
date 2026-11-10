@@ -1,0 +1,40 @@
+{
+  "iconMap": {
+    "azurerm_key_vault": {
+      "path": "assets/icons/712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97.svg",
+      "sha256": "712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97",
+      "sourcePath": "Icons/security/10245-icon-service-Key-Vaults.svg"
+    },
+    "azurerm_log_analytics_workspace": {
+      "path": "assets/icons/7a244a8d7260e84be5c904185db7b04994fe6ed345e2b224163bc5f7e3d97ce0.svg",
+      "sha256": "7a244a8d7260e84be5c904185db7b04994fe6ed345e2b224163bc5f7e3d97ce0",
+      "sourcePath": "Icons/monitor/00009-icon-service-Log-Analytics-Workspaces.svg"
+    },
+    "azurerm_postgresql_flexible_server": {
+      "path": "assets/icons/8232e8ecfbd607ce3b54646199805a823646d71e552f9aa71e7a3952cde35620.svg",
+      "sha256": "8232e8ecfbd607ce3b54646199805a823646d71e552f9aa71e7a3952cde35620",
+      "sourcePath": "Icons/databases/10131-icon-service-Azure-Database-PostgreSQL-Server.svg"
+    },
+    "azurerm_private_dns_zone": {
+      "path": "assets/icons/e6aaa1380e974af7d0aba1bb8380ecfab3f95182a595a28692aa3f963bcf9fac.svg",
+      "sha256": "e6aaa1380e974af7d0aba1bb8380ecfab3f95182a595a28692aa3f963bcf9fac",
+      "sourcePath": "Icons/networking/10064-icon-service-DNS-Zones.svg"
+    },
+    "azurerm_subnet": {
+      "path": "assets/icons/f36f20495639268f84b6ab101949b630fc89923ed7e1b4c6242dbcca933e0e15.svg",
+      "sha256": "f36f20495639268f84b6ab101949b630fc89923ed7e1b4c6242dbcca933e0e15",
+      "sourcePath": "Icons/networking/02742-icon-service-Subnet.svg"
+    },
+    "azurerm_user_assigned_identity": {
+      "path": "assets/icons/fa2e0fb863e81d7923b5708bed196e19310867a194d23bea96dddc42e302693c.svg",
+      "sha256": "fa2e0fb863e81d7923b5708bed196e19310867a194d23bea96dddc42e302693c",
+      "sourcePath": "Icons/identity/10227-icon-service-Managed-Identities.svg"
+    },
+    "azurerm_virtual_network": {
+      "path": "assets/icons/64a5e75ecef2f9f69067faa2eb131266cb8f2858706f8ab74bfea5ad0d98b14d.svg",
+      "sha256": "64a5e75ecef2f9f69067faa2eb131266cb8f2858706f8ab74bfea5ad0d98b14d",
+      "sourcePath": "Icons/networking/10061-icon-service-Virtual-Networks.svg"
+    }
+  },
+  "version": "1.0.0"
+}

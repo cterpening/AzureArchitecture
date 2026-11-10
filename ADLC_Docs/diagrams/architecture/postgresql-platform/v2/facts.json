@@ -1,0 +1,5008 @@
+{
+  "basis": "declared-source",
+  "coverage": [
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 34,
+        "line": 25,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.pg_admin_password",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 48,
+        "line": 42,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.pg_diag",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 29,
+        "line": 15,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_postgresql_flexible_server.main",
+      "resourceType": "azurerm_postgresql_flexible_server",
+      "source": {
+        "endLine": 126,
+        "line": 89,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_postgresql_flexible_server_configuration.log_connections",
+      "resourceType": "azurerm_postgresql_flexible_server_configuration",
+      "source": {
+        "endLine": 138,
+        "line": 134,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_postgresql_flexible_server_configuration.log_disconnections",
+      "resourceType": "azurerm_postgresql_flexible_server_configuration",
+      "source": {
+        "endLine": 144,
+        "line": 140,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_postgresql_flexible_server_configuration.log_duration",
+      "resourceType": "azurerm_postgresql_flexible_server_configuration",
+      "source": {
+        "endLine": 150,
+        "line": 146,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_postgresql_flexible_server_configuration.ssl_min_version",
+      "resourceType": "azurerm_postgresql_flexible_server_configuration",
+      "source": {
+        "endLine": 132,
+        "line": 128,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_postgresql_flexible_server_database.app",
+      "resourceType": "azurerm_postgresql_flexible_server_database",
+      "source": {
+        "endLine": 157,
+        "line": 152,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone.pg",
+      "resourceType": "azurerm_private_dns_zone",
+      "source": {
+        "endLine": 79,
+        "line": 75,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone_virtual_network_link.pg",
+      "resourceType": "azurerm_private_dns_zone_virtual_network_link",
+      "source": {
+        "endLine": 87,
+        "line": 81,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 23,
+        "line": 19,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.deployer_kv_admin",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 40,
+        "line": 36,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.pg",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 73,
+        "line": 58,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 37,
+        "line": 31,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network.main",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 56,
+        "line": 50,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_password.pg_admin",
+      "resourceType": "random_password",
+      "source": {
+        "endLine": 17,
+        "line": 13,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 11,
+        "line": 7,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "defaults": [
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 85,
+          "line": 85,
+          "path": "database/postgresql-flexible-server/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 7
+      },
+      "name": "backup_retention_days",
+      "required": false,
+      "source": {
+        "endLine": 86,
+        "line": 83,
+        "path": "database/postgresql-flexible-server/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 22,
+          "line": 22,
+          "path": "database/postgresql-flexible-server/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "CC-000"
+      },
+      "name": "cost_center",
+      "required": false,
+      "source": {
+        "endLine": 23,
+        "line": 19,
+        "path": "database/postgresql-flexible-server/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 101,
+          "line": 101,
+          "path": "database/postgresql-flexible-server/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "appdb"
+      },
+      "name": "db_name",
+      "required": false,
+      "source": {
+        "endLine": 102,
+        "line": 99,
+        "path": "database/postgresql-flexible-server/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 28,
+          "line": 28,
+          "path": "database/postgresql-flexible-server/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      },
+      "name": "enable_monitoring",
+      "required": false,
+      "source": {
+        "endLine": 29,
+        "line": 25,
+        "path": "database/postgresql-flexible-server/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 10,
+          "line": 10,
+          "path": "database/postgresql-flexible-server/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "dev"
+      },
+      "name": "environment",
+      "required": false,
+      "source": {
+        "endLine": 11,
+        "line": 7,
+        "path": "database/postgresql-flexible-server/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 90,
+          "line": 90,
+          "path": "database/postgresql-flexible-server/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": false
+      },
+      "name": "geo_redundant_backup",
+      "required": false,
+      "source": {
+        "endLine": 91,
+        "line": 88,
+        "path": "database/postgresql-flexible-server/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 96,
+          "line": 96,
+          "path": "database/postgresql-flexible-server/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Disabled"
+      },
+      "name": "ha_mode",
+      "required": false,
+      "source": {
+        "endLine": 97,
+        "line": 93,
+        "path": "database/postgresql-flexible-server/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 4,
+          "line": 4,
+          "path": "database/postgresql-flexible-server/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "eastus2"
+      },
+      "name": "location",
+      "required": false,
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "database/postgresql-flexible-server/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 34,
+          "line": 34,
+          "path": "database/postgresql-flexible-server/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 30
+      },
+      "name": "log_retention_days",
+      "required": false,
+      "source": {
+        "endLine": 35,
+        "line": 31,
+        "path": "database/postgresql-flexible-server/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 16,
+          "line": 16,
+          "path": "database/postgresql-flexible-server/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "platform-team@example.com"
+      },
+      "name": "owner",
+      "required": false,
+      "source": {
+        "endLine": 17,
+        "line": 13,
+        "path": "database/postgresql-flexible-server/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 68,
+          "line": 68,
+          "path": "database/postgresql-flexible-server/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "pgadmin"
+      },
+      "name": "pg_admin_login",
+      "required": false,
+      "source": {
+        "endLine": 69,
+        "line": 66,
+        "path": "database/postgresql-flexible-server/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 74,
+          "line": 74,
+          "path": "database/postgresql-flexible-server/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "B_Standard_B1ms"
+      },
+      "name": "pg_sku_name",
+      "required": false,
+      "source": {
+        "endLine": 75,
+        "line": 71,
+        "path": "database/postgresql-flexible-server/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 80,
+          "line": 80,
+          "path": "database/postgresql-flexible-server/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 32768
+      },
+      "name": "pg_storage_mb",
+      "required": false,
+      "source": {
+        "endLine": 81,
+        "line": 77,
+        "path": "database/postgresql-flexible-server/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 57,
+          "line": 57,
+          "path": "database/postgresql-flexible-server/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.0.1.0/24"
+      },
+      "name": "pg_subnet_prefix",
+      "required": false,
+      "source": {
+        "endLine": 58,
+        "line": 55,
+        "path": "database/postgresql-flexible-server/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 63,
+          "line": 63,
+          "path": "database/postgresql-flexible-server/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "16"
+      },
+      "name": "pg_version",
+      "required": false,
+      "source": {
+        "endLine": 64,
+        "line": 60,
+        "path": "database/postgresql-flexible-server/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": null,
+      "name": "project_name",
+      "required": true,
+      "source": {
+        "endLine": 43,
+        "line": 37,
+        "path": "database/postgresql-flexible-server/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 47,
+          "line": 47,
+          "path": "database/postgresql-flexible-server/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": ""
+      },
+      "name": "resource_suffix",
+      "required": false,
+      "source": {
+        "endLine": 48,
+        "line": 45,
+        "path": "database/postgresql-flexible-server/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 52,
+          "line": 52,
+          "path": "database/postgresql-flexible-server/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "10.0.0.0/16"
+      },
+      "name": "vnet_address_space",
+      "required": false,
+      "source": {
+        "endLine": 53,
+        "line": 50,
+        "path": "database/postgresql-flexible-server/variables.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 20,
+        "line": 13,
+        "path": "database/postgresql-flexible-server/locals.tf",
+        "precision": "block"
+      },
+      "subject": "var.tags"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 51,
+        "line": 51,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "unsupported-nested-block",
+      "relatedSources": [],
+      "severity": "warning",
+      "source": {
+        "endLine": 72,
+        "line": 64,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_subnet.pg/delegation"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 90,
+        "line": 90,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    }
+  ],
+  "engine": "terraform",
+  "locals": [
+    {
+      "name": "local.location",
+      "value": {
+        "display": "var.location",
+        "references": [
+          "var.location"
+        ],
+        "source": {
+          "endLine": 3,
+          "line": 3,
+          "path": "database/postgresql-flexible-server/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.resource_group_name",
+      "value": {
+        "display": "Unresolved expression; references: var.environment",
+        "references": [
+          "var.environment"
+        ],
+        "source": {
+          "endLine": 7,
+          "line": 7,
+          "path": "database/postgresql-flexible-server/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.resource_suffix",
+      "value": {
+        "display": "var.resource_suffix != \"\" ? var.resource_suffix : random_string.suffix.result",
+        "references": [
+          "random_string.suffix",
+          "var.resource_suffix"
+        ],
+        "source": {
+          "endLine": 13,
+          "line": 11,
+          "path": "database/postgresql-flexible-server/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    }
+  ],
+  "modules": [],
+  "projection": "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+  "relationships": [
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_virtual_network.main",
+      "id": "edge.06071393238b7308c8a0",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 53,
+        "line": 53,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_virtual_network.main"
+    },
+    {
+      "detailId": "",
+      "field": "delegated_subnet_id",
+      "from": "azurerm_postgresql_flexible_server.main",
+      "id": "edge.26e7dca7397ecd0b60ca",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 99,
+        "line": 99,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_subnet.pg",
+      "via": "azurerm_postgresql_flexible_server.main"
+    },
+    {
+      "detailId": "",
+      "field": "private_dns_zone_id",
+      "from": "azurerm_postgresql_flexible_server.main",
+      "id": "edge.27da84d8445807ece4b9",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 100,
+        "line": 100,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_private_dns_zone.pg",
+      "via": "azurerm_postgresql_flexible_server.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_log_analytics_workspace.main",
+      "id": "edge.2d6f0d656b80cd11b87f",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_log_analytics_workspace.main"
+    },
+    {
+      "detailId": "",
+      "field": "depends_on",
+      "from": "azurerm_postgresql_flexible_server.main",
+      "id": "edge.2f0deca28f860002258e",
+      "kind": "deployment-dependency",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 125,
+        "line": 125,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_private_dns_zone_virtual_network_link.pg",
+      "via": "azurerm_postgresql_flexible_server.main"
+    },
+    {
+      "detailId": "",
+      "field": "server_id",
+      "from": "azurerm_postgresql_flexible_server_configuration.ssl_min_version",
+      "id": "edge.39c8ce29038aa4b71a66",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 130,
+        "line": 130,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_postgresql_flexible_server.main",
+      "via": "azurerm_postgresql_flexible_server_configuration.ssl_min_version"
+    },
+    {
+      "detailId": "",
+      "field": "virtual_network_name",
+      "from": "azurerm_subnet.pg",
+      "id": "edge.3d18bd36bdf7f6fe2b29",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 61,
+        "line": 61,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.main",
+      "via": "azurerm_subnet.pg"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_virtual_network.main",
+      "id": "edge.3dda84c47c689d5517d3",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 52,
+        "line": 52,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_virtual_network.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_user_assigned_identity.main",
+      "id": "edge.4041ab644aa29991f94e",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 35,
+        "line": 35,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_user_assigned_identity.main"
+    },
+    {
+      "detailId": "",
+      "field": "server_id",
+      "from": "azurerm_postgresql_flexible_server_configuration.log_connections",
+      "id": "edge.510a4e08e863989c4d26",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 136,
+        "line": 136,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_postgresql_flexible_server.main",
+      "via": "azurerm_postgresql_flexible_server_configuration.log_connections"
+    },
+    {
+      "detailId": "",
+      "field": "depends_on",
+      "from": "azurerm_key_vault_secret.pg_admin_password",
+      "id": "edge.6980ab959ac79c1f7248",
+      "kind": "deployment-dependency",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 47,
+        "line": 47,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_role_assignment.deployer_kv_admin",
+      "via": "azurerm_key_vault_secret.pg_admin_password"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_user_assigned_identity.main",
+      "id": "edge.7225004ed4f4cfea7d0a",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 34,
+        "line": 34,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_user_assigned_identity.main"
+    },
+    {
+      "detailId": "",
+      "field": "server_id",
+      "from": "azurerm_postgresql_flexible_server_configuration.log_duration",
+      "id": "edge.87bb004f9ce690629a5a",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 148,
+        "line": 148,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_postgresql_flexible_server.main",
+      "via": "azurerm_postgresql_flexible_server_configuration.log_duration"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_key_vault.main",
+      "id": "edge.93ddb9f993efa294ba8a",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 27,
+        "line": 27,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_key_vault.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_private_dns_zone.pg",
+      "id": "edge.94fd9bd81b4eb2d92aa3",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 77,
+        "line": 77,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_private_dns_zone.pg"
+    },
+    {
+      "detailId": "",
+      "field": "key_vault_id",
+      "from": "azurerm_key_vault_secret.pg_admin_password",
+      "id": "edge.951e06ea5d599199b453",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 45,
+        "line": 45,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_key_vault.main",
+      "via": "azurerm_key_vault_secret.pg_admin_password"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_postgresql_flexible_server.main",
+      "id": "edge.98ff53d85fd11a5e64ae",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 92,
+        "line": 92,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_postgresql_flexible_server.main"
+    },
+    {
+      "detailId": "",
+      "field": "administrator_password",
+      "from": "azurerm_postgresql_flexible_server.main",
+      "id": "edge.9eb0fd71f2174d118c4f",
+      "kind": "configured-reference",
+      "referenceOnly": true,
+      "source": {
+        "endLine": 95,
+        "line": 95,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "random_password.pg_admin",
+      "via": "azurerm_postgresql_flexible_server.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_postgresql_flexible_server.main",
+      "id": "edge.a003873e10454f5b1afc",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 91,
+        "line": 91,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_postgresql_flexible_server.main"
+    },
+    {
+      "detailId": "",
+      "field": "server_id",
+      "from": "azurerm_postgresql_flexible_server_configuration.log_disconnections",
+      "id": "edge.a37cb60740c2948c3685",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 142,
+        "line": 142,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_postgresql_flexible_server.main",
+      "via": "azurerm_postgresql_flexible_server_configuration.log_disconnections"
+    },
+    {
+      "detailId": "",
+      "field": "value",
+      "from": "azurerm_key_vault_secret.pg_admin_password",
+      "id": "edge.b148adcfa336d90178b4",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 44,
+        "line": 44,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "random_password.pg_admin",
+      "via": "azurerm_key_vault_secret.pg_admin_password"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.pg_diag",
+      "id": "edge.bbe895081a8221579ba8",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_postgresql_flexible_server.main",
+      "via": "azurerm_monitor_diagnostic_setting.pg_diag"
+    },
+    {
+      "detailId": "",
+      "field": "log_analytics_workspace_id",
+      "from": "azurerm_monitor_diagnostic_setting.pg_diag",
+      "id": "edge.c1aa966859e43583b6df",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_monitor_diagnostic_setting.pg_diag"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_subnet.pg",
+      "id": "edge.d070f0c24651ab1de2ff",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 60,
+        "line": 60,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_subnet.pg"
+    },
+    {
+      "detailId": "",
+      "field": "virtual_network_id",
+      "from": "azurerm_private_dns_zone_virtual_network_link.pg",
+      "id": "edge.d342f3ccc029830504bc",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 85,
+        "line": 85,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_virtual_network.main",
+      "via": "azurerm_private_dns_zone_virtual_network_link.pg"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_key_vault.main",
+      "id": "edge.d4e64f4df5bfa2ef921b",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 28,
+        "line": 28,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_key_vault.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_private_dns_zone_virtual_network_link.pg",
+      "id": "edge.d4ec70b0f6bb892a1a99",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 84,
+        "line": 84,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_private_dns_zone_virtual_network_link.pg"
+    },
+    {
+      "detailId": "",
+      "field": "private_dns_zone_name",
+      "from": "azurerm_private_dns_zone_virtual_network_link.pg",
+      "id": "edge.d9a2bcf4a37ec3db61d9",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 83,
+        "line": 83,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_private_dns_zone.pg",
+      "via": "azurerm_private_dns_zone_virtual_network_link.pg"
+    },
+    {
+      "detailId": "",
+      "field": "scope",
+      "from": "azurerm_role_assignment.deployer_kv_admin",
+      "id": "edge.dcedac471292afd68757",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 37,
+        "line": 37,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_key_vault.main",
+      "via": "azurerm_role_assignment.deployer_kv_admin"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_log_analytics_workspace.main",
+      "id": "edge.dd7c93062d84fea955a8",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_log_analytics_workspace.main"
+    },
+    {
+      "detailId": "",
+      "field": "server_id",
+      "from": "azurerm_postgresql_flexible_server_database.app",
+      "id": "edge.e9a1d87d2bcaf7abeca8",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 154,
+        "line": 154,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_postgresql_flexible_server.main",
+      "via": "azurerm_postgresql_flexible_server_database.app"
+    }
+  ],
+  "resources": [
+    {
+      "address": "azurerm_key_vault.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.ce8c22c5a8cceb4c302c",
+      "localName": "main",
+      "resourceType": "azurerm_key_vault",
+      "role": "service",
+      "source": {
+        "endLine": 34,
+        "line": 25,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "typeLabel": "key vault",
+      "values": {
+        "enable_rbac_authorization": {
+          "references": [],
+          "source": {
+            "endLine": 32,
+            "line": 32,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 28,
+            "line": 28,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.resource_suffix, var.project_name",
+          "references": [
+            "local.resource_suffix",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 26,
+            "line": 26,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "purge_protection_enabled": {
+          "references": [],
+          "source": {
+            "endLine": 31,
+            "line": 31,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 27,
+            "line": 27,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku_name": {
+          "references": [],
+          "source": {
+            "endLine": 30,
+            "line": 30,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "standard"
+        }
+      }
+    },
+    {
+      "address": "azurerm_key_vault_secret.pg_admin_password",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.3f08711eaf6f61fd91b4",
+      "localName": "pg_admin_password",
+      "resourceType": "azurerm_key_vault_secret",
+      "role": "service",
+      "source": {
+        "endLine": 48,
+        "line": 42,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "typeLabel": "key vault secret",
+      "values": {
+        "depends_on": {
+          "display": "[azurerm_role_assignment.deployer_kv_admin]",
+          "references": [
+            "azurerm_role_assignment.deployer_kv_admin"
+          ],
+          "source": {
+            "endLine": 47,
+            "line": 47,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "key_vault_id": {
+          "display": "azurerm_key_vault.main.id",
+          "references": [
+            "azurerm_key_vault.main"
+          ],
+          "source": {
+            "endLine": 45,
+            "line": 45,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 43,
+            "line": 43,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "pg-admin-password"
+        }
+      }
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.209ca7bd2ed5496e3568",
+      "localName": "main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "role": "service",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "log analytics workspace",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "database/postgresql-flexible-server/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "database/postgresql-flexible-server/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+          "references": [
+            "local.environment",
+            "local.resource_suffix",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "database/postgresql-flexible-server/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "database/postgresql-flexible-server/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "retention_in_days": {
+          "display": "local.log_retention_days",
+          "references": [
+            "local.log_retention_days"
+          ],
+          "source": {
+            "endLine": 11,
+            "line": 11,
+            "path": "database/postgresql-flexible-server/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "references": [],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "database/postgresql-flexible-server/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "PerGB2018"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.pg_diag",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.46b82de8a1de80f7f9ef",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 23,
+            "line": 21,
+            "path": "database/postgresql-flexible-server/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 22,
+                "line": 22,
+                "path": "database/postgresql-flexible-server/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "PostgreSQLLogs"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.aa79ac54c47ba095dda2",
+          "kind": "metric",
+          "source": {
+            "endLine": 28,
+            "line": 25,
+            "path": "database/postgresql-flexible-server/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 26,
+                "line": 26,
+                "path": "database/postgresql-flexible-server/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllMetrics"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 27,
+                "line": 27,
+                "path": "database/postgresql-flexible-server/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.6ffd6e189bf99f608c72",
+      "localName": "pg_diag",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 29,
+        "line": 15,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 16,
+            "line": 16,
+            "path": "database/postgresql-flexible-server/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 19,
+            "line": 19,
+            "path": "database/postgresql-flexible-server/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.resource_suffix",
+          "references": [
+            "local.resource_suffix"
+          ],
+          "source": {
+            "endLine": 17,
+            "line": 17,
+            "path": "database/postgresql-flexible-server/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "target_resource_id": {
+          "display": "azurerm_postgresql_flexible_server.main.id",
+          "references": [
+            "azurerm_postgresql_flexible_server.main"
+          ],
+          "source": {
+            "endLine": 18,
+            "line": 18,
+            "path": "database/postgresql-flexible-server/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_postgresql_flexible_server.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.842c5d4414fb1ffdafd8",
+          "kind": "high_availability",
+          "source": {
+            "endLine": 111,
+            "line": 108,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "values": {
+            "mode": {
+              "display": "var.ha_mode",
+              "references": [
+                "var.ha_mode"
+              ],
+              "source": {
+                "endLine": 109,
+                "line": 109,
+                "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "standby_availability_zone": {
+              "display": "Unresolved expression; references: var.ha_mode",
+              "references": [
+                "var.ha_mode"
+              ],
+              "source": {
+                "endLine": 111,
+                "line": 110,
+                "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.aedd9fbc2ecb40cdd481",
+          "kind": "maintenance_window",
+          "source": {
+            "endLine": 117,
+            "line": 113,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "values": {
+            "day_of_week": {
+              "references": [],
+              "source": {
+                "endLine": 114,
+                "line": 114,
+                "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 0
+            },
+            "start_hour": {
+              "references": [],
+              "source": {
+                "endLine": 115,
+                "line": 115,
+                "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 2
+            },
+            "start_minute": {
+              "references": [],
+              "source": {
+                "endLine": 116,
+                "line": 116,
+                "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": 0
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.9b0a2017e4f2b1589381",
+          "kind": "authentication",
+          "source": {
+            "endLine": 123,
+            "line": 119,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "values": {
+            "active_directory_auth_enabled": {
+              "references": [],
+              "source": {
+                "endLine": 120,
+                "line": 120,
+                "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            },
+            "password_auth_enabled": {
+              "references": [],
+              "source": {
+                "endLine": 121,
+                "line": 121,
+                "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.95d091433448c93420dc",
+      "localName": "main",
+      "resourceType": "azurerm_postgresql_flexible_server",
+      "role": "service",
+      "source": {
+        "endLine": 126,
+        "line": 89,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "typeLabel": "postgresql flexible server",
+      "values": {
+        "backup_retention_days": {
+          "display": "var.backup_retention_days",
+          "references": [
+            "var.backup_retention_days"
+          ],
+          "source": {
+            "endLine": 105,
+            "line": 105,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "delegated_subnet_id": {
+          "display": "azurerm_subnet.pg.id",
+          "references": [
+            "azurerm_subnet.pg"
+          ],
+          "source": {
+            "endLine": 99,
+            "line": 99,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "depends_on": {
+          "display": "[azurerm_private_dns_zone_virtual_network_link.pg]",
+          "references": [
+            "azurerm_private_dns_zone_virtual_network_link.pg"
+          ],
+          "source": {
+            "endLine": 125,
+            "line": 125,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "geo_redundant_backup_enabled": {
+          "display": "var.geo_redundant_backup",
+          "references": [
+            "var.geo_redundant_backup"
+          ],
+          "source": {
+            "endLine": 106,
+            "line": 106,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 92,
+            "line": 92,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+          "references": [
+            "local.environment",
+            "local.resource_suffix",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 90,
+            "line": 90,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "private_dns_zone_id": {
+          "display": "azurerm_private_dns_zone.pg.id",
+          "references": [
+            "azurerm_private_dns_zone.pg"
+          ],
+          "source": {
+            "endLine": 100,
+            "line": 100,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 91,
+            "line": 91,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku_name": {
+          "display": "var.pg_sku_name",
+          "references": [
+            "var.pg_sku_name"
+          ],
+          "source": {
+            "endLine": 102,
+            "line": 102,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "storage_mb": {
+          "display": "var.pg_storage_mb",
+          "references": [
+            "var.pg_storage_mb"
+          ],
+          "source": {
+            "endLine": 103,
+            "line": 103,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "version": {
+          "display": "var.pg_version",
+          "references": [
+            "var.pg_version"
+          ],
+          "source": {
+            "endLine": 93,
+            "line": 93,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "zone": {
+          "references": [],
+          "source": {
+            "endLine": 96,
+            "line": 96,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "1"
+        }
+      }
+    },
+    {
+      "address": "azurerm_postgresql_flexible_server_configuration.log_connections",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.bdea46864153f2af0d9d",
+      "localName": "log_connections",
+      "resourceType": "azurerm_postgresql_flexible_server_configuration",
+      "role": "service",
+      "source": {
+        "endLine": 138,
+        "line": 134,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "typeLabel": "postgresql flexible server configuration",
+      "values": {
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 135,
+            "line": 135,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "log_connections"
+        },
+        "server_id": {
+          "display": "azurerm_postgresql_flexible_server.main.id",
+          "references": [
+            "azurerm_postgresql_flexible_server.main"
+          ],
+          "source": {
+            "endLine": 136,
+            "line": 136,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "value": {
+          "references": [],
+          "source": {
+            "endLine": 137,
+            "line": 137,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "on"
+        }
+      }
+    },
+    {
+      "address": "azurerm_postgresql_flexible_server_configuration.log_disconnections",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.0b61e405e154f7c91a54",
+      "localName": "log_disconnections",
+      "resourceType": "azurerm_postgresql_flexible_server_configuration",
+      "role": "service",
+      "source": {
+        "endLine": 144,
+        "line": 140,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "typeLabel": "postgresql flexible server configuration",
+      "values": {
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 141,
+            "line": 141,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "log_disconnections"
+        },
+        "server_id": {
+          "display": "azurerm_postgresql_flexible_server.main.id",
+          "references": [
+            "azurerm_postgresql_flexible_server.main"
+          ],
+          "source": {
+            "endLine": 142,
+            "line": 142,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "value": {
+          "references": [],
+          "source": {
+            "endLine": 143,
+            "line": 143,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "on"
+        }
+      }
+    },
+    {
+      "address": "azurerm_postgresql_flexible_server_configuration.log_duration",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.c3db50f246a23edd0e2b",
+      "localName": "log_duration",
+      "resourceType": "azurerm_postgresql_flexible_server_configuration",
+      "role": "service",
+      "source": {
+        "endLine": 150,
+        "line": 146,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "typeLabel": "postgresql flexible server configuration",
+      "values": {
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 147,
+            "line": 147,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "log_duration"
+        },
+        "server_id": {
+          "display": "azurerm_postgresql_flexible_server.main.id",
+          "references": [
+            "azurerm_postgresql_flexible_server.main"
+          ],
+          "source": {
+            "endLine": 148,
+            "line": 148,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "value": {
+          "references": [],
+          "source": {
+            "endLine": 149,
+            "line": 149,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "on"
+        }
+      }
+    },
+    {
+      "address": "azurerm_postgresql_flexible_server_configuration.ssl_min_version",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.3d9931c4973b98163e06",
+      "localName": "ssl_min_version",
+      "resourceType": "azurerm_postgresql_flexible_server_configuration",
+      "role": "service",
+      "source": {
+        "endLine": 132,
+        "line": 128,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "typeLabel": "postgresql flexible server configuration",
+      "values": {
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 129,
+            "line": 129,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "ssl_min_protocol_version"
+        },
+        "server_id": {
+          "display": "azurerm_postgresql_flexible_server.main.id",
+          "references": [
+            "azurerm_postgresql_flexible_server.main"
+          ],
+          "source": {
+            "endLine": 130,
+            "line": 130,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "value": {
+          "references": [],
+          "source": {
+            "endLine": 131,
+            "line": 131,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "TLSv1.2"
+        }
+      }
+    },
+    {
+      "address": "azurerm_postgresql_flexible_server_database.app",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.05ef55fc64d5a6ede752",
+      "localName": "app",
+      "resourceType": "azurerm_postgresql_flexible_server_database",
+      "role": "service",
+      "source": {
+        "endLine": 157,
+        "line": 152,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "typeLabel": "postgresql flexible server database",
+      "values": {
+        "charset": {
+          "references": [],
+          "source": {
+            "endLine": 156,
+            "line": 156,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "UTF8"
+        },
+        "collation": {
+          "references": [],
+          "source": {
+            "endLine": 155,
+            "line": 155,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "en_US.utf8"
+        },
+        "name": {
+          "display": "var.db_name",
+          "references": [
+            "var.db_name"
+          ],
+          "source": {
+            "endLine": 153,
+            "line": 153,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "server_id": {
+          "display": "azurerm_postgresql_flexible_server.main.id",
+          "references": [
+            "azurerm_postgresql_flexible_server.main"
+          ],
+          "source": {
+            "endLine": 154,
+            "line": 154,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_private_dns_zone.pg",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.a66d84b064045d8ed55e",
+      "localName": "pg",
+      "resourceType": "azurerm_private_dns_zone",
+      "role": "service",
+      "source": {
+        "endLine": 79,
+        "line": 75,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "typeLabel": "private dns zone",
+      "values": {
+        "name": {
+          "display": "Unresolved expression; references: var.project_name",
+          "references": [
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 76,
+            "line": 76,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 77,
+            "line": 77,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_private_dns_zone_virtual_network_link.pg",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.3063639656ace6da0cc6",
+      "localName": "pg",
+      "resourceType": "azurerm_private_dns_zone_virtual_network_link",
+      "role": "service",
+      "source": {
+        "endLine": 87,
+        "line": 81,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "typeLabel": "private dns zone virtual network link",
+      "values": {
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 82,
+            "line": 82,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "pg-dns-link"
+        },
+        "private_dns_zone_name": {
+          "display": "azurerm_private_dns_zone.pg.name",
+          "references": [
+            "azurerm_private_dns_zone.pg"
+          ],
+          "source": {
+            "endLine": 83,
+            "line": 83,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "registration_enabled": {
+          "references": [],
+          "source": {
+            "endLine": 86,
+            "line": 86,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": false
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 84,
+            "line": 84,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_id": {
+          "display": "azurerm_virtual_network.main.id",
+          "references": [
+            "azurerm_virtual_network.main"
+          ],
+          "source": {
+            "endLine": 85,
+            "line": 85,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.c5b4463d579f343b3e41",
+      "localName": "main",
+      "resourceType": "azurerm_resource_group",
+      "role": "scope",
+      "source": {
+        "endLine": 23,
+        "line": 19,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Resource group",
+      "values": {
+        "location": {
+          "display": "local.location",
+          "references": [
+            "local.location"
+          ],
+          "source": {
+            "endLine": 21,
+            "line": 21,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.resource_group_name",
+          "references": [
+            "local.resource_group_name"
+          ],
+          "source": {
+            "endLine": 20,
+            "line": 20,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_role_assignment.deployer_kv_admin",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.3bef694be7984a7c2bae",
+      "localName": "deployer_kv_admin",
+      "resourceType": "azurerm_role_assignment",
+      "role": "service",
+      "source": {
+        "endLine": 40,
+        "line": 36,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "typeLabel": "role assignment",
+      "values": {
+        "principal_id": {
+          "display": "data.azurerm_client_config.current.object_id",
+          "references": [
+            "data.azurerm_client_config.current"
+          ],
+          "source": {
+            "endLine": 39,
+            "line": 39,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "role_definition_name": {
+          "references": [],
+          "source": {
+            "endLine": 38,
+            "line": 38,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Key Vault Administrator"
+        },
+        "scope": {
+          "display": "azurerm_key_vault.main.id",
+          "references": [
+            "azurerm_key_vault.main"
+          ],
+          "source": {
+            "endLine": 37,
+            "line": 37,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.pg",
+      "blocks": [
+        {
+          "children": [
+            {
+              "children": [],
+              "id": "detail.6ab71cf5ac8586541375",
+              "kind": "service_delegation",
+              "source": {
+                "endLine": 71,
+                "line": 66,
+                "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+                "precision": "block"
+              },
+              "values": {
+                "actions": {
+                  "references": [],
+                  "source": {
+                    "endLine": 70,
+                    "line": 68,
+                    "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": [
+                    "Microsoft.Network/virtualNetworks/subnets/join/action"
+                  ]
+                },
+                "name": {
+                  "references": [],
+                  "source": {
+                    "endLine": 67,
+                    "line": 67,
+                    "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": "Microsoft.DBforPostgreSQL/flexibleServers"
+                }
+              }
+            }
+          ],
+          "id": "detail.ba81d91677b363dc3e16",
+          "kind": "delegation",
+          "source": {
+            "endLine": 72,
+            "line": 64,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "values": {
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 65,
+                "line": 65,
+                "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "fs"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.e96b9469aff084e1b5ae",
+      "localName": "pg",
+      "resourceType": "azurerm_subnet",
+      "role": "subnet",
+      "source": {
+        "endLine": 73,
+        "line": 58,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Subnet",
+      "values": {
+        "address_prefixes": {
+          "display": "[var.pg_subnet_prefix]",
+          "references": [
+            "var.pg_subnet_prefix"
+          ],
+          "source": {
+            "endLine": 62,
+            "line": 62,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 59,
+            "line": 59,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "snet-pg"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 60,
+            "line": 60,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "virtual_network_name": {
+          "display": "azurerm_virtual_network.main.name",
+          "references": [
+            "azurerm_virtual_network.main"
+          ],
+          "source": {
+            "endLine": 61,
+            "line": 61,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.963d87ff8dd252a2321e",
+      "localName": "main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "role": "service",
+      "source": {
+        "endLine": 37,
+        "line": 31,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "user assigned identity",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 32,
+            "line": 32,
+            "path": "database/postgresql-flexible-server/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 35,
+            "line": 35,
+            "path": "database/postgresql-flexible-server/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 33,
+            "line": 33,
+            "path": "database/postgresql-flexible-server/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "id-postgresql-flexible-server"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 34,
+            "line": 34,
+            "path": "database/postgresql-flexible-server/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_virtual_network.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.d1e14123ed3f16c9ae62",
+      "localName": "main",
+      "resourceType": "azurerm_virtual_network",
+      "role": "network",
+      "source": {
+        "endLine": 56,
+        "line": 50,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Virtual network",
+      "values": {
+        "address_space": {
+          "display": "[var.vnet_address_space]",
+          "references": [
+            "var.vnet_address_space"
+          ],
+          "source": {
+            "endLine": 54,
+            "line": 54,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 53,
+            "line": 53,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+          "references": [
+            "local.environment",
+            "local.resource_suffix",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 51,
+            "line": 51,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 52,
+            "line": 52,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "random_password.pg_admin",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.792012681fd1d3046950",
+      "localName": "pg_admin",
+      "resourceType": "random_password",
+      "role": "service",
+      "source": {
+        "endLine": 17,
+        "line": 13,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "typeLabel": "random password",
+      "values": {
+        "length": {
+          "references": [],
+          "source": {
+            "endLine": 14,
+            "line": 14,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": 24
+        }
+      }
+    },
+    {
+      "address": "random_string.suffix",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.8a130a20f46aeae08b15",
+      "localName": "suffix",
+      "resourceType": "random_string",
+      "role": "service",
+      "source": {
+        "endLine": 11,
+        "line": 7,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "typeLabel": "random string",
+      "values": {
+        "length": {
+          "references": [],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": 6
+        },
+        "upper": {
+          "references": [],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": false
+        }
+      }
+    }
+  ],
+  "settings": [
+    {
+      "block": "resource",
+      "field": "enable_rbac_authorization",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 32,
+        "line": 32,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 32,
+          "line": 32,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 28,
+        "line": 28,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 28,
+          "line": 28,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 26,
+        "line": 26,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.resource_suffix, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix, var.project_name",
+        "references": [
+          "local.resource_suffix",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 26,
+          "line": 26,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "purge_protection_enabled",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 31,
+        "line": 31,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 31,
+          "line": 31,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 27,
+        "line": 27,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 27,
+          "line": 27,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "sku_name",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "standard",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 30,
+          "line": 30,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "standard"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "depends_on",
+      "resource": "azurerm_key_vault_secret.pg_admin_password",
+      "source": {
+        "endLine": 47,
+        "line": 47,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "[azurerm_role_assignment.deployer_kv_admin]",
+      "value": {
+        "display": "[azurerm_role_assignment.deployer_kv_admin]",
+        "references": [
+          "azurerm_role_assignment.deployer_kv_admin"
+        ],
+        "source": {
+          "endLine": 47,
+          "line": 47,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "key_vault_id",
+      "resource": "azurerm_key_vault_secret.pg_admin_password",
+      "source": {
+        "endLine": 45,
+        "line": 45,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_key_vault.main.id",
+      "value": {
+        "display": "azurerm_key_vault.main.id",
+        "references": [
+          "azurerm_key_vault.main"
+        ],
+        "source": {
+          "endLine": 45,
+          "line": 45,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_key_vault_secret.pg_admin_password",
+      "source": {
+        "endLine": 43,
+        "line": 43,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "pg-admin-password",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 43,
+          "line": 43,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "pg-admin-password"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_monitoring ? 1 : 0 [INPUT DEFAULT: var.enable_monitoring default true]",
+      "value": {
+        "display": "var.enable_monitoring ? 1 : 0",
+        "references": [
+          "var.enable_monitoring"
+        ],
+        "source": {
+          "endLine": 6,
+          "line": 6,
+          "path": "database/postgresql-flexible-server/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 9,
+          "line": 9,
+          "path": "database/postgresql-flexible-server/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+        "references": [
+          "local.environment",
+          "local.resource_suffix",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 7,
+          "line": 7,
+          "path": "database/postgresql-flexible-server/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 8,
+          "line": 8,
+          "path": "database/postgresql-flexible-server/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "retention_in_days",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "local.log_retention_days",
+      "value": {
+        "display": "local.log_retention_days",
+        "references": [
+          "local.log_retention_days"
+        ],
+        "source": {
+          "endLine": 11,
+          "line": 11,
+          "path": "database/postgresql-flexible-server/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "sku",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "PerGB2018",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 10,
+          "line": 10,
+          "path": "database/postgresql-flexible-server/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "PerGB2018"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_monitor_diagnostic_setting.pg_diag",
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_monitoring ? 1 : 0 [INPUT DEFAULT: var.enable_monitoring default true]",
+      "value": {
+        "display": "var.enable_monitoring ? 1 : 0",
+        "references": [
+          "var.enable_monitoring"
+        ],
+        "source": {
+          "endLine": 16,
+          "line": 16,
+          "path": "database/postgresql-flexible-server/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "log_analytics_workspace_id",
+      "resource": "azurerm_monitor_diagnostic_setting.pg_diag",
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_log_analytics_workspace.main[0].id",
+      "value": {
+        "display": "azurerm_log_analytics_workspace.main[0].id",
+        "references": [
+          "azurerm_log_analytics_workspace.main"
+        ],
+        "source": {
+          "endLine": 19,
+          "line": 19,
+          "path": "database/postgresql-flexible-server/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_monitor_diagnostic_setting.pg_diag",
+      "source": {
+        "endLine": 17,
+        "line": 17,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.resource_suffix",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix",
+        "references": [
+          "local.resource_suffix"
+        ],
+        "source": {
+          "endLine": 17,
+          "line": 17,
+          "path": "database/postgresql-flexible-server/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "target_resource_id",
+      "resource": "azurerm_monitor_diagnostic_setting.pg_diag",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_postgresql_flexible_server.main.id",
+      "value": {
+        "display": "azurerm_postgresql_flexible_server.main.id",
+        "references": [
+          "azurerm_postgresql_flexible_server.main"
+        ],
+        "source": {
+          "endLine": 18,
+          "line": 18,
+          "path": "database/postgresql-flexible-server/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/enabled_log[@L21]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.pg_diag",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "PostgreSQLLogs",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 22,
+          "line": 22,
+          "path": "database/postgresql-flexible-server/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "PostgreSQLLogs"
+      }
+    },
+    {
+      "block": "resource/metric[@L25]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.pg_diag",
+      "source": {
+        "endLine": 26,
+        "line": 26,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "AllMetrics",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 26,
+          "line": 26,
+          "path": "database/postgresql-flexible-server/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AllMetrics"
+      }
+    },
+    {
+      "block": "resource/metric[@L25]",
+      "field": "enabled",
+      "resource": "azurerm_monitor_diagnostic_setting.pg_diag",
+      "source": {
+        "endLine": 27,
+        "line": 27,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 27,
+          "line": 27,
+          "path": "database/postgresql-flexible-server/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "backup_retention_days",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 105,
+        "line": 105,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "var.backup_retention_days [INPUT DEFAULT: var.backup_retention_days default 7]",
+      "value": {
+        "display": "var.backup_retention_days",
+        "references": [
+          "var.backup_retention_days"
+        ],
+        "source": {
+          "endLine": 105,
+          "line": 105,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "delegated_subnet_id",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 99,
+        "line": 99,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_subnet.pg.id",
+      "value": {
+        "display": "azurerm_subnet.pg.id",
+        "references": [
+          "azurerm_subnet.pg"
+        ],
+        "source": {
+          "endLine": 99,
+          "line": 99,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "depends_on",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 125,
+        "line": 125,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "[azurerm_private_dns_zone_virtual_network_link.pg]",
+      "value": {
+        "display": "[azurerm_private_dns_zone_virtual_network_link.pg]",
+        "references": [
+          "azurerm_private_dns_zone_virtual_network_link.pg"
+        ],
+        "source": {
+          "endLine": 125,
+          "line": 125,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "geo_redundant_backup_enabled",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 106,
+        "line": 106,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "var.geo_redundant_backup [INPUT DEFAULT: var.geo_redundant_backup default false]",
+      "value": {
+        "display": "var.geo_redundant_backup",
+        "references": [
+          "var.geo_redundant_backup"
+        ],
+        "source": {
+          "endLine": 106,
+          "line": 106,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 92,
+        "line": 92,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 92,
+          "line": 92,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 90,
+        "line": 90,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+        "references": [
+          "local.environment",
+          "local.resource_suffix",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 90,
+          "line": 90,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "private_dns_zone_id",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 100,
+        "line": 100,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_private_dns_zone.pg.id",
+      "value": {
+        "display": "azurerm_private_dns_zone.pg.id",
+        "references": [
+          "azurerm_private_dns_zone.pg"
+        ],
+        "source": {
+          "endLine": 100,
+          "line": 100,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 91,
+        "line": 91,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 91,
+          "line": 91,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "sku_name",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 102,
+        "line": 102,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "var.pg_sku_name [INPUT DEFAULT: var.pg_sku_name default B_Standard_B1ms]",
+      "value": {
+        "display": "var.pg_sku_name",
+        "references": [
+          "var.pg_sku_name"
+        ],
+        "source": {
+          "endLine": 102,
+          "line": 102,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "storage_mb",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 103,
+        "line": 103,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "var.pg_storage_mb [INPUT DEFAULT: var.pg_storage_mb default 32768]",
+      "value": {
+        "display": "var.pg_storage_mb",
+        "references": [
+          "var.pg_storage_mb"
+        ],
+        "source": {
+          "endLine": 103,
+          "line": 103,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "version",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 93,
+        "line": 93,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "var.pg_version [INPUT DEFAULT: var.pg_version default 16]",
+      "value": {
+        "display": "var.pg_version",
+        "references": [
+          "var.pg_version"
+        ],
+        "source": {
+          "endLine": 93,
+          "line": 93,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "zone",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 96,
+        "line": 96,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "1",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 96,
+          "line": 96,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "1"
+      }
+    },
+    {
+      "block": "resource/high_availability[@L108]",
+      "field": "mode",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 109,
+        "line": 109,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "var.ha_mode [INPUT DEFAULT: var.ha_mode default Disabled]",
+      "value": {
+        "display": "var.ha_mode",
+        "references": [
+          "var.ha_mode"
+        ],
+        "source": {
+          "endLine": 109,
+          "line": 109,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/high_availability[@L108]",
+      "field": "standby_availability_zone",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 111,
+        "line": 110,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: var.ha_mode [INPUT DEFAULT: var.ha_mode default Disabled]",
+      "value": {
+        "display": "Unresolved expression; references: var.ha_mode",
+        "references": [
+          "var.ha_mode"
+        ],
+        "source": {
+          "endLine": 111,
+          "line": 110,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/maintenance_window[@L113]",
+      "field": "day_of_week",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 114,
+        "line": 114,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "0",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 114,
+          "line": 114,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 0
+      }
+    },
+    {
+      "block": "resource/maintenance_window[@L113]",
+      "field": "start_hour",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 115,
+        "line": 115,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "2",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 115,
+          "line": 115,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 2
+      }
+    },
+    {
+      "block": "resource/maintenance_window[@L113]",
+      "field": "start_minute",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 116,
+        "line": 116,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "0",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 116,
+          "line": 116,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 0
+      }
+    },
+    {
+      "block": "resource/authentication[@L119]",
+      "field": "active_directory_auth_enabled",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 120,
+        "line": 120,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 120,
+          "line": 120,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource/authentication[@L119]",
+      "field": "password_auth_enabled",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 121,
+        "line": 121,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 121,
+          "line": 121,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_postgresql_flexible_server_configuration.log_connections",
+      "source": {
+        "endLine": 135,
+        "line": 135,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "log_connections",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 135,
+          "line": 135,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "log_connections"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "server_id",
+      "resource": "azurerm_postgresql_flexible_server_configuration.log_connections",
+      "source": {
+        "endLine": 136,
+        "line": 136,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_postgresql_flexible_server.main.id",
+      "value": {
+        "display": "azurerm_postgresql_flexible_server.main.id",
+        "references": [
+          "azurerm_postgresql_flexible_server.main"
+        ],
+        "source": {
+          "endLine": 136,
+          "line": 136,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "value",
+      "resource": "azurerm_postgresql_flexible_server_configuration.log_connections",
+      "source": {
+        "endLine": 137,
+        "line": 137,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "on",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 137,
+          "line": 137,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "on"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_postgresql_flexible_server_configuration.log_disconnections",
+      "source": {
+        "endLine": 141,
+        "line": 141,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "log_disconnections",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 141,
+          "line": 141,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "log_disconnections"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "server_id",
+      "resource": "azurerm_postgresql_flexible_server_configuration.log_disconnections",
+      "source": {
+        "endLine": 142,
+        "line": 142,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_postgresql_flexible_server.main.id",
+      "value": {
+        "display": "azurerm_postgresql_flexible_server.main.id",
+        "references": [
+          "azurerm_postgresql_flexible_server.main"
+        ],
+        "source": {
+          "endLine": 142,
+          "line": 142,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "value",
+      "resource": "azurerm_postgresql_flexible_server_configuration.log_disconnections",
+      "source": {
+        "endLine": 143,
+        "line": 143,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "on",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 143,
+          "line": 143,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "on"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_postgresql_flexible_server_configuration.log_duration",
+      "source": {
+        "endLine": 147,
+        "line": 147,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "log_duration",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 147,
+          "line": 147,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "log_duration"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "server_id",
+      "resource": "azurerm_postgresql_flexible_server_configuration.log_duration",
+      "source": {
+        "endLine": 148,
+        "line": 148,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_postgresql_flexible_server.main.id",
+      "value": {
+        "display": "azurerm_postgresql_flexible_server.main.id",
+        "references": [
+          "azurerm_postgresql_flexible_server.main"
+        ],
+        "source": {
+          "endLine": 148,
+          "line": 148,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "value",
+      "resource": "azurerm_postgresql_flexible_server_configuration.log_duration",
+      "source": {
+        "endLine": 149,
+        "line": 149,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "on",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 149,
+          "line": 149,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "on"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_postgresql_flexible_server_configuration.ssl_min_version",
+      "source": {
+        "endLine": 129,
+        "line": 129,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "ssl_min_protocol_version",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 129,
+          "line": 129,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "ssl_min_protocol_version"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "server_id",
+      "resource": "azurerm_postgresql_flexible_server_configuration.ssl_min_version",
+      "source": {
+        "endLine": 130,
+        "line": 130,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_postgresql_flexible_server.main.id",
+      "value": {
+        "display": "azurerm_postgresql_flexible_server.main.id",
+        "references": [
+          "azurerm_postgresql_flexible_server.main"
+        ],
+        "source": {
+          "endLine": 130,
+          "line": 130,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "value",
+      "resource": "azurerm_postgresql_flexible_server_configuration.ssl_min_version",
+      "source": {
+        "endLine": 131,
+        "line": 131,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "TLSv1.2",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 131,
+          "line": 131,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "TLSv1.2"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "charset",
+      "resource": "azurerm_postgresql_flexible_server_database.app",
+      "source": {
+        "endLine": 156,
+        "line": 156,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "UTF8",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 156,
+          "line": 156,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "UTF8"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "collation",
+      "resource": "azurerm_postgresql_flexible_server_database.app",
+      "source": {
+        "endLine": 155,
+        "line": 155,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "en_US.utf8",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 155,
+          "line": 155,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "en_US.utf8"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_postgresql_flexible_server_database.app",
+      "source": {
+        "endLine": 153,
+        "line": 153,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "var.db_name [INPUT DEFAULT: var.db_name default appdb]",
+      "value": {
+        "display": "var.db_name",
+        "references": [
+          "var.db_name"
+        ],
+        "source": {
+          "endLine": 153,
+          "line": 153,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "server_id",
+      "resource": "azurerm_postgresql_flexible_server_database.app",
+      "source": {
+        "endLine": 154,
+        "line": 154,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_postgresql_flexible_server.main.id",
+      "value": {
+        "display": "azurerm_postgresql_flexible_server.main.id",
+        "references": [
+          "azurerm_postgresql_flexible_server.main"
+        ],
+        "source": {
+          "endLine": 154,
+          "line": 154,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_private_dns_zone.pg",
+      "source": {
+        "endLine": 76,
+        "line": 76,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: var.project_name",
+        "references": [
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 76,
+          "line": 76,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_private_dns_zone.pg",
+      "source": {
+        "endLine": 77,
+        "line": 77,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 77,
+          "line": 77,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_private_dns_zone_virtual_network_link.pg",
+      "source": {
+        "endLine": 82,
+        "line": 82,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "pg-dns-link",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 82,
+          "line": 82,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "pg-dns-link"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "private_dns_zone_name",
+      "resource": "azurerm_private_dns_zone_virtual_network_link.pg",
+      "source": {
+        "endLine": 83,
+        "line": 83,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_private_dns_zone.pg.name",
+      "value": {
+        "display": "azurerm_private_dns_zone.pg.name",
+        "references": [
+          "azurerm_private_dns_zone.pg"
+        ],
+        "source": {
+          "endLine": 83,
+          "line": 83,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "registration_enabled",
+      "resource": "azurerm_private_dns_zone_virtual_network_link.pg",
+      "source": {
+        "endLine": 86,
+        "line": 86,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "false",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 86,
+          "line": 86,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": false
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_private_dns_zone_virtual_network_link.pg",
+      "source": {
+        "endLine": 84,
+        "line": 84,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 84,
+          "line": 84,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "virtual_network_id",
+      "resource": "azurerm_private_dns_zone_virtual_network_link.pg",
+      "source": {
+        "endLine": 85,
+        "line": 85,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_virtual_network.main.id",
+      "value": {
+        "display": "azurerm_virtual_network.main.id",
+        "references": [
+          "azurerm_virtual_network.main"
+        ],
+        "source": {
+          "endLine": 85,
+          "line": 85,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 21,
+        "line": 21,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "local.location",
+      "value": {
+        "display": "local.location",
+        "references": [
+          "local.location"
+        ],
+        "source": {
+          "endLine": 21,
+          "line": 21,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "local.resource_group_name",
+      "value": {
+        "display": "local.resource_group_name",
+        "references": [
+          "local.resource_group_name"
+        ],
+        "source": {
+          "endLine": 20,
+          "line": 20,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "principal_id",
+      "resource": "azurerm_role_assignment.deployer_kv_admin",
+      "source": {
+        "endLine": 39,
+        "line": 39,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "data.azurerm_client_config.current.object_id",
+      "value": {
+        "display": "data.azurerm_client_config.current.object_id",
+        "references": [
+          "data.azurerm_client_config.current"
+        ],
+        "source": {
+          "endLine": 39,
+          "line": 39,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "role_definition_name",
+      "resource": "azurerm_role_assignment.deployer_kv_admin",
+      "source": {
+        "endLine": 38,
+        "line": 38,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "Key Vault Administrator",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 38,
+          "line": 38,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Key Vault Administrator"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "scope",
+      "resource": "azurerm_role_assignment.deployer_kv_admin",
+      "source": {
+        "endLine": 37,
+        "line": 37,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_key_vault.main.id",
+      "value": {
+        "display": "azurerm_key_vault.main.id",
+        "references": [
+          "azurerm_key_vault.main"
+        ],
+        "source": {
+          "endLine": 37,
+          "line": 37,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "address_prefixes",
+      "resource": "azurerm_subnet.pg",
+      "source": {
+        "endLine": 62,
+        "line": 62,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "[var.pg_subnet_prefix] [INPUT DEFAULT: var.pg_subnet_prefix default 10.0.1.0/24]",
+      "value": {
+        "display": "[var.pg_subnet_prefix]",
+        "references": [
+          "var.pg_subnet_prefix"
+        ],
+        "source": {
+          "endLine": 62,
+          "line": 62,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_subnet.pg",
+      "source": {
+        "endLine": 59,
+        "line": 59,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "snet-pg",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 59,
+          "line": 59,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "snet-pg"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_subnet.pg",
+      "source": {
+        "endLine": 60,
+        "line": 60,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 60,
+          "line": 60,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "virtual_network_name",
+      "resource": "azurerm_subnet.pg",
+      "source": {
+        "endLine": 61,
+        "line": 61,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_virtual_network.main.name",
+      "value": {
+        "display": "azurerm_virtual_network.main.name",
+        "references": [
+          "azurerm_virtual_network.main"
+        ],
+        "source": {
+          "endLine": 61,
+          "line": 61,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/delegation[fs]",
+      "field": "name",
+      "resource": "azurerm_subnet.pg",
+      "source": {
+        "endLine": 65,
+        "line": 65,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "fs",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 65,
+          "line": 65,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "fs"
+      }
+    },
+    {
+      "block": "resource/delegation[fs]/service_delegation[Microsoft.DBforPostgreSQL/flexibleServers]",
+      "field": "actions",
+      "resource": "azurerm_subnet.pg",
+      "source": {
+        "endLine": 70,
+        "line": 68,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "[\"Microsoft.Network/virtualNetworks/subnets/join/action\"]",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 70,
+          "line": 68,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": [
+          "Microsoft.Network/virtualNetworks/subnets/join/action"
+        ]
+      }
+    },
+    {
+      "block": "resource/delegation[fs]/service_delegation[Microsoft.DBforPostgreSQL/flexibleServers]",
+      "field": "name",
+      "resource": "azurerm_subnet.pg",
+      "source": {
+        "endLine": 67,
+        "line": 67,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "Microsoft.DBforPostgreSQL/flexibleServers",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 67,
+          "line": 67,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Microsoft.DBforPostgreSQL/flexibleServers"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 32,
+        "line": 32,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_monitoring ? 1 : 0 [INPUT DEFAULT: var.enable_monitoring default true]",
+      "value": {
+        "display": "var.enable_monitoring ? 1 : 0",
+        "references": [
+          "var.enable_monitoring"
+        ],
+        "source": {
+          "endLine": 32,
+          "line": 32,
+          "path": "database/postgresql-flexible-server/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 35,
+        "line": 35,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 35,
+          "line": 35,
+          "path": "database/postgresql-flexible-server/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 33,
+        "line": 33,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "id-postgresql-flexible-server",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 33,
+          "line": 33,
+          "path": "database/postgresql-flexible-server/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "id-postgresql-flexible-server"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 34,
+        "line": 34,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 34,
+          "line": 34,
+          "path": "database/postgresql-flexible-server/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "address_space",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 54,
+        "line": 54,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "[var.vnet_address_space] [INPUT DEFAULT: var.vnet_address_space default 10.0.0.0/16]",
+      "value": {
+        "display": "[var.vnet_address_space]",
+        "references": [
+          "var.vnet_address_space"
+        ],
+        "source": {
+          "endLine": 54,
+          "line": 54,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 53,
+        "line": 53,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 53,
+          "line": 53,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 51,
+        "line": 51,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, local.resource_suffix, var.project_name",
+        "references": [
+          "local.environment",
+          "local.resource_suffix",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 51,
+          "line": 51,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 52,
+        "line": 52,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 52,
+          "line": 52,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "length",
+      "resource": "random_password.pg_admin",
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "24",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 14,
+          "line": 14,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 24
+      }
+    },
+    {
+      "block": "resource",
+      "field": "length",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "6",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 8,
+          "line": 8,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 6
+      }
+    },
+    {
+      "block": "resource",
+      "field": "upper",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      },
+      "text": "false",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 10,
+          "line": 10,
+          "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": false
+      }
+    }
+  ],
+  "sourceDirectory": "database/postgresql-flexible-server",
+  "status": "diagnostic-draft",
+  "unprojectedFields": [
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 33,
+        "line": 33,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 29,
+        "line": 29,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "value",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_secret.pg_admin_password",
+      "source": {
+        "endLine": 44,
+        "line": 44,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "administrator_login",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 94,
+        "line": 94,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "administrator_password",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 95,
+        "line": 95,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 97,
+        "line": 97,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/authentication[@L119]",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_postgresql_flexible_server.main",
+      "source": {
+        "endLine": 122,
+        "line": 122,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_private_dns_zone.pg",
+      "source": {
+        "endLine": 78,
+        "line": 78,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 36,
+        "line": 36,
+        "path": "database/postgresql-flexible-server/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 55,
+        "line": 55,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "override_special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_password.pg_admin",
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_password.pg_admin",
+      "source": {
+        "endLine": 15,
+        "line": 15,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "database/postgresql-flexible-server/postgresql-flexible-server.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "version": "1.0.0"
+}

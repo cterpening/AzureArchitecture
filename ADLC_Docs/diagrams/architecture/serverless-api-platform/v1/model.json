@@ -1,0 +1,1173 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.d428b24aa7507d84db17",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/cosmos-db.tf:4"
+      ],
+      "from": "node.6b328c36f014981b6ea8",
+      "id": "edge.009d53c7068119ad7232",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8bbc99a3f8ef9f863255",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/storage.tf:5"
+      ],
+      "from": "node.911d715d5ab9f6c14719",
+      "id": "edge.0538cea6aeaca07490b5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/function-app.tf:16"
+      ],
+      "from": "node.9f904e027e8b152f39f4",
+      "id": "edge.069b4b0da78b2b21e1c3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.fe6a49a27f8c32d509ec",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/api-management.tf:4"
+      ],
+      "from": "node.8b23f2121ee8a9c277b8",
+      "id": "edge.14f80dda16c3f5e4ae16",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/monitoring.tf:17"
+      ],
+      "from": "node.faba7be64a2cda266583",
+      "id": "edge.151e8a9476e615dc29d7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8bbc99a3f8ef9f863255",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/function-app.tf:29"
+      ],
+      "from": "node.9f904e027e8b152f39f4",
+      "id": "edge.1732a52386abc4d1d023",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.faba7be64a2cda266583",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/monitoring.tf:7"
+      ],
+      "from": "node.4be38206a5c755c67e79",
+      "id": "edge.1a910c1c1c0b17dc6d14",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/monitoring.tf:19"
+      ],
+      "from": "node.faba7be64a2cda266583",
+      "id": "edge.20b3a5be920dfd5e4422",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/api-management.tf:21"
+      ],
+      "from": "node.52af4be2d6995f8aa592",
+      "id": "edge.2497b2ed7316206ebf87",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.faba7be64a2cda266583",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/cosmos-db.tf:16"
+      ],
+      "from": "node.6b328c36f014981b6ea8",
+      "id": "edge.2a0c116cc55c8aa0e2b4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/api-management.tf:58"
+      ],
+      "from": "node.4424a8d5980be15f71e3",
+      "id": "edge.2a94b99a265fb0419bea",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c5796710aa391281223b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/api-management.tf:3"
+      ],
+      "from": "node.8b23f2121ee8a9c277b8",
+      "id": "edge.2ed5c7c5e0a412c00cac",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8bbc99a3f8ef9f863255",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/function-app.tf:28"
+      ],
+      "from": "node.9f904e027e8b152f39f4",
+      "id": "edge.365b74a5e42909c2360a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.faba7be64a2cda266583",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/api-management.tf:31"
+      ],
+      "from": "node.c5796710aa391281223b",
+      "id": "edge.38350e9da520a5861e5d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/function-app.tf:13"
+      ],
+      "from": "node.9f904e027e8b152f39f4",
+      "id": "edge.3b0e5188022c96b946fa",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8bbc99a3f8ef9f863255",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/monitoring.tf:48"
+      ],
+      "from": "node.e02c8b7fd1eb4c80aafc",
+      "id": "edge.3d41a21d73fbc0e07c3c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8b23f2121ee8a9c277b8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/monitoring.tf:49"
+      ],
+      "from": "node.e02c8b7fd1eb4c80aafc",
+      "id": "edge.3ebf32726ec7b2595a51",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4be38206a5c755c67e79",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/api-management.tf:24"
+      ],
+      "from": "node.52af4be2d6995f8aa592",
+      "id": "edge.49e770ba96596b60b614",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.faba7be64a2cda266583",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/key-vault.tf:5"
+      ],
+      "from": "node.c44a54ff0fbf1fa952d1",
+      "id": "edge.4e8ca46183151e8abddb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/function-app.tf:5"
+      ],
+      "from": "node.fe6a49a27f8c32d509ec",
+      "id": "edge.5b84f5440c5a138ac5d3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/function-app.tf:14"
+      ],
+      "from": "node.9f904e027e8b152f39f4",
+      "id": "edge.5e8ddd4c8731e2bd4df1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/api-management.tf:32"
+      ],
+      "from": "node.c5796710aa391281223b",
+      "id": "edge.604e64830a7d492fda09",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8b23f2121ee8a9c277b8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/resource-group.tf:3"
+      ],
+      "from": "node.0fda4c613fec9fea7855",
+      "id": "edge.6479815b1b7c22de7509",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8bbc99a3f8ef9f863255",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/monitoring.tf:18"
+      ],
+      "from": "node.faba7be64a2cda266583",
+      "id": "edge.6b0e57fcf6bf5695b93d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/cosmos-db.tf:25"
+      ],
+      "from": "node.5e5455967415c559d523",
+      "id": "edge.7322ef71828b701d20eb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6b328c36f014981b6ea8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/function-app.tf:15"
+      ],
+      "from": "node.9f904e027e8b152f39f4",
+      "id": "edge.757f7be9d9a7f0d1f13a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/monitoring.tf:30"
+      ],
+      "from": "node.2c6789887b53e1dc8070",
+      "id": "edge.7a56375764d95c3bc9b2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9f904e027e8b152f39f4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/api-management.tf:60"
+      ],
+      "from": "node.4424a8d5980be15f71e3",
+      "id": "edge.7e1db1ad3dc90cdd3880",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/key-vault.tf:15"
+      ],
+      "from": "node.de34f9d1f236c667fd62",
+      "id": "edge.7fd457ce460955902160",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c44a54ff0fbf1fa952d1",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/key-vault.tf:3"
+      ],
+      "from": "node.c44a54ff0fbf1fa952d1",
+      "id": "edge.86e62557e17efe96b279",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8bbc99a3f8ef9f863255",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/api-management.tf:5"
+      ],
+      "from": "node.8b23f2121ee8a9c277b8",
+      "id": "edge.8d9d5307c02fe714d0b4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/function-app.tf:41"
+      ],
+      "from": "node.9f904e027e8b152f39f4",
+      "id": "edge.9246f8f3cb4a1c67f731",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6b328c36f014981b6ea8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/key-vault.tf:4"
+      ],
+      "from": "node.c44a54ff0fbf1fa952d1",
+      "id": "edge.9a71d30f8a2d6cac2ae2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/cosmos-db.tf:5"
+      ],
+      "from": "node.6b328c36f014981b6ea8",
+      "id": "edge.9acd8b9d385b0f11870c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/cosmos-db.tf:24"
+      ],
+      "from": "node.5e5455967415c559d523",
+      "id": "edge.9ae23296f5da798ba290",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/api-management.tf:37"
+      ],
+      "from": "node.c5796710aa391281223b",
+      "id": "edge.9c786e99b3eb84ee1d30",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9f904e027e8b152f39f4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/function-app.tf:4"
+      ],
+      "from": "node.fe6a49a27f8c32d509ec",
+      "id": "edge.a8f9a125aac6502320a4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/cosmos-db.tf:6"
+      ],
+      "from": "node.6b328c36f014981b6ea8",
+      "id": "edge.a988a0096cb9c46175f7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/monitoring.tf:66"
+      ],
+      "from": "node.4d3a2146e9e6d647aa38",
+      "id": "edge.ad798e7dd9315414ec10",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/monitoring.tf:5"
+      ],
+      "from": "node.4be38206a5c755c67e79",
+      "id": "edge.af2e981be7cfcceef1a4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8bbc99a3f8ef9f863255",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/function-app.tf:17"
+      ],
+      "from": "node.9f904e027e8b152f39f4",
+      "id": "edge.b8ec2b1d5c85cfe735c2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.911d715d5ab9f6c14719",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/api-management.tf:20"
+      ],
+      "from": "node.52af4be2d6995f8aa592",
+      "id": "edge.bec8149d70ec6055e110",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/monitoring.tf:20"
+      ],
+      "from": "node.faba7be64a2cda266583",
+      "id": "edge.bfcf92f6d066a554b3f6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4be38206a5c755c67e79",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/api-management.tf:59"
+      ],
+      "from": "node.4424a8d5980be15f71e3",
+      "id": "edge.c5183e1f0706198ebc9f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8b23f2121ee8a9c277b8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/storage.tf:3"
+      ],
+      "from": "node.911d715d5ab9f6c14719",
+      "id": "edge.c7441f7a74d030d43337",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8bbc99a3f8ef9f863255",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/api-management.tf:44"
+      ],
+      "from": "node.23f7206007b4eeda10da",
+      "id": "edge.c9a2c445554d7110d201",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/storage.tf:4"
+      ],
+      "from": "node.911d715d5ab9f6c14719",
+      "id": "edge.d1c89e270b1cade2188c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/cosmos-db.tf:32"
+      ],
+      "from": "node.bcf3e99825dfddc6dcce",
+      "id": "edge.d9ac2c6ca575110b3b97",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/function-app.tf:18"
+      ],
+      "from": "node.9f904e027e8b152f39f4",
+      "id": "edge.da5db7a1983d1eb62605",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.911d715d5ab9f6c14719",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/cosmos-db.tf:33"
+      ],
+      "from": "node.bcf3e99825dfddc6dcce",
+      "id": "edge.dbcf31b1258aacfc1f88",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6b328c36f014981b6ea8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/cosmos-db.tf:34"
+      ],
+      "from": "node.bcf3e99825dfddc6dcce",
+      "id": "edge.df6964861e82a96472c6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.5e5455967415c559d523",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/monitoring.tf:31"
+      ],
+      "from": "node.2c6789887b53e1dc8070",
+      "id": "edge.e0f5a2bee060fb561418",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4be38206a5c755c67e79",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/api-management.tf:47"
+      ],
+      "from": "node.23f7206007b4eeda10da",
+      "id": "edge.ecb08cc94408cc453c55",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9f904e027e8b152f39f4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/api-management.tf:19"
+      ],
+      "from": "node.52af4be2d6995f8aa592",
+      "id": "edge.ef12e611ad0461488ba0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8b23f2121ee8a9c277b8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/key-vault.tf:17"
+      ],
+      "from": "node.de34f9d1f236c667fd62",
+      "id": "edge.f6be579b4adac89a7269",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9f904e027e8b152f39f4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/function-app.tf:3"
+      ],
+      "from": "node.fe6a49a27f8c32d509ec",
+      "id": "edge.f79d974ca3fb051d25ac",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8bbc99a3f8ef9f863255",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/monitoring.tf:6"
+      ],
+      "from": "node.4be38206a5c755c67e79",
+      "id": "edge.f931852a99e3d8ec0e8f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0fda4c613fec9fea7855",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/api-management.tf:45"
+      ],
+      "from": "node.23f7206007b4eeda10da",
+      "id": "edge.fa49d0355761ada4e504",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.8b23f2121ee8a9c277b8",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+    "Source references do not prove runtime traffic or effective permissions.",
+    "Configuration sheets are target-owned presentation; portable adapter coverage is unchanged."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/api-management.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.8b23f2121ee8a9c277b8",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_api_management.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "api management"
+      },
+      "riskRefs": [],
+      "type": "azurerm_api_management"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/api-management.tf:29"
+      ],
+      "groupId": null,
+      "id": "node.c5796710aa391281223b",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_api_management_api.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "api management api"
+      },
+      "riskRefs": [],
+      "type": "azurerm_api_management_api"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/api-management.tf:57"
+      ],
+      "groupId": null,
+      "id": "node.4424a8d5980be15f71e3",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_api_management_api_policy.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "api management api policy"
+      },
+      "riskRefs": [],
+      "type": "azurerm_api_management_api_policy"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/api-management.tf:42"
+      ],
+      "groupId": null,
+      "id": "node.23f7206007b4eeda10da",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_api_management_backend.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "api management backend"
+      },
+      "riskRefs": [],
+      "type": "azurerm_api_management_backend"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/api-management.tf:17"
+      ],
+      "groupId": null,
+      "id": "node.52af4be2d6995f8aa592",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_api_management_logger.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "api management logger"
+      },
+      "riskRefs": [],
+      "type": "azurerm_api_management_logger"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/monitoring.tf:14"
+      ],
+      "groupId": null,
+      "id": "node.faba7be64a2cda266583",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_application_insights.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "application insights"
+      },
+      "riskRefs": [],
+      "type": "azurerm_application_insights"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/monitoring.tf:62"
+      ],
+      "groupId": null,
+      "id": "node.4d3a2146e9e6d647aa38",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_consumption_budget_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "consumption budget resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_consumption_budget_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/cosmos-db.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.6b328c36f014981b6ea8",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_cosmosdb_account.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cosmosdb account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cosmosdb_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/cosmos-db.tf:29"
+      ],
+      "groupId": null,
+      "id": "node.bcf3e99825dfddc6dcce",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_cosmosdb_sql_container.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cosmosdb sql container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cosmosdb_sql_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/cosmos-db.tf:21"
+      ],
+      "groupId": null,
+      "id": "node.5e5455967415c559d523",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_cosmosdb_sql_database.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cosmosdb sql database"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cosmosdb_sql_database"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/key-vault.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.c44a54ff0fbf1fa952d1",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_key_vault.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/key-vault.tf:14"
+      ],
+      "groupId": null,
+      "id": "node.de34f9d1f236c667fd62",
+      "label": "function app",
+      "metadata": {
+        "address": "azurerm_key_vault_access_policy.function_app",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault access policy"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_access_policy"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/function-app.tf:12"
+      ],
+      "groupId": null,
+      "id": "node.9f904e027e8b152f39f4",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_linux_function_app.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "linux function app"
+      },
+      "riskRefs": [],
+      "type": "azurerm_linux_function_app"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/monitoring.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.4be38206a5c755c67e79",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_log_analytics_workspace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "log analytics workspace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_log_analytics_workspace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/monitoring.tf:44"
+      ],
+      "groupId": null,
+      "id": "node.e02c8b7fd1eb4c80aafc",
+      "label": "apim",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.apim",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/monitoring.tf:26"
+      ],
+      "groupId": null,
+      "id": "node.2c6789887b53e1dc8070",
+      "label": "function app",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.function_app",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/resource-group.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.0fda4c613fec9fea7855",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/function-app.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.fe6a49a27f8c32d509ec",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_service_plan.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "service plan"
+      },
+      "riskRefs": [],
+      "type": "azurerm_service_plan"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/storage.tf:2"
+      ],
+      "groupId": null,
+      "id": "node.911d715d5ab9f6c14719",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_storage_account.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "integration/serverless-api/locals.tf:10"
+      ],
+      "groupId": null,
+      "id": "node.8bbc99a3f8ef9f863255",
+      "label": "suffix",
+      "metadata": {
+        "address": "random_string.suffix",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random string"
+      },
+      "riskRefs": [],
+      "type": "random_string"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-25T22:00:00Z",
+    "generator": "team-source-documentation/1.0.0",
+    "inputRefs": [
+      "integration/serverless-api/api-management.tf:17",
+      "integration/serverless-api/api-management.tf:19",
+      "integration/serverless-api/api-management.tf:2",
+      "integration/serverless-api/api-management.tf:20",
+      "integration/serverless-api/api-management.tf:21",
+      "integration/serverless-api/api-management.tf:24",
+      "integration/serverless-api/api-management.tf:29",
+      "integration/serverless-api/api-management.tf:3",
+      "integration/serverless-api/api-management.tf:31",
+      "integration/serverless-api/api-management.tf:32",
+      "integration/serverless-api/api-management.tf:37",
+      "integration/serverless-api/api-management.tf:4",
+      "integration/serverless-api/api-management.tf:42",
+      "integration/serverless-api/api-management.tf:44",
+      "integration/serverless-api/api-management.tf:45",
+      "integration/serverless-api/api-management.tf:47",
+      "integration/serverless-api/api-management.tf:5",
+      "integration/serverless-api/api-management.tf:57",
+      "integration/serverless-api/api-management.tf:58",
+      "integration/serverless-api/api-management.tf:59",
+      "integration/serverless-api/api-management.tf:60",
+      "integration/serverless-api/cosmos-db.tf:16",
+      "integration/serverless-api/cosmos-db.tf:2",
+      "integration/serverless-api/cosmos-db.tf:21",
+      "integration/serverless-api/cosmos-db.tf:24",
+      "integration/serverless-api/cosmos-db.tf:25",
+      "integration/serverless-api/cosmos-db.tf:29",
+      "integration/serverless-api/cosmos-db.tf:32",
+      "integration/serverless-api/cosmos-db.tf:33",
+      "integration/serverless-api/cosmos-db.tf:34",
+      "integration/serverless-api/cosmos-db.tf:4",
+      "integration/serverless-api/cosmos-db.tf:5",
+      "integration/serverless-api/cosmos-db.tf:6",
+      "integration/serverless-api/function-app.tf:12",
+      "integration/serverless-api/function-app.tf:13",
+      "integration/serverless-api/function-app.tf:14",
+      "integration/serverless-api/function-app.tf:15",
+      "integration/serverless-api/function-app.tf:16",
+      "integration/serverless-api/function-app.tf:17",
+      "integration/serverless-api/function-app.tf:18",
+      "integration/serverless-api/function-app.tf:2",
+      "integration/serverless-api/function-app.tf:28",
+      "integration/serverless-api/function-app.tf:29",
+      "integration/serverless-api/function-app.tf:3",
+      "integration/serverless-api/function-app.tf:4",
+      "integration/serverless-api/function-app.tf:41",
+      "integration/serverless-api/function-app.tf:5",
+      "integration/serverless-api/key-vault.tf:14",
+      "integration/serverless-api/key-vault.tf:15",
+      "integration/serverless-api/key-vault.tf:17",
+      "integration/serverless-api/key-vault.tf:2",
+      "integration/serverless-api/key-vault.tf:3",
+      "integration/serverless-api/key-vault.tf:4",
+      "integration/serverless-api/key-vault.tf:5",
+      "integration/serverless-api/locals.tf:10",
+      "integration/serverless-api/monitoring.tf:14",
+      "integration/serverless-api/monitoring.tf:17",
+      "integration/serverless-api/monitoring.tf:18",
+      "integration/serverless-api/monitoring.tf:19",
+      "integration/serverless-api/monitoring.tf:2",
+      "integration/serverless-api/monitoring.tf:20",
+      "integration/serverless-api/monitoring.tf:26",
+      "integration/serverless-api/monitoring.tf:30",
+      "integration/serverless-api/monitoring.tf:31",
+      "integration/serverless-api/monitoring.tf:44",
+      "integration/serverless-api/monitoring.tf:48",
+      "integration/serverless-api/monitoring.tf:49",
+      "integration/serverless-api/monitoring.tf:5",
+      "integration/serverless-api/monitoring.tf:6",
+      "integration/serverless-api/monitoring.tf:62",
+      "integration/serverless-api/monitoring.tf:66",
+      "integration/serverless-api/monitoring.tf:7",
+      "integration/serverless-api/resource-group.tf:2",
+      "integration/serverless-api/resource-group.tf:3",
+      "integration/serverless-api/storage.tf:2",
+      "integration/serverless-api/storage.tf:3",
+      "integration/serverless-api/storage.tf:4",
+      "integration/serverless-api/storage.tf:5"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "integration/serverless-api"
+  },
+  "title": "Serverless API and data platform"
+}

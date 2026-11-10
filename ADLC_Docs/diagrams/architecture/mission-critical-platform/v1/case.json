@@ -1,0 +1,22 @@
+{
+  "domains": [
+    "reliability-bcdr",
+    "containers-kubernetes",
+    "network-edge-connectivity"
+  ],
+  "id": "mission-critical-platform",
+  "notes": [
+    "Front Door profile, endpoint and WAF exist, but there are no origin groups, origins or routes. No frontend-to-AKS connection is drawn.",
+    "Two AKS resource blocks and Cosmos geo-location configuration are declarations, not demonstrated regional failover. No application workload objects are supplied.",
+    "Undeclared resource-group references and duplicate Log Analytics declarations remain source errors. The duplicate workspace is not selected by guessing a winner."
+  ],
+  "reference": {
+    "current": "https://learn.microsoft.com/en-us/azure/well-architected/mission-critical/mission-critical-overview",
+    "originFile": "reliability/mission-critical-baseline/README.md",
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro",
+    "reviewedOn": "2026-10-25"
+  },
+  "source": "reliability/mission-critical-baseline",
+  "summary": "Two regional AKS declarations with global Front Door/WAF, Cosmos DB and Event Hubs; missing origin routing remains explicit.",
+  "title": "Mission-critical regional platform"
+}

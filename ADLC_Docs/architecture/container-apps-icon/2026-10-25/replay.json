@@ -1,0 +1,82 @@
+{
+  "current": [
+    {
+      "case": "container-apps-platform",
+      "version": "v2",
+      "byteIdentical": true,
+      "files": 30
+    }
+  ],
+  "preservedPrevious": [
+    {
+      "case": "devops-delivery-platform",
+      "version": "v1",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"devops-delivery-platform\", \"byteIdentical\": true, \"files\": 33}",
+      "stderr": ""
+    },
+    {
+      "case": "batch-compute-platform",
+      "version": "v1",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"batch-compute-platform\", \"byteIdentical\": true, \"files\": 37}",
+      "stderr": ""
+    },
+    {
+      "case": "private-endpoint-hub",
+      "version": "v1",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"private-endpoint-hub\", \"byteIdentical\": true, \"files\": 30}",
+      "stderr": ""
+    },
+    {
+      "case": "virtual-desktop-platform",
+      "version": "v1",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"virtual-desktop-platform\", \"byteIdentical\": true, \"files\": 31}",
+      "stderr": ""
+    },
+    {
+      "case": "arc-hybrid-platform",
+      "version": "v1",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"arc-hybrid-platform\", \"byteIdentical\": true, \"files\": 25}",
+      "stderr": ""
+    },
+    {
+      "case": "foundry-rag-platform",
+      "version": "v1",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"foundry-rag-platform\", \"byteIdentical\": true, \"files\": 30}",
+      "stderr": ""
+    },
+    {
+      "case": "container-apps-platform",
+      "version": "v1",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"container-apps-platform\", \"byteIdentical\": true, \"files\": 29}",
+      "stderr": ""
+    },
+    {
+      "case": "nat-egress-platform",
+      "version": "v1",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"nat-egress-platform\", \"byteIdentical\": true, \"files\": 32}",
+      "stderr": ""
+    },
+    {
+      "case": "foundry-agent-platform",
+      "version": "v1",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"foundry-agent-platform\", \"byteIdentical\": true, \"files\": 30}",
+      "stderr": ""
+    },
+    {
+      "case": "serverless-api-platform",
+      "version": "v1",
+      "exitCode": 0,
+      "stdout": "{\"case\": \"serverless-api-platform\", \"byteIdentical\": true, \"files\": 28}",
+      "stderr": ""
+    }
+  ]
+}

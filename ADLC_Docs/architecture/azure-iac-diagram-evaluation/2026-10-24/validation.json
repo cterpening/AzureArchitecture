@@ -1,0 +1,66 @@
+{
+  "format": "azure-iac-expectation-validation",
+  "version": "1.0.0",
+  "checkedOn": "2026-10-24",
+  "sourceCommit": "9338f97fc2501a048a42cedaa063840f7ab07cb5",
+  "status": "source-expectation-checks-passed",
+  "checks": {
+    "inventoryTotals": 9,
+    "sourceSpans": 196,
+    "resourceDeclarationAnchors": 61,
+    "literalAssignments": 180,
+    "expressionAssignments": 26,
+    "firewallGroupCounts": 6,
+    "firewallDestinationLists": 5,
+    "bicepDifferenceAndArticleAbsence": 4,
+    "duplicateAddresses": 2,
+    "undeclaredSymbols": 5,
+    "absentAttributes": 1,
+    "articleAbsence": 1
+  },
+  "sourceFiles": 40,
+  "caseCounts": [
+    {
+      "id": "zero-trust-firewall",
+      "selectedDeclarations": 20,
+      "relationships": 16,
+      "nsgRules": 4,
+      "firewallRules": 4,
+      "routes": 1
+    },
+    {
+      "id": "hub-spoke",
+      "selectedDeclarations": 18,
+      "relationships": 8,
+      "nsgRules": 0,
+      "firewallRules": 0,
+      "routes": 1
+    },
+    {
+      "id": "secure-hybrid",
+      "selectedDeclarations": 23,
+      "relationships": 15,
+      "nsgRules": 8,
+      "firewallRules": 6,
+      "routes": 4
+    }
+  ],
+  "artifactHashes": {
+    "expected-results.json": "65a8072d2df501772a8a927b4ae0505c5e38edbef8ffb727f97ea86cca065fa5",
+    "source-snapshot.json": "6b9eb0ee6f8e3349561ed53071e131a7aeb7b61ad94db24f0329bc0c806202e8"
+  },
+  "reviewBoundary": "Relationship meaning and nested rule attribution were manually source-reviewed; automated checks validate source spans, declarations, selected values and known defects. No diagram extractor, full HCL parser or provider was executed.",
+  "notRun": [
+    "extractor conformance",
+    "Terraform/OpenTofu validate or plan",
+    "Bicep compilation",
+    "mutations",
+    "diagram generation and visual review",
+    "live Azure reconciliation",
+    "held-back examples"
+  ],
+  "sourceProblems": [
+    "hub-spoke has duplicate addresses and undeclared symbols",
+    "secure-hybrid references an undeclared input variable and has no firewall-policy attachment"
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "case": "container-apps-platform",
+    "checks": 1117,
+    "failures": [],
+    "declarations": 22,
+    "resources": 20,
+    "settings": 107,
+    "sheets": 11,
+    "topologySheets": 2
+  }
+]

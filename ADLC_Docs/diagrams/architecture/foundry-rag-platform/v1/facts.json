@@ -1,0 +1,6555 @@
+{
+  "basis": "declared-source",
+  "coverage": [
+    {
+      "address": "azurerm_application_insights.main",
+      "resourceType": "azurerm_application_insights",
+      "source": {
+        "endLine": 27,
+        "line": 19,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cognitive_account.openai",
+      "resourceType": "azurerm_cognitive_account",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_cognitive_deployment.models",
+      "resourceType": "azurerm_cognitive_deployment",
+      "source": {
+        "endLine": 30,
+        "line": 15,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 20,
+        "line": 5,
+        "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_linux_function_app.rag",
+      "resourceType": "azurerm_linux_function_app",
+      "source": {
+        "endLine": 47,
+        "line": 15,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.openai",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 51,
+        "line": 33,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.search",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 60,
+        "line": 47,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.storage",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 75,
+        "line": 57,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "ai-ml/azure-ai-foundry-rag/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_kv_secrets",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 44,
+        "line": 40,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_openai",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 20,
+        "line": 16,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_search_index",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 26,
+        "line": 22,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_search_service",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 32,
+        "line": 28,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_storage_blob",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 38,
+        "line": 34,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_search_service.main",
+      "resourceType": "azurerm_search_service",
+      "source": {
+        "endLine": 45,
+        "line": 36,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_service_plan.func",
+      "resourceType": "azurerm_service_plan",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_account.main",
+      "resourceType": "azurerm_storage_account",
+      "source": {
+        "endLine": 23,
+        "line": 5,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.chunks",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 37,
+        "line": 33,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.documents",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 30,
+        "line": 26,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 10,
+        "line": 5,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 7,
+        "line": 3,
+        "path": "ai-ml/azure-ai-foundry-rag/locals.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "defaults": [
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 85,
+          "line": 85,
+          "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 1
+      },
+      "name": "ai_search_partition_count",
+      "required": false,
+      "source": {
+        "endLine": 86,
+        "line": 82,
+        "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 79,
+          "line": 79,
+          "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 1
+      },
+      "name": "ai_search_replica_count",
+      "required": false,
+      "source": {
+        "endLine": 80,
+        "line": 76,
+        "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 69,
+          "line": 69,
+          "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "standard"
+      },
+      "name": "ai_search_sku",
+      "required": false,
+      "source": {
+        "endLine": 74,
+        "line": 66,
+        "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 47,
+          "line": 47,
+          "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AI-ML"
+      },
+      "name": "cost_center",
+      "required": false,
+      "source": {
+        "endLine": 48,
+        "line": 44,
+        "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 116,
+          "line": 116,
+          "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      },
+      "name": "deploy_function_app",
+      "required": false,
+      "source": {
+        "endLine": 117,
+        "line": 113,
+        "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 128,
+          "line": 128,
+          "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      },
+      "name": "enable_monitoring",
+      "required": false,
+      "source": {
+        "endLine": 129,
+        "line": 125,
+        "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 13,
+          "line": 13,
+          "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "dev"
+      },
+      "name": "environment",
+      "required": false,
+      "source": {
+        "endLine": 18,
+        "line": 10,
+        "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 122,
+          "line": 122,
+          "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Y1"
+      },
+      "name": "function_app_sku",
+      "required": false,
+      "source": {
+        "endLine": 123,
+        "line": 119,
+        "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 23,
+          "line": 23,
+          "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "eastus"
+      },
+      "name": "location",
+      "required": false,
+      "source": {
+        "endLine": 24,
+        "line": 20,
+        "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 53,
+          "line": 53,
+          "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 30
+      },
+      "name": "log_retention_days",
+      "required": false,
+      "source": {
+        "endLine": 58,
+        "line": 50,
+        "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 110,
+          "line": 107,
+          "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": [
+          {
+            "capacity": 10,
+            "model": "gpt-4o",
+            "name": "gpt-4o",
+            "version": "2024-11-20"
+          },
+          {
+            "capacity": 30,
+            "model": "text-embedding-3-large",
+            "name": "text-embedding-3-large",
+            "version": "1"
+          }
+        ]
+      },
+      "name": "openai_deployments",
+      "required": false,
+      "source": {
+        "endLine": 111,
+        "line": 98,
+        "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 63,
+          "line": 63,
+          "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "S0"
+      },
+      "name": "openai_sku",
+      "required": false,
+      "source": {
+        "endLine": 64,
+        "line": 60,
+        "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 41,
+          "line": 41,
+          "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AI-Team"
+      },
+      "name": "owner",
+      "required": false,
+      "source": {
+        "endLine": 42,
+        "line": 38,
+        "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": null,
+      "name": "project_name",
+      "required": true,
+      "source": {
+        "endLine": 8,
+        "line": 1,
+        "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 29,
+          "line": 29,
+          "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": ""
+      },
+      "name": "resource_suffix",
+      "required": false,
+      "source": {
+        "endLine": 30,
+        "line": 26,
+        "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 91,
+          "line": 91,
+          "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "free"
+      },
+      "name": "semantic_search_sku",
+      "required": false,
+      "source": {
+        "endLine": 96,
+        "line": 88,
+        "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 35,
+          "line": 35,
+          "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": {}
+      },
+      "name": "tags",
+      "required": false,
+      "source": {
+        "endLine": 36,
+        "line": 32,
+        "path": "ai-ml/azure-ai-foundry-rag/variables.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 48,
+        "line": 48,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 35,
+        "line": 35,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 59,
+        "line": 59,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    }
+  ],
+  "engine": "terraform",
+  "locals": [
+    {
+      "name": "local.location",
+      "value": {
+        "display": "var.location",
+        "references": [
+          "var.location"
+        ],
+        "source": {
+          "endLine": 11,
+          "line": 11,
+          "path": "ai-ml/azure-ai-foundry-rag/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.resource_group_name",
+      "value": {
+        "display": "Unresolved expression; references: local.resource_suffix, var.environment, var.project_name",
+        "references": [
+          "local.resource_suffix",
+          "var.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 13,
+          "line": 13,
+          "path": "ai-ml/azure-ai-foundry-rag/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.resource_suffix",
+      "value": {
+        "display": "var.resource_suffix != \"\" ? var.resource_suffix : random_string.suffix.result",
+        "references": [
+          "random_string.suffix",
+          "var.resource_suffix"
+        ],
+        "source": {
+          "endLine": 13,
+          "line": 12,
+          "path": "ai-ml/azure-ai-foundry-rag/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    }
+  ],
+  "modules": [],
+  "projection": "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+  "relationships": [
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_cognitive_account.openai",
+      "id": "edge.04dfe5f3cfa3980d34c4",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_cognitive_account.openai"
+    },
+    {
+      "detailId": "",
+      "field": "log_analytics_workspace_id",
+      "from": "azurerm_monitor_diagnostic_setting.storage",
+      "id": "edge.06ca9820bb63de396a92",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 61,
+        "line": 61,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_monitor_diagnostic_setting.storage"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_user_assigned_identity.main",
+      "id": "edge.1092650bef580358c212",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_user_assigned_identity.main"
+    },
+    {
+      "detailId": "",
+      "field": "cognitive_account_id",
+      "from": "azurerm_cognitive_deployment.models",
+      "id": "edge.10a3f47d33455e8947da",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_cognitive_account.openai",
+      "via": "azurerm_cognitive_deployment.models"
+    },
+    {
+      "detailId": "",
+      "field": "storage_account_name",
+      "from": "azurerm_storage_container.chunks",
+      "id": "edge.1d227ffb58120abe573f",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 35,
+        "line": 35,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_storage_container.chunks"
+    },
+    {
+      "detailId": "",
+      "field": "scope",
+      "from": "azurerm_role_assignment.identity_openai",
+      "id": "edge.263aba281d371e2d9f1d",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 17,
+        "line": 17,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_cognitive_account.openai",
+      "via": "azurerm_role_assignment.identity_openai"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_log_analytics_workspace.main",
+      "id": "edge.28a55c22431f751a8e63",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_log_analytics_workspace.main"
+    },
+    {
+      "detailId": "",
+      "field": "workspace_id",
+      "from": "azurerm_application_insights.main",
+      "id": "edge.31732f2a5fef39936b64",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 24,
+        "line": 24,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_application_insights.main"
+    },
+    {
+      "detailId": "",
+      "field": "scope",
+      "from": "azurerm_role_assignment.identity_kv_secrets",
+      "id": "edge.38f6ba837229d2263fa1",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 41,
+        "line": 41,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_key_vault.main",
+      "via": "azurerm_role_assignment.identity_kv_secrets"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_key_vault.main",
+      "id": "edge.3d3b85d9309f19bfed1a",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_key_vault.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_storage_account.main",
+      "id": "edge.40b189e712cd95cf5029",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_storage_account.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_linux_function_app.rag",
+      "id": "edge.42819905d8537805f9b7",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_linux_function_app.rag"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_storage_account.main",
+      "id": "edge.5088c6a023be5b72aa3b",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_storage_account.main"
+    },
+    {
+      "detailId": "",
+      "field": "storage_account_name",
+      "from": "azurerm_storage_container.documents",
+      "id": "edge.5408428fdf368f5df5cd",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 28,
+        "line": 28,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_storage_container.documents"
+    },
+    {
+      "detailId": "",
+      "field": "app_settings",
+      "from": "azurerm_linux_function_app.rag",
+      "id": "edge.5b1d8139571cece9a41c",
+      "kind": "configured-reference",
+      "referenceOnly": true,
+      "source": {
+        "endLine": 46,
+        "line": 39,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_search_service.main",
+      "via": "azurerm_linux_function_app.rag"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_search_service.main",
+      "id": "edge.61981c4891f9bd054d96",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 39,
+        "line": 39,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_search_service.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_log_analytics_workspace.main",
+      "id": "edge.62434e64750dce5fce30",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_log_analytics_workspace.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_linux_function_app.rag",
+      "id": "edge.65d4e41f8dcb05970cea",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_linux_function_app.rag"
+    },
+    {
+      "detailId": "",
+      "field": "principal_id",
+      "from": "azurerm_role_assignment.identity_search_service",
+      "id": "edge.78988c7c91122941c1b9",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 31,
+        "line": 31,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_user_assigned_identity.main",
+      "via": "azurerm_role_assignment.identity_search_service"
+    },
+    {
+      "detailId": "",
+      "field": "scope",
+      "from": "azurerm_role_assignment.identity_search_service",
+      "id": "edge.78ec3846c69aaf7b9772",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 29,
+        "line": 29,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_search_service.main",
+      "via": "azurerm_role_assignment.identity_search_service"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_user_assigned_identity.main",
+      "id": "edge.7b8f8b03161bfec6019f",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_user_assigned_identity.main"
+    },
+    {
+      "detailId": "",
+      "field": "storage_account_name",
+      "from": "azurerm_linux_function_app.rag",
+      "id": "edge.7efb8180e6c192d22f82",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 21,
+        "line": 21,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_linux_function_app.rag"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_search_service.main",
+      "id": "edge.80b5c60908f49d829752",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 38,
+        "line": 38,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_search_service.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_service_plan.func",
+      "id": "edge.84c737a3eab48a6f0149",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_service_plan.func"
+    },
+    {
+      "detailId": "",
+      "field": "app_settings",
+      "from": "azurerm_linux_function_app.rag",
+      "id": "edge.8b68419560f3bbe20824",
+      "kind": "configured-reference",
+      "referenceOnly": true,
+      "source": {
+        "endLine": 46,
+        "line": 39,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_cognitive_account.openai",
+      "via": "azurerm_linux_function_app.rag"
+    },
+    {
+      "detailId": "",
+      "field": "log_analytics_workspace_id",
+      "from": "azurerm_monitor_diagnostic_setting.search",
+      "id": "edge.8bcbcba894e2350254a0",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 50,
+        "line": 50,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_monitor_diagnostic_setting.search"
+    },
+    {
+      "detailId": "",
+      "field": "application_insights_connection_string",
+      "from": "azurerm_linux_function_app.rag",
+      "id": "edge.9006fd1ffe2bdbefb192",
+      "kind": "configured-reference",
+      "referenceOnly": true,
+      "source": {
+        "endLine": 32,
+        "line": 32,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_application_insights.main",
+      "via": "azurerm_linux_function_app.rag"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.search",
+      "id": "edge.99ff0beb165b41821b6b",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 49,
+        "line": 49,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_search_service.main",
+      "via": "azurerm_monitor_diagnostic_setting.search"
+    },
+    {
+      "detailId": "",
+      "field": "service_plan_id",
+      "from": "azurerm_linux_function_app.rag",
+      "id": "edge.a4447c20ad1c11a09618",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_service_plan.func",
+      "via": "azurerm_linux_function_app.rag"
+    },
+    {
+      "detailId": "",
+      "field": "scope",
+      "from": "azurerm_role_assignment.identity_search_index",
+      "id": "edge.a94a57e748e0ed62e497",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 23,
+        "line": 23,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_search_service.main",
+      "via": "azurerm_role_assignment.identity_search_index"
+    },
+    {
+      "detailId": "",
+      "field": "app_settings",
+      "from": "azurerm_linux_function_app.rag",
+      "id": "edge.aa6655b5a02cc4aa8e6f",
+      "kind": "configured-reference",
+      "referenceOnly": true,
+      "source": {
+        "endLine": 46,
+        "line": 39,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_user_assigned_identity.main",
+      "via": "azurerm_linux_function_app.rag"
+    },
+    {
+      "detailId": "",
+      "field": "principal_id",
+      "from": "azurerm_role_assignment.identity_search_index",
+      "id": "edge.af8c7bda853a3f91da80",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 25,
+        "line": 25,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_user_assigned_identity.main",
+      "via": "azurerm_role_assignment.identity_search_index"
+    },
+    {
+      "detailId": "",
+      "field": "application_insights_key",
+      "from": "azurerm_linux_function_app.rag",
+      "id": "edge.b61f0e84b4927fbeb266",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 31,
+        "line": 31,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_application_insights.main",
+      "via": "azurerm_linux_function_app.rag"
+    },
+    {
+      "detailId": "",
+      "field": "principal_id",
+      "from": "azurerm_role_assignment.identity_kv_secrets",
+      "id": "edge.b7e52a89f6e1b3bb43f3",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 43,
+        "line": 43,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_user_assigned_identity.main",
+      "via": "azurerm_role_assignment.identity_kv_secrets"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_key_vault.main",
+      "id": "edge.bb0b9f937b7eefd26769",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_key_vault.main"
+    },
+    {
+      "detailId": "",
+      "field": "principal_id",
+      "from": "azurerm_role_assignment.identity_storage_blob",
+      "id": "edge.bc651d509cd3703e776a",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 37,
+        "line": 37,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_user_assigned_identity.main",
+      "via": "azurerm_role_assignment.identity_storage_blob"
+    },
+    {
+      "detailId": "",
+      "field": "identity_ids",
+      "from": "azurerm_linux_function_app.rag",
+      "id": "edge.beeaeb326d14ccd337a0",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 27,
+        "line": 27,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_user_assigned_identity.main",
+      "via": "azurerm_linux_function_app.rag"
+    },
+    {
+      "detailId": "",
+      "field": "principal_id",
+      "from": "azurerm_role_assignment.identity_openai",
+      "id": "edge.c1e86dfffeb023247dfa",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_user_assigned_identity.main",
+      "via": "azurerm_role_assignment.identity_openai"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.storage",
+      "id": "edge.d044fb0274c96666ccca",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 60,
+        "line": 60,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_monitor_diagnostic_setting.storage"
+    },
+    {
+      "detailId": "",
+      "field": "scope",
+      "from": "azurerm_role_assignment.identity_storage_blob",
+      "id": "edge.d9293f3492dafd7dc7cb",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 35,
+        "line": 35,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_role_assignment.identity_storage_blob"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_service_plan.func",
+      "id": "edge.dfdeabcb8ed08dcad142",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_service_plan.func"
+    },
+    {
+      "detailId": "",
+      "field": "storage_account_access_key",
+      "from": "azurerm_linux_function_app.rag",
+      "id": "edge.e1dc83a296461cbff2ed",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_linux_function_app.rag"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_application_insights.main",
+      "id": "edge.e398f286acddc07388d3",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_application_insights.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_cognitive_account.openai",
+      "id": "edge.eecca64689ad540b4f44",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_cognitive_account.openai"
+    },
+    {
+      "detailId": "",
+      "field": "log_analytics_workspace_id",
+      "from": "azurerm_monitor_diagnostic_setting.openai",
+      "id": "edge.f4cd8c2fc1ecfe3d8077",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 37,
+        "line": 37,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_monitor_diagnostic_setting.openai"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_application_insights.main",
+      "id": "edge.f64be8260ac24ab4244d",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 23,
+        "line": 23,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_application_insights.main"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.openai",
+      "id": "edge.f765658759af740454fc",
+      "kind": "configured-reference",
+      "referenceOnly": false,
+      "source": {
+        "endLine": 36,
+        "line": 36,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_cognitive_account.openai",
+      "via": "azurerm_monitor_diagnostic_setting.openai"
+    }
+  ],
+  "resources": [
+    {
+      "address": "azurerm_application_insights.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.0f689b30729fe7c95c9a",
+      "localName": "main",
+      "resourceType": "azurerm_application_insights",
+      "role": "service",
+      "source": {
+        "endLine": 27,
+        "line": 19,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "application insights",
+      "values": {
+        "application_type": {
+          "references": [],
+          "source": {
+            "endLine": 25,
+            "line": 25,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "web"
+        },
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 20,
+            "line": 20,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 23,
+            "line": 23,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.app_insights_name",
+          "references": [
+            "local.app_insights_name"
+          ],
+          "source": {
+            "endLine": 21,
+            "line": 21,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 22,
+            "line": 22,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 24,
+            "line": 24,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_cognitive_account.openai",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.9fe531bf7a8d5b0ade0f",
+      "localName": "openai",
+      "resourceType": "azurerm_cognitive_account",
+      "role": "service",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "typeLabel": "cognitive account",
+      "values": {
+        "custom_subdomain_name": {
+          "display": "local.openai_name",
+          "references": [
+            "local.openai_name"
+          ],
+          "source": {
+            "endLine": 11,
+            "line": 11,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "kind": {
+          "references": [],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "OpenAI"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.openai_name",
+          "references": [
+            "local.openai_name"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku_name": {
+          "display": "var.openai_sku",
+          "references": [
+            "var.openai_sku"
+          ],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_cognitive_deployment.models",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.a05eda92453a44955a01",
+          "kind": "model",
+          "source": {
+            "endLine": 24,
+            "line": 20,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "values": {
+            "format": {
+              "references": [],
+              "source": {
+                "endLine": 21,
+                "line": 21,
+                "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "OpenAI"
+            },
+            "name": {
+              "display": "each.value.model",
+              "references": [
+                "each.value"
+              ],
+              "source": {
+                "endLine": 22,
+                "line": 22,
+                "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "version": {
+              "display": "each.value.version",
+              "references": [
+                "each.value"
+              ],
+              "source": {
+                "endLine": 23,
+                "line": 23,
+                "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.1866ba69cb0fc1c3efba",
+          "kind": "scale",
+          "source": {
+            "endLine": 29,
+            "line": 26,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "values": {
+            "capacity": {
+              "display": "each.value.capacity",
+              "references": [
+                "each.value"
+              ],
+              "source": {
+                "endLine": 28,
+                "line": 28,
+                "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "type": {
+              "references": [],
+              "source": {
+                "endLine": 27,
+                "line": 27,
+                "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Standard"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.5155b4971b3d8caf8a33",
+      "localName": "models",
+      "resourceType": "azurerm_cognitive_deployment",
+      "role": "service",
+      "source": {
+        "endLine": 30,
+        "line": 15,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "typeLabel": "cognitive deployment",
+      "values": {
+        "cognitive_account_id": {
+          "display": "azurerm_cognitive_account.openai.id",
+          "references": [
+            "azurerm_cognitive_account.openai"
+          ],
+          "source": {
+            "endLine": 18,
+            "line": 18,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "for_each": {
+          "display": "{for d in var.openai_deployments : d.name => d}",
+          "references": [
+            "d.name",
+            "var.openai_deployments"
+          ],
+          "source": {
+            "endLine": 16,
+            "line": 16,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "each.value.name",
+          "references": [
+            "each.value"
+          ],
+          "source": {
+            "endLine": 17,
+            "line": 17,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.4a20c09938c07d331341",
+          "kind": "network_acls",
+          "source": {
+            "endLine": 19,
+            "line": 16,
+            "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+            "precision": "block"
+          },
+          "values": {
+            "bypass": {
+              "references": [],
+              "source": {
+                "endLine": 18,
+                "line": 18,
+                "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AzureServices"
+            },
+            "default_action": {
+              "references": [],
+              "source": {
+                "endLine": 17,
+                "line": 17,
+                "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Allow"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.f5f5187813bac56e161b",
+      "localName": "main",
+      "resourceType": "azurerm_key_vault",
+      "role": "service",
+      "source": {
+        "endLine": 20,
+        "line": 5,
+        "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+        "precision": "block"
+      },
+      "typeLabel": "key vault",
+      "values": {
+        "enable_rbac_authorization": {
+          "references": [],
+          "source": {
+            "endLine": 11,
+            "line": 11,
+            "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.key_vault_name",
+          "references": [
+            "local.key_vault_name"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "purge_protection_enabled": {
+          "references": [],
+          "source": {
+            "endLine": 13,
+            "line": 13,
+            "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku_name": {
+          "references": [],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "standard"
+        },
+        "soft_delete_retention_days": {
+          "references": [],
+          "source": {
+            "endLine": 12,
+            "line": 12,
+            "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": 90
+        }
+      }
+    },
+    {
+      "address": "azurerm_linux_function_app.rag",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.fb006b8c68b208010094",
+          "kind": "identity",
+          "source": {
+            "endLine": 28,
+            "line": 25,
+            "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+            "precision": "block"
+          },
+          "values": {
+            "identity_ids": {
+              "display": "[azurerm_user_assigned_identity.main.id]",
+              "references": [
+                "azurerm_user_assigned_identity.main"
+              ],
+              "source": {
+                "endLine": 27,
+                "line": 27,
+                "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+                "precision": "block"
+              },
+              "state": "expression"
+            },
+            "type": {
+              "references": [],
+              "source": {
+                "endLine": 26,
+                "line": 26,
+                "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "UserAssigned"
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "id": "detail.553447c93afca0b10740",
+              "kind": "application_stack",
+              "source": {
+                "endLine": 36,
+                "line": 34,
+                "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+                "precision": "block"
+              },
+              "values": {
+                "python_version": {
+                  "references": [],
+                  "source": {
+                    "endLine": 35,
+                    "line": 35,
+                    "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": "3.11"
+                }
+              }
+            }
+          ],
+          "id": "detail.ec03474c5de374b7f9b6",
+          "kind": "site_config",
+          "source": {
+            "endLine": 37,
+            "line": 30,
+            "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+            "precision": "block"
+          },
+          "values": {}
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.27be8c2427281c9f4c73",
+      "localName": "rag",
+      "resourceType": "azurerm_linux_function_app",
+      "role": "service",
+      "source": {
+        "endLine": 47,
+        "line": 15,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "typeLabel": "linux function app",
+      "values": {
+        "count": {
+          "display": "var.deploy_function_app ? 1 : 0",
+          "references": [
+            "var.deploy_function_app"
+          ],
+          "source": {
+            "endLine": 16,
+            "line": 16,
+            "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 19,
+            "line": 19,
+            "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.func_app_name",
+          "references": [
+            "local.func_app_name"
+          ],
+          "source": {
+            "endLine": 17,
+            "line": 17,
+            "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 18,
+            "line": 18,
+            "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "service_plan_id": {
+          "display": "azurerm_service_plan.func[0].id",
+          "references": [
+            "azurerm_service_plan.func"
+          ],
+          "source": {
+            "endLine": 20,
+            "line": 20,
+            "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "storage_account_name": {
+          "display": "azurerm_storage_account.main.name",
+          "references": [
+            "azurerm_storage_account.main"
+          ],
+          "source": {
+            "endLine": 21,
+            "line": 21,
+            "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.9a4fb131fe3e7a4ed560",
+      "localName": "main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "role": "service",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "log analytics workspace",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.log_analytics_name",
+          "references": [
+            "local.log_analytics_name"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "retention_in_days": {
+          "display": "local.log_retention_days",
+          "references": [
+            "local.log_retention_days"
+          ],
+          "source": {
+            "endLine": 11,
+            "line": 11,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "references": [],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "PerGB2018"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.openai",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.b70f55f76155552f6116",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 41,
+            "line": 39,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 40,
+                "line": 40,
+                "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Audit"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.6ce0591e04fd85b55c17",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 45,
+            "line": 43,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 44,
+                "line": 44,
+                "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "RequestResponse"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.7ad8e42eda455ee864d6",
+          "kind": "metric",
+          "source": {
+            "endLine": 50,
+            "line": 47,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 48,
+                "line": 48,
+                "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllMetrics"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 49,
+                "line": 49,
+                "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.5b367eddb83d0e8a3951",
+      "localName": "openai",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 51,
+        "line": 33,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 34,
+            "line": 34,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 37,
+            "line": 37,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, var.project_name",
+          "references": [
+            "local.environment",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 35,
+            "line": 35,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "target_resource_id": {
+          "display": "azurerm_cognitive_account.openai.id",
+          "references": [
+            "azurerm_cognitive_account.openai"
+          ],
+          "source": {
+            "endLine": 36,
+            "line": 36,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.search",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.009f59e771f396679ce3",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 54,
+            "line": 52,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 53,
+                "line": 53,
+                "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "OperationLogs"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.e6bc08c7a86565c6cb36",
+          "kind": "metric",
+          "source": {
+            "endLine": 59,
+            "line": 56,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 57,
+                "line": 57,
+                "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllMetrics"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 58,
+                "line": 58,
+                "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.ab31d4649ae081dab01a",
+      "localName": "search",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 60,
+        "line": 47,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "log_analytics_workspace_id": {
+          "display": "try(azurerm_log_analytics_workspace.main[0].id, null)",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 50,
+            "line": 50,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, var.project_name",
+          "references": [
+            "local.environment",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 48,
+            "line": 48,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "target_resource_id": {
+          "display": "azurerm_search_service.main.id",
+          "references": [
+            "azurerm_search_service.main"
+          ],
+          "source": {
+            "endLine": 49,
+            "line": 49,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.storage",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.b3779a63c926624aabf3",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 65,
+            "line": 63,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 64,
+                "line": 64,
+                "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "StorageRead"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.4b888816d3cb30904474",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 69,
+            "line": 67,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 68,
+                "line": 68,
+                "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "StorageWrite"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.fef36775e73fe52a47f0",
+          "kind": "metric",
+          "source": {
+            "endLine": 74,
+            "line": 71,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 72,
+                "line": 72,
+                "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Transaction"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 73,
+                "line": 73,
+                "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.64c41f98ed4fdc4ff21f",
+      "localName": "storage",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 75,
+        "line": 57,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 58,
+            "line": 58,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 61,
+            "line": 61,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment, var.project_name",
+          "references": [
+            "local.environment",
+            "var.project_name"
+          ],
+          "source": {
+            "endLine": 59,
+            "line": 59,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "target_resource_id": {
+          "display": "Unresolved expression; references: azurerm_storage_account.main",
+          "references": [
+            "azurerm_storage_account.main"
+          ],
+          "source": {
+            "endLine": 60,
+            "line": 60,
+            "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.96f5bb84c9b70c292230",
+      "localName": "main",
+      "resourceType": "azurerm_resource_group",
+      "role": "scope",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "ai-ml/azure-ai-foundry-rag/resource-group.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Resource group",
+      "values": {
+        "location": {
+          "display": "local.location",
+          "references": [
+            "local.location"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "ai-ml/azure-ai-foundry-rag/resource-group.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.resource_group_name",
+          "references": [
+            "local.resource_group_name"
+          ],
+          "source": {
+            "endLine": 2,
+            "line": 2,
+            "path": "ai-ml/azure-ai-foundry-rag/resource-group.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_role_assignment.identity_kv_secrets",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.01bc8083a95121ad6ca6",
+      "localName": "identity_kv_secrets",
+      "resourceType": "azurerm_role_assignment",
+      "role": "service",
+      "source": {
+        "endLine": 44,
+        "line": 40,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "typeLabel": "role assignment",
+      "values": {
+        "principal_id": {
+          "display": "azurerm_user_assigned_identity.main.principal_id",
+          "references": [
+            "azurerm_user_assigned_identity.main"
+          ],
+          "source": {
+            "endLine": 43,
+            "line": 43,
+            "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "role_definition_name": {
+          "references": [],
+          "source": {
+            "endLine": 42,
+            "line": 42,
+            "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Key Vault Secrets User"
+        },
+        "scope": {
+          "display": "azurerm_key_vault.main.id",
+          "references": [
+            "azurerm_key_vault.main"
+          ],
+          "source": {
+            "endLine": 41,
+            "line": 41,
+            "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_role_assignment.identity_openai",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.42793540c7fe3fca3149",
+      "localName": "identity_openai",
+      "resourceType": "azurerm_role_assignment",
+      "role": "service",
+      "source": {
+        "endLine": 20,
+        "line": 16,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "typeLabel": "role assignment",
+      "values": {
+        "principal_id": {
+          "display": "azurerm_user_assigned_identity.main.principal_id",
+          "references": [
+            "azurerm_user_assigned_identity.main"
+          ],
+          "source": {
+            "endLine": 19,
+            "line": 19,
+            "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "role_definition_name": {
+          "references": [],
+          "source": {
+            "endLine": 18,
+            "line": 18,
+            "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Cognitive Services OpenAI User"
+        },
+        "scope": {
+          "display": "azurerm_cognitive_account.openai.id",
+          "references": [
+            "azurerm_cognitive_account.openai"
+          ],
+          "source": {
+            "endLine": 17,
+            "line": 17,
+            "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_role_assignment.identity_search_index",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.791d64d9bf5a896f893d",
+      "localName": "identity_search_index",
+      "resourceType": "azurerm_role_assignment",
+      "role": "service",
+      "source": {
+        "endLine": 26,
+        "line": 22,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "typeLabel": "role assignment",
+      "values": {
+        "principal_id": {
+          "display": "azurerm_user_assigned_identity.main.principal_id",
+          "references": [
+            "azurerm_user_assigned_identity.main"
+          ],
+          "source": {
+            "endLine": 25,
+            "line": 25,
+            "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "role_definition_name": {
+          "references": [],
+          "source": {
+            "endLine": 24,
+            "line": 24,
+            "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Search Index Data Contributor"
+        },
+        "scope": {
+          "display": "azurerm_search_service.main.id",
+          "references": [
+            "azurerm_search_service.main"
+          ],
+          "source": {
+            "endLine": 23,
+            "line": 23,
+            "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_role_assignment.identity_search_service",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.8539d6312e146e4bc550",
+      "localName": "identity_search_service",
+      "resourceType": "azurerm_role_assignment",
+      "role": "service",
+      "source": {
+        "endLine": 32,
+        "line": 28,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "typeLabel": "role assignment",
+      "values": {
+        "principal_id": {
+          "display": "azurerm_user_assigned_identity.main.principal_id",
+          "references": [
+            "azurerm_user_assigned_identity.main"
+          ],
+          "source": {
+            "endLine": 31,
+            "line": 31,
+            "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "role_definition_name": {
+          "references": [],
+          "source": {
+            "endLine": 30,
+            "line": 30,
+            "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Search Service Contributor"
+        },
+        "scope": {
+          "display": "azurerm_search_service.main.id",
+          "references": [
+            "azurerm_search_service.main"
+          ],
+          "source": {
+            "endLine": 29,
+            "line": 29,
+            "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_role_assignment.identity_storage_blob",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.ba719b6bb6ae88963023",
+      "localName": "identity_storage_blob",
+      "resourceType": "azurerm_role_assignment",
+      "role": "service",
+      "source": {
+        "endLine": 38,
+        "line": 34,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "typeLabel": "role assignment",
+      "values": {
+        "principal_id": {
+          "display": "azurerm_user_assigned_identity.main.principal_id",
+          "references": [
+            "azurerm_user_assigned_identity.main"
+          ],
+          "source": {
+            "endLine": 37,
+            "line": 37,
+            "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "role_definition_name": {
+          "references": [],
+          "source": {
+            "endLine": 36,
+            "line": 36,
+            "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Storage Blob Data Contributor"
+        },
+        "scope": {
+          "display": "azurerm_storage_account.main.id",
+          "references": [
+            "azurerm_storage_account.main"
+          ],
+          "source": {
+            "endLine": 35,
+            "line": 35,
+            "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_search_service.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.a349864569b32a11e2c3",
+      "localName": "main",
+      "resourceType": "azurerm_search_service",
+      "role": "service",
+      "source": {
+        "endLine": 45,
+        "line": 36,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "typeLabel": "search service",
+      "values": {
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 39,
+            "line": 39,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.ai_search_name",
+          "references": [
+            "local.ai_search_name"
+          ],
+          "source": {
+            "endLine": 37,
+            "line": 37,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "partition_count": {
+          "display": "var.ai_search_partition_count",
+          "references": [
+            "var.ai_search_partition_count"
+          ],
+          "source": {
+            "endLine": 42,
+            "line": 42,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "replica_count": {
+          "display": "var.ai_search_replica_count",
+          "references": [
+            "var.ai_search_replica_count"
+          ],
+          "source": {
+            "endLine": 41,
+            "line": 41,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 38,
+            "line": 38,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "semantic_search_sku": {
+          "display": "var.semantic_search_sku",
+          "references": [
+            "var.semantic_search_sku"
+          ],
+          "source": {
+            "endLine": 43,
+            "line": 43,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "display": "var.ai_search_sku",
+          "references": [
+            "var.ai_search_sku"
+          ],
+          "source": {
+            "endLine": 40,
+            "line": 40,
+            "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_service_plan.func",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.cd3b1532e745a08dfeab",
+      "localName": "func",
+      "resourceType": "azurerm_service_plan",
+      "role": "service",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "typeLabel": "service plan",
+      "values": {
+        "count": {
+          "display": "var.deploy_function_app ? 1 : 0",
+          "references": [
+            "var.deploy_function_app"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.func_plan_name",
+          "references": [
+            "local.func_plan_name"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "os_type": {
+          "references": [],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Linux"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku_name": {
+          "display": "var.function_app_sku",
+          "references": [
+            "var.function_app_sku"
+          ],
+          "source": {
+            "endLine": 11,
+            "line": 11,
+            "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_account.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.a3ac0fd7376f11220df7",
+          "kind": "blob_properties",
+          "source": {
+            "endLine": 17,
+            "line": 15,
+            "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+            "precision": "block"
+          },
+          "values": {
+            "versioning_enabled": {
+              "references": [],
+              "source": {
+                "endLine": 16,
+                "line": 16,
+                "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.74bebca28afd2d00a6e9",
+          "kind": "network_rules",
+          "source": {
+            "endLine": 22,
+            "line": 19,
+            "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+            "precision": "block"
+          },
+          "values": {
+            "bypass": {
+              "references": [],
+              "source": {
+                "endLine": 21,
+                "line": 21,
+                "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": [
+                "AzureServices"
+              ]
+            },
+            "default_action": {
+              "references": [],
+              "source": {
+                "endLine": 20,
+                "line": 20,
+                "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Allow"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.f11b79d1b09fe0f2101d",
+      "localName": "main",
+      "resourceType": "azurerm_storage_account",
+      "role": "service",
+      "source": {
+        "endLine": 23,
+        "line": 5,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "typeLabel": "storage account",
+      "values": {
+        "account_replication_type": {
+          "references": [],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "LRS"
+        },
+        "account_tier": {
+          "references": [],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "Standard"
+        },
+        "allow_nested_items_to_be_public": {
+          "references": [],
+          "source": {
+            "endLine": 12,
+            "line": 12,
+            "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": false
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "min_tls_version": {
+          "references": [],
+          "source": {
+            "endLine": 11,
+            "line": 11,
+            "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "TLS1_2"
+        },
+        "name": {
+          "display": "local.storage_name",
+          "references": [
+            "local.storage_name"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_container.chunks",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.71e8160a581713ab5c79",
+      "localName": "chunks",
+      "resourceType": "azurerm_storage_container",
+      "role": "service",
+      "source": {
+        "endLine": 37,
+        "line": 33,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "typeLabel": "storage container",
+      "values": {
+        "container_access_type": {
+          "references": [],
+          "source": {
+            "endLine": 36,
+            "line": 36,
+            "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "private"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 34,
+            "line": 34,
+            "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "chunks"
+        },
+        "storage_account_name": {
+          "display": "azurerm_storage_account.main.name",
+          "references": [
+            "azurerm_storage_account.main"
+          ],
+          "source": {
+            "endLine": 35,
+            "line": 35,
+            "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_container.documents",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.9f24afa8ae583b66c9e6",
+      "localName": "documents",
+      "resourceType": "azurerm_storage_container",
+      "role": "service",
+      "source": {
+        "endLine": 30,
+        "line": 26,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "typeLabel": "storage container",
+      "values": {
+        "container_access_type": {
+          "references": [],
+          "source": {
+            "endLine": 29,
+            "line": 29,
+            "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "private"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 27,
+            "line": 27,
+            "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "documents"
+        },
+        "storage_account_name": {
+          "display": "azurerm_storage_account.main.name",
+          "references": [
+            "azurerm_storage_account.main"
+          ],
+          "source": {
+            "endLine": 28,
+            "line": 28,
+            "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.9ebbb533a90fc2d9f3cd",
+      "localName": "main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "role": "service",
+      "source": {
+        "endLine": 10,
+        "line": 5,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "typeLabel": "user assigned identity",
+      "values": {
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.identity_name",
+          "references": [
+            "local.identity_name"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "random_string.suffix",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.4a26497c0ed471693ba8",
+      "localName": "suffix",
+      "resourceType": "random_string",
+      "role": "service",
+      "source": {
+        "endLine": 7,
+        "line": 3,
+        "path": "ai-ml/azure-ai-foundry-rag/locals.tf",
+        "precision": "block"
+      },
+      "typeLabel": "random string",
+      "values": {
+        "length": {
+          "references": [],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "ai-ml/azure-ai-foundry-rag/locals.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": 6
+        },
+        "upper": {
+          "references": [],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "ai-ml/azure-ai-foundry-rag/locals.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": false
+        }
+      }
+    }
+  ],
+  "settings": [
+    {
+      "block": "resource",
+      "field": "application_type",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 25,
+        "line": 25,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "web",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 25,
+          "line": 25,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "web"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_monitoring ? 1 : 0 [INPUT DEFAULT: var.enable_monitoring default true]",
+      "value": {
+        "display": "var.enable_monitoring ? 1 : 0",
+        "references": [
+          "var.enable_monitoring"
+        ],
+        "source": {
+          "endLine": 20,
+          "line": 20,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 23,
+        "line": 23,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 23,
+          "line": 23,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 21,
+        "line": 21,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "local.app_insights_name",
+      "value": {
+        "display": "local.app_insights_name",
+        "references": [
+          "local.app_insights_name"
+        ],
+        "source": {
+          "endLine": 21,
+          "line": 21,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 22,
+          "line": 22,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "workspace_id",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 24,
+        "line": 24,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_log_analytics_workspace.main[0].id",
+      "value": {
+        "display": "azurerm_log_analytics_workspace.main[0].id",
+        "references": [
+          "azurerm_log_analytics_workspace.main"
+        ],
+        "source": {
+          "endLine": 24,
+          "line": 24,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "custom_subdomain_name",
+      "resource": "azurerm_cognitive_account.openai",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "local.openai_name",
+      "value": {
+        "display": "local.openai_name",
+        "references": [
+          "local.openai_name"
+        ],
+        "source": {
+          "endLine": 11,
+          "line": 11,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "kind",
+      "resource": "azurerm_cognitive_account.openai",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "OpenAI",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 9,
+          "line": 9,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "OpenAI"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_cognitive_account.openai",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 7,
+          "line": 7,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_cognitive_account.openai",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "local.openai_name",
+      "value": {
+        "display": "local.openai_name",
+        "references": [
+          "local.openai_name"
+        ],
+        "source": {
+          "endLine": 6,
+          "line": 6,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_cognitive_account.openai",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 8,
+          "line": 8,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "sku_name",
+      "resource": "azurerm_cognitive_account.openai",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "var.openai_sku [INPUT DEFAULT: var.openai_sku default S0]",
+      "value": {
+        "display": "var.openai_sku",
+        "references": [
+          "var.openai_sku"
+        ],
+        "source": {
+          "endLine": 10,
+          "line": 10,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "cognitive_account_id",
+      "resource": "azurerm_cognitive_deployment.models",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_cognitive_account.openai.id",
+      "value": {
+        "display": "azurerm_cognitive_account.openai.id",
+        "references": [
+          "azurerm_cognitive_account.openai"
+        ],
+        "source": {
+          "endLine": 18,
+          "line": 18,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "for_each",
+      "resource": "azurerm_cognitive_deployment.models",
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "{for d in var.openai_deployments : d.name => d} [INPUT DEFAULT: var.openai_deployments default [{\"capacity\": 10, \"model\": \"gpt-4o\", \"name\": \"gpt-4o\", \"version\": \"2024-11-20\"}, {\"capacity\": 30, \"model\": \"text-embedding-3-large\", \"name\": \"text-embedding-3-large\", \"version\": \"1\"}]]",
+      "value": {
+        "display": "{for d in var.openai_deployments : d.name => d}",
+        "references": [
+          "d.name",
+          "var.openai_deployments"
+        ],
+        "source": {
+          "endLine": 16,
+          "line": 16,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_cognitive_deployment.models",
+      "source": {
+        "endLine": 17,
+        "line": 17,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "each.value.name",
+      "value": {
+        "display": "each.value.name",
+        "references": [
+          "each.value"
+        ],
+        "source": {
+          "endLine": 17,
+          "line": 17,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/model[@L20]",
+      "field": "format",
+      "resource": "azurerm_cognitive_deployment.models",
+      "source": {
+        "endLine": 21,
+        "line": 21,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "OpenAI",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 21,
+          "line": 21,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "OpenAI"
+      }
+    },
+    {
+      "block": "resource/model[@L20]",
+      "field": "name",
+      "resource": "azurerm_cognitive_deployment.models",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "each.value.model",
+      "value": {
+        "display": "each.value.model",
+        "references": [
+          "each.value"
+        ],
+        "source": {
+          "endLine": 22,
+          "line": 22,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/model[@L20]",
+      "field": "version",
+      "resource": "azurerm_cognitive_deployment.models",
+      "source": {
+        "endLine": 23,
+        "line": 23,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "each.value.version",
+      "value": {
+        "display": "each.value.version",
+        "references": [
+          "each.value"
+        ],
+        "source": {
+          "endLine": 23,
+          "line": 23,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/scale[@L26]",
+      "field": "capacity",
+      "resource": "azurerm_cognitive_deployment.models",
+      "source": {
+        "endLine": 28,
+        "line": 28,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "each.value.capacity",
+      "value": {
+        "display": "each.value.capacity",
+        "references": [
+          "each.value"
+        ],
+        "source": {
+          "endLine": 28,
+          "line": 28,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/scale[@L26]",
+      "field": "type",
+      "resource": "azurerm_cognitive_deployment.models",
+      "source": {
+        "endLine": 27,
+        "line": 27,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "Standard",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 27,
+          "line": 27,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Standard"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "enable_rbac_authorization",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 11,
+          "line": 11,
+          "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 8,
+          "line": 8,
+          "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+        "precision": "block"
+      },
+      "text": "local.key_vault_name",
+      "value": {
+        "display": "local.key_vault_name",
+        "references": [
+          "local.key_vault_name"
+        ],
+        "source": {
+          "endLine": 6,
+          "line": 6,
+          "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "purge_protection_enabled",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 13,
+        "line": 13,
+        "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 13,
+          "line": 13,
+          "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 7,
+          "line": 7,
+          "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "sku_name",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+        "precision": "block"
+      },
+      "text": "standard",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 10,
+          "line": 10,
+          "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "standard"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "soft_delete_retention_days",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+        "precision": "block"
+      },
+      "text": "90",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 12,
+          "line": 12,
+          "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 90
+      }
+    },
+    {
+      "block": "resource/network_acls[@L16]",
+      "field": "bypass",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+        "precision": "block"
+      },
+      "text": "AzureServices",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 18,
+          "line": 18,
+          "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AzureServices"
+      }
+    },
+    {
+      "block": "resource/network_acls[@L16]",
+      "field": "default_action",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 17,
+        "line": 17,
+        "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+        "precision": "block"
+      },
+      "text": "Allow",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 17,
+          "line": 17,
+          "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Allow"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_linux_function_app.rag",
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "text": "var.deploy_function_app ? 1 : 0 [INPUT DEFAULT: var.deploy_function_app default true]",
+      "value": {
+        "display": "var.deploy_function_app ? 1 : 0",
+        "references": [
+          "var.deploy_function_app"
+        ],
+        "source": {
+          "endLine": 16,
+          "line": 16,
+          "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_linux_function_app.rag",
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 19,
+          "line": 19,
+          "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_linux_function_app.rag",
+      "source": {
+        "endLine": 17,
+        "line": 17,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "text": "local.func_app_name",
+      "value": {
+        "display": "local.func_app_name",
+        "references": [
+          "local.func_app_name"
+        ],
+        "source": {
+          "endLine": 17,
+          "line": 17,
+          "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_linux_function_app.rag",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 18,
+          "line": 18,
+          "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "service_plan_id",
+      "resource": "azurerm_linux_function_app.rag",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_service_plan.func[0].id",
+      "value": {
+        "display": "azurerm_service_plan.func[0].id",
+        "references": [
+          "azurerm_service_plan.func"
+        ],
+        "source": {
+          "endLine": 20,
+          "line": 20,
+          "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "storage_account_name",
+      "resource": "azurerm_linux_function_app.rag",
+      "source": {
+        "endLine": 21,
+        "line": 21,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_storage_account.main.name",
+      "value": {
+        "display": "azurerm_storage_account.main.name",
+        "references": [
+          "azurerm_storage_account.main"
+        ],
+        "source": {
+          "endLine": 21,
+          "line": 21,
+          "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/identity[@L25]",
+      "field": "identity_ids",
+      "resource": "azurerm_linux_function_app.rag",
+      "source": {
+        "endLine": 27,
+        "line": 27,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "text": "[azurerm_user_assigned_identity.main.id]",
+      "value": {
+        "display": "[azurerm_user_assigned_identity.main.id]",
+        "references": [
+          "azurerm_user_assigned_identity.main"
+        ],
+        "source": {
+          "endLine": 27,
+          "line": 27,
+          "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/identity[@L25]",
+      "field": "type",
+      "resource": "azurerm_linux_function_app.rag",
+      "source": {
+        "endLine": 26,
+        "line": 26,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "text": "UserAssigned",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 26,
+          "line": 26,
+          "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "UserAssigned"
+      }
+    },
+    {
+      "block": "resource/site_config[@L30]/application_stack[@L34]",
+      "field": "python_version",
+      "resource": "azurerm_linux_function_app.rag",
+      "source": {
+        "endLine": 35,
+        "line": 35,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "text": "3.11",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 35,
+          "line": 35,
+          "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "3.11"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_monitoring ? 1 : 0 [INPUT DEFAULT: var.enable_monitoring default true]",
+      "value": {
+        "display": "var.enable_monitoring ? 1 : 0",
+        "references": [
+          "var.enable_monitoring"
+        ],
+        "source": {
+          "endLine": 6,
+          "line": 6,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 9,
+          "line": 9,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "local.log_analytics_name",
+      "value": {
+        "display": "local.log_analytics_name",
+        "references": [
+          "local.log_analytics_name"
+        ],
+        "source": {
+          "endLine": 7,
+          "line": 7,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 8,
+          "line": 8,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "retention_in_days",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "local.log_retention_days",
+      "value": {
+        "display": "local.log_retention_days",
+        "references": [
+          "local.log_retention_days"
+        ],
+        "source": {
+          "endLine": 11,
+          "line": 11,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "sku",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "PerGB2018",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 10,
+          "line": 10,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "PerGB2018"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_monitor_diagnostic_setting.openai",
+      "source": {
+        "endLine": 34,
+        "line": 34,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_monitoring ? 1 : 0 [INPUT DEFAULT: var.enable_monitoring default true]",
+      "value": {
+        "display": "var.enable_monitoring ? 1 : 0",
+        "references": [
+          "var.enable_monitoring"
+        ],
+        "source": {
+          "endLine": 34,
+          "line": 34,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "log_analytics_workspace_id",
+      "resource": "azurerm_monitor_diagnostic_setting.openai",
+      "source": {
+        "endLine": 37,
+        "line": 37,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_log_analytics_workspace.main[0].id",
+      "value": {
+        "display": "azurerm_log_analytics_workspace.main[0].id",
+        "references": [
+          "azurerm_log_analytics_workspace.main"
+        ],
+        "source": {
+          "endLine": 37,
+          "line": 37,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_monitor_diagnostic_setting.openai",
+      "source": {
+        "endLine": 35,
+        "line": 35,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, var.project_name",
+        "references": [
+          "local.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 35,
+          "line": 35,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "target_resource_id",
+      "resource": "azurerm_monitor_diagnostic_setting.openai",
+      "source": {
+        "endLine": 36,
+        "line": 36,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_cognitive_account.openai.id",
+      "value": {
+        "display": "azurerm_cognitive_account.openai.id",
+        "references": [
+          "azurerm_cognitive_account.openai"
+        ],
+        "source": {
+          "endLine": 36,
+          "line": 36,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/enabled_log[@L39]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.openai",
+      "source": {
+        "endLine": 40,
+        "line": 40,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "Audit",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 40,
+          "line": 40,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Audit"
+      }
+    },
+    {
+      "block": "resource/enabled_log[@L43]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.openai",
+      "source": {
+        "endLine": 44,
+        "line": 44,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "RequestResponse",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 44,
+          "line": 44,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "RequestResponse"
+      }
+    },
+    {
+      "block": "resource/metric[@L47]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.openai",
+      "source": {
+        "endLine": 48,
+        "line": 48,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "AllMetrics",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 48,
+          "line": 48,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AllMetrics"
+      }
+    },
+    {
+      "block": "resource/metric[@L47]",
+      "field": "enabled",
+      "resource": "azurerm_monitor_diagnostic_setting.openai",
+      "source": {
+        "endLine": 49,
+        "line": 49,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 49,
+          "line": 49,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "log_analytics_workspace_id",
+      "resource": "azurerm_monitor_diagnostic_setting.search",
+      "source": {
+        "endLine": 50,
+        "line": 50,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "try(azurerm_log_analytics_workspace.main[0].id, null)",
+      "value": {
+        "display": "try(azurerm_log_analytics_workspace.main[0].id, null)",
+        "references": [
+          "azurerm_log_analytics_workspace.main"
+        ],
+        "source": {
+          "endLine": 50,
+          "line": 50,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_monitor_diagnostic_setting.search",
+      "source": {
+        "endLine": 48,
+        "line": 48,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, var.project_name",
+        "references": [
+          "local.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 48,
+          "line": 48,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "target_resource_id",
+      "resource": "azurerm_monitor_diagnostic_setting.search",
+      "source": {
+        "endLine": 49,
+        "line": 49,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_search_service.main.id",
+      "value": {
+        "display": "azurerm_search_service.main.id",
+        "references": [
+          "azurerm_search_service.main"
+        ],
+        "source": {
+          "endLine": 49,
+          "line": 49,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/enabled_log[@L52]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.search",
+      "source": {
+        "endLine": 53,
+        "line": 53,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "OperationLogs",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 53,
+          "line": 53,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "OperationLogs"
+      }
+    },
+    {
+      "block": "resource/metric[@L56]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.search",
+      "source": {
+        "endLine": 57,
+        "line": 57,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "AllMetrics",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 57,
+          "line": 57,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "AllMetrics"
+      }
+    },
+    {
+      "block": "resource/metric[@L56]",
+      "field": "enabled",
+      "resource": "azurerm_monitor_diagnostic_setting.search",
+      "source": {
+        "endLine": 58,
+        "line": 58,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 58,
+          "line": 58,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_monitor_diagnostic_setting.storage",
+      "source": {
+        "endLine": 58,
+        "line": 58,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "var.enable_monitoring ? 1 : 0 [INPUT DEFAULT: var.enable_monitoring default true]",
+      "value": {
+        "display": "var.enable_monitoring ? 1 : 0",
+        "references": [
+          "var.enable_monitoring"
+        ],
+        "source": {
+          "endLine": 58,
+          "line": 58,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "log_analytics_workspace_id",
+      "resource": "azurerm_monitor_diagnostic_setting.storage",
+      "source": {
+        "endLine": 61,
+        "line": 61,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_log_analytics_workspace.main[0].id",
+      "value": {
+        "display": "azurerm_log_analytics_workspace.main[0].id",
+        "references": [
+          "azurerm_log_analytics_workspace.main"
+        ],
+        "source": {
+          "endLine": 61,
+          "line": 61,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_monitor_diagnostic_setting.storage",
+      "source": {
+        "endLine": 59,
+        "line": 59,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: local.environment, var.project_name",
+      "value": {
+        "display": "Unresolved expression; references: local.environment, var.project_name",
+        "references": [
+          "local.environment",
+          "var.project_name"
+        ],
+        "source": {
+          "endLine": 59,
+          "line": 59,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "target_resource_id",
+      "resource": "azurerm_monitor_diagnostic_setting.storage",
+      "source": {
+        "endLine": 60,
+        "line": 60,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "Unresolved expression; references: azurerm_storage_account.main",
+      "value": {
+        "display": "Unresolved expression; references: azurerm_storage_account.main",
+        "references": [
+          "azurerm_storage_account.main"
+        ],
+        "source": {
+          "endLine": 60,
+          "line": 60,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/enabled_log[@L63]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.storage",
+      "source": {
+        "endLine": 64,
+        "line": 64,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "StorageRead",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 64,
+          "line": 64,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "StorageRead"
+      }
+    },
+    {
+      "block": "resource/enabled_log[@L67]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.storage",
+      "source": {
+        "endLine": 68,
+        "line": 68,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "StorageWrite",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 68,
+          "line": 68,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "StorageWrite"
+      }
+    },
+    {
+      "block": "resource/metric[@L71]",
+      "field": "category",
+      "resource": "azurerm_monitor_diagnostic_setting.storage",
+      "source": {
+        "endLine": 72,
+        "line": 72,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "Transaction",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 72,
+          "line": 72,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Transaction"
+      }
+    },
+    {
+      "block": "resource/metric[@L71]",
+      "field": "enabled",
+      "resource": "azurerm_monitor_diagnostic_setting.storage",
+      "source": {
+        "endLine": 73,
+        "line": 73,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 73,
+          "line": 73,
+          "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "ai-ml/azure-ai-foundry-rag/resource-group.tf",
+        "precision": "block"
+      },
+      "text": "local.location",
+      "value": {
+        "display": "local.location",
+        "references": [
+          "local.location"
+        ],
+        "source": {
+          "endLine": 3,
+          "line": 3,
+          "path": "ai-ml/azure-ai-foundry-rag/resource-group.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 2,
+        "line": 2,
+        "path": "ai-ml/azure-ai-foundry-rag/resource-group.tf",
+        "precision": "block"
+      },
+      "text": "local.resource_group_name",
+      "value": {
+        "display": "local.resource_group_name",
+        "references": [
+          "local.resource_group_name"
+        ],
+        "source": {
+          "endLine": 2,
+          "line": 2,
+          "path": "ai-ml/azure-ai-foundry-rag/resource-group.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "principal_id",
+      "resource": "azurerm_role_assignment.identity_kv_secrets",
+      "source": {
+        "endLine": 43,
+        "line": 43,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_user_assigned_identity.main.principal_id",
+      "value": {
+        "display": "azurerm_user_assigned_identity.main.principal_id",
+        "references": [
+          "azurerm_user_assigned_identity.main"
+        ],
+        "source": {
+          "endLine": 43,
+          "line": 43,
+          "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "role_definition_name",
+      "resource": "azurerm_role_assignment.identity_kv_secrets",
+      "source": {
+        "endLine": 42,
+        "line": 42,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "text": "Key Vault Secrets User",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 42,
+          "line": 42,
+          "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Key Vault Secrets User"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "scope",
+      "resource": "azurerm_role_assignment.identity_kv_secrets",
+      "source": {
+        "endLine": 41,
+        "line": 41,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_key_vault.main.id",
+      "value": {
+        "display": "azurerm_key_vault.main.id",
+        "references": [
+          "azurerm_key_vault.main"
+        ],
+        "source": {
+          "endLine": 41,
+          "line": 41,
+          "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "principal_id",
+      "resource": "azurerm_role_assignment.identity_openai",
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_user_assigned_identity.main.principal_id",
+      "value": {
+        "display": "azurerm_user_assigned_identity.main.principal_id",
+        "references": [
+          "azurerm_user_assigned_identity.main"
+        ],
+        "source": {
+          "endLine": 19,
+          "line": 19,
+          "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "role_definition_name",
+      "resource": "azurerm_role_assignment.identity_openai",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "text": "Cognitive Services OpenAI User",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 18,
+          "line": 18,
+          "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Cognitive Services OpenAI User"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "scope",
+      "resource": "azurerm_role_assignment.identity_openai",
+      "source": {
+        "endLine": 17,
+        "line": 17,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_cognitive_account.openai.id",
+      "value": {
+        "display": "azurerm_cognitive_account.openai.id",
+        "references": [
+          "azurerm_cognitive_account.openai"
+        ],
+        "source": {
+          "endLine": 17,
+          "line": 17,
+          "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "principal_id",
+      "resource": "azurerm_role_assignment.identity_search_index",
+      "source": {
+        "endLine": 25,
+        "line": 25,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_user_assigned_identity.main.principal_id",
+      "value": {
+        "display": "azurerm_user_assigned_identity.main.principal_id",
+        "references": [
+          "azurerm_user_assigned_identity.main"
+        ],
+        "source": {
+          "endLine": 25,
+          "line": 25,
+          "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "role_definition_name",
+      "resource": "azurerm_role_assignment.identity_search_index",
+      "source": {
+        "endLine": 24,
+        "line": 24,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "text": "Search Index Data Contributor",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 24,
+          "line": 24,
+          "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Search Index Data Contributor"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "scope",
+      "resource": "azurerm_role_assignment.identity_search_index",
+      "source": {
+        "endLine": 23,
+        "line": 23,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_search_service.main.id",
+      "value": {
+        "display": "azurerm_search_service.main.id",
+        "references": [
+          "azurerm_search_service.main"
+        ],
+        "source": {
+          "endLine": 23,
+          "line": 23,
+          "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "principal_id",
+      "resource": "azurerm_role_assignment.identity_search_service",
+      "source": {
+        "endLine": 31,
+        "line": 31,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_user_assigned_identity.main.principal_id",
+      "value": {
+        "display": "azurerm_user_assigned_identity.main.principal_id",
+        "references": [
+          "azurerm_user_assigned_identity.main"
+        ],
+        "source": {
+          "endLine": 31,
+          "line": 31,
+          "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "role_definition_name",
+      "resource": "azurerm_role_assignment.identity_search_service",
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "text": "Search Service Contributor",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 30,
+          "line": 30,
+          "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Search Service Contributor"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "scope",
+      "resource": "azurerm_role_assignment.identity_search_service",
+      "source": {
+        "endLine": 29,
+        "line": 29,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_search_service.main.id",
+      "value": {
+        "display": "azurerm_search_service.main.id",
+        "references": [
+          "azurerm_search_service.main"
+        ],
+        "source": {
+          "endLine": 29,
+          "line": 29,
+          "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "principal_id",
+      "resource": "azurerm_role_assignment.identity_storage_blob",
+      "source": {
+        "endLine": 37,
+        "line": 37,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_user_assigned_identity.main.principal_id",
+      "value": {
+        "display": "azurerm_user_assigned_identity.main.principal_id",
+        "references": [
+          "azurerm_user_assigned_identity.main"
+        ],
+        "source": {
+          "endLine": 37,
+          "line": 37,
+          "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "role_definition_name",
+      "resource": "azurerm_role_assignment.identity_storage_blob",
+      "source": {
+        "endLine": 36,
+        "line": 36,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "text": "Storage Blob Data Contributor",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 36,
+          "line": 36,
+          "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Storage Blob Data Contributor"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "scope",
+      "resource": "azurerm_role_assignment.identity_storage_blob",
+      "source": {
+        "endLine": 35,
+        "line": 35,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_storage_account.main.id",
+      "value": {
+        "display": "azurerm_storage_account.main.id",
+        "references": [
+          "azurerm_storage_account.main"
+        ],
+        "source": {
+          "endLine": 35,
+          "line": 35,
+          "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_search_service.main",
+      "source": {
+        "endLine": 39,
+        "line": 39,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 39,
+          "line": 39,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_search_service.main",
+      "source": {
+        "endLine": 37,
+        "line": 37,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "local.ai_search_name",
+      "value": {
+        "display": "local.ai_search_name",
+        "references": [
+          "local.ai_search_name"
+        ],
+        "source": {
+          "endLine": 37,
+          "line": 37,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "partition_count",
+      "resource": "azurerm_search_service.main",
+      "source": {
+        "endLine": 42,
+        "line": 42,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "var.ai_search_partition_count [INPUT DEFAULT: var.ai_search_partition_count default 1]",
+      "value": {
+        "display": "var.ai_search_partition_count",
+        "references": [
+          "var.ai_search_partition_count"
+        ],
+        "source": {
+          "endLine": 42,
+          "line": 42,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "replica_count",
+      "resource": "azurerm_search_service.main",
+      "source": {
+        "endLine": 41,
+        "line": 41,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "var.ai_search_replica_count [INPUT DEFAULT: var.ai_search_replica_count default 1]",
+      "value": {
+        "display": "var.ai_search_replica_count",
+        "references": [
+          "var.ai_search_replica_count"
+        ],
+        "source": {
+          "endLine": 41,
+          "line": 41,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_search_service.main",
+      "source": {
+        "endLine": 38,
+        "line": 38,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 38,
+          "line": 38,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "semantic_search_sku",
+      "resource": "azurerm_search_service.main",
+      "source": {
+        "endLine": 43,
+        "line": 43,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "var.semantic_search_sku [INPUT DEFAULT: var.semantic_search_sku default free]",
+      "value": {
+        "display": "var.semantic_search_sku",
+        "references": [
+          "var.semantic_search_sku"
+        ],
+        "source": {
+          "endLine": 43,
+          "line": 43,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "sku",
+      "resource": "azurerm_search_service.main",
+      "source": {
+        "endLine": 40,
+        "line": 40,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      },
+      "text": "var.ai_search_sku [INPUT DEFAULT: var.ai_search_sku default standard]",
+      "value": {
+        "display": "var.ai_search_sku",
+        "references": [
+          "var.ai_search_sku"
+        ],
+        "source": {
+          "endLine": 40,
+          "line": 40,
+          "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "count",
+      "resource": "azurerm_service_plan.func",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "text": "var.deploy_function_app ? 1 : 0 [INPUT DEFAULT: var.deploy_function_app default true]",
+      "value": {
+        "display": "var.deploy_function_app ? 1 : 0",
+        "references": [
+          "var.deploy_function_app"
+        ],
+        "source": {
+          "endLine": 6,
+          "line": 6,
+          "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_service_plan.func",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 9,
+          "line": 9,
+          "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_service_plan.func",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "text": "local.func_plan_name",
+      "value": {
+        "display": "local.func_plan_name",
+        "references": [
+          "local.func_plan_name"
+        ],
+        "source": {
+          "endLine": 7,
+          "line": 7,
+          "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "os_type",
+      "resource": "azurerm_service_plan.func",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "text": "Linux",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 10,
+          "line": 10,
+          "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Linux"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_service_plan.func",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 8,
+          "line": 8,
+          "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "sku_name",
+      "resource": "azurerm_service_plan.func",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      },
+      "text": "var.function_app_sku [INPUT DEFAULT: var.function_app_sku default Y1]",
+      "value": {
+        "display": "var.function_app_sku",
+        "references": [
+          "var.function_app_sku"
+        ],
+        "source": {
+          "endLine": 11,
+          "line": 11,
+          "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "account_replication_type",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "text": "LRS",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 10,
+          "line": 10,
+          "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "LRS"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "account_tier",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "text": "Standard",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 9,
+          "line": 9,
+          "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Standard"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "allow_nested_items_to_be_public",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "text": "false",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 12,
+          "line": 12,
+          "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": false
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 8,
+          "line": 8,
+          "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "min_tls_version",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "text": "TLS1_2",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 11,
+          "line": 11,
+          "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "TLS1_2"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "text": "local.storage_name",
+      "value": {
+        "display": "local.storage_name",
+        "references": [
+          "local.storage_name"
+        ],
+        "source": {
+          "endLine": 6,
+          "line": 6,
+          "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 7,
+          "line": 7,
+          "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource/blob_properties[@L15]",
+      "field": "versioning_enabled",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "text": "true",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 16,
+          "line": 16,
+          "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      }
+    },
+    {
+      "block": "resource/network_rules[@L19]",
+      "field": "bypass",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 21,
+        "line": 21,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "text": "[\"AzureServices\"]",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 21,
+          "line": 21,
+          "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": [
+          "AzureServices"
+        ]
+      }
+    },
+    {
+      "block": "resource/network_rules[@L19]",
+      "field": "default_action",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "text": "Allow",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 20,
+          "line": 20,
+          "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "Allow"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "container_access_type",
+      "resource": "azurerm_storage_container.chunks",
+      "source": {
+        "endLine": 36,
+        "line": 36,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "text": "private",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 36,
+          "line": 36,
+          "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "private"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_storage_container.chunks",
+      "source": {
+        "endLine": 34,
+        "line": 34,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "text": "chunks",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 34,
+          "line": 34,
+          "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "chunks"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "storage_account_name",
+      "resource": "azurerm_storage_container.chunks",
+      "source": {
+        "endLine": 35,
+        "line": 35,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_storage_account.main.name",
+      "value": {
+        "display": "azurerm_storage_account.main.name",
+        "references": [
+          "azurerm_storage_account.main"
+        ],
+        "source": {
+          "endLine": 35,
+          "line": 35,
+          "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "container_access_type",
+      "resource": "azurerm_storage_container.documents",
+      "source": {
+        "endLine": 29,
+        "line": 29,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "text": "private",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 29,
+          "line": 29,
+          "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "private"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_storage_container.documents",
+      "source": {
+        "endLine": 27,
+        "line": 27,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "text": "documents",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 27,
+          "line": 27,
+          "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "documents"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "storage_account_name",
+      "resource": "azurerm_storage_container.documents",
+      "source": {
+        "endLine": 28,
+        "line": 28,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_storage_account.main.name",
+      "value": {
+        "display": "azurerm_storage_account.main.name",
+        "references": [
+          "azurerm_storage_account.main"
+        ],
+        "source": {
+          "endLine": 28,
+          "line": 28,
+          "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "location",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.location",
+      "value": {
+        "display": "azurerm_resource_group.main.location",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 8,
+          "line": 8,
+          "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "name",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "text": "local.identity_name",
+      "value": {
+        "display": "local.identity_name",
+        "references": [
+          "local.identity_name"
+        ],
+        "source": {
+          "endLine": 6,
+          "line": 6,
+          "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "resource_group_name",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      },
+      "text": "azurerm_resource_group.main.name",
+      "value": {
+        "display": "azurerm_resource_group.main.name",
+        "references": [
+          "azurerm_resource_group.main"
+        ],
+        "source": {
+          "endLine": 7,
+          "line": 7,
+          "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "length",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "ai-ml/azure-ai-foundry-rag/locals.tf",
+        "precision": "block"
+      },
+      "text": "6",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 4,
+          "line": 4,
+          "path": "ai-ml/azure-ai-foundry-rag/locals.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 6
+      }
+    },
+    {
+      "block": "resource",
+      "field": "upper",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "ai-ml/azure-ai-foundry-rag/locals.tf",
+        "precision": "block"
+      },
+      "text": "false",
+      "value": {
+        "references": [],
+        "source": {
+          "endLine": 6,
+          "line": 6,
+          "path": "ai-ml/azure-ai-foundry-rag/locals.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": false
+      }
+    }
+  ],
+  "sourceDirectory": "ai-ml/azure-ai-foundry-rag",
+  "status": "diagnostic-draft",
+  "unprojectedFields": [
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 26,
+        "line": 26,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_cognitive_account.openai",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "ai-ml/azure-ai-foundry-rag/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "app_settings",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_linux_function_app.rag",
+      "source": {
+        "endLine": 46,
+        "line": 39,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "storage_account_access_key",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_linux_function_app.rag",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_linux_function_app.rag",
+      "source": {
+        "endLine": 23,
+        "line": 23,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/site_config[@L30]",
+      "field": "application_insights_connection_string",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_linux_function_app.rag",
+      "source": {
+        "endLine": 32,
+        "line": 32,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/site_config[@L30]",
+      "field": "application_insights_key",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_linux_function_app.rag",
+      "source": {
+        "endLine": 31,
+        "line": 31,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "ai-ml/azure-ai-foundry-rag/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "ai-ml/azure-ai-foundry-rag/resource-group.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_search_service.main",
+      "source": {
+        "endLine": 44,
+        "line": 44,
+        "path": "ai-ml/azure-ai-foundry-rag/ai-services.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_service_plan.func",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "ai-ml/azure-ai-foundry-rag/function-app.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 13,
+        "line": 13,
+        "path": "ai-ml/azure-ai-foundry-rag/storage.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "ai-ml/azure-ai-foundry-rag/identity.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "ai-ml/azure-ai-foundry-rag/locals.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "version": "1.0.0"
+}

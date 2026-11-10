@@ -1,0 +1,2878 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.62a4402250a0bee630aa",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:99"
+      ],
+      "from": "node.b74c24975714889179dd",
+      "id": "edge.01124fbc653b91096bb3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/front-door.tf:63"
+      ],
+      "from": "node.3edf1728ea4158fecc8a",
+      "id": "edge.011fd8b4481dcf67b170",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6b9f88d003a4962ab755",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:84"
+      ],
+      "from": "node.0232170e1e6cfbe0d7fa",
+      "id": "edge.03188a153aecdfc9ca50",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6aab7f996856dd4c22c1",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/api-management.tf:59"
+      ],
+      "from": "node.02ce4ab1b52974c2c31e",
+      "id": "edge.034228035e9b535fa356",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.609ecd56b5b7dcd454d5",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/redis.tf:4"
+      ],
+      "from": "node.302699def6a02daa7b1b",
+      "id": "edge.056c3d1dc8164087e748",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/api-management.tf:105"
+      ],
+      "from": "node.67f90c2161d4a64e8aff",
+      "id": "edge.063b333931af6fdac930",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.dff05e100ad130463ab2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:5"
+      ],
+      "from": "node.7cd35202a2944ecc1417",
+      "id": "edge.078633d2ff6a25e4ca6c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/api-management.tf:42"
+      ],
+      "from": "node.7d19f0f5b2d0e119de92",
+      "id": "edge.082539f9b26427056973",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.dff05e100ad130463ab2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:74"
+      ],
+      "from": "node.a83ae9562ca5b7f92e26",
+      "id": "edge.0a03aa27354d10d69a4e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c65f47b53fd04ef3c264",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/storage.tf:39"
+      ],
+      "from": "node.347ca3637a4351ba8a74",
+      "id": "edge.0f1b6d5d3789927ec34a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d9096a9ae3fa9c9cafb7",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:11"
+      ],
+      "from": "node.2033f011eecfb957836b",
+      "id": "edge.187d8a6ce573ebabe411",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:14"
+      ],
+      "from": "node.165922044174836e0c76",
+      "id": "edge.1ae973df969501242eef",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:69"
+      ],
+      "from": "node.9cf6b11cef5996d3707d",
+      "id": "edge.1b0b4a98b0787f701443",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/web-pubsub.tf:35"
+      ],
+      "from": "node.3c2d9def7970926c3fff",
+      "id": "edge.1b1e0413489c49d1c42d",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.80f7c1340dbf07d5cbda",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:42"
+      ],
+      "from": "node.e813862ac9bfab1dfae6",
+      "id": "edge.2b95b39c469665d14f6c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.302699def6a02daa7b1b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:55"
+      ],
+      "from": "node.46975c08c89398820a51",
+      "id": "edge.2b9a726a6b84ea763136",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:64"
+      ],
+      "from": "node.9d0b137402e76ed2f0e4",
+      "id": "edge.2de14beb869e0c82f521",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51e2dff4c9279b2509c8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/game-servers.tf:3"
+      ],
+      "from": "node.e2e50532a0798a128561",
+      "id": "edge.2f2b2490b1de73c95dd2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/game-servers.tf:51"
+      ],
+      "from": "node.44ac90455c9ecb051113",
+      "id": "edge.304dd9e91918f2a1c9a6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.2033f011eecfb957836b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/api-management.tf:5"
+      ],
+      "from": "node.dff05e100ad130463ab2",
+      "id": "edge.3181809e6b0429ad38d8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:65"
+      ],
+      "from": "node.4d3fa8ea3fb5357125df",
+      "id": "edge.349da820f3498bb8325c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.49f9685879c115ec4a03",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:44"
+      ],
+      "from": "node.584de880b70496cbfc5c",
+      "id": "edge.34a1d4ee60d54b46203a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.2033f011eecfb957836b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/api-management.tf:27"
+      ],
+      "from": "node.609ecd56b5b7dcd454d5",
+      "id": "edge.3548d5df6ffb4f315c18",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.dff05e100ad130463ab2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:20"
+      ],
+      "from": "node.b6c6e5f6db7094178b4e",
+      "id": "edge.361a9d7b562d5a5c1ede",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.35b3ef71c71d385fae2b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/web-pubsub.tf:6"
+      ],
+      "from": "node.80f7c1340dbf07d5cbda",
+      "id": "edge.392dabde8ff1e84a7ad0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:18"
+      ],
+      "from": "node.c65f47b53fd04ef3c264",
+      "id": "edge.3a945911d10c8f536367",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/redis.tf:3"
+      ],
+      "from": "node.302699def6a02daa7b1b",
+      "id": "edge.3c9f92b20fcc01df811c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:19"
+      ],
+      "from": "node.c65f47b53fd04ef3c264",
+      "id": "edge.3cc90761d916873a0fb4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0f0453dbd0fb7d8022a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/game-servers.tf:4"
+      ],
+      "from": "node.e2e50532a0798a128561",
+      "id": "edge.3d6afd6cece8a9102bf3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/game-servers.tf:77"
+      ],
+      "from": "node.0057d38b334b9b0af1c4",
+      "id": "edge.41d7c72ecd50cee3038d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7cd35202a2944ecc1417",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:4"
+      ],
+      "from": "node.0f0453dbd0fb7d8022a4",
+      "id": "edge.47ace7cde4155c0daadf",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:157"
+      ],
+      "from": "node.4c922ec47526dfc7becb",
+      "id": "edge.4e68e548367adf172f79",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.05919206ecfccf50fe5c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:17"
+      ],
+      "from": "node.b2b903e596b86070fbdd",
+      "id": "edge.4fe9562575b6bc2da35d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.49f9685879c115ec4a03",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/api-management.tf:60"
+      ],
+      "from": "node.02ce4ab1b52974c2c31e",
+      "id": "edge.51cb4e91f9f02206ddb7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.dff05e100ad130463ab2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/front-door.tf:51"
+      ],
+      "from": "node.33fc3594cc7f47c1f1c6",
+      "id": "edge.52797da9e9868bca1d06",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d9096a9ae3fa9c9cafb7",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/game-servers.tf:34"
+      ],
+      "from": "node.e2e50532a0798a128561",
+      "id": "edge.54cbc78bb340a5f7f69f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7cd35202a2944ecc1417",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:48"
+      ],
+      "from": "node.33f1e0bc8a5c325837a2",
+      "id": "edge.564efca231c9ebc52c19",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.b2b903e596b86070fbdd",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:132"
+      ],
+      "from": "node.02cb6e62290d8d2da83d",
+      "id": "edge.5ab1340c5a1ec828953e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.05919206ecfccf50fe5c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:66"
+      ],
+      "from": "node.4d3fa8ea3fb5357125df",
+      "id": "edge.5db938151e8e4c4bf2fa",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/game-servers.tf:12"
+      ],
+      "from": "node.e2e50532a0798a128561",
+      "id": "edge.5de8c16edc4910ef619a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.2033f011eecfb957836b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:49"
+      ],
+      "from": "node.33f1e0bc8a5c325837a2",
+      "id": "edge.5e220dbba2a3bbb9ee39",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:56"
+      ],
+      "from": "node.bfae3f7b7b493b1802a4",
+      "id": "edge.5ea45e51f96909ec241a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:92"
+      ],
+      "from": "node.821f5e029920d5995dc0",
+      "id": "edge.65f16539d6cce6c90969",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.302699def6a02daa7b1b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/api-management.tf:106"
+      ],
+      "from": "node.67f90c2161d4a64e8aff",
+      "id": "edge.6a2032ccb012bf334709",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7cd35202a2944ecc1417",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:50"
+      ],
+      "from": "node.6aab7f996856dd4c22c1",
+      "id": "edge.6ad88a753f98144c3123",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/api-management.tf:41"
+      ],
+      "from": "node.7d19f0f5b2d0e119de92",
+      "id": "edge.6d12ba8a4a1ad7c37477",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/api-management.tf:61"
+      ],
+      "from": "node.02ce4ab1b52974c2c31e",
+      "id": "edge.6de4f27a87d295a9b85b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:3"
+      ],
+      "from": "node.51e2dff4c9279b2509c8",
+      "id": "edge.6de7cf1b31e8d31a14c3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:45"
+      ],
+      "from": "node.584de880b70496cbfc5c",
+      "id": "edge.6ede8597c2313759e8ad",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.b412b905d7fc08a0f8bb",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:29"
+      ],
+      "from": "node.c64c43a1fffc65e71eac",
+      "id": "edge.70c18473543ad3fb2f6e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7cd35202a2944ecc1417",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:82"
+      ],
+      "from": "node.0232170e1e6cfbe0d7fa",
+      "id": "edge.70dd9b14897b555553bc",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:101"
+      ],
+      "from": "node.b74c24975714889179dd",
+      "id": "edge.7518a47d931d989ca8b1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6aab7f996856dd4c22c1",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:116"
+      ],
+      "from": "node.02cb6e62290d8d2da83d",
+      "id": "edge.755b837a1089a0f9ef38",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:54"
+      ],
+      "from": "node.24ada754761f3a553abe",
+      "id": "edge.775f56c253d49d84c5a5",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.b6c6e5f6db7094178b4e",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:93"
+      ],
+      "from": "node.821f5e029920d5995dc0",
+      "id": "edge.77a4ba8180d581351c47",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7cd35202a2944ecc1417",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:70"
+      ],
+      "from": "node.9cf6b11cef5996d3707d",
+      "id": "edge.7947baf5e42b23322c09",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.46975c08c89398820a51",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:63"
+      ],
+      "from": "node.9f86e8ebbe718990a715",
+      "id": "edge.7c77a98e93fdba35f720",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.b6c6e5f6db7094178b4e",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/front-door.tf:46"
+      ],
+      "from": "node.33fc3594cc7f47c1f1c6",
+      "id": "edge.83116bb692d8b06df266",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6b9f88d003a4962ab755",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:62"
+      ],
+      "from": "node.f32fd8ef0da0a76e74e1",
+      "id": "edge.83a7fc624ceb257949a4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6aab7f996856dd4c22c1",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:36"
+      ],
+      "from": "node.6e864ca3d65297cc082c",
+      "id": "edge.8508f14b9af1271cde90",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/api-management.tf:6"
+      ],
+      "from": "node.dff05e100ad130463ab2",
+      "id": "edge.85c8ac9542f5d65312e4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:26"
+      ],
+      "from": "node.a946104a7ba721d483f1",
+      "id": "edge.8742e531f03f7b9454f1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.49f9685879c115ec4a03",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:3"
+      ],
+      "from": "node.49f9685879c115ec4a03",
+      "id": "edge.890d0fa118929a212cb2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/web-pubsub.tf:25"
+      ],
+      "from": "node.3c2d9def7970926c3fff",
+      "id": "edge.8cd3b4b32c69c48b6c13",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.80f7c1340dbf07d5cbda",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/front-door.tf:64"
+      ],
+      "from": "node.3edf1728ea4158fecc8a",
+      "id": "edge.8d1f9dea442aa19ae879",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.33fc3594cc7f47c1f1c6",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:27"
+      ],
+      "from": "node.aa495541748fc12b62ff",
+      "id": "edge.8ec4b29d6c7e33ecda79",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:55"
+      ],
+      "from": "node.bfae3f7b7b493b1802a4",
+      "id": "edge.938d63d36f3bae72e851",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.b2b903e596b86070fbdd",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:28"
+      ],
+      "from": "node.c64c43a1fffc65e71eac",
+      "id": "edge.94fc4aeb67bc7567b2d8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e2e50532a0798a128561",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:3"
+      ],
+      "from": "node.0f0453dbd0fb7d8022a4",
+      "id": "edge.954a28f4a895880f4cc9",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/web-pubsub.tf:5"
+      ],
+      "from": "node.80f7c1340dbf07d5cbda",
+      "id": "edge.957f13e3e848b7179be6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/storage.tf:51"
+      ],
+      "from": "node.5ec4111929b2796f27f0",
+      "id": "edge.96853a316d4586180b45",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d9096a9ae3fa9c9cafb7",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:127"
+      ],
+      "from": "node.d628d1fabd4278b78cd1",
+      "id": "edge.995d1778543690a9c01d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51e2dff4c9279b2509c8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/storage.tf:62"
+      ],
+      "from": "node.513bd6b58983f246e3ba",
+      "id": "edge.9a0e1e5357d5550d9c89",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7cd35202a2944ecc1417",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/front-door.tf:50"
+      ],
+      "from": "node.33fc3594cc7f47c1f1c6",
+      "id": "edge.9cb8d8f8a7d994edf9f0",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d9096a9ae3fa9c9cafb7",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/front-door.tf:5"
+      ],
+      "from": "node.bbba19d9c0af0b8cf534",
+      "id": "edge.9cf74f398d6a1a907804",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:89"
+      ],
+      "from": "node.2f04bdf95f16bfae5dd6",
+      "id": "edge.9f2f07d5dcb28361fdb6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.49f9685879c115ec4a03",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:75"
+      ],
+      "from": "node.342e4a0fb7384450815b",
+      "id": "edge.a5274cd2ad9394e4d34d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.49f9685879c115ec4a03",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:51"
+      ],
+      "from": "node.6aab7f996856dd4c22c1",
+      "id": "edge.a78b390ff40739e7f13e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51e2dff4c9279b2509c8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:76"
+      ],
+      "from": "node.342e4a0fb7384450815b",
+      "id": "edge.a7b16bbd1a99d507c29f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/storage.tf:3"
+      ],
+      "from": "node.d9096a9ae3fa9c9cafb7",
+      "id": "edge.ab5adf20c9f73d630f50",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:117"
+      ],
+      "from": "node.02cb6e62290d8d2da83d",
+      "id": "edge.ac89c7116b8b3affbbd7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51e2dff4c9279b2509c8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:43"
+      ],
+      "from": "node.e813862ac9bfab1dfae6",
+      "id": "edge.ad04aec8175dfbd0fb39",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.35b3ef71c71d385fae2b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/storage.tf:61"
+      ],
+      "from": "node.513bd6b58983f246e3ba",
+      "id": "edge.aec62201949e0d32421c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d9096a9ae3fa9c9cafb7",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/api-management.tf:26"
+      ],
+      "from": "node.609ecd56b5b7dcd454d5",
+      "id": "edge.af589758c1c7e9ed96df",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:142"
+      ],
+      "from": "node.4c922ec47526dfc7becb",
+      "id": "edge.afa6d2d94ab673471d46",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.302699def6a02daa7b1b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/storage.tf:45"
+      ],
+      "from": "node.c9ca97e10242f175fb06",
+      "id": "edge.b05049f1c6d82b28f757",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d9096a9ae3fa9c9cafb7",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:18"
+      ],
+      "from": "node.b2b903e596b86070fbdd",
+      "id": "edge.b1f387ab20c7bb85474e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:126"
+      ],
+      "from": "node.d628d1fabd4278b78cd1",
+      "id": "edge.b588240ec36418f31f00",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:34"
+      ],
+      "from": "node.988f6e271a37c944e67f",
+      "id": "edge.b6b633970ea0b698a835",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.35b3ef71c71d385fae2b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:100"
+      ],
+      "from": "node.b74c24975714889179dd",
+      "id": "edge.c1a59d875f357c09b99d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51e2dff4c9279b2509c8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/storage.tf:4"
+      ],
+      "from": "node.d9096a9ae3fa9c9cafb7",
+      "id": "edge.c50a7582819bb27bc4e7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:90"
+      ],
+      "from": "node.2f04bdf95f16bfae5dd6",
+      "id": "edge.c6b5034f57c345064fb2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7cd35202a2944ecc1417",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:28"
+      ],
+      "from": "node.3740fbfdbfb73f5d43c1",
+      "id": "edge.c721592cf1f2a994c79d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e2e50532a0798a128561",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:61"
+      ],
+      "from": "node.f32fd8ef0da0a76e74e1",
+      "id": "edge.c8c77e9cc3bba6262307",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51e2dff4c9279b2509c8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/front-door.tf:24"
+      ],
+      "from": "node.6b9f88d003a4962ab755",
+      "id": "edge.cb0aece1403ee3572c8f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.bbba19d9c0af0b8cf534",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:47"
+      ],
+      "from": "node.33f1e0bc8a5c325837a2",
+      "id": "edge.cb297d4f9ec0a803170f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.49f9685879c115ec4a03",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:54"
+      ],
+      "from": "node.46975c08c89398820a51",
+      "id": "edge.cefcd719fc605766c35f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:45"
+      ],
+      "from": "node.e813862ac9bfab1dfae6",
+      "id": "edge.d2424f47e7b8d5e68f6d",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.b6c6e5f6db7094178b4e",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:28"
+      ],
+      "from": "node.aa495541748fc12b62ff",
+      "id": "edge.d2ca6ef73d2eec18964f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0f0453dbd0fb7d8022a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:141"
+      ],
+      "from": "node.4c922ec47526dfc7becb",
+      "id": "edge.d5c59d4ce8a4685c51b7",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:27"
+      ],
+      "from": "node.a946104a7ba721d483f1",
+      "id": "edge.d768f0aae679189cc3bb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:4"
+      ],
+      "from": "node.49f9685879c115ec4a03",
+      "id": "edge.d80659c838d9a5a69985",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:60"
+      ],
+      "from": "node.9f86e8ebbe718990a715",
+      "id": "edge.d85ebb813282de716614",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.4d3fa8ea3fb5357125df",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:4"
+      ],
+      "from": "node.51e2dff4c9279b2509c8",
+      "id": "edge.d90e6d788297af096026",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:38"
+      ],
+      "from": "node.b412b905d7fc08a0f8bb",
+      "id": "edge.dae4701f1530abc4bc88",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:65"
+      ],
+      "from": "node.9d0b137402e76ed2f0e4",
+      "id": "edge.db71eb335b98bd024c6c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7cd35202a2944ecc1417",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:39"
+      ],
+      "from": "node.b412b905d7fc08a0f8bb",
+      "id": "edge.dc16106db510d18da238",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:108"
+      ],
+      "from": "node.05919206ecfccf50fe5c",
+      "id": "edge.ddecef1d5140ff0a48f6",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:83"
+      ],
+      "from": "node.0232170e1e6cfbe0d7fa",
+      "id": "edge.e20b02a157da1eb1b518",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51e2dff4c9279b2509c8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:51"
+      ],
+      "from": "node.24ada754761f3a553abe",
+      "id": "edge.e28213c65f322bca195a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.51e2dff4c9279b2509c8",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:128"
+      ],
+      "from": "node.d628d1fabd4278b78cd1",
+      "id": "edge.e2a401d13a1cce12c859",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.6aab7f996856dd4c22c1",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:4"
+      ],
+      "from": "node.7cd35202a2944ecc1417",
+      "id": "edge.e660a4471a123b8c7a22",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:15"
+      ],
+      "from": "node.51e2dff4c9279b2509c8",
+      "id": "edge.e6b1c7e210d9ddc6d2d8",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:16"
+      ],
+      "from": "node.165922044174836e0c76",
+      "id": "edge.eb48b5d31f2cccb78aca",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.7cd35202a2944ecc1417",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:35"
+      ],
+      "from": "node.6e864ca3d65297cc082c",
+      "id": "edge.ec2dc30f5cbcb28a6a17",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.49f9685879c115ec4a03",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:60"
+      ],
+      "from": "node.f32fd8ef0da0a76e74e1",
+      "id": "edge.ee62367fdc8c35a7e06f",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:15"
+      ],
+      "from": "node.165922044174836e0c76",
+      "id": "edge.ee752e758dc9c9c04132",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:54"
+      ],
+      "from": "node.bfae3f7b7b493b1802a4",
+      "id": "edge.ef4b5a9381bbb6faacb3",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.49f9685879c115ec4a03",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/game-servers.tf:79"
+      ],
+      "from": "node.0057d38b334b9b0af1c4",
+      "id": "edge.efc3c99de0cfdff9983b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e2e50532a0798a128561",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:12"
+      ],
+      "from": "node.2033f011eecfb957836b",
+      "id": "edge.f09275819b794754fb5c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.0f0453dbd0fb7d8022a4",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/front-door.tf:62"
+      ],
+      "from": "node.3edf1728ea4158fecc8a",
+      "id": "edge.f0e207abbbc884a04ffe",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9603b9d7c67f6581f84a",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:26"
+      ],
+      "from": "node.3740fbfdbfb73f5d43c1",
+      "id": "edge.f20d5115dd9886aed9d2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.35b3ef71c71d385fae2b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:75"
+      ],
+      "from": "node.a83ae9562ca5b7f92e26",
+      "id": "edge.f2b3c45c472a424dcfa4",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.46975c08c89398820a51",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:3"
+      ],
+      "from": "node.35b3ef71c71d385fae2b",
+      "id": "edge.f38757711a8d3c734fba",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:36"
+      ],
+      "from": "node.988f6e271a37c944e67f",
+      "id": "edge.f560ed9303f48060904b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.dff05e100ad130463ab2",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:52"
+      ],
+      "from": "node.24ada754761f3a553abe",
+      "id": "edge.f74187a800278bc85337",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.35b3ef71c71d385fae2b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:61"
+      ],
+      "from": "node.9f86e8ebbe718990a715",
+      "id": "edge.f8b9b23aad2c92e7fb23",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.35b3ef71c71d385fae2b",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/front-door.tf:96"
+      ],
+      "from": "node.3edf1728ea4158fecc8a",
+      "id": "edge.f8e3a712e664c3464772",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.33fc3594cc7f47c1f1c6",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/game-servers.tf:48"
+      ],
+      "from": "node.44ac90455c9ecb051113",
+      "id": "edge.f927517b181d61022781",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e2e50532a0798a128561",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/front-door.tf:15"
+      ],
+      "from": "node.9603b9d7c67f6581f84a",
+      "id": "edge.fa4e9e5f1e66327125da",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.bbba19d9c0af0b8cf534",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:4"
+      ],
+      "from": "node.35b3ef71c71d385fae2b",
+      "id": "edge.ffba5c56dc31a03b933c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.9200856ee66e4771c0ae",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Team source documentation: reviewed safe settings, nested blocks, source-reference relationships and full declaration coverage. Inputs remain symbolic; defaults are explicitly labeled.",
+    "Source references do not prove runtime traffic or effective permissions.",
+    "Configuration sheets are target-owned presentation; portable adapter coverage is unchanged."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/api-management.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.dff05e100ad130463ab2",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_api_management.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "api management"
+      },
+      "riskRefs": [],
+      "type": "azurerm_api_management"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/api-management.tf:22"
+      ],
+      "groupId": null,
+      "id": "node.609ecd56b5b7dcd454d5",
+      "label": "game api",
+      "metadata": {
+        "address": "azurerm_api_management_api.game_api",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "api management api"
+      },
+      "riskRefs": [],
+      "type": "azurerm_api_management_api"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/api-management.tf:37"
+      ],
+      "groupId": null,
+      "id": "node.7d19f0f5b2d0e119de92",
+      "label": "player api",
+      "metadata": {
+        "address": "azurerm_api_management_api.player_api",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "api management api"
+      },
+      "riskRefs": [],
+      "type": "azurerm_api_management_api"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/api-management.tf:56"
+      ],
+      "groupId": null,
+      "id": "node.02ce4ab1b52974c2c31e",
+      "label": "game api rate limit",
+      "metadata": {
+        "address": "azurerm_api_management_api_policy.game_api_rate_limit",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "api management api policy"
+      },
+      "riskRefs": [],
+      "type": "azurerm_api_management_api_policy"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:11"
+      ],
+      "groupId": null,
+      "id": "node.165922044174836e0c76",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_application_insights.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "application insights"
+      },
+      "riskRefs": [],
+      "type": "azurerm_application_insights"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/front-door.tf:11"
+      ],
+      "groupId": null,
+      "id": "node.9603b9d7c67f6581f84a",
+      "label": "game assets",
+      "metadata": {
+        "address": "azurerm_cdn_frontdoor_endpoint.game_assets",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cdn frontdoor endpoint"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cdn_frontdoor_endpoint"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/front-door.tf:42"
+      ],
+      "groupId": null,
+      "id": "node.33fc3594cc7f47c1f1c6",
+      "label": "storage",
+      "metadata": {
+        "address": "azurerm_cdn_frontdoor_origin.storage",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cdn frontdoor origin"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cdn_frontdoor_origin"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/front-door.tf:20"
+      ],
+      "groupId": null,
+      "id": "node.6b9f88d003a4962ab755",
+      "label": "game assets",
+      "metadata": {
+        "address": "azurerm_cdn_frontdoor_origin_group.game_assets",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cdn frontdoor origin group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cdn_frontdoor_origin_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/front-door.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.bbba19d9c0af0b8cf534",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_cdn_frontdoor_profile.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cdn frontdoor profile"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cdn_frontdoor_profile"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/front-door.tf:58"
+      ],
+      "groupId": null,
+      "id": "node.3edf1728ea4158fecc8a",
+      "label": "game assets",
+      "metadata": {
+        "address": "azurerm_cdn_frontdoor_route.game_assets",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cdn frontdoor route"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cdn_frontdoor_route"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.51e2dff4c9279b2509c8",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_cosmosdb_account.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cosmosdb account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cosmosdb_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:80"
+      ],
+      "groupId": null,
+      "id": "node.0232170e1e6cfbe0d7fa",
+      "label": "game sessions",
+      "metadata": {
+        "address": "azurerm_cosmosdb_sql_container.game_sessions",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cosmosdb sql container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cosmosdb_sql_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:124"
+      ],
+      "groupId": null,
+      "id": "node.d628d1fabd4278b78cd1",
+      "label": "inventory",
+      "metadata": {
+        "address": "azurerm_cosmosdb_sql_container.inventory",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cosmosdb sql container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cosmosdb_sql_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:97"
+      ],
+      "groupId": null,
+      "id": "node.b74c24975714889179dd",
+      "label": "leaderboard",
+      "metadata": {
+        "address": "azurerm_cosmosdb_sql_container.leaderboard",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cosmosdb sql container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cosmosdb_sql_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:58"
+      ],
+      "groupId": null,
+      "id": "node.f32fd8ef0da0a76e74e1",
+      "label": "players",
+      "metadata": {
+        "address": "azurerm_cosmosdb_sql_container.players",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cosmosdb sql container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cosmosdb_sql_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/cosmos-db.tf:48"
+      ],
+      "groupId": null,
+      "id": "node.6aab7f996856dd4c22c1",
+      "label": "game",
+      "metadata": {
+        "address": "azurerm_cosmosdb_sql_database.game",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "cosmosdb sql database"
+      },
+      "riskRefs": [],
+      "type": "azurerm_cosmosdb_sql_database"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:33"
+      ],
+      "groupId": null,
+      "id": "node.6e864ca3d65297cc082c",
+      "label": "audit",
+      "metadata": {
+        "address": "azurerm_eventhub.audit",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:24"
+      ],
+      "groupId": null,
+      "id": "node.a946104a7ba721d483f1",
+      "label": "matchmaking",
+      "metadata": {
+        "address": "azurerm_eventhub.matchmaking",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:15"
+      ],
+      "groupId": null,
+      "id": "node.b2b903e596b86070fbdd",
+      "label": "telemetry",
+      "metadata": {
+        "address": "azurerm_eventhub.telemetry",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:45"
+      ],
+      "groupId": null,
+      "id": "node.33f1e0bc8a5c325837a2",
+      "label": "telemetry analytics",
+      "metadata": {
+        "address": "azurerm_eventhub_consumer_group.telemetry_analytics",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub consumer group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub_consumer_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:52"
+      ],
+      "groupId": null,
+      "id": "node.bfae3f7b7b493b1802a4",
+      "label": "telemetry storage",
+      "metadata": {
+        "address": "azurerm_eventhub_consumer_group.telemetry_storage",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub consumer group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub_consumer_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.49f9685879c115ec4a03",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_eventhub_namespace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub namespace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub_namespace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:73"
+      ],
+      "groupId": null,
+      "id": "node.342e4a0fb7384450815b",
+      "label": "analytics listen",
+      "metadata": {
+        "address": "azurerm_eventhub_namespace_authorization_rule.analytics_listen",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub namespace authorization rule"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub_namespace_authorization_rule"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:63"
+      ],
+      "groupId": null,
+      "id": "node.4d3fa8ea3fb5357125df",
+      "label": "game servers send",
+      "metadata": {
+        "address": "azurerm_eventhub_namespace_authorization_rule.game_servers_send",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "eventhub namespace authorization rule"
+      },
+      "riskRefs": [],
+      "type": "azurerm_eventhub_namespace_authorization_rule"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.35b3ef71c71d385fae2b",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_key_vault.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:49"
+      ],
+      "groupId": null,
+      "id": "node.24ada754761f3a553abe",
+      "label": "cosmos connection string",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.cosmos_connection_string",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:58"
+      ],
+      "groupId": null,
+      "id": "node.9f86e8ebbe718990a715",
+      "label": "eventhub send connection string",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.eventhub_send_connection_string",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:40"
+      ],
+      "groupId": null,
+      "id": "node.e813862ac9bfab1dfae6",
+      "label": "redis connection string",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.redis_connection_string",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/game-servers.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.e2e50532a0798a128561",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_kubernetes_cluster.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "kubernetes cluster"
+      },
+      "riskRefs": [],
+      "type": "azurerm_kubernetes_cluster"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/game-servers.tf:46"
+      ],
+      "groupId": null,
+      "id": "node.44ac90455c9ecb051113",
+      "label": "game servers",
+      "metadata": {
+        "address": "azurerm_kubernetes_cluster_node_pool.game_servers",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "kubernetes cluster node pool"
+      },
+      "riskRefs": [],
+      "type": "azurerm_kubernetes_cluster_node_pool"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.7cd35202a2944ecc1417",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_log_analytics_workspace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "log analytics workspace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_log_analytics_workspace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:105"
+      ],
+      "groupId": null,
+      "id": "node.05919206ecfccf50fe5c",
+      "label": "ops",
+      "metadata": {
+        "address": "azurerm_monitor_action_group.ops",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor action group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_action_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:25"
+      ],
+      "groupId": null,
+      "id": "node.c64c43a1fffc65e71eac",
+      "label": "aks",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.aks",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/api-management.tf:101"
+      ],
+      "groupId": null,
+      "id": "node.67f90c2161d4a64e8aff",
+      "label": "apim",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.apim",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:61"
+      ],
+      "groupId": null,
+      "id": "node.9d0b137402e76ed2f0e4",
+      "label": "cosmos",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.cosmos",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/event-hubs.tf:87"
+      ],
+      "groupId": null,
+      "id": "node.2f04bdf95f16bfae5dd6",
+      "label": "eventhub ns",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.eventhub_ns",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:89"
+      ],
+      "groupId": null,
+      "id": "node.821f5e029920d5995dc0",
+      "label": "redis",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.redis",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/storage.tf:59"
+      ],
+      "groupId": null,
+      "id": "node.513bd6b58983f246e3ba",
+      "label": "storage blob",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.storage_blob",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:113"
+      ],
+      "groupId": null,
+      "id": "node.02cb6e62290d8d2da83d",
+      "label": "cosmos request units",
+      "metadata": {
+        "address": "azurerm_monitor_metric_alert.cosmos_request_units",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor metric alert"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_metric_alert"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/monitoring.tf:138"
+      ],
+      "groupId": null,
+      "id": "node.4c922ec47526dfc7becb",
+      "label": "redis memory",
+      "metadata": {
+        "address": "azurerm_monitor_metric_alert.redis_memory",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor metric alert"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_metric_alert"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:36"
+      ],
+      "groupId": null,
+      "id": "node.b412b905d7fc08a0f8bb",
+      "label": "aks",
+      "metadata": {
+        "address": "azurerm_network_security_group.aks",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:52"
+      ],
+      "groupId": null,
+      "id": "node.46975c08c89398820a51",
+      "label": "data",
+      "metadata": {
+        "address": "azurerm_network_security_group.data",
+        "evidenceKind": "declared-source",
+        "role": "control",
+        "typeLabel": "NSG"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:59"
+      ],
+      "groupId": null,
+      "id": "node.9cf6b11cef5996d3707d",
+      "label": "data deny internet inbound",
+      "metadata": {
+        "address": "azurerm_network_security_rule.data_deny_internet_inbound",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "network security rule"
+      },
+      "riskRefs": [],
+      "type": "azurerm_network_security_rule"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/redis.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.302699def6a02daa7b1b",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_redis_cache.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "redis cache"
+      },
+      "riskRefs": [],
+      "type": "azurerm_redis_cache"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/resource-group.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.9200856ee66e4771c0ae",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/game-servers.tf:76"
+      ],
+      "groupId": null,
+      "id": "node.0057d38b334b9b0af1c4",
+      "label": "aks law monitoring",
+      "metadata": {
+        "address": "azurerm_role_assignment.aks_law_monitoring",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:25"
+      ],
+      "groupId": null,
+      "id": "node.3740fbfdbfb73f5d43c1",
+      "label": "kv aks secrets user",
+      "metadata": {
+        "address": "azurerm_role_assignment.kv_aks_secrets_user",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:31"
+      ],
+      "groupId": null,
+      "id": "node.988f6e271a37c944e67f",
+      "label": "kv apim secrets user",
+      "metadata": {
+        "address": "azurerm_role_assignment.kv_apim_secrets_user",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/key-vault.tf:19"
+      ],
+      "groupId": null,
+      "id": "node.b6c6e5f6db7094178b4e",
+      "label": "kv deployer admin",
+      "metadata": {
+        "address": "azurerm_role_assignment.kv_deployer_admin",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/storage.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.d9096a9ae3fa9c9cafb7",
+      "label": "assets",
+      "metadata": {
+        "address": "azurerm_storage_account.assets",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage account"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_account"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/storage.tf:37"
+      ],
+      "groupId": null,
+      "id": "node.347ca3637a4351ba8a74",
+      "label": "game assets",
+      "metadata": {
+        "address": "azurerm_storage_container.game_assets",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/storage.tf:43"
+      ],
+      "groupId": null,
+      "id": "node.c9ca97e10242f175fb06",
+      "label": "player saves",
+      "metadata": {
+        "address": "azurerm_storage_container.player_saves",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/storage.tf:49"
+      ],
+      "groupId": null,
+      "id": "node.5ec4111929b2796f27f0",
+      "label": "telemetry archive",
+      "metadata": {
+        "address": "azurerm_storage_container.telemetry_archive",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "storage container"
+      },
+      "riskRefs": [],
+      "type": "azurerm_storage_container"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:9"
+      ],
+      "groupId": null,
+      "id": "node.2033f011eecfb957836b",
+      "label": "aks",
+      "metadata": {
+        "address": "azurerm_subnet.aks",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:25"
+      ],
+      "groupId": null,
+      "id": "node.aa495541748fc12b62ff",
+      "label": "apim",
+      "metadata": {
+        "address": "azurerm_subnet.apim",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:16"
+      ],
+      "groupId": null,
+      "id": "node.c65f47b53fd04ef3c264",
+      "label": "data",
+      "metadata": {
+        "address": "azurerm_subnet.data",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:43"
+      ],
+      "groupId": null,
+      "id": "node.584de880b70496cbfc5c",
+      "label": "aks",
+      "metadata": {
+        "address": "azurerm_subnet_network_security_group_association.aks",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "Subnet NSG association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_network_security_group_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:73"
+      ],
+      "groupId": null,
+      "id": "node.a83ae9562ca5b7f92e26",
+      "label": "data",
+      "metadata": {
+        "address": "azurerm_subnet_network_security_group_association.data",
+        "evidenceKind": "declared-source",
+        "role": "association",
+        "typeLabel": "Subnet NSG association"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet_network_security_group_association"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/networking.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.0f0453dbd0fb7d8022a4",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_virtual_network.main",
+        "evidenceKind": "declared-source",
+        "role": "network",
+        "typeLabel": "Virtual network"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_network"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/web-pubsub.tf:1"
+      ],
+      "groupId": null,
+      "id": "node.80f7c1340dbf07d5cbda",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_web_pubsub.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "web pubsub"
+      },
+      "riskRefs": [],
+      "type": "azurerm_web_pubsub"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/web-pubsub.tf:21"
+      ],
+      "groupId": null,
+      "id": "node.3c2d9def7970926c3fff",
+      "label": "game events",
+      "metadata": {
+        "address": "azurerm_web_pubsub_hub.game_events",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "web pubsub hub"
+      },
+      "riskRefs": [],
+      "type": "azurerm_web_pubsub_hub"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "industry/gaming-backend/locals.tf:3"
+      ],
+      "groupId": null,
+      "id": "node.47414c822eb07f4a373d",
+      "label": "suffix",
+      "metadata": {
+        "address": "random_string.suffix",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random string"
+      },
+      "riskRefs": [],
+      "type": "random_string"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-25T20:00:00Z",
+    "generator": "team-source-documentation/1.0.0",
+    "inputRefs": [
+      "industry/gaming-backend/api-management.tf:1",
+      "industry/gaming-backend/api-management.tf:101",
+      "industry/gaming-backend/api-management.tf:105",
+      "industry/gaming-backend/api-management.tf:106",
+      "industry/gaming-backend/api-management.tf:22",
+      "industry/gaming-backend/api-management.tf:26",
+      "industry/gaming-backend/api-management.tf:27",
+      "industry/gaming-backend/api-management.tf:37",
+      "industry/gaming-backend/api-management.tf:41",
+      "industry/gaming-backend/api-management.tf:42",
+      "industry/gaming-backend/api-management.tf:5",
+      "industry/gaming-backend/api-management.tf:56",
+      "industry/gaming-backend/api-management.tf:59",
+      "industry/gaming-backend/api-management.tf:6",
+      "industry/gaming-backend/api-management.tf:60",
+      "industry/gaming-backend/api-management.tf:61",
+      "industry/gaming-backend/cosmos-db.tf:1",
+      "industry/gaming-backend/cosmos-db.tf:100",
+      "industry/gaming-backend/cosmos-db.tf:101",
+      "industry/gaming-backend/cosmos-db.tf:124",
+      "industry/gaming-backend/cosmos-db.tf:126",
+      "industry/gaming-backend/cosmos-db.tf:127",
+      "industry/gaming-backend/cosmos-db.tf:128",
+      "industry/gaming-backend/cosmos-db.tf:15",
+      "industry/gaming-backend/cosmos-db.tf:3",
+      "industry/gaming-backend/cosmos-db.tf:4",
+      "industry/gaming-backend/cosmos-db.tf:48",
+      "industry/gaming-backend/cosmos-db.tf:50",
+      "industry/gaming-backend/cosmos-db.tf:51",
+      "industry/gaming-backend/cosmos-db.tf:58",
+      "industry/gaming-backend/cosmos-db.tf:60",
+      "industry/gaming-backend/cosmos-db.tf:61",
+      "industry/gaming-backend/cosmos-db.tf:62",
+      "industry/gaming-backend/cosmos-db.tf:80",
+      "industry/gaming-backend/cosmos-db.tf:82",
+      "industry/gaming-backend/cosmos-db.tf:83",
+      "industry/gaming-backend/cosmos-db.tf:84",
+      "industry/gaming-backend/cosmos-db.tf:97",
+      "industry/gaming-backend/cosmos-db.tf:99",
+      "industry/gaming-backend/event-hubs.tf:1",
+      "industry/gaming-backend/event-hubs.tf:15",
+      "industry/gaming-backend/event-hubs.tf:17",
+      "industry/gaming-backend/event-hubs.tf:18",
+      "industry/gaming-backend/event-hubs.tf:24",
+      "industry/gaming-backend/event-hubs.tf:26",
+      "industry/gaming-backend/event-hubs.tf:27",
+      "industry/gaming-backend/event-hubs.tf:3",
+      "industry/gaming-backend/event-hubs.tf:33",
+      "industry/gaming-backend/event-hubs.tf:35",
+      "industry/gaming-backend/event-hubs.tf:36",
+      "industry/gaming-backend/event-hubs.tf:4",
+      "industry/gaming-backend/event-hubs.tf:45",
+      "industry/gaming-backend/event-hubs.tf:47",
+      "industry/gaming-backend/event-hubs.tf:48",
+      "industry/gaming-backend/event-hubs.tf:49",
+      "industry/gaming-backend/event-hubs.tf:52",
+      "industry/gaming-backend/event-hubs.tf:54",
+      "industry/gaming-backend/event-hubs.tf:55",
+      "industry/gaming-backend/event-hubs.tf:56",
+      "industry/gaming-backend/event-hubs.tf:63",
+      "industry/gaming-backend/event-hubs.tf:65",
+      "industry/gaming-backend/event-hubs.tf:66",
+      "industry/gaming-backend/event-hubs.tf:73",
+      "industry/gaming-backend/event-hubs.tf:75",
+      "industry/gaming-backend/event-hubs.tf:76",
+      "industry/gaming-backend/event-hubs.tf:87",
+      "industry/gaming-backend/event-hubs.tf:89",
+      "industry/gaming-backend/event-hubs.tf:90",
+      "industry/gaming-backend/front-door.tf:1",
+      "industry/gaming-backend/front-door.tf:11",
+      "industry/gaming-backend/front-door.tf:15",
+      "industry/gaming-backend/front-door.tf:20",
+      "industry/gaming-backend/front-door.tf:24",
+      "industry/gaming-backend/front-door.tf:42",
+      "industry/gaming-backend/front-door.tf:46",
+      "industry/gaming-backend/front-door.tf:5",
+      "industry/gaming-backend/front-door.tf:50",
+      "industry/gaming-backend/front-door.tf:51",
+      "industry/gaming-backend/front-door.tf:58",
+      "industry/gaming-backend/front-door.tf:62",
+      "industry/gaming-backend/front-door.tf:63",
+      "industry/gaming-backend/front-door.tf:64",
+      "industry/gaming-backend/front-door.tf:96",
+      "industry/gaming-backend/game-servers.tf:1",
+      "industry/gaming-backend/game-servers.tf:12",
+      "industry/gaming-backend/game-servers.tf:3",
+      "industry/gaming-backend/game-servers.tf:34",
+      "industry/gaming-backend/game-servers.tf:4",
+      "industry/gaming-backend/game-servers.tf:46",
+      "industry/gaming-backend/game-servers.tf:48",
+      "industry/gaming-backend/game-servers.tf:51",
+      "industry/gaming-backend/game-servers.tf:76",
+      "industry/gaming-backend/game-servers.tf:77",
+      "industry/gaming-backend/game-servers.tf:79",
+      "industry/gaming-backend/key-vault.tf:1",
+      "industry/gaming-backend/key-vault.tf:19",
+      "industry/gaming-backend/key-vault.tf:20",
+      "industry/gaming-backend/key-vault.tf:25",
+      "industry/gaming-backend/key-vault.tf:26",
+      "industry/gaming-backend/key-vault.tf:28",
+      "industry/gaming-backend/key-vault.tf:3",
+      "industry/gaming-backend/key-vault.tf:31",
+      "industry/gaming-backend/key-vault.tf:34",
+      "industry/gaming-backend/key-vault.tf:36",
+      "industry/gaming-backend/key-vault.tf:4",
+      "industry/gaming-backend/key-vault.tf:40",
+      "industry/gaming-backend/key-vault.tf:42",
+      "industry/gaming-backend/key-vault.tf:43",
+      "industry/gaming-backend/key-vault.tf:45",
+      "industry/gaming-backend/key-vault.tf:49",
+      "industry/gaming-backend/key-vault.tf:51",
+      "industry/gaming-backend/key-vault.tf:52",
+      "industry/gaming-backend/key-vault.tf:54",
+      "industry/gaming-backend/key-vault.tf:58",
+      "industry/gaming-backend/key-vault.tf:60",
+      "industry/gaming-backend/key-vault.tf:61",
+      "industry/gaming-backend/key-vault.tf:63",
+      "industry/gaming-backend/locals.tf:3",
+      "industry/gaming-backend/monitoring.tf:1",
+      "industry/gaming-backend/monitoring.tf:105",
+      "industry/gaming-backend/monitoring.tf:108",
+      "industry/gaming-backend/monitoring.tf:11",
+      "industry/gaming-backend/monitoring.tf:113",
+      "industry/gaming-backend/monitoring.tf:116",
+      "industry/gaming-backend/monitoring.tf:117",
+      "industry/gaming-backend/monitoring.tf:132",
+      "industry/gaming-backend/monitoring.tf:138",
+      "industry/gaming-backend/monitoring.tf:14",
+      "industry/gaming-backend/monitoring.tf:141",
+      "industry/gaming-backend/monitoring.tf:142",
+      "industry/gaming-backend/monitoring.tf:15",
+      "industry/gaming-backend/monitoring.tf:157",
+      "industry/gaming-backend/monitoring.tf:16",
+      "industry/gaming-backend/monitoring.tf:25",
+      "industry/gaming-backend/monitoring.tf:28",
+      "industry/gaming-backend/monitoring.tf:29",
+      "industry/gaming-backend/monitoring.tf:4",
+      "industry/gaming-backend/monitoring.tf:5",
+      "industry/gaming-backend/monitoring.tf:61",
+      "industry/gaming-backend/monitoring.tf:64",
+      "industry/gaming-backend/monitoring.tf:65",
+      "industry/gaming-backend/monitoring.tf:89",
+      "industry/gaming-backend/monitoring.tf:92",
+      "industry/gaming-backend/monitoring.tf:93",
+      "industry/gaming-backend/networking.tf:1",
+      "industry/gaming-backend/networking.tf:11",
+      "industry/gaming-backend/networking.tf:12",
+      "industry/gaming-backend/networking.tf:16",
+      "industry/gaming-backend/networking.tf:18",
+      "industry/gaming-backend/networking.tf:19",
+      "industry/gaming-backend/networking.tf:25",
+      "industry/gaming-backend/networking.tf:27",
+      "industry/gaming-backend/networking.tf:28",
+      "industry/gaming-backend/networking.tf:3",
+      "industry/gaming-backend/networking.tf:36",
+      "industry/gaming-backend/networking.tf:38",
+      "industry/gaming-backend/networking.tf:39",
+      "industry/gaming-backend/networking.tf:4",
+      "industry/gaming-backend/networking.tf:43",
+      "industry/gaming-backend/networking.tf:44",
+      "industry/gaming-backend/networking.tf:45",
+      "industry/gaming-backend/networking.tf:52",
+      "industry/gaming-backend/networking.tf:54",
+      "industry/gaming-backend/networking.tf:55",
+      "industry/gaming-backend/networking.tf:59",
+      "industry/gaming-backend/networking.tf:69",
+      "industry/gaming-backend/networking.tf:70",
+      "industry/gaming-backend/networking.tf:73",
+      "industry/gaming-backend/networking.tf:74",
+      "industry/gaming-backend/networking.tf:75",
+      "industry/gaming-backend/networking.tf:9",
+      "industry/gaming-backend/redis.tf:1",
+      "industry/gaming-backend/redis.tf:3",
+      "industry/gaming-backend/redis.tf:4",
+      "industry/gaming-backend/resource-group.tf:1",
+      "industry/gaming-backend/storage.tf:1",
+      "industry/gaming-backend/storage.tf:3",
+      "industry/gaming-backend/storage.tf:37",
+      "industry/gaming-backend/storage.tf:39",
+      "industry/gaming-backend/storage.tf:4",
+      "industry/gaming-backend/storage.tf:43",
+      "industry/gaming-backend/storage.tf:45",
+      "industry/gaming-backend/storage.tf:49",
+      "industry/gaming-backend/storage.tf:51",
+      "industry/gaming-backend/storage.tf:59",
+      "industry/gaming-backend/storage.tf:61",
+      "industry/gaming-backend/storage.tf:62",
+      "industry/gaming-backend/web-pubsub.tf:1",
+      "industry/gaming-backend/web-pubsub.tf:21",
+      "industry/gaming-backend/web-pubsub.tf:25",
+      "industry/gaming-backend/web-pubsub.tf:35",
+      "industry/gaming-backend/web-pubsub.tf:5",
+      "industry/gaming-backend/web-pubsub.tf:6"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "industry/gaming-backend"
+  },
+  "title": "Gaming backend platform"
+}

@@ -1,0 +1,837 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_application_insights.main",
+      "resourceType": "azurerm_application_insights",
+      "source": {
+        "endLine": 19,
+        "line": 11,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_container_registry.main",
+      "resourceType": "azurerm_container_registry",
+      "source": {
+        "endLine": 8,
+        "line": 1,
+        "path": "ai-ml/mlops-v2/container-registry.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 13,
+        "line": 3,
+        "path": "ai-ml/mlops-v2/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 9,
+        "line": 1,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_machine_learning_compute_cluster.main",
+      "resourceType": "azurerm_machine_learning_compute_cluster",
+      "source": {
+        "endLine": 35,
+        "line": 17,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_machine_learning_compute_instance.main",
+      "resourceType": "azurerm_machine_learning_compute_instance",
+      "source": {
+        "endLine": 49,
+        "line": 37,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_machine_learning_workspace.main",
+      "resourceType": "azurerm_machine_learning_workspace",
+      "source": {
+        "endLine": 15,
+        "line": 1,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.aml_workspace",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 35,
+        "line": 21,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.container_registry",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 80,
+        "line": 67,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.key_vault",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 49,
+        "line": 37,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.storage_blob",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 65,
+        "line": 51,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "ai-ml/mlops-v2/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.aml_workspace_acr",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 25,
+        "line": 21,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.aml_workspace_key_vault",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 32,
+        "line": 28,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.aml_workspace_storage",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 18,
+        "line": 14,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.compute_cluster_acr",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 46,
+        "line": 42,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.compute_cluster_storage",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 39,
+        "line": 35,
+        "path": "ai-ml/mlops-v2/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_account.main",
+      "resourceType": "azurerm_storage_account",
+      "source": {
+        "endLine": 16,
+        "line": 1,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.models",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 34,
+        "line": 30,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.processed_data",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 28,
+        "line": 24,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.raw_data",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 22,
+        "line": 18,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "ai-ml/mlops-v2/locals.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "fieldsUnprojected": [
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_container_registry.main",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "ai-ml/mlops-v2/container-registry.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "ai-ml/mlops-v2/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "ai-ml/mlops-v2/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "ai-ml/mlops-v2/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_machine_learning_compute_cluster.main",
+      "source": {
+        "endLine": 34,
+        "line": 34,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_machine_learning_compute_instance.main",
+      "source": {
+        "endLine": 48,
+        "line": 48,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_machine_learning_workspace.main",
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "ai-ml/mlops-v2/machine-learning.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "ai-ml/mlops-v2/resource-group.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 15,
+        "line": 15,
+        "path": "ai-ml/mlops-v2/storage.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "ai-ml/mlops-v2/locals.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.aml_workspace",
+        "azurerm_monitor_diagnostic_setting.container_registry",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aml_workspace_acr",
+        "azurerm_role_assignment.aml_workspace_key_vault",
+        "azurerm_role_assignment.aml_workspace_storage",
+        "azurerm_role_assignment.compute_cluster_acr",
+        "azurerm_role_assignment.compute_cluster_storage",
+        "random_string.suffix"
+      ],
+      "page": "map-overview",
+      "resources": [
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_machine_learning_compute_cluster.main",
+        "azurerm_machine_learning_compute_instance.main",
+        "azurerm_machine_learning_workspace.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.models",
+        "azurerm_storage_container.processed_data",
+        "azurerm_storage_container.raw_data"
+      ],
+      "settings": [
+        "azurerm_container_registry.main|resource|admin_enabled|6",
+        "azurerm_container_registry.main|resource|sku|5",
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|11",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|9",
+        "azurerm_key_vault.main|resource|sku_name|8",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|10",
+        "azurerm_machine_learning_workspace.main|resource/identity[@L10]|type|11",
+        "azurerm_storage_account.main|resource|account_kind|7",
+        "azurerm_storage_account.main|resource|account_replication_type|6",
+        "azurerm_storage_account.main|resource|account_tier|5"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.aml_workspace",
+        "azurerm_monitor_diagnostic_setting.container_registry",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aml_workspace_acr",
+        "azurerm_role_assignment.aml_workspace_key_vault",
+        "azurerm_role_assignment.aml_workspace_storage",
+        "azurerm_role_assignment.compute_cluster_acr",
+        "azurerm_role_assignment.compute_cluster_storage",
+        "azurerm_storage_container.models",
+        "azurerm_storage_container.processed_data",
+        "azurerm_storage_container.raw_data",
+        "random_string.suffix"
+      ],
+      "page": "map-engineering",
+      "resources": [
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_machine_learning_compute_cluster.main",
+        "azurerm_machine_learning_compute_instance.main",
+        "azurerm_machine_learning_workspace.main",
+        "azurerm_storage_account.main"
+      ],
+      "settings": [
+        "azurerm_container_registry.main|resource|admin_enabled|6",
+        "azurerm_container_registry.main|resource|sku|5",
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|11",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|9",
+        "azurerm_key_vault.main|resource|sku_name|8",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|10",
+        "azurerm_machine_learning_workspace.main|resource/identity[@L10]|type|11",
+        "azurerm_storage_account.main|resource|account_kind|7",
+        "azurerm_storage_account.main|resource|account_replication_type|6",
+        "azurerm_storage_account.main|resource|account_tier|5",
+        "azurerm_storage_account.main|resource|is_hns_enabled|8"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_machine_learning_compute_cluster.main",
+        "azurerm_machine_learning_compute_instance.main",
+        "azurerm_machine_learning_workspace.main",
+        "azurerm_monitor_diagnostic_setting.aml_workspace",
+        "azurerm_monitor_diagnostic_setting.container_registry",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aml_workspace_acr",
+        "azurerm_role_assignment.aml_workspace_key_vault",
+        "azurerm_role_assignment.aml_workspace_storage",
+        "azurerm_role_assignment.compute_cluster_acr",
+        "azurerm_role_assignment.compute_cluster_storage",
+        "azurerm_storage_account.main",
+        "random_string.suffix"
+      ],
+      "page": "data-entities-01",
+      "resources": [
+        "azurerm_storage_container.models",
+        "azurerm_storage_container.processed_data",
+        "azurerm_storage_container.raw_data"
+      ],
+      "settings": [
+        "azurerm_storage_container.models|resource|container_access_type|33",
+        "azurerm_storage_container.models|resource|name|31",
+        "azurerm_storage_container.processed_data|resource|container_access_type|27",
+        "azurerm_storage_container.processed_data|resource|name|25",
+        "azurerm_storage_container.raw_data|resource|container_access_type|21",
+        "azurerm_storage_container.raw_data|resource|name|19"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_machine_learning_compute_cluster.main",
+        "azurerm_machine_learning_compute_instance.main",
+        "azurerm_monitor_diagnostic_setting.aml_workspace",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aml_workspace_key_vault",
+        "azurerm_role_assignment.aml_workspace_storage",
+        "azurerm_role_assignment.compute_cluster_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.models",
+        "azurerm_storage_container.processed_data",
+        "azurerm_storage_container.raw_data",
+        "random_string.suffix"
+      ],
+      "page": "application-01",
+      "resources": [
+        "azurerm_container_registry.main",
+        "azurerm_machine_learning_workspace.main",
+        "azurerm_monitor_diagnostic_setting.container_registry",
+        "azurerm_role_assignment.aml_workspace_acr",
+        "azurerm_role_assignment.compute_cluster_acr"
+      ],
+      "settings": [
+        "azurerm_container_registry.main|resource|admin_enabled|6",
+        "azurerm_container_registry.main|resource|location|4",
+        "azurerm_container_registry.main|resource|name|2",
+        "azurerm_container_registry.main|resource|resource_group_name|3",
+        "azurerm_container_registry.main|resource|sku|5",
+        "azurerm_machine_learning_workspace.main|resource|application_insights_id|5",
+        "azurerm_machine_learning_workspace.main|resource|container_registry_id|8",
+        "azurerm_machine_learning_workspace.main|resource|key_vault_id|6",
+        "azurerm_machine_learning_workspace.main|resource|location|3",
+        "azurerm_machine_learning_workspace.main|resource|name|2",
+        "azurerm_machine_learning_workspace.main|resource|resource_group_name|4",
+        "azurerm_machine_learning_workspace.main|resource|storage_account_id|7",
+        "azurerm_monitor_diagnostic_setting.container_registry|resource/enabled_log[@L73]|category|73",
+        "azurerm_monitor_diagnostic_setting.container_registry|resource/enabled_log[@L74]|category|74",
+        "azurerm_monitor_diagnostic_setting.container_registry|resource/metric[@L76]|category|77",
+        "azurerm_monitor_diagnostic_setting.container_registry|resource/metric[@L76]|enabled|78",
+        "azurerm_monitor_diagnostic_setting.container_registry|resource|count|68",
+        "azurerm_monitor_diagnostic_setting.container_registry|resource|log_analytics_workspace_id|71",
+        "azurerm_monitor_diagnostic_setting.container_registry|resource|name|69",
+        "azurerm_monitor_diagnostic_setting.container_registry|resource|target_resource_id|70",
+        "azurerm_role_assignment.aml_workspace_acr|resource|principal_id|24",
+        "azurerm_role_assignment.aml_workspace_acr|resource|role_definition_name|23",
+        "azurerm_role_assignment.aml_workspace_acr|resource|scope|22",
+        "azurerm_role_assignment.compute_cluster_acr|resource|principal_id|45",
+        "azurerm_role_assignment.compute_cluster_acr|resource|role_definition_name|44",
+        "azurerm_role_assignment.compute_cluster_acr|resource|scope|43"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.container_registry",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aml_workspace_acr",
+        "azurerm_role_assignment.aml_workspace_key_vault",
+        "azurerm_role_assignment.aml_workspace_storage",
+        "azurerm_role_assignment.compute_cluster_acr",
+        "azurerm_role_assignment.compute_cluster_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.models",
+        "azurerm_storage_container.processed_data",
+        "azurerm_storage_container.raw_data",
+        "random_string.suffix"
+      ],
+      "page": "application-02",
+      "resources": [
+        "azurerm_machine_learning_compute_cluster.main",
+        "azurerm_machine_learning_compute_instance.main",
+        "azurerm_machine_learning_workspace.main",
+        "azurerm_monitor_diagnostic_setting.aml_workspace"
+      ],
+      "settings": [
+        "azurerm_machine_learning_compute_cluster.main|resource/identity[@L30]|type|31",
+        "azurerm_machine_learning_compute_cluster.main|resource/scale_settings[@L24]|max_node_count|26",
+        "azurerm_machine_learning_compute_cluster.main|resource/scale_settings[@L24]|min_node_count|25",
+        "azurerm_machine_learning_compute_cluster.main|resource/scale_settings[@L24]|scale_down_nodes_after_idle_duration|27",
+        "azurerm_machine_learning_compute_cluster.main|resource|location|19",
+        "azurerm_machine_learning_compute_cluster.main|resource|machine_learning_workspace_id|20",
+        "azurerm_machine_learning_compute_cluster.main|resource|name|18",
+        "azurerm_machine_learning_compute_cluster.main|resource|vm_priority|21",
+        "azurerm_machine_learning_compute_cluster.main|resource|vm_size|22",
+        "azurerm_machine_learning_compute_instance.main|resource/identity[@L44]|type|45",
+        "azurerm_machine_learning_compute_instance.main|resource|count|38",
+        "azurerm_machine_learning_compute_instance.main|resource|location|40",
+        "azurerm_machine_learning_compute_instance.main|resource|machine_learning_workspace_id|41",
+        "azurerm_machine_learning_compute_instance.main|resource|name|39",
+        "azurerm_machine_learning_compute_instance.main|resource|virtual_machine_size|42",
+        "azurerm_machine_learning_workspace.main|resource/identity[@L10]|type|11",
+        "azurerm_monitor_diagnostic_setting.aml_workspace|resource/enabled_log[@L27]|category|27",
+        "azurerm_monitor_diagnostic_setting.aml_workspace|resource/enabled_log[@L28]|category|28",
+        "azurerm_monitor_diagnostic_setting.aml_workspace|resource/enabled_log[@L29]|category|29",
+        "azurerm_monitor_diagnostic_setting.aml_workspace|resource/metric[@L31]|category|32",
+        "azurerm_monitor_diagnostic_setting.aml_workspace|resource/metric[@L31]|enabled|33",
+        "azurerm_monitor_diagnostic_setting.aml_workspace|resource|count|22",
+        "azurerm_monitor_diagnostic_setting.aml_workspace|resource|log_analytics_workspace_id|25",
+        "azurerm_monitor_diagnostic_setting.aml_workspace|resource|name|23",
+        "azurerm_monitor_diagnostic_setting.aml_workspace|resource|target_resource_id|24"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_machine_learning_compute_cluster.main",
+        "azurerm_machine_learning_compute_instance.main",
+        "azurerm_machine_learning_workspace.main",
+        "azurerm_monitor_diagnostic_setting.aml_workspace",
+        "azurerm_monitor_diagnostic_setting.container_registry",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aml_workspace_acr",
+        "azurerm_role_assignment.aml_workspace_key_vault",
+        "azurerm_role_assignment.compute_cluster_acr",
+        "azurerm_storage_container.processed_data",
+        "azurerm_storage_container.raw_data",
+        "random_string.suffix"
+      ],
+      "page": "data-01",
+      "resources": [
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_role_assignment.aml_workspace_storage",
+        "azurerm_role_assignment.compute_cluster_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.models"
+      ],
+      "settings": [
+        "azurerm_monitor_diagnostic_setting.storage_blob|resource/enabled_log[@L57]|category|57",
+        "azurerm_monitor_diagnostic_setting.storage_blob|resource/enabled_log[@L58]|category|58",
+        "azurerm_monitor_diagnostic_setting.storage_blob|resource/enabled_log[@L59]|category|59",
+        "azurerm_monitor_diagnostic_setting.storage_blob|resource/metric[@L61]|category|62",
+        "azurerm_monitor_diagnostic_setting.storage_blob|resource/metric[@L61]|enabled|63",
+        "azurerm_monitor_diagnostic_setting.storage_blob|resource|count|52",
+        "azurerm_monitor_diagnostic_setting.storage_blob|resource|log_analytics_workspace_id|55",
+        "azurerm_monitor_diagnostic_setting.storage_blob|resource|name|53",
+        "azurerm_monitor_diagnostic_setting.storage_blob|resource|target_resource_id|54",
+        "azurerm_role_assignment.aml_workspace_storage|resource|principal_id|17",
+        "azurerm_role_assignment.aml_workspace_storage|resource|role_definition_name|16",
+        "azurerm_role_assignment.aml_workspace_storage|resource|scope|15",
+        "azurerm_role_assignment.compute_cluster_storage|resource|principal_id|38",
+        "azurerm_role_assignment.compute_cluster_storage|resource|role_definition_name|37",
+        "azurerm_role_assignment.compute_cluster_storage|resource|scope|36",
+        "azurerm_storage_account.main|resource/blob_properties[@L11]|versioning_enabled|12",
+        "azurerm_storage_account.main|resource|account_kind|7",
+        "azurerm_storage_account.main|resource|account_replication_type|6",
+        "azurerm_storage_account.main|resource|account_tier|5",
+        "azurerm_storage_account.main|resource|is_hns_enabled|8",
+        "azurerm_storage_account.main|resource|location|4",
+        "azurerm_storage_account.main|resource|min_tls_version|9",
+        "azurerm_storage_account.main|resource|name|2",
+        "azurerm_storage_account.main|resource|resource_group_name|3",
+        "azurerm_storage_container.models|resource|container_access_type|33",
+        "azurerm_storage_container.models|resource|name|31",
+        "azurerm_storage_container.models|resource|storage_account_name|32"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_machine_learning_compute_cluster.main",
+        "azurerm_machine_learning_compute_instance.main",
+        "azurerm_machine_learning_workspace.main",
+        "azurerm_monitor_diagnostic_setting.aml_workspace",
+        "azurerm_monitor_diagnostic_setting.container_registry",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aml_workspace_acr",
+        "azurerm_role_assignment.aml_workspace_key_vault",
+        "azurerm_role_assignment.aml_workspace_storage",
+        "azurerm_role_assignment.compute_cluster_acr",
+        "azurerm_role_assignment.compute_cluster_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.models",
+        "random_string.suffix"
+      ],
+      "page": "data-02",
+      "resources": [
+        "azurerm_storage_container.processed_data",
+        "azurerm_storage_container.raw_data"
+      ],
+      "settings": [
+        "azurerm_storage_container.processed_data|resource|container_access_type|27",
+        "azurerm_storage_container.processed_data|resource|name|25",
+        "azurerm_storage_container.processed_data|resource|storage_account_name|26",
+        "azurerm_storage_container.raw_data|resource|container_access_type|21",
+        "azurerm_storage_container.raw_data|resource|name|19",
+        "azurerm_storage_container.raw_data|resource|storage_account_name|20"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_container_registry.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_machine_learning_compute_cluster.main",
+        "azurerm_machine_learning_compute_instance.main",
+        "azurerm_machine_learning_workspace.main",
+        "azurerm_monitor_diagnostic_setting.aml_workspace",
+        "azurerm_monitor_diagnostic_setting.container_registry",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aml_workspace_acr",
+        "azurerm_role_assignment.aml_workspace_storage",
+        "azurerm_role_assignment.compute_cluster_acr",
+        "azurerm_role_assignment.compute_cluster_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.models",
+        "azurerm_storage_container.processed_data",
+        "azurerm_storage_container.raw_data",
+        "random_string.suffix"
+      ],
+      "page": "identity-01",
+      "resources": [
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_role_assignment.aml_workspace_key_vault"
+      ],
+      "settings": [
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|11",
+        "azurerm_key_vault.main|resource|location|5",
+        "azurerm_key_vault.main|resource|name|4",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|9",
+        "azurerm_key_vault.main|resource|resource_group_name|6",
+        "azurerm_key_vault.main|resource|sku_name|8",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|10",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/enabled_log[@L43]|category|43",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/metric[@L45]|category|46",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/metric[@L45]|enabled|47",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|count|38",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|log_analytics_workspace_id|41",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|name|39",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|target_resource_id|40",
+        "azurerm_role_assignment.aml_workspace_key_vault|resource|principal_id|31",
+        "azurerm_role_assignment.aml_workspace_key_vault|resource|role_definition_name|30",
+        "azurerm_role_assignment.aml_workspace_key_vault|resource|scope|29"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_machine_learning_compute_cluster.main",
+        "azurerm_machine_learning_compute_instance.main",
+        "azurerm_machine_learning_workspace.main",
+        "azurerm_monitor_diagnostic_setting.aml_workspace",
+        "azurerm_monitor_diagnostic_setting.container_registry",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.aml_workspace_acr",
+        "azurerm_role_assignment.aml_workspace_key_vault",
+        "azurerm_role_assignment.aml_workspace_storage",
+        "azurerm_role_assignment.compute_cluster_acr",
+        "azurerm_role_assignment.compute_cluster_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.models",
+        "azurerm_storage_container.processed_data",
+        "azurerm_storage_container.raw_data",
+        "random_string.suffix"
+      ],
+      "page": "operations-01",
+      "resources": [
+        "azurerm_application_insights.main",
+        "azurerm_log_analytics_workspace.main"
+      ],
+      "settings": [
+        "azurerm_application_insights.main|resource|application_type|17",
+        "azurerm_application_insights.main|resource|count|12",
+        "azurerm_application_insights.main|resource|location|14",
+        "azurerm_application_insights.main|resource|name|13",
+        "azurerm_application_insights.main|resource|resource_group_name|15",
+        "azurerm_application_insights.main|resource|workspace_id|16",
+        "azurerm_log_analytics_workspace.main|resource|count|2",
+        "azurerm_log_analytics_workspace.main|resource|location|4",
+        "azurerm_log_analytics_workspace.main|resource|name|3",
+        "azurerm_log_analytics_workspace.main|resource|resource_group_name|5",
+        "azurerm_log_analytics_workspace.main|resource|retention_in_days|7",
+        "azurerm_log_analytics_workspace.main|resource|sku|6"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_container_registry.main",
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_machine_learning_compute_cluster.main",
+        "azurerm_machine_learning_compute_instance.main",
+        "azurerm_machine_learning_workspace.main",
+        "azurerm_monitor_diagnostic_setting.aml_workspace",
+        "azurerm_monitor_diagnostic_setting.container_registry",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.storage_blob",
+        "azurerm_role_assignment.aml_workspace_acr",
+        "azurerm_role_assignment.aml_workspace_key_vault",
+        "azurerm_role_assignment.aml_workspace_storage",
+        "azurerm_role_assignment.compute_cluster_acr",
+        "azurerm_role_assignment.compute_cluster_storage",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.models",
+        "azurerm_storage_container.processed_data",
+        "azurerm_storage_container.raw_data"
+      ],
+      "page": "supporting-01",
+      "resources": [
+        "azurerm_resource_group.main",
+        "random_string.suffix"
+      ],
+      "settings": [
+        "azurerm_resource_group.main|resource|location|3",
+        "azurerm_resource_group.main|resource|name|2",
+        "random_string.suffix|resource|length|2",
+        "random_string.suffix|resource|upper|4"
+      ]
+    }
+  ],
+  "settingsProjected": 117
+}

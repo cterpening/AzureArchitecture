@@ -1,0 +1,827 @@
+{
+  "$schema": "docs/schemas/evidence-diagram-model.schema.json",
+  "contractVersion": "1.0.0",
+  "diagramId": "diagram.76e9cbc668d914cc36ec",
+  "edges": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:142"
+      ],
+      "from": "node.0b61e405e154f7c91a54",
+      "id": "edge.0b12d6b97f208f72cf70",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.95d091433448c93420dc",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:27"
+      ],
+      "from": "node.ce8c22c5a8cceb4c302c",
+      "id": "edge.0d4bd3dc4370cb7a3a35",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c5b4463d579f343b3e41",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:44"
+      ],
+      "from": "node.3f08711eaf6f61fd91b4",
+      "id": "edge.1b058e07ff60c42b0cae",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.792012681fd1d3046950",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:154"
+      ],
+      "from": "node.05ef55fc64d5a6ede752",
+      "id": "edge.1e76a4adc567b8bf8ed5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.95d091433448c93420dc",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:130"
+      ],
+      "from": "node.3d9931c4973b98163e06",
+      "id": "edge.2cc7dfeade0554348ecb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.95d091433448c93420dc",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:77"
+      ],
+      "from": "node.a66d84b064045d8ed55e",
+      "id": "edge.2fbf4b302f607607b2c2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c5b4463d579f343b3e41",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:47"
+      ],
+      "from": "node.3f08711eaf6f61fd91b4",
+      "id": "edge.37a8920324706fa22109",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.3bef694be7984a7c2bae",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:52"
+      ],
+      "from": "node.d1e14123ed3f16c9ae62",
+      "id": "edge.3d15094340e407a0af8e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c5b4463d579f343b3e41",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:28"
+      ],
+      "from": "node.ce8c22c5a8cceb4c302c",
+      "id": "edge.4a1fc60ae7a39ba20d5d",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c5b4463d579f343b3e41",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/monitoring.tf:8"
+      ],
+      "from": "node.209ca7bd2ed5496e3568",
+      "id": "edge.52107b8273738eeac1ce",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c5b4463d579f343b3e41",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:37"
+      ],
+      "from": "node.3bef694be7984a7c2bae",
+      "id": "edge.5a7b945772258ec17ebb",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ce8c22c5a8cceb4c302c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/monitoring.tf:18"
+      ],
+      "from": "node.6ffd6e189bf99f608c72",
+      "id": "edge.6d865ad015839117b044",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.95d091433448c93420dc",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:61"
+      ],
+      "from": "node.e96b9469aff084e1b5ae",
+      "id": "edge.704ff7ae6df50049ac5c",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d1e14123ed3f16c9ae62",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:148"
+      ],
+      "from": "node.c3db50f246a23edd0e2b",
+      "id": "edge.7a816673b10c97820dcc",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.95d091433448c93420dc",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/monitoring.tf:34"
+      ],
+      "from": "node.963d87ff8dd252a2321e",
+      "id": "edge.7e2d99daa8729615c8e2",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c5b4463d579f343b3e41",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:99"
+      ],
+      "from": "node.95d091433448c93420dc",
+      "id": "edge.816170d1773382bc1e33",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.e96b9469aff084e1b5ae",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:83"
+      ],
+      "from": "node.3063639656ace6da0cc6",
+      "id": "edge.8c12da8127928c8e74a5",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a66d84b064045d8ed55e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:52"
+      ],
+      "from": "node.d1e14123ed3f16c9ae62",
+      "id": "edge.8c41b97a07eb64560729",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.c5b4463d579f343b3e41",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:84"
+      ],
+      "from": "node.3063639656ace6da0cc6",
+      "id": "edge.90425b5ba86be75d0744",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c5b4463d579f343b3e41",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/monitoring.tf:19"
+      ],
+      "from": "node.6ffd6e189bf99f608c72",
+      "id": "edge.940b4ff92eb4441dbd01",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.209ca7bd2ed5496e3568",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:91"
+      ],
+      "from": "node.95d091433448c93420dc",
+      "id": "edge.94208daca4c0bd0ebf0a",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c5b4463d579f343b3e41",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:53"
+      ],
+      "from": "node.d1e14123ed3f16c9ae62",
+      "id": "edge.9d5b4757067691859dff",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c5b4463d579f343b3e41",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:45"
+      ],
+      "from": "node.3f08711eaf6f61fd91b4",
+      "id": "edge.b2df650bd4251de31349",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.ce8c22c5a8cceb4c302c",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:136"
+      ],
+      "from": "node.bdea46864153f2af0d9d",
+      "id": "edge.bf4072971abc6089bcbd",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.95d091433448c93420dc",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:58"
+      ],
+      "from": "node.d1e14123ed3f16c9ae62",
+      "id": "edge.bf9096f63a7883dc2c7a",
+      "label": "contains",
+      "riskRefs": [],
+      "to": "node.e96b9469aff084e1b5ae",
+      "type": "contains"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/monitoring.tf:35"
+      ],
+      "from": "node.963d87ff8dd252a2321e",
+      "id": "edge.c1370bf0aa12cbed7b21",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c5b4463d579f343b3e41",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:125"
+      ],
+      "from": "node.95d091433448c93420dc",
+      "id": "edge.cbcce0539f45124930c8",
+      "label": "Deployment dependency",
+      "riskRefs": [],
+      "to": "node.3063639656ace6da0cc6",
+      "type": "deployment-dependency"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:60"
+      ],
+      "from": "node.e96b9469aff084e1b5ae",
+      "id": "edge.d6eba0a78a142fd7b8f1",
+      "label": "resource-group-reference",
+      "riskRefs": [],
+      "to": "node.c5b4463d579f343b3e41",
+      "type": "resource-group-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:60"
+      ],
+      "from": "node.e96b9469aff084e1b5ae",
+      "id": "edge.e288c3a89aa13a27cf7e",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c5b4463d579f343b3e41",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:85"
+      ],
+      "from": "node.3063639656ace6da0cc6",
+      "id": "edge.e4a5e4af584530976578",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.d1e14123ed3f16c9ae62",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/monitoring.tf:9"
+      ],
+      "from": "node.209ca7bd2ed5496e3568",
+      "id": "edge.f7d84ffe37c713634182",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c5b4463d579f343b3e41",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:100"
+      ],
+      "from": "node.95d091433448c93420dc",
+      "id": "edge.fa6cc626fa26d3f1b5a1",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.a66d84b064045d8ed55e",
+      "type": "configured-reference"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:92"
+      ],
+      "from": "node.95d091433448c93420dc",
+      "id": "edge.fddaa476d253ae39880b",
+      "label": "configured-reference",
+      "riskRefs": [],
+      "to": "node.c5b4463d579f343b3e41",
+      "type": "configured-reference"
+    }
+  ],
+  "groups": [],
+  "kind": "network-topology",
+  "layout": {
+    "direction": "LR",
+    "maxNodes": 200,
+    "mode": "grid"
+  },
+  "limitations": [
+    "Ten-case target-owned composition pilot; safe service field projection and complete declaration ledger. No portable all-Azure adapter claim.",
+    "Source only; providers and deployment inputs were not evaluated.",
+    "Curated compositions; visual acceptance remains separate from source checks."
+  ],
+  "nodes": [
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:25"
+      ],
+      "groupId": null,
+      "id": "node.ce8c22c5a8cceb4c302c",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_key_vault.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:42"
+      ],
+      "groupId": null,
+      "id": "node.3f08711eaf6f61fd91b4",
+      "label": "pg admin password",
+      "metadata": {
+        "address": "azurerm_key_vault_secret.pg_admin_password",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "key vault secret"
+      },
+      "riskRefs": [],
+      "type": "azurerm_key_vault_secret"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/monitoring.tf:5"
+      ],
+      "groupId": null,
+      "id": "node.209ca7bd2ed5496e3568",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_log_analytics_workspace.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "log analytics workspace"
+      },
+      "riskRefs": [],
+      "type": "azurerm_log_analytics_workspace"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/monitoring.tf:15"
+      ],
+      "groupId": null,
+      "id": "node.6ffd6e189bf99f608c72",
+      "label": "pg diag",
+      "metadata": {
+        "address": "azurerm_monitor_diagnostic_setting.pg_diag",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "monitor diagnostic setting"
+      },
+      "riskRefs": [],
+      "type": "azurerm_monitor_diagnostic_setting"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:89"
+      ],
+      "groupId": null,
+      "id": "node.95d091433448c93420dc",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_postgresql_flexible_server.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "postgresql flexible server"
+      },
+      "riskRefs": [],
+      "type": "azurerm_postgresql_flexible_server"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:134"
+      ],
+      "groupId": null,
+      "id": "node.bdea46864153f2af0d9d",
+      "label": "log connections",
+      "metadata": {
+        "address": "azurerm_postgresql_flexible_server_configuration.log_connections",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "postgresql flexible server configuration"
+      },
+      "riskRefs": [],
+      "type": "azurerm_postgresql_flexible_server_configuration"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:140"
+      ],
+      "groupId": null,
+      "id": "node.0b61e405e154f7c91a54",
+      "label": "log disconnections",
+      "metadata": {
+        "address": "azurerm_postgresql_flexible_server_configuration.log_disconnections",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "postgresql flexible server configuration"
+      },
+      "riskRefs": [],
+      "type": "azurerm_postgresql_flexible_server_configuration"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:146"
+      ],
+      "groupId": null,
+      "id": "node.c3db50f246a23edd0e2b",
+      "label": "log duration",
+      "metadata": {
+        "address": "azurerm_postgresql_flexible_server_configuration.log_duration",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "postgresql flexible server configuration"
+      },
+      "riskRefs": [],
+      "type": "azurerm_postgresql_flexible_server_configuration"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:128"
+      ],
+      "groupId": null,
+      "id": "node.3d9931c4973b98163e06",
+      "label": "ssl min version",
+      "metadata": {
+        "address": "azurerm_postgresql_flexible_server_configuration.ssl_min_version",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "postgresql flexible server configuration"
+      },
+      "riskRefs": [],
+      "type": "azurerm_postgresql_flexible_server_configuration"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:152"
+      ],
+      "groupId": null,
+      "id": "node.05ef55fc64d5a6ede752",
+      "label": "app",
+      "metadata": {
+        "address": "azurerm_postgresql_flexible_server_database.app",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "postgresql flexible server database"
+      },
+      "riskRefs": [],
+      "type": "azurerm_postgresql_flexible_server_database"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:75"
+      ],
+      "groupId": null,
+      "id": "node.a66d84b064045d8ed55e",
+      "label": "pg",
+      "metadata": {
+        "address": "azurerm_private_dns_zone.pg",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns zone"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_zone"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:81"
+      ],
+      "groupId": null,
+      "id": "node.3063639656ace6da0cc6",
+      "label": "pg",
+      "metadata": {
+        "address": "azurerm_private_dns_zone_virtual_network_link.pg",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "private dns zone virtual network link"
+      },
+      "riskRefs": [],
+      "type": "azurerm_private_dns_zone_virtual_network_link"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:19"
+      ],
+      "groupId": null,
+      "id": "node.c5b4463d579f343b3e41",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_resource_group.main",
+        "evidenceKind": "declared-source",
+        "role": "scope",
+        "typeLabel": "Resource group"
+      },
+      "riskRefs": [],
+      "type": "azurerm_resource_group"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:36"
+      ],
+      "groupId": null,
+      "id": "node.3bef694be7984a7c2bae",
+      "label": "deployer kv admin",
+      "metadata": {
+        "address": "azurerm_role_assignment.deployer_kv_admin",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "role assignment"
+      },
+      "riskRefs": [],
+      "type": "azurerm_role_assignment"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:58"
+      ],
+      "groupId": null,
+      "id": "node.e96b9469aff084e1b5ae",
+      "label": "pg",
+      "metadata": {
+        "address": "azurerm_subnet.pg",
+        "evidenceKind": "declared-source",
+        "role": "subnet",
+        "typeLabel": "Subnet"
+      },
+      "riskRefs": [],
+      "type": "azurerm_subnet"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/monitoring.tf:31"
+      ],
+      "groupId": null,
+      "id": "node.963d87ff8dd252a2321e",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_user_assigned_identity.main",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "user assigned identity"
+      },
+      "riskRefs": [],
+      "type": "azurerm_user_assigned_identity"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:50"
+      ],
+      "groupId": null,
+      "id": "node.d1e14123ed3f16c9ae62",
+      "label": "main",
+      "metadata": {
+        "address": "azurerm_virtual_network.main",
+        "evidenceKind": "declared-source",
+        "role": "network",
+        "typeLabel": "Virtual network"
+      },
+      "riskRefs": [],
+      "type": "azurerm_virtual_network"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:13"
+      ],
+      "groupId": null,
+      "id": "node.792012681fd1d3046950",
+      "label": "pg admin",
+      "metadata": {
+        "address": "random_password.pg_admin",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random password"
+      },
+      "riskRefs": [],
+      "type": "random_password"
+    },
+    {
+      "claimState": "stated",
+      "evidenceRefs": [
+        "database/postgresql-flexible-server/postgresql-flexible-server.tf:7"
+      ],
+      "groupId": null,
+      "id": "node.8a130a20f46aeae08b15",
+      "label": "suffix",
+      "metadata": {
+        "address": "random_string.suffix",
+        "evidenceKind": "declared-source",
+        "role": "service",
+        "typeLabel": "random string"
+      },
+      "riskRefs": [],
+      "type": "random_string"
+    }
+  ],
+  "outputs": {
+    "authoritativeFormat": "json",
+    "companions": [
+      "drawio",
+      "svg",
+      "html"
+    ]
+  },
+  "provenance": {
+    "generatedAtUtc": "2026-10-25T12:00:00Z",
+    "generator": "target-composition-pilot/1.0.0",
+    "inputRefs": [
+      "database/postgresql-flexible-server/monitoring.tf:15",
+      "database/postgresql-flexible-server/monitoring.tf:18",
+      "database/postgresql-flexible-server/monitoring.tf:19",
+      "database/postgresql-flexible-server/monitoring.tf:31",
+      "database/postgresql-flexible-server/monitoring.tf:34",
+      "database/postgresql-flexible-server/monitoring.tf:35",
+      "database/postgresql-flexible-server/monitoring.tf:5",
+      "database/postgresql-flexible-server/monitoring.tf:8",
+      "database/postgresql-flexible-server/monitoring.tf:9",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:100",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:125",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:128",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:13",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:130",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:134",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:136",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:140",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:142",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:146",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:148",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:152",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:154",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:19",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:25",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:27",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:28",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:36",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:37",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:42",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:44",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:45",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:47",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:50",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:52",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:53",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:58",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:60",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:61",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:7",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:75",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:77",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:81",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:83",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:84",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:85",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:89",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:91",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:92",
+      "database/postgresql-flexible-server/postgresql-flexible-server.tf:99"
+    ],
+    "sourceKinds": [
+      "iac"
+    ]
+  },
+  "review": {
+    "decisionRef": null,
+    "reviewedAtUtc": null,
+    "reviewerRole": null,
+    "status": "generated-unreviewed"
+  },
+  "scope": {
+    "abstraction": "infrastructure",
+    "applicability": "applicable",
+    "evidenceGaps": [
+      "Declared source only; no provider validation, resolved deployment, traffic or effective-access claims.",
+      "Variable defaults are examples of declared inputs, not effective values. Instances and module calls are not expanded.",
+      "Coverage is limited to the Azure network profile. Unsupported resources and omitted relationships remain in the tables.",
+      "Source errors qualify the whole module. A diagnostic draft is a partial declaration view, not an accepted architecture."
+    ],
+    "reasons": [
+      "Azure network declarations"
+    ],
+    "targetRef": "database/postgresql-flexible-server"
+  },
+  "title": "PostgreSQL private database platform"
+}

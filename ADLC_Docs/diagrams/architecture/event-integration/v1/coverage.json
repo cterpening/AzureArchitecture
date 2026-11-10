@@ -1,0 +1,457 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_application_insights.main",
+      "resourceType": "azurerm_application_insights",
+      "source": {
+        "endLine": 21,
+        "line": 13,
+        "path": "integration/event-driven-architecture/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventgrid_event_subscription.archive",
+      "resourceType": "azurerm_eventgrid_event_subscription",
+      "source": {
+        "endLine": 39,
+        "line": 19,
+        "path": "integration/event-driven-architecture/event-grid.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventgrid_event_subscription.servicebus",
+      "resourceType": "azurerm_eventgrid_event_subscription",
+      "source": {
+        "endLine": 57,
+        "line": 42,
+        "path": "integration/event-driven-architecture/event-grid.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventgrid_topic.main",
+      "resourceType": "azurerm_eventgrid_topic",
+      "source": {
+        "endLine": 16,
+        "line": 6,
+        "path": "integration/event-driven-architecture/event-grid.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 23,
+        "line": 6,
+        "path": "integration/event-driven-architecture/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.eventgrid_key",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 35,
+        "line": 26,
+        "path": "integration/event-driven-architecture/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.servicebus_connection",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 47,
+        "line": 38,
+        "path": "integration/event-driven-architecture/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_linux_function_app.eventgrid_processor",
+      "resourceType": "azurerm_linux_function_app",
+      "source": {
+        "endLine": 46,
+        "line": 17,
+        "path": "integration/event-driven-architecture/function-apps.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_linux_function_app.servicebus_processor",
+      "resourceType": "azurerm_linux_function_app",
+      "source": {
+        "endLine": 77,
+        "line": 49,
+        "path": "integration/event-driven-architecture/function-apps.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 10,
+        "line": 2,
+        "path": "integration/event-driven-architecture/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_logic_app_workflow.main",
+      "resourceType": "azurerm_logic_app_workflow",
+      "source": {
+        "endLine": 17,
+        "line": 6,
+        "path": "integration/event-driven-architecture/logic-apps.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.event_grid",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 76,
+        "line": 58,
+        "path": "integration/event-driven-architecture/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.function_app",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 55,
+        "line": 41,
+        "path": "integration/event-driven-architecture/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.service_bus",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 38,
+        "line": 24,
+        "path": "integration/event-driven-architecture/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 6,
+        "line": 2,
+        "path": "integration/event-driven-architecture/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.eventgrid_sender",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 10,
+        "line": 6,
+        "path": "integration/event-driven-architecture/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.keyvault_secrets_eg",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 38,
+        "line": 34,
+        "path": "integration/event-driven-architecture/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.keyvault_secrets_sb",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 45,
+        "line": 41,
+        "path": "integration/event-driven-architecture/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.logic_app_servicebus",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 53,
+        "line": 48,
+        "path": "integration/event-driven-architecture/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.servicebus_owner_eg",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 17,
+        "line": 13,
+        "path": "integration/event-driven-architecture/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.servicebus_owner_sb",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 24,
+        "line": 20,
+        "path": "integration/event-driven-architecture/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.storage_contributor",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 31,
+        "line": 27,
+        "path": "integration/event-driven-architecture/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_service_plan.main",
+      "resourceType": "azurerm_service_plan",
+      "source": {
+        "endLine": 14,
+        "line": 6,
+        "path": "integration/event-driven-architecture/function-apps.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_servicebus_namespace.main",
+      "resourceType": "azurerm_servicebus_namespace",
+      "source": {
+        "endLine": 17,
+        "line": 6,
+        "path": "integration/event-driven-architecture/service-bus.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_servicebus_subscription.command_handler",
+      "resourceType": "azurerm_servicebus_subscription",
+      "source": {
+        "endLine": 49,
+        "line": 45,
+        "path": "integration/event-driven-architecture/service-bus.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_servicebus_subscription.processor",
+      "resourceType": "azurerm_servicebus_subscription",
+      "source": {
+        "endLine": 33,
+        "line": 29,
+        "path": "integration/event-driven-architecture/service-bus.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_servicebus_topic.commands",
+      "resourceType": "azurerm_servicebus_topic",
+      "source": {
+        "endLine": 42,
+        "line": 36,
+        "path": "integration/event-driven-architecture/service-bus.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_servicebus_topic.events",
+      "resourceType": "azurerm_servicebus_topic",
+      "source": {
+        "endLine": 26,
+        "line": 20,
+        "path": "integration/event-driven-architecture/service-bus.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_account.main",
+      "resourceType": "azurerm_storage_account",
+      "source": {
+        "endLine": 19,
+        "line": 2,
+        "path": "integration/event-driven-architecture/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.deadletter",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 34,
+        "line": 30,
+        "path": "integration/event-driven-architecture/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.event_archive",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 27,
+        "line": 22,
+        "path": "integration/event-driven-architecture/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 9,
+        "line": 5,
+        "path": "integration/event-driven-architecture/locals.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "views": [
+    {
+      "aggregations": [
+        {
+          "item": "bus",
+          "resources": [
+            "azurerm_servicebus_namespace.main",
+            "azurerm_servicebus_topic.events",
+            "azurerm_servicebus_topic.commands",
+            "azurerm_servicebus_subscription.processor",
+            "azurerm_servicebus_subscription.command_handler"
+          ]
+        },
+        {
+          "item": "storage",
+          "resources": [
+            "azurerm_storage_account.main",
+            "azurerm_storage_container.deadletter",
+            "azurerm_storage_container.event_archive"
+          ]
+        }
+      ],
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_eventgrid_event_subscription.archive",
+        "azurerm_eventgrid_event_subscription.servicebus",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.eventgrid_key",
+        "azurerm_key_vault_secret.servicebus_connection",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_logic_app_workflow.main",
+        "azurerm_monitor_diagnostic_setting.event_grid",
+        "azurerm_monitor_diagnostic_setting.function_app",
+        "azurerm_monitor_diagnostic_setting.service_bus",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.eventgrid_sender",
+        "azurerm_role_assignment.keyvault_secrets_eg",
+        "azurerm_role_assignment.keyvault_secrets_sb",
+        "azurerm_role_assignment.logic_app_servicebus",
+        "azurerm_role_assignment.servicebus_owner_eg",
+        "azurerm_role_assignment.servicebus_owner_sb",
+        "azurerm_role_assignment.storage_contributor",
+        "azurerm_service_plan.main",
+        "random_string.suffix"
+      ],
+      "selectedResources": [
+        "azurerm_eventgrid_topic.main",
+        "azurerm_linux_function_app.eventgrid_processor",
+        "azurerm_linux_function_app.servicebus_processor",
+        "azurerm_servicebus_namespace.main",
+        "azurerm_servicebus_subscription.command_handler",
+        "azurerm_servicebus_subscription.processor",
+        "azurerm_servicebus_topic.commands",
+        "azurerm_servicebus_topic.events",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.deadletter",
+        "azurerm_storage_container.event_archive"
+      ],
+      "view": "overview"
+    },
+    {
+      "aggregations": [],
+      "omittedResources": [
+        "azurerm_application_insights.main",
+        "azurerm_eventgrid_event_subscription.archive",
+        "azurerm_eventgrid_event_subscription.servicebus",
+        "azurerm_eventgrid_topic.main",
+        "azurerm_key_vault_secret.eventgrid_key",
+        "azurerm_key_vault_secret.servicebus_connection",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.event_grid",
+        "azurerm_monitor_diagnostic_setting.function_app",
+        "azurerm_monitor_diagnostic_setting.service_bus",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.eventgrid_sender",
+        "azurerm_role_assignment.keyvault_secrets_eg",
+        "azurerm_role_assignment.keyvault_secrets_sb",
+        "azurerm_role_assignment.logic_app_servicebus",
+        "azurerm_role_assignment.servicebus_owner_eg",
+        "azurerm_role_assignment.servicebus_owner_sb",
+        "azurerm_role_assignment.storage_contributor",
+        "azurerm_service_plan.main",
+        "azurerm_servicebus_subscription.command_handler",
+        "azurerm_servicebus_subscription.processor",
+        "azurerm_servicebus_topic.commands",
+        "azurerm_servicebus_topic.events",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.deadletter",
+        "azurerm_storage_container.event_archive",
+        "random_string.suffix"
+      ],
+      "selectedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_linux_function_app.eventgrid_processor",
+        "azurerm_linux_function_app.servicebus_processor",
+        "azurerm_logic_app_workflow.main",
+        "azurerm_servicebus_namespace.main"
+      ],
+      "view": "engineering"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "iconMap": {
+    "azurerm_bastion_host": {
+      "path": "assets/icons/7d3c33e355b9e180bb96491492ff856e379c27b3e7920526e2552c9b1593d3cb.svg",
+      "sha256": "7d3c33e355b9e180bb96491492ff856e379c27b3e7920526e2552c9b1593d3cb",
+      "sourcePath": "Icons/networking/02422-icon-service-Bastions.svg"
+    },
+    "azurerm_key_vault": {
+      "path": "assets/icons/712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97.svg",
+      "sha256": "712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97",
+      "sourcePath": "Icons/security/10245-icon-service-Key-Vaults.svg"
+    },
+    "azurerm_lb": {
+      "path": "assets/icons/169edfa4edbc0cab6fdc1eef9243925588504a16f7729734e0e2161a9ca1d16c.svg",
+      "sha256": "169edfa4edbc0cab6fdc1eef9243925588504a16f7729734e0e2161a9ca1d16c",
+      "sourcePath": "Icons/networking/10062-icon-service-Load-Balancers.svg"
+    },
+    "azurerm_linux_virtual_machine": {
+      "path": "assets/icons/092d18ffadec9ec0e5af129186dc7bc2a80544011e55f965604ed4b13873e0fc.svg",
+      "sha256": "092d18ffadec9ec0e5af129186dc7bc2a80544011e55f965604ed4b13873e0fc",
+      "sourcePath": "Icons/compute/10021-icon-service-Virtual-Machine.svg"
+    },
+    "azurerm_managed_disk": {
+      "path": "assets/icons/7ab5cc684d995ff898448b32424a55bbb5c6669a83a0bb7c547047fec21f292f.svg",
+      "sha256": "7ab5cc684d995ff898448b32424a55bbb5c6669a83a0bb7c547047fec21f292f",
+      "sourcePath": "Icons/compute/10032-icon-service-Disks.svg"
+    },
+    "azurerm_netapp_account": {
+      "path": "assets/icons/7602c24ecbcefe06bc16605f9ae2ba37aa1bca534cc2f1752a5b2926a1695d0a.svg",
+      "sha256": "7602c24ecbcefe06bc16605f9ae2ba37aa1bca534cc2f1752a5b2926a1695d0a",
+      "sourcePath": "Icons/storage/10096-icon-service-Azure-NetApp-Files.svg"
+    },
+    "azurerm_proximity_placement_group": {
+      "path": "assets/icons/b2ff0931c486dc8ac174ee245d92edc7e1b44965b9d7ad5dbc5175386cc5b8a6.svg",
+      "sha256": "b2ff0931c486dc8ac174ee245d92edc7e1b44965b9d7ad5dbc5175386cc5b8a6",
+      "sourcePath": "Icons/networking/10365-icon-service-Proximity-Placement-Groups.svg"
+    },
+    "azurerm_subnet": {
+      "path": "assets/icons/f36f20495639268f84b6ab101949b630fc89923ed7e1b4c6242dbcca933e0e15.svg",
+      "sha256": "f36f20495639268f84b6ab101949b630fc89923ed7e1b4c6242dbcca933e0e15",
+      "sourcePath": "Icons/networking/02742-icon-service-Subnet.svg"
+    },
+    "azurerm_virtual_network": {
+      "path": "assets/icons/64a5e75ecef2f9f69067faa2eb131266cb8f2858706f8ab74bfea5ad0d98b14d.svg",
+      "sha256": "64a5e75ecef2f9f69067faa2eb131266cb8f2858706f8ab74bfea5ad0d98b14d",
+      "sourcePath": "Icons/networking/10061-icon-service-Virtual-Networks.svg"
+    }
+  },
+  "version": "1.0.0"
+}

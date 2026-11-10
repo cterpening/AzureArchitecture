@@ -1,0 +1,626 @@
+{
+  "format": "azure-iac-runtime-evaluation",
+  "version": "1.0.0",
+  "runtimeVersion": "2.2.0",
+  "oracleSha256": "65a8072d2df501772a8a927b4ae0505c5e38edbef8ffb727f97ea86cca065fa5",
+  "sourceSnapshotFilesChecked": 40,
+  "cases": [
+    {
+      "case": "zero-trust-firewall",
+      "checks": 115,
+      "failures": 0,
+      "resources": 20,
+      "relationships": 30,
+      "disposition": "diagnostic-draft",
+      "sourceErrors": [
+        {
+          "code": "undeclared-reference",
+          "severity": "error",
+          "subject": "local.environment",
+          "source": {
+            "path": "security/zero-trust-network-firewall/key-vault.tf",
+            "line": 28,
+            "endLine": 28,
+            "precision": "block"
+          },
+          "relatedSources": []
+        },
+        {
+          "code": "undeclared-reference",
+          "severity": "error",
+          "subject": "local.environment",
+          "source": {
+            "path": "security/zero-trust-network-firewall/monitoring.tf",
+            "line": 21,
+            "endLine": 21,
+            "precision": "block"
+          },
+          "relatedSources": []
+        },
+        {
+          "code": "undeclared-reference",
+          "severity": "error",
+          "subject": "local.environment",
+          "source": {
+            "path": "security/zero-trust-network-firewall/monitoring.tf",
+            "line": 69,
+            "endLine": 69,
+            "precision": "block"
+          },
+          "relatedSources": []
+        },
+        {
+          "code": "duplicate-attribute",
+          "severity": "error",
+          "subject": "count",
+          "source": {
+            "path": "security/zero-trust-network-firewall/monitoring.tf",
+            "line": 89,
+            "endLine": 89,
+            "precision": "block"
+          },
+          "relatedSources": [
+            {
+              "path": "security/zero-trust-network-firewall/monitoring.tf",
+              "line": 88,
+              "endLine": 88,
+              "precision": "block"
+            }
+          ]
+        },
+        {
+          "code": "undeclared-reference",
+          "severity": "error",
+          "subject": "local.environment",
+          "source": {
+            "path": "security/zero-trust-network-firewall/monitoring.tf",
+            "line": 90,
+            "endLine": 90,
+            "precision": "block"
+          },
+          "relatedSources": []
+        },
+        {
+          "code": "undeclared-reference",
+          "severity": "error",
+          "subject": "local.environment",
+          "source": {
+            "path": "security/zero-trust-network-firewall/monitoring.tf",
+            "line": 110,
+            "endLine": 110,
+            "precision": "block"
+          },
+          "relatedSources": []
+        },
+        {
+          "code": "undeclared-reference",
+          "severity": "error",
+          "subject": "local.environment",
+          "source": {
+            "path": "security/zero-trust-network-firewall/monitoring.tf",
+            "line": 138,
+            "endLine": 138,
+            "precision": "block"
+          },
+          "relatedSources": []
+        },
+        {
+          "code": "undeclared-reference",
+          "severity": "error",
+          "subject": "local.environment",
+          "source": {
+            "path": "security/zero-trust-network-firewall/monitoring.tf",
+            "line": 146,
+            "endLine": 146,
+            "precision": "block"
+          },
+          "relatedSources": []
+        },
+        {
+          "code": "undeclared-reference",
+          "severity": "error",
+          "subject": "local.environment",
+          "source": {
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "line": 178,
+            "endLine": 178,
+            "precision": "block"
+          },
+          "relatedSources": []
+        },
+        {
+          "code": "undeclared-reference",
+          "severity": "error",
+          "subject": "local.environment",
+          "source": {
+            "path": "security/zero-trust-network-firewall/networking.tf",
+            "line": 195,
+            "endLine": 195,
+            "precision": "block"
+          },
+          "relatedSources": []
+        }
+      ],
+      "referenceAlignment": {
+        "status": "partial",
+        "reason": "The linked article includes Application Gateway and a web workload. No Application Gateway or VM workload resource declarations are present in this module; do not add them to the source-derived diagram.",
+        "absenceBasis": "Complete top-level resource ledger in source-snapshot.json."
+      },
+      "requiredInputsOutsideNetworkProjection": [],
+      "htmlSvgDrawioGenerated": true,
+      "replayByteIdentical": true
+    },
+    {
+      "case": "hub-spoke",
+      "checks": 38,
+      "failures": 0,
+      "resources": 18,
+      "relationships": 27,
+      "disposition": "diagnostic-draft",
+      "sourceErrors": [
+        {
+          "code": "undeclared-reference",
+          "severity": "error",
+          "subject": "var.environment",
+          "source": {
+            "path": "networking/hub-spoke-topology/locals.tf",
+            "line": 5,
+            "endLine": 5,
+            "precision": "block"
+          },
+          "relatedSources": []
+        },
+        {
+          "code": "undeclared-reference",
+          "severity": "error",
+          "subject": "azurerm_resource_group.main",
+          "source": {
+            "path": "networking/hub-spoke-topology/main.tf",
+            "line": 29,
+            "endLine": 29,
+            "precision": "block"
+          },
+          "relatedSources": []
+        },
+        {
+          "code": "undeclared-reference",
+          "severity": "error",
+          "subject": "azurerm_resource_group.main",
+          "source": {
+            "path": "networking/hub-spoke-topology/main.tf",
+            "line": 30,
+            "endLine": 30,
+            "precision": "block"
+          },
+          "relatedSources": []
+        },
+        {
+          "code": "undeclared-reference",
+          "severity": "error",
+          "subject": "local.tags",
+          "source": {
+            "path": "networking/hub-spoke-topology/main.tf",
+            "line": 31,
+            "endLine": 31,
+            "precision": "block"
+          },
+          "relatedSources": []
+        },
+        {
+          "code": "duplicate-declaration",
+          "severity": "error",
+          "subject": "azurerm_log_analytics_workspace.main",
+          "source": {
+            "path": "networking/hub-spoke-topology/main.tf",
+            "line": 34,
+            "endLine": 41,
+            "precision": "block"
+          },
+          "relatedSources": [
+            {
+              "path": "networking/hub-spoke-topology/monitoring.tf",
+              "line": 6,
+              "endLine": 15,
+              "precision": "block"
+            }
+          ]
+        },
+        {
+          "code": "undeclared-reference",
+          "severity": "error",
+          "subject": "azurerm_resource_group.main",
+          "source": {
+            "path": "networking/hub-spoke-topology/main.tf",
+            "line": 36,
+            "endLine": 36,
+            "precision": "block"
+          },
+          "relatedSources": []
+        },
+        {
+          "code": "undeclared-reference",
+          "severity": "error",
+          "subject": "azurerm_resource_group.main",
+          "source": {
+            "path": "networking/hub-spoke-topology/main.tf",
+            "line": 37,
+            "endLine": 37,
+            "precision": "block"
+          },
+          "relatedSources": []
+        },
+        {
+          "code": "undeclared-reference",
+          "severity": "error",
+          "subject": "local.tags",
+          "source": {
+            "path": "networking/hub-spoke-topology/main.tf",
+            "line": 40,
+            "endLine": 40,
+            "precision": "block"
+          },
+          "relatedSources": []
+        },
+        {
+          "code": "duplicate-declaration",
+          "severity": "error",
+          "subject": "azurerm_monitor_diagnostic_setting.main",
+          "source": {
+            "path": "networking/hub-spoke-topology/main.tf",
+            "line": 43,
+            "endLine": 56,
+            "precision": "block"
+          },
+          "relatedSources": [
+            {
+              "path": "networking/hub-spoke-topology/monitoring.tf",
+              "line": 17,
+              "endLine": 32,
+              "precision": "block"
+            }
+          ]
+        },
+        {
+          "code": "undeclared-reference",
+          "severity": "error",
+          "subject": "azurerm_resource_group.main",
+          "source": {
+            "path": "networking/hub-spoke-topology/monitoring.tf",
+            "line": 10,
+            "endLine": 10,
+            "precision": "block"
+          },
+          "relatedSources": []
+        },
+        {
+          "code": "undeclared-reference",
+          "severity": "error",
+          "subject": "azurerm_resource_group.main",
+          "source": {
+            "path": "networking/hub-spoke-topology/monitoring.tf",
+            "line": 11,
+            "endLine": 11,
+            "precision": "block"
+          },
+          "relatedSources": []
+        },
+        {
+          "code": "undeclared-reference",
+          "severity": "error",
+          "subject": "local.tags",
+          "source": {
+            "path": "networking/hub-spoke-topology/monitoring.tf",
+            "line": 14,
+            "endLine": 14,
+            "precision": "block"
+          },
+          "relatedSources": []
+        },
+        {
+          "code": "undeclared-reference",
+          "severity": "error",
+          "subject": "azurerm_firewall.main",
+          "source": {
+            "path": "networking/hub-spoke-topology/monitoring.tf",
+            "line": 21,
+            "endLine": 21,
+            "precision": "block"
+          },
+          "relatedSources": []
+        }
+      ],
+      "referenceAlignment": {
+        "status": "partial-and-source-invalid",
+        "reason": "The article supplies hub-spoke design context. Peer declarations and subnet definitions are present, but the module has conflicting declarations; the article cannot resolve those conflicts."
+      },
+      "requiredInputsOutsideNetworkProjection": [],
+      "htmlSvgDrawioGenerated": true,
+      "replayByteIdentical": true
+    },
+    {
+      "case": "secure-hybrid",
+      "checks": 158,
+      "failures": 0,
+      "resources": 23,
+      "relationships": 34,
+      "disposition": "diagnostic-draft",
+      "sourceErrors": [
+        {
+          "code": "undeclared-reference",
+          "severity": "error",
+          "subject": "var.log_retention_days",
+          "source": {
+            "path": "networking/secure-hybrid-network/locals.tf",
+            "line": 2,
+            "endLine": 2,
+            "precision": "block"
+          },
+          "relatedSources": []
+        },
+        {
+          "code": "duplicate-attribute",
+          "severity": "error",
+          "subject": "count",
+          "source": {
+            "path": "networking/secure-hybrid-network/monitoring.tf",
+            "line": 15,
+            "endLine": 15,
+            "precision": "block"
+          },
+          "relatedSources": [
+            {
+              "path": "networking/secure-hybrid-network/monitoring.tf",
+              "line": 14,
+              "endLine": 14,
+              "precision": "block"
+            }
+          ]
+        },
+        {
+          "code": "duplicate-attribute",
+          "severity": "error",
+          "subject": "count",
+          "source": {
+            "path": "networking/secure-hybrid-network/monitoring.tf",
+            "line": 25,
+            "endLine": 25,
+            "precision": "block"
+          },
+          "relatedSources": [
+            {
+              "path": "networking/secure-hybrid-network/monitoring.tf",
+              "line": 24,
+              "endLine": 24,
+              "precision": "block"
+            }
+          ]
+        },
+        {
+          "code": "duplicate-attribute",
+          "severity": "error",
+          "subject": "count",
+          "source": {
+            "path": "networking/secure-hybrid-network/monitoring.tf",
+            "line": 37,
+            "endLine": 37,
+            "precision": "block"
+          },
+          "relatedSources": [
+            {
+              "path": "networking/secure-hybrid-network/monitoring.tf",
+              "line": 36,
+              "endLine": 36,
+              "precision": "block"
+            }
+          ]
+        },
+        {
+          "code": "duplicate-attribute",
+          "severity": "error",
+          "subject": "count",
+          "source": {
+            "path": "networking/secure-hybrid-network/monitoring.tf",
+            "line": 65,
+            "endLine": 65,
+            "precision": "block"
+          },
+          "relatedSources": [
+            {
+              "path": "networking/secure-hybrid-network/monitoring.tf",
+              "line": 64,
+              "endLine": 64,
+              "precision": "block"
+            }
+          ]
+        },
+        {
+          "code": "duplicate-attribute",
+          "severity": "error",
+          "subject": "count",
+          "source": {
+            "path": "networking/secure-hybrid-network/monitoring.tf",
+            "line": 93,
+            "endLine": 93,
+            "precision": "block"
+          },
+          "relatedSources": [
+            {
+              "path": "networking/secure-hybrid-network/monitoring.tf",
+              "line": 92,
+              "endLine": 92,
+              "precision": "block"
+            }
+          ]
+        },
+        {
+          "code": "duplicate-attribute",
+          "severity": "error",
+          "subject": "count",
+          "source": {
+            "path": "networking/secure-hybrid-network/monitoring.tf",
+            "line": 117,
+            "endLine": 117,
+            "precision": "block"
+          },
+          "relatedSources": [
+            {
+              "path": "networking/secure-hybrid-network/monitoring.tf",
+              "line": 116,
+              "endLine": 116,
+              "precision": "block"
+            }
+          ]
+        },
+        {
+          "code": "duplicate-attribute",
+          "severity": "error",
+          "subject": "count",
+          "source": {
+            "path": "networking/secure-hybrid-network/monitoring.tf",
+            "line": 143,
+            "endLine": 144,
+            "precision": "block"
+          },
+          "relatedSources": [
+            {
+              "path": "networking/secure-hybrid-network/monitoring.tf",
+              "line": 142,
+              "endLine": 142,
+              "precision": "block"
+            }
+          ]
+        },
+        {
+          "code": "duplicate-attribute",
+          "severity": "error",
+          "subject": "count",
+          "source": {
+            "path": "networking/secure-hybrid-network/monitoring.tf",
+            "line": 161,
+            "endLine": 161,
+            "precision": "block"
+          },
+          "relatedSources": [
+            {
+              "path": "networking/secure-hybrid-network/monitoring.tf",
+              "line": 160,
+              "endLine": 160,
+              "precision": "block"
+            }
+          ]
+        }
+      ],
+      "referenceAlignment": {
+        "status": "partial",
+        "reason": "The current reference describes a hub/spoke secure hybrid design with a VM scale set and load balancer. This module declares one VNet, DMZ/internal subnets and no VM scale set or load balancer. Preserve the source topology.",
+        "absenceBasis": "Complete top-level resource ledger in source-snapshot.json."
+      },
+      "requiredInputsOutsideNetworkProjection": [
+        "on_premises_gateway_ip",
+        "vpn_shared_key"
+      ],
+      "htmlSvgDrawioGenerated": true,
+      "replayByteIdentical": true
+    }
+  ],
+  "heldBackCases": [
+    {
+      "sourceDirectory": "networking/firewall-premium",
+      "expectedBasis": "Direct source review before running the adapter on these cases",
+      "checks": {
+        "declarationCount": true,
+        "supportedCount": true,
+        "premiumPolicy": true,
+        "idpsAlert": true,
+        "explicitAttachment": true,
+        "replay": true
+      },
+      "sourceFiles": [
+        {
+          "path": "networking/firewall-premium/firewall.tf",
+          "sha256": "a647a794115b0b6279752eb98644bc088d6bef11069ef1cb8f0570137f27fd74",
+          "bytes": 3377
+        },
+        {
+          "path": "networking/firewall-premium/locals.tf",
+          "sha256": "c430c8c4efd02f3987ac909ab767f02794b99857acacd48b565f28d3852051eb",
+          "bytes": 944
+        },
+        {
+          "path": "networking/firewall-premium/main.tf",
+          "sha256": "771885faa1ff0ec1f5abcfc91ce525e5e5c42b4be45f8b9e5eb6c7ee339a1ed5",
+          "bytes": 608
+        },
+        {
+          "path": "networking/firewall-premium/monitoring.tf",
+          "sha256": "ef80b29f4e9dbfdd2890e27f18cf56ad953ce69d187b76cf51433db6dd18a737",
+          "bytes": 1173
+        },
+        {
+          "path": "networking/firewall-premium/outputs.tf",
+          "sha256": "9e7d9ca7d8c97101062da58c70510534f010e472507b9c2a2ccc62db7fec593f",
+          "bytes": 332
+        },
+        {
+          "path": "networking/firewall-premium/variables.tf",
+          "sha256": "be824cced74babacb73b80019920bc0ff32e8742906becc9e8a5782f0b74a696",
+          "bytes": 779
+        }
+      ],
+      "status": "diagnostic-draft",
+      "coverageLimit": "Network subset only; these are additional automated checks, not complete design or article acceptance."
+    },
+    {
+      "sourceDirectory": "networking/vpn-gateway",
+      "expectedBasis": "Direct source review before running the adapter on these cases",
+      "checks": {
+        "declarationCount": true,
+        "supportedCount": true,
+        "gatewayExplicitlyUnsupported": true,
+        "gatewaySubnetPrefix": true,
+        "replay": true
+      },
+      "sourceFiles": [
+        {
+          "path": "networking/vpn-gateway/locals.tf",
+          "sha256": "9b39d3b07fbc2e41ca53f848a796b2c04636d1214291af53acbdea86d89cd035",
+          "bytes": 767
+        },
+        {
+          "path": "networking/vpn-gateway/main.tf",
+          "sha256": "d291e2089808ba2fc65b7be919cfe27dff035786a20ed65fe7ad8203930457cf",
+          "bytes": 208
+        },
+        {
+          "path": "networking/vpn-gateway/monitoring.tf",
+          "sha256": "10935cf2dd1f12dc7825d7390faf2d19576c0eff99c706a1e9ba7e6859a14ad4",
+          "bytes": 1312
+        },
+        {
+          "path": "networking/vpn-gateway/outputs.tf",
+          "sha256": "bd0a2d0c9fb070b80aea8436fd1f779503e959da245bbb518d99df900d9db90a",
+          "bytes": 244
+        },
+        {
+          "path": "networking/vpn-gateway/variables.tf",
+          "sha256": "03caadc8c601fce24980dc0091efefacc65bc24bb0520a770e05fefe36f66ab6",
+          "bytes": 921
+        },
+        {
+          "path": "networking/vpn-gateway/vpn-gateway.tf",
+          "sha256": "a2b36cf5154a266719fd2309ac54cd56df4266523e375c8858a234b9e04806aa",
+          "bytes": 1893
+        }
+      ],
+      "status": "diagnostic-draft",
+      "coverageLimit": "Network subset only; these are additional automated checks, not complete design or article acceptance."
+    }
+  ],
+  "failures": [],
+  "passed": true,
+  "providerValidation": "not-run",
+  "cloudValidation": "not-run",
+  "engineCliValidation": "not-run",
+  "visualReview": "separate receipt",
+  "note": "The original zero-trust clean-source expectation is superseded by additional diagnosed source defects; its topology/rule oracle is unchanged."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "virtual-desktop-platform",
+  "notes": [
+    "Enrollment and profile gaps: The selected Terraform has no VM-to-host-pool registration extension, domain-join extension or FSLogix mount configuration. VM placement is supported by NIC/subnet references; a functioning desktop session is not established.",
+    "Source conflict: Two declarations use azurerm_log_analytics_workspace.main. Neither is selected as the winner; diagnostics and all conflicting declarations remain in the coverage ledger.",
+    "The original Microsoft URL redirects to https://learn.microsoft.com/en-us/azure/architecture/landing-zones/azure-virtual-desktop/design-guide?tabs=baseline. The local Terraform remains the diagram evidence."
+  ],
+  "reference": {
+    "current": "https://learn.microsoft.com/en-us/azure/architecture/landing-zones/azure-virtual-desktop/design-guide?tabs=baseline",
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/wvd/windows-virtual-desktop",
+    "reviewStatus": "article-read",
+    "reviewedOn": "2026-10-25"
+  },
+  "source": "compute/azure-virtual-desktop",
+  "summary": "Virtual Desktop control plane and session hosts with configured relationships and detailed source sheets.",
+  "teamVersion": "v1",
+  "title": "Virtual Desktop control plane and session hosts"
+}

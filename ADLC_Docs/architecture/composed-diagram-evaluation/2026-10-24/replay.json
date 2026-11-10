@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "method": "CLI replay from bundled icons, no original icon-root dependency",
+  "cases": [
+    {
+      "case": "zero-trust-firewall",
+      "byteIdentical": true,
+      "files": 19
+    },
+    {
+      "case": "hub-spoke",
+      "byteIdentical": true,
+      "files": 18
+    },
+    {
+      "case": "secure-hybrid",
+      "byteIdentical": true,
+      "files": 20
+    },
+    {
+      "case": "aks-secure-baseline",
+      "byteIdentical": true,
+      "files": 23
+    },
+    {
+      "case": "ai-chat-baseline",
+      "byteIdentical": true,
+      "files": 25
+    }
+  ]
+}

@@ -1,0 +1,777 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_firewall.hub",
+      "resourceType": "azurerm_firewall",
+      "source": {
+        "endLine": 30,
+        "line": 15,
+        "path": "networking/hub-spoke-topology/firewall.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 41,
+        "line": 34,
+        "path": "networking/hub-spoke-topology/main.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 15,
+        "line": 6,
+        "path": "networking/hub-spoke-topology/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_management_lock.resource_group",
+      "resourceType": "azurerm_management_lock",
+      "source": {
+        "endLine": 8,
+        "line": 2,
+        "path": "networking/hub-spoke-topology/management-lock.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.main",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 56,
+        "line": 43,
+        "path": "networking/hub-spoke-topology/main.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.main",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 32,
+        "line": 17,
+        "path": "networking/hub-spoke-topology/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "conflicting"
+    },
+    {
+      "address": "azurerm_network_security_group.hub_shared_services",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 49,
+        "line": 44,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.spoke",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 28,
+        "line": 22,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_public_ip.firewall",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 12,
+        "line": 3,
+        "path": "networking/hub-spoke-topology/firewall.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.network",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 6,
+        "line": 2,
+        "path": "networking/hub-spoke-topology/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_route_table.spoke",
+      "resourceType": "azurerm_route_table",
+      "source": {
+        "endLine": 52,
+        "line": 38,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.bastion",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 33,
+        "line": 28,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.firewall",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 25,
+        "line": 19,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.gateway",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 16,
+        "line": 11,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.shared_services",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 41,
+        "line": 36,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.spoke_workload",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 19,
+        "line": 13,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.hub_shared_services",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 55,
+        "line": 52,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.spoke",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 35,
+        "line": 31,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_route_table_association.spoke",
+      "resourceType": "azurerm_subnet_route_table_association",
+      "source": {
+        "endLine": 59,
+        "line": 55,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 32,
+        "line": 27,
+        "path": "networking/hub-spoke-topology/main.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network.hub",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 8,
+        "line": 2,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network.spoke",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 10,
+        "line": 3,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network_peering.hub_to_spoke",
+      "resourceType": "azurerm_virtual_network_peering",
+      "source": {
+        "endLine": 12,
+        "line": 3,
+        "path": "networking/hub-spoke-topology/peering.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network_peering.spoke_to_hub",
+      "resourceType": "azurerm_virtual_network_peering",
+      "source": {
+        "endLine": 24,
+        "line": 15,
+        "path": "networking/hub-spoke-topology/peering.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "fieldsUnprojected": [
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_firewall.hub",
+      "source": {
+        "endLine": 23,
+        "line": 23,
+        "path": "networking/hub-spoke-topology/firewall.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "notes",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_management_lock.resource_group",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "networking/hub-spoke-topology/management-lock.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_network_security_group.hub_shared_services",
+      "source": {
+        "endLine": 48,
+        "line": 48,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_network_security_group.spoke",
+      "source": {
+        "endLine": 27,
+        "line": 27,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_public_ip.firewall",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "networking/hub-spoke-topology/firewall.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.network",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "networking/hub-spoke-topology/resource-group.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_route_table.spoke",
+      "source": {
+        "endLine": 44,
+        "line": 44,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 31,
+        "line": 31,
+        "path": "networking/hub-spoke-topology/main.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_network.hub",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "networking/hub-spoke-topology/hub-vnet.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_network.spoke",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "networking/hub-spoke-topology/spokes.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "omittedResources": [
+        "azurerm_management_lock.resource_group",
+        "azurerm_network_security_group.hub_shared_services",
+        "azurerm_network_security_group.spoke",
+        "azurerm_public_ip.firewall",
+        "azurerm_resource_group.network",
+        "azurerm_route_table.spoke",
+        "azurerm_subnet_network_security_group_association.hub_shared_services",
+        "azurerm_subnet_network_security_group_association.spoke",
+        "azurerm_subnet_route_table_association.spoke",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network_peering.hub_to_spoke",
+        "azurerm_virtual_network_peering.spoke_to_hub"
+      ],
+      "page": "map-overview",
+      "resources": [
+        "azurerm_firewall.hub",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.shared_services",
+        "azurerm_subnet.spoke_workload",
+        "azurerm_virtual_network.hub",
+        "azurerm_virtual_network.spoke"
+      ],
+      "settings": [
+        "azurerm_firewall.hub|resource|count|16",
+        "azurerm_firewall.hub|resource|sku_name|20",
+        "azurerm_firewall.hub|resource|sku_tier|21",
+        "azurerm_subnet.bastion|resource|address_prefixes|32",
+        "azurerm_subnet.firewall|resource|address_prefixes|24",
+        "azurerm_subnet.gateway|resource|address_prefixes|15",
+        "azurerm_subnet.shared_services|resource|address_prefixes|40",
+        "azurerm_subnet.spoke_workload|resource|address_prefixes|18",
+        "azurerm_virtual_network.hub|resource|address_space|6",
+        "azurerm_virtual_network.spoke|resource|address_space|8"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_management_lock.resource_group",
+        "azurerm_resource_group.network",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet_network_security_group_association.hub_shared_services",
+        "azurerm_subnet_network_security_group_association.spoke",
+        "azurerm_subnet_route_table_association.spoke",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "azurerm_virtual_network.spoke",
+        "azurerm_virtual_network_peering.hub_to_spoke",
+        "azurerm_virtual_network_peering.spoke_to_hub"
+      ],
+      "page": "map-engineering",
+      "resources": [
+        "azurerm_firewall.hub",
+        "azurerm_network_security_group.hub_shared_services",
+        "azurerm_network_security_group.spoke",
+        "azurerm_public_ip.firewall",
+        "azurerm_route_table.spoke",
+        "azurerm_subnet.shared_services",
+        "azurerm_subnet.spoke_workload"
+      ],
+      "settings": [
+        "azurerm_firewall.hub|resource|count|16",
+        "azurerm_firewall.hub|resource|sku_name|20",
+        "azurerm_firewall.hub|resource|sku_tier|21",
+        "azurerm_network_security_group.spoke|resource|for_each|23",
+        "azurerm_public_ip.firewall|resource|allocation_method|8",
+        "azurerm_public_ip.firewall|resource|count|4",
+        "azurerm_public_ip.firewall|resource|sku|9",
+        "azurerm_route_table.spoke|resource/route[default-to-firewall]|address_prefix|48",
+        "azurerm_route_table.spoke|resource/route[default-to-firewall]|next_hop_type|49",
+        "azurerm_route_table.spoke|resource|bgp_route_propagation_enabled|43",
+        "azurerm_subnet.shared_services|resource|address_prefixes|40",
+        "azurerm_subnet.spoke_workload|resource|address_prefixes|18"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_firewall.hub",
+        "azurerm_management_lock.resource_group",
+        "azurerm_network_security_group.hub_shared_services",
+        "azurerm_network_security_group.spoke",
+        "azurerm_public_ip.firewall",
+        "azurerm_resource_group.network",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.shared_services",
+        "azurerm_subnet.spoke_workload",
+        "azurerm_subnet_network_security_group_association.hub_shared_services",
+        "azurerm_subnet_network_security_group_association.spoke",
+        "azurerm_subnet_route_table_association.spoke",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "azurerm_virtual_network.spoke",
+        "azurerm_virtual_network_peering.hub_to_spoke",
+        "azurerm_virtual_network_peering.spoke_to_hub"
+      ],
+      "page": "routes-01",
+      "resources": [
+        "azurerm_route_table.spoke"
+      ],
+      "settings": [
+        "azurerm_route_table.spoke|resource/route[default-to-firewall]|address_prefix|48",
+        "azurerm_route_table.spoke|resource/route[default-to-firewall]|name|47",
+        "azurerm_route_table.spoke|resource/route[default-to-firewall]|next_hop_in_ip_address|50",
+        "azurerm_route_table.spoke|resource/route[default-to-firewall]|next_hop_type|49"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_management_lock.resource_group",
+        "azurerm_public_ip.firewall",
+        "azurerm_resource_group.network",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.shared_services",
+        "azurerm_subnet.spoke_workload",
+        "azurerm_subnet_route_table_association.spoke",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "azurerm_virtual_network.spoke",
+        "azurerm_virtual_network_peering.hub_to_spoke",
+        "azurerm_virtual_network_peering.spoke_to_hub"
+      ],
+      "page": "network-01",
+      "resources": [
+        "azurerm_firewall.hub",
+        "azurerm_network_security_group.hub_shared_services",
+        "azurerm_network_security_group.spoke",
+        "azurerm_route_table.spoke",
+        "azurerm_subnet_network_security_group_association.hub_shared_services",
+        "azurerm_subnet_network_security_group_association.spoke"
+      ],
+      "settings": [
+        "azurerm_firewall.hub|resource/ip_configuration[configuration]|name|26",
+        "azurerm_firewall.hub|resource/ip_configuration[configuration]|public_ip_address_id|28",
+        "azurerm_firewall.hub|resource/ip_configuration[configuration]|subnet_id|27",
+        "azurerm_firewall.hub|resource|count|16",
+        "azurerm_firewall.hub|resource|location|18",
+        "azurerm_firewall.hub|resource|name|17",
+        "azurerm_firewall.hub|resource|resource_group_name|19",
+        "azurerm_firewall.hub|resource|sku_name|20",
+        "azurerm_firewall.hub|resource|sku_tier|21",
+        "azurerm_firewall.hub|resource|zones|22",
+        "azurerm_network_security_group.hub_shared_services|resource|location|46",
+        "azurerm_network_security_group.hub_shared_services|resource|name|45",
+        "azurerm_network_security_group.hub_shared_services|resource|resource_group_name|47",
+        "azurerm_network_security_group.spoke|resource|for_each|23",
+        "azurerm_network_security_group.spoke|resource|location|25",
+        "azurerm_network_security_group.spoke|resource|name|24",
+        "azurerm_network_security_group.spoke|resource|resource_group_name|26",
+        "azurerm_route_table.spoke|resource|bgp_route_propagation_enabled|43",
+        "azurerm_route_table.spoke|resource|for_each|39",
+        "azurerm_route_table.spoke|resource|location|41",
+        "azurerm_route_table.spoke|resource|name|40",
+        "azurerm_subnet_network_security_group_association.hub_shared_services|resource|network_security_group_id|54",
+        "azurerm_subnet_network_security_group_association.hub_shared_services|resource|subnet_id|53",
+        "azurerm_subnet_network_security_group_association.spoke|resource|for_each|32",
+        "azurerm_subnet_network_security_group_association.spoke|resource|network_security_group_id|34",
+        "azurerm_subnet_network_security_group_association.spoke|resource|subnet_id|33"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_firewall.hub",
+        "azurerm_management_lock.resource_group",
+        "azurerm_network_security_group.hub_shared_services",
+        "azurerm_network_security_group.spoke",
+        "azurerm_public_ip.firewall",
+        "azurerm_resource_group.network",
+        "azurerm_subnet.spoke_workload",
+        "azurerm_subnet_network_security_group_association.hub_shared_services",
+        "azurerm_subnet_network_security_group_association.spoke",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "azurerm_virtual_network.spoke",
+        "azurerm_virtual_network_peering.hub_to_spoke",
+        "azurerm_virtual_network_peering.spoke_to_hub"
+      ],
+      "page": "network-02",
+      "resources": [
+        "azurerm_route_table.spoke",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.shared_services",
+        "azurerm_subnet_route_table_association.spoke"
+      ],
+      "settings": [
+        "azurerm_route_table.spoke|resource/route[default-to-firewall]|address_prefix|48",
+        "azurerm_route_table.spoke|resource/route[default-to-firewall]|name|47",
+        "azurerm_route_table.spoke|resource/route[default-to-firewall]|next_hop_in_ip_address|50",
+        "azurerm_route_table.spoke|resource/route[default-to-firewall]|next_hop_type|49",
+        "azurerm_route_table.spoke|resource|resource_group_name|42",
+        "azurerm_subnet.bastion|resource|address_prefixes|32",
+        "azurerm_subnet.bastion|resource|name|29",
+        "azurerm_subnet.bastion|resource|resource_group_name|30",
+        "azurerm_subnet.bastion|resource|virtual_network_name|31",
+        "azurerm_subnet.firewall|resource|address_prefixes|24",
+        "azurerm_subnet.firewall|resource|count|20",
+        "azurerm_subnet.firewall|resource|name|21",
+        "azurerm_subnet.firewall|resource|resource_group_name|22",
+        "azurerm_subnet.firewall|resource|virtual_network_name|23",
+        "azurerm_subnet.gateway|resource|address_prefixes|15",
+        "azurerm_subnet.gateway|resource|name|12",
+        "azurerm_subnet.gateway|resource|resource_group_name|13",
+        "azurerm_subnet.gateway|resource|virtual_network_name|14",
+        "azurerm_subnet.shared_services|resource|address_prefixes|40",
+        "azurerm_subnet.shared_services|resource|name|37",
+        "azurerm_subnet.shared_services|resource|resource_group_name|38",
+        "azurerm_subnet.shared_services|resource|virtual_network_name|39",
+        "azurerm_subnet_route_table_association.spoke|resource|for_each|56",
+        "azurerm_subnet_route_table_association.spoke|resource|route_table_id|58",
+        "azurerm_subnet_route_table_association.spoke|resource|subnet_id|57"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_firewall.hub",
+        "azurerm_management_lock.resource_group",
+        "azurerm_network_security_group.hub_shared_services",
+        "azurerm_network_security_group.spoke",
+        "azurerm_public_ip.firewall",
+        "azurerm_resource_group.network",
+        "azurerm_route_table.spoke",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.shared_services",
+        "azurerm_subnet_network_security_group_association.hub_shared_services",
+        "azurerm_subnet_network_security_group_association.spoke",
+        "azurerm_subnet_route_table_association.spoke",
+        "azurerm_user_assigned_identity.main"
+      ],
+      "page": "network-03",
+      "resources": [
+        "azurerm_subnet.spoke_workload",
+        "azurerm_virtual_network.hub",
+        "azurerm_virtual_network.spoke",
+        "azurerm_virtual_network_peering.hub_to_spoke",
+        "azurerm_virtual_network_peering.spoke_to_hub"
+      ],
+      "settings": [
+        "azurerm_subnet.spoke_workload|resource|address_prefixes|18",
+        "azurerm_subnet.spoke_workload|resource|for_each|14",
+        "azurerm_subnet.spoke_workload|resource|name|15",
+        "azurerm_subnet.spoke_workload|resource|resource_group_name|16",
+        "azurerm_subnet.spoke_workload|resource|virtual_network_name|17",
+        "azurerm_virtual_network.hub|resource|address_space|6",
+        "azurerm_virtual_network.hub|resource|location|4",
+        "azurerm_virtual_network.hub|resource|name|3",
+        "azurerm_virtual_network.hub|resource|resource_group_name|5",
+        "azurerm_virtual_network.spoke|resource|address_space|8",
+        "azurerm_virtual_network.spoke|resource|for_each|4",
+        "azurerm_virtual_network.spoke|resource|location|6",
+        "azurerm_virtual_network.spoke|resource|name|5",
+        "azurerm_virtual_network.spoke|resource|resource_group_name|7",
+        "azurerm_virtual_network_peering.hub_to_spoke|resource|allow_forwarded_traffic|10",
+        "azurerm_virtual_network_peering.hub_to_spoke|resource|allow_gateway_transit|11",
+        "azurerm_virtual_network_peering.hub_to_spoke|resource|allow_virtual_network_access|9",
+        "azurerm_virtual_network_peering.hub_to_spoke|resource|for_each|4",
+        "azurerm_virtual_network_peering.hub_to_spoke|resource|name|5",
+        "azurerm_virtual_network_peering.hub_to_spoke|resource|remote_virtual_network_id|8",
+        "azurerm_virtual_network_peering.hub_to_spoke|resource|resource_group_name|6",
+        "azurerm_virtual_network_peering.hub_to_spoke|resource|virtual_network_name|7",
+        "azurerm_virtual_network_peering.spoke_to_hub|resource|allow_forwarded_traffic|22",
+        "azurerm_virtual_network_peering.spoke_to_hub|resource|allow_virtual_network_access|21",
+        "azurerm_virtual_network_peering.spoke_to_hub|resource|for_each|16",
+        "azurerm_virtual_network_peering.spoke_to_hub|resource|name|17",
+        "azurerm_virtual_network_peering.spoke_to_hub|resource|remote_virtual_network_id|20",
+        "azurerm_virtual_network_peering.spoke_to_hub|resource|resource_group_name|18"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_firewall.hub",
+        "azurerm_management_lock.resource_group",
+        "azurerm_network_security_group.hub_shared_services",
+        "azurerm_network_security_group.spoke",
+        "azurerm_public_ip.firewall",
+        "azurerm_resource_group.network",
+        "azurerm_route_table.spoke",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.shared_services",
+        "azurerm_subnet.spoke_workload",
+        "azurerm_subnet_network_security_group_association.hub_shared_services",
+        "azurerm_subnet_network_security_group_association.spoke",
+        "azurerm_subnet_route_table_association.spoke",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "azurerm_virtual_network.spoke",
+        "azurerm_virtual_network_peering.hub_to_spoke"
+      ],
+      "page": "network-04",
+      "resources": [
+        "azurerm_virtual_network_peering.spoke_to_hub"
+      ],
+      "settings": [
+        "azurerm_virtual_network_peering.spoke_to_hub|resource|use_remote_gateways|23",
+        "azurerm_virtual_network_peering.spoke_to_hub|resource|virtual_network_name|19"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_firewall.hub",
+        "azurerm_management_lock.resource_group",
+        "azurerm_network_security_group.hub_shared_services",
+        "azurerm_network_security_group.spoke",
+        "azurerm_public_ip.firewall",
+        "azurerm_resource_group.network",
+        "azurerm_route_table.spoke",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.shared_services",
+        "azurerm_subnet.spoke_workload",
+        "azurerm_subnet_network_security_group_association.hub_shared_services",
+        "azurerm_subnet_network_security_group_association.spoke",
+        "azurerm_subnet_route_table_association.spoke",
+        "azurerm_virtual_network.hub",
+        "azurerm_virtual_network.spoke",
+        "azurerm_virtual_network_peering.hub_to_spoke",
+        "azurerm_virtual_network_peering.spoke_to_hub"
+      ],
+      "page": "identity-01",
+      "resources": [
+        "azurerm_user_assigned_identity.main"
+      ],
+      "settings": [
+        "azurerm_user_assigned_identity.main|resource|location|30",
+        "azurerm_user_assigned_identity.main|resource|name|28",
+        "azurerm_user_assigned_identity.main|resource|resource_group_name|29"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_firewall.hub",
+        "azurerm_network_security_group.hub_shared_services",
+        "azurerm_network_security_group.spoke",
+        "azurerm_route_table.spoke",
+        "azurerm_subnet.bastion",
+        "azurerm_subnet.firewall",
+        "azurerm_subnet.gateway",
+        "azurerm_subnet.shared_services",
+        "azurerm_subnet.spoke_workload",
+        "azurerm_subnet_network_security_group_association.hub_shared_services",
+        "azurerm_subnet_network_security_group_association.spoke",
+        "azurerm_subnet_route_table_association.spoke",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "azurerm_virtual_network.spoke",
+        "azurerm_virtual_network_peering.hub_to_spoke",
+        "azurerm_virtual_network_peering.spoke_to_hub"
+      ],
+      "page": "supporting-01",
+      "resources": [
+        "azurerm_management_lock.resource_group",
+        "azurerm_public_ip.firewall",
+        "azurerm_resource_group.network"
+      ],
+      "settings": [
+        "azurerm_management_lock.resource_group|resource|count|3",
+        "azurerm_management_lock.resource_group|resource|lock_level|6",
+        "azurerm_management_lock.resource_group|resource|name|4",
+        "azurerm_management_lock.resource_group|resource|scope|5",
+        "azurerm_public_ip.firewall|resource|allocation_method|8",
+        "azurerm_public_ip.firewall|resource|count|4",
+        "azurerm_public_ip.firewall|resource|location|6",
+        "azurerm_public_ip.firewall|resource|name|5",
+        "azurerm_public_ip.firewall|resource|resource_group_name|7",
+        "azurerm_public_ip.firewall|resource|sku|9",
+        "azurerm_public_ip.firewall|resource|zones|10",
+        "azurerm_resource_group.network|resource|location|4",
+        "azurerm_resource_group.network|resource|name|3"
+      ]
+    }
+  ],
+  "settingsProjected": 97
+}

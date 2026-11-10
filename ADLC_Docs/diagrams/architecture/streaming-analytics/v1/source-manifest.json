@@ -1,0 +1,117 @@
+{
+  "authoring": {
+    "cases.json": "315e5519c8bf0a396b5934672089506671f9bf93c1fe4f3c9031109284239923",
+    "gallery.py": "770377e3f0480cfb11341bcd79d74f1bc2d9b0e014dbd92071bc1968f01e6202",
+    "icons.json": "f6314a8205813652f84350e2c2e1bd442df3e70aa005ba8a84a5143a30ff5fdf",
+    "recipes.py": "0b9231b69b4d45e0099776ebfb81dfefad953ece26d361be95e4cc1c55b98229",
+    "run.py": "50e764ea96482b735e18f6706c25170e9e3d3489e5a51d3b7a550f53a7f5797b",
+    "source-baseline.json": "4fcf7108a453893f130dcc17f6c6a6f961544b3aca180f8ef51a1f933c8c1759",
+    "validate.py": "dbbc56e50c7212203df2594dc867e9a63e7ee2d11e68a98a1021e77e50cf7d06"
+  },
+  "engine": "terraform",
+  "files": [
+    {
+      "bytes": 2697,
+      "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+      "sha256": "3939c0c4711af2e6a8718aa46539d2ff430f847a938d34f0f6ace94dc0ac7ddb"
+    },
+    {
+      "bytes": 3261,
+      "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+      "sha256": "3fd94e3ad7312ae806af5e98e2b8ff75cce93e547e0010ff43e5739cff9bfc22"
+    },
+    {
+      "bytes": 873,
+      "path": "data/real-time-analytics-stream-analytics/locals.tf",
+      "sha256": "4a521b7fca8cbdd6a994d313d6b0005efb6ce054a8ce101ebc5c484f1ad82041"
+    },
+    {
+      "bytes": 208,
+      "path": "data/real-time-analytics-stream-analytics/main.tf",
+      "sha256": "d291e2089808ba2fc65b7be919cfe27dff035786a20ed65fe7ad8203930457cf"
+    },
+    {
+      "bytes": 1387,
+      "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+      "sha256": "59b99d9e50cfc028b51b405b319b5120762be583579da7750ad311e23e4f4dbf"
+    },
+    {
+      "bytes": 5622,
+      "path": "data/real-time-analytics-stream-analytics/outputs.tf",
+      "sha256": "f82fb0e7c33e361d28d09192b3d53d0cfcf7dfd90e78fe2e383a63f3ab04ecd2"
+    },
+    {
+      "bytes": 190,
+      "path": "data/real-time-analytics-stream-analytics/real-time-analytics-stream-analytics.tf",
+      "sha256": "0ee60fd2874a98bfb518b56a3d04774d2ded31e47475b47c46dd28f0f7139e2e"
+    },
+    {
+      "bytes": 305,
+      "path": "data/real-time-analytics-stream-analytics/resource-group.tf",
+      "sha256": "e92a7b074a567c7ce9cf3cd0b1786488d1899eb4f8a71fd68d83bc6f5bd1e108"
+    },
+    {
+      "bytes": 3325,
+      "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+      "sha256": "baaf4bb7ed0ff358e79d0be033cad9f7c7bcacdbda137fafe937749fa1a188f6"
+    },
+    {
+      "bytes": 2884,
+      "path": "data/real-time-analytics-stream-analytics/storage.tf",
+      "sha256": "663a2e2c64f4c3813b644019141d97f2aba96259cedab1e16548643a7452dd45"
+    },
+    {
+      "bytes": 4509,
+      "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+      "sha256": "bdf1e603f593ed29839eeb2733e927b58838e941c252bbb8ea103013341731ad"
+    },
+    {
+      "bytes": 921,
+      "path": "data/real-time-analytics-stream-analytics/variables.tf",
+      "sha256": "03caadc8c601fce24980dc0091efefacc65bc24bb0520a770e05fefe36f66ab6"
+    }
+  ],
+  "generatedAtUtc": "2026-10-25T12:00:00Z",
+  "ignored": [],
+  "parser": {
+    "lark": "1.3.1",
+    "python-hcl2": "7.3.1",
+    "regex": "2025.9.18"
+  },
+  "reference": {
+    "current": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/data/stream-processing-stream-analytics",
+    "originFile": "data/real-time-analytics-stream-analytics/README.md",
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/data/stream-processing-stream-analytics",
+    "reviewedOn": "2026-10-25"
+  },
+  "referenceOrigin": {
+    "path": "data/real-time-analytics-stream-analytics/README.md",
+    "sha256": "6b8f2f22480303c102286dee083a36470b4c30a2f3165db7dc166c4ae3bad2a1"
+  },
+  "runtime": {
+    "config/architecture/azure-network.json": "3752eacf04e6f1401bde15ba327aa9a8bed145c4aed98978e2370bde412dc796",
+    "config/architecture/view-definitions.json": "5d83e7aba002b2381daf0aaa7902d360f77056e5a4a18170dd0368eb1257fcfc",
+    "config/tool-neutral/diagram-kind-catalog.json": "21be3d42270f9cd14424b397ccdaaa91e6dc99dd7fa36470121c985a14e7ce0c",
+    "docs/schemas/architecture-presentation.schema.json": "29485ee5ec8dcf48127d9200e9ac2e87904b30a96f19fb834053c38283d7e38d",
+    "docs/schemas/architecture-view-manifest.schema.json": "0fe51e781bd5e61c3cc35fe4dced1aace55fb8df9fd7db6fb93b1ff42d85201d",
+    "docs/schemas/azure-iac-composition.schema.json": "a78e880e8aac0ecf849962b0f72ed13425762f9a8a1a691b67baf02cd78bdbce",
+    "docs/schemas/azure-iac-facts.schema.json": "befc5d1490a8a3216fd67535457ad63c14f906d26cc471115a40f1edb3822d4a",
+    "docs/schemas/azure-iac-source.schema.json": "efb75d286216512aec3672d0cf8a717becc1c42f0e6975f2a79e630c30cc275e",
+    "docs/schemas/diagram-kind-catalog.schema.json": "eab62c4af29a5acebf389ac84000421f32898f8a1ef4c815ee7e4a7c40e890eb",
+    "docs/schemas/evidence-diagram-model.schema.json": "c60579d5b667b99b07d523f00549ce9bfab1c389bc19c296095cbbf15f4589d2",
+    "requirements/azure-iac.txt": "0d010ab8afbe59a00a264afffaa77a19feedde95cb013d529d49e9a151858439",
+    "scripts/architecture_views.py": "255ef8da1a07b6600e2fcafa5f87c9520ee608626d768463aae9c9dcf7755ef4",
+    "scripts/azure_iac.py": "547562dceeb3bbe500f00df9d698d567ba5ededc6997254b382a40e6f6265c4a",
+    "scripts/azure_iac_render.py": "dfee924cb56bc9e13efc9155776166a68a14231a70b3edb1ae9688f15e81a6de",
+    "scripts/diagram_semantics.py": "be14f1b756685d156afecb96297364b6300575bfe98da87d5096b451d96e925d",
+    "scripts/diagram_tools.py": "cd794be6303a8eb7cd94d00c66c2ce1658b03622b4b6920719aa6952bbad7b97",
+    "scripts/validate_contract.py": "645b42ad8620e7d753bf9795cc8131ff8cffccd2ddde1009bddfb134d1624a7f"
+  },
+  "sharedRenderer": {
+    "path": "ADLC_Docs/diagrams/architecture/authoring/composed-azure/compose.py",
+    "sha256": "ee22466a47dc25c9ad85dcd3c4bda223f500e5b95aa6143c40e9dde7b303e9f6"
+  },
+  "sourceDirectory": "data/real-time-analytics-stream-analytics",
+  "sourceRevision": "9338f97fc2501a048a42cedaa063840f7ab07cb5",
+  "version": "1.0.0"
+}

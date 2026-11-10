@@ -1,0 +1,1382 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_api_management.main",
+      "resourceType": "azurerm_api_management",
+      "source": {
+        "endLine": 32,
+        "line": 11,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_api_management_diagnostic.main",
+      "resourceType": "azurerm_api_management_diagnostic",
+      "source": {
+        "endLine": 87,
+        "line": 58,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_api_management_logger.appinsights",
+      "resourceType": "azurerm_api_management_logger",
+      "source": {
+        "endLine": 55,
+        "line": 48,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_api_management_product.backend_api",
+      "resourceType": "azurerm_api_management_product",
+      "source": {
+        "endLine": 45,
+        "line": 35,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_application_gateway.main",
+      "resourceType": "azurerm_application_gateway",
+      "source": {
+        "endLine": 77,
+        "line": 2,
+        "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_application_insights.main",
+      "resourceType": "azurerm_application_insights",
+      "source": {
+        "endLine": 23,
+        "line": 14,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 20,
+        "line": 2,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_access_policy.apim",
+      "resourceType": "azurerm_key_vault_access_policy",
+      "source": {
+        "endLine": 74,
+        "line": 60,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_access_policy.current_user",
+      "resourceType": "azurerm_key_vault_access_policy",
+      "source": {
+        "endLine": 57,
+        "line": 23,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.example_backend_url",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 83,
+        "line": 77,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 11,
+        "line": 2,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.apim",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 63,
+        "line": 50,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.app_gateway",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 47,
+        "line": 26,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.key_vault",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 79,
+        "line": 66,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.apim",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 119,
+        "line": 89,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.app_gateway",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 86,
+        "line": 44,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone.apim",
+      "resourceType": "azurerm_private_dns_zone",
+      "source": {
+        "endLine": 150,
+        "line": 145,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone_virtual_network_link.apim",
+      "resourceType": "azurerm_private_dns_zone_virtual_network_link",
+      "source": {
+        "endLine": 158,
+        "line": 153,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_public_ip.app_gateway",
+      "resourceType": "azurerm_public_ip",
+      "source": {
+        "endLine": 142,
+        "line": 134,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 6,
+        "line": 1,
+        "path": "integration/api-gateway-application-gateway/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.apim_key_vault_secrets",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 6,
+        "line": 2,
+        "path": "integration/api-gateway-application-gateway/rbac.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.apim",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 33,
+        "line": 20,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.app_gateway",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 17,
+        "line": 12,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.backend",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 41,
+        "line": 36,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.apim",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 131,
+        "line": 128,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.app_gateway",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 125,
+        "line": 122,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.apim",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 8,
+        "line": 2,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network.main",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 9,
+        "line": 2,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 40,
+        "line": 36,
+        "path": "integration/api-gateway-application-gateway/locals.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "fieldsUnprojected": [
+    {
+      "block": "resource",
+      "field": "publisher_email",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_api_management.main",
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "publisher_name",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_api_management.main",
+      "source": {
+        "endLine": 15,
+        "line": 15,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_api_management.main",
+      "source": {
+        "endLine": 31,
+        "line": 31,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "identifier",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_api_management_diagnostic.main",
+      "source": {
+        "endLine": 59,
+        "line": 59,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_application_gateway.main",
+      "source": {
+        "endLine": 76,
+        "line": 76,
+        "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_application_insights.main",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "object_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_access_policy.apim",
+      "source": {
+        "endLine": 63,
+        "line": 63,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_access_policy.apim",
+      "source": {
+        "endLine": 62,
+        "line": 62,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "object_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_access_policy.current_user",
+      "source": {
+        "endLine": 26,
+        "line": 26,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_access_policy.current_user",
+      "source": {
+        "endLine": 25,
+        "line": 25,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "value",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_secret.example_backend_url",
+      "source": {
+        "endLine": 79,
+        "line": 79,
+        "path": "integration/api-gateway-application-gateway/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "integration/api-gateway-application-gateway/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_network_security_group.apim",
+      "source": {
+        "endLine": 118,
+        "line": 118,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_network_security_group.app_gateway",
+      "source": {
+        "endLine": 85,
+        "line": 85,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_private_dns_zone.apim",
+      "source": {
+        "endLine": 149,
+        "line": 149,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_public_ip.app_gateway",
+      "source": {
+        "endLine": 141,
+        "line": 141,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "integration/api-gateway-application-gateway/resource-group.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_user_assigned_identity.apim",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "integration/api-gateway-application-gateway/api-management.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_network.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "integration/api-gateway-application-gateway/networking.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 38,
+        "line": 38,
+        "path": "integration/api-gateway-application-gateway/locals.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "omittedResources": [
+        "azurerm_api_management_diagnostic.main",
+        "azurerm_api_management_logger.appinsights",
+        "azurerm_api_management_product.backend_api",
+        "azurerm_application_insights.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.apim",
+        "azurerm_key_vault_access_policy.current_user",
+        "azurerm_key_vault_secret.example_backend_url",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.app_gateway",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_network_security_group.apim",
+        "azurerm_network_security_group.app_gateway",
+        "azurerm_private_dns_zone_virtual_network_link.apim",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.apim_key_vault_secrets",
+        "azurerm_subnet_network_security_group_association.apim",
+        "azurerm_subnet_network_security_group_association.app_gateway",
+        "azurerm_user_assigned_identity.apim",
+        "random_string.suffix"
+      ],
+      "page": "map-overview",
+      "resources": [
+        "azurerm_api_management.main",
+        "azurerm_application_gateway.main",
+        "azurerm_private_dns_zone.apim",
+        "azurerm_public_ip.app_gateway",
+        "azurerm_subnet.apim",
+        "azurerm_subnet.app_gateway",
+        "azurerm_subnet.backend",
+        "azurerm_virtual_network.main"
+      ],
+      "settings": [
+        "azurerm_api_management.main|resource/identity[@L26]|type|27",
+        "azurerm_api_management.main|resource|virtual_network_type|20",
+        "azurerm_application_gateway.main|resource/backend_address_pool[apim-backend-pool]|fqdns|35",
+        "azurerm_application_gateway.main|resource/backend_http_settings[apim-backend-settings]|cookie_based_affinity|40",
+        "azurerm_application_gateway.main|resource/backend_http_settings[apim-backend-settings]|port|41",
+        "azurerm_application_gateway.main|resource/sku[@L7]|capacity|10",
+        "azurerm_public_ip.app_gateway|resource|allocation_method|138",
+        "azurerm_public_ip.app_gateway|resource|sku|139",
+        "azurerm_subnet.apim|resource|address_prefixes|24",
+        "azurerm_subnet.app_gateway|resource|address_prefixes|16",
+        "azurerm_subnet.backend|resource|address_prefixes|40",
+        "azurerm_virtual_network.main|resource|address_space|6"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_api_management_diagnostic.main",
+        "azurerm_api_management_logger.appinsights",
+        "azurerm_api_management_product.backend_api",
+        "azurerm_application_gateway.main",
+        "azurerm_application_insights.main",
+        "azurerm_key_vault_access_policy.apim",
+        "azurerm_key_vault_access_policy.current_user",
+        "azurerm_key_vault_secret.example_backend_url",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.app_gateway",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_private_dns_zone.apim",
+        "azurerm_private_dns_zone_virtual_network_link.apim",
+        "azurerm_public_ip.app_gateway",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.apim_key_vault_secrets",
+        "azurerm_subnet.backend",
+        "azurerm_subnet_network_security_group_association.apim",
+        "azurerm_subnet_network_security_group_association.app_gateway",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "map-engineering",
+      "resources": [
+        "azurerm_api_management.main",
+        "azurerm_key_vault.main",
+        "azurerm_network_security_group.apim",
+        "azurerm_network_security_group.app_gateway",
+        "azurerm_subnet.apim",
+        "azurerm_subnet.app_gateway",
+        "azurerm_user_assigned_identity.apim"
+      ],
+      "settings": [
+        "azurerm_api_management.main|resource/identity[@L26]|type|27",
+        "azurerm_api_management.main|resource|virtual_network_type|20",
+        "azurerm_key_vault.main|resource|enabled_for_deployment|11",
+        "azurerm_key_vault.main|resource|enabled_for_disk_encryption|10",
+        "azurerm_key_vault.main|resource|enabled_for_template_deployment|12",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|9",
+        "azurerm_key_vault.main|resource|sku_name|7",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|access|98",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|destination_address_prefix|103",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|destination_port_range|101",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|direction|97",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|priority|96",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|access|77",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|destination_address_prefix|82",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|destination_port_range|80",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|direction|76",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|priority|75",
+        "azurerm_subnet.apim|resource|address_prefixes|24",
+        "azurerm_subnet.app_gateway|resource|address_prefixes|16"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_api_management.main",
+        "azurerm_api_management_diagnostic.main",
+        "azurerm_api_management_logger.appinsights",
+        "azurerm_api_management_product.backend_api",
+        "azurerm_application_gateway.main",
+        "azurerm_application_insights.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.apim",
+        "azurerm_key_vault_access_policy.current_user",
+        "azurerm_key_vault_secret.example_backend_url",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.app_gateway",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_private_dns_zone.apim",
+        "azurerm_private_dns_zone_virtual_network_link.apim",
+        "azurerm_public_ip.app_gateway",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.apim_key_vault_secrets",
+        "azurerm_subnet.apim",
+        "azurerm_subnet.app_gateway",
+        "azurerm_subnet.backend",
+        "azurerm_subnet_network_security_group_association.apim",
+        "azurerm_subnet_network_security_group_association.app_gateway",
+        "azurerm_user_assigned_identity.apim",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "rules-01",
+      "resources": [
+        "azurerm_network_security_group.apim",
+        "azurerm_network_security_group.app_gateway"
+      ],
+      "settings": [
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|access|98",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|destination_address_prefix|103",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|destination_port_range|101",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|direction|97",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|name|95",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|priority|96",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|protocol|99",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|source_address_prefix|102",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|source_port_range|100",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowBackend]|access|110",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowBackend]|destination_address_prefix|115",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowBackend]|destination_port_range|113",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowBackend]|direction|109",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowBackend]|name|107",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowBackend]|priority|108",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowBackend]|protocol|111",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowBackend]|source_address_prefix|114",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowBackend]|source_port_range|112",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|access|77",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|destination_address_prefix|82",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|destination_port_range|80",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|direction|76",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|name|74",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|priority|75",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|protocol|78",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|source_address_prefix|81",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|source_port_range|79",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTPS]|access|65",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTPS]|destination_address_prefix|70",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTPS]|destination_port_range|68",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTPS]|direction|64",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTPS]|name|62",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTPS]|priority|63",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTPS]|protocol|66",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTPS]|source_address_prefix|69",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTPS]|source_port_range|67",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTP]|access|53",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTP]|destination_address_prefix|58",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTP]|destination_port_range|56",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTP]|direction|52",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTP]|name|50",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTP]|priority|51",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTP]|protocol|54",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTP]|source_address_prefix|57",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTP]|source_port_range|55"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_api_management.main",
+        "azurerm_api_management_diagnostic.main",
+        "azurerm_api_management_logger.appinsights",
+        "azurerm_api_management_product.backend_api",
+        "azurerm_application_gateway.main",
+        "azurerm_application_insights.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.apim",
+        "azurerm_key_vault_access_policy.current_user",
+        "azurerm_key_vault_secret.example_backend_url",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.app_gateway",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_private_dns_zone.apim",
+        "azurerm_private_dns_zone_virtual_network_link.apim",
+        "azurerm_public_ip.app_gateway",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.apim_key_vault_secrets",
+        "azurerm_subnet.apim",
+        "azurerm_subnet.app_gateway",
+        "azurerm_subnet.backend",
+        "azurerm_subnet_network_security_group_association.app_gateway",
+        "azurerm_user_assigned_identity.apim",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "network-01",
+      "resources": [
+        "azurerm_network_security_group.apim",
+        "azurerm_network_security_group.app_gateway",
+        "azurerm_subnet_network_security_group_association.apim"
+      ],
+      "settings": [
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|access|98",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|destination_address_prefix|103",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|destination_port_range|101",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|direction|97",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|name|95",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|priority|96",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|protocol|99",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|source_address_prefix|102",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowAppGateway]|source_port_range|100",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowBackend]|access|110",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowBackend]|destination_address_prefix|115",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowBackend]|destination_port_range|113",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowBackend]|direction|109",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowBackend]|name|107",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowBackend]|priority|108",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowBackend]|protocol|111",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowBackend]|source_address_prefix|114",
+        "azurerm_network_security_group.apim|resource/security_rule[AllowBackend]|source_port_range|112",
+        "azurerm_network_security_group.apim|resource|location|91",
+        "azurerm_network_security_group.apim|resource|name|90",
+        "azurerm_network_security_group.apim|resource|resource_group_name|92",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTP]|access|53",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTP]|destination_address_prefix|58",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTP]|destination_port_range|56",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTP]|direction|52",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTP]|name|50",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTP]|priority|51",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTP]|protocol|54",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTP]|source_address_prefix|57",
+        "azurerm_network_security_group.app_gateway|resource|location|46",
+        "azurerm_network_security_group.app_gateway|resource|name|45",
+        "azurerm_network_security_group.app_gateway|resource|resource_group_name|47",
+        "azurerm_subnet_network_security_group_association.apim|resource|network_security_group_id|130",
+        "azurerm_subnet_network_security_group_association.apim|resource|subnet_id|129"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_api_management.main",
+        "azurerm_api_management_diagnostic.main",
+        "azurerm_api_management_logger.appinsights",
+        "azurerm_api_management_product.backend_api",
+        "azurerm_application_gateway.main",
+        "azurerm_application_insights.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.apim",
+        "azurerm_key_vault_access_policy.current_user",
+        "azurerm_key_vault_secret.example_backend_url",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.app_gateway",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_network_security_group.apim",
+        "azurerm_private_dns_zone_virtual_network_link.apim",
+        "azurerm_public_ip.app_gateway",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.apim_key_vault_secrets",
+        "azurerm_subnet.backend",
+        "azurerm_subnet_network_security_group_association.apim",
+        "azurerm_user_assigned_identity.apim",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "network-02",
+      "resources": [
+        "azurerm_network_security_group.app_gateway",
+        "azurerm_private_dns_zone.apim",
+        "azurerm_subnet.apim",
+        "azurerm_subnet.app_gateway",
+        "azurerm_subnet_network_security_group_association.app_gateway"
+      ],
+      "settings": [
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|access|77",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|destination_address_prefix|82",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|destination_port_range|80",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|direction|76",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|name|74",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|priority|75",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|protocol|78",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|source_address_prefix|81",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowGatewayManager]|source_port_range|79",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTPS]|access|65",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTPS]|destination_address_prefix|70",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTPS]|destination_port_range|68",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTPS]|direction|64",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTPS]|name|62",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTPS]|priority|63",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTPS]|protocol|66",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTPS]|source_address_prefix|69",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTPS]|source_port_range|67",
+        "azurerm_network_security_group.app_gateway|resource/security_rule[AllowHTTP]|source_port_range|55",
+        "azurerm_private_dns_zone.apim|resource|name|146",
+        "azurerm_private_dns_zone.apim|resource|resource_group_name|147",
+        "azurerm_subnet.apim|resource/delegation[apim-delegation]/service_delegation[Microsoft.ApiManagement/service]|actions|30",
+        "azurerm_subnet.apim|resource/delegation[apim-delegation]/service_delegation[Microsoft.ApiManagement/service]|name|29",
+        "azurerm_subnet.apim|resource/delegation[apim-delegation]|name|27",
+        "azurerm_subnet.apim|resource|address_prefixes|24",
+        "azurerm_subnet.apim|resource|name|21",
+        "azurerm_subnet.apim|resource|resource_group_name|22",
+        "azurerm_subnet.apim|resource|virtual_network_name|23",
+        "azurerm_subnet_network_security_group_association.app_gateway|resource|network_security_group_id|124",
+        "azurerm_subnet_network_security_group_association.app_gateway|resource|subnet_id|123"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_api_management.main",
+        "azurerm_api_management_diagnostic.main",
+        "azurerm_api_management_logger.appinsights",
+        "azurerm_api_management_product.backend_api",
+        "azurerm_application_gateway.main",
+        "azurerm_application_insights.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.apim",
+        "azurerm_key_vault_access_policy.current_user",
+        "azurerm_key_vault_secret.example_backend_url",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.app_gateway",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_network_security_group.apim",
+        "azurerm_network_security_group.app_gateway",
+        "azurerm_private_dns_zone.apim",
+        "azurerm_private_dns_zone_virtual_network_link.apim",
+        "azurerm_public_ip.app_gateway",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.apim_key_vault_secrets",
+        "azurerm_subnet.apim",
+        "azurerm_subnet_network_security_group_association.apim",
+        "azurerm_subnet_network_security_group_association.app_gateway",
+        "azurerm_user_assigned_identity.apim",
+        "random_string.suffix"
+      ],
+      "page": "network-03",
+      "resources": [
+        "azurerm_subnet.app_gateway",
+        "azurerm_subnet.backend",
+        "azurerm_virtual_network.main"
+      ],
+      "settings": [
+        "azurerm_subnet.app_gateway|resource|address_prefixes|16",
+        "azurerm_subnet.app_gateway|resource|name|13",
+        "azurerm_subnet.app_gateway|resource|resource_group_name|14",
+        "azurerm_subnet.app_gateway|resource|virtual_network_name|15",
+        "azurerm_subnet.backend|resource|address_prefixes|40",
+        "azurerm_subnet.backend|resource|name|37",
+        "azurerm_subnet.backend|resource|resource_group_name|38",
+        "azurerm_subnet.backend|resource|virtual_network_name|39",
+        "azurerm_virtual_network.main|resource|address_space|6",
+        "azurerm_virtual_network.main|resource|location|4",
+        "azurerm_virtual_network.main|resource|name|3",
+        "azurerm_virtual_network.main|resource|resource_group_name|5"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_application_gateway.main",
+        "azurerm_application_insights.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.apim",
+        "azurerm_key_vault_access_policy.current_user",
+        "azurerm_key_vault_secret.example_backend_url",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.app_gateway",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_network_security_group.apim",
+        "azurerm_network_security_group.app_gateway",
+        "azurerm_private_dns_zone.apim",
+        "azurerm_private_dns_zone_virtual_network_link.apim",
+        "azurerm_public_ip.app_gateway",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.apim_key_vault_secrets",
+        "azurerm_subnet.apim",
+        "azurerm_subnet.app_gateway",
+        "azurerm_subnet.backend",
+        "azurerm_subnet_network_security_group_association.apim",
+        "azurerm_subnet_network_security_group_association.app_gateway",
+        "azurerm_user_assigned_identity.apim",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "application-01",
+      "resources": [
+        "azurerm_api_management.main",
+        "azurerm_api_management_diagnostic.main",
+        "azurerm_api_management_logger.appinsights",
+        "azurerm_api_management_product.backend_api"
+      ],
+      "settings": [
+        "azurerm_api_management.main|resource/identity[@L26]|identity_ids|28",
+        "azurerm_api_management.main|resource/identity[@L26]|type|27",
+        "azurerm_api_management.main|resource/virtual_network_configuration[@L22]|subnet_id|23",
+        "azurerm_api_management.main|resource|location|13",
+        "azurerm_api_management.main|resource|name|12",
+        "azurerm_api_management.main|resource|resource_group_name|14",
+        "azurerm_api_management.main|resource|sku_name|17",
+        "azurerm_api_management.main|resource|virtual_network_type|20",
+        "azurerm_api_management_diagnostic.main|resource/backend_request[@L78]|body_bytes|79",
+        "azurerm_api_management_diagnostic.main|resource/backend_response[@L82]|body_bytes|83",
+        "azurerm_api_management_diagnostic.main|resource/frontend_request[@L70]|body_bytes|71",
+        "azurerm_api_management_diagnostic.main|resource/frontend_response[@L74]|body_bytes|75",
+        "azurerm_api_management_diagnostic.main|resource|always_log_errors|65",
+        "azurerm_api_management_diagnostic.main|resource|api_management_logger_id|62",
+        "azurerm_api_management_diagnostic.main|resource|api_management_name|61",
+        "azurerm_api_management_diagnostic.main|resource|depends_on|86",
+        "azurerm_api_management_diagnostic.main|resource|http_correlation_protocol|68",
+        "azurerm_api_management_diagnostic.main|resource|log_client_ip|66",
+        "azurerm_api_management_diagnostic.main|resource|resource_group_name|60",
+        "azurerm_api_management_diagnostic.main|resource|sampling_percentage|64",
+        "azurerm_api_management_diagnostic.main|resource|verbosity|67",
+        "azurerm_api_management_logger.appinsights|resource|api_management_name|50",
+        "azurerm_api_management_logger.appinsights|resource|depends_on|54",
+        "azurerm_api_management_logger.appinsights|resource|name|49",
+        "azurerm_api_management_logger.appinsights|resource|resource_group_name|51",
+        "azurerm_api_management_logger.appinsights|resource|resource_id|52",
+        "azurerm_api_management_product.backend_api|resource|api_management_name|37",
+        "azurerm_api_management_product.backend_api|resource|approval_required|41",
+        "azurerm_api_management_product.backend_api|resource|depends_on|44"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_api_management.main",
+        "azurerm_api_management_diagnostic.main",
+        "azurerm_api_management_logger.appinsights",
+        "azurerm_application_insights.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.apim",
+        "azurerm_key_vault_access_policy.current_user",
+        "azurerm_key_vault_secret.example_backend_url",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.app_gateway",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_network_security_group.apim",
+        "azurerm_network_security_group.app_gateway",
+        "azurerm_private_dns_zone.apim",
+        "azurerm_private_dns_zone_virtual_network_link.apim",
+        "azurerm_public_ip.app_gateway",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.apim_key_vault_secrets",
+        "azurerm_subnet.apim",
+        "azurerm_subnet.app_gateway",
+        "azurerm_subnet.backend",
+        "azurerm_subnet_network_security_group_association.apim",
+        "azurerm_subnet_network_security_group_association.app_gateway",
+        "azurerm_user_assigned_identity.apim",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "application-02",
+      "resources": [
+        "azurerm_api_management_product.backend_api",
+        "azurerm_application_gateway.main",
+        "azurerm_monitor_diagnostic_setting.apim"
+      ],
+      "settings": [
+        "azurerm_api_management_product.backend_api|resource|display_name|39",
+        "azurerm_api_management_product.backend_api|resource|product_id|36",
+        "azurerm_api_management_product.backend_api|resource|published|42",
+        "azurerm_api_management_product.backend_api|resource|resource_group_name|38",
+        "azurerm_api_management_product.backend_api|resource|subscription_required|40",
+        "azurerm_application_gateway.main|resource/backend_address_pool[apim-backend-pool]|fqdns|35",
+        "azurerm_application_gateway.main|resource/backend_address_pool[apim-backend-pool]|name|34",
+        "azurerm_application_gateway.main|resource/backend_http_settings[apim-backend-settings]|cookie_based_affinity|40",
+        "azurerm_application_gateway.main|resource/backend_http_settings[apim-backend-settings]|name|39",
+        "azurerm_application_gateway.main|resource/backend_http_settings[apim-backend-settings]|pick_host_name_from_backend_address|44",
+        "azurerm_application_gateway.main|resource/backend_http_settings[apim-backend-settings]|port|41",
+        "azurerm_application_gateway.main|resource/backend_http_settings[apim-backend-settings]|protocol|42",
+        "azurerm_application_gateway.main|resource/backend_http_settings[apim-backend-settings]|request_timeout|43",
+        "azurerm_application_gateway.main|resource/frontend_ip_configuration[appgw-frontend-ip]|name|29",
+        "azurerm_application_gateway.main|resource/frontend_ip_configuration[appgw-frontend-ip]|public_ip_address_id|30",
+        "azurerm_application_gateway.main|resource/frontend_port[frontend-http-port]|name|19",
+        "azurerm_application_gateway.main|resource/frontend_port[frontend-http-port]|port|20",
+        "azurerm_application_gateway.main|resource/frontend_port[frontend-https-port]|name|24",
+        "azurerm_application_gateway.main|resource/frontend_port[frontend-https-port]|port|25",
+        "azurerm_application_gateway.main|resource/gateway_ip_configuration[appgw-ip-config]|name|14",
+        "azurerm_application_gateway.main|resource/gateway_ip_configuration[appgw-ip-config]|subnet_id|15",
+        "azurerm_application_gateway.main|resource/sku[@L7]|capacity|10",
+        "azurerm_application_gateway.main|resource/sku[@L7]|name|8",
+        "azurerm_application_gateway.main|resource/sku[@L7]|tier|9",
+        "azurerm_application_gateway.main|resource|location|4",
+        "azurerm_application_gateway.main|resource|name|3",
+        "azurerm_application_gateway.main|resource|resource_group_name|5",
+        "azurerm_monitor_diagnostic_setting.apim|resource/enabled_log[@L56]|category|57",
+        "azurerm_monitor_diagnostic_setting.apim|resource/metric[@L60]|category|61",
+        "azurerm_monitor_diagnostic_setting.apim|resource|count|51",
+        "azurerm_monitor_diagnostic_setting.apim|resource|log_analytics_workspace_id|54",
+        "azurerm_monitor_diagnostic_setting.apim|resource|name|52",
+        "azurerm_monitor_diagnostic_setting.apim|resource|target_resource_id|53"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_api_management.main",
+        "azurerm_api_management_diagnostic.main",
+        "azurerm_api_management_logger.appinsights",
+        "azurerm_api_management_product.backend_api",
+        "azurerm_application_insights.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.apim",
+        "azurerm_key_vault_access_policy.current_user",
+        "azurerm_key_vault_secret.example_backend_url",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_network_security_group.apim",
+        "azurerm_network_security_group.app_gateway",
+        "azurerm_private_dns_zone.apim",
+        "azurerm_private_dns_zone_virtual_network_link.apim",
+        "azurerm_public_ip.app_gateway",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.apim_key_vault_secrets",
+        "azurerm_subnet.apim",
+        "azurerm_subnet.app_gateway",
+        "azurerm_subnet.backend",
+        "azurerm_subnet_network_security_group_association.apim",
+        "azurerm_subnet_network_security_group_association.app_gateway",
+        "azurerm_user_assigned_identity.apim",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "application-03",
+      "resources": [
+        "azurerm_application_gateway.main",
+        "azurerm_monitor_diagnostic_setting.app_gateway"
+      ],
+      "settings": [
+        "azurerm_application_gateway.main|resource/http_listener[http-listener]|frontend_ip_configuration_name|53",
+        "azurerm_application_gateway.main|resource/http_listener[http-listener]|frontend_port_name|54",
+        "azurerm_application_gateway.main|resource/http_listener[http-listener]|name|52",
+        "azurerm_application_gateway.main|resource/http_listener[http-listener]|protocol|55",
+        "azurerm_application_gateway.main|resource/request_routing_rule[http-routing-rule]|backend_address_pool_name|63",
+        "azurerm_application_gateway.main|resource/request_routing_rule[http-routing-rule]|backend_http_settings_name|64",
+        "azurerm_application_gateway.main|resource/request_routing_rule[http-routing-rule]|http_listener_name|62",
+        "azurerm_application_gateway.main|resource/request_routing_rule[http-routing-rule]|name|59",
+        "azurerm_application_gateway.main|resource/request_routing_rule[http-routing-rule]|priority|61",
+        "azurerm_application_gateway.main|resource/request_routing_rule[http-routing-rule]|rule_type|60",
+        "azurerm_application_gateway.main|resource/waf_configuration[@L67]|enabled|68",
+        "azurerm_application_gateway.main|resource/waf_configuration[@L67]|file_upload_limit_mb|72",
+        "azurerm_application_gateway.main|resource/waf_configuration[@L67]|firewall_mode|69",
+        "azurerm_application_gateway.main|resource/waf_configuration[@L67]|max_request_body_size_kb|73",
+        "azurerm_application_gateway.main|resource/waf_configuration[@L67]|rule_set_type|70",
+        "azurerm_application_gateway.main|resource/waf_configuration[@L67]|rule_set_version|71",
+        "azurerm_monitor_diagnostic_setting.app_gateway|resource/enabled_log[@L32]|category|33",
+        "azurerm_monitor_diagnostic_setting.app_gateway|resource/enabled_log[@L36]|category|37",
+        "azurerm_monitor_diagnostic_setting.app_gateway|resource/enabled_log[@L40]|category|41",
+        "azurerm_monitor_diagnostic_setting.app_gateway|resource/metric[@L44]|category|45",
+        "azurerm_monitor_diagnostic_setting.app_gateway|resource|count|27",
+        "azurerm_monitor_diagnostic_setting.app_gateway|resource|log_analytics_workspace_id|30",
+        "azurerm_monitor_diagnostic_setting.app_gateway|resource|name|28",
+        "azurerm_monitor_diagnostic_setting.app_gateway|resource|target_resource_id|29"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_api_management.main",
+        "azurerm_api_management_diagnostic.main",
+        "azurerm_api_management_logger.appinsights",
+        "azurerm_api_management_product.backend_api",
+        "azurerm_application_gateway.main",
+        "azurerm_application_insights.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.app_gateway",
+        "azurerm_network_security_group.apim",
+        "azurerm_network_security_group.app_gateway",
+        "azurerm_private_dns_zone.apim",
+        "azurerm_private_dns_zone_virtual_network_link.apim",
+        "azurerm_public_ip.app_gateway",
+        "azurerm_resource_group.main",
+        "azurerm_subnet.apim",
+        "azurerm_subnet.app_gateway",
+        "azurerm_subnet.backend",
+        "azurerm_subnet_network_security_group_association.apim",
+        "azurerm_subnet_network_security_group_association.app_gateway",
+        "azurerm_user_assigned_identity.apim",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "identity-01",
+      "resources": [
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.apim",
+        "azurerm_key_vault_access_policy.current_user",
+        "azurerm_key_vault_secret.example_backend_url",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_role_assignment.apim_key_vault_secrets"
+      ],
+      "settings": [
+        "azurerm_key_vault.main|resource/network_acls[@L14]|bypass|16",
+        "azurerm_key_vault.main|resource/network_acls[@L14]|default_action|15",
+        "azurerm_key_vault.main|resource|enabled_for_deployment|11",
+        "azurerm_key_vault.main|resource|enabled_for_disk_encryption|10",
+        "azurerm_key_vault.main|resource|enabled_for_template_deployment|12",
+        "azurerm_key_vault.main|resource|location|4",
+        "azurerm_key_vault.main|resource|name|3",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|9",
+        "azurerm_key_vault.main|resource|resource_group_name|5",
+        "azurerm_key_vault.main|resource|sku_name|7",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|8",
+        "azurerm_key_vault_access_policy.apim|resource|certificate_permissions|70",
+        "azurerm_key_vault_access_policy.apim|resource|key_vault_id|61",
+        "azurerm_key_vault_access_policy.apim|resource|secret_permissions|65",
+        "azurerm_key_vault_access_policy.current_user|resource|certificate_permissions|47",
+        "azurerm_key_vault_access_policy.current_user|resource|key_permissions|28",
+        "azurerm_key_vault_access_policy.current_user|resource|key_vault_id|24",
+        "azurerm_key_vault_access_policy.current_user|resource|secret_permissions|38",
+        "azurerm_key_vault_secret.example_backend_url|resource|depends_on|82",
+        "azurerm_key_vault_secret.example_backend_url|resource|key_vault_id|80",
+        "azurerm_key_vault_secret.example_backend_url|resource|name|78",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/enabled_log[@L72]|category|73",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/metric[@L76]|category|77",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|count|67",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|log_analytics_workspace_id|70",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|name|68",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|target_resource_id|69"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_api_management.main",
+        "azurerm_api_management_diagnostic.main",
+        "azurerm_api_management_logger.appinsights",
+        "azurerm_api_management_product.backend_api",
+        "azurerm_application_gateway.main",
+        "azurerm_application_insights.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.apim",
+        "azurerm_key_vault_access_policy.current_user",
+        "azurerm_key_vault_secret.example_backend_url",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.app_gateway",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_network_security_group.apim",
+        "azurerm_network_security_group.app_gateway",
+        "azurerm_private_dns_zone.apim",
+        "azurerm_private_dns_zone_virtual_network_link.apim",
+        "azurerm_public_ip.app_gateway",
+        "azurerm_resource_group.main",
+        "azurerm_subnet.apim",
+        "azurerm_subnet.app_gateway",
+        "azurerm_subnet.backend",
+        "azurerm_subnet_network_security_group_association.apim",
+        "azurerm_subnet_network_security_group_association.app_gateway",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "identity-02",
+      "resources": [
+        "azurerm_role_assignment.apim_key_vault_secrets",
+        "azurerm_user_assigned_identity.apim"
+      ],
+      "settings": [
+        "azurerm_role_assignment.apim_key_vault_secrets|resource|principal_id|5",
+        "azurerm_role_assignment.apim_key_vault_secrets|resource|role_definition_name|4",
+        "azurerm_role_assignment.apim_key_vault_secrets|resource|scope|3",
+        "azurerm_user_assigned_identity.apim|resource|location|4",
+        "azurerm_user_assigned_identity.apim|resource|name|5",
+        "azurerm_user_assigned_identity.apim|resource|resource_group_name|3"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_api_management.main",
+        "azurerm_api_management_diagnostic.main",
+        "azurerm_api_management_logger.appinsights",
+        "azurerm_api_management_product.backend_api",
+        "azurerm_application_gateway.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.apim",
+        "azurerm_key_vault_access_policy.current_user",
+        "azurerm_key_vault_secret.example_backend_url",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.app_gateway",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_network_security_group.apim",
+        "azurerm_network_security_group.app_gateway",
+        "azurerm_private_dns_zone.apim",
+        "azurerm_private_dns_zone_virtual_network_link.apim",
+        "azurerm_public_ip.app_gateway",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.apim_key_vault_secrets",
+        "azurerm_subnet.apim",
+        "azurerm_subnet.app_gateway",
+        "azurerm_subnet.backend",
+        "azurerm_subnet_network_security_group_association.apim",
+        "azurerm_subnet_network_security_group_association.app_gateway",
+        "azurerm_user_assigned_identity.apim",
+        "azurerm_virtual_network.main",
+        "random_string.suffix"
+      ],
+      "page": "operations-01",
+      "resources": [
+        "azurerm_application_insights.main",
+        "azurerm_log_analytics_workspace.main"
+      ],
+      "settings": [
+        "azurerm_application_insights.main|resource|application_type|19",
+        "azurerm_application_insights.main|resource|count|15",
+        "azurerm_application_insights.main|resource|location|17",
+        "azurerm_application_insights.main|resource|name|16",
+        "azurerm_application_insights.main|resource|resource_group_name|18",
+        "azurerm_application_insights.main|resource|workspace_id|20",
+        "azurerm_log_analytics_workspace.main|resource|count|3",
+        "azurerm_log_analytics_workspace.main|resource|location|5",
+        "azurerm_log_analytics_workspace.main|resource|name|4",
+        "azurerm_log_analytics_workspace.main|resource|resource_group_name|6",
+        "azurerm_log_analytics_workspace.main|resource|retention_in_days|8",
+        "azurerm_log_analytics_workspace.main|resource|sku|7"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_api_management.main",
+        "azurerm_api_management_diagnostic.main",
+        "azurerm_api_management_logger.appinsights",
+        "azurerm_api_management_product.backend_api",
+        "azurerm_application_gateway.main",
+        "azurerm_application_insights.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_access_policy.apim",
+        "azurerm_key_vault_access_policy.current_user",
+        "azurerm_key_vault_secret.example_backend_url",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.apim",
+        "azurerm_monitor_diagnostic_setting.app_gateway",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_network_security_group.apim",
+        "azurerm_network_security_group.app_gateway",
+        "azurerm_private_dns_zone.apim",
+        "azurerm_role_assignment.apim_key_vault_secrets",
+        "azurerm_subnet.apim",
+        "azurerm_subnet.app_gateway",
+        "azurerm_subnet.backend",
+        "azurerm_subnet_network_security_group_association.apim",
+        "azurerm_subnet_network_security_group_association.app_gateway",
+        "azurerm_user_assigned_identity.apim",
+        "azurerm_virtual_network.main"
+      ],
+      "page": "supporting-01",
+      "resources": [
+        "azurerm_private_dns_zone_virtual_network_link.apim",
+        "azurerm_public_ip.app_gateway",
+        "azurerm_resource_group.main",
+        "random_string.suffix"
+      ],
+      "settings": [
+        "azurerm_private_dns_zone_virtual_network_link.apim|resource|name|154",
+        "azurerm_private_dns_zone_virtual_network_link.apim|resource|private_dns_zone_name|156",
+        "azurerm_private_dns_zone_virtual_network_link.apim|resource|resource_group_name|155",
+        "azurerm_private_dns_zone_virtual_network_link.apim|resource|virtual_network_id|157",
+        "azurerm_public_ip.app_gateway|resource|allocation_method|138",
+        "azurerm_public_ip.app_gateway|resource|location|136",
+        "azurerm_public_ip.app_gateway|resource|name|135",
+        "azurerm_public_ip.app_gateway|resource|resource_group_name|137",
+        "azurerm_public_ip.app_gateway|resource|sku|139",
+        "azurerm_resource_group.main|resource|location|3",
+        "azurerm_resource_group.main|resource|name|2",
+        "random_string.suffix|resource|length|37",
+        "random_string.suffix|resource|upper|39"
+      ]
+    }
+  ],
+  "settingsProjected": 220
+}

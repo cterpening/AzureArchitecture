@@ -1,0 +1,682 @@
+{
+  "scenes": [
+    {
+      "edges": [
+        {
+          "badge": [
+            777.5,
+            235.0
+          ],
+          "evidence": [
+            {
+              "field": "remote_virtual_network_id",
+              "owner": "azurerm_virtual_network_peering.hub_to_spoke",
+              "source": {
+                "endLine": 8,
+                "line": 8,
+                "path": "networking/hub-spoke-topology/peering.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_virtual_network.spoke"
+            },
+            {
+              "field": "remote_virtual_network_id",
+              "owner": "azurerm_virtual_network_peering.spoke_to_hub",
+              "source": {
+                "endLine": 20,
+                "line": 20,
+                "path": "networking/hub-spoke-topology/peering.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_virtual_network.hub"
+            }
+          ],
+          "from": "hub",
+          "id": "edge.1",
+          "label": "Both hub-to-spoke and spoke-to-hub peering declarations exist",
+          "points": [
+            [
+              660,
+              235
+            ],
+            [
+              895,
+              235
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_virtual_network_peering.hub_to_spoke",
+            "azurerm_virtual_network_peering.spoke_to_hub"
+          ],
+          "to": "spoke",
+          "tone": "network"
+        },
+        {
+          "badge": [
+            510.0,
+            560.0
+          ],
+          "evidence": [
+            {
+              "field": "subnet_id",
+              "owner": "azurerm_subnet_route_table_association.spoke",
+              "source": {
+                "endLine": 57,
+                "line": 57,
+                "path": "networking/hub-spoke-topology/spokes.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_subnet.spoke_workload"
+            },
+            {
+              "field": "route_table_id",
+              "owner": "azurerm_subnet_route_table_association.spoke",
+              "source": {
+                "endLine": 58,
+                "line": 58,
+                "path": "networking/hub-spoke-topology/spokes.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_route_table.spoke"
+            },
+            {
+              "field": "next_hop_in_ip_address",
+              "owner": "azurerm_route_table.spoke",
+              "source": {
+                "endLine": 50,
+                "line": 50,
+                "path": "networking/hub-spoke-topology/spokes.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_firewall.hub"
+            }
+          ],
+          "from": "workload",
+          "id": "edge.2",
+          "label": "Conditional spoke default route selects the hub firewall",
+          "points": [
+            [
+              945,
+              510
+            ],
+            [
+              800,
+              510
+            ],
+            [
+              800,
+              560
+            ],
+            [
+              220,
+              560
+            ],
+            [
+              220,
+              483
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_route_table.spoke",
+            "azurerm_subnet_route_table_association.spoke"
+          ],
+          "to": "firewall",
+          "tone": "control"
+        }
+      ],
+      "height": 1040,
+      "id": "overview",
+      "items": [
+        {
+          "detail": "Default: 10.0.0.0/16",
+          "icon": "azurerm_virtual_network",
+          "id": "hub",
+          "kind": "boundary",
+          "label": "Hub virtual network",
+          "parent": null,
+          "rect": [
+            50,
+            180,
+            610,
+            670
+          ],
+          "refs": [
+            "azurerm_virtual_network.hub"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Conditional",
+          "icon": "azurerm_subnet",
+          "id": "fw-subnet",
+          "kind": "boundary",
+          "label": "Firewall subnet",
+          "parent": "hub",
+          "rect": [
+            90,
+            270,
+            260,
+            250
+          ],
+          "refs": [
+            "azurerm_subnet.firewall"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Conditional",
+          "icon": "azurerm_firewall",
+          "id": "firewall",
+          "kind": "symbol",
+          "label": "Azure Firewall",
+          "parent": "fw-subnet",
+          "rect": [
+            132,
+            365,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_firewall.hub"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Default: 10.0.10.0/24",
+          "icon": "azurerm_subnet",
+          "id": "shared",
+          "kind": "boundary",
+          "label": "Shared services",
+          "parent": "hub",
+          "rect": [
+            390,
+            270,
+            230,
+            250
+          ],
+          "refs": [
+            "azurerm_subnet.shared_services"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Default: 10.0.0.0/24",
+          "icon": "azurerm_subnet",
+          "id": "gateway",
+          "kind": "boundary",
+          "label": "GatewaySubnet",
+          "parent": "hub",
+          "rect": [
+            90,
+            600,
+            260,
+            160
+          ],
+          "refs": [
+            "azurerm_subnet.gateway"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Default: 10.0.2.0/24",
+          "icon": "azurerm_subnet",
+          "id": "bastion",
+          "kind": "boundary",
+          "label": "Bastion subnet",
+          "parent": "hub",
+          "rect": [
+            390,
+            600,
+            230,
+            160
+          ],
+          "refs": [
+            "azurerm_subnet.bastion"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "for_each: local.spokes_by_name",
+          "icon": "azurerm_virtual_network",
+          "id": "spoke",
+          "kind": "boundary",
+          "label": "Spoke family",
+          "parent": null,
+          "rect": [
+            895,
+            180,
+            610,
+            670
+          ],
+          "refs": [
+            "azurerm_virtual_network.spoke"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Address prefixes remain symbolic",
+          "icon": "azurerm_subnet",
+          "id": "workload",
+          "kind": "boundary",
+          "label": "Workload subnet family",
+          "parent": "spoke",
+          "rect": [
+            945,
+            285,
+            510,
+            260
+          ],
+          "refs": [
+            "azurerm_subnet.spoke_workload"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "No shared-service compute is declared.",
+          "title": "Placement scope",
+          "tone": "network",
+          "width": 190,
+          "x": 410,
+          "y": 395
+        },
+        {
+          "body": "NSG per spoke. A conditional route table selects the hub firewall as the next hop.",
+          "title": "Repeated workload boundary",
+          "tone": "network",
+          "width": 430,
+          "x": 975,
+          "y": 410
+        },
+        {
+          "body": "Default inputs describe two spokes. This drawing represents the repeated declarations, not a deployed instance count.",
+          "title": "Instances are not expanded",
+          "tone": "control",
+          "width": 490,
+          "x": 945,
+          "y": 655
+        },
+        {
+          "body": "GatewaySubnet and Bastion subnet are present, but their service resources are not. Duplicate monitoring declarations and unresolved references remain in the source findings.",
+          "title": "Source boundary",
+          "tone": "dependency",
+          "width": 1420,
+          "x": 55,
+          "y": 920
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "Connectivity, segmentation and optional egress · repeated declarations remain symbolic",
+      "title": "A hub with a symbolic spoke family",
+      "width": 1560
+    },
+    {
+      "edges": [
+        {
+          "badge": [
+            440.0,
+            325.0
+          ],
+          "evidence": [
+            {
+              "field": "network_security_group_id",
+              "owner": "azurerm_subnet_network_security_group_association.hub_shared_services",
+              "source": {
+                "endLine": 54,
+                "line": 54,
+                "path": "networking/hub-spoke-topology/hub-vnet.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_network_security_group.hub_shared_services"
+            }
+          ],
+          "from": "shared",
+          "id": "edge.1",
+          "label": "Hub shared-services NSG association",
+          "points": [
+            [
+              400,
+              325
+            ],
+            [
+              480,
+              325
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_subnet_network_security_group_association.hub_shared_services"
+          ],
+          "to": "nsg-h",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            440.0,
+            720.0
+          ],
+          "evidence": [
+            {
+              "field": "network_security_group_id",
+              "owner": "azurerm_subnet_network_security_group_association.spoke",
+              "source": {
+                "endLine": 34,
+                "line": 34,
+                "path": "networking/hub-spoke-topology/spokes.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_network_security_group.spoke"
+            }
+          ],
+          "from": "workload",
+          "id": "edge.2",
+          "label": "Per-spoke NSG association",
+          "points": [
+            [
+              400,
+              720
+            ],
+            [
+              480,
+              720
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_subnet_network_security_group_association.spoke"
+          ],
+          "to": "nsg-s",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            575.0,
+            620.0
+          ],
+          "evidence": [
+            {
+              "field": "route_table_id",
+              "owner": "azurerm_subnet_route_table_association.spoke",
+              "source": {
+                "endLine": 58,
+                "line": 58,
+                "path": "networking/hub-spoke-topology/spokes.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_route_table.spoke"
+            }
+          ],
+          "from": "workload",
+          "id": "edge.3",
+          "label": "Per-spoke route-table association when firewall enabled",
+          "points": [
+            [
+              400,
+              620
+            ],
+            [
+              750,
+              620
+            ],
+            [
+              750,
+              649
+            ],
+            [
+              795,
+              649
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_subnet_route_table_association.spoke"
+          ],
+          "to": "route",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            1050.0,
+            529.0
+          ],
+          "evidence": [
+            {
+              "field": "next_hop_in_ip_address",
+              "owner": "azurerm_route_table.spoke",
+              "source": {
+                "endLine": 50,
+                "line": 50,
+                "path": "networking/hub-spoke-topology/spokes.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_firewall.hub"
+            }
+          ],
+          "from": "route",
+          "id": "edge.4",
+          "label": "Default route: 0.0.0.0/0 -> firewall private IP reference",
+          "points": [
+            [
+              971,
+              649
+            ],
+            [
+              1050,
+              649
+            ],
+            [
+              1050,
+              409
+            ],
+            [
+              1130,
+              409
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_route_table.spoke"
+          ],
+          "to": "firewall",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            1218.0,
+            559.0
+          ],
+          "evidence": [
+            {
+              "field": "public_ip_address_id",
+              "owner": "azurerm_firewall.hub",
+              "source": {
+                "endLine": 28,
+                "line": 28,
+                "path": "networking/hub-spoke-topology/firewall.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_public_ip.firewall"
+            }
+          ],
+          "from": "firewall",
+          "id": "edge.5",
+          "label": "Firewall IP configuration references this public IP",
+          "points": [
+            [
+              1218,
+              468
+            ],
+            [
+              1218,
+              650
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_firewall.hub"
+          ],
+          "to": "pip",
+          "tone": "network"
+        }
+      ],
+      "height": 1000,
+      "id": "engineering",
+      "items": [
+        {
+          "detail": "Default: 10.0.10.0/24",
+          "icon": "azurerm_subnet",
+          "id": "shared",
+          "kind": "boundary",
+          "label": "Hub shared-services subnet",
+          "parent": null,
+          "rect": [
+            70,
+            220,
+            330,
+            210
+          ],
+          "refs": [
+            "azurerm_subnet.shared_services"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Symbolic instances",
+          "icon": "azurerm_subnet",
+          "id": "workload",
+          "kind": "boundary",
+          "label": "Spoke workload family",
+          "parent": null,
+          "rect": [
+            70,
+            590,
+            330,
+            210
+          ],
+          "refs": [
+            "azurerm_subnet.spoke_workload"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "No custom rules declared",
+          "icon": "azurerm_network_security_group",
+          "id": "nsg-h",
+          "kind": "symbol",
+          "label": "Shared-services NSG",
+          "parent": null,
+          "rect": [
+            480,
+            260,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_network_security_group.hub_shared_services"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "No custom rules declared",
+          "icon": "azurerm_network_security_group",
+          "id": "nsg-s",
+          "kind": "symbol",
+          "label": "Spoke NSG",
+          "parent": null,
+          "rect": [
+            480,
+            650,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_network_security_group.spoke"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Conditional / symbolic",
+          "icon": "azurerm_route_table",
+          "id": "route",
+          "kind": "symbol",
+          "label": "Spoke route table",
+          "parent": null,
+          "rect": [
+            795,
+            590,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_route_table.spoke"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Conditional declaration",
+          "icon": "azurerm_firewall",
+          "id": "firewall",
+          "kind": "symbol",
+          "label": "Hub firewall",
+          "parent": null,
+          "rect": [
+            1130,
+            350,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_firewall.hub"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Conditional declaration",
+          "icon": "azurerm_public_ip",
+          "id": "pip",
+          "kind": "symbol",
+          "label": "Firewall public IP",
+          "parent": null,
+          "rect": [
+            1130,
+            650,
+            176,
+            118
+          ],
+          "refs": [
+            "azurerm_public_ip.firewall"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "Both directions allow virtual-network access and forwarded traffic. Gateway transit settings remain variable expressions. Exact declarations are in the explorer.",
+          "title": "Peering configuration",
+          "tone": "network",
+          "width": 680,
+          "x": 760,
+          "y": 225
+        },
+        {
+          "body": "An NSG with no custom rule blocks still has Azure platform behavior; that effective rule set was not collected. Peering and route declarations do not prove traffic reachability.",
+          "title": "Interpretation",
+          "tone": "dependency",
+          "width": 1370,
+          "x": 70,
+          "y": 885
+        }
+      ],
+      "status": "diagnostic-draft",
+      "subtitle": "A focused control view over the same declarations · no expansion of for_each instances",
+      "title": "Peering, NSG and egress controls",
+      "width": 1560
+    }
+  ],
+  "version": "1.0.0"
+}

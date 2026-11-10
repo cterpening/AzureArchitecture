@@ -1,0 +1,17 @@
+{
+  "id": "batch-compute-platform",
+  "notes": [
+    "Pool detail: The Batch pool is documented with its account and on a dedicated settings sheet. VM image, fixed/automatic scaling templates, endpoint ports and identity remain source definitions; no jobs or tasks are inventoried.",
+    "Evidence limit: Identity grants are distinct from successful registry pulls or storage operations. Credentials and start-task command bodies are excluded; field omissions remain listed.",
+    "The original Microsoft reference URL could not be retrieved during this review. It is preserved; no article-to-code parity claim is made."
+  ],
+  "reference": {
+    "original": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/batch/batch-processing",
+    "reviewStatus": "original-url-unavailable-in-browser-tool",
+    "reviewedOn": "2026-10-25"
+  },
+  "source": "compute/batch-processing-azure-batch",
+  "summary": "Azure Batch compute and data platform with configured relationships and detailed source sheets.",
+  "teamVersion": "v1",
+  "title": "Azure Batch compute and data platform"
+}

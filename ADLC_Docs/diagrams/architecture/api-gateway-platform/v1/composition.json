@@ -1,0 +1,614 @@
+{
+  "scenes": [
+    {
+      "edges": [
+        {
+          "badge": [
+            360.0,
+            465.0
+          ],
+          "evidence": [
+            {
+              "field": "public_ip_address_id",
+              "owner": "azurerm_application_gateway.main",
+              "source": {
+                "endLine": 30,
+                "line": 30,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_public_ip.app_gateway"
+            }
+          ],
+          "from": "public",
+          "id": "edge.1",
+          "label": "Application Gateway frontend IP references the public IP resource",
+          "points": [
+            [
+              185,
+              308
+            ],
+            [
+              185,
+              350
+            ],
+            [
+              360,
+              350
+            ],
+            [
+              360,
+              580
+            ],
+            [
+              250,
+              580
+            ],
+            [
+              250,
+              625
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_application_gateway.main"
+          ],
+          "to": "gateway",
+          "tone": "network"
+        },
+        {
+          "badge": [
+            442.5,
+            684.0
+          ],
+          "evidence": [
+            {
+              "field": "fqdns",
+              "owner": "azurerm_application_gateway.main",
+              "source": {
+                "endLine": 35,
+                "line": 35,
+                "path": "integration/api-gateway-application-gateway/app-gateway.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_api_management.main"
+            }
+          ],
+          "from": "gateway",
+          "id": "edge.2",
+          "label": "Backend address pool FQDN list references APIM gateway_url",
+          "points": [
+            [
+              345,
+              684
+            ],
+            [
+              540,
+              684
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_application_gateway.main"
+          ],
+          "to": "apim",
+          "tone": "network"
+        }
+      ],
+      "height": 1130,
+      "id": "overview",
+      "items": [
+        {
+          "detail": "Gateway frontend reference",
+          "icon": "azurerm_public_ip",
+          "id": "public",
+          "kind": "symbol",
+          "label": "Public IP",
+          "parent": null,
+          "rect": [
+            90,
+            190,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_public_ip.app_gateway"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "",
+          "icon": "azurerm_virtual_network",
+          "id": "vnet",
+          "kind": "boundary",
+          "label": "Application virtual network",
+          "parent": null,
+          "rect": [
+            45,
+            400,
+            1170,
+            580
+          ],
+          "refs": [
+            "azurerm_virtual_network.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "",
+          "icon": "azurerm_subnet",
+          "id": "ingress",
+          "kind": "boundary",
+          "label": "Gateway subnet",
+          "parent": "vnet",
+          "rect": [
+            85,
+            490,
+            340,
+            390
+          ],
+          "refs": [
+            "azurerm_subnet.app_gateway"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "WAF configuration",
+          "icon": "azurerm_application_gateway",
+          "id": "gateway",
+          "kind": "symbol",
+          "label": "Application Gateway",
+          "parent": "ingress",
+          "rect": [
+            155,
+            625,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_application_gateway.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Internal VNet mode",
+          "icon": "azurerm_subnet",
+          "id": "apinetwork",
+          "kind": "boundary",
+          "label": "APIM subnet",
+          "parent": "vnet",
+          "rect": [
+            470,
+            490,
+            340,
+            390
+          ],
+          "refs": [
+            "azurerm_subnet.apim"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "User-assigned identity",
+          "icon": "azurerm_api_management",
+          "id": "apim",
+          "kind": "symbol",
+          "label": "API Management",
+          "parent": "apinetwork",
+          "rect": [
+            540,
+            625,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_api_management.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "No backend workload declared",
+          "icon": "azurerm_subnet",
+          "id": "backend",
+          "kind": "boundary",
+          "label": "Backend subnet",
+          "parent": "vnet",
+          "rect": [
+            855,
+            490,
+            315,
+            390
+          ],
+          "refs": [
+            "azurerm_subnet.backend"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Linked to this VNet",
+          "icon": "azurerm_private_dns_zone",
+          "id": "dns",
+          "kind": "symbol",
+          "label": "Private DNS zone",
+          "parent": null,
+          "rect": [
+            1290,
+            625,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_private_dns_zone.apim"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "The backend subnet is declared. No VM, container or Function backend is present.",
+          "title": "Scope boundary",
+          "tone": "network",
+          "width": 200,
+          "x": 935,
+          "y": 625
+        },
+        {
+          "body": "The backend field receives APIM gateway_url. Provider format acceptance, DNS resolution and TLS behavior were not tested. This view shows the source reference without declaring the request path operational.",
+          "title": "Provider validation still matters",
+          "tone": "control",
+          "width": 1420,
+          "x": 65,
+          "y": 1040
+        }
+      ],
+      "status": "source-qualified-draft",
+      "subtitle": "Application Gateway references APIM; backend application scope is empty",
+      "title": "API gateway: ingress and internal API tier",
+      "width": 1560
+    },
+    {
+      "edges": [
+        {
+          "badge": [
+            440.0,
+            324.0
+          ],
+          "evidence": [
+            {
+              "field": "subnet_id",
+              "owner": "azurerm_subnet_network_security_group_association.app_gateway",
+              "source": {
+                "endLine": 123,
+                "line": 123,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_subnet.app_gateway"
+            },
+            {
+              "field": "network_security_group_id",
+              "owner": "azurerm_subnet_network_security_group_association.app_gateway",
+              "source": {
+                "endLine": 124,
+                "line": 124,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_network_security_group.app_gateway"
+            }
+          ],
+          "from": "gatewaynet",
+          "id": "edge.1",
+          "label": "Gateway subnet NSG association",
+          "points": [
+            [
+              380,
+              324
+            ],
+            [
+              500,
+              324
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_subnet_network_security_group_association.app_gateway"
+          ],
+          "to": "nsg1",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            440.0,
+            744.0
+          ],
+          "evidence": [
+            {
+              "field": "subnet_id",
+              "owner": "azurerm_subnet_network_security_group_association.apim",
+              "source": {
+                "endLine": 129,
+                "line": 129,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_subnet.apim"
+            },
+            {
+              "field": "network_security_group_id",
+              "owner": "azurerm_subnet_network_security_group_association.apim",
+              "source": {
+                "endLine": 130,
+                "line": 130,
+                "path": "integration/api-gateway-application-gateway/networking.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_network_security_group.apim"
+            }
+          ],
+          "from": "apimnet",
+          "id": "edge.2",
+          "label": "APIM subnet NSG association",
+          "points": [
+            [
+              380,
+              744
+            ],
+            [
+              500,
+              744
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_subnet_network_security_group_association.apim"
+          ],
+          "to": "nsg2",
+          "tone": "control"
+        },
+        {
+          "badge": [
+            1100.0,
+            417.0
+          ],
+          "evidence": [
+            {
+              "field": "identity_ids",
+              "owner": "azurerm_api_management.main",
+              "source": {
+                "endLine": 28,
+                "line": 28,
+                "path": "integration/api-gateway-application-gateway/api-management.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_user_assigned_identity.apim"
+            }
+          ],
+          "from": "apim",
+          "id": "edge.3",
+          "label": "APIM user-assigned identity reference",
+          "points": [
+            [
+              1005,
+              530
+            ],
+            [
+              1100,
+              530
+            ],
+            [
+              1100,
+              304
+            ],
+            [
+              1210,
+              304
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_api_management.main"
+          ],
+          "to": "identity",
+          "tone": "identity"
+        },
+        {
+          "badge": [
+            1305.0,
+            524.0
+          ],
+          "evidence": [
+            {
+              "field": "principal_id",
+              "owner": "azurerm_role_assignment.apim_key_vault_secrets",
+              "source": {
+                "endLine": 5,
+                "line": 5,
+                "path": "integration/api-gateway-application-gateway/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_user_assigned_identity.apim"
+            },
+            {
+              "field": "scope",
+              "owner": "azurerm_role_assignment.apim_key_vault_secrets",
+              "source": {
+                "endLine": 3,
+                "line": 3,
+                "path": "integration/api-gateway-application-gateway/rbac.tf",
+                "precision": "block"
+              },
+              "target": "azurerm_key_vault.main"
+            }
+          ],
+          "from": "identity",
+          "id": "edge.4",
+          "label": "APIM identity: Key Vault Secrets User role assignment",
+          "points": [
+            [
+              1305,
+              363
+            ],
+            [
+              1305,
+              685
+            ]
+          ],
+          "ports": null,
+          "refs": [
+            "azurerm_role_assignment.apim_key_vault_secrets"
+          ],
+          "to": "vault",
+          "tone": "identity"
+        }
+      ],
+      "height": 1120,
+      "id": "engineering",
+      "items": [
+        {
+          "detail": "",
+          "icon": "azurerm_subnet",
+          "id": "gatewaynet",
+          "kind": "boundary",
+          "label": "Gateway subnet",
+          "parent": null,
+          "rect": [
+            55,
+            230,
+            325,
+            220
+          ],
+          "refs": [
+            "azurerm_subnet.app_gateway"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Source rules in explorer",
+          "icon": "azurerm_network_security_group",
+          "id": "nsg1",
+          "kind": "symbol",
+          "label": "Gateway NSG",
+          "parent": null,
+          "rect": [
+            500,
+            265,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_network_security_group.app_gateway"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "",
+          "icon": "azurerm_subnet",
+          "id": "apimnet",
+          "kind": "boundary",
+          "label": "APIM subnet",
+          "parent": null,
+          "rect": [
+            55,
+            650,
+            325,
+            220
+          ],
+          "refs": [
+            "azurerm_subnet.apim"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Source rules in explorer",
+          "icon": "azurerm_network_security_group",
+          "id": "nsg2",
+          "kind": "symbol",
+          "label": "APIM NSG",
+          "parent": null,
+          "rect": [
+            500,
+            685,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_network_security_group.apim"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Identity and logging references",
+          "icon": "azurerm_api_management",
+          "id": "apim",
+          "kind": "symbol",
+          "label": "API Management",
+          "parent": null,
+          "rect": [
+            815,
+            485,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_api_management.main"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "APIM identity_ids",
+          "icon": "azurerm_user_assigned_identity",
+          "id": "identity",
+          "kind": "symbol",
+          "label": "Managed identity",
+          "parent": null,
+          "rect": [
+            1210,
+            245,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_user_assigned_identity.apim"
+          ],
+          "tone": "network"
+        },
+        {
+          "detail": "Role + access-policy declarations",
+          "icon": "azurerm_key_vault",
+          "id": "vault",
+          "kind": "symbol",
+          "label": "Key Vault",
+          "parent": null,
+          "rect": [
+            1210,
+            685,
+            190,
+            118
+          ],
+          "refs": [
+            "azurerm_key_vault.main"
+          ],
+          "tone": "network"
+        }
+      ],
+      "mode": "curated",
+      "notes": [
+        {
+          "body": "The WAF is enabled with OWASP 3.2 in source; its mode is an input. NSG rules, APIM product subscription requirements and logging settings are available in the explorer. No effective-access or backend health claim is made.",
+          "title": "Controls are declarations",
+          "tone": "control",
+          "width": 1420,
+          "x": 65,
+          "y": 980
+        }
+      ],
+      "status": "source-qualified-draft",
+      "subtitle": "NSG associations, APIM identity, Key Vault grants and telemetry",
+      "title": "API gateway: network controls and identity",
+      "width": 1560
+    }
+  ],
+  "version": "1.0.0"
+}

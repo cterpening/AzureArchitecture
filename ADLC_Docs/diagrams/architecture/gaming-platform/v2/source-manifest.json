@@ -1,0 +1,136 @@
+{
+  "authoring": {
+    "build.py": "3bb0b6111a76f855dc68f543bfff523b1569025d789dfb48398e719ce4482fbc",
+    "cases.json": "c2ddaaf7b5bd1b9d3cfc4bfe6e49f0cdfb423b2d24bd6141ea2f5a49ca406c7b",
+    "icons.json": "2fd0459ded4dd27fa7915c389c788080de20c097ef7f14201737952ca3b16376",
+    "layout.py": "48bd5e9e4fdcaaa5a3aeb22de56b1139e7ec36e09b6ca1c4b4b5da2717cca65d",
+    "render.py": "2c264099017c010f8caea4ec2924e893ae89b788b5ab42cd83e505b52ba8408d",
+    "source-baseline.json": "53137fa3bc53cafd238948d79b9947c3dbdf964d9df717a5029b42d27275f028",
+    "source.py": "d6321495fa42ae52db228f0176e8cbbd2f3e302ab903e8a6348aa6bad051a77e",
+    "verify.py": "c520c7231ab42a0b6dce689ecd4fbff72140dfc5d70bb63c54ba9033e2d7e835"
+  },
+  "engine": "terraform",
+  "files": [
+    {
+      "bytes": 3582,
+      "path": "industry/gaming-backend/api-management.tf",
+      "sha256": "2ec43a7a23128c76326503f6fb20fd8cf1ec7991e0a971c03d8e80344526db79"
+    },
+    {
+      "bytes": 3773,
+      "path": "industry/gaming-backend/cosmos-db.tf",
+      "sha256": "eed89b19add1c8d4138f79a2fe36a8facf91167349e8416344e8e2b0b91567fb"
+    },
+    {
+      "bytes": 3688,
+      "path": "industry/gaming-backend/event-hubs.tf",
+      "sha256": "3e452257b3a9c57072f8c5d9ffa98ea240f3bc57d7093bac84e8c54e1e4eb888"
+    },
+    {
+      "bytes": 3068,
+      "path": "industry/gaming-backend/front-door.tf",
+      "sha256": "a31d8805b6275a14042f2b6ce2a5c7f2d948ebdf355767aa73ca79bdca18548c"
+    },
+    {
+      "bytes": 2601,
+      "path": "industry/gaming-backend/game-servers.tf",
+      "sha256": "28719c747dd9a82edfbda0f1cf09ed60ffd6d558cb90b7199ff6a41340e7ccbc"
+    },
+    {
+      "bytes": 2490,
+      "path": "industry/gaming-backend/key-vault.tf",
+      "sha256": "6ad0dfddb6a847c7197feec66992d81d17c6ca1c6817759250143ca99996594f"
+    },
+    {
+      "bytes": 1653,
+      "path": "industry/gaming-backend/locals.tf",
+      "sha256": "1a458ce42f4b15e142bfb15a60cb6efa0715b8fbf4a5e3c573775aea78bd6030"
+    },
+    {
+      "bytes": 571,
+      "path": "industry/gaming-backend/main.tf",
+      "sha256": "81dad2a697d9b21cfbafecf705b754941a27f16c8abd92049bd9be38e682318e"
+    },
+    {
+      "bytes": 4946,
+      "path": "industry/gaming-backend/monitoring.tf",
+      "sha256": "0978099587d095480c7e0a845c0cc79a585f871d34347b2191e2698f5f36bc21"
+    },
+    {
+      "bytes": 2975,
+      "path": "industry/gaming-backend/networking.tf",
+      "sha256": "b7b573a7a2526baedb0df8c5c168e323ce6d58a9948b04c778ed48ccd91640c5"
+    },
+    {
+      "bytes": 3210,
+      "path": "industry/gaming-backend/outputs.tf",
+      "sha256": "559091d7f390bacdfba3ac2946c27b0c2aec3256ed957e17a9f5aa0be6c1fe23"
+    },
+    {
+      "bytes": 775,
+      "path": "industry/gaming-backend/redis.tf",
+      "sha256": "2cd7fe3ab3a95624882bc73dbdf246a1d51be1acc88af0630a4a197fda1e026e"
+    },
+    {
+      "bytes": 144,
+      "path": "industry/gaming-backend/resource-group.tf",
+      "sha256": "fe09981a8685771cf84cc58d5e249d6435f5b49fca812763f6adf2381da4fc69"
+    },
+    {
+      "bytes": 2317,
+      "path": "industry/gaming-backend/storage.tf",
+      "sha256": "abcb4461efef2750d4f12a4607de5c43e5788b864ce5b191bb1b2f169ba4e7da"
+    },
+    {
+      "bytes": 9129,
+      "path": "industry/gaming-backend/variables.tf",
+      "sha256": "e7dfa59866816c5b64fcf1d61f5c03ac250941bc446b4eb15a8289b5f2134c1e"
+    },
+    {
+      "bytes": 1008,
+      "path": "industry/gaming-backend/web-pubsub.tf",
+      "sha256": "549be41fd0229f81817c429a45927aa856a97c284edf022b3a1caeffd4d15127"
+    }
+  ],
+  "generatedAtUtc": "2026-10-25T20:00:00Z",
+  "ignored": [],
+  "parser": {
+    "lark": "1.3.1",
+    "python-hcl2": "7.3.1",
+    "regex": "2025.9.18"
+  },
+  "reference": {
+    "current": "https://learn.microsoft.com/en-us/gaming/azure/",
+    "originFile": "README.md",
+    "original": "https://learn.microsoft.com/en-us/gaming/azure/reference-architectures/multiplayer",
+    "reviewedOn": "2026-10-25"
+  },
+  "runtime": {
+    "config/architecture/azure-network.json": "3752eacf04e6f1401bde15ba327aa9a8bed145c4aed98978e2370bde412dc796",
+    "config/architecture/view-definitions.json": "5d83e7aba002b2381daf0aaa7902d360f77056e5a4a18170dd0368eb1257fcfc",
+    "config/tool-neutral/diagram-kind-catalog.json": "21be3d42270f9cd14424b397ccdaaa91e6dc99dd7fa36470121c985a14e7ce0c",
+    "docs/schemas/architecture-presentation.schema.json": "29485ee5ec8dcf48127d9200e9ac2e87904b30a96f19fb834053c38283d7e38d",
+    "docs/schemas/architecture-view-manifest.schema.json": "0fe51e781bd5e61c3cc35fe4dced1aace55fb8df9fd7db6fb93b1ff42d85201d",
+    "docs/schemas/azure-iac-composition.schema.json": "a78e880e8aac0ecf849962b0f72ed13425762f9a8a1a691b67baf02cd78bdbce",
+    "docs/schemas/azure-iac-facts.schema.json": "befc5d1490a8a3216fd67535457ad63c14f906d26cc471115a40f1edb3822d4a",
+    "docs/schemas/azure-iac-source.schema.json": "efb75d286216512aec3672d0cf8a717becc1c42f0e6975f2a79e630c30cc275e",
+    "docs/schemas/diagram-kind-catalog.schema.json": "eab62c4af29a5acebf389ac84000421f32898f8a1ef4c815ee7e4a7c40e890eb",
+    "docs/schemas/evidence-diagram-model.schema.json": "c60579d5b667b99b07d523f00549ce9bfab1c389bc19c296095cbbf15f4589d2",
+    "requirements/azure-iac.txt": "0d010ab8afbe59a00a264afffaa77a19feedde95cb013d529d49e9a151858439",
+    "scripts/architecture_views.py": "255ef8da1a07b6600e2fcafa5f87c9520ee608626d768463aae9c9dcf7755ef4",
+    "scripts/azure_iac.py": "547562dceeb3bbe500f00df9d698d567ba5ededc6997254b382a40e6f6265c4a",
+    "scripts/azure_iac_render.py": "dfee924cb56bc9e13efc9155776166a68a14231a70b3edb1ae9688f15e81a6de",
+    "scripts/diagram_semantics.py": "be14f1b756685d156afecb96297364b6300575bfe98da87d5096b451d96e925d",
+    "scripts/diagram_tools.py": "cd794be6303a8eb7cd94d00c66c2ce1658b03622b4b6920719aa6952bbad7b97",
+    "scripts/validate_contract.py": "645b42ad8620e7d753bf9795cc8131ff8cffccd2ddde1009bddfb134d1624a7f"
+  },
+  "sharedAuthoring": {
+    "ADLC_Docs/diagrams/architecture/authoring/complex-ten-2026-10-25/recipes.py": "0b9231b69b4d45e0099776ebfb81dfefad953ece26d361be95e4cc1c55b98229",
+    "ADLC_Docs/diagrams/architecture/authoring/complex-ten-2026-10-25/run.py": "50e764ea96482b735e18f6706c25170e9e3d3489e5a51d3b7a550f53a7f5797b",
+    "ADLC_Docs/diagrams/architecture/authoring/composed-azure/compose.py": "ee22466a47dc25c9ad85dcd3c4bda223f500e5b95aa6143c40e9dde7b303e9f6",
+    "ADLC_Docs/diagrams/architecture/authoring/composed-azure/recipes.py": "795b1586fad498be6dcbebfe567bdca97c51de8613707276b0bb50ddcd39ac1f"
+  },
+  "sourceDirectory": "industry/gaming-backend",
+  "sourceRevision": "9338f97fc2501a048a42cedaa063840f7ab07cb5",
+  "version": "1.0.0"
+}

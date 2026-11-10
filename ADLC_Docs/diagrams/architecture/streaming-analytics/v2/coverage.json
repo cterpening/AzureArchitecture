@@ -1,0 +1,1725 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_eventhub.input",
+      "resourceType": "azurerm_eventhub",
+      "source": {
+        "endLine": 21,
+        "line": 15,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub_authorization_rule.producer",
+      "resourceType": "azurerm_eventhub_authorization_rule",
+      "source": {
+        "endLine": 53,
+        "line": 44,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub_authorization_rule.stream_analytics",
+      "resourceType": "azurerm_eventhub_authorization_rule",
+      "source": {
+        "endLine": 41,
+        "line": 32,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub_consumer_group.stream_analytics",
+      "resourceType": "azurerm_eventhub_consumer_group",
+      "source": {
+        "endLine": 29,
+        "line": 24,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub_namespace.main",
+      "resourceType": "azurerm_eventhub_namespace",
+      "source": {
+        "endLine": 12,
+        "line": 2,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 28,
+        "line": 2,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.app_insights_key",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 73,
+        "line": 67,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.eventhub_connection_string",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 37,
+        "line": 31,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.sql_connection_string",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 46,
+        "line": 40,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.storage_account_key",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 55,
+        "line": 49,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.storage_connection_string",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 64,
+        "line": 58,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 14,
+        "line": 5,
+        "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 83,
+        "line": 56,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.key_vault",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 95,
+        "line": 76,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.main",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 40,
+        "line": 25,
+        "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.sql_database",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 126,
+        "line": 69,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.storage_account",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 111,
+        "line": 88,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.stream_analytics",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 108,
+        "line": 89,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_mssql_database.main",
+      "resourceType": "azurerm_mssql_database",
+      "source": {
+        "endLine": 46,
+        "line": 35,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_mssql_firewall_rule.allowed_ips",
+      "resourceType": "azurerm_mssql_firewall_rule",
+      "source": {
+        "endLine": 66,
+        "line": 59,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_mssql_firewall_rule.azure_services",
+      "resourceType": "azurerm_mssql_firewall_rule",
+      "source": {
+        "endLine": 56,
+        "line": 49,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_mssql_server.main",
+      "resourceType": "azurerm_mssql_server",
+      "source": {
+        "endLine": 32,
+        "line": 15,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 13,
+        "line": 9,
+        "path": "data/real-time-analytics-stream-analytics/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_account.main",
+      "resourceType": "azurerm_storage_account",
+      "source": {
+        "endLine": 25,
+        "line": 2,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.archived",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 46,
+        "line": 42,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.processed",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 40,
+        "line": 34,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.raw",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 32,
+        "line": 28,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_management_policy.main",
+      "resourceType": "azurerm_storage_management_policy",
+      "source": {
+        "endLine": 85,
+        "line": 49,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_stream_analytics_job.main",
+      "resourceType": "azurerm_stream_analytics_job",
+      "source": {
+        "endLine": 20,
+        "line": 2,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_stream_analytics_output_blob.main",
+      "resourceType": "azurerm_stream_analytics_output_blob",
+      "source": {
+        "endLine": 72,
+        "line": 54,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_stream_analytics_output_mssql.main",
+      "resourceType": "azurerm_stream_analytics_output_mssql",
+      "source": {
+        "endLine": 51,
+        "line": 40,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_stream_analytics_stream_input_eventhub.main",
+      "resourceType": "azurerm_stream_analytics_stream_input_eventhub",
+      "source": {
+        "endLine": 37,
+        "line": 23,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 23,
+        "line": 16,
+        "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_password.sql_admin",
+      "resourceType": "random_password",
+      "source": {
+        "endLine": 12,
+        "line": 2,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 6,
+        "line": 2,
+        "path": "data/real-time-analytics-stream-analytics/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "fieldsUnprojected": [
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_eventhub_namespace.main",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 27,
+        "line": 27,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/access_policy[@L13]",
+      "field": "object_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 15,
+        "line": 15,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/access_policy[@L13]",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 14,
+        "line": 14,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "value",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_secret.app_insights_key",
+      "source": {
+        "endLine": 71,
+        "line": 71,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "value",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_secret.eventhub_connection_string",
+      "source": {
+        "endLine": 35,
+        "line": 35,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "value",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_secret.sql_connection_string",
+      "source": {
+        "endLine": 44,
+        "line": 44,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "value",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_secret.storage_account_key",
+      "source": {
+        "endLine": 53,
+        "line": 53,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "value",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault_secret.storage_connection_string",
+      "source": {
+        "endLine": 62,
+        "line": 62,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 13,
+        "line": 13,
+        "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_mssql_database.main",
+      "source": {
+        "endLine": 45,
+        "line": 45,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "administrator_login",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_mssql_server.main",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "administrator_login_password",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_mssql_server.main",
+      "source": {
+        "endLine": 24,
+        "line": 23,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_mssql_server.main",
+      "source": {
+        "endLine": 31,
+        "line": 31,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/azuread_administrator[@L26]",
+      "field": "login_username",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_mssql_server.main",
+      "source": {
+        "endLine": 27,
+        "line": 27,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource/azuread_administrator[@L26]",
+      "field": "object_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_mssql_server.main",
+      "source": {
+        "endLine": 28,
+        "line": 28,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "data/real-time-analytics-stream-analytics/resource-group.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 24,
+        "line": 24,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_stream_analytics_job.main",
+      "source": {
+        "endLine": 15,
+        "line": 15,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "transformation_query",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_stream_analytics_job.main",
+      "source": {
+        "endLine": 13,
+        "line": 13,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "storage_account_key",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_stream_analytics_output_blob.main",
+      "source": {
+        "endLine": 61,
+        "line": 61,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "password",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_stream_analytics_output_mssql.main",
+      "source": {
+        "endLine": 50,
+        "line": 50,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "user",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_stream_analytics_output_mssql.main",
+      "source": {
+        "endLine": 49,
+        "line": 49,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "shared_access_policy_key",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_stream_analytics_stream_input_eventhub.main",
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "shared_access_policy_name",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_stream_analytics_stream_input_eventhub.main",
+      "source": {
+        "endLine": 31,
+        "line": 31,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "min_lower",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_password.sql_admin",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "min_numeric",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_password.sql_admin",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "min_special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_password.sql_admin",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "min_upper",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_password.sql_admin",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "override_special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_password.sql_admin",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_password.sql_admin",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "data/real-time-analytics-stream-analytics/resource-group.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "omittedResources": [
+        "azurerm_eventhub_authorization_rule.producer",
+        "azurerm_eventhub_authorization_rule.stream_analytics",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.eventhub_connection_string",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_account_key",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage_account",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_firewall_rule.azure_services",
+        "azurerm_resource_group.main",
+        "azurerm_storage_management_policy.main",
+        "azurerm_stream_analytics_output_blob.main",
+        "azurerm_stream_analytics_output_mssql.main",
+        "azurerm_stream_analytics_stream_input_eventhub.main",
+        "azurerm_user_assigned_identity.main",
+        "random_password.sql_admin",
+        "random_string.suffix"
+      ],
+      "page": "map-overview",
+      "resources": [
+        "azurerm_eventhub.input",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_server.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.archived",
+        "azurerm_storage_container.processed",
+        "azurerm_storage_container.raw",
+        "azurerm_stream_analytics_job.main"
+      ],
+      "settings": [
+        "azurerm_eventhub_namespace.main|resource|auto_inflate_enabled|8",
+        "azurerm_eventhub_namespace.main|resource|capacity|7",
+        "azurerm_eventhub_namespace.main|resource|sku|6",
+        "azurerm_mssql_database.main|resource|collation|40",
+        "azurerm_mssql_database.main|resource|count|36",
+        "azurerm_mssql_database.main|resource|sku_name|42",
+        "azurerm_storage_account.main|resource|account_kind|8",
+        "azurerm_storage_account.main|resource|account_replication_type|7",
+        "azurerm_storage_account.main|resource|is_hns_enabled|9",
+        "azurerm_stream_analytics_job.main|resource|compatibility_level|6",
+        "azurerm_stream_analytics_job.main|resource|data_locale|7",
+        "azurerm_stream_analytics_job.main|resource|events_out_of_order_policy|10"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_eventhub.input",
+        "azurerm_eventhub_authorization_rule.producer",
+        "azurerm_eventhub_authorization_rule.stream_analytics",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.eventhub_connection_string",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_account_key",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage_account",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_resource_group.main",
+        "azurerm_stream_analytics_output_blob.main",
+        "azurerm_stream_analytics_output_mssql.main",
+        "azurerm_stream_analytics_stream_input_eventhub.main",
+        "azurerm_user_assigned_identity.main",
+        "random_password.sql_admin",
+        "random_string.suffix"
+      ],
+      "page": "map-engineering",
+      "resources": [
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_firewall_rule.azure_services",
+        "azurerm_mssql_server.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.archived",
+        "azurerm_storage_container.processed",
+        "azurerm_storage_container.raw",
+        "azurerm_storage_management_policy.main",
+        "azurerm_stream_analytics_job.main"
+      ],
+      "settings": [
+        "azurerm_log_analytics_workspace.main|resource|retention_in_days|12",
+        "azurerm_log_analytics_workspace.main|resource|sku|11",
+        "azurerm_mssql_database.main|resource|collation|40",
+        "azurerm_mssql_database.main|resource|count|36",
+        "azurerm_mssql_database.main|resource|sku_name|42",
+        "azurerm_mssql_database.main|resource|zone_redundant|43",
+        "azurerm_mssql_server.main|resource|count|16",
+        "azurerm_mssql_server.main|resource|minimum_tls_version|24",
+        "azurerm_mssql_server.main|resource|version|21",
+        "azurerm_storage_account.main|resource|account_kind|8",
+        "azurerm_storage_account.main|resource|account_replication_type|7",
+        "azurerm_storage_account.main|resource|is_hns_enabled|9",
+        "azurerm_stream_analytics_job.main|resource|compatibility_level|6",
+        "azurerm_stream_analytics_job.main|resource|data_locale|7",
+        "azurerm_stream_analytics_job.main|resource|events_out_of_order_policy|10"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_eventhub.input",
+        "azurerm_eventhub_authorization_rule.producer",
+        "azurerm_eventhub_authorization_rule.stream_analytics",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.eventhub_connection_string",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_account_key",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage_account",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_firewall_rule.azure_services",
+        "azurerm_mssql_server.main",
+        "azurerm_resource_group.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_management_policy.main",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.main",
+        "azurerm_stream_analytics_output_mssql.main",
+        "azurerm_stream_analytics_stream_input_eventhub.main",
+        "azurerm_user_assigned_identity.main",
+        "random_password.sql_admin",
+        "random_string.suffix"
+      ],
+      "page": "data-entities-01",
+      "resources": [
+        "azurerm_mssql_database.main",
+        "azurerm_storage_container.archived",
+        "azurerm_storage_container.processed",
+        "azurerm_storage_container.raw"
+      ],
+      "settings": [
+        "azurerm_mssql_database.main|resource|name|38",
+        "azurerm_storage_container.archived|resource|container_access_type|45",
+        "azurerm_storage_container.archived|resource|name|43",
+        "azurerm_storage_container.processed|resource|container_access_type|39",
+        "azurerm_storage_container.processed|resource|name|37",
+        "azurerm_storage_container.raw|resource|container_access_type|31",
+        "azurerm_storage_container.raw|resource|name|29"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_eventhub_authorization_rule.producer",
+        "azurerm_eventhub_authorization_rule.stream_analytics",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.eventhub_connection_string",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_account_key",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage_account",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_firewall_rule.azure_services",
+        "azurerm_mssql_server.main",
+        "azurerm_resource_group.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.archived",
+        "azurerm_storage_container.processed",
+        "azurerm_storage_container.raw",
+        "azurerm_storage_management_policy.main",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.main",
+        "azurerm_stream_analytics_output_mssql.main",
+        "azurerm_stream_analytics_stream_input_eventhub.main",
+        "azurerm_user_assigned_identity.main",
+        "random_password.sql_admin",
+        "random_string.suffix"
+      ],
+      "page": "message-entities-01",
+      "resources": [
+        "azurerm_eventhub.input"
+      ],
+      "settings": [
+        "azurerm_eventhub.input|resource|message_retention|20",
+        "azurerm_eventhub.input|resource|namespace_name|17",
+        "azurerm_eventhub.input|resource|name|16",
+        "azurerm_eventhub.input|resource|partition_count|19"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_eventhub.input",
+        "azurerm_eventhub_authorization_rule.producer",
+        "azurerm_eventhub_authorization_rule.stream_analytics",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.eventhub_connection_string",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_account_key",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.storage_account",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_mssql_firewall_rule.azure_services",
+        "azurerm_resource_group.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.archived",
+        "azurerm_storage_container.processed",
+        "azurerm_storage_container.raw",
+        "azurerm_storage_management_policy.main",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.main",
+        "azurerm_stream_analytics_output_mssql.main",
+        "azurerm_stream_analytics_stream_input_eventhub.main",
+        "azurerm_user_assigned_identity.main",
+        "random_password.sql_admin",
+        "random_string.suffix"
+      ],
+      "page": "data-01",
+      "resources": [
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_server.main"
+      ],
+      "settings": [
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/enabled_log[@L100]|category|101",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/enabled_log[@L104]|category|105",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/enabled_log[@L108]|category|109",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/enabled_log[@L76]|category|77",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/enabled_log[@L80]|category|81",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/enabled_log[@L84]|category|85",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/enabled_log[@L88]|category|89",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/enabled_log[@L92]|category|93",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/enabled_log[@L96]|category|97",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/metric[@L112]|category|113",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/metric[@L112]|enabled|114",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/metric[@L117]|category|118",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/metric[@L117]|enabled|119",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/metric[@L122]|category|123",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource/metric[@L122]|enabled|124",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource|count|70",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource|log_analytics_workspace_id|74",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource|name|72",
+        "azurerm_monitor_diagnostic_setting.sql_database|resource|target_resource_id|73",
+        "azurerm_mssql_database.main|resource|collation|40",
+        "azurerm_mssql_database.main|resource|count|36",
+        "azurerm_mssql_database.main|resource|max_size_gb|41",
+        "azurerm_mssql_database.main|resource|name|38",
+        "azurerm_mssql_database.main|resource|server_id|39",
+        "azurerm_mssql_database.main|resource|sku_name|42",
+        "azurerm_mssql_database.main|resource|zone_redundant|43",
+        "azurerm_mssql_server.main|resource|count|16",
+        "azurerm_mssql_server.main|resource|location|20",
+        "azurerm_mssql_server.main|resource|minimum_tls_version|24",
+        "azurerm_mssql_server.main|resource|name|18",
+        "azurerm_mssql_server.main|resource|resource_group_name|19",
+        "azurerm_mssql_server.main|resource|version|21"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_eventhub.input",
+        "azurerm_eventhub_authorization_rule.producer",
+        "azurerm_eventhub_authorization_rule.stream_analytics",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.eventhub_connection_string",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_account_key",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_server.main",
+        "azurerm_resource_group.main",
+        "azurerm_storage_container.archived",
+        "azurerm_storage_container.processed",
+        "azurerm_storage_container.raw",
+        "azurerm_storage_management_policy.main",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.main",
+        "azurerm_stream_analytics_output_mssql.main",
+        "azurerm_stream_analytics_stream_input_eventhub.main",
+        "azurerm_user_assigned_identity.main",
+        "random_password.sql_admin",
+        "random_string.suffix"
+      ],
+      "page": "data-02",
+      "resources": [
+        "azurerm_monitor_diagnostic_setting.storage_account",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_firewall_rule.azure_services",
+        "azurerm_storage_account.main"
+      ],
+      "settings": [
+        "azurerm_monitor_diagnostic_setting.storage_account|resource/enabled_log[@L103]|category|104",
+        "azurerm_monitor_diagnostic_setting.storage_account|resource/enabled_log[@L95]|category|96",
+        "azurerm_monitor_diagnostic_setting.storage_account|resource/enabled_log[@L99]|category|100",
+        "azurerm_monitor_diagnostic_setting.storage_account|resource/metric[@L107]|category|108",
+        "azurerm_monitor_diagnostic_setting.storage_account|resource/metric[@L107]|enabled|109",
+        "azurerm_monitor_diagnostic_setting.storage_account|resource|count|89",
+        "azurerm_monitor_diagnostic_setting.storage_account|resource|log_analytics_workspace_id|93",
+        "azurerm_monitor_diagnostic_setting.storage_account|resource|name|91",
+        "azurerm_monitor_diagnostic_setting.storage_account|resource|target_resource_id|92",
+        "azurerm_mssql_firewall_rule.allowed_ips|resource|end_ip_address|65",
+        "azurerm_mssql_firewall_rule.allowed_ips|resource|for_each|60",
+        "azurerm_mssql_firewall_rule.allowed_ips|resource|name|62",
+        "azurerm_mssql_firewall_rule.allowed_ips|resource|server_id|63",
+        "azurerm_mssql_firewall_rule.allowed_ips|resource|start_ip_address|64",
+        "azurerm_mssql_firewall_rule.azure_services|resource|count|50",
+        "azurerm_mssql_firewall_rule.azure_services|resource|end_ip_address|55",
+        "azurerm_mssql_firewall_rule.azure_services|resource|name|52",
+        "azurerm_mssql_firewall_rule.azure_services|resource|server_id|53",
+        "azurerm_mssql_firewall_rule.azure_services|resource|start_ip_address|54",
+        "azurerm_storage_account.main|resource/blob_properties[@L12]/container_delete_retention_policy[@L19]|days|20",
+        "azurerm_storage_account.main|resource/blob_properties[@L12]/delete_retention_policy[@L15]|days|16",
+        "azurerm_storage_account.main|resource/blob_properties[@L12]|versioning_enabled|13",
+        "azurerm_storage_account.main|resource|account_kind|8",
+        "azurerm_storage_account.main|resource|account_replication_type|7",
+        "azurerm_storage_account.main|resource|account_tier|6",
+        "azurerm_storage_account.main|resource|is_hns_enabled|9",
+        "azurerm_storage_account.main|resource|location|5",
+        "azurerm_storage_account.main|resource|min_tls_version|10",
+        "azurerm_storage_account.main|resource|name|3",
+        "azurerm_storage_account.main|resource|resource_group_name|4"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_eventhub.input",
+        "azurerm_eventhub_authorization_rule.producer",
+        "azurerm_eventhub_authorization_rule.stream_analytics",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.eventhub_connection_string",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_account_key",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage_account",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_firewall_rule.azure_services",
+        "azurerm_mssql_server.main",
+        "azurerm_resource_group.main",
+        "azurerm_storage_account.main",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_mssql.main",
+        "azurerm_stream_analytics_stream_input_eventhub.main",
+        "azurerm_user_assigned_identity.main",
+        "random_password.sql_admin",
+        "random_string.suffix"
+      ],
+      "page": "data-03",
+      "resources": [
+        "azurerm_storage_container.archived",
+        "azurerm_storage_container.processed",
+        "azurerm_storage_container.raw",
+        "azurerm_storage_management_policy.main",
+        "azurerm_stream_analytics_output_blob.main"
+      ],
+      "settings": [
+        "azurerm_storage_container.archived|resource|container_access_type|45",
+        "azurerm_storage_container.archived|resource|name|43",
+        "azurerm_storage_container.archived|resource|storage_account_name|44",
+        "azurerm_storage_container.processed|resource|container_access_type|39",
+        "azurerm_storage_container.processed|resource|count|35",
+        "azurerm_storage_container.processed|resource|name|37",
+        "azurerm_storage_container.processed|resource|storage_account_name|38",
+        "azurerm_storage_container.raw|resource|container_access_type|31",
+        "azurerm_storage_container.raw|resource|name|29",
+        "azurerm_storage_container.raw|resource|storage_account_name|30",
+        "azurerm_storage_management_policy.main|resource/rule[deleteOldProcessed]/actions[@L79]/base_blob[@L80]|delete_after_days_since_modification_greater_than|81",
+        "azurerm_storage_management_policy.main|resource/rule[deleteOldProcessed]/filters[@L74]|blob_types|76",
+        "azurerm_storage_management_policy.main|resource/rule[deleteOldProcessed]/filters[@L74]|prefix_match|75",
+        "azurerm_storage_management_policy.main|resource/rule[deleteOldProcessed]|enabled|72",
+        "azurerm_storage_management_policy.main|resource/rule[deleteOldProcessed]|name|71",
+        "azurerm_storage_management_policy.main|resource/rule[moveToArchive]/actions[@L61]/base_blob[@L62]|delete_after_days_since_modification_greater_than|65",
+        "azurerm_storage_management_policy.main|resource/rule[moveToArchive]/actions[@L61]/base_blob[@L62]|tier_to_archive_after_days_since_modification_greater_than|64",
+        "azurerm_storage_management_policy.main|resource/rule[moveToArchive]/actions[@L61]/base_blob[@L62]|tier_to_cool_after_days_since_modification_greater_than|63",
+        "azurerm_storage_management_policy.main|resource/rule[moveToArchive]/filters[@L56]|blob_types|58",
+        "azurerm_storage_management_policy.main|resource/rule[moveToArchive]/filters[@L56]|prefix_match|57",
+        "azurerm_storage_management_policy.main|resource/rule[moveToArchive]|enabled|54",
+        "azurerm_storage_management_policy.main|resource/rule[moveToArchive]|name|53",
+        "azurerm_storage_management_policy.main|resource|storage_account_id|50",
+        "azurerm_stream_analytics_output_blob.main|resource|count|55",
+        "azurerm_stream_analytics_output_blob.main|resource|date_format|64",
+        "azurerm_stream_analytics_output_blob.main|resource|name|57",
+        "azurerm_stream_analytics_output_blob.main|resource|path_pattern|63"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_eventhub.input",
+        "azurerm_eventhub_authorization_rule.producer",
+        "azurerm_eventhub_authorization_rule.stream_analytics",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.eventhub_connection_string",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_account_key",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage_account",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_firewall_rule.azure_services",
+        "azurerm_mssql_server.main",
+        "azurerm_resource_group.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.archived",
+        "azurerm_storage_container.processed",
+        "azurerm_storage_container.raw",
+        "azurerm_storage_management_policy.main",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_mssql.main",
+        "azurerm_stream_analytics_stream_input_eventhub.main",
+        "azurerm_user_assigned_identity.main",
+        "random_password.sql_admin",
+        "random_string.suffix"
+      ],
+      "page": "data-04",
+      "resources": [
+        "azurerm_stream_analytics_output_blob.main"
+      ],
+      "settings": [
+        "azurerm_stream_analytics_output_blob.main|resource/serialization[@L67]|encoding|69",
+        "azurerm_stream_analytics_output_blob.main|resource/serialization[@L67]|format|70",
+        "azurerm_stream_analytics_output_blob.main|resource/serialization[@L67]|type|68",
+        "azurerm_stream_analytics_output_blob.main|resource|resource_group_name|59",
+        "azurerm_stream_analytics_output_blob.main|resource|storage_account_name|60",
+        "azurerm_stream_analytics_output_blob.main|resource|storage_container_name|62",
+        "azurerm_stream_analytics_output_blob.main|resource|stream_analytics_job_name|58",
+        "azurerm_stream_analytics_output_blob.main|resource|time_format|65"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.eventhub_connection_string",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_account_key",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage_account",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_firewall_rule.azure_services",
+        "azurerm_mssql_server.main",
+        "azurerm_resource_group.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.archived",
+        "azurerm_storage_container.processed",
+        "azurerm_storage_container.raw",
+        "azurerm_storage_management_policy.main",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.main",
+        "azurerm_stream_analytics_output_mssql.main",
+        "azurerm_stream_analytics_stream_input_eventhub.main",
+        "azurerm_user_assigned_identity.main",
+        "random_password.sql_admin",
+        "random_string.suffix"
+      ],
+      "page": "messaging-01",
+      "resources": [
+        "azurerm_eventhub.input",
+        "azurerm_eventhub_authorization_rule.producer",
+        "azurerm_eventhub_authorization_rule.stream_analytics",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main"
+      ],
+      "settings": [
+        "azurerm_eventhub.input|resource|message_retention|20",
+        "azurerm_eventhub.input|resource|namespace_name|17",
+        "azurerm_eventhub.input|resource|name|16",
+        "azurerm_eventhub.input|resource|partition_count|19",
+        "azurerm_eventhub.input|resource|resource_group_name|18",
+        "azurerm_eventhub_authorization_rule.producer|resource|eventhub_name|47",
+        "azurerm_eventhub_authorization_rule.producer|resource|listen|50",
+        "azurerm_eventhub_authorization_rule.producer|resource|manage|52",
+        "azurerm_eventhub_authorization_rule.producer|resource|namespace_name|46",
+        "azurerm_eventhub_authorization_rule.producer|resource|name|45",
+        "azurerm_eventhub_authorization_rule.producer|resource|resource_group_name|48",
+        "azurerm_eventhub_authorization_rule.producer|resource|send|51",
+        "azurerm_eventhub_authorization_rule.stream_analytics|resource|eventhub_name|35",
+        "azurerm_eventhub_authorization_rule.stream_analytics|resource|listen|38",
+        "azurerm_eventhub_authorization_rule.stream_analytics|resource|manage|40",
+        "azurerm_eventhub_authorization_rule.stream_analytics|resource|namespace_name|34",
+        "azurerm_eventhub_authorization_rule.stream_analytics|resource|name|33",
+        "azurerm_eventhub_authorization_rule.stream_analytics|resource|resource_group_name|36",
+        "azurerm_eventhub_authorization_rule.stream_analytics|resource|send|39",
+        "azurerm_eventhub_consumer_group.stream_analytics|resource|eventhub_name|27",
+        "azurerm_eventhub_consumer_group.stream_analytics|resource|name|25",
+        "azurerm_eventhub_namespace.main|resource|auto_inflate_enabled|8",
+        "azurerm_eventhub_namespace.main|resource|capacity|7",
+        "azurerm_eventhub_namespace.main|resource|location|4",
+        "azurerm_eventhub_namespace.main|resource|maximum_throughput_units|9",
+        "azurerm_eventhub_namespace.main|resource|name|3",
+        "azurerm_eventhub_namespace.main|resource|resource_group_name|5",
+        "azurerm_eventhub_namespace.main|resource|sku|6"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_eventhub.input",
+        "azurerm_eventhub_authorization_rule.producer",
+        "azurerm_eventhub_authorization_rule.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.eventhub_connection_string",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_account_key",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage_account",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_firewall_rule.azure_services",
+        "azurerm_mssql_server.main",
+        "azurerm_resource_group.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.archived",
+        "azurerm_storage_container.processed",
+        "azurerm_storage_container.raw",
+        "azurerm_storage_management_policy.main",
+        "azurerm_stream_analytics_output_blob.main",
+        "azurerm_stream_analytics_output_mssql.main",
+        "azurerm_stream_analytics_stream_input_eventhub.main",
+        "azurerm_user_assigned_identity.main",
+        "random_password.sql_admin",
+        "random_string.suffix"
+      ],
+      "page": "messaging-02",
+      "resources": [
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_stream_analytics_job.main"
+      ],
+      "settings": [
+        "azurerm_eventhub_consumer_group.stream_analytics|resource|namespace_name|26",
+        "azurerm_eventhub_consumer_group.stream_analytics|resource|resource_group_name|28",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace|resource/enabled_log[@L63]|category|64",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace|resource/enabled_log[@L67]|category|68",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace|resource/enabled_log[@L71]|category|72",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace|resource/enabled_log[@L75]|category|76",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace|resource/metric[@L79]|category|80",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace|resource/metric[@L79]|enabled|81",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace|resource|count|57",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace|resource|log_analytics_workspace_id|61",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace|resource|name|59",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace|resource|target_resource_id|60",
+        "azurerm_monitor_diagnostic_setting.stream_analytics|resource/enabled_log[@L100]|category|101",
+        "azurerm_monitor_diagnostic_setting.stream_analytics|resource/enabled_log[@L96]|category|97",
+        "azurerm_monitor_diagnostic_setting.stream_analytics|resource/metric[@L104]|category|105",
+        "azurerm_monitor_diagnostic_setting.stream_analytics|resource/metric[@L104]|enabled|106",
+        "azurerm_monitor_diagnostic_setting.stream_analytics|resource|count|90",
+        "azurerm_monitor_diagnostic_setting.stream_analytics|resource|log_analytics_workspace_id|94",
+        "azurerm_monitor_diagnostic_setting.stream_analytics|resource|name|92",
+        "azurerm_monitor_diagnostic_setting.stream_analytics|resource|target_resource_id|93",
+        "azurerm_stream_analytics_job.main|resource/identity[@L17]|type|18",
+        "azurerm_stream_analytics_job.main|resource|compatibility_level|6",
+        "azurerm_stream_analytics_job.main|resource|data_locale|7",
+        "azurerm_stream_analytics_job.main|resource|events_late_arrival_max_delay_in_seconds|8",
+        "azurerm_stream_analytics_job.main|resource|events_out_of_order_max_delay_in_seconds|9",
+        "azurerm_stream_analytics_job.main|resource|events_out_of_order_policy|10",
+        "azurerm_stream_analytics_job.main|resource|location|5",
+        "azurerm_stream_analytics_job.main|resource|name|3",
+        "azurerm_stream_analytics_job.main|resource|output_error_policy|11",
+        "azurerm_stream_analytics_job.main|resource|resource_group_name|4",
+        "azurerm_stream_analytics_job.main|resource|streaming_units|12"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_eventhub.input",
+        "azurerm_eventhub_authorization_rule.producer",
+        "azurerm_eventhub_authorization_rule.stream_analytics",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.eventhub_connection_string",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_account_key",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage_account",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_firewall_rule.azure_services",
+        "azurerm_mssql_server.main",
+        "azurerm_resource_group.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.archived",
+        "azurerm_storage_container.processed",
+        "azurerm_storage_container.raw",
+        "azurerm_storage_management_policy.main",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.main",
+        "azurerm_user_assigned_identity.main",
+        "random_password.sql_admin",
+        "random_string.suffix"
+      ],
+      "page": "messaging-03",
+      "resources": [
+        "azurerm_stream_analytics_output_mssql.main",
+        "azurerm_stream_analytics_stream_input_eventhub.main"
+      ],
+      "settings": [
+        "azurerm_stream_analytics_output_mssql.main|resource|count|41",
+        "azurerm_stream_analytics_output_mssql.main|resource|database|47",
+        "azurerm_stream_analytics_output_mssql.main|resource|name|43",
+        "azurerm_stream_analytics_output_mssql.main|resource|resource_group_name|45",
+        "azurerm_stream_analytics_output_mssql.main|resource|server|46",
+        "azurerm_stream_analytics_output_mssql.main|resource|stream_analytics_job_name|44",
+        "azurerm_stream_analytics_output_mssql.main|resource|table|48",
+        "azurerm_stream_analytics_stream_input_eventhub.main|resource/serialization[@L33]|encoding|35",
+        "azurerm_stream_analytics_stream_input_eventhub.main|resource/serialization[@L33]|type|34",
+        "azurerm_stream_analytics_stream_input_eventhub.main|resource|eventhub_consumer_group_name|27",
+        "azurerm_stream_analytics_stream_input_eventhub.main|resource|eventhub_name|28",
+        "azurerm_stream_analytics_stream_input_eventhub.main|resource|name|24",
+        "azurerm_stream_analytics_stream_input_eventhub.main|resource|resource_group_name|26",
+        "azurerm_stream_analytics_stream_input_eventhub.main|resource|servicebus_namespace|29",
+        "azurerm_stream_analytics_stream_input_eventhub.main|resource|stream_analytics_job_name|25"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_eventhub.input",
+        "azurerm_eventhub_authorization_rule.producer",
+        "azurerm_eventhub_authorization_rule.stream_analytics",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage_account",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_firewall_rule.azure_services",
+        "azurerm_mssql_server.main",
+        "azurerm_resource_group.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.archived",
+        "azurerm_storage_container.processed",
+        "azurerm_storage_container.raw",
+        "azurerm_storage_management_policy.main",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.main",
+        "azurerm_stream_analytics_output_mssql.main",
+        "azurerm_stream_analytics_stream_input_eventhub.main",
+        "azurerm_user_assigned_identity.main",
+        "random_password.sql_admin",
+        "random_string.suffix"
+      ],
+      "page": "identity-01",
+      "resources": [
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.eventhub_connection_string",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_account_key",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_monitor_diagnostic_setting.key_vault"
+      ],
+      "settings": [
+        "azurerm_key_vault.main|resource/access_policy[@L13]|secret_permissions|17",
+        "azurerm_key_vault.main|resource|count|3",
+        "azurerm_key_vault.main|resource|location|6",
+        "azurerm_key_vault.main|resource|name|5",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|11",
+        "azurerm_key_vault.main|resource|resource_group_name|7",
+        "azurerm_key_vault.main|resource|sku_name|9",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|10",
+        "azurerm_key_vault_secret.app_insights_key|resource|count|68",
+        "azurerm_key_vault_secret.app_insights_key|resource|key_vault_id|72",
+        "azurerm_key_vault_secret.app_insights_key|resource|name|70",
+        "azurerm_key_vault_secret.eventhub_connection_string|resource|count|32",
+        "azurerm_key_vault_secret.eventhub_connection_string|resource|key_vault_id|36",
+        "azurerm_key_vault_secret.eventhub_connection_string|resource|name|34",
+        "azurerm_key_vault_secret.sql_connection_string|resource|count|41",
+        "azurerm_key_vault_secret.sql_connection_string|resource|key_vault_id|45",
+        "azurerm_key_vault_secret.sql_connection_string|resource|name|43",
+        "azurerm_key_vault_secret.storage_account_key|resource|count|50",
+        "azurerm_key_vault_secret.storage_account_key|resource|key_vault_id|54",
+        "azurerm_key_vault_secret.storage_account_key|resource|name|52",
+        "azurerm_key_vault_secret.storage_connection_string|resource|count|59",
+        "azurerm_key_vault_secret.storage_connection_string|resource|key_vault_id|63",
+        "azurerm_key_vault_secret.storage_connection_string|resource|name|61",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|count|77"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_eventhub.input",
+        "azurerm_eventhub_authorization_rule.producer",
+        "azurerm_eventhub_authorization_rule.stream_analytics",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.eventhub_connection_string",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_account_key",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage_account",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_firewall_rule.azure_services",
+        "azurerm_mssql_server.main",
+        "azurerm_resource_group.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.archived",
+        "azurerm_storage_container.processed",
+        "azurerm_storage_container.raw",
+        "azurerm_storage_management_policy.main",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.main",
+        "azurerm_stream_analytics_output_mssql.main",
+        "azurerm_stream_analytics_stream_input_eventhub.main",
+        "random_password.sql_admin",
+        "random_string.suffix"
+      ],
+      "page": "identity-02",
+      "resources": [
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_user_assigned_identity.main"
+      ],
+      "settings": [
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/enabled_log[@L83]|category|84",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/enabled_log[@L87]|category|88",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/metric[@L91]|category|92",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource/metric[@L91]|enabled|93",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|log_analytics_workspace_id|81",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|name|79",
+        "azurerm_monitor_diagnostic_setting.key_vault|resource|target_resource_id|80",
+        "azurerm_user_assigned_identity.main|resource|count|17",
+        "azurerm_user_assigned_identity.main|resource|location|21",
+        "azurerm_user_assigned_identity.main|resource|name|19",
+        "azurerm_user_assigned_identity.main|resource|resource_group_name|20"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_eventhub.input",
+        "azurerm_eventhub_authorization_rule.producer",
+        "azurerm_eventhub_authorization_rule.stream_analytics",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.eventhub_connection_string",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_account_key",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage_account",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_firewall_rule.azure_services",
+        "azurerm_mssql_server.main",
+        "azurerm_resource_group.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.archived",
+        "azurerm_storage_container.processed",
+        "azurerm_storage_container.raw",
+        "azurerm_storage_management_policy.main",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.main",
+        "azurerm_stream_analytics_output_mssql.main",
+        "azurerm_stream_analytics_stream_input_eventhub.main",
+        "azurerm_user_assigned_identity.main",
+        "random_password.sql_admin",
+        "random_string.suffix"
+      ],
+      "page": "operations-01",
+      "resources": [
+        "azurerm_log_analytics_workspace.main"
+      ],
+      "settings": [
+        "azurerm_log_analytics_workspace.main|resource|count|6",
+        "azurerm_log_analytics_workspace.main|resource|location|10",
+        "azurerm_log_analytics_workspace.main|resource|name|8",
+        "azurerm_log_analytics_workspace.main|resource|resource_group_name|9",
+        "azurerm_log_analytics_workspace.main|resource|retention_in_days|12",
+        "azurerm_log_analytics_workspace.main|resource|sku|11"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_eventhub.input",
+        "azurerm_eventhub_authorization_rule.producer",
+        "azurerm_eventhub_authorization_rule.stream_analytics",
+        "azurerm_eventhub_consumer_group.stream_analytics",
+        "azurerm_eventhub_namespace.main",
+        "azurerm_key_vault.main",
+        "azurerm_key_vault_secret.app_insights_key",
+        "azurerm_key_vault_secret.eventhub_connection_string",
+        "azurerm_key_vault_secret.sql_connection_string",
+        "azurerm_key_vault_secret.storage_account_key",
+        "azurerm_key_vault_secret.storage_connection_string",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+        "azurerm_monitor_diagnostic_setting.key_vault",
+        "azurerm_monitor_diagnostic_setting.sql_database",
+        "azurerm_monitor_diagnostic_setting.storage_account",
+        "azurerm_monitor_diagnostic_setting.stream_analytics",
+        "azurerm_mssql_database.main",
+        "azurerm_mssql_firewall_rule.allowed_ips",
+        "azurerm_mssql_firewall_rule.azure_services",
+        "azurerm_mssql_server.main",
+        "azurerm_storage_account.main",
+        "azurerm_storage_container.archived",
+        "azurerm_storage_container.processed",
+        "azurerm_storage_container.raw",
+        "azurerm_storage_management_policy.main",
+        "azurerm_stream_analytics_job.main",
+        "azurerm_stream_analytics_output_blob.main",
+        "azurerm_stream_analytics_output_mssql.main",
+        "azurerm_stream_analytics_stream_input_eventhub.main",
+        "azurerm_user_assigned_identity.main"
+      ],
+      "page": "supporting-01",
+      "resources": [
+        "azurerm_monitor_diagnostic_setting.main",
+        "azurerm_resource_group.main",
+        "random_password.sql_admin",
+        "random_string.suffix"
+      ],
+      "settings": [
+        "azurerm_monitor_diagnostic_setting.main|resource/enabled_log[@L32]|category_group|33",
+        "azurerm_monitor_diagnostic_setting.main|resource/metric[@L36]|category|37",
+        "azurerm_monitor_diagnostic_setting.main|resource/metric[@L36]|enabled|38",
+        "azurerm_monitor_diagnostic_setting.main|resource|count|26",
+        "azurerm_monitor_diagnostic_setting.main|resource|log_analytics_workspace_id|30",
+        "azurerm_monitor_diagnostic_setting.main|resource|name|28",
+        "azurerm_monitor_diagnostic_setting.main|resource|target_resource_id|29",
+        "azurerm_resource_group.main|resource|location|11",
+        "azurerm_resource_group.main|resource|name|10",
+        "random_password.sql_admin|resource|count|3",
+        "random_password.sql_admin|resource|length|5",
+        "random_string.suffix|resource|length|3",
+        "random_string.suffix|resource|upper|5"
+      ]
+    }
+  ],
+  "settingsProjected": 225
+}

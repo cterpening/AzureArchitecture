@@ -1,0 +1,30 @@
+{
+  "iconMap": {
+    "azurerm_key_vault": {
+      "path": "assets/icons/712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97.svg",
+      "sha256": "712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97",
+      "sourcePath": "Icons/security/10245-icon-service-Key-Vaults.svg"
+    },
+    "azurerm_storage_account": {
+      "path": "assets/icons/7190d3bb14ce30ce74bd0af873915830fe821e8c5f6ef6f3149e6f7cfb2aa4f7.svg",
+      "sha256": "7190d3bb14ce30ce74bd0af873915830fe821e8c5f6ef6f3149e6f7cfb2aa4f7",
+      "sourcePath": "Icons/storage/10086-icon-service-Storage-Accounts.svg"
+    },
+    "azurerm_synapse_sql_pool": {
+      "path": "assets/icons/cc9bc01d8cbe638e550f39b6cd23259b6f943d32ede85883112796d1b70e2a58.svg",
+      "sha256": "cc9bc01d8cbe638e550f39b6cd23259b6f943d32ede85883112796d1b70e2a58",
+      "sourcePath": "Icons/databases/00036-icon-service-SQL-Data-Warehouses.svg"
+    },
+    "azurerm_synapse_workspace": {
+      "path": "assets/icons/7eacb3ab0ffd5b76cc06e34ff41333aed79db0d41852397468486ddb63c2c314.svg",
+      "sha256": "7eacb3ab0ffd5b76cc06e34ff41333aed79db0d41852397468486ddb63c2c314",
+      "sourcePath": "Icons/analytics/00606-icon-service-Azure-Synapse-Analytics.svg"
+    },
+    "azurerm_user_assigned_identity": {
+      "path": "assets/icons/fa2e0fb863e81d7923b5708bed196e19310867a194d23bea96dddc42e302693c.svg",
+      "sha256": "fa2e0fb863e81d7923b5708bed196e19310867a194d23bea96dddc42e302693c",
+      "sourcePath": "Icons/identity/10227-icon-service-Managed-Identities.svg"
+    }
+  },
+  "version": "1.0.0"
+}

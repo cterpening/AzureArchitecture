@@ -1,0 +1,35 @@
+{
+  "iconMap": {
+    "azurerm_eventgrid_topic": {
+      "path": "assets/icons/106cc8427fde7c558fb90dccb381372954d436ac8122cb7afc442b05f7ef2b82.svg",
+      "sha256": "106cc8427fde7c558fb90dccb381372954d436ac8122cb7afc442b05f7ef2b82",
+      "sourcePath": "Icons/integration/10206-icon-service-Event-Grid-Topics.svg"
+    },
+    "azurerm_key_vault": {
+      "path": "assets/icons/712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97.svg",
+      "sha256": "712b426f54f0fc50d0816dc79df709daa7ac5f93ccaf4e9b3527f627f6e9ad97",
+      "sourcePath": "Icons/security/10245-icon-service-Key-Vaults.svg"
+    },
+    "azurerm_linux_function_app": {
+      "path": "assets/icons/1a6c9c108d5f63f7b78bc6fbc464059acd2eaa8c1d111e9bcd28a8b2cdf470b9.svg",
+      "sha256": "1a6c9c108d5f63f7b78bc6fbc464059acd2eaa8c1d111e9bcd28a8b2cdf470b9",
+      "sourcePath": "Icons/compute/10029-icon-service-Function-Apps.svg"
+    },
+    "azurerm_logic_app_workflow": {
+      "path": "assets/icons/3390e6337469e29d755a4077b64efcf0b0269ee871113417fd4458269351b438.svg",
+      "sha256": "3390e6337469e29d755a4077b64efcf0b0269ee871113417fd4458269351b438",
+      "sourcePath": "Icons/integration/02631-icon-service-Logic-Apps.svg"
+    },
+    "azurerm_servicebus_namespace": {
+      "path": "assets/icons/eaf42cb87aedf608f60d40b601eb86491daaa71b8eab40a935e8e7fa2e62a2cf.svg",
+      "sha256": "eaf42cb87aedf608f60d40b601eb86491daaa71b8eab40a935e8e7fa2e62a2cf",
+      "sourcePath": "Icons/integration/10836-icon-service-Azure-Service-Bus.svg"
+    },
+    "azurerm_storage_account": {
+      "path": "assets/icons/7190d3bb14ce30ce74bd0af873915830fe821e8c5f6ef6f3149e6f7cfb2aa4f7.svg",
+      "sha256": "7190d3bb14ce30ce74bd0af873915830fe821e8c5f6ef6f3149e6f7cfb2aa4f7",
+      "sourcePath": "Icons/storage/10086-icon-service-Storage-Accounts.svg"
+    }
+  },
+  "version": "1.0.0"
+}

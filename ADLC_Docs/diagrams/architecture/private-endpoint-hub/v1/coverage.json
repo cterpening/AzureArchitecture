@@ -1,0 +1,993 @@
+{
+  "declarations": [
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 66,
+        "line": 51,
+        "path": "networking/private-endpoint-hub/services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 13,
+        "line": 5,
+        "path": "networking/private-endpoint-hub/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.nsg_pe",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 92,
+        "line": 80,
+        "path": "networking/private-endpoint-hub/network.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.storage",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 37,
+        "line": 19,
+        "path": "networking/private-endpoint-hub/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_network_security_group.pe",
+      "resourceType": "azurerm_network_security_group",
+      "source": {
+        "endLine": 73,
+        "line": 68,
+        "path": "networking/private-endpoint-hub/network.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_resolver.main",
+      "resourceType": "azurerm_private_dns_resolver",
+      "source": {
+        "endLine": 13,
+        "line": 6,
+        "path": "networking/private-endpoint-hub/dns-resolver.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_resolver_inbound_endpoint.main",
+      "resourceType": "azurerm_private_dns_resolver_inbound_endpoint",
+      "source": {
+        "endLine": 26,
+        "line": 15,
+        "path": "networking/private-endpoint-hub/dns-resolver.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_resolver_outbound_endpoint.main",
+      "resourceType": "azurerm_private_dns_resolver_outbound_endpoint",
+      "source": {
+        "endLine": 35,
+        "line": 28,
+        "path": "networking/private-endpoint-hub/dns-resolver.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone.zones",
+      "resourceType": "azurerm_private_dns_zone",
+      "source": {
+        "endLine": 10,
+        "line": 5,
+        "path": "networking/private-endpoint-hub/dns-zones.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone_virtual_network_link.hub",
+      "resourceType": "azurerm_private_dns_zone_virtual_network_link",
+      "source": {
+        "endLine": 24,
+        "line": 16,
+        "path": "networking/private-endpoint-hub/dns-zones.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_dns_zone_virtual_network_link.spokes",
+      "resourceType": "azurerm_private_dns_zone_virtual_network_link",
+      "source": {
+        "endLine": 49,
+        "line": 30,
+        "path": "networking/private-endpoint-hub/dns-zones.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_endpoint.key_vault",
+      "resourceType": "azurerm_private_endpoint",
+      "source": {
+        "endLine": 92,
+        "line": 72,
+        "path": "networking/private-endpoint-hub/services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_private_endpoint.storage_blob",
+      "resourceType": "azurerm_private_endpoint",
+      "source": {
+        "endLine": 45,
+        "line": 25,
+        "path": "networking/private-endpoint-hub/services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "networking/private-endpoint-hub/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_kv_secrets",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 16,
+        "line": 12,
+        "path": "networking/private-endpoint-hub/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_role_assignment.identity_storage_blob",
+      "resourceType": "azurerm_role_assignment",
+      "source": {
+        "endLine": 22,
+        "line": 18,
+        "path": "networking/private-endpoint-hub/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_account.main",
+      "resourceType": "azurerm_storage_account",
+      "source": {
+        "endLine": 19,
+        "line": 5,
+        "path": "networking/private-endpoint-hub/services.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.dns_inbound",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 43,
+        "line": 30,
+        "path": "networking/private-endpoint-hub/network.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.dns_outbound",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 62,
+        "line": 49,
+        "path": "networking/private-endpoint-hub/network.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet.private_endpoints",
+      "resourceType": "azurerm_subnet",
+      "source": {
+        "endLine": 24,
+        "line": 17,
+        "path": "networking/private-endpoint-hub/network.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.pe",
+      "resourceType": "azurerm_subnet_network_security_group_association",
+      "source": {
+        "endLine": 78,
+        "line": 75,
+        "path": "networking/private-endpoint-hub/network.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 10,
+        "line": 5,
+        "path": "networking/private-endpoint-hub/identity.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network.hub",
+      "resourceType": "azurerm_virtual_network",
+      "source": {
+        "endLine": 11,
+        "line": 5,
+        "path": "networking/private-endpoint-hub/network.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_virtual_network_peering.hub_to_spoke",
+      "resourceType": "azurerm_virtual_network_peering",
+      "source": {
+        "endLine": 107,
+        "line": 98,
+        "path": "networking/private-endpoint-hub/network.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 7,
+        "line": 3,
+        "path": "networking/private-endpoint-hub/locals.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "fieldsUnprojected": [
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 60,
+        "line": 60,
+        "path": "networking/private-endpoint-hub/services.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tenant_id",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_key_vault.main",
+      "source": {
+        "endLine": 55,
+        "line": 55,
+        "path": "networking/private-endpoint-hub/services.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_log_analytics_workspace.main",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "networking/private-endpoint-hub/monitoring.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_network_security_group.pe",
+      "source": {
+        "endLine": 72,
+        "line": 72,
+        "path": "networking/private-endpoint-hub/network.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_private_dns_resolver.main",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "networking/private-endpoint-hub/dns-resolver.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_private_dns_resolver_inbound_endpoint.main",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "networking/private-endpoint-hub/dns-resolver.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_private_dns_resolver_outbound_endpoint.main",
+      "source": {
+        "endLine": 34,
+        "line": 34,
+        "path": "networking/private-endpoint-hub/dns-resolver.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_private_dns_zone.zones",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "networking/private-endpoint-hub/dns-zones.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_private_dns_zone_virtual_network_link.hub",
+      "source": {
+        "endLine": 23,
+        "line": 23,
+        "path": "networking/private-endpoint-hub/dns-zones.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_private_dns_zone_virtual_network_link.spokes",
+      "source": {
+        "endLine": 48,
+        "line": 48,
+        "path": "networking/private-endpoint-hub/dns-zones.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_private_endpoint.key_vault",
+      "source": {
+        "endLine": 77,
+        "line": 77,
+        "path": "networking/private-endpoint-hub/services.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_private_endpoint.storage_blob",
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "networking/private-endpoint-hub/services.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_resource_group.main",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "networking/private-endpoint-hub/resource-group.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_storage_account.main",
+      "source": {
+        "endLine": 13,
+        "line": 13,
+        "path": "networking/private-endpoint-hub/services.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_user_assigned_identity.main",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "networking/private-endpoint-hub/identity.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "tags",
+      "reason": "sensitive-or-unprojected",
+      "resource": "azurerm_virtual_network.hub",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "networking/private-endpoint-hub/network.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "block": "resource",
+      "field": "special",
+      "reason": "sensitive-or-unprojected",
+      "resource": "random_string.suffix",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "networking/private-endpoint-hub/locals.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "omittedResources": [
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.nsg_pe",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_private_dns_resolver.main",
+        "azurerm_private_dns_resolver_inbound_endpoint.main",
+        "azurerm_private_dns_resolver_outbound_endpoint.main",
+        "azurerm_private_dns_zone.zones",
+        "azurerm_private_dns_zone_virtual_network_link.hub",
+        "azurerm_private_dns_zone_virtual_network_link.spokes",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_subnet.dns_inbound",
+        "azurerm_subnet.dns_outbound",
+        "azurerm_subnet_network_security_group_association.pe",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network_peering.hub_to_spoke",
+        "random_string.suffix"
+      ],
+      "page": "map-overview",
+      "resources": [
+        "azurerm_key_vault.main",
+        "azurerm_network_security_group.pe",
+        "azurerm_private_endpoint.key_vault",
+        "azurerm_private_endpoint.storage_blob",
+        "azurerm_storage_account.main",
+        "azurerm_subnet.private_endpoints",
+        "azurerm_virtual_network.hub"
+      ],
+      "settings": [
+        "azurerm_key_vault.main|resource/network_acls[@L62]|bypass|64",
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|57",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|59",
+        "azurerm_key_vault.main|resource|sku_name|56",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|58",
+        "azurerm_private_endpoint.key_vault|resource/private_service_connection[@L79]|is_manual_connection|83",
+        "azurerm_private_endpoint.key_vault|resource/private_service_connection[@L79]|subresource_names|82",
+        "azurerm_private_endpoint.storage_blob|resource/private_service_connection[@L32]|is_manual_connection|36",
+        "azurerm_private_endpoint.storage_blob|resource/private_service_connection[@L32]|subresource_names|35",
+        "azurerm_storage_account.main|resource/network_rules[@L15]|bypass|17",
+        "azurerm_storage_account.main|resource|account_replication_type|10",
+        "azurerm_storage_account.main|resource|account_tier|9",
+        "azurerm_storage_account.main|resource|allow_nested_items_to_be_public|12",
+        "azurerm_storage_account.main|resource|min_tls_version|11",
+        "azurerm_subnet.private_endpoints|resource|address_prefixes|21",
+        "azurerm_virtual_network.hub|resource|address_space|9"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.nsg_pe",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_network_security_group.pe",
+        "azurerm_private_dns_zone_virtual_network_link.hub",
+        "azurerm_private_dns_zone_virtual_network_link.spokes",
+        "azurerm_private_endpoint.key_vault",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_storage_account.main",
+        "azurerm_subnet.private_endpoints",
+        "azurerm_subnet_network_security_group_association.pe",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network_peering.hub_to_spoke",
+        "random_string.suffix"
+      ],
+      "page": "map-engineering",
+      "resources": [
+        "azurerm_private_dns_resolver.main",
+        "azurerm_private_dns_resolver_inbound_endpoint.main",
+        "azurerm_private_dns_resolver_outbound_endpoint.main",
+        "azurerm_private_dns_zone.zones",
+        "azurerm_private_endpoint.storage_blob",
+        "azurerm_subnet.dns_inbound",
+        "azurerm_subnet.dns_outbound",
+        "azurerm_virtual_network.hub"
+      ],
+      "settings": [
+        "azurerm_private_dns_resolver.main|resource|count|7",
+        "azurerm_private_dns_zone.zones|resource|for_each|6",
+        "azurerm_private_endpoint.storage_blob|resource/private_service_connection[@L32]|is_manual_connection|36",
+        "azurerm_private_endpoint.storage_blob|resource/private_service_connection[@L32]|subresource_names|35",
+        "azurerm_subnet.dns_inbound|resource|address_prefixes|35",
+        "azurerm_subnet.dns_outbound|resource|address_prefixes|54",
+        "azurerm_virtual_network.hub|resource|address_space|9"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.nsg_pe",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_network_security_group.pe",
+        "azurerm_private_dns_resolver.main",
+        "azurerm_private_dns_zone.zones",
+        "azurerm_private_dns_zone_virtual_network_link.hub",
+        "azurerm_private_dns_zone_virtual_network_link.spokes",
+        "azurerm_private_endpoint.key_vault",
+        "azurerm_private_endpoint.storage_blob",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_storage_account.main",
+        "azurerm_subnet.dns_inbound",
+        "azurerm_subnet.dns_outbound",
+        "azurerm_subnet.private_endpoints",
+        "azurerm_subnet_network_security_group_association.pe",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "azurerm_virtual_network_peering.hub_to_spoke",
+        "random_string.suffix"
+      ],
+      "page": "dns-endpoints-01",
+      "resources": [
+        "azurerm_private_dns_resolver_inbound_endpoint.main",
+        "azurerm_private_dns_resolver_outbound_endpoint.main"
+      ],
+      "settings": [
+        "azurerm_private_dns_resolver_inbound_endpoint.main|resource/ip_configurations[@L22]|private_ip_allocation_method|23",
+        "azurerm_private_dns_resolver_inbound_endpoint.main|resource/ip_configurations[@L22]|subnet_id|24",
+        "azurerm_private_dns_resolver_inbound_endpoint.main|resource|private_dns_resolver_id|18",
+        "azurerm_private_dns_resolver_outbound_endpoint.main|resource|private_dns_resolver_id|31",
+        "azurerm_private_dns_resolver_outbound_endpoint.main|resource|subnet_id|33"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_private_dns_zone.zones",
+        "azurerm_private_dns_zone_virtual_network_link.hub",
+        "azurerm_private_dns_zone_virtual_network_link.spokes",
+        "azurerm_private_endpoint.key_vault",
+        "azurerm_private_endpoint.storage_blob",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_storage_account.main",
+        "azurerm_subnet.dns_inbound",
+        "azurerm_subnet.dns_outbound",
+        "azurerm_subnet.private_endpoints",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "azurerm_virtual_network_peering.hub_to_spoke",
+        "random_string.suffix"
+      ],
+      "page": "network-01",
+      "resources": [
+        "azurerm_monitor_diagnostic_setting.nsg_pe",
+        "azurerm_network_security_group.pe",
+        "azurerm_private_dns_resolver.main",
+        "azurerm_private_dns_resolver_inbound_endpoint.main",
+        "azurerm_private_dns_resolver_outbound_endpoint.main",
+        "azurerm_subnet_network_security_group_association.pe"
+      ],
+      "settings": [
+        "azurerm_monitor_diagnostic_setting.nsg_pe|resource/enabled_log[@L85]|category|86",
+        "azurerm_monitor_diagnostic_setting.nsg_pe|resource/enabled_log[@L89]|category|90",
+        "azurerm_monitor_diagnostic_setting.nsg_pe|resource|log_analytics_workspace_id|83",
+        "azurerm_monitor_diagnostic_setting.nsg_pe|resource|name|81",
+        "azurerm_monitor_diagnostic_setting.nsg_pe|resource|target_resource_id|82",
+        "azurerm_network_security_group.pe|resource|location|71",
+        "azurerm_network_security_group.pe|resource|name|69",
+        "azurerm_network_security_group.pe|resource|resource_group_name|70",
+        "azurerm_private_dns_resolver.main|resource|count|7",
+        "azurerm_private_dns_resolver.main|resource|location|10",
+        "azurerm_private_dns_resolver.main|resource|name|8",
+        "azurerm_private_dns_resolver.main|resource|resource_group_name|9",
+        "azurerm_private_dns_resolver.main|resource|virtual_network_id|11",
+        "azurerm_private_dns_resolver_inbound_endpoint.main|resource/ip_configurations[@L22]|private_ip_allocation_method|23",
+        "azurerm_private_dns_resolver_inbound_endpoint.main|resource/ip_configurations[@L22]|subnet_id|24",
+        "azurerm_private_dns_resolver_inbound_endpoint.main|resource|count|16",
+        "azurerm_private_dns_resolver_inbound_endpoint.main|resource|location|19",
+        "azurerm_private_dns_resolver_inbound_endpoint.main|resource|name|17",
+        "azurerm_private_dns_resolver_inbound_endpoint.main|resource|private_dns_resolver_id|18",
+        "azurerm_private_dns_resolver_outbound_endpoint.main|resource|count|29",
+        "azurerm_private_dns_resolver_outbound_endpoint.main|resource|location|32",
+        "azurerm_private_dns_resolver_outbound_endpoint.main|resource|name|30",
+        "azurerm_private_dns_resolver_outbound_endpoint.main|resource|private_dns_resolver_id|31",
+        "azurerm_subnet_network_security_group_association.pe|resource|network_security_group_id|77",
+        "azurerm_subnet_network_security_group_association.pe|resource|subnet_id|76"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.nsg_pe",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_network_security_group.pe",
+        "azurerm_private_dns_resolver.main",
+        "azurerm_private_dns_resolver_inbound_endpoint.main",
+        "azurerm_private_dns_zone_virtual_network_link.hub",
+        "azurerm_private_dns_zone_virtual_network_link.spokes",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_storage_account.main",
+        "azurerm_subnet.dns_outbound",
+        "azurerm_subnet.private_endpoints",
+        "azurerm_subnet_network_security_group_association.pe",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "azurerm_virtual_network_peering.hub_to_spoke",
+        "random_string.suffix"
+      ],
+      "page": "network-02",
+      "resources": [
+        "azurerm_private_dns_resolver_outbound_endpoint.main",
+        "azurerm_private_dns_zone.zones",
+        "azurerm_private_endpoint.key_vault",
+        "azurerm_private_endpoint.storage_blob",
+        "azurerm_subnet.dns_inbound"
+      ],
+      "settings": [
+        "azurerm_private_dns_resolver_outbound_endpoint.main|resource|subnet_id|33",
+        "azurerm_private_dns_zone.zones|resource|for_each|6",
+        "azurerm_private_dns_zone.zones|resource|name|7",
+        "azurerm_private_dns_zone.zones|resource|resource_group_name|8",
+        "azurerm_private_endpoint.key_vault|resource/private_dns_zone_group[@L86]|name|87",
+        "azurerm_private_endpoint.key_vault|resource/private_dns_zone_group[@L86]|private_dns_zone_ids|88",
+        "azurerm_private_endpoint.key_vault|resource/private_service_connection[@L79]|is_manual_connection|83",
+        "azurerm_private_endpoint.key_vault|resource/private_service_connection[@L79]|name|80",
+        "azurerm_private_endpoint.key_vault|resource/private_service_connection[@L79]|private_connection_resource_id|81",
+        "azurerm_private_endpoint.key_vault|resource/private_service_connection[@L79]|subresource_names|82",
+        "azurerm_private_endpoint.key_vault|resource|location|75",
+        "azurerm_private_endpoint.key_vault|resource|name|73",
+        "azurerm_private_endpoint.key_vault|resource|resource_group_name|74",
+        "azurerm_private_endpoint.key_vault|resource|subnet_id|76",
+        "azurerm_private_endpoint.storage_blob|resource/private_dns_zone_group[@L39]|name|40",
+        "azurerm_private_endpoint.storage_blob|resource/private_dns_zone_group[@L39]|private_dns_zone_ids|41",
+        "azurerm_private_endpoint.storage_blob|resource/private_service_connection[@L32]|is_manual_connection|36",
+        "azurerm_private_endpoint.storage_blob|resource/private_service_connection[@L32]|name|33",
+        "azurerm_private_endpoint.storage_blob|resource/private_service_connection[@L32]|private_connection_resource_id|34",
+        "azurerm_private_endpoint.storage_blob|resource/private_service_connection[@L32]|subresource_names|35",
+        "azurerm_private_endpoint.storage_blob|resource|location|28",
+        "azurerm_private_endpoint.storage_blob|resource|name|26",
+        "azurerm_private_endpoint.storage_blob|resource|resource_group_name|27",
+        "azurerm_private_endpoint.storage_blob|resource|subnet_id|29",
+        "azurerm_subnet.dns_inbound|resource|address_prefixes|35",
+        "azurerm_subnet.dns_inbound|resource|count|31",
+        "azurerm_subnet.dns_inbound|resource|name|32",
+        "azurerm_subnet.dns_inbound|resource|resource_group_name|33",
+        "azurerm_subnet.dns_inbound|resource|virtual_network_name|34"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.nsg_pe",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_network_security_group.pe",
+        "azurerm_private_dns_resolver.main",
+        "azurerm_private_dns_resolver_inbound_endpoint.main",
+        "azurerm_private_dns_resolver_outbound_endpoint.main",
+        "azurerm_private_dns_zone.zones",
+        "azurerm_private_dns_zone_virtual_network_link.hub",
+        "azurerm_private_dns_zone_virtual_network_link.spokes",
+        "azurerm_private_endpoint.key_vault",
+        "azurerm_private_endpoint.storage_blob",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_storage_account.main",
+        "azurerm_subnet_network_security_group_association.pe",
+        "azurerm_user_assigned_identity.main",
+        "random_string.suffix"
+      ],
+      "page": "network-03",
+      "resources": [
+        "azurerm_subnet.dns_inbound",
+        "azurerm_subnet.dns_outbound",
+        "azurerm_subnet.private_endpoints",
+        "azurerm_virtual_network.hub",
+        "azurerm_virtual_network_peering.hub_to_spoke"
+      ],
+      "settings": [
+        "azurerm_subnet.dns_inbound|resource/delegation[Microsoft.Network.dnsResolvers]/service_delegation[Microsoft.Network/dnsResolvers]|name|40",
+        "azurerm_subnet.dns_inbound|resource/delegation[Microsoft.Network.dnsResolvers]|name|38",
+        "azurerm_subnet.dns_outbound|resource/delegation[Microsoft.Network.dnsResolvers]/service_delegation[Microsoft.Network/dnsResolvers]|name|59",
+        "azurerm_subnet.dns_outbound|resource/delegation[Microsoft.Network.dnsResolvers]|name|57",
+        "azurerm_subnet.dns_outbound|resource|address_prefixes|54",
+        "azurerm_subnet.dns_outbound|resource|count|50",
+        "azurerm_subnet.dns_outbound|resource|name|51",
+        "azurerm_subnet.dns_outbound|resource|resource_group_name|52",
+        "azurerm_subnet.dns_outbound|resource|virtual_network_name|53",
+        "azurerm_subnet.private_endpoints|resource|address_prefixes|21",
+        "azurerm_subnet.private_endpoints|resource|name|18",
+        "azurerm_subnet.private_endpoints|resource|private_endpoint_network_policies_enabled|23",
+        "azurerm_subnet.private_endpoints|resource|resource_group_name|19",
+        "azurerm_subnet.private_endpoints|resource|virtual_network_name|20",
+        "azurerm_virtual_network.hub|resource|address_space|9",
+        "azurerm_virtual_network.hub|resource|location|8",
+        "azurerm_virtual_network.hub|resource|name|6",
+        "azurerm_virtual_network.hub|resource|resource_group_name|7",
+        "azurerm_virtual_network_peering.hub_to_spoke|resource|allow_forwarded_traffic|104",
+        "azurerm_virtual_network_peering.hub_to_spoke|resource|allow_gateway_transit|105",
+        "azurerm_virtual_network_peering.hub_to_spoke|resource|count|99",
+        "azurerm_virtual_network_peering.hub_to_spoke|resource|name|100",
+        "azurerm_virtual_network_peering.hub_to_spoke|resource|remote_virtual_network_id|103",
+        "azurerm_virtual_network_peering.hub_to_spoke|resource|resource_group_name|101",
+        "azurerm_virtual_network_peering.hub_to_spoke|resource|use_remote_gateways|106",
+        "azurerm_virtual_network_peering.hub_to_spoke|resource|virtual_network_name|102"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.nsg_pe",
+        "azurerm_network_security_group.pe",
+        "azurerm_private_dns_resolver.main",
+        "azurerm_private_dns_resolver_inbound_endpoint.main",
+        "azurerm_private_dns_resolver_outbound_endpoint.main",
+        "azurerm_private_dns_zone.zones",
+        "azurerm_private_dns_zone_virtual_network_link.hub",
+        "azurerm_private_dns_zone_virtual_network_link.spokes",
+        "azurerm_private_endpoint.key_vault",
+        "azurerm_private_endpoint.storage_blob",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_subnet.dns_inbound",
+        "azurerm_subnet.dns_outbound",
+        "azurerm_subnet.private_endpoints",
+        "azurerm_subnet_network_security_group_association.pe",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "azurerm_virtual_network_peering.hub_to_spoke",
+        "random_string.suffix"
+      ],
+      "page": "data-01",
+      "resources": [
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_storage_account.main"
+      ],
+      "settings": [
+        "azurerm_monitor_diagnostic_setting.storage|resource/enabled_log[@L25]|category|26",
+        "azurerm_monitor_diagnostic_setting.storage|resource/enabled_log[@L29]|category|30",
+        "azurerm_monitor_diagnostic_setting.storage|resource/metric[@L33]|category|34",
+        "azurerm_monitor_diagnostic_setting.storage|resource/metric[@L33]|enabled|35",
+        "azurerm_monitor_diagnostic_setting.storage|resource|count|20",
+        "azurerm_monitor_diagnostic_setting.storage|resource|log_analytics_workspace_id|23",
+        "azurerm_monitor_diagnostic_setting.storage|resource|name|21",
+        "azurerm_monitor_diagnostic_setting.storage|resource|target_resource_id|22",
+        "azurerm_role_assignment.identity_storage_blob|resource|principal_id|21",
+        "azurerm_role_assignment.identity_storage_blob|resource|role_definition_name|20",
+        "azurerm_role_assignment.identity_storage_blob|resource|scope|19",
+        "azurerm_storage_account.main|resource/network_rules[@L15]|bypass|17",
+        "azurerm_storage_account.main|resource/network_rules[@L15]|default_action|16",
+        "azurerm_storage_account.main|resource|account_replication_type|10",
+        "azurerm_storage_account.main|resource|account_tier|9",
+        "azurerm_storage_account.main|resource|allow_nested_items_to_be_public|12",
+        "azurerm_storage_account.main|resource|location|8",
+        "azurerm_storage_account.main|resource|min_tls_version|11",
+        "azurerm_storage_account.main|resource|name|6",
+        "azurerm_storage_account.main|resource|resource_group_name|7"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.nsg_pe",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_network_security_group.pe",
+        "azurerm_private_dns_resolver.main",
+        "azurerm_private_dns_resolver_inbound_endpoint.main",
+        "azurerm_private_dns_resolver_outbound_endpoint.main",
+        "azurerm_private_dns_zone.zones",
+        "azurerm_private_dns_zone_virtual_network_link.hub",
+        "azurerm_private_dns_zone_virtual_network_link.spokes",
+        "azurerm_private_endpoint.key_vault",
+        "azurerm_private_endpoint.storage_blob",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_storage_account.main",
+        "azurerm_subnet.dns_inbound",
+        "azurerm_subnet.dns_outbound",
+        "azurerm_subnet.private_endpoints",
+        "azurerm_subnet_network_security_group_association.pe",
+        "azurerm_virtual_network.hub",
+        "azurerm_virtual_network_peering.hub_to_spoke",
+        "random_string.suffix"
+      ],
+      "page": "identity-01",
+      "resources": [
+        "azurerm_key_vault.main",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_user_assigned_identity.main"
+      ],
+      "settings": [
+        "azurerm_key_vault.main|resource/network_acls[@L62]|bypass|64",
+        "azurerm_key_vault.main|resource/network_acls[@L62]|default_action|63",
+        "azurerm_key_vault.main|resource|enable_rbac_authorization|57",
+        "azurerm_key_vault.main|resource|location|54",
+        "azurerm_key_vault.main|resource|name|52",
+        "azurerm_key_vault.main|resource|purge_protection_enabled|59",
+        "azurerm_key_vault.main|resource|resource_group_name|53",
+        "azurerm_key_vault.main|resource|sku_name|56",
+        "azurerm_key_vault.main|resource|soft_delete_retention_days|58",
+        "azurerm_role_assignment.identity_kv_secrets|resource|principal_id|15",
+        "azurerm_role_assignment.identity_kv_secrets|resource|role_definition_name|14",
+        "azurerm_role_assignment.identity_kv_secrets|resource|scope|13",
+        "azurerm_user_assigned_identity.main|resource|location|8",
+        "azurerm_user_assigned_identity.main|resource|name|6",
+        "azurerm_user_assigned_identity.main|resource|resource_group_name|7"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_monitor_diagnostic_setting.nsg_pe",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_network_security_group.pe",
+        "azurerm_private_dns_resolver.main",
+        "azurerm_private_dns_resolver_inbound_endpoint.main",
+        "azurerm_private_dns_resolver_outbound_endpoint.main",
+        "azurerm_private_dns_zone.zones",
+        "azurerm_private_dns_zone_virtual_network_link.hub",
+        "azurerm_private_dns_zone_virtual_network_link.spokes",
+        "azurerm_private_endpoint.key_vault",
+        "azurerm_private_endpoint.storage_blob",
+        "azurerm_resource_group.main",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_storage_account.main",
+        "azurerm_subnet.dns_inbound",
+        "azurerm_subnet.dns_outbound",
+        "azurerm_subnet.private_endpoints",
+        "azurerm_subnet_network_security_group_association.pe",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "azurerm_virtual_network_peering.hub_to_spoke",
+        "random_string.suffix"
+      ],
+      "page": "operations-01",
+      "resources": [
+        "azurerm_log_analytics_workspace.main"
+      ],
+      "settings": [
+        "azurerm_log_analytics_workspace.main|resource|count|6",
+        "azurerm_log_analytics_workspace.main|resource|location|9",
+        "azurerm_log_analytics_workspace.main|resource|name|7",
+        "azurerm_log_analytics_workspace.main|resource|resource_group_name|8",
+        "azurerm_log_analytics_workspace.main|resource|retention_in_days|11",
+        "azurerm_log_analytics_workspace.main|resource|sku|10"
+      ]
+    },
+    {
+      "omittedResources": [
+        "azurerm_key_vault.main",
+        "azurerm_log_analytics_workspace.main",
+        "azurerm_monitor_diagnostic_setting.nsg_pe",
+        "azurerm_monitor_diagnostic_setting.storage",
+        "azurerm_network_security_group.pe",
+        "azurerm_private_dns_resolver.main",
+        "azurerm_private_dns_resolver_inbound_endpoint.main",
+        "azurerm_private_dns_resolver_outbound_endpoint.main",
+        "azurerm_private_dns_zone.zones",
+        "azurerm_private_endpoint.key_vault",
+        "azurerm_private_endpoint.storage_blob",
+        "azurerm_role_assignment.identity_kv_secrets",
+        "azurerm_role_assignment.identity_storage_blob",
+        "azurerm_storage_account.main",
+        "azurerm_subnet.dns_inbound",
+        "azurerm_subnet.dns_outbound",
+        "azurerm_subnet.private_endpoints",
+        "azurerm_subnet_network_security_group_association.pe",
+        "azurerm_user_assigned_identity.main",
+        "azurerm_virtual_network.hub",
+        "azurerm_virtual_network_peering.hub_to_spoke"
+      ],
+      "page": "supporting-01",
+      "resources": [
+        "azurerm_private_dns_zone_virtual_network_link.hub",
+        "azurerm_private_dns_zone_virtual_network_link.spokes",
+        "azurerm_resource_group.main",
+        "random_string.suffix"
+      ],
+      "settings": [
+        "azurerm_private_dns_zone_virtual_network_link.hub|resource|for_each|17",
+        "azurerm_private_dns_zone_virtual_network_link.hub|resource|name|18",
+        "azurerm_private_dns_zone_virtual_network_link.hub|resource|private_dns_zone_name|20",
+        "azurerm_private_dns_zone_virtual_network_link.hub|resource|registration_enabled|22",
+        "azurerm_private_dns_zone_virtual_network_link.hub|resource|resource_group_name|19",
+        "azurerm_private_dns_zone_virtual_network_link.hub|resource|virtual_network_id|21",
+        "azurerm_private_dns_zone_virtual_network_link.spokes|resource|for_each|31",
+        "azurerm_private_dns_zone_virtual_network_link.spokes|resource|name|43",
+        "azurerm_private_dns_zone_virtual_network_link.spokes|resource|private_dns_zone_name|45",
+        "azurerm_private_dns_zone_virtual_network_link.spokes|resource|registration_enabled|47",
+        "azurerm_private_dns_zone_virtual_network_link.spokes|resource|resource_group_name|44",
+        "azurerm_private_dns_zone_virtual_network_link.spokes|resource|virtual_network_id|46",
+        "azurerm_resource_group.main|resource|location|3",
+        "azurerm_resource_group.main|resource|name|2",
+        "random_string.suffix|resource|length|4",
+        "random_string.suffix|resource|upper|6"
+      ]
+    }
+  ],
+  "settingsProjected": 137
+}

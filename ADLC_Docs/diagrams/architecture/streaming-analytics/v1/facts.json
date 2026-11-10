@@ -1,0 +1,6413 @@
+{
+  "basis": "declared-source",
+  "coverage": [
+    {
+      "address": "azurerm_eventhub.input",
+      "resourceType": "azurerm_eventhub",
+      "source": {
+        "endLine": 21,
+        "line": 15,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub_authorization_rule.producer",
+      "resourceType": "azurerm_eventhub_authorization_rule",
+      "source": {
+        "endLine": 53,
+        "line": 44,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub_authorization_rule.stream_analytics",
+      "resourceType": "azurerm_eventhub_authorization_rule",
+      "source": {
+        "endLine": 41,
+        "line": 32,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub_consumer_group.stream_analytics",
+      "resourceType": "azurerm_eventhub_consumer_group",
+      "source": {
+        "endLine": 29,
+        "line": 24,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_eventhub_namespace.main",
+      "resourceType": "azurerm_eventhub_namespace",
+      "source": {
+        "endLine": 12,
+        "line": 2,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "resourceType": "azurerm_key_vault",
+      "source": {
+        "endLine": 28,
+        "line": 2,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.app_insights_key",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 73,
+        "line": 67,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.eventhub_connection_string",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 37,
+        "line": 31,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.sql_connection_string",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 46,
+        "line": 40,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.storage_account_key",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 55,
+        "line": 49,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_key_vault_secret.storage_connection_string",
+      "resourceType": "azurerm_key_vault_secret",
+      "source": {
+        "endLine": 64,
+        "line": 58,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "source": {
+        "endLine": 14,
+        "line": 5,
+        "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 83,
+        "line": 56,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.key_vault",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 95,
+        "line": 76,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.main",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 40,
+        "line": 25,
+        "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.sql_database",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 126,
+        "line": 69,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.storage_account",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 111,
+        "line": 88,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.stream_analytics",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "source": {
+        "endLine": 108,
+        "line": 89,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_mssql_database.main",
+      "resourceType": "azurerm_mssql_database",
+      "source": {
+        "endLine": 46,
+        "line": 35,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_mssql_firewall_rule.allowed_ips",
+      "resourceType": "azurerm_mssql_firewall_rule",
+      "source": {
+        "endLine": 66,
+        "line": 59,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_mssql_firewall_rule.azure_services",
+      "resourceType": "azurerm_mssql_firewall_rule",
+      "source": {
+        "endLine": 56,
+        "line": 49,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_mssql_server.main",
+      "resourceType": "azurerm_mssql_server",
+      "source": {
+        "endLine": 32,
+        "line": 15,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "resourceType": "azurerm_resource_group",
+      "source": {
+        "endLine": 13,
+        "line": 9,
+        "path": "data/real-time-analytics-stream-analytics/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_account.main",
+      "resourceType": "azurerm_storage_account",
+      "source": {
+        "endLine": 25,
+        "line": 2,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.archived",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 46,
+        "line": 42,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.processed",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 40,
+        "line": 34,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_container.raw",
+      "resourceType": "azurerm_storage_container",
+      "source": {
+        "endLine": 32,
+        "line": 28,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_storage_management_policy.main",
+      "resourceType": "azurerm_storage_management_policy",
+      "source": {
+        "endLine": 85,
+        "line": 49,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_stream_analytics_job.main",
+      "resourceType": "azurerm_stream_analytics_job",
+      "source": {
+        "endLine": 20,
+        "line": 2,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_stream_analytics_output_blob.main",
+      "resourceType": "azurerm_stream_analytics_output_blob",
+      "source": {
+        "endLine": 72,
+        "line": 54,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_stream_analytics_output_mssql.main",
+      "resourceType": "azurerm_stream_analytics_output_mssql",
+      "source": {
+        "endLine": 51,
+        "line": 40,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_stream_analytics_stream_input_eventhub.main",
+      "resourceType": "azurerm_stream_analytics_stream_input_eventhub",
+      "source": {
+        "endLine": 37,
+        "line": 23,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "source": {
+        "endLine": 23,
+        "line": 16,
+        "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_password.sql_admin",
+      "resourceType": "random_password",
+      "source": {
+        "endLine": 12,
+        "line": 2,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    },
+    {
+      "address": "random_string.suffix",
+      "resourceType": "random_string",
+      "source": {
+        "endLine": 6,
+        "line": 2,
+        "path": "data/real-time-analytics-stream-analytics/resource-group.tf",
+        "precision": "block"
+      },
+      "status": "catalogued"
+    }
+  ],
+  "defaults": [
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 22,
+          "line": 22,
+          "path": "data/real-time-analytics-stream-analytics/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "CC-000"
+      },
+      "name": "cost_center",
+      "required": false,
+      "source": {
+        "endLine": 23,
+        "line": 19,
+        "path": "data/real-time-analytics-stream-analytics/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 28,
+          "line": 28,
+          "path": "data/real-time-analytics-stream-analytics/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": true
+      },
+      "name": "enable_monitoring",
+      "required": false,
+      "source": {
+        "endLine": 29,
+        "line": 25,
+        "path": "data/real-time-analytics-stream-analytics/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 10,
+          "line": 10,
+          "path": "data/real-time-analytics-stream-analytics/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "dev"
+      },
+      "name": "environment",
+      "required": false,
+      "source": {
+        "endLine": 11,
+        "line": 7,
+        "path": "data/real-time-analytics-stream-analytics/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 4,
+          "line": 4,
+          "path": "data/real-time-analytics-stream-analytics/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "eastus2"
+      },
+      "name": "location",
+      "required": false,
+      "source": {
+        "endLine": 5,
+        "line": 1,
+        "path": "data/real-time-analytics-stream-analytics/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 34,
+          "line": 34,
+          "path": "data/real-time-analytics-stream-analytics/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": 30
+      },
+      "name": "log_retention_days",
+      "required": false,
+      "source": {
+        "endLine": 35,
+        "line": 31,
+        "path": "data/real-time-analytics-stream-analytics/variables.tf",
+        "precision": "block"
+      }
+    },
+    {
+      "default": {
+        "references": [],
+        "source": {
+          "endLine": 16,
+          "line": 16,
+          "path": "data/real-time-analytics-stream-analytics/variables.tf",
+          "precision": "block"
+        },
+        "state": "literal",
+        "value": "platform-team@example.com"
+      },
+      "name": "owner",
+      "required": false,
+      "source": {
+        "endLine": 17,
+        "line": 13,
+        "path": "data/real-time-analytics-stream-analytics/variables.tf",
+        "precision": "block"
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "subject": "local.event_hub_namespace_name"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "subject": "var.event_hub_sku"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "subject": "var.event_hub_capacity"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_event_hub_auto_inflate"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_event_hub_auto_inflate"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "subject": "var.event_hub_maximum_throughput_units"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "subject": "local.common_tags"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "subject": "local.event_hub_name"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "subject": "var.event_hub_partition_count"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "subject": "var.event_hub_retention_days"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 25,
+        "line": 25,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "subject": "local.event_hub_consumer_group"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 57,
+        "line": 57,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_diagnostics"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_key_vault"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "subject": "local.key_vault_name"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 27,
+        "line": 27,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "subject": "local.common_tags"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 32,
+        "line": 32,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_key_vault"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 43,
+        "line": 41,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_key_vault"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 43,
+        "line": 41,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_sql_output"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 44,
+        "line": 44,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "subject": "local.sql_admin_login"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 50,
+        "line": 50,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_key_vault"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 59,
+        "line": 59,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_key_vault"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 70,
+        "line": 68,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_diagnostics"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 70,
+        "line": 68,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_key_vault"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 71,
+        "line": 71,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_application_insights.main"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 79,
+        "line": 77,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_diagnostics"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 79,
+        "line": 77,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_key_vault"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 28,
+        "line": 28,
+        "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+        "precision": "block"
+      },
+      "subject": "local.environment"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 43,
+        "line": 43,
+        "path": "data/real-time-analytics-stream-analytics/outputs.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_sql_output"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 48,
+        "line": 48,
+        "path": "data/real-time-analytics-stream-analytics/outputs.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_sql_output"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 53,
+        "line": 53,
+        "path": "data/real-time-analytics-stream-analytics/outputs.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_sql_output"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 58,
+        "line": 58,
+        "path": "data/real-time-analytics-stream-analytics/outputs.tf",
+        "precision": "block"
+      },
+      "subject": "local.sql_admin_login"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 58,
+        "line": 58,
+        "path": "data/real-time-analytics-stream-analytics/outputs.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_sql_output"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 63,
+        "line": 63,
+        "path": "data/real-time-analytics-stream-analytics/outputs.tf",
+        "precision": "block"
+      },
+      "subject": "local.sql_admin_login"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 63,
+        "line": 63,
+        "path": "data/real-time-analytics-stream-analytics/outputs.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_sql_output"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 85,
+        "line": 81,
+        "path": "data/real-time-analytics-stream-analytics/outputs.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_storage_output"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 91,
+        "line": 91,
+        "path": "data/real-time-analytics-stream-analytics/outputs.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_key_vault"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 96,
+        "line": 96,
+        "path": "data/real-time-analytics-stream-analytics/outputs.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_key_vault"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 102,
+        "line": 102,
+        "path": "data/real-time-analytics-stream-analytics/outputs.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_diagnostics"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 107,
+        "line": 107,
+        "path": "data/real-time-analytics-stream-analytics/outputs.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_application_insights.main"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 107,
+        "line": 107,
+        "path": "data/real-time-analytics-stream-analytics/outputs.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_diagnostics"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 112,
+        "line": 112,
+        "path": "data/real-time-analytics-stream-analytics/outputs.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_application_insights.main"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 112,
+        "line": 112,
+        "path": "data/real-time-analytics-stream-analytics/outputs.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_diagnostics"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 118,
+        "line": 118,
+        "path": "data/real-time-analytics-stream-analytics/outputs.tf",
+        "precision": "block"
+      },
+      "subject": "azurerm_application_insights.main"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 118,
+        "line": 118,
+        "path": "data/real-time-analytics-stream-analytics/outputs.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_diagnostics"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "data/real-time-analytics-stream-analytics/resource-group.tf",
+        "precision": "block"
+      },
+      "subject": "local.common_tags"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_sql_output"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 16,
+        "line": 16,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_sql_output"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "subject": "local.sql_server_name"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 22,
+        "line": 22,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "subject": "local.sql_admin_login"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 24,
+        "line": 23,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "subject": "var.sql_admin_password"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 31,
+        "line": 31,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "subject": "local.common_tags"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 36,
+        "line": 36,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_sql_output"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 38,
+        "line": 38,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "subject": "local.sql_database_name"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 41,
+        "line": 41,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "subject": "var.sql_database_max_size_gb"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 42,
+        "line": 42,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "subject": "var.sql_database_sku"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 45,
+        "line": 45,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "subject": "local.common_tags"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 50,
+        "line": 50,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_sql_output"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 60,
+        "line": 60,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "subject": "var.allowed_ip_addresses"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 60,
+        "line": 60,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_sql_output"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 72,
+        "line": 70,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_diagnostics"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 72,
+        "line": 70,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_sql_output"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "subject": "local.storage_account_name"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "subject": "var.storage_account_tier"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "subject": "var.storage_account_replication_type"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 24,
+        "line": 24,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "subject": "local.common_tags"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 35,
+        "line": 35,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_storage_output"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 89,
+        "line": 89,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_diagnostics"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 3,
+        "line": 3,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "subject": "local.stream_analytics_job_name"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "subject": "var.compatibility_level"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 8,
+        "line": 8,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "subject": "var.events_late_arrival_max_delay_in_seconds"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "subject": "var.events_out_of_order_max_delay_in_seconds"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "subject": "var.events_out_of_order_policy"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 11,
+        "line": 11,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "subject": "var.output_error_policy"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 12,
+        "line": 12,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "subject": "var.streaming_units"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 13,
+        "line": 13,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "subject": "local.stream_analytics_query"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 15,
+        "line": 15,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "subject": "local.common_tags"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 41,
+        "line": 41,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_sql_output"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 49,
+        "line": 49,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "subject": "local.sql_admin_login"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 55,
+        "line": 55,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_storage_output"
+    },
+    {
+      "code": "undeclared-reference",
+      "relatedSources": [],
+      "severity": "error",
+      "source": {
+        "endLine": 90,
+        "line": 90,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "subject": "var.enable_diagnostics"
+    }
+  ],
+  "engine": "terraform",
+  "locals": [
+    {
+      "name": "local.location",
+      "value": {
+        "display": "var.location",
+        "references": [
+          "var.location"
+        ],
+        "source": {
+          "endLine": 3,
+          "line": 3,
+          "path": "data/real-time-analytics-stream-analytics/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    },
+    {
+      "name": "local.resource_group_name",
+      "value": {
+        "display": "Unresolved expression; references: var.environment",
+        "references": [
+          "var.environment"
+        ],
+        "source": {
+          "endLine": 7,
+          "line": 7,
+          "path": "data/real-time-analytics-stream-analytics/locals.tf",
+          "precision": "block"
+        },
+        "state": "expression"
+      }
+    }
+  ],
+  "modules": [],
+  "projection": "Ten-case target-owned composition pilot; safe service field projection and complete declaration ledger. No portable all-Azure adapter claim.",
+  "relationships": [
+    {
+      "detailId": "",
+      "field": "key_vault_id",
+      "from": "azurerm_key_vault_secret.eventhub_connection_string",
+      "id": "edge.0226f2947395e8178fd8",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 36,
+        "line": 36,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_key_vault.main",
+      "via": "azurerm_key_vault_secret.eventhub_connection_string"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_eventhub_consumer_group.stream_analytics",
+      "id": "edge.0504af8f1ac3374fe9ac",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 28,
+        "line": 28,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_eventhub_consumer_group.stream_analytics"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_user_assigned_identity.main",
+      "id": "edge.1097516e9801a680e380",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 21,
+        "line": 21,
+        "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_user_assigned_identity.main"
+    },
+    {
+      "detailId": "",
+      "field": "log_analytics_workspace_id",
+      "from": "azurerm_monitor_diagnostic_setting.storage_account",
+      "id": "edge.11030fecdaf8be39c4c0",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 93,
+        "line": 93,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_monitor_diagnostic_setting.storage_account"
+    },
+    {
+      "detailId": "",
+      "field": "storage_account_id",
+      "from": "azurerm_storage_management_policy.main",
+      "id": "edge.1aad3609006fd596b025",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 50,
+        "line": 50,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_storage_management_policy.main"
+    },
+    {
+      "detailId": "",
+      "field": "storage_account_name",
+      "from": "azurerm_storage_container.archived",
+      "id": "edge.1b037695d1edda334b04",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 44,
+        "line": 44,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_storage_container.archived"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_storage_account.main",
+      "id": "edge.1d0182211ef8f3d5f74b",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_storage_account.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_stream_analytics_output_blob.main",
+      "id": "edge.2246eadde605f6e854ba",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 59,
+        "line": 59,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_stream_analytics_output_blob.main"
+    },
+    {
+      "detailId": "",
+      "field": "value",
+      "from": "azurerm_key_vault_secret.sql_connection_string",
+      "id": "edge.24681e45f584becd84fb",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 44,
+        "line": 44,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_mssql_server.main",
+      "via": "azurerm_key_vault_secret.sql_connection_string"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_eventhub_namespace.main",
+      "id": "edge.2aa55e9d7563976bb2c7",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_eventhub_namespace.main"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.main",
+      "id": "edge.2b43e97a0a8789e61882",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 29,
+        "line": 29,
+        "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_monitor_diagnostic_setting.main"
+    },
+    {
+      "detailId": "",
+      "field": "key_vault_id",
+      "from": "azurerm_key_vault_secret.sql_connection_string",
+      "id": "edge.301c8f3df0b54bc63761",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 45,
+        "line": 45,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_key_vault.main",
+      "via": "azurerm_key_vault_secret.sql_connection_string"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_stream_analytics_job.main",
+      "id": "edge.31acf153811f0279cf7b",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_stream_analytics_job.main"
+    },
+    {
+      "detailId": "",
+      "field": "log_analytics_workspace_id",
+      "from": "azurerm_monitor_diagnostic_setting.stream_analytics",
+      "id": "edge.32b4e0d91241ef6e61e0",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 94,
+        "line": 94,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_monitor_diagnostic_setting.stream_analytics"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_eventhub.input",
+      "id": "edge.33776c8af379c8fb4764",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 18,
+        "line": 18,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_eventhub.input"
+    },
+    {
+      "detailId": "",
+      "field": "key_vault_id",
+      "from": "azurerm_key_vault_secret.app_insights_key",
+      "id": "edge.34d6301d21d75903089e",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 72,
+        "line": 72,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_key_vault.main",
+      "via": "azurerm_key_vault_secret.app_insights_key"
+    },
+    {
+      "detailId": "",
+      "field": "stream_analytics_job_name",
+      "from": "azurerm_stream_analytics_stream_input_eventhub.main",
+      "id": "edge.3602871ea82424e25d34",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 25,
+        "line": 25,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_stream_analytics_job.main",
+      "via": "azurerm_stream_analytics_stream_input_eventhub.main"
+    },
+    {
+      "detailId": "",
+      "field": "server_id",
+      "from": "azurerm_mssql_firewall_rule.azure_services",
+      "id": "edge.384842ddb62c33ea77e4",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 53,
+        "line": 53,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_mssql_server.main",
+      "via": "azurerm_mssql_firewall_rule.azure_services"
+    },
+    {
+      "detailId": "",
+      "field": "servicebus_namespace",
+      "from": "azurerm_stream_analytics_stream_input_eventhub.main",
+      "id": "edge.3857c7008f3e025e1869",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 29,
+        "line": 29,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_eventhub_namespace.main",
+      "via": "azurerm_stream_analytics_stream_input_eventhub.main"
+    },
+    {
+      "detailId": "",
+      "field": "server_id",
+      "from": "azurerm_mssql_firewall_rule.allowed_ips",
+      "id": "edge.3c2bf73adf181e66970e",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 63,
+        "line": 63,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_mssql_server.main",
+      "via": "azurerm_mssql_firewall_rule.allowed_ips"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_storage_account.main",
+      "id": "edge.45099a1b5315bd6bd61b",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_storage_account.main"
+    },
+    {
+      "detailId": "",
+      "field": "eventhub_name",
+      "from": "azurerm_eventhub_authorization_rule.stream_analytics",
+      "id": "edge.487148bbdd93104c3f43",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 35,
+        "line": 35,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_eventhub.input",
+      "via": "azurerm_eventhub_authorization_rule.stream_analytics"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.stream_analytics",
+      "id": "edge.4d8d62558152205aad1d",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 93,
+        "line": 93,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_stream_analytics_job.main",
+      "via": "azurerm_monitor_diagnostic_setting.stream_analytics"
+    },
+    {
+      "detailId": "",
+      "field": "storage_container_name",
+      "from": "azurerm_stream_analytics_output_blob.main",
+      "id": "edge.4f0e05bdae205e88da3b",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 62,
+        "line": 62,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_container.processed",
+      "via": "azurerm_stream_analytics_output_blob.main"
+    },
+    {
+      "detailId": "",
+      "field": "namespace_name",
+      "from": "azurerm_eventhub.input",
+      "id": "edge.51c9731b0c0e6e5603ce",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 17,
+        "line": 17,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_eventhub_namespace.main",
+      "via": "azurerm_eventhub.input"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.sql_database",
+      "id": "edge.5874eb82681d9709269d",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 73,
+        "line": 73,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_mssql_database.main",
+      "via": "azurerm_monitor_diagnostic_setting.sql_database"
+    },
+    {
+      "detailId": "",
+      "field": "log_analytics_workspace_id",
+      "from": "azurerm_monitor_diagnostic_setting.sql_database",
+      "id": "edge.5b30f224992c77a8a258",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 74,
+        "line": 74,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_monitor_diagnostic_setting.sql_database"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_eventhub_authorization_rule.stream_analytics",
+      "id": "edge.65e0543804c4b0027d0d",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 36,
+        "line": 36,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_eventhub_authorization_rule.stream_analytics"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_mssql_server.main",
+      "id": "edge.6c5f635fd0d68eca29d9",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 19,
+        "line": 19,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_mssql_server.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_eventhub_authorization_rule.producer",
+      "id": "edge.6e764044d9361960840b",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 48,
+        "line": 48,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_eventhub_authorization_rule.producer"
+    },
+    {
+      "detailId": "",
+      "field": "storage_account_name",
+      "from": "azurerm_stream_analytics_output_blob.main",
+      "id": "edge.784fa3454e7b3c055635",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 60,
+        "line": 60,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_stream_analytics_output_blob.main"
+    },
+    {
+      "detailId": "",
+      "field": "value",
+      "from": "azurerm_key_vault_secret.eventhub_connection_string",
+      "id": "edge.7b6d929922946c316b60",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 35,
+        "line": 35,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_eventhub_authorization_rule.producer",
+      "via": "azurerm_key_vault_secret.eventhub_connection_string"
+    },
+    {
+      "detailId": "",
+      "field": "namespace_name",
+      "from": "azurerm_eventhub_authorization_rule.stream_analytics",
+      "id": "edge.7da12b366aa8056106c6",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 34,
+        "line": 34,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_eventhub_namespace.main",
+      "via": "azurerm_eventhub_authorization_rule.stream_analytics"
+    },
+    {
+      "detailId": "",
+      "field": "storage_account_name",
+      "from": "azurerm_storage_container.processed",
+      "id": "edge.8ce360ee56dfd88f1ff1",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 38,
+        "line": 38,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_storage_container.processed"
+    },
+    {
+      "detailId": "",
+      "field": "eventhub_name",
+      "from": "azurerm_eventhub_authorization_rule.producer",
+      "id": "edge.8dc02435a59674c9b447",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 47,
+        "line": 47,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_eventhub.input",
+      "via": "azurerm_eventhub_authorization_rule.producer"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.key_vault",
+      "id": "edge.8fa0b40d1284555eb283",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 80,
+        "line": 80,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_key_vault.main",
+      "via": "azurerm_monitor_diagnostic_setting.key_vault"
+    },
+    {
+      "detailId": "",
+      "field": "stream_analytics_job_name",
+      "from": "azurerm_stream_analytics_output_blob.main",
+      "id": "edge.924e2c877b0604884270",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 58,
+        "line": 58,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_stream_analytics_job.main",
+      "via": "azurerm_stream_analytics_output_blob.main"
+    },
+    {
+      "detailId": "",
+      "field": "log_analytics_workspace_id",
+      "from": "azurerm_monitor_diagnostic_setting.main",
+      "id": "edge.9d7c33bfed1179c3f42c",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_monitor_diagnostic_setting.main"
+    },
+    {
+      "detailId": "",
+      "field": "value",
+      "from": "azurerm_key_vault_secret.sql_connection_string",
+      "id": "edge.a36070cfac8637764021",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 44,
+        "line": 44,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "random_password.sql_admin",
+      "via": "azurerm_key_vault_secret.sql_connection_string"
+    },
+    {
+      "detailId": "",
+      "field": "value",
+      "from": "azurerm_key_vault_secret.storage_connection_string",
+      "id": "edge.a395d2867d2fc71ff2ab",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 62,
+        "line": 62,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_key_vault_secret.storage_connection_string"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_log_analytics_workspace.main",
+      "id": "edge.a5d581ab27509a6ae7ee",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 9,
+        "line": 9,
+        "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_log_analytics_workspace.main"
+    },
+    {
+      "detailId": "",
+      "field": "eventhub_consumer_group_name",
+      "from": "azurerm_stream_analytics_stream_input_eventhub.main",
+      "id": "edge.ae5a8ecb8a6098467250",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 27,
+        "line": 27,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_eventhub_consumer_group.stream_analytics",
+      "via": "azurerm_stream_analytics_stream_input_eventhub.main"
+    },
+    {
+      "detailId": "",
+      "field": "stream_analytics_job_name",
+      "from": "azurerm_stream_analytics_output_mssql.main",
+      "id": "edge.b1f81cb75872db310d10",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 44,
+        "line": 44,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_stream_analytics_job.main",
+      "via": "azurerm_stream_analytics_output_mssql.main"
+    },
+    {
+      "detailId": "",
+      "field": "value",
+      "from": "azurerm_key_vault_secret.sql_connection_string",
+      "id": "edge.b707b917ffd47d8c325b",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 44,
+        "line": 44,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_mssql_database.main",
+      "via": "azurerm_key_vault_secret.sql_connection_string"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_stream_analytics_output_mssql.main",
+      "id": "edge.b74ce5389e256361ebe0",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 45,
+        "line": 45,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_stream_analytics_output_mssql.main"
+    },
+    {
+      "detailId": "",
+      "field": "key_vault_id",
+      "from": "azurerm_key_vault_secret.storage_connection_string",
+      "id": "edge.b85fa77c4451f5ed27bf",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 63,
+        "line": 63,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_key_vault.main",
+      "via": "azurerm_key_vault_secret.storage_connection_string"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_mssql_server.main",
+      "id": "edge.b91b8c47733a8fdecd14",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_mssql_server.main"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.storage_account",
+      "id": "edge.ba2877cfcb568f753e24",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 92,
+        "line": 92,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_monitor_diagnostic_setting.storage_account"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_stream_analytics_job.main",
+      "id": "edge.c1fdee654be6b15a2150",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 4,
+        "line": 4,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_stream_analytics_job.main"
+    },
+    {
+      "detailId": "",
+      "field": "namespace_name",
+      "from": "azurerm_eventhub_consumer_group.stream_analytics",
+      "id": "edge.c81561a5511c9209d27e",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 26,
+        "line": 26,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_eventhub_namespace.main",
+      "via": "azurerm_eventhub_consumer_group.stream_analytics"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_key_vault.main",
+      "id": "edge.cb8273fd49d20435a221",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 7,
+        "line": 7,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_key_vault.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_eventhub_namespace.main",
+      "id": "edge.ccbdeb06d5eb1b1eb948",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 5,
+        "line": 5,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_eventhub_namespace.main"
+    },
+    {
+      "detailId": "",
+      "field": "storage_account_name",
+      "from": "azurerm_storage_container.raw",
+      "id": "edge.ce04a5ec4e8103fbd42e",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_storage_container.raw"
+    },
+    {
+      "detailId": "",
+      "field": "database",
+      "from": "azurerm_stream_analytics_output_mssql.main",
+      "id": "edge.cfbb8ada52143cbb19c0",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 47,
+        "line": 47,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_mssql_database.main",
+      "via": "azurerm_stream_analytics_output_mssql.main"
+    },
+    {
+      "detailId": "",
+      "field": "server",
+      "from": "azurerm_stream_analytics_output_mssql.main",
+      "id": "edge.cfff39f3643ac3cd59d5",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 46,
+        "line": 46,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_mssql_server.main",
+      "via": "azurerm_stream_analytics_output_mssql.main"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_user_assigned_identity.main",
+      "id": "edge.d1b97cdb6ff4eeba109b",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 20,
+        "line": 20,
+        "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_user_assigned_identity.main"
+    },
+    {
+      "detailId": "",
+      "field": "shared_access_policy_key",
+      "from": "azurerm_stream_analytics_stream_input_eventhub.main",
+      "id": "edge.d21203d288cb2ff3406b",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 30,
+        "line": 30,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_eventhub_authorization_rule.stream_analytics",
+      "via": "azurerm_stream_analytics_stream_input_eventhub.main"
+    },
+    {
+      "detailId": "",
+      "field": "log_analytics_workspace_id",
+      "from": "azurerm_monitor_diagnostic_setting.key_vault",
+      "id": "edge.d4793965c7220ee48426",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 81,
+        "line": 81,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_monitor_diagnostic_setting.key_vault"
+    },
+    {
+      "detailId": "",
+      "field": "eventhub_name",
+      "from": "azurerm_eventhub_consumer_group.stream_analytics",
+      "id": "edge.d679caaddc3445bfc2fc",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 27,
+        "line": 27,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_eventhub.input",
+      "via": "azurerm_eventhub_consumer_group.stream_analytics"
+    },
+    {
+      "detailId": "",
+      "field": "key_vault_id",
+      "from": "azurerm_key_vault_secret.storage_account_key",
+      "id": "edge.d697fcaebf688b9f6d76",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 54,
+        "line": 54,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_key_vault.main",
+      "via": "azurerm_key_vault_secret.storage_account_key"
+    },
+    {
+      "detailId": "",
+      "field": "eventhub_name",
+      "from": "azurerm_stream_analytics_stream_input_eventhub.main",
+      "id": "edge.db1fc5e51fc680b3b946",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 28,
+        "line": 28,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_eventhub.input",
+      "via": "azurerm_stream_analytics_stream_input_eventhub.main"
+    },
+    {
+      "detailId": "",
+      "field": "namespace_name",
+      "from": "azurerm_eventhub_authorization_rule.producer",
+      "id": "edge.dbdb0b08ff44c0ece155",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 46,
+        "line": 46,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_eventhub_namespace.main",
+      "via": "azurerm_eventhub_authorization_rule.producer"
+    },
+    {
+      "detailId": "",
+      "field": "shared_access_policy_name",
+      "from": "azurerm_stream_analytics_stream_input_eventhub.main",
+      "id": "edge.e2b8bf8b58dd351c8936",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 31,
+        "line": 31,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_eventhub_authorization_rule.stream_analytics",
+      "via": "azurerm_stream_analytics_stream_input_eventhub.main"
+    },
+    {
+      "detailId": "",
+      "field": "log_analytics_workspace_id",
+      "from": "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+      "id": "edge.e648a4e7520c26233cd5",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 61,
+        "line": 61,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_log_analytics_workspace.main",
+      "via": "azurerm_monitor_diagnostic_setting.eventhub_namespace"
+    },
+    {
+      "detailId": "",
+      "field": "resource_group_name",
+      "from": "azurerm_stream_analytics_stream_input_eventhub.main",
+      "id": "edge.e656159f23f22300a01b",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 26,
+        "line": 26,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_stream_analytics_stream_input_eventhub.main"
+    },
+    {
+      "detailId": "",
+      "field": "value",
+      "from": "azurerm_key_vault_secret.storage_account_key",
+      "id": "edge.e759045641ea13f4be3e",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 53,
+        "line": 53,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_key_vault_secret.storage_account_key"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_log_analytics_workspace.main",
+      "id": "edge.ed3c053ceaf50e0e3df2",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 10,
+        "line": 10,
+        "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_log_analytics_workspace.main"
+    },
+    {
+      "detailId": "",
+      "field": "target_resource_id",
+      "from": "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+      "id": "edge.f07aa5ddc4e890da660b",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 60,
+        "line": 60,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_eventhub_namespace.main",
+      "via": "azurerm_monitor_diagnostic_setting.eventhub_namespace"
+    },
+    {
+      "detailId": "",
+      "field": "storage_account_key",
+      "from": "azurerm_stream_analytics_output_blob.main",
+      "id": "edge.f3196714c901367f047e",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 61,
+        "line": 61,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_storage_account.main",
+      "via": "azurerm_stream_analytics_output_blob.main"
+    },
+    {
+      "detailId": "",
+      "field": "location",
+      "from": "azurerm_key_vault.main",
+      "id": "edge.fb75ba3d3d563912a16d",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 6,
+        "line": 6,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_resource_group.main",
+      "via": "azurerm_key_vault.main"
+    },
+    {
+      "detailId": "",
+      "field": "server_id",
+      "from": "azurerm_mssql_database.main",
+      "id": "edge.fd420548d47aed29c2cb",
+      "kind": "configured-reference",
+      "source": {
+        "endLine": 39,
+        "line": 39,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "to": "azurerm_mssql_server.main",
+      "via": "azurerm_mssql_database.main"
+    }
+  ],
+  "resources": [
+    {
+      "address": "azurerm_eventhub.input",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.eb270b2e0b28ba70e922",
+      "localName": "input",
+      "resourceType": "azurerm_eventhub",
+      "role": "service",
+      "source": {
+        "endLine": 21,
+        "line": 15,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "typeLabel": "eventhub",
+      "values": {
+        "message_retention": {
+          "display": "var.event_hub_retention_days",
+          "references": [
+            "var.event_hub_retention_days"
+          ],
+          "source": {
+            "endLine": 20,
+            "line": 20,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.event_hub_name",
+          "references": [
+            "local.event_hub_name"
+          ],
+          "source": {
+            "endLine": 16,
+            "line": 16,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "namespace_name": {
+          "display": "azurerm_eventhub_namespace.main.name",
+          "references": [
+            "azurerm_eventhub_namespace.main"
+          ],
+          "source": {
+            "endLine": 17,
+            "line": 17,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "partition_count": {
+          "display": "var.event_hub_partition_count",
+          "references": [
+            "var.event_hub_partition_count"
+          ],
+          "source": {
+            "endLine": 19,
+            "line": 19,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 18,
+            "line": 18,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_eventhub_authorization_rule.producer",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.546f40aa5515c27210e0",
+      "localName": "producer",
+      "resourceType": "azurerm_eventhub_authorization_rule",
+      "role": "service",
+      "source": {
+        "endLine": 53,
+        "line": 44,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "typeLabel": "eventhub authorization rule",
+      "values": {
+        "eventhub_name": {
+          "display": "azurerm_eventhub.input.name",
+          "references": [
+            "azurerm_eventhub.input"
+          ],
+          "source": {
+            "endLine": 47,
+            "line": 47,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "listen": {
+          "references": [],
+          "source": {
+            "endLine": 50,
+            "line": 50,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": false
+        },
+        "manage": {
+          "references": [],
+          "source": {
+            "endLine": 52,
+            "line": 52,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": false
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 45,
+            "line": 45,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "producer-send"
+        },
+        "namespace_name": {
+          "display": "azurerm_eventhub_namespace.main.name",
+          "references": [
+            "azurerm_eventhub_namespace.main"
+          ],
+          "source": {
+            "endLine": 46,
+            "line": 46,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 48,
+            "line": 48,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "send": {
+          "references": [],
+          "source": {
+            "endLine": 51,
+            "line": 51,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        }
+      }
+    },
+    {
+      "address": "azurerm_eventhub_authorization_rule.stream_analytics",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.734806ed3e1ac846c418",
+      "localName": "stream_analytics",
+      "resourceType": "azurerm_eventhub_authorization_rule",
+      "role": "service",
+      "source": {
+        "endLine": 41,
+        "line": 32,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "typeLabel": "eventhub authorization rule",
+      "values": {
+        "eventhub_name": {
+          "display": "azurerm_eventhub.input.name",
+          "references": [
+            "azurerm_eventhub.input"
+          ],
+          "source": {
+            "endLine": 35,
+            "line": 35,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "listen": {
+          "references": [],
+          "source": {
+            "endLine": 38,
+            "line": 38,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "manage": {
+          "references": [],
+          "source": {
+            "endLine": 40,
+            "line": 40,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": false
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 33,
+            "line": 33,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "stream-analytics-listen"
+        },
+        "namespace_name": {
+          "display": "azurerm_eventhub_namespace.main.name",
+          "references": [
+            "azurerm_eventhub_namespace.main"
+          ],
+          "source": {
+            "endLine": 34,
+            "line": 34,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 36,
+            "line": 36,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "send": {
+          "references": [],
+          "source": {
+            "endLine": 39,
+            "line": 39,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": false
+        }
+      }
+    },
+    {
+      "address": "azurerm_eventhub_consumer_group.stream_analytics",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.6ef17365b82e7b259a06",
+      "localName": "stream_analytics",
+      "resourceType": "azurerm_eventhub_consumer_group",
+      "role": "service",
+      "source": {
+        "endLine": 29,
+        "line": 24,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "typeLabel": "eventhub consumer group",
+      "values": {
+        "eventhub_name": {
+          "display": "azurerm_eventhub.input.name",
+          "references": [
+            "azurerm_eventhub.input"
+          ],
+          "source": {
+            "endLine": 27,
+            "line": 27,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.event_hub_consumer_group",
+          "references": [
+            "local.event_hub_consumer_group"
+          ],
+          "source": {
+            "endLine": 25,
+            "line": 25,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "namespace_name": {
+          "display": "azurerm_eventhub_namespace.main.name",
+          "references": [
+            "azurerm_eventhub_namespace.main"
+          ],
+          "source": {
+            "endLine": 26,
+            "line": 26,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 28,
+            "line": 28,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_eventhub_namespace.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.735f1a07ad2bede71c8b",
+      "localName": "main",
+      "resourceType": "azurerm_eventhub_namespace",
+      "role": "service",
+      "source": {
+        "endLine": 12,
+        "line": 2,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "typeLabel": "eventhub namespace",
+      "values": {
+        "auto_inflate_enabled": {
+          "display": "var.enable_event_hub_auto_inflate",
+          "references": [
+            "var.enable_event_hub_auto_inflate"
+          ],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "capacity": {
+          "display": "var.event_hub_capacity",
+          "references": [
+            "var.event_hub_capacity"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "maximum_throughput_units": {
+          "display": "var.enable_event_hub_auto_inflate ? var.event_hub_maximum_throughput_units : null",
+          "references": [
+            "var.enable_event_hub_auto_inflate",
+            "var.event_hub_maximum_throughput_units"
+          ],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.event_hub_namespace_name",
+          "references": [
+            "local.event_hub_namespace_name"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "display": "var.event_hub_sku",
+          "references": [
+            "var.event_hub_sku"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_key_vault.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.dbad55d76f7ced21abaf",
+          "kind": "access_policy",
+          "source": {
+            "endLine": 25,
+            "line": 13,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "values": {
+            "secret_permissions": {
+              "references": [],
+              "source": {
+                "endLine": 24,
+                "line": 17,
+                "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": [
+                "Get",
+                "List",
+                "Set",
+                "Delete",
+                "Purge",
+                "Recover"
+              ]
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.f25dfc49d714f09f985f",
+      "localName": "main",
+      "resourceType": "azurerm_key_vault",
+      "role": "service",
+      "source": {
+        "endLine": 28,
+        "line": 2,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "typeLabel": "key vault",
+      "values": {
+        "count": {
+          "display": "var.enable_key_vault ? 1 : 0",
+          "references": [
+            "var.enable_key_vault"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.key_vault_name",
+          "references": [
+            "local.key_vault_name"
+          ],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "purge_protection_enabled": {
+          "references": [],
+          "source": {
+            "endLine": 11,
+            "line": 11,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": false
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku_name": {
+          "references": [],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "standard"
+        },
+        "soft_delete_retention_days": {
+          "references": [],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": 7
+        }
+      }
+    },
+    {
+      "address": "azurerm_key_vault_secret.app_insights_key",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.426ad0b7ee222d22ab95",
+      "localName": "app_insights_key",
+      "resourceType": "azurerm_key_vault_secret",
+      "role": "service",
+      "source": {
+        "endLine": 73,
+        "line": 67,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "typeLabel": "key vault secret",
+      "values": {
+        "count": {
+          "display": "var.enable_key_vault && var.enable_diagnostics ? 1 : 0",
+          "references": [
+            "var.enable_diagnostics",
+            "var.enable_key_vault"
+          ],
+          "source": {
+            "endLine": 70,
+            "line": 68,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "key_vault_id": {
+          "display": "azurerm_key_vault.main[0].id",
+          "references": [
+            "azurerm_key_vault.main"
+          ],
+          "source": {
+            "endLine": 72,
+            "line": 72,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 70,
+            "line": 70,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "app-insights-instrumentation-key"
+        }
+      }
+    },
+    {
+      "address": "azurerm_key_vault_secret.eventhub_connection_string",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.40771d8e47252c856669",
+      "localName": "eventhub_connection_string",
+      "resourceType": "azurerm_key_vault_secret",
+      "role": "service",
+      "source": {
+        "endLine": 37,
+        "line": 31,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "typeLabel": "key vault secret",
+      "values": {
+        "count": {
+          "display": "var.enable_key_vault ? 1 : 0",
+          "references": [
+            "var.enable_key_vault"
+          ],
+          "source": {
+            "endLine": 32,
+            "line": 32,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "key_vault_id": {
+          "display": "azurerm_key_vault.main[0].id",
+          "references": [
+            "azurerm_key_vault.main"
+          ],
+          "source": {
+            "endLine": 36,
+            "line": 36,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 34,
+            "line": 34,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "eventhub-connection-string"
+        }
+      }
+    },
+    {
+      "address": "azurerm_key_vault_secret.sql_connection_string",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.e0a7ef458ef69ccb5a26",
+      "localName": "sql_connection_string",
+      "resourceType": "azurerm_key_vault_secret",
+      "role": "service",
+      "source": {
+        "endLine": 46,
+        "line": 40,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "typeLabel": "key vault secret",
+      "values": {
+        "count": {
+          "display": "var.enable_key_vault && var.enable_sql_output ? 1 : 0",
+          "references": [
+            "var.enable_key_vault",
+            "var.enable_sql_output"
+          ],
+          "source": {
+            "endLine": 43,
+            "line": 41,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "key_vault_id": {
+          "display": "azurerm_key_vault.main[0].id",
+          "references": [
+            "azurerm_key_vault.main"
+          ],
+          "source": {
+            "endLine": 45,
+            "line": 45,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 43,
+            "line": 43,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "sql-connection-string"
+        }
+      }
+    },
+    {
+      "address": "azurerm_key_vault_secret.storage_account_key",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.bb2350c8885f987bbd6e",
+      "localName": "storage_account_key",
+      "resourceType": "azurerm_key_vault_secret",
+      "role": "service",
+      "source": {
+        "endLine": 55,
+        "line": 49,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "typeLabel": "key vault secret",
+      "values": {
+        "count": {
+          "display": "var.enable_key_vault ? 1 : 0",
+          "references": [
+            "var.enable_key_vault"
+          ],
+          "source": {
+            "endLine": 50,
+            "line": 50,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "key_vault_id": {
+          "display": "azurerm_key_vault.main[0].id",
+          "references": [
+            "azurerm_key_vault.main"
+          ],
+          "source": {
+            "endLine": 54,
+            "line": 54,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 52,
+            "line": 52,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "storage-account-key"
+        }
+      }
+    },
+    {
+      "address": "azurerm_key_vault_secret.storage_connection_string",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.93887d856f30a6c6e746",
+      "localName": "storage_connection_string",
+      "resourceType": "azurerm_key_vault_secret",
+      "role": "service",
+      "source": {
+        "endLine": 64,
+        "line": 58,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "typeLabel": "key vault secret",
+      "values": {
+        "count": {
+          "display": "var.enable_key_vault ? 1 : 0",
+          "references": [
+            "var.enable_key_vault"
+          ],
+          "source": {
+            "endLine": 59,
+            "line": 59,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "key_vault_id": {
+          "display": "azurerm_key_vault.main[0].id",
+          "references": [
+            "azurerm_key_vault.main"
+          ],
+          "source": {
+            "endLine": 63,
+            "line": 63,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 61,
+            "line": 61,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "storage-connection-string"
+        }
+      }
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.646f4a35abe54b11241b",
+      "localName": "main",
+      "resourceType": "azurerm_log_analytics_workspace",
+      "role": "service",
+      "source": {
+        "endLine": 14,
+        "line": 5,
+        "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "log analytics workspace",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.log_analytics_name",
+          "references": [
+            "local.log_analytics_name"
+          ],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "retention_in_days": {
+          "display": "local.log_retention_days",
+          "references": [
+            "local.log_retention_days"
+          ],
+          "source": {
+            "endLine": 12,
+            "line": 12,
+            "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku": {
+          "references": [],
+          "source": {
+            "endLine": 11,
+            "line": 11,
+            "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "PerGB2018"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.eventhub_namespace",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.c701bfd39bd0c6a48c34",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 65,
+            "line": 63,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 64,
+                "line": 64,
+                "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "ArchiveLogs"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.44ec937bc11908f25370",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 69,
+            "line": 67,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 68,
+                "line": 68,
+                "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "OperationalLogs"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.fec8b927cad7866922d4",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 73,
+            "line": 71,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 72,
+                "line": 72,
+                "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AutoScaleLogs"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.db6b2d59e16a7fee1636",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 77,
+            "line": 75,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 76,
+                "line": 76,
+                "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "KafkaCoordinatorLogs"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.bf5024fc736a90bb74ca",
+          "kind": "metric",
+          "source": {
+            "endLine": 82,
+            "line": 79,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 80,
+                "line": 80,
+                "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllMetrics"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 81,
+                "line": 81,
+                "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.7f9c999eda6604c1dfb3",
+      "localName": "eventhub_namespace",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 83,
+        "line": 56,
+        "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "count": {
+          "display": "var.enable_diagnostics ? 1 : 0",
+          "references": [
+            "var.enable_diagnostics"
+          ],
+          "source": {
+            "endLine": 57,
+            "line": 57,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 61,
+            "line": 61,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 59,
+            "line": 59,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "eventhub-diagnostics"
+        },
+        "target_resource_id": {
+          "display": "azurerm_eventhub_namespace.main.id",
+          "references": [
+            "azurerm_eventhub_namespace.main"
+          ],
+          "source": {
+            "endLine": 60,
+            "line": 60,
+            "path": "data/real-time-analytics-stream-analytics/event-hubs.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.key_vault",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.9677bf3c5d59d99d38f4",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 85,
+            "line": 83,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 84,
+                "line": 84,
+                "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AuditEvent"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.219d4b40e3b9103d9956",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 89,
+            "line": 87,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 88,
+                "line": 88,
+                "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AzurePolicyEvaluationDetails"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.43811761581ee67ac3fc",
+          "kind": "metric",
+          "source": {
+            "endLine": 94,
+            "line": 91,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 92,
+                "line": 92,
+                "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllMetrics"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 93,
+                "line": 93,
+                "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.9c3e9998a46799ea46fa",
+      "localName": "key_vault",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 95,
+        "line": 76,
+        "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "count": {
+          "display": "var.enable_key_vault && var.enable_diagnostics ? 1 : 0",
+          "references": [
+            "var.enable_diagnostics",
+            "var.enable_key_vault"
+          ],
+          "source": {
+            "endLine": 79,
+            "line": 77,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 81,
+            "line": 81,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 79,
+            "line": 79,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "keyvault-diagnostics"
+        },
+        "target_resource_id": {
+          "display": "azurerm_key_vault.main[0].id",
+          "references": [
+            "azurerm_key_vault.main"
+          ],
+          "source": {
+            "endLine": 80,
+            "line": 80,
+            "path": "data/real-time-analytics-stream-analytics/key-vault.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.b3dcd7f0be0afd348b8a",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 34,
+            "line": 32,
+            "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category_group": {
+              "references": [],
+              "source": {
+                "endLine": 33,
+                "line": 33,
+                "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "allLogs"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.f5dd3b9ad9316b449b84",
+          "kind": "metric",
+          "source": {
+            "endLine": 39,
+            "line": 36,
+            "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 37,
+                "line": 37,
+                "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllMetrics"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 38,
+                "line": 38,
+                "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.558b5a4049eac193496b",
+      "localName": "main",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 40,
+        "line": 25,
+        "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 26,
+            "line": 26,
+            "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 30,
+            "line": 30,
+            "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: local.environment",
+          "references": [
+            "local.environment"
+          ],
+          "source": {
+            "endLine": 28,
+            "line": 28,
+            "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "target_resource_id": {
+          "display": "azurerm_resource_group.main.id",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 29,
+            "line": 29,
+            "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.sql_database",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.b4222ae7a44a06342329",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 78,
+            "line": 76,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 77,
+                "line": 77,
+                "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "SQLInsights"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.00eeab4d1e1951cc5d7a",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 82,
+            "line": 80,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 81,
+                "line": 81,
+                "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AutomaticTuning"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.eba87f254f6c79bb446d",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 86,
+            "line": 84,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 85,
+                "line": 85,
+                "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "QueryStoreRuntimeStatistics"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.6bd5b06b366baa4a414f",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 90,
+            "line": 88,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 89,
+                "line": 89,
+                "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "QueryStoreWaitStatistics"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.523710d0a15c50465a33",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 94,
+            "line": 92,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 93,
+                "line": 93,
+                "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Errors"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.83f61419fcfc3d7a0930",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 98,
+            "line": 96,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 97,
+                "line": 97,
+                "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "DatabaseWaitStatistics"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.f8c89bcbeef13a6c95d0",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 102,
+            "line": 100,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 101,
+                "line": 101,
+                "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Timeouts"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.1bae4d9ad14068af6fd6",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 106,
+            "line": 104,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 105,
+                "line": 105,
+                "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Blocks"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.bca0878cb0c38af90872",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 110,
+            "line": 108,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 109,
+                "line": 109,
+                "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Deadlocks"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.f7981c64f4a148e8cd9c",
+          "kind": "metric",
+          "source": {
+            "endLine": 115,
+            "line": 112,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 113,
+                "line": 113,
+                "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Basic"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 114,
+                "line": 114,
+                "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.8ef7093acb3a6f822528",
+          "kind": "metric",
+          "source": {
+            "endLine": 120,
+            "line": 117,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 118,
+                "line": 118,
+                "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "InstanceAndAppAdvanced"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 119,
+                "line": 119,
+                "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.85b01eca95e4bc60c2ee",
+          "kind": "metric",
+          "source": {
+            "endLine": 125,
+            "line": 122,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 123,
+                "line": 123,
+                "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "WorkloadManagement"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 124,
+                "line": 124,
+                "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.e640ecb4252dacfe79e2",
+      "localName": "sql_database",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 126,
+        "line": 69,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "count": {
+          "display": "var.enable_sql_output && var.enable_diagnostics ? 1 : 0",
+          "references": [
+            "var.enable_diagnostics",
+            "var.enable_sql_output"
+          ],
+          "source": {
+            "endLine": 72,
+            "line": 70,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 74,
+            "line": 74,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 72,
+            "line": 72,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "sql-database-diagnostics"
+        },
+        "target_resource_id": {
+          "display": "azurerm_mssql_database.main[0].id",
+          "references": [
+            "azurerm_mssql_database.main"
+          ],
+          "source": {
+            "endLine": 73,
+            "line": 73,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.storage_account",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.9dfa180052cfdee3fccf",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 97,
+            "line": 95,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 96,
+                "line": 96,
+                "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "StorageRead"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.ab0eede3a67ca6b5ecd3",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 101,
+            "line": 99,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 100,
+                "line": 100,
+                "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "StorageWrite"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.909271666f5a99744b8a",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 105,
+            "line": 103,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 104,
+                "line": 104,
+                "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "StorageDelete"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.4de2862765376faaee6c",
+          "kind": "metric",
+          "source": {
+            "endLine": 110,
+            "line": 107,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 108,
+                "line": 108,
+                "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Transaction"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 109,
+                "line": 109,
+                "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.9df667a3b2fb8c3a1b44",
+      "localName": "storage_account",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 111,
+        "line": 88,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "count": {
+          "display": "var.enable_diagnostics ? 1 : 0",
+          "references": [
+            "var.enable_diagnostics"
+          ],
+          "source": {
+            "endLine": 89,
+            "line": 89,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 93,
+            "line": 93,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 91,
+            "line": 91,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "storage-diagnostics"
+        },
+        "target_resource_id": {
+          "display": "Unresolved expression; references: azurerm_storage_account.main",
+          "references": [
+            "azurerm_storage_account.main"
+          ],
+          "source": {
+            "endLine": 92,
+            "line": 92,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.stream_analytics",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.fc9c2a273c49ea871ca6",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 98,
+            "line": 96,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 97,
+                "line": 97,
+                "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Execution"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.6f8b11fdd1275069bcc7",
+          "kind": "enabled_log",
+          "source": {
+            "endLine": 102,
+            "line": 100,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 101,
+                "line": 101,
+                "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Authoring"
+            }
+          }
+        },
+        {
+          "children": [],
+          "id": "detail.e09d042282328da5b343",
+          "kind": "metric",
+          "source": {
+            "endLine": 107,
+            "line": 104,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "values": {
+            "category": {
+              "references": [],
+              "source": {
+                "endLine": 105,
+                "line": 105,
+                "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "AllMetrics"
+            },
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 106,
+                "line": 106,
+                "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.1013af8dceeaa7434008",
+      "localName": "stream_analytics",
+      "resourceType": "azurerm_monitor_diagnostic_setting",
+      "role": "service",
+      "source": {
+        "endLine": 108,
+        "line": 89,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "typeLabel": "monitor diagnostic setting",
+      "values": {
+        "count": {
+          "display": "var.enable_diagnostics ? 1 : 0",
+          "references": [
+            "var.enable_diagnostics"
+          ],
+          "source": {
+            "endLine": 90,
+            "line": 90,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "log_analytics_workspace_id": {
+          "display": "azurerm_log_analytics_workspace.main[0].id",
+          "references": [
+            "azurerm_log_analytics_workspace.main"
+          ],
+          "source": {
+            "endLine": 94,
+            "line": 94,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 92,
+            "line": 92,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "stream-analytics-diagnostics"
+        },
+        "target_resource_id": {
+          "display": "azurerm_stream_analytics_job.main.id",
+          "references": [
+            "azurerm_stream_analytics_job.main"
+          ],
+          "source": {
+            "endLine": 93,
+            "line": 93,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_mssql_database.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.c5b7690cb3e363bf70b5",
+      "localName": "main",
+      "resourceType": "azurerm_mssql_database",
+      "role": "service",
+      "source": {
+        "endLine": 46,
+        "line": 35,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "typeLabel": "mssql database",
+      "values": {
+        "collation": {
+          "references": [],
+          "source": {
+            "endLine": 40,
+            "line": 40,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "SQL_Latin1_General_CP1_CI_AS"
+        },
+        "count": {
+          "display": "var.enable_sql_output ? 1 : 0",
+          "references": [
+            "var.enable_sql_output"
+          ],
+          "source": {
+            "endLine": 36,
+            "line": 36,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "max_size_gb": {
+          "display": "var.sql_database_max_size_gb",
+          "references": [
+            "var.sql_database_max_size_gb"
+          ],
+          "source": {
+            "endLine": 41,
+            "line": 41,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.sql_database_name",
+          "references": [
+            "local.sql_database_name"
+          ],
+          "source": {
+            "endLine": 38,
+            "line": 38,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "server_id": {
+          "display": "azurerm_mssql_server.main[0].id",
+          "references": [
+            "azurerm_mssql_server.main"
+          ],
+          "source": {
+            "endLine": 39,
+            "line": 39,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "sku_name": {
+          "display": "var.sql_database_sku",
+          "references": [
+            "var.sql_database_sku"
+          ],
+          "source": {
+            "endLine": 42,
+            "line": 42,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "zone_redundant": {
+          "references": [],
+          "source": {
+            "endLine": 43,
+            "line": 43,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": false
+        }
+      }
+    },
+    {
+      "address": "azurerm_mssql_firewall_rule.allowed_ips",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.d29a390d0fcaea3396c8",
+      "localName": "allowed_ips",
+      "resourceType": "azurerm_mssql_firewall_rule",
+      "role": "service",
+      "source": {
+        "endLine": 66,
+        "line": 59,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "typeLabel": "mssql firewall rule",
+      "values": {
+        "end_ip_address": {
+          "display": "each.value",
+          "references": [
+            "each.value"
+          ],
+          "source": {
+            "endLine": 65,
+            "line": 65,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "for_each": {
+          "display": "var.enable_sql_output ? toset(var.allowed_ip_addresses) : []",
+          "references": [
+            "var.allowed_ip_addresses",
+            "var.enable_sql_output"
+          ],
+          "source": {
+            "endLine": 60,
+            "line": 60,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "Unresolved expression; references: each.value",
+          "references": [
+            "each.value"
+          ],
+          "source": {
+            "endLine": 62,
+            "line": 62,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "server_id": {
+          "display": "azurerm_mssql_server.main[0].id",
+          "references": [
+            "azurerm_mssql_server.main"
+          ],
+          "source": {
+            "endLine": 63,
+            "line": 63,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "start_ip_address": {
+          "display": "each.value",
+          "references": [
+            "each.value"
+          ],
+          "source": {
+            "endLine": 64,
+            "line": 64,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_mssql_firewall_rule.azure_services",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.185f8033d5e0d6c5f5c4",
+      "localName": "azure_services",
+      "resourceType": "azurerm_mssql_firewall_rule",
+      "role": "service",
+      "source": {
+        "endLine": 56,
+        "line": 49,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "typeLabel": "mssql firewall rule",
+      "values": {
+        "count": {
+          "display": "var.enable_sql_output ? 1 : 0",
+          "references": [
+            "var.enable_sql_output"
+          ],
+          "source": {
+            "endLine": 50,
+            "line": 50,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "end_ip_address": {
+          "references": [],
+          "source": {
+            "endLine": 55,
+            "line": 55,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "0.0.0.0"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 52,
+            "line": 52,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "AllowAzureServices"
+        },
+        "server_id": {
+          "display": "azurerm_mssql_server.main[0].id",
+          "references": [
+            "azurerm_mssql_server.main"
+          ],
+          "source": {
+            "endLine": 53,
+            "line": 53,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "start_ip_address": {
+          "references": [],
+          "source": {
+            "endLine": 54,
+            "line": 54,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "0.0.0.0"
+        }
+      }
+    },
+    {
+      "address": "azurerm_mssql_server.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.6db0d8395d229d333bb5",
+          "kind": "azuread_administrator",
+          "source": {
+            "endLine": 29,
+            "line": 26,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "values": {}
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.5d6d6a6dc0b6431d66c1",
+      "localName": "main",
+      "resourceType": "azurerm_mssql_server",
+      "role": "service",
+      "source": {
+        "endLine": 32,
+        "line": 15,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "typeLabel": "mssql server",
+      "values": {
+        "count": {
+          "display": "var.enable_sql_output ? 1 : 0",
+          "references": [
+            "var.enable_sql_output"
+          ],
+          "source": {
+            "endLine": 16,
+            "line": 16,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 20,
+            "line": 20,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "minimum_tls_version": {
+          "references": [],
+          "source": {
+            "endLine": 24,
+            "line": 24,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "1.2"
+        },
+        "name": {
+          "display": "local.sql_server_name",
+          "references": [
+            "local.sql_server_name"
+          ],
+          "source": {
+            "endLine": 18,
+            "line": 18,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 19,
+            "line": 19,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "version": {
+          "references": [],
+          "source": {
+            "endLine": 21,
+            "line": 21,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "12.0"
+        }
+      }
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.60f2bb2d0105f06f8207",
+      "localName": "main",
+      "resourceType": "azurerm_resource_group",
+      "role": "scope",
+      "source": {
+        "endLine": 13,
+        "line": 9,
+        "path": "data/real-time-analytics-stream-analytics/resource-group.tf",
+        "precision": "block"
+      },
+      "typeLabel": "Resource group",
+      "values": {
+        "location": {
+          "display": "local.location",
+          "references": [
+            "local.location"
+          ],
+          "source": {
+            "endLine": 11,
+            "line": 11,
+            "path": "data/real-time-analytics-stream-analytics/resource-group.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.resource_group_name",
+          "references": [
+            "local.resource_group_name"
+          ],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "data/real-time-analytics-stream-analytics/resource-group.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_account.main",
+      "blocks": [
+        {
+          "children": [
+            {
+              "children": [],
+              "id": "detail.1c8b6d5c43b035ba1611",
+              "kind": "delete_retention_policy",
+              "source": {
+                "endLine": 17,
+                "line": 15,
+                "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                "precision": "block"
+              },
+              "values": {}
+            },
+            {
+              "children": [],
+              "id": "detail.5396ca0c18470eec8f85",
+              "kind": "container_delete_retention_policy",
+              "source": {
+                "endLine": 21,
+                "line": 19,
+                "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                "precision": "block"
+              },
+              "values": {}
+            }
+          ],
+          "id": "detail.f603bb1f4a98068884aa",
+          "kind": "blob_properties",
+          "source": {
+            "endLine": 22,
+            "line": 12,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "values": {}
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.3af507c5d1e72095d0f3",
+      "localName": "main",
+      "resourceType": "azurerm_storage_account",
+      "role": "service",
+      "source": {
+        "endLine": 25,
+        "line": 2,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "typeLabel": "storage account",
+      "values": {
+        "account_replication_type": {
+          "display": "var.storage_account_replication_type",
+          "references": [
+            "var.storage_account_replication_type"
+          ],
+          "source": {
+            "endLine": 7,
+            "line": 7,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "account_tier": {
+          "display": "var.storage_account_tier",
+          "references": [
+            "var.storage_account_tier"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "is_hns_enabled": {
+          "references": [],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": true
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "min_tls_version": {
+          "references": [],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "TLS1_2"
+        },
+        "name": {
+          "display": "local.storage_account_name",
+          "references": [
+            "local.storage_account_name"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_container.archived",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.ad7471c0ff2088967875",
+      "localName": "archived",
+      "resourceType": "azurerm_storage_container",
+      "role": "service",
+      "source": {
+        "endLine": 46,
+        "line": 42,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "typeLabel": "storage container",
+      "values": {
+        "container_access_type": {
+          "references": [],
+          "source": {
+            "endLine": 45,
+            "line": 45,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "private"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 43,
+            "line": 43,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "archived-events"
+        },
+        "storage_account_name": {
+          "display": "azurerm_storage_account.main.name",
+          "references": [
+            "azurerm_storage_account.main"
+          ],
+          "source": {
+            "endLine": 44,
+            "line": 44,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_container.processed",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.8c62be0dc0276e30eedd",
+      "localName": "processed",
+      "resourceType": "azurerm_storage_container",
+      "role": "service",
+      "source": {
+        "endLine": 40,
+        "line": 34,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "typeLabel": "storage container",
+      "values": {
+        "container_access_type": {
+          "references": [],
+          "source": {
+            "endLine": 39,
+            "line": 39,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "private"
+        },
+        "count": {
+          "display": "var.enable_storage_output ? 1 : 0",
+          "references": [
+            "var.enable_storage_output"
+          ],
+          "source": {
+            "endLine": 35,
+            "line": 35,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 37,
+            "line": 37,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "processed-events"
+        },
+        "storage_account_name": {
+          "display": "azurerm_storage_account.main.name",
+          "references": [
+            "azurerm_storage_account.main"
+          ],
+          "source": {
+            "endLine": 38,
+            "line": 38,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_container.raw",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.2a823d91e1ed3d58207a",
+      "localName": "raw",
+      "resourceType": "azurerm_storage_container",
+      "role": "service",
+      "source": {
+        "endLine": 32,
+        "line": 28,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "typeLabel": "storage container",
+      "values": {
+        "container_access_type": {
+          "references": [],
+          "source": {
+            "endLine": 31,
+            "line": 31,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "private"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 29,
+            "line": 29,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "raw-events"
+        },
+        "storage_account_name": {
+          "display": "azurerm_storage_account.main.name",
+          "references": [
+            "azurerm_storage_account.main"
+          ],
+          "source": {
+            "endLine": 30,
+            "line": 30,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_management_policy.main",
+      "blocks": [
+        {
+          "children": [
+            {
+              "children": [],
+              "id": "detail.2485cf2c533f69790baa",
+              "kind": "filters",
+              "source": {
+                "endLine": 59,
+                "line": 56,
+                "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                "precision": "block"
+              },
+              "values": {
+                "blob_types": {
+                  "references": [],
+                  "source": {
+                    "endLine": 58,
+                    "line": 58,
+                    "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": [
+                    "blockBlob"
+                  ]
+                },
+                "prefix_match": {
+                  "references": [],
+                  "source": {
+                    "endLine": 57,
+                    "line": 57,
+                    "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": [
+                    "raw-events/"
+                  ]
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "id": "detail.8dda78758e5d52254ff3",
+                  "kind": "base_blob",
+                  "source": {
+                    "endLine": 66,
+                    "line": 62,
+                    "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                    "precision": "block"
+                  },
+                  "values": {
+                    "delete_after_days_since_modification_greater_than": {
+                      "references": [],
+                      "source": {
+                        "endLine": 65,
+                        "line": 65,
+                        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                        "precision": "block"
+                      },
+                      "state": "literal",
+                      "value": 365
+                    },
+                    "tier_to_archive_after_days_since_modification_greater_than": {
+                      "references": [],
+                      "source": {
+                        "endLine": 64,
+                        "line": 64,
+                        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                        "precision": "block"
+                      },
+                      "state": "literal",
+                      "value": 90
+                    },
+                    "tier_to_cool_after_days_since_modification_greater_than": {
+                      "references": [],
+                      "source": {
+                        "endLine": 63,
+                        "line": 63,
+                        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                        "precision": "block"
+                      },
+                      "state": "literal",
+                      "value": 30
+                    }
+                  }
+                }
+              ],
+              "id": "detail.3fbe0fb7b442c7b3c3fc",
+              "kind": "actions",
+              "source": {
+                "endLine": 67,
+                "line": 61,
+                "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                "precision": "block"
+              },
+              "values": {}
+            }
+          ],
+          "id": "detail.4ce9ab0492ae3b530acd",
+          "kind": "rule",
+          "source": {
+            "endLine": 68,
+            "line": 52,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "values": {
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 54,
+                "line": 54,
+                "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 53,
+                "line": 53,
+                "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "moveToArchive"
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "id": "detail.2485cf2c533f69790baa",
+              "kind": "filters",
+              "source": {
+                "endLine": 77,
+                "line": 74,
+                "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                "precision": "block"
+              },
+              "values": {
+                "blob_types": {
+                  "references": [],
+                  "source": {
+                    "endLine": 76,
+                    "line": 76,
+                    "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": [
+                    "blockBlob"
+                  ]
+                },
+                "prefix_match": {
+                  "references": [],
+                  "source": {
+                    "endLine": 75,
+                    "line": 75,
+                    "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                    "precision": "block"
+                  },
+                  "state": "literal",
+                  "value": [
+                    "processed-events/"
+                  ]
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "id": "detail.8dda78758e5d52254ff3",
+                  "kind": "base_blob",
+                  "source": {
+                    "endLine": 82,
+                    "line": 80,
+                    "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                    "precision": "block"
+                  },
+                  "values": {
+                    "delete_after_days_since_modification_greater_than": {
+                      "references": [],
+                      "source": {
+                        "endLine": 81,
+                        "line": 81,
+                        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                        "precision": "block"
+                      },
+                      "state": "literal",
+                      "value": 90
+                    }
+                  }
+                }
+              ],
+              "id": "detail.3fbe0fb7b442c7b3c3fc",
+              "kind": "actions",
+              "source": {
+                "endLine": 83,
+                "line": 79,
+                "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                "precision": "block"
+              },
+              "values": {}
+            }
+          ],
+          "id": "detail.dd44a9ab088efa32e5e7",
+          "kind": "rule",
+          "source": {
+            "endLine": 84,
+            "line": 70,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "values": {
+            "enabled": {
+              "references": [],
+              "source": {
+                "endLine": 72,
+                "line": 72,
+                "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": true
+            },
+            "name": {
+              "references": [],
+              "source": {
+                "endLine": 71,
+                "line": 71,
+                "path": "data/real-time-analytics-stream-analytics/storage.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "deleteOldProcessed"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.ba72cedbe270ec3bba65",
+      "localName": "main",
+      "resourceType": "azurerm_storage_management_policy",
+      "role": "service",
+      "source": {
+        "endLine": 85,
+        "line": 49,
+        "path": "data/real-time-analytics-stream-analytics/storage.tf",
+        "precision": "block"
+      },
+      "typeLabel": "storage management policy",
+      "values": {
+        "storage_account_id": {
+          "display": "azurerm_storage_account.main.id",
+          "references": [
+            "azurerm_storage_account.main"
+          ],
+          "source": {
+            "endLine": 50,
+            "line": 50,
+            "path": "data/real-time-analytics-stream-analytics/storage.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_stream_analytics_job.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.5e6c2389b6f73b1bf918",
+          "kind": "identity",
+          "source": {
+            "endLine": 19,
+            "line": 17,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "values": {
+            "type": {
+              "references": [],
+              "source": {
+                "endLine": 18,
+                "line": 18,
+                "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "SystemAssigned"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.9dffcd72e8f2f0c8bde6",
+      "localName": "main",
+      "resourceType": "azurerm_stream_analytics_job",
+      "role": "service",
+      "source": {
+        "endLine": 20,
+        "line": 2,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "typeLabel": "stream analytics job",
+      "values": {
+        "compatibility_level": {
+          "display": "var.compatibility_level",
+          "references": [
+            "var.compatibility_level"
+          ],
+          "source": {
+            "endLine": 6,
+            "line": 6,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "events_late_arrival_max_delay_in_seconds": {
+          "display": "var.events_late_arrival_max_delay_in_seconds",
+          "references": [
+            "var.events_late_arrival_max_delay_in_seconds"
+          ],
+          "source": {
+            "endLine": 8,
+            "line": 8,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "events_out_of_order_max_delay_in_seconds": {
+          "display": "var.events_out_of_order_max_delay_in_seconds",
+          "references": [
+            "var.events_out_of_order_max_delay_in_seconds"
+          ],
+          "source": {
+            "endLine": 9,
+            "line": 9,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "events_out_of_order_policy": {
+          "display": "var.events_out_of_order_policy",
+          "references": [
+            "var.events_out_of_order_policy"
+          ],
+          "source": {
+            "endLine": 10,
+            "line": 10,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 5,
+            "line": 5,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.stream_analytics_job_name",
+          "references": [
+            "local.stream_analytics_job_name"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "output_error_policy": {
+          "display": "var.output_error_policy",
+          "references": [
+            "var.output_error_policy"
+          ],
+          "source": {
+            "endLine": 11,
+            "line": 11,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 4,
+            "line": 4,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "streaming_units": {
+          "display": "var.streaming_units",
+          "references": [
+            "var.streaming_units"
+          ],
+          "source": {
+            "endLine": 12,
+            "line": 12,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_stream_analytics_output_blob.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.fb4f04e6fb3fbcbf118d",
+          "kind": "serialization",
+          "source": {
+            "endLine": 71,
+            "line": 67,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "values": {
+            "encoding": {
+              "references": [],
+              "source": {
+                "endLine": 69,
+                "line": 69,
+                "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "UTF8"
+            },
+            "format": {
+              "references": [],
+              "source": {
+                "endLine": 70,
+                "line": 70,
+                "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "LineSeparated"
+            },
+            "type": {
+              "references": [],
+              "source": {
+                "endLine": 68,
+                "line": 68,
+                "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Json"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.132964a1a017d4bb57a5",
+      "localName": "main",
+      "resourceType": "azurerm_stream_analytics_output_blob",
+      "role": "service",
+      "source": {
+        "endLine": 72,
+        "line": 54,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "typeLabel": "stream analytics output blob",
+      "values": {
+        "count": {
+          "display": "var.enable_storage_output ? 1 : 0",
+          "references": [
+            "var.enable_storage_output"
+          ],
+          "source": {
+            "endLine": 55,
+            "line": 55,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 57,
+            "line": 57,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "output-storage"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 59,
+            "line": 59,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "storage_account_name": {
+          "display": "azurerm_storage_account.main.name",
+          "references": [
+            "azurerm_storage_account.main"
+          ],
+          "source": {
+            "endLine": 60,
+            "line": 60,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "storage_container_name": {
+          "display": "azurerm_storage_container.processed[0].name",
+          "references": [
+            "azurerm_storage_container.processed"
+          ],
+          "source": {
+            "endLine": 62,
+            "line": 62,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "stream_analytics_job_name": {
+          "display": "azurerm_stream_analytics_job.main.name",
+          "references": [
+            "azurerm_stream_analytics_job.main"
+          ],
+          "source": {
+            "endLine": 58,
+            "line": 58,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_stream_analytics_output_mssql.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.70e1bd0abef57b3ece64",
+      "localName": "main",
+      "resourceType": "azurerm_stream_analytics_output_mssql",
+      "role": "service",
+      "source": {
+        "endLine": 51,
+        "line": 40,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "typeLabel": "stream analytics output mssql",
+      "values": {
+        "count": {
+          "display": "var.enable_sql_output ? 1 : 0",
+          "references": [
+            "var.enable_sql_output"
+          ],
+          "source": {
+            "endLine": 41,
+            "line": 41,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "database": {
+          "display": "azurerm_mssql_database.main[0].name",
+          "references": [
+            "azurerm_mssql_database.main"
+          ],
+          "source": {
+            "endLine": 47,
+            "line": 47,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 43,
+            "line": 43,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "output-sql"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 45,
+            "line": 45,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "server": {
+          "display": "azurerm_mssql_server.main[0].fully_qualified_domain_name",
+          "references": [
+            "azurerm_mssql_server.main"
+          ],
+          "source": {
+            "endLine": 46,
+            "line": 46,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "stream_analytics_job_name": {
+          "display": "azurerm_stream_analytics_job.main.name",
+          "references": [
+            "azurerm_stream_analytics_job.main"
+          ],
+          "source": {
+            "endLine": 44,
+            "line": 44,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_stream_analytics_stream_input_eventhub.main",
+      "blocks": [
+        {
+          "children": [],
+          "id": "detail.81921ab1a5386e610551",
+          "kind": "serialization",
+          "source": {
+            "endLine": 36,
+            "line": 33,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "values": {
+            "encoding": {
+              "references": [],
+              "source": {
+                "endLine": 35,
+                "line": 35,
+                "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "UTF8"
+            },
+            "type": {
+              "references": [],
+              "source": {
+                "endLine": 34,
+                "line": 34,
+                "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+                "precision": "block"
+              },
+              "state": "literal",
+              "value": "Json"
+            }
+          }
+        }
+      ],
+      "dynamicBlocks": [],
+      "id": "node.a07926e33ce2ba4b2f90",
+      "localName": "main",
+      "resourceType": "azurerm_stream_analytics_stream_input_eventhub",
+      "role": "service",
+      "source": {
+        "endLine": 37,
+        "line": 23,
+        "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+        "precision": "block"
+      },
+      "typeLabel": "stream analytics stream input eventhub",
+      "values": {
+        "eventhub_consumer_group_name": {
+          "display": "azurerm_eventhub_consumer_group.stream_analytics.name",
+          "references": [
+            "azurerm_eventhub_consumer_group.stream_analytics"
+          ],
+          "source": {
+            "endLine": 27,
+            "line": 27,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "eventhub_name": {
+          "display": "azurerm_eventhub.input.name",
+          "references": [
+            "azurerm_eventhub.input"
+          ],
+          "source": {
+            "endLine": 28,
+            "line": 28,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "references": [],
+          "source": {
+            "endLine": 24,
+            "line": 24,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "literal",
+          "value": "input-eventhub"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 26,
+            "line": 26,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "servicebus_namespace": {
+          "display": "azurerm_eventhub_namespace.main.name",
+          "references": [
+            "azurerm_eventhub_namespace.main"
+          ],
+          "source": {
+            "endLine": 29,
+            "line": 29,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "stream_analytics_job_name": {
+          "display": "azurerm_stream_analytics_job.main.name",
+          "references": [
+            "azurerm_stream_analytics_job.main"
+          ],
+          "source": {
+            "endLine": 25,
+            "line": 25,
+            "path": "data/real-time-analytics-stream-analytics/stream-analytics.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "azurerm_user_assigned_identity.main",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.c66f59da500a3ed79cc6",
+      "localName": "main",
+      "resourceType": "azurerm_user_assigned_identity",
+      "role": "service",
+      "source": {
+        "endLine": 23,
+        "line": 16,
+        "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+        "precision": "block"
+      },
+      "typeLabel": "user assigned identity",
+      "values": {
+        "count": {
+          "display": "var.enable_monitoring ? 1 : 0",
+          "references": [
+            "var.enable_monitoring"
+          ],
+          "source": {
+            "endLine": 17,
+            "line": 17,
+            "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "location": {
+          "display": "azurerm_resource_group.main.location",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 21,
+            "line": 21,
+            "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "name": {
+          "display": "local.identity_name",
+          "references": [
+            "local.identity_name"
+          ],
+          "source": {
+            "endLine": 19,
+            "line": 19,
+            "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        },
+        "resource_group_name": {
+          "display": "azurerm_resource_group.main.name",
+          "references": [
+            "azurerm_resource_group.main"
+          ],
+          "source": {
+            "endLine": 20,
+            "line": 20,
+            "path": "data/real-time-analytics-stream-analytics/monitoring.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "random_password.sql_admin",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.190341678413a0ee1b5c",
+      "localName": "sql_admin",
+      "resourceType": "random_password",
+      "role": "service",
+      "source": {
+        "endLine": 12,
+        "line": 2,
+        "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+        "precision": "block"
+      },
+      "typeLabel": "random password",
+      "values": {
+        "count": {
+          "display": "var.enable_sql_output ? 1 : 0",
+          "references": [
+            "var.enable_sql_output"
+          ],
+          "source": {
+            "endLine": 3,
+            "line": 3,
+            "path": "data/real-time-analytics-stream-analytics/sql-database.tf",
+            "precision": "block"
+          },
+          "state": "expression"
+        }
+      }
+    },
+    {
+      "address": "random_string.suffix",
+      "blocks": [],
+      "dynamicBlocks": [],
+      "id": "node.b05e8ec60ec7deb78c0e",
+      "localName": "suffix",
+      "resourceType": "random_string",
+      "role": "service",
+      "source": {
+        "endLine": 6,
+        "line": 2,
+        "path": "data/real-time-analytics-stream-analytics/resource-group.tf",
+        "precision": "block"
+      },
+      "typeLabel": "random string",
+      "values": {}
+    }
+  ],
+  "sourceDirectory": "data/real-time-analytics-stream-analytics",
+  "status": "diagnostic-draft",
+  "version": "1.0.0"
+}

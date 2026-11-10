@@ -1,0 +1,15 @@
+{
+  "scope": "Existing bounded Azure network source adapter; synthetic test inputs; not the target-owned 25-case builders",
+  "tests": [
+    "test_portable_export_source_ingestion_and_replay",
+    "test_icons_are_required_and_missing_types_are_reported",
+    "test_missing_or_unsafe_icon_files_do_not_publish_fallbacks",
+    "test_packaged_icons_are_portable_and_tampering_is_rejected",
+    "test_cli_without_icons_asks_and_creates_no_package"
+  ],
+  "run": 5,
+  "passed": true,
+  "failures": [],
+  "errors": [],
+  "output": "test_portable_export_source_ingestion_and_replay (test_azure_iac.AzureIacTests.test_portable_export_source_ingestion_and_replay) ... ok\ntest_icons_are_required_and_missing_types_are_reported (test_azure_iac.AzureIacTests.test_icons_are_required_and_missing_types_are_reported) ... ok\ntest_missing_or_unsafe_icon_files_do_not_publish_fallbacks (test_azure_iac.AzureIacTests.test_missing_or_unsafe_icon_files_do_not_publish_fallbacks) ... ok\ntest_packaged_icons_are_portable_and_tampering_is_rejected (test_azure_iac.AzureIacTests.test_packaged_icons_are_portable_and_tampering_is_rejected) ... ok\ntest_cli_without_icons_asks_and_creates_no_package (test_azure_iac.AzureIacTests.test_cli_without_icons_asks_and_creates_no_package) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 9.965s\n\nOK\n"
+}
