@@ -1,0 +1,15 @@
+{
+  "status": "Succeeded",
+  "properties": {
+    "changes": [
+      {
+        "resourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-synthetic/providers/Microsoft.Compute/disks/new-cache",
+        "changeType": "Create"
+      },
+      {
+        "resourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-synthetic/providers/Microsoft.Network/virtualNetworks/work/subnets/app",
+        "changeType": "Modify"
+      }
+    ]
+  }
+}

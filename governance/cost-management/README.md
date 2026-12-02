@@ -3,6 +3,9 @@
 ## Summary
 Azure Cost Management budget scoped to a resource group with 80% Forecasted and 100% Actual threshold alerts via email notification.
 
+For a proposed pattern change, use the [saved-plan cost review](examples/change-review/README.md)
+to check the affected resources and estimated monthly change before deployment.
+
 ## Source
 [Azure Cost Management + Billing overview](https://learn.microsoft.com/en-us/azure/cost-management-billing/cost-management-billing-overview)
 

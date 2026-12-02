@@ -1,0 +1,38 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.10.0",
+  "complete": true,
+  "errored": false,
+  "resource_changes": [
+    {
+      "address": "azurerm_private_endpoint.checkout",
+      "mode": "managed",
+      "type": "azurerm_private_endpoint",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-synthetic/providers/Microsoft.Network/privateEndpoints/checkout"
+        },
+        "after": {
+          "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-synthetic/providers/Microsoft.Network/privateEndpoints/checkout"
+        }
+      }
+    },
+    {
+      "address": "azurerm_managed_disk.cache",
+      "mode": "managed",
+      "type": "azurerm_managed_disk",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-synthetic/providers/Microsoft.Compute/disks/old-cache"
+        },
+        "after": null
+      }
+    }
+  ]
+}

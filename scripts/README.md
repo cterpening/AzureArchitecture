@@ -6,6 +6,7 @@ This directory contains utility scripts for managing the Azure Architecture impl
 
 1. **cleanup-terraform.ps1** / **cleanup-terraform.sh** - Remove Terraform temporary files
 2. **check-bob-logs.ps1** - Diagnostic tool for IBM Bob troubleshooting
+3. **test-plan-cost-review.ps1** - Verify the [saved architecture and cost review](../governance/cost-management/examples/change-review/README.md) against both synthetic plans
 
 ## Terraform Cleanup Scripts
 

@@ -1,0 +1,17 @@
+{
+  "plan_sha256": "e332249ee8b9352e9d724d3c2aac4c9cceece50cfbc544af447fff6a2f53489a",
+  "currency": "USD",
+  "resources": {
+    "azurerm_private_endpoint.checkout": {
+      "before_monthly": "10.00",
+      "after_monthly": {
+        "currency": "USD",
+        "totalMonthlyCost": "16.50",
+        "unmatchedMeterCount": 0
+      }
+    },
+    "azurerm_managed_disk.cache": {
+      "before_monthly": "5.00"
+    }
+  }
+}
