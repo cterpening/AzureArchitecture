@@ -1,6 +1,7 @@
 name: Hub-spoke starter checks
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - 'networking/hub-spoke-topology/**'
