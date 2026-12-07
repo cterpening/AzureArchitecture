@@ -325,4 +325,4 @@ output keyVaultUri string = keyVault.properties.vaultUri
 output applicationInsightsName string = appInsights.name
 output applicationInsightsInstrumentationKey string = appInsights.properties.InstrumentationKey
 output applicationInsightsConnectionString string = appInsights.properties.ConnectionString
-output stagingSlotUrl string = enableStagingSlot ? 'https://${appServiceStagingSlot.properties.defaultHostName}' : ''
+output stagingSlotUrl string = enableStagingSlot ? 'https://${appServiceStagingSlot!.properties.defaultHostName}' : ''
