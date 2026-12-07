@@ -5,13 +5,46 @@ This implementation provides a reusable hub-spoke network topology for Azure bas
 
 ## Source
 - Browse Index: https://learn.microsoft.com/en-us/azure/architecture/browse/
-- Original Source Article: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hub-spoke
+- Original Source Article: https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke
 - Source Status: Implemented
 
 ## Classification
 - Category: networking
 - Implementation Status: implemented
 - Solution Slug: `hub-spoke-topology`
+
+## Terraform and Bicep: what is actually provisioned
+
+Both starters default to one hub, two spokes, subnet NSGs, bidirectional VNet
+peering, and an enabled Standard Azure Firewall with a static public IP and
+spoke routes to the firewall. Both reserve subnets for Bastion and a virtual
+network gateway but **do not deploy** Bastion, VPN/ExpressRoute Gateway,
+private DNS, or a firewall policy or allow rules. The firewall's deny-by-default
+behavior means a spoke default route is not proof of working outbound traffic.
+
+| Area | Terraform | Bicep |
+|---|---|---|
+| Resource group | Creates and manages the group; location defaults to East US | Targets an existing group; location defaults to that group's location |
+| Firewall and spoke routes | Enabled by default, including the shipped example | Enabled by default, including the shipped example |
+| Monitoring | Optional, on by default: one Log Analytics workspace with hub diagnostics and firewall diagnostics if enabled | Not provisioned; configure separately |
+| Managed identity | Creates an unassigned user-assigned identity | Not provisioned |
+| Gateway transit and deletion lock | Off by default, with explicit opt-in | Off by default, with explicit opt-in |
+
+**Cost and deployment:** The default firewall, public IP and log ingestion are
+billable. For a **new** network-only lab, set `enable_firewall = false` and
+`enable_monitoring = false` in Terraform, or `enableFirewall = false` in
+Bicep. Review the plan or what-if before changing flags on an existing instance:
+disabling the firewall can remove the firewall, its IP, or spoke routes.
+Use isolated resources; do not delete an existing shared resource group as
+cleanup. This starter is not a full copy of the Microsoft reference deployment.
+
+**Local checks:** Initialize Terraform with `terraform init -backend=false`,
+run `terraform validate`, and run `terraform test` with Terraform 1.7 or
+newer for the mock-provider tests. Run the offline Bicep regression checks with
+`python bicep/tests/validate.py`. These checks do not deploy anything or prove
+reachability, subscription quota, policy, or regional SKU/zone availability.
+The Hub-spoke GitHub Actions workflow runs both checks for changes to this starter.
+See the [starter validation checklist](../../STARTER_VALIDATION.md).
 
 ## Architecture Overview
 The hub-spoke topology separates shared infrastructure from application landing zones:
@@ -25,8 +58,8 @@ The hub-spoke topology separates shared infrastructure from application landing 
 - **Extensibility**: Additional spokes and shared services can be added without redesigning the topology
 
 ## Key Features
-- Reusable enterprise-ready hub-spoke network pattern
-- Terraform and Bicep implementations with equivalent resource models
+- Reusable hub-spoke networking starter, not a production landing zone
+- Terraform and Bicep starters with the same core network topology and documented differences
 - Configurable number of spoke virtual networks
 - Optional Azure Firewall and route tables for centralized egress
 - Dedicated subnets for gateway, firewall, bastion, and shared services
@@ -108,27 +141,7 @@ tags
 ```
 
 ### Bicep Parameters
-Equivalent parameters in `bicep/parameters.example.json`:
-
-```json
-{
-  "hubVnetName": "vnet-hub-prod",
-  "hubAddressSpace": "10.0.0.0/16",
-  "enableFirewall": true,
-  "spokes": [
-    {
-      "name": "app1",
-      "addressSpace": "10.1.0.0/16",
-      "subnetPrefix": "10.1.1.0/24"
-    },
-    {
-      "name": "app2",
-      "addressSpace": "10.2.0.0/16",
-      "subnetPrefix": "10.2.1.0/24"
-    }
-  ]
-}
-```
+Use the checked-in [ARM parameters example](bicep/parameters.example.json). The `spokes` value is an array of objects; copy the sample so the required VNet and subnet names are included rather than reconstructing it from this README.
 
 ## Deployment Instructions
 
@@ -142,7 +155,7 @@ Equivalent parameters in `bicep/parameters.example.json`:
 
 2. **Configure Variables**:
    ```bash
-   copy terraform.tfvars.example terraform.tfvars
+   cp terraform.tfvars.example terraform.tfvars
    # Edit terraform.tfvars with your values
    ```
 
@@ -158,6 +171,18 @@ Equivalent parameters in `bicep/parameters.example.json`:
 
 ### Using Bicep
 See [bicep/README.md](bicep/README.md) for Bicep-specific deployment steps.
+
+## Teardown
+
+For a Terraform lab, run `terraform plan -destroy` using the original state and
+inputs. Review what the preview would remove, and only then run
+`terraform destroy` if all affected resources belong to the lab. Terraform
+manages the resource group in this starter; do not put unrelated resources in it.
+
+For Bicep, group deletion is appropriate only if you created a dedicated lab
+group and verified it contains nothing else. In a shared group, use the deployment
+outputs and inventory to remove only the lab resources. Remove any lab deletion
+lock you enabled before teardown.
 
 ## Post-Deployment Configuration
 
