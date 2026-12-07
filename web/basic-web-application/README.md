@@ -1,123 +1,34 @@
 # Basic Web Application on Azure
 
-## Summary
+This starter contains Terraform and Bicep implementations of a basic Linux App Service web app, backed by Azure SQL Database and Key Vault. It provisions infrastructure only: no application, schema, or health endpoint is included.
 
-This architecture demonstrates a simple, scalable web application deployment using Azure App Service. It represents a foundational pattern for hosting web applications with built-in scaling, security, and monitoring capabilities.
+- Microsoft reference: [Basic web application](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/basic-web-app)
+- Terraform: [entry point](main.tf) and [example inputs](terraform.tfvars.example)
+- Bicep: [entry point](bicep/main.bicep), [example parameters](bicep/parameters.example.json), and [deployment notes](bicep/README.md)
+- Verification: both implementations exist. The next round of offline regression tests is pending; this update did not deploy to Azure.
 
-## Source
+## Defaults and prerequisites
 
-- Browse Index: https://learn.microsoft.com/en-us/azure/architecture/browse/
-- Original Source Article: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/basic-web-app
-- Source Status: Implemented
+| Area | Terraform | Bicep |
+|---|---|---|
+| Resource group | Creates and manages the group, even if a name is supplied | Targets an existing resource group |
+| App Service and SQL | App Service B1 and SQL Database S0 | App Service B1 and SQL Database S0 |
+| Staging slot | Off by default; choose a plan tier that supports slots before enabling | Off by default; same tier prerequisite |
+| SQL administrator | Generates a SQL password; requires a Microsoft Entra administrator login and object ID | Requires a secure SQL password parameter and a Microsoft Entra administrator login and object ID |
+| Monitoring | Enabled by default; can be disabled | Provisions Log Analytics and Application Insights |
 
-## Classification
+Use an isolated subscription or resource group and an identity permitted to create the listed resources. Don't commit password values or Terraform state. Store state securely because it can hold secrets. Supply Bicep's password through a secure parameter mechanism rather than writing a real value into the checked-in sample.
 
-- Category: web
-- Implementation Status: planned
-- Solution Slug: `basic-web-application`
+## Security boundary
 
-## Architecture Overview
+The web app is HTTPS-only, but this is **not a private-network starter**. Both variants currently create the Azure SQL “Allow Azure services” firewall rule. It is broader than limiting access to this web app, and neither variant creates a SQL private endpoint. Don't deploy this configuration as-is for a private-only or regulated workload. It also does not configure autoscale or disaster recovery.
 
-This solution demonstrates a basic web application architecture using:
-- **Azure App Service**: Managed web hosting platform
-- **Azure SQL Database**: Relational database service
-- **Application Insights**: Application performance monitoring
-- **Azure Key Vault**: Secrets management
+## Preview, cost, and cleanup
 
-## Key Features
+Run a Terraform plan with your chosen inputs or an Azure Resource Manager what-if for Bicep before deployment. The App Service plan, SQL database, and monitoring ingestion can incur charges with the default inputs. Review the planned resources and configuration before applying.
 
-- **Managed Platform**: No infrastructure management required
-- **Auto-scaling**: Scale out based on demand
-- **High Availability**: Built-in redundancy and failover
-- **Security**: Managed identities and network isolation
-- **Monitoring**: Integrated Application Insights
+For Terraform, preview destruction using the lab's original state and inputs. This starter manages the entire resource group; don't put unrelated resources in it. The configuration also enables purging its soft-deleted Key Vault on destroy. For Bicep, delete the resource group only if it is dedicated to this lab; otherwise identify and remove only the resources created for the lab.
 
-## Deployed Azure Resources
+## Next validation pass
 
-- App Service Plan (Standard or Premium tier)
-- App Service (Web App)
-- Azure SQL Database (Basic, Standard, or Premium tier)
-- Application Insights workspace
-- Azure Key Vault (optional)
-
-## Prerequisites
-
-- Azure subscription
-- Azure CLI or PowerShell
-- Application code ready for deployment
-- Database schema and migration scripts
-
-## Architecture Components
-
-### App Service
-- Hosts the web application
-- Supports multiple languages (.NET, Java, Node.js, Python, PHP)
-- Built-in deployment slots for staging
-- Custom domain and SSL certificate support
-
-### Azure SQL Database
-- Fully managed relational database
-- Automatic backups and point-in-time restore
-- Built-in high availability
-- Elastic scaling options
-
-### Application Insights
-- Real-time application monitoring
-- Performance metrics and diagnostics
-- Custom telemetry and alerts
-- Integration with Azure Monitor
-
-## Configuration Options
-
-Key configuration parameters:
-- App Service Plan tier (Basic, Standard, Premium)
-- Number of instances for scaling
-- SQL Database tier and compute size
-- Connection string management
-- Application settings and environment variables
-
-## Security Considerations
-
-- Use managed identities for Azure service authentication
-- Store secrets in Azure Key Vault
-- Enable HTTPS only
-- Configure network restrictions (IP allowlist or VNET integration)
-- Enable Azure SQL firewall rules
-- Implement authentication and authorization (Azure AD)
-
-## Cost Considerations
-
-- App Service Plan: Charged per hour based on tier
-- Azure SQL Database: Charged based on tier and compute
-- Application Insights: Pay-as-you-go based on data ingestion
-- Outbound data transfer charges apply
-
-Cost optimization tips:
-- Use Basic tier for development/testing
-- Scale down during off-hours
-- Use reserved capacity for production workloads
-- Monitor and optimize database DTU usage
-
-## Operational Considerations
-
-- Configure deployment slots for zero-downtime deployments
-- Set up automated backups for SQL Database
-- Configure Application Insights alerts
-- Implement health check endpoints
-- Use Azure DevOps or GitHub Actions for CI/CD
-
-## Known Gaps
-
-- Infrastructure as code (Terraform/Bicep) not yet implemented
-- Sample application code not included
-- Advanced networking (VNET integration) not configured
-- Disaster recovery configuration not included
-
-## Next Steps
-
-1. Create Terraform or Bicep templates
-2. Add sample application code
-3. Document deployment pipeline
-4. Add network isolation configuration
-5. Implement disaster recovery setup
-6. Create monitoring dashboard templates
+Apply the [starter validation checklist](../../STARTER_VALIDATION.md). Cover the shared default SKUs, HTTPS-only settings, and staging-slot opt-in in both formats. Record the SQL firewall posture and monitoring differences explicitly; don't treat the existing broad rule as a required security invariant.
