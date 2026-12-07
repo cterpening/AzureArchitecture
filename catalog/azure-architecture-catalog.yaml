@@ -1,4 +1,4 @@
-﻿catalog_version: 1
+catalog_version: 1
 generated_at_utc: 2026-04-24T20:35:00Z
 source_index:
   browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
@@ -72,7 +72,7 @@ categories:
   - slug: custom
     name: Custom
     description: >
-      Patterns authored independently for this repository â€” not direct mappings of
+      Patterns authored independently for this repository — not direct mappings of
       an Azure Architecture Center article. New entries go under custom/<category>/
       to keep them clearly separated from site-sourced content.
 
@@ -674,7 +674,7 @@ entries:
       article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/iot
       origin: azure-architecture-center
       article_title: Azure IoT reference architecture
-      note: Full hot/warm/cold telemetry pipeline Ã¢â‚¬â€ IoT Hub Ã¢â€ â€™ Event Hubs Ã¢â€ â€™ Stream Analytics Ã¢â€ â€™ Cosmos DB / Blob / Functions
+      note: Full hot/warm/cold telemetry pipeline — IoT Hub → Event Hubs → Stream Analytics → Cosmos DB / Blob / Functions
     implementation:
       type: terraform,bicep
       has_architecture_doc: false
@@ -978,7 +978,7 @@ entries:
       - DataClassification=Restricted
 
   - id: ai-ml-aks-azure-ai-foundry
-    title: AKS with Azure AI Foundry Ã¢â‚¬â€ GenAI Workloads on Kubernetes
+    title: AKS with Azure AI Foundry — GenAI Workloads on Kubernetes
     category: ai-ml
     status: implemented
     path: ai-ml/aks-azure-ai-foundry/
@@ -1111,7 +1111,7 @@ entries:
       - All 6 mandatory CAF tags
 
   - id: networking-private-endpoint-hub
-    title: Private Endpoint Hub Ã¢â‚¬â€ Landing Zone Connectivity
+    title: Private Endpoint Hub — Landing Zone Connectivity
     category: networking
     status: implemented
     path: networking/private-endpoint-hub/
@@ -2063,7 +2063,7 @@ entries:
     source: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/enterprise-scale/architecture
     origin: custom
     description: >
-      Management group hierarchy (LZ Ã¢â€ â€™ Platform + Workloads), hub-and-spoke with Azure Firewall
+      Management group hierarchy (LZ → Platform + Workloads), hub-and-spoke with Azure Firewall
       Standard, centralized Log Analytics, built-in policy assignment for tag governance,
       and 3-spoke resource group taxonomy (connectivity, identity, management).
     tags:
@@ -2336,7 +2336,7 @@ entries:
       - caf
 
   - id: ai-ml-multimodal-vision-language
-    name: Multi-Modal AI Ã¢â‚¬â€ Vision + Language
+    name: Multi-Modal AI — Vision + Language
     category: ai-ml
     status: implemented
     path: ai-ml/multimodal-vision-language
@@ -2380,7 +2380,7 @@ entries:
       - caf
 
   - id: compute-functions-premium-event-driven
-    name: Azure Functions Premium Ã¢â‚¬â€ Event-Driven Serverless
+    name: Azure Functions Premium — Event-Driven Serverless
     category: compute
     status: implemented
     path: compute/functions-premium-event-driven
@@ -2471,7 +2471,7 @@ entries:
       - caf
 
   - id: data-event-hubs-kafka
-    name: Event Hubs Kafka Endpoint Ã¢â‚¬â€ Kafka-Compatible Streaming
+    name: Event Hubs Kafka Endpoint — Kafka-Compatible Streaming
     category: data
     status: implemented
     path: data/event-hubs-kafka/
@@ -2481,7 +2481,7 @@ entries:
       Azure Event Hubs Standard with Kafka-compatible endpoint. Telemetry and
       orders hubs with Avro capture to Blob Storage, schema registry, consumer
       groups, and Log Analytics diagnostics. Drop-in replacement for Kafka
-      brokers Ã¢â‚¬â€ same producer/consumer code, just update bootstrap.servers.
+      brokers — same producer/consumer code, just update bootstrap.servers.
     tags:
       - event-hubs
       - kafka
@@ -2645,7 +2645,7 @@ entries:
       - caf
 
   - id: web-api-center
-    name: Azure API Center Ã¢â‚¬â€ API Governance Catalog
+    name: Azure API Center — API Governance Catalog
     category: web
     status: implemented
     path: web/api-center/
@@ -2666,7 +2666,7 @@ entries:
       - caf
 
   - id: web-signalr-realtime
-    name: Azure SignalR Service Ã¢â‚¬â€ Real-Time Web
+    name: Azure SignalR Service — Real-Time Web
     category: web
     status: implemented
     path: web/signalr-realtime/
@@ -2685,7 +2685,7 @@ entries:
       - caf
 
   - id: web-app-gateway-waf-v2
-    name: App Gateway WAF v2 Ã¢â‚¬â€ Web Application Firewall
+    name: App Gateway WAF v2 — Web Application Firewall
     category: web
     status: implemented
     path: web/app-gateway-waf-v2/
@@ -2744,7 +2744,7 @@ entries:
       - caf
 
   - id: database-managed-redis
-    name: Azure Managed Redis Ã¢â‚¬â€ Premium with Private Endpoint
+    name: Azure Managed Redis — Premium with Private Endpoint
     category: database
     status: implemented
     path: database/managed-redis/
@@ -2765,7 +2765,7 @@ entries:
       - caf
 
   - id: integration-data-share
-    name: Azure Data Share Ã¢â‚¬â€ Cross-Tenant Data Sharing
+    name: Azure Data Share — Cross-Tenant Data Sharing
     category: integration
     status: implemented
     path: integration/data-share/
@@ -2827,7 +2827,7 @@ entries:
       - caf
 
   - id: industry-finance-payment-fraud
-    name: Finance Ã¢â‚¬â€ Payment Processing and Fraud Detection
+    name: Finance — Payment Processing and Fraud Detection
     category: industry
     status: implemented
     path: industry/finance-payment-fraud/
@@ -2869,8 +2869,6 @@ entries:
       - caf
 
 # HPC (High Performance Computing)
-- category: hpc
-  patterns:
   - id: hpc-cyclecloud-hpc
     name: Azure CycleCloud HPC on Azure
     category: hpc
@@ -3091,2082 +3089,2105 @@ entries:
       - bicep
       - caf
 
-- id: azure-site-recovery
-  name: Azure Site Recovery
-  category: devops
-  status: implemented
-  path: devops/site-recovery/
-  source: https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview
-  origin: custom
-  description: >
-    Cross-region VM disaster recovery using Azure Site Recovery (A2A). Recovery Services Vault
-    in secondary region, replication fabrics, protection containers, 24h replication policy,
-    container mapping, and network mapping.
-  tags:
-    - azure-site-recovery
-    - disaster-recovery
-    - vm-replication
-    - cross-region
-    - devops
-    - terraform
-    - bicep
-    - caf
+  - id: azure-site-recovery
+    name: Azure Site Recovery
+    category: devops
+    status: implemented
+    path: devops/site-recovery/
+    source: https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview
+    origin: custom
+    description: >
+      Cross-region VM disaster recovery using Azure Site Recovery (A2A). Recovery Services Vault
+      in secondary region, replication fabrics, protection containers, 24h replication policy,
+      container mapping, and network mapping.
+    tags:
+      - azure-site-recovery
+      - disaster-recovery
+      - vm-replication
+      - cross-region
+      - devops
+      - terraform
+      - bicep
+      - caf
 
-- id: azure-communication-services
-  name: Azure Communication Services
-  category: integration
-  status: implemented
-  path: integration/communication-services/
-  source: https://learn.microsoft.com/en-us/azure/communication-services/overview
-  origin: custom
-  description: >
-    Azure Communication Services with Azure-managed email domain, call recording storage,
-    Event Grid system topic for ACS events, and Log Analytics diagnostics.
-  tags:
-    - azure-communication-services
-    - sms
-    - email
-    - voice
-    - video-calling
-    - integration
-    - terraform
-    - bicep
-    - caf
+  - id: azure-communication-services--integration-communication-services
+    legacy_id: azure-communication-services
+    name: Azure Communication Services
+    category: integration
+    status: implemented
+    path: integration/communication-services/
+    source: https://learn.microsoft.com/en-us/azure/communication-services/overview
+    origin: custom
+    description: >
+      Azure Communication Services with Azure-managed email domain, call recording storage,
+      Event Grid system topic for ACS events, and Log Analytics diagnostics.
+    tags:
+      - azure-communication-services
+      - sms
+      - email
+      - voice
+      - video-calling
+      - integration
+      - terraform
+      - bicep
+      - caf
 
-- id: azure-event-grid-mqtt
-  name: Azure Event Grid MQTT Namespace
-  category: integration
-  status: implemented
-  path: integration/event-grid-mqtt/
-  source: https://learn.microsoft.com/en-us/azure/event-grid/mqtt-overview
-  origin: custom
-  description: >
-    Event Grid MQTT Namespace with client group, topic spaces for publish/subscribe,
-    permission bindings, Event Hubs for downstream telemetry, and Log Analytics diagnostics.
-  tags:
-    - event-grid
-    - mqtt
-    - iot
-    - topic-spaces
-    - integration
-    - terraform
-    - bicep
-    - caf
+  - id: azure-event-grid-mqtt
+    name: Azure Event Grid MQTT Namespace
+    category: integration
+    status: implemented
+    path: integration/event-grid-mqtt/
+    source: https://learn.microsoft.com/en-us/azure/event-grid/mqtt-overview
+    origin: custom
+    description: >
+      Event Grid MQTT Namespace with client group, topic spaces for publish/subscribe,
+      permission bindings, Event Hubs for downstream telemetry, and Log Analytics diagnostics.
+    tags:
+      - event-grid
+      - mqtt
+      - iot
+      - topic-spaces
+      - integration
+      - terraform
+      - bicep
+      - caf
 
-- id: azure-arc-enabled-sql
-  name: Azure Arc-Enabled SQL Server
-  category: hybrid
-  status: implemented
-  path: hybrid/arc-enabled-sql/
-  source: https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview
-  origin: custom
-  description: >
-    Azure control plane for Arc-enabled SQL Server: Log Analytics for SQL assessment,
-    Key Vault (RBAC) for certificates, storage for assessment export, and policy assignment.
-  tags:
-    - azure-arc
-    - sql-server
-    - hybrid
-    - defender-for-sql
-    - terraform
-    - bicep
-    - caf
+  - id: azure-arc-enabled-sql
+    name: Azure Arc-Enabled SQL Server
+    category: hybrid
+    status: implemented
+    path: hybrid/arc-enabled-sql/
+    source: https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview
+    origin: custom
+    description: >
+      Azure control plane for Arc-enabled SQL Server: Log Analytics for SQL assessment,
+      Key Vault (RBAC) for certificates, storage for assessment export, and policy assignment.
+    tags:
+      - azure-arc
+      - sql-server
+      - hybrid
+      - defender-for-sql
+      - terraform
+      - bicep
+      - caf
 
-- id: aca-dapr
-  name: Azure Container Apps with Dapr
-  category: compute
-  status: implemented
-  path: compute/container-apps-dapr/
-  source: https://learn.microsoft.com/en-us/azure/container-apps/dapr-overview
-  origin: custom
-  description: >
-    Publisher/subscriber order processing on Container Apps with Dapr pub/sub, Azure Service Bus
-    topics, managed identity authentication, container registry, and Log Analytics.
-  tags:
-    - container-apps
-    - dapr
-    - pub-sub
-    - service-bus
-    - microservices
-    - compute
-    - terraform
-    - bicep
-    - caf
+  - id: aca-dapr
+    name: Azure Container Apps with Dapr
+    category: compute
+    status: implemented
+    path: compute/container-apps-dapr/
+    source: https://learn.microsoft.com/en-us/azure/container-apps/dapr-overview
+    origin: custom
+    description: >
+      Publisher/subscriber order processing on Container Apps with Dapr pub/sub, Azure Service Bus
+      topics, managed identity authentication, container registry, and Log Analytics.
+    tags:
+      - container-apps
+      - dapr
+      - pub-sub
+      - service-bus
+      - microservices
+      - compute
+      - terraform
+      - bicep
+      - caf
 
-- id: cdn-blob-static-site
-  name: Azure CDN + Blob Static Site
-  category: web
-  status: implemented
-  path: web/cdn-blob-static-site/
-  source: https://learn.microsoft.com/en-us/azure/cdn/cdn-create-a-storage-account-with-cdn
-  origin: custom
-  description: >
-    Azure CDN Standard_Microsoft fronting Blob Storage static website hosting.
-    HTTP-to-HTTPS delivery rule, Log Analytics diagnostics, placeholder for custom domain.
-  tags:
-    - azure-cdn
-    - blob-storage
-    - static-site
-    - https-redirect
-    - web
-    - terraform
-    - bicep
-    - caf
+  - id: cdn-blob-static-site
+    name: Azure CDN + Blob Static Site
+    category: web
+    status: implemented
+    path: web/cdn-blob-static-site/
+    source: https://learn.microsoft.com/en-us/azure/cdn/cdn-create-a-storage-account-with-cdn
+    origin: custom
+    description: >
+      Azure CDN Standard_Microsoft fronting Blob Storage static website hosting.
+      HTTP-to-HTTPS delivery rule, Log Analytics diagnostics, placeholder for custom domain.
+    tags:
+      - azure-cdn
+      - blob-storage
+      - static-site
+      - https-redirect
+      - web
+      - terraform
+      - bicep
+      - caf
 
-- id: aks-workload-identity
-  name: AKS Workload Identity
-  category: compute
-  status: implemented
-  path: compute/aks-workload-identity/
-  source: https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview
-  origin: custom
-  description: >
-    AKS cluster with OIDC issuer and Workload Identity. User-assigned managed identity
-    federated to Kubernetes service account, Key Vault Secrets User RBAC, Log Analytics.
-  tags:
-    - aks
-    - workload-identity
-    - oidc
-    - managed-identity
-    - key-vault
-    - compute
-    - terraform
-    - bicep
-    - caf
+  - id: aks-workload-identity
+    name: AKS Workload Identity
+    category: compute
+    status: implemented
+    path: compute/aks-workload-identity/
+    source: https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview
+    origin: custom
+    description: >
+      AKS cluster with OIDC issuer and Workload Identity. User-assigned managed identity
+      federated to Kubernetes service account, Key Vault Secrets User RBAC, Log Analytics.
+    tags:
+      - aks
+      - workload-identity
+      - oidc
+      - managed-identity
+      - key-vault
+      - compute
+      - terraform
+      - bicep
+      - caf
 
-- id: ai-content-safety
-  name: Azure AI Content Safety
-  category: ai-ml
-  status: implemented
-  path: ai-ml/ai-content-safety/
-  source: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview
-  origin: custom
-  description: >
-    Azure AI Content Safety with private endpoint, Azure OpenAI (gpt-4o) moderation pipeline,
-    VNet isolation, and Log Analytics diagnostics.
-  tags:
-    - ai-content-safety
-    - responsible-ai
-    - content-moderation
-    - openai
-    - private-endpoint
-    - ai-ml
-    - terraform
-    - bicep
-    - caf
+  - id: ai-content-safety
+    name: Azure AI Content Safety
+    category: ai-ml
+    status: implemented
+    path: ai-ml/ai-content-safety/
+    source: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview
+    origin: custom
+    description: >
+      Azure AI Content Safety with private endpoint, Azure OpenAI (gpt-4o) moderation pipeline,
+      VNet isolation, and Log Analytics diagnostics.
+    tags:
+      - ai-content-safety
+      - responsible-ai
+      - content-moderation
+      - openai
+      - private-endpoint
+      - ai-ml
+      - terraform
+      - bicep
+      - caf
 
-- id: azure-policy-defender-cloud
-  name: Azure Policy + Defender for Cloud
-  category: security
-  status: implemented
-  path: security/defender-for-cloud/
-  source: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction
-  origin: custom
-  description: >
-    Defender for Cloud Standard tier for VMs, SQL, Storage, Containers, Key Vaults, ARM.
-    Azure Security Benchmark policy initiative, tag governance policy, security contact, Log Analytics.
-  tags:
-    - defender-for-cloud
-    - azure-policy
-    - security-posture
-    - security-benchmark
-    - security
-    - terraform
-    - bicep
-    - caf
+  - id: azure-policy-defender-cloud
+    name: Azure Policy + Defender for Cloud
+    category: security
+    status: implemented
+    path: security/defender-for-cloud/
+    source: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction
+    origin: custom
+    description: >
+      Defender for Cloud Standard tier for VMs, SQL, Storage, Containers, Key Vaults, ARM.
+      Azure Security Benchmark policy initiative, tag governance policy, security contact, Log Analytics.
+    tags:
+      - defender-for-cloud
+      - azure-policy
+      - security-posture
+      - security-benchmark
+      - security
+      - terraform
+      - bicep
+      - caf
 
-- id: azure-spring-apps-v2
-  name: Azure Spring Apps Standard (v2)
-  category: compute
-  status: implemented
-  path: compute/azure-spring-apps-v2/
-  source: https://learn.microsoft.com/en-us/azure/spring-apps/overview
-  origin: custom
-  description: >
-    Azure Spring Apps Standard (S0) with Java 17 deployment (2 instances), system-assigned identity,
-    Key Vault Secrets User RBAC, HTTPS-only, and Log Analytics diagnostics.
-  tags:
-    - spring-apps
-    - spring-boot
-    - java
-    - microservices
-    - managed-identity
-    - compute
-    - terraform
-    - bicep
-    - caf
+  - id: azure-spring-apps-v2
+    name: Azure Spring Apps Standard (v2)
+    category: compute
+    status: implemented
+    path: compute/azure-spring-apps-v2/
+    source: https://learn.microsoft.com/en-us/azure/spring-apps/overview
+    origin: custom
+    description: >
+      Azure Spring Apps Standard (S0) with Java 17 deployment (2 instances), system-assigned identity,
+      Key Vault Secrets User RBAC, HTTPS-only, and Log Analytics diagnostics.
+    tags:
+      - spring-apps
+      - spring-boot
+      - java
+      - microservices
+      - managed-identity
+      - compute
+      - terraform
+      - bicep
+      - caf
 
-- title: Azure NetApp Files
-  category: storage
-  status: implemented
-  path: storage/azure-netapp-files/
-  source: https://learn.microsoft.com/en-us/azure/azure-netapp-files/
-  origin: custom
-  description: >
-    Enterprise-grade, high-performance NFS/SMB file storage via Azure NetApp Files (ANF).
-    Deploys a dedicated NetApp account, capacity pool (4 TiB Standard), and NFSv3 volume (100 GiB)
-    with subnet delegation, CAF tagging, and managed identity ready.
-  tags:
-    - netapp
-    - nfs
-    - smb
-    - high-performance-storage
-    - storage
-    - terraform
-    - bicep
-    - caf
-- title: Azure Databricks Unity Catalog
-  category: data
-  status: implemented
-  path: data/databricks-unity-catalog/
-  source: https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog/
-  origin: custom
-  description: >
-    Azure Databricks workspace (Premium SKU) with VNet injection, ADLS Gen2 storage for Unity Catalog
-    metastore, and secure-cluster connectivity (no public IPs). Provides unified data governance
-    across tables, files, models, and functions with column-level security and audit logs.
-  tags:
-    - databricks
-    - unity-catalog
-    - data-governance
-    - delta-lake
-    - adls-gen2
-    - vnet-injection
-    - data
-    - terraform
-    - bicep
-    - caf
-- title: Azure AI Search Semantic
-  category: ai-ml
-  status: implemented
-  path: ai-ml/ai-search-semantic/
-  source: https://learn.microsoft.com/en-us/azure/search/semantic-search-overview
-  origin: custom
-  description: >
-    Azure AI Search (Standard SKU) with semantic ranker enabled, system-assigned managed identity,
-    blob storage indexer source with RBAC-based access, and diagnostic settings. Supports hybrid
-    BM25 + semantic ranking for natural-language RAG retrieval pipelines.
-  tags:
-    - ai-search
-    - semantic-ranker
-    - rag
-    - vector-search
-    - cognitive-search
-    - ai-ml
-    - terraform
-    - bicep
-    - caf
-- title: Azure Private DNS Zones
-  category: networking
-  status: implemented
-  path: networking/private-dns-zones/
-  source: https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network
-  origin: custom
-  description: >
-    Centralized Private DNS Zones for Azure Private Link resolution across hub-spoke topology.
-    Deploys zones for Blob, SQL, Key Vault, AI Search, and Container Registry with VNet links
-    to both hub and spoke VNets. Enables private endpoint DNS resolution without public exposure.
-  tags:
-    - private-dns
-    - private-link
-    - private-endpoint
-    - hub-spoke
-    - dns-resolution
-    - networking
-    - terraform
-    - bicep
-    - caf
-- title: Azure Traffic Manager
-  category: networking
-  status: implemented
-  path: networking/traffic-manager/
-  source: https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview
-  origin: custom
-  description: >
-    Azure Traffic Manager with Priority routing across two App Service instances in East US 2
-    (primary) and West US 2 (secondary). DNS-based global load balancing with HTTPS health probing,
-    automatic failover, and system-assigned managed identity on both App Services.
-  tags:
-    - traffic-manager
-    - global-load-balancing
-    - failover
-    - multi-region
-    - dns-routing
-    - networking
-    - terraform
-    - bicep
-    - caf
-- title: Azure Bastion
-  category: networking
-  status: implemented
-  path: networking/azure-bastion/
-  source: https://learn.microsoft.com/en-us/azure/bastion/bastion-overview
-  origin: custom
-  description: >
-    Azure Bastion (Basic SKU) providing secure browser-based RDP/SSH to VMs without public IPs.
-    Deploys AzureBastionSubnet (/26), Standard Public IP, and an isolated VM subnet with NSG
-    denying internet inbound. Supports upgrade to Standard SKU for native client access.
-  tags:
-    - bastion
-    - rdp
-    - ssh
-    - secure-access
-    - jumpbox
-    - networking
-    - terraform
-    - bicep
-    - caf
-- title: Azure Monitor Alerts + Action Groups
-  category: devops
-  status: implemented
-  path: devops/monitor-alerts-action-groups/
-  source: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
-  origin: custom
-  description: >
-    Azure Monitor alerting infrastructure with Log Analytics workspace, Action Group (email),
-    metric alert for VM CPU > 85%, activity log alert for resource deletion, and a log query
-    alert for error-level diagnostics. Reusable observability foundation for any workload.
-  tags:
-    - azure-monitor
-    - alerts
-    - action-groups
-    - log-analytics
-    - metric-alerts
-    - observability
-    - devops
-    - terraform
-    - bicep
-    - caf
-- title: Azure Service Health + Alerts
-  category: devops
-  status: implemented
-  path: devops/service-health-alerts/
-  source: https://learn.microsoft.com/en-us/azure/service-health/overview
-  origin: custom
-  description: >
-    Azure Service Health alerting for platform incidents, planned maintenance, and health advisories.
-    Three subscription-scoped Activity Log Alerts covering Incidents, Maintenance, and Informational
-    events, all routed to an email Action Group for the monitored regions.
-  tags:
-    - service-health
-    - activity-log-alerts
-    - action-groups
-    - incident-notification
-    - planned-maintenance
-    - devops
-    - terraform
-    - bicep
-    - caf
-- title: Azure Managed Grafana + Prometheus
-  category: devops
-  status: implemented
-  path: devops/grafana-prometheus/
-  source: https://learn.microsoft.com/en-us/azure/managed-grafana/overview
-  origin: custom
-  description: >
-    Azure Managed Grafana (Standard SKU, Grafana 10) integrated with Azure Monitor managed
-    Prometheus workspace. System-assigned identity with Monitoring Reader access enables
-    credential-less data source queries. Includes Log Analytics workspace for log correlation.
-  tags:
-    - grafana
-    - prometheus
-    - azure-monitor
-    - observability
-    - metrics
-    - dashboarding
-    - promql
-    - devops
-    - terraform
-    - bicep
-    - caf
-- title: Azure Web PubSub
-  category: web
-  status: implemented
-  path: web/azure-web-pubsub/
-  source: https://learn.microsoft.com/en-us/azure/azure-web-pubsub/overview
-  origin: custom
-  description: >
-    Azure Web PubSub service for real-time bidirectional WebSocket messaging at scale.
-    Deploys a Free_F1 instance with a default hub, system-assigned identity, event handler
-    integration, anonymous connection denial, and optional diagnostic settings.
-  tags:
-    - web-pubsub
-    - websocket
-    - real-time
-    - signalr
-    - messaging
-    - web
-    - terraform
-    - bicep
-    - caf
-- title: Azure API Management (Consumption SKU)
-  category: integration
-  status: implemented
-  path: integration/apim-consumption/
-  source: https://learn.microsoft.com/en-us/azure/api-management/api-management-features
-  origin: custom
-  description: >
-    Azure API Management (Consumption SKU) with serverless per-call billing, system-assigned
-    managed identity, an Echo API demo with OpenAPI import, and rate-limit-by-key policy
-    (100 calls/60s). Ideal for low-volume and dev/test API gateway scenarios.
-  tags:
-    - api-management
-    - apim
-    - consumption
-    - api-gateway
-    - rate-limiting
-    - integration
-    - terraform
-    - bicep
-    - caf
-- title: Azure Functions Durable (Fan-out/Fan-in)
-  category: compute
-  status: implemented
-  path: compute/functions-durable/
-  source: https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-cloud-backup
-  origin: custom
-  description: >
-    Azure Durable Functions hosting infrastructure (Linux Consumption, Python 3.11) with
-    App Insights (workspace-based), storage account task hub, and system-assigned identity.
-    Enables stateful fan-out/fan-in, chaining, async HTTP, and monitoring orchestration patterns.
-  tags:
-    - durable-functions
-    - fan-out
-    - orchestration
-    - serverless
-    - python
-    - compute
-    - terraform
-    - bicep
-    - caf
-- title: Azure Logic Apps Standard (VNet Integrated)
-  category: integration
-  status: implemented
-  path: integration/logic-apps-standard/
-  source: https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview
-  origin: custom
-  description: >
-    Azure Logic Apps Standard (WS1) with VNet integration for private outbound connectivity,
-    system-assigned identity, App Insights workspace-based telemetry, and storage backend.
-    Supports stateful and stateless workflows with local development via VS Code.
-  tags:
-    - logic-apps
-    - logic-apps-standard
-    - vnet-integration
-    - workflow
-    - integration
-    - terraform
-    - bicep
-    - caf
-- title: Azure Cosmos DB for NoSQL (Serverless)
-  category: data
-  status: implemented
-  path: data/cosmos-db-serverless/
-  source: https://learn.microsoft.com/en-us/azure/cosmos-db/serverless
-  origin: custom
-  description: >
-    Azure Cosmos DB for NoSQL in Serverless capacity mode Ã¯Â¿Â½ pay per RU consumed, no provisioned
-    throughput. Deploys a Cosmos DB account with EnableServerless capability, SQL database,
-    and items container with /id partition key and consistent indexing.
-  tags:
-    - cosmos-db
-    - nosql
-    - serverless
-    - document-db
-    - data
-    - terraform
-    - bicep
-    - caf
-- title: Azure Database for MariaDB
-  category: database
-  status: implemented
-  path: database/mariadb/
-  source: https://learn.microsoft.com/en-us/azure/mariadb/overview
-  origin: custom
-  description: >
-    Azure Database for MariaDB (Basic B_Gen5_1, v10.3) with SSL enforcement, TLS 1.2 minimum,
-    public network access disabled, auto-grow storage, and 7-day backup retention.
-    NOTE: Azure Database for MariaDB retires September 19, 2025 Ã¯Â¿Â½ migrate to MySQL Flexible Server.
-  tags:
-    - mariadb
-    - mysql-compatible
-    - database
-    - terraform
-    - bicep
-    - caf
-    - retiring-2025
-- title: Azure IoT Central Application
-  category: industry
-  status: implemented
-  path: industry/iot-central/
-  source: https://learn.microsoft.com/en-us/azure/iot-central/core/overview-iot-central
-  origin: custom
-  description: >
-    Azure IoT Central (ST1 SKU) Ã¯Â¿Â½ fully managed IoT SaaS with built-in device management,
-    dashboards, rules engine, and data export. System-assigned identity for credential-less
-    data export to Event Hubs or Storage. No IoT Hub or Stream Analytics required.
-  tags:
-    - iot-central
-    - iot
-    - saas
-    - device-management
-    - industry
-    - terraform
-    - bicep
-    - caf
-- title: Azure Maps
-  category: industry
-  status: implemented
-  path: industry/azure-maps/
-  source: https://learn.microsoft.com/en-us/azure/azure-maps/about-azure-maps
-  origin: custom
-  description: >
-    Azure Maps (G2 SKU) providing geospatial REST APIs for mapping, routing, geocoding, traffic,
-    and weather. System-assigned identity for RBAC-based API access. Supports Azure Maps Creator
-    for indoor mapping and Azure AD authentication.
-  tags:
-    - azure-maps
-    - geospatial
-    - mapping
-    - routing
-    - geocoding
-    - industry
-    - terraform
-    - bicep
-    - caf
-- title: Azure Cognitive Services Multi-Service
-  category: ai-ml
-  status: implemented
-  path: ai-ml/cognitive-services/
-  source: https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services
-  origin: custom
-  description: >
-    Azure Cognitive Services multi-service account (S0) providing Vision, Language, Speech,
-    and Decision APIs via a single endpoint. System-assigned identity, custom subdomain for
-    Azure AD auth, and optional diagnostic logging to Log Analytics.
-  tags:
-    - cognitive-services
-    - ai-services
-    - vision
-    - language
-    - speech
-    - ai-ml
-    - terraform
-    - bicep
-    - caf
-- title: Azure Bot Service
-  category: ai-ml
-  status: implemented
-  path: ai-ml/azure-bot-service/
-  source: https://learn.microsoft.com/en-us/azure/bot-service/bot-service-overview
-  origin: custom
-  description: >
-    Azure Bot Service (Bot Channels Registration, F0) for connecting a conversational bot to
-    Teams, Webchat, Slack, and other channels. Includes App Insights workspace-based telemetry.
-    Requires pre-created Azure AD app registration for Microsoft App ID.
-  tags:
-    - bot-service
-    - bot-framework
-    - conversational-ai
-    - teams
-    - ai-ml
-    - terraform
-    - bicep
-    - caf
-- id: devops-acr-premium
-  title: Azure Container Registry Premium (Geo-Replication)
-  category: devops
-  status: implemented
-  path: devops/acr-premium/
-  source: https://learn.microsoft.com/en-us/azure/container-registry/container-registry-geo-replication
-  origin: custom
-  description: >
-    ACR Premium with geo-replication across multiple Azure regions. System-assigned managed identity,
-    admin user disabled, and diagnostic settings forwarded to Log Analytics.
-  tags:
-    - container-registry
-    - acr
-    - geo-replication
-    - devops
-    - terraform
-    - bicep
-    - caf
-- id: web-static-web-apps-hybrid
-  title: Azure Static Web Apps (Hybrid Rendering)
-  category: web
-  status: implemented
-  path: web/static-web-apps-hybrid/
-  source: https://learn.microsoft.com/en-us/azure/static-web-apps/overview
-  origin: custom
-  description: >
-    Static Web Apps Standard SKU with hybrid rendering (SSR + static). Staging environments,
-    custom domains, and Log Analytics integration.
-  tags:
-    - static-web-apps
-    - hybrid-rendering
-    - ssr
-    - web
-    - terraform
-    - bicep
-    - caf
-- id: ai-ml-openai-batch
-  title: Azure OpenAI Batch API
-  category: ai-ml
-  status: implemented
-  path: ai-ml/openai-batch/
-  source: https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/batch
-  origin: custom
-  description: >
-    Azure OpenAI Batch API for asynchronous large-scale inference. Blob Storage for JSONL
-    input/output, system-assigned identity, diagnostic settings to Log Analytics.
-  tags:
-    - openai
-    - batch
-    - ai-ml
-    - cognitive-services
-    - terraform
-    - bicep
-    - caf
-- id: data-event-hubs-capture
-  title: Azure Event Hubs Capture to ADLS Gen2
-  category: data
-  status: implemented
-  path: data/event-hubs-capture/
-  source: https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-capture-overview
-  origin: custom
-  description: >
-    Event Hubs Standard with Capture enabled, archiving events to ADLS Gen2 in Avro format.
-    Configurable interval and size limits.
-  tags:
-    - event-hubs
-    - capture
-    - adls
-    - data-lake
-    - streaming
-    - terraform
-    - bicep
-    - caf
-- id: integration-service-bus-dlq
-  title: Azure Service Bus Dead Letter Queue Processing
-  category: integration
-  status: implemented
-  path: integration/service-bus-dlq/
-  source: https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues
-  origin: custom
-  description: >
-    Service Bus Standard with orders queue and dlq-processor queue. Configurable max delivery count,
-    TTL, and dead-letter on expiration.
-  tags:
-    - service-bus
-    - dead-letter-queue
-    - dlq
-    - integration
-    - terraform
-    - bicep
-    - caf
-- id: devops-monitor-workbooks
-  title: Azure Monitor Workbooks
-  category: devops
-  status: implemented
-  path: devops/monitor-workbooks/
-  source: https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/workbooks-overview
-  origin: custom
-  description: >
-    Azure Monitor Workbooks with Log Analytics workspace. Shared workbook template with KQL
-    parameter tiles and health overview section.
-  tags:
-    - monitor
-    - workbooks
-    - log-analytics
-    - devops
-    - terraform
-    - bicep
-    - caf
-- id: networking-network-watcher
-  title: Azure Network Watcher
-  category: networking
-  status: implemented
-  path: networking/network-watcher/
-  source: https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
-  origin: custom
-  description: >
-    Network Watcher with NSG Flow Logs v2 and Traffic Analytics. 30-day retention on storage,
-    10-minute Traffic Analytics interval to Log Analytics.
-  tags:
-    - network-watcher
-    - nsg-flow-logs
-    - traffic-analytics
-    - networking
-    - terraform
-    - bicep
-    - caf
-- id: governance-policy-exemptions
-  title: Azure Policy Exemptions
-  category: governance
-  status: implemented
-  path: governance/policy-exemptions/
-  source: https://learn.microsoft.com/en-us/azure/governance/policy/concepts/exemption-structure
-  origin: custom
-  description: >
-    Policy assignment with Waiver and Mitigation exemption categories. Time-limited exemption
-    with expiry date. Built-in disk encryption audit policy applied at RG scope.
-  tags:
-    - policy
-    - exemptions
-    - governance
-    - compliance
-    - terraform
-    - bicep
-    - caf
-- id: governance-cost-management
-  title: Azure Cost Management + Budgets
-  category: governance
-  status: implemented
-  path: governance/cost-management/
-  source: https://learn.microsoft.com/en-us/azure/cost-management-billing/cost-management-billing-overview
-  origin: custom
-  description: >
-    Monthly budget at resource group scope with 80% forecasted and 100% actual email alerts.
-    FinOps governance pattern for workload-level spend control.
-  tags:
-    - cost-management
-    - budgets
-    - finops
-    - governance
-    - terraform
-    - bicep
-    - caf
-- id: governance-azure-lighthouse
-  title: Azure Lighthouse (CSP Delegation)
-  category: governance
-  status: implemented
-  path: governance/azure-lighthouse/
-  source: https://learn.microsoft.com/en-us/azure/lighthouse/overview
-  origin: custom
-  description: >
-    Azure Lighthouse cross-tenant delegation with Reader and Contributor authorisations for MSP/CSP.
-    Subscription-scoped assignment with definition and assignment resources.
-  tags:
-    - lighthouse
-    - csp
-    - msp
-    - governance
-    - delegation
-    - terraform
-    - bicep
-    - caf
-- id: web-app-service-autoscale
-  title: Azure App Service Autoscale
-  category: web
-  status: implemented
-  path: web/app-service-autoscale/
-  source: https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview
-  origin: custom
-  description: >
-    App Service PremiumV3 Linux with Monitor Autoscale. CPU-based scale-out at 70% and scale-in
-    at 30%. Asymmetric cooldowns, system identity, HTTPS-only.
-  tags:
-    - app-service
-    - autoscale
-    - web
-    - terraform
-    - bicep
-    - caf
-- id: compute-functions-flex-consumption
-  title: Azure Functions Flex Consumption Plan
-  category: compute
-  status: implemented
-  path: compute/functions-flex-consumption/
-  source: https://learn.microsoft.com/en-us/azure/azure-functions/flex-consumption-plan
-  origin: custom
-  description: >
-    Azure Functions on FC1 Flex Consumption Linux plan with App Insights, Storage Account,
-    and system-assigned identity.
-  tags:
-    - functions
-    - flex-consumption
-    - serverless
-    - compute
-    - terraform
-    - bicep
-    - caf
-- id: database-sql-ledger
-  title: Azure SQL Ledger
-  category: database
-  status: implemented
-  path: database/sql-ledger/
-  source: https://learn.microsoft.com/en-us/azure/azure-sql/database/ledger-overview
-  origin: custom
-  description: >
-    Azure SQL Database with database-level Ledger enabled. GRS storage for digest archive,
-    90-day Log Analytics retention.
-  tags:
-    - sql
-    - ledger
-    - tamper-evidence
-    - database
-    - terraform
-    - bicep
-    - caf
-- id: storage-lifecycle-management
-  title: Azure Storage Lifecycle Management
-  category: storage
-  status: implemented
-  path: storage/storage-lifecycle-mgmt/
-  source: https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview
-  origin: custom
-  description: >
-    StorageV2 GRS with lifecycle management policy. Tiering to Cool (30d), Archive (90d),
-    Delete (365d). Separate logs prefix rule. Versioning and change feed enabled.
-  tags:
-    - storage
-    - lifecycle-management
-    - blob
-    - cost-optimisation
-    - terraform
-    - bicep
-    - caf
-- id: compute-service-fabric-managed
-  title: Azure Service Fabric Managed Cluster
-  category: compute
-  status: implemented
-  path: compute/service-fabric-managed/
-  source: https://learn.microsoft.com/en-us/azure/service-fabric/overview-managed-cluster
-  origin: custom
-  description: >
-    Service Fabric Managed Cluster (Basic SKU) with primary node type (3x Standard_D2s_v3).
-    Windows Server 2022, 128GB data disk, LB rule on port 443.
-  tags:
-    - service-fabric
-    - managed-cluster
-    - microservices
-    - stateful
-    - compute
-    - terraform
-    - bicep
-    - caf
-- id: industry-azure-orbital
-  title: Azure Orbital Ground Station
-  category: industry
-  status: implemented
-  path: industry/azure-orbital/
-  source: https://learn.microsoft.com/en-us/azure/orbital/overview
-  origin: custom
-  description: >
-    Azure Orbital spacecraft registration with NORAD ID, TLE data, and S-band downlink link.
-    Ground station as a service for LEO satellite telemetry.
-  tags:
-    - orbital
-    - ground-station
-    - satellite
-    - industry
-    - terraform
-    - bicep
-    - caf
-- id: industry-iot-hub-dps
-  title: Azure IoT Hub Device Provisioning Service
-  category: industry
-  status: implemented
-  path: industry/iot-hub-dps/
-  source: https://learn.microsoft.com/en-us/azure/iot-dps/about-iot-dps
-  origin: custom
-  description: >
-    IoT Hub S1 with DPS (hashed allocation). Zero-touch device provisioning pattern
-    with linked hub for automatic device registration.
-  tags:
-    - iot-hub
-    - dps
-    - device-provisioning
-    - industry
-    - terraform
-    - bicep
-    - caf
-- id: security-defender-for-iot
-  title: Azure Defender for IoT
-  category: security
-  status: implemented
-  path: security/defender-for-iot/
-  source: https://learn.microsoft.com/en-us/azure/defender-for-iot/organizations/overview
-  origin: custom
-  description: >
-    Defender for IoT Security Solution on IoT Hub S1. All 15 recommendations enabled,
-    90-day Log Analytics retention, raw events export.
-  tags:
-    - defender
-    - iot
-    - security
-    - threat-detection
-    - terraform
-    - bicep
-    - caf
-- id: security-managed-identity-federation
-  title: Azure Managed Identity Federation (Workload Identity)
-  category: security
-  status: implemented
-  path: security/managed-identity-federation/
-  source: https://learn.microsoft.com/en-us/azure/active-directory/workload-identities/workload-identity-federation
-  origin: custom
-  description: >
-    User-assigned managed identity with OIDC federated identity credential for AKS workload identity.
-    Storage Blob Data Reader RBAC assignment. Passwordless auth pattern.
-  tags:
-    - managed-identity
-    - workload-identity
-    - federation
-    - oidc
-    - security
-    - terraform
-    - bicep
-    - caf
-- id: networking-firewall-premium
-  title: Azure Firewall Premium
-  category: networking
-  status: implemented
-  path: networking/firewall-premium/
-  source: https://learn.microsoft.com/en-us/azure/firewall/premium-features
-  origin: custom
-  description: >
-    Azure Firewall Premium with IDPS Alert mode, management subnet, Premium policy.
-    Diagnostic settings for all 4 log categories to 90-day Log Analytics workspace.
-  tags:
-    - firewall
-    - premium
-    - idps
-    - networking
-    - security
-    - terraform
-    - bicep
-    - caf
-- id: networking-private-link-service
-  title: Azure Private Link Service
-  category: networking
-  status: implemented
-  path: networking/private-link-service/
-  source: https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview
-  origin: custom
-  description: >
-    Private Link Service with Standard ILB and NAT IP configuration. Provider subnet with
-    network policies disabled. Service alias for consumer Private Endpoint connections.
-  tags:
-    - private-link
-    - private-link-service
-    - networking
-    - terraform
-    - bicep
-    - caf
-- id: networking-agic-aks
-  title: Azure Application Gateway Ingress Controller (AGIC) on AKS
-  category: networking
-  status: implemented
-  path: networking/agic-aks/
-  source: https://learn.microsoft.com/en-us/azure/application-gateway/ingress-controller-overview
-  origin: custom
-  description: >
-    AKS with AGIC add-on and WAF_v2 Application Gateway. Azure CNI, system identity,
-    OWASP 3.2 WAF in Detection mode.
-  tags:
-    - agic
-    - aks
-    - application-gateway
-    - waf
-    - ingress
-    - networking
-    - terraform
-    - bicep
-    - caf
-- id: devops-image-builder
-  title: Azure Image Builder
-  category: devops
-  status: implemented
-  path: devops/image-builder/
-  source: https://learn.microsoft.com/en-us/azure/virtual-machines/image-builder-overview
-  origin: custom
-  description: >
-    Azure Image Builder with Shared Image Gallery. Ubuntu 22.04 LTS hardening template,
-    user-assigned identity, versioned SIG distribution.
-  tags:
-    - image-builder
-    - shared-image-gallery
-    - vm-images
-    - devops
-    - terraform
-    - bicep
-    - caf
-- id: devops-azure-dev-box
-  title: Azure Dev Box
-  category: devops
-  status: implemented
-  path: devops/azure-dev-box/
-  source: https://learn.microsoft.com/en-us/azure/dev-box/overview-what-is-microsoft-dev-box
-  origin: custom
-  description: >
-    Azure Dev Center with Dev Box project. Cloud-hosted developer workstations.
-    System-assigned identity on Dev Center.
-  tags:
-    - dev-box
-    - devcenter
-    - developer-experience
-    - devops
-    - terraform
-    - bicep
-    - caf
-- id: azure-deployment-environments
-  name: Azure Deployment Environments
-  category: devops
-  path: devops/deployment-environments/
-  status: implemented
-  description: Self-service cloud environments for development teams with governance guardrails
-  source: https://learn.microsoft.com/en-us/azure/deployment-environments/overview-what-is-azure-deployment-environments
-  origin: custom
-  tags:
-    - deployment-environments
-    - devcenter
-    - developer-experience
-    - devops
-    - terraform
-    - bicep
-    - caf
-- id: azure-chaos-studio
-  name: Azure Chaos Studio
-  category: devops
-  path: devops/chaos-studio/
-  status: implemented
-  description: Resilience testing via controlled fault injection using Azure Chaos Studio
-  source: https://learn.microsoft.com/en-us/azure/chaos-studio/chaos-studio-overview
-  origin: custom
-  tags:
-    - chaos-studio
-    - chaos-engineering
-    - resilience
-    - sre
-    - terraform
-    - bicep
-    - caf
-- id: azure-lab-services
-  name: Azure Lab Services
-  category: devops
-  path: devops/lab-services/
-  status: implemented
-  description: On-demand lab environments for training and education with auto-shutdown and quota controls
-  source: https://learn.microsoft.com/en-us/azure/lab-services/lab-services-overview
-  origin: custom
-  tags:
-    - lab-services
-    - education
-    - training
-    - devops
-    - terraform
-    - bicep
-    - caf
-- id: azure-migrate
-  name: Azure Migrate
-  category: hybrid
-  path: hybrid/azure-migrate/
-  status: implemented
-  description: Cloud migration assessment and planning hub with Log Analytics and storage
-  source: https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview
-  origin: custom
-  tags:
-    - azure-migrate
-    - migration
-    - hybrid
-    - assessment
-    - terraform
-    - bicep
-    - caf
-- id: azure-advisor
-  name: Azure Advisor + Recommendations
-  category: governance
-  path: governance/azure-advisor/
-  status: implemented
-  description: Proactive recommendation alerts using Azure Advisor with Monitor Action Groups
-  source: https://learn.microsoft.com/en-us/azure/advisor/advisor-overview
-  origin: custom
-  tags:
-    - azure-advisor
-    - recommendations
-    - governance
-    - monitoring
-    - terraform
-    - bicep
-    - caf
-- id: azure-resource-graph
-  name: Azure Resource Graph
-  category: governance
-  path: governance/resource-graph/
-  status: implemented
-  description: Resource inventory and KQL queries stored as shared queries for team reuse
-  source: https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview
-  origin: custom
-  tags:
-    - resource-graph
-    - kql
-    - governance
-    - inventory
-    - terraform
-    - bicep
-    - caf
-- id: azure-blueprints
-  name: Azure Blueprints
-  category: governance
-  path: governance/azure-blueprints/
-  status: implemented
-  description: Governance scaffolding (deprecated Nov 2026 Ã¯Â¿Â½ migrate to Bicep/Terraform modules)
-  source: https://learn.microsoft.com/en-us/azure/governance/blueprints/overview
-  origin: custom
-  tags:
-    - azure-blueprints
-    - governance
-    - scaffolding
-    - deprecated
-    - terraform
-    - bicep
-    - caf
-- id: azure-management-groups
-  name: Azure Management Groups
-  category: governance
-  path: governance/management-groups/
-  status: implemented
-  description: CAF enterprise-scale management group hierarchy for policy and RBAC inheritance
-  source: https://learn.microsoft.com/en-us/azure/governance/management-groups/overview
-  origin: custom
-  tags:
-    - management-groups
-    - governance
-    - caf
-    - enterprise-scale
-    - terraform
-    - bicep
-- id: arc-kubernetes
-  name: Azure Arc-enabled Kubernetes
-  category: hybrid
-  path: hybrid/arc-kubernetes/
-  status: implemented
-  description: Extend Azure management to on-premises and multi-cloud Kubernetes clusters via Arc
-  source: https://learn.microsoft.com/en-us/azure/azure-arc/kubernetes/overview
-  origin: custom
-  tags:
-    - azure-arc
-    - kubernetes
-    - hybrid
-    - gitops
-    - terraform
-    - bicep
-    - caf
-- id: arc-sql-server
-  name: Azure Arc-enabled SQL Server
-  category: hybrid
-  path: hybrid/arc-sql-server/
-  status: implemented
-  description: Extend Azure SQL management to on-premises SQL Server instances via Arc
-  source: https://learn.microsoft.com/en-us/sql/sql-server/azure-arc/overview
-  origin: custom
-  tags:
-    - azure-arc
-    - sql-server
-    - hybrid
-    - terraform
-    - bicep
-    - caf
-- id: azure-site-recovery
-  name: Azure Site Recovery
-  category: disaster-recovery
-  path: disaster-recovery/site-recovery/
-  status: implemented
-  description: VM replication and automated failover across Azure regions
-  source: https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview
-  origin: custom
-  tags:
-    - site-recovery
-    - disaster-recovery
-    - bcdr
-    - terraform
-    - bicep
-    - caf
-- id: azure-backup-vault
-  name: Azure Backup Vault
-  category: disaster-recovery
-  path: disaster-recovery/backup-vault/
-  status: implemented
-  description: Modern backup vault (DataProtection API) for Blobs, Disks, AKS, and PostgreSQL
-  source: https://learn.microsoft.com/en-us/azure/backup/backup-vault-overview
-  origin: custom
-  tags:
-    - backup-vault
-    - disaster-recovery
-    - data-protection
-    - terraform
-    - bicep
-    - caf
-- id: azure-vpn-gateway
-  name: Azure VPN Gateway
-  category: networking
-  path: networking/vpn-gateway/
-  status: implemented
-  description: Site-to-site IPsec VPN connectivity between on-premises and Azure VNets
-  source: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways
-  origin: custom
-  tags:
-    - vpn-gateway
-    - networking
-    - hybrid
-    - ipsec
-    - terraform
-    - bicep
-    - caf
-- id: azure-load-balancer-internal
-  name: Azure Load Balancer Internal
-  category: networking
-  path: networking/load-balancer-internal/
-  status: implemented
-  description: Internal Standard Load Balancer for private backend tier traffic distribution
-  source: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-internal-overview
-  origin: custom
-  tags:
-    - load-balancer
-    - networking
-    - internal
-    - terraform
-    - bicep
-    - caf
-- id: azure-application-gateway-v2
-  name: Azure Application Gateway v2
-  category: networking
-  path: networking/application-gateway-v2/
-  status: implemented
-  description: WAF-enabled Application Gateway v2 for L7 load balancing and OWASP protection
-  source: https://learn.microsoft.com/en-us/azure/application-gateway/overview
-  origin: custom
-  tags:
-    - application-gateway
-    - waf
-    - networking
-    - l7-load-balancer
-    - terraform
-    - bicep
-    - caf
-- id: azure-ai-search
-  name: Azure AI Search
-  category: ai-ml
-  path: ai-ml/azure-search/
-  status: implemented
-  description: Managed search-as-a-service with semantic AI ranking (formerly Cognitive Search)
-  source: https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search
-  origin: custom
-  tags:
-    - azure-search
-    - cognitive-search
-    - ai-ml
-    - semantic-search
-    - terraform
-    - bicep
-    - caf
-- id: azure-document-intelligence
-  name: Azure Document Intelligence
-  category: ai-ml
-  path: ai-ml/azure-form-recognizer/
-  status: implemented
-  description: ML-powered document extraction for invoices, receipts, and custom forms
-  source: https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview
-  origin: custom
-  tags:
-    - document-intelligence
-    - form-recognizer
-    - ai-ml
-    - cognitive-services
-    - terraform
-    - bicep
-    - caf
-- id: azure-video-indexer
-  name: Azure Video Indexer
-  category: ai-ml
-  path: ai-ml/azure-video-indexer/
-  status: implemented
-  description: AI-powered video analysis for transcription, faces, topics, and sentiment
-  source: https://learn.microsoft.com/en-us/azure/azure-video-indexer/video-indexer-overview
-  origin: custom
-  tags:
-    - video-indexer
-    - ai-ml
-    - media
-    - cognitive-services
-    - terraform
-    - bicep
-    - caf
-- id: azure-key-vault-advanced
-  name: Azure Key Vault Advanced
-  category: security
-  path: security/azure-key-vault-advanced/
-  status: implemented
-  description: Production-grade Key Vault Premium with HSM, purge protection, RBAC, and private access
-  source: https://learn.microsoft.com/en-us/azure/key-vault/general/security-features
-  origin: custom
-  tags:
-    - key-vault
-    - security
-    - hsm
-    - private-endpoint
-    - terraform
-    - bicep
-    - caf
-- id: azure-synapse-analytics-workspace
-  name: Azure Synapse Analytics
-  category: data
-  path: data/azure-synapse-analytics/
-  status: implemented
-  description: Unified analytics workspace with ADLS Gen2, SQL pools, and Spark
-  source: https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is
-  origin: custom
-  tags:
-    - synapse
-    - data-analytics
-    - spark
-    - data-warehouse
-    - terraform
-    - bicep
-    - caf
-- id: azure-databricks
-  name: Azure Databricks
-  category: data
-  path: data/azure-databricks/
-  status: implemented
-  description: Apache Spark-based analytics platform with Premium workspace and Unity Catalog
-  source: https://learn.microsoft.com/en-us/azure/databricks/introduction/
-  origin: custom
-  tags:
-    - databricks
-    - spark
-    - data-analytics
-    - terraform
-    - bicep
-    - caf
-- id: azure-data-factory
-  name: Azure Data Factory
-  category: data
-  path: data/azure-data-factory/
-  status: implemented
-  description: Serverless data integration and ETL/ELT pipelines with system identity
-  source: https://learn.microsoft.com/en-us/azure/data-factory/introduction
-  origin: custom
-  tags:
-    - data-factory
-    - etl
-    - data-integration
-    - terraform
-    - bicep
-    - caf
-- id: azure-purview
-  name: Microsoft Purview
-  category: data
-  path: data/azure-purview/
-  status: implemented
-  description: Unified data governance, cataloging, and lineage with Microsoft Purview
-  source: https://learn.microsoft.com/en-us/azure/purview/overview
-  origin: custom
-  tags:
-    - purview
-    - data-governance
-    - data-catalog
-    - lineage
-    - terraform
-    - bicep
-    - caf
-- id: azure-hdinsight
-  name: Azure HDInsight
-  category: data
-  path: data/azure-hdinsight/
-  status: implemented
-  description: Managed Hadoop/Spark clusters for big data processing with ADLS Gen2 storage
-  source: https://learn.microsoft.com/en-us/azure/hdinsight/hdinsight-overview
-  origin: custom
-  tags:
-    - hdinsight
-    - hadoop
-    - spark
-    - big-data
-    - terraform
-    - bicep
-    - caf
-- id: azure-stream-analytics
-  name: Azure Stream Analytics
-  category: data
-  path: data/stream-analytics/
-  status: implemented
-  description: Real-time stream processing with SQL queries over IoT and event data
-  source: https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-introduction
-  origin: custom
-  tags:
-    - stream-analytics
-    - real-time
-    - iot
-    - event-processing
-    - terraform
-    - bicep
-    - caf
-- id: azure-container-instances
-  name: Azure Container Instances
-  category: compute
-  path: compute/azure-container-instances/
-  status: implemented
-  description: Serverless on-demand container execution without VM management
-  source: https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview
-  origin: custom
-  tags:
-    - container-instances
-    - aci
-    - compute
-    - serverless
-    - terraform
-    - bicep
-    - caf
-- id: azure-apim-developer-portal
-  name: Azure API Management Developer Portal
-  category: web
-  path: web/api-management-developer-portal/
-  status: implemented
-  description: API gateway with developer portal for API discovery, testing, and subscription
-  source: https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts
-  origin: custom
-  tags:
-    - api-management
-    - developer-portal
-    - web
-    - gateway
-    - terraform
-    - bicep
-    - caf
-- id: azure-event-grid
-  name: Azure Event Grid
-  category: integration
-  path: integration/azure-event-grid/
-  status: implemented
-  description: Event-driven publish-subscribe messaging with custom topics and queue subscriptions
-  source: https://learn.microsoft.com/en-us/azure/event-grid/overview
-  origin: custom
-  tags:
-    - event-grid
-    - integration
-    - pub-sub
-    - event-driven
-    - terraform
-    - bicep
-    - caf
-- id: azure-batch
-  name: Azure Batch
-  category: compute
-  path: compute/azure-batch/
-  status: implemented
-  description: Large-scale parallel and HPC workload processing with Azure Batch
-  source: https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview
-  origin: custom
-  tags:
-    - azure-batch
-    - hpc
-    - compute
-    - parallel
-    - terraform
-    - bicep
-    - caf
-- id: azure-communication-services
-  name: Azure Communication Services
-  category: integration
-  path: integration/azure-communication-services/
-  status: implemented
-  description: Multi-channel communications platform (SMS, email, voice, chat) embedded in apps
-  source: https://learn.microsoft.com/en-us/azure/communication-services/overview
-  origin: custom
-  tags:
-    - communication-services
-    - sms
-    - email
-    - chat
-    - integration
-    - terraform
-    - bicep
-    - caf
-- id: azure-cyclecloud
-  name: Azure CycleCloud
-  category: compute
-  path: compute/azure-cyclecloud/
-  status: implemented
-  description: HPC cluster orchestration with auto-scaling compute nodes and scheduler support
-  source: https://learn.microsoft.com/en-us/azure/cyclecloud/overview
-  origin: custom
-  tags:
-    - cyclecloud
-    - hpc
-    - compute
-    - auto-scaling
-    - terraform
-    - bicep
-    - caf
-- id: azure-vmss-autoscale
-  name: Azure VMSS Autoscale
-  category: compute
-  path: compute/azure-vmss-autoscale/
-  status: implemented
-  description: Virtual Machine Scale Sets with CPU-based autoscaling for elastic compute
-  source: https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview
-  origin: custom
-  tags:
-    - vmss
-    - autoscale
-    - compute
-    - elastic
-    - terraform
-    - bicep
-    - caf
-- id: azure-hpc-cache
-  name: Azure HPC Cache
-  category: compute
-  path: compute/azure-hpc-cache/
-  status: implemented
-  description: High-throughput NFS caching for HPC workloads with sub-millisecond latency
-  source: https://learn.microsoft.com/en-us/azure/hpc-cache/hpc-cache-overview
-  origin: custom
-  tags:
-    - hpc-cache
-    - hpc
-    - nfs
-    - caching
-    - terraform
-    - bicep
-    - caf
-- id: azure-route-server
-  name: Azure Route Server
-  category: networking
-  path: networking/azure-route-server/
-  status: implemented
-  description: Dynamic BGP routing between NVAs and Azure VNets via Route Server
-  source: https://learn.microsoft.com/en-us/azure/route-server/overview
-  origin: custom
-  tags:
-    - route-server
-    - bgp
-    - networking
-    - nva
-    - terraform
-    - bicep
-    - caf
-- id: azure-virtual-network-manager
-  name: Azure Virtual Network Manager
-  category: networking
-  path: networking/azure-virtual-network-manager/
-  status: implemented
-  description: Centralized VNet governance with connectivity configurations and security admin rules
-  source: https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview
-  origin: custom
-  tags:
-    - virtual-network-manager
-    - networking
-    - governance
-    - connectivity
-    - terraform
-    - bicep
-    - caf
-- id: azure-private-dns-resolver
-  name: Azure Private DNS Resolver
-  category: networking
-  path: networking/azure-private-dns-resolver/
-  status: implemented
-  description: Conditional DNS forwarding for hybrid DNS resolution without custom DNS VMs
-  source: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview
-  origin: custom
-  tags:
-    - private-dns-resolver
-    - dns
-    - networking
-    - hybrid
-    - terraform
-    - bicep
-    - caf
-- id: azure-firewall-manager
-  pattern: 201
-  name: Azure Firewall Manager
-  category: networking
-  path: networking/azure-firewall-manager
-  description: Centralized Azure Firewall policy management with Premium tier, threat intelligence, and Log Analytics integration.
-  tags:
-    - firewall-manager
-    - firewall-policy
-    - premium
-    - networking
-    - terraform
-    - bicep
-    - caf
-- id: azure-ddos-ip-protection
-  pattern: 202
-  name: Azure DDoS IP Protection
-  category: security
-  path: security/azure-ddos-ip-protection
-  description: Azure DDoS Protection Plan attached to a VNet for volumetric and protocol attack mitigation.
-  tags:
-    - ddos
-    - networking
-    - security
-    - terraform
-    - bicep
-    - caf
-- id: microsoft-defender-for-cloud
-  pattern: 203
-  name: Microsoft Defender for Cloud
-  category: security
-  path: security/microsoft-defender-for-cloud
-  description: Security posture management and threat protection with Microsoft Defender for Cloud.
-  tags:
-    - defender
-    - cspm
-    - security
-    - threat-protection
-    - terraform
-    - bicep
-    - caf
-- id: azure-attestation
-  pattern: 204
-  name: Azure Attestation
-  category: security
-  path: security/azure-attestation
-  description: Cryptographic verification of trusted execution environments (SGX, TDX, TPM).
-  tags:
-    - attestation
-    - sgx
-    - tdx
-    - security
-    - terraform
-    - bicep
-    - caf
-- id: azure-sql-managed-instance-auto
-  pattern: 205
-  name: Azure SQL Managed Instance Auto-failover
-  category: database
-  path: database/azure-sql-managed-instance-auto
-  description: SQL Managed Instance with VNet isolation, GP_Gen5 SKU, and system-assigned identity.
-  tags:
-    - sql-managed-instance
-    - sql-mi
-    - database
-    - high-availability
-    - terraform
-    - bicep
-    - caf
-- id: azure-cosmosdb-cassandra
-  pattern: 206
-  name: Azure CosmosDB Cassandra API
-  category: database
-  path: database/azure-cosmosdb-cassandra
-  description: Cosmos DB with Cassandra API, multi-region geo-replication, bounded staleness consistency.
-  tags:
-    - cosmos-db
-    - cassandra
-    - multi-region
-    - database
-    - terraform
-    - bicep
-    - caf
-- id: azure-postgresql-geo-redundant
-  pattern: 207
-  name: Azure PostgreSQL Geo-Redundant
-  category: database
-  path: database/azure-postgresql-geo-redundant
-  description: PostgreSQL Flexible Server with geo-redundant backup and zone-redundant HA.
-  tags:
-    - postgresql
-    - geo-redundant
-    - high-availability
-    - database
-    - terraform
-    - bicep
-    - caf
-- id: azure-file-sync
-  pattern: 208
-  name: Azure File Sync
-  category: storage
-  path: storage/azure-file-sync
-  description: Azure File Sync for cloud tiering and multi-site file synchronization.
-  tags: [file-sync, storage, hybrid, terraform, bicep, caf]
-- id: azure-storage-account-secure
-  pattern: 209
-  name: Azure Storage Account Secure
-  category: storage
-  path: storage/azure-storage-account-secure
-  description: Hardened Azure Storage Account with GRS, private networking, versioning, and access key disabled.
-  tags: [storage, security, hardened, terraform, bicep, caf]
-- id: azure-backup-blobs
-  pattern: 210
-  name: Azure Backup for Blobs
-  category: storage
-  path: storage/azure-backup-blobs
-  description: Azure Backup Vault with operational backup policy for Azure Blob Storage.
-  tags: [backup, blobs, storage, data-protection, terraform, bicep, caf]
-- id: azure-static-web-apps-api
-  pattern: 211
-  name: Azure Static Web Apps + API
-  category: web
-  path: web/azure-static-web-apps-api
-  description: Azure Static Web Apps Standard with Application Insights for JAMstack apps with API.
-  tags: [static-web-apps, jamstack, serverless, web, terraform, bicep, caf]
-- id: azure-app-service-environment
-  pattern: 212
-  name: Azure App Service Environment
-  category: web
-  path: web/azure-app-service-environment
-  description: ASEv3 ILB for high-isolation web hosting in a dedicated VNet.
-  tags: [ase, app-service-environment, isolation, web, terraform, bicep, caf]
-- id: azure-front-door-cdn
-  pattern: 213
-  name: Azure Front Door CDN
-  category: web
-  path: web/azure-front-door-cdn
-  description: Azure Front Door Standard with CDN, origin group, and HTTPS-only routing.
-  tags: [front-door, cdn, waf, web, terraform, bicep, caf]
-- id: azure-logic-apps-consumption
-  pattern: 214
-  name: Azure Logic Apps Consumption
-  category: integration
-  path: integration/azure-logic-apps-consumption
-  description: Serverless Logic Apps Consumption workflow with system-assigned identity.
-  tags: [logic-apps, consumption, workflow, integration, terraform, bicep, caf]
-- id: azure-service-bus-geo-dr
-  pattern: 215
-  name: Azure Service Bus Geo-DR
-  category: integration
-  path: integration/azure-service-bus-geo-dr
-  description: Service Bus Premium with Geo-DR pairing across East US 2 and West US 2.
-  tags: [service-bus, geo-dr, integration, terraform, bicep, caf]
-- id: azure-notification-hubs
-  pattern: 216
-  name: Azure Notification Hubs
-  category: integration
-  path: integration/azure-notification-hubs
-  description: Multi-platform push notification infrastructure (iOS, Android, Windows).
-  tags: [notification-hubs, push, mobile, integration, terraform, bicep, caf]
-- id: azure-applied-ai-services
-  pattern: 217
-  name: Azure Applied AI Services
-  category: ai-ml
-  path: ai-ml/azure-applied-ai-services
-  description: Language and Computer Vision Applied AI services with system-assigned identity.
-  tags: [language, computer-vision, applied-ai, cognitive-services, ai-ml, terraform, bicep, caf]
-- id: azure-openai-embeddings
-  pattern: 218
-  name: Azure OpenAI Embeddings
-  category: ai-ml
-  path: ai-ml/azure-openai-embeddings
-  description: Azure OpenAI text-embedding-ada-002 for vector search and RAG pipelines.
-  tags: [openai, embeddings, vector-search, rag, ai-ml, terraform, bicep, caf]
-- id: azure-machine-learning-studio
-  pattern: 219
-  name: Azure Machine Learning Studio
-  category: ai-ml
-  path: ai-ml/azure-machine-learning-studio
-  description: AML Workspace with storage, Key Vault, and App Insights for ML workloads.
-  tags: [machine-learning, aml, mlops, ai-ml, terraform, bicep, caf]
-- id: azure-monitor-logs
-  pattern: 220
-  name: Azure Monitor Logs
-  category: devops
-  path: devops/azure-monitor-logs
-  description: Centralized Log Analytics Workspace with Container Insights and VM Insights.
-  tags: [monitor, log-analytics, observability, devops, terraform, bicep, caf]
-- id: azure-dashboard
-  pattern: 221
-  name: Azure Dashboard
-  category: devops
-  path: devops/azure-dashboard
-  description: Azure Portal Dashboard for centralized operational visibility.
-  tags: [dashboard, portal, monitoring, devops, terraform, bicep, caf]
-- id: azure-load-testing
-  pattern: 222
-  name: Azure Load Testing
-  category: devops
-  path: devops/azure-load-testing-new
-  description: Azure Load Testing service for performance and scalability validation.
-  tags: [load-testing, performance, jmeter, devops, terraform, bicep, caf]
-- id: azure-policy-initiatives
-  pattern: 223
-  name: Azure Policy Initiatives
-  category: governance
-  path: governance/azure-policy-initiatives
-  description: Custom Policy Set Definition for CAF baseline governance.
-  tags: [policy, initiatives, compliance, governance, terraform, bicep, caf]
-- id: azure-tags-governance
-  pattern: 224
-  name: Azure Tags Governance
-  category: governance
-  path: governance/azure-tags-governance
-  description: Policy-based tag inheritance from Resource Group to child resources.
-  tags: [tags, governance, policy, terraform, bicep, caf]
-- id: azure-managed-grafana
-  pattern: 225
-  name: Azure Managed Grafana
-  category: devops
-  path: devops/azure-managed-grafana
-  description: Azure Managed Grafana Standard with Azure Monitor Workspace for Prometheus metrics.
-  tags: [grafana, prometheus, monitoring, devops, terraform, bicep, caf]
-- id: azure-data-explorer
-  pattern: 226
-  name: Azure Data Explorer
-  category: data
-  path: data/azure-data-explorer
-  description: ADX cluster with telemetry database for high-throughput KQL analytics.
-  tags: [data-explorer, kusto, kql, analytics, data, terraform, bicep, caf]
-- id: azure-digital-twins
-  pattern: 227
-  name: Azure Digital Twins
-  category: compute
-  path: compute/azure-digital-twins
-  description: Azure Digital Twins for IoT/environment modeling with Event Hubs routing.
-  tags: [digital-twins, iot, dtdl, compute, terraform, bicep, caf]
-- id: azure-spring-apps
-  pattern: 228
-  name: Azure Spring Apps
-  category: compute
-  path: compute/azure-spring-apps
-  description: Azure Spring Apps (Basic B0) for Java microservices hosting Ã¢â‚¬â€ retiring March 2028.
-  tags: [spring-apps, java, microservices, compute, terraform, bicep, caf]
-- id: azure-container-apps-jobs
-  pattern: 229
-  name: Azure Container Apps Jobs
-  category: compute
-  path: compute/azure-container-apps-jobs
-  description: Container Apps Jobs for scheduled or event-driven batch container workloads.
-  tags: [container-apps, jobs, batch, keda, compute, terraform, bicep, caf]
-- id: azure-kubernetes-fleet
-  pattern: 230
-  name: Azure Kubernetes Fleet Manager
-  category: compute
-  path: compute/azure-kubernetes-fleet
-  description: AKS Fleet Manager for multi-cluster governance and workload propagation.
-  tags: [aks, fleet, multi-cluster, kubernetes, compute, terraform, bicep, caf]
-- id: azure-confidential-computing
-  pattern: 231
-  name: Azure Confidential Computing (SGX VMs)
-  category: security
-  path: security/azure-confidential-computing
-  description: Intel SGX DCsv3-series confidential VMs with hardware TEE, managed identity, and isolated subnet.
-  tags: [confidential-computing, sgx, tee, dcv3, security, terraform, bicep, caf]
-- id: azure-red-hat-openshift
-  pattern: 232
-  name: Azure Red Hat OpenShift (ARO)
-  category: compute
-  path: compute/azure-red-hat-openshift
-  description: Managed OpenShift 4.13 cluster with dedicated master/worker subnets, public API, and ingress.
-  tags: [aro, openshift, kubernetes, redhat, compute, terraform, bicep, caf]
-- id: azure-vmware-solution
-  pattern: 233
-  name: Azure VMware Solution (AVS)
-  category: hybrid
-  path: hybrid/azure-vmware-solution
-  description: AVS private cloud with AV36 3-node management cluster, /22 network block, and internet-disabled egress.
-  tags: [avs, vmware, vsphere, hybrid, terraform, bicep, caf]
-- id: arc-data-services
-  pattern: 234
-  name: Azure Arc-enabled Data Services
-  category: hybrid
-  path: hybrid/arc-data-services
-  description: Arc Data Controller with Log Analytics, supporting Arc SQL MI and Arc PostgreSQL on any Kubernetes.
-  tags: [arc, data-services, sql-mi, postgresql, hybrid, terraform, bicep, caf]
-- id: entra-external-id
-  pattern: 235
-  name: Microsoft Entra External ID (B2C)
-  category: security
-  path: security/entra-external-id
-  description: Azure AD B2C tenant (PremiumP1) for CIAM with user flows, MFA, and social identity providers.
-  tags: [b2c, entra, ciam, identity, security, terraform, bicep, caf]
-- id: azure-ai-foundry
-  pattern: 236
-  name: Azure AI Foundry
-  category: ai-ml
-  path: ai-ml/azure-ai-foundry
-  description: AI Foundry Hub + Project with Storage, Key Vault, and Application Insights for enterprise AI development.
-  tags: [ai-foundry, ai-studio, hub, project, ai-ml, terraform, bicep, caf]
-- id: azure-container-storage
-  pattern: 237
-  name: Azure Container Storage
-  category: storage
-  path: storage/azure-container-storage
-  description: AKS cluster with Azure Container Storage extension for NVMe/SCSI persistent volumes for stateful workloads.
-  tags: [container-storage, aks, nvme, persistent-volumes, storage, terraform, bicep, caf]
-- id: azure-elastic-san
-  pattern: 238
-  name: Azure Elastic SAN
-  category: storage
-  path: storage/azure-elastic-san
-  description: Elastic SAN with Premium_LRS SKU, iSCSI volume group, and 256 GiB volume for consolidated block storage.
-  tags: [elastic-san, iscsi, block-storage, storage, terraform, bicep, caf]
-- id: azure-payment-hsm
-  pattern: 239
-  name: Azure Payment HSM
-  category: security
-  path: security/azure-payment-hsm
-  description: Thales payShield 10K dedicated HSM for PCI-DSS payment key management in an isolated delegated subnet.
-  tags: [payment-hsm, hsm, pci-dss, thales, security, terraform, bicep, caf]
-- id: backup-vms
-  pattern: 240
-  name: Azure Backup for VMs
-  category: disaster-recovery
-  path: disaster-recovery/backup-vms
-  description: Recovery Services Vault with daily VM backup policy, tiered retention, soft delete, and MSI.
-  tags: [backup, rsv, vm-backup, disaster-recovery, terraform, bicep, caf]
-- id: site-recovery-avs
-  pattern: 241
-  name: Azure Site Recovery for AVS
-  category: disaster-recovery
-  path: disaster-recovery/site-recovery-avs
-  description: ASR infrastructure (RSV, fabrics, replication policy, container mapping) for AVS cross-region DR.
-  tags: [asr, site-recovery, avs, dr, disaster-recovery, terraform, bicep, caf]
-- id: multi-region-active-active
-  pattern: 242
-  name: Multi-region Active-Active
-  category: reliability
-  path: reliability/multi-region-active-active
-  description: Azure Front Door + 2x App Service in separate regions with equal weight active-active traffic routing.
-  tags: [multi-region, active-active, front-door, app-service, reliability, terraform, bicep, caf]
-- id: availability-zones
-  pattern: 243
-  name: Availability Zones Pattern
-  category: reliability
-  path: reliability/availability-zones
-  description: Zone-redundant Standard LB, zone-balanced VMSS (zones 1-3), and Premium Redis across 3 AZs.
-  tags: [availability-zones, vmss, load-balancer, redis, reliability, terraform, bicep, caf]
-- id: azure-operator-nexus
-  pattern: 244
-  name: Azure Operator Nexus
-  category: industry
-  path: industry/azure-operator-nexus
-  description: Telco-grade on-premises bare-metal cluster with Network Fabric Controller for 5G and RAN workloads.
-  tags: [operator-nexus, telco, 5g, network-cloud, industry, terraform, bicep, caf]
-- id: cyclecloud-slurm
-  pattern: 245
-  name: Azure CycleCloud + Slurm
-  category: hpc
-  path: hpc/cyclecloud-slurm
-  description: CycleCloud scheduler VM with Premium FileStorage and Slurm-ready HPC VNet for autoscaling HPC clusters.
-  tags: [cyclecloud, slurm, hpc, mpi, compute, terraform, bicep, caf]
-- id: waf-governance
-  pattern: 246
-  name: Azure Well-Architected Governance
-  category: governance
-  path: governance/waf-governance
-  description: WAF governance with Log Analytics (90d), Monitor Action Group, and diagnostic settings for assessment telemetry.
-  tags: [waf, well-architected, governance, log-analytics, monitor, terraform, bicep, caf]
-- id: sovereign-landing-zone
-  pattern: 247
-  name: Azure Sovereign Landing Zone
-  category: governance
-  path: governance/sovereign-landing-zone
-  description: Sovereign LZ with 365-day Log Analytics, Premium KV with purge protection, and allowed-locations policy.
-  tags: [sovereign, government, fedramp, landing-zone, governance, terraform, bicep, caf]
-- id: apim-event-grid-fanout
-  pattern: 248
-  name: Multi-region APIM + Event Grid Fanout
-  category: integration
-  path: integration/apim-event-grid-fanout
-  description: APIM gateway publishing events to Event Grid topic with multi-subscriber fanout via webhooks.
-  tags: [apim, event-grid, fanout, integration, event-driven, terraform, bicep, caf]
-- id: apim-internal-vnet
-  pattern: 249
-  name: Azure API Management Internal VNet
-  category: networking
-  path: networking/apim-internal-vnet
-  description: APIM Developer in Internal VNet mode with private-only gateway, no public endpoint.
-  tags: [apim, internal-vnet, api-gateway, networking, terraform, bicep, caf]
-- id: private-endpoint-hub
-  pattern: 250
-  name: Azure Private Endpoint Hub
-  category: networking
-  path: networking/private-endpoint-hub
-  description: Centralized hub VNet with 12 private DNS zones, DNS Private Resolver, and private endpoints for Storage/KV.
-  tags: [private-endpoint, private-link, dns, hub-spoke, networking, terraform, bicep, caf]
-- id: azure-sentinel
-  pattern: 251
-  name: Azure Monitor SIEM (Sentinel)
-  category: security
-  path: security/azure-sentinel
-  description: Microsoft Sentinel enabled on Log Analytics workspace for cloud-native SIEM and SOAR.
-  tags: [sentinel, siem, soar, log-analytics, security, terraform, bicep, caf]
-- id: defender-for-containers
-  pattern: 252
-  name: Azure Defender for Containers
-  category: security
-  path: security/defender-for-containers
-  description: Defender for Containers subscription pricing + AKS with Defender DaemonSet add-on for runtime threat detection.
-  tags: [defender, containers, aks, security, terraform, bicep, caf]
-- id: acr-tasks
-  pattern: 253
-  name: Azure Container Registry Tasks
-  category: devops
-  path: devops/acr-tasks
-  description: ACR Standard with SystemAssigned MSI and a build task triggered daily by timer.
-  tags: [acr, tasks, container-registry, devops, terraform, bicep, caf]
-- id: devtest-labs
-  pattern: 254
-  name: Azure DevTest Labs
-  category: devops
-  path: devops/devtest-labs
-  description: DevTest Lab with cost-control policies for max VM count and allowed VM sizes.
-  tags: [devtest-labs, cost-control, dev, devops, terraform, bicep, caf]
-- id: ai-search-semantic
-  pattern: 270
-  name: Azure AI Search with Semantic Ranking
-  category: ai-ml
-  origin: azure-architecture-center
-  path: ai-ml/ai-search-semantic
-  source: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/rag-solution-design-and-evaluation-guide
-  description: Azure AI Search with semantic ranker enabled for improved natural-language query relevance via SystemAssigned managed identity and credential-less blob storage indexing.
-  tags: [azure-ai-search, semantic-ranking, search-service, blob-indexing, rbac, ai-ml, terraform, caf]
-- id: responsible-ai-dashboard
-  pattern: 271
-  name: Responsible AI Dashboard Infrastructure
-  category: ai-ml
-  origin: azure-architecture-center
-  path: ai-ml/responsible-ai-dashboard
-  source: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard
-  description: Azure Machine Learning workspace with Application Insights, Key Vault, Container Registry, and RBAC wiring for Responsible AI Dashboard fairness and interpretability analysis.
-  tags: [azure-ml, responsible-ai, rai-dashboard, model-governance, fairness, ai-ml, terraform, caf]
-- id: health-endpoint-monitoring
-  pattern: 272
-  name: Health Endpoint Monitoring
-  category: reliability
-  origin: azure-architecture-center
-  path: reliability/health-endpoint-monitoring
-  source: https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring
-  description: App Service with a dedicated /health endpoint, Application Insights standard web test pinging from 3 global locations, and metric alerts for availability drops below 100%.
-  tags: [health-endpoint, monitoring, app-service, application-insights, availability, reliability, terraform, caf]
-- id: virtual-wan
-  pattern: 273
-  name: Azure Virtual WAN Hub-Spoke
-  category: networking
-  origin: azure-architecture-center
-  path: networking/virtual-wan
-  source: https://learn.microsoft.com/en-us/azure/architecture/networking/hub-spoke-vwan-architecture
-  description: Azure Virtual WAN Standard hub with VPN Gateway, optional ExpressRoute Gateway, and two spoke VNets connected via Virtual Hub connections for simplified any-to-any routing.
-  tags: [virtual-wan, hub-spoke, vpn-gateway, expressroute, networking, terraform, caf]
-- id: expressroute-vpn-coexist
-  pattern: 274
-  name: ExpressRoute and VPN Coexistence
-  category: networking
-  origin: azure-architecture-center
-  path: networking/expressroute-vpn-coexist
-  source: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/expressroute-vpn-failover
-  description: Coexisting ExpressRoute and site-to-site VPN gateways in the same VNet for redundant hybrid connectivity with VPN as encrypted failover path when ExpressRoute is unavailable.
-  tags: [expressroute, vpn, coexistence, failover, hybrid-networking, networking, terraform, caf]
-- id: backup-policy-vms
-  pattern: 275
-  name: Azure Backup for VMs (Policy-Driven)
-  category: disaster-recovery
-  origin: azure-architecture-center
-  path: disaster-recovery/backup-policy-vms
-  source: https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-backup-vms
-  description: Recovery Services Vault with a policy-driven VM backup policy (daily schedule, tiered retention) and dynamic enrollment of VM IDs, with full diagnostic logging to Log Analytics.
-  tags: [backup, vm, recovery-services-vault, backup-policy, disaster-recovery, terraform, caf]
-- id: document-intelligence-pipeline
-  pattern: 276
-  name: Document Intelligence Ingestion Pipeline
-  category: ai-ml
-  origin: azure-architecture-center
-  path: ai-ml/document-intelligence-pipeline
-  source: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/doc-intelligence-ingestion
-  description: End-to-end document ingestion pipeline using Azure AI Document Intelligence (Form Recognizer), Azure OpenAI (GPT-4o), Azure AI Search, and Key Vault with RBAC wiring and full diagnostic telemetry.
-  tags: [document-intelligence, form-recognizer, openai, ai-search, pipeline, ai-ml, terraform, caf]
+  - id: catalog-storage-azure-netapp-files
+    title: Azure NetApp Files
+    category: storage
+    status: implemented
+    path: storage/azure-netapp-files/
+    source: https://learn.microsoft.com/en-us/azure/azure-netapp-files/
+    origin: custom
+    description: >
+      Enterprise-grade, high-performance NFS/SMB file storage via Azure NetApp Files (ANF).
+      Deploys a dedicated NetApp account, capacity pool (4 TiB Standard), and NFSv3 volume (100 GiB)
+      with subnet delegation, CAF tagging, and managed identity ready.
+    tags:
+      - netapp
+      - nfs
+      - smb
+      - high-performance-storage
+      - storage
+      - terraform
+      - bicep
+      - caf
+  - id: catalog-data-databricks-unity-catalog
+    title: Azure Databricks Unity Catalog
+    category: data
+    status: implemented
+    path: data/databricks-unity-catalog/
+    source: https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog/
+    origin: custom
+    description: >
+      Azure Databricks workspace (Premium SKU) with VNet injection, ADLS Gen2 storage for Unity Catalog
+      metastore, and secure-cluster connectivity (no public IPs). Provides unified data governance
+      across tables, files, models, and functions with column-level security and audit logs.
+    tags:
+      - databricks
+      - unity-catalog
+      - data-governance
+      - delta-lake
+      - adls-gen2
+      - vnet-injection
+      - data
+      - terraform
+      - bicep
+      - caf
+  - id: catalog-ai-ml-ai-search-semantic
+    title: Azure AI Search Semantic
+    category: ai-ml
+    status: implemented
+    path: ai-ml/ai-search-semantic/
+    source: https://learn.microsoft.com/en-us/azure/search/semantic-search-overview
+    origin: custom
+    description: >
+      Azure AI Search (Standard SKU) with semantic ranker enabled, system-assigned managed identity,
+      blob storage indexer source with RBAC-based access, and diagnostic settings. Supports hybrid
+      BM25 + semantic ranking for natural-language RAG retrieval pipelines.
+    tags:
+      - ai-search
+      - semantic-ranker
+      - rag
+      - vector-search
+      - cognitive-search
+      - ai-ml
+      - terraform
+      - bicep
+      - caf
+  - id: catalog-networking-private-dns-zones
+    title: Azure Private DNS Zones
+    category: networking
+    status: implemented
+    path: networking/private-dns-zones/
+    source: https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network
+    origin: custom
+    description: >
+      Centralized Private DNS Zones for Azure Private Link resolution across hub-spoke topology.
+      Deploys zones for Blob, SQL, Key Vault, AI Search, and Container Registry with VNet links
+      to both hub and spoke VNets. Enables private endpoint DNS resolution without public exposure.
+    tags:
+      - private-dns
+      - private-link
+      - private-endpoint
+      - hub-spoke
+      - dns-resolution
+      - networking
+      - terraform
+      - bicep
+      - caf
+  - id: catalog-networking-traffic-manager
+    title: Azure Traffic Manager
+    category: networking
+    status: implemented
+    path: networking/traffic-manager/
+    source: https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview
+    origin: custom
+    description: >
+      Azure Traffic Manager with Priority routing across two App Service instances in East US 2
+      (primary) and West US 2 (secondary). DNS-based global load balancing with HTTPS health probing,
+      automatic failover, and system-assigned managed identity on both App Services.
+    tags:
+      - traffic-manager
+      - global-load-balancing
+      - failover
+      - multi-region
+      - dns-routing
+      - networking
+      - terraform
+      - bicep
+      - caf
+  - id: catalog-networking-azure-bastion
+    title: Azure Bastion
+    category: networking
+    status: implemented
+    path: networking/azure-bastion/
+    source: https://learn.microsoft.com/en-us/azure/bastion/bastion-overview
+    origin: custom
+    description: >
+      Azure Bastion (Basic SKU) providing secure browser-based RDP/SSH to VMs without public IPs.
+      Deploys AzureBastionSubnet (/26), Standard Public IP, and an isolated VM subnet with NSG
+      denying internet inbound. Supports upgrade to Standard SKU for native client access.
+    tags:
+      - bastion
+      - rdp
+      - ssh
+      - secure-access
+      - jumpbox
+      - networking
+      - terraform
+      - bicep
+      - caf
+  - id: catalog-devops-monitor-alerts-action-groups
+    title: Azure Monitor Alerts + Action Groups
+    category: devops
+    status: implemented
+    path: devops/monitor-alerts-action-groups/
+    source: https://learn.microsoft.com/en-us/azure/azure-monitor/overview
+    origin: custom
+    description: >
+      Azure Monitor alerting infrastructure with Log Analytics workspace, Action Group (email),
+      metric alert for VM CPU > 85%, activity log alert for resource deletion, and a log query
+      alert for error-level diagnostics. Reusable observability foundation for any workload.
+    tags:
+      - azure-monitor
+      - alerts
+      - action-groups
+      - log-analytics
+      - metric-alerts
+      - observability
+      - devops
+      - terraform
+      - bicep
+      - caf
+  - id: catalog-devops-service-health-alerts
+    title: Azure Service Health + Alerts
+    category: devops
+    status: implemented
+    path: devops/service-health-alerts/
+    source: https://learn.microsoft.com/en-us/azure/service-health/overview
+    origin: custom
+    description: >
+      Azure Service Health alerting for platform incidents, planned maintenance, and health advisories.
+      Three subscription-scoped Activity Log Alerts covering Incidents, Maintenance, and Informational
+      events, all routed to an email Action Group for the monitored regions.
+    tags:
+      - service-health
+      - activity-log-alerts
+      - action-groups
+      - incident-notification
+      - planned-maintenance
+      - devops
+      - terraform
+      - bicep
+      - caf
+  - id: catalog-devops-grafana-prometheus
+    title: Azure Managed Grafana + Prometheus
+    category: devops
+    status: implemented
+    path: devops/grafana-prometheus/
+    source: https://learn.microsoft.com/en-us/azure/managed-grafana/overview
+    origin: custom
+    description: >
+      Azure Managed Grafana (Standard SKU, Grafana 10) integrated with Azure Monitor managed
+      Prometheus workspace. System-assigned identity with Monitoring Reader access enables
+      credential-less data source queries. Includes Log Analytics workspace for log correlation.
+    tags:
+      - grafana
+      - prometheus
+      - azure-monitor
+      - observability
+      - metrics
+      - dashboarding
+      - promql
+      - devops
+      - terraform
+      - bicep
+      - caf
+  - id: catalog-web-azure-web-pubsub
+    title: Azure Web PubSub
+    category: web
+    status: implemented
+    path: web/azure-web-pubsub/
+    source: https://learn.microsoft.com/en-us/azure/azure-web-pubsub/overview
+    origin: custom
+    description: >
+      Azure Web PubSub service for real-time bidirectional WebSocket messaging at scale.
+      Deploys a Free_F1 instance with a default hub, system-assigned identity, event handler
+      integration, anonymous connection denial, and optional diagnostic settings.
+    tags:
+      - web-pubsub
+      - websocket
+      - real-time
+      - signalr
+      - messaging
+      - web
+      - terraform
+      - bicep
+      - caf
+  - id: catalog-integration-apim-consumption
+    title: Azure API Management (Consumption SKU)
+    category: integration
+    status: implemented
+    path: integration/apim-consumption/
+    source: https://learn.microsoft.com/en-us/azure/api-management/api-management-features
+    origin: custom
+    description: >
+      Azure API Management (Consumption SKU) with serverless per-call billing, system-assigned
+      managed identity, an Echo API demo with OpenAPI import, and rate-limit-by-key policy
+      (100 calls/60s). Ideal for low-volume and dev/test API gateway scenarios.
+    tags:
+      - api-management
+      - apim
+      - consumption
+      - api-gateway
+      - rate-limiting
+      - integration
+      - terraform
+      - bicep
+      - caf
+  - id: catalog-compute-functions-durable
+    title: Azure Functions Durable (Fan-out/Fan-in)
+    category: compute
+    status: implemented
+    path: compute/functions-durable/
+    source: https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-cloud-backup
+    origin: custom
+    description: >
+      Azure Durable Functions hosting infrastructure (Linux Consumption, Python 3.11) with
+      App Insights (workspace-based), storage account task hub, and system-assigned identity.
+      Enables stateful fan-out/fan-in, chaining, async HTTP, and monitoring orchestration patterns.
+    tags:
+      - durable-functions
+      - fan-out
+      - orchestration
+      - serverless
+      - python
+      - compute
+      - terraform
+      - bicep
+      - caf
+  - id: catalog-integration-logic-apps-standard
+    title: Azure Logic Apps Standard (VNet Integrated)
+    category: integration
+    status: implemented
+    path: integration/logic-apps-standard/
+    source: https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview
+    origin: custom
+    description: >
+      Azure Logic Apps Standard (WS1) with VNet integration for private outbound connectivity,
+      system-assigned identity, App Insights workspace-based telemetry, and storage backend.
+      Supports stateful and stateless workflows with local development via VS Code.
+    tags:
+      - logic-apps
+      - logic-apps-standard
+      - vnet-integration
+      - workflow
+      - integration
+      - terraform
+      - bicep
+      - caf
+  - id: catalog-data-cosmos-db-serverless
+    title: Azure Cosmos DB for NoSQL (Serverless)
+    category: data
+    status: implemented
+    path: data/cosmos-db-serverless/
+    source: https://learn.microsoft.com/en-us/azure/cosmos-db/serverless
+    origin: custom
+    description: >
+      Azure Cosmos DB for NoSQL in Serverless capacity mode � pay per RU consumed, no provisioned
+      throughput. Deploys a Cosmos DB account with EnableServerless capability, SQL database,
+      and items container with /id partition key and consistent indexing.
+    tags:
+      - cosmos-db
+      - nosql
+      - serverless
+      - document-db
+      - data
+      - terraform
+      - bicep
+      - caf
+  - id: catalog-database-mariadb
+    title: Azure Database for MariaDB
+    category: database
+    status: implemented
+    path: database/mariadb/
+    source: https://learn.microsoft.com/en-us/azure/mariadb/overview
+    origin: custom
+    description: >
+      Azure Database for MariaDB (Basic B_Gen5_1, v10.3) with SSL enforcement, TLS 1.2 minimum,
+      public network access disabled, auto-grow storage, and 7-day backup retention.
+      NOTE: Azure Database for MariaDB retires September 19, 2025 � migrate to MySQL Flexible Server.
+    tags:
+      - mariadb
+      - mysql-compatible
+      - database
+      - terraform
+      - bicep
+      - caf
+      - retiring-2025
+  - id: catalog-industry-iot-central
+    title: Azure IoT Central Application
+    category: industry
+    status: implemented
+    path: industry/iot-central/
+    source: https://learn.microsoft.com/en-us/azure/iot-central/core/overview-iot-central
+    origin: custom
+    description: >
+      Azure IoT Central (ST1 SKU) � fully managed IoT SaaS with built-in device management,
+      dashboards, rules engine, and data export. System-assigned identity for credential-less
+      data export to Event Hubs or Storage. No IoT Hub or Stream Analytics required.
+    tags:
+      - iot-central
+      - iot
+      - saas
+      - device-management
+      - industry
+      - terraform
+      - bicep
+      - caf
+  - id: catalog-industry-azure-maps
+    title: Azure Maps
+    category: industry
+    status: implemented
+    path: industry/azure-maps/
+    source: https://learn.microsoft.com/en-us/azure/azure-maps/about-azure-maps
+    origin: custom
+    description: >
+      Azure Maps (G2 SKU) providing geospatial REST APIs for mapping, routing, geocoding, traffic,
+      and weather. System-assigned identity for RBAC-based API access. Supports Azure Maps Creator
+      for indoor mapping and Azure AD authentication.
+    tags:
+      - azure-maps
+      - geospatial
+      - mapping
+      - routing
+      - geocoding
+      - industry
+      - terraform
+      - bicep
+      - caf
+  - id: catalog-ai-ml-cognitive-services
+    title: Azure Cognitive Services Multi-Service
+    category: ai-ml
+    status: implemented
+    path: ai-ml/cognitive-services/
+    source: https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services
+    origin: custom
+    description: >
+      Azure Cognitive Services multi-service account (S0) providing Vision, Language, Speech,
+      and Decision APIs via a single endpoint. System-assigned identity, custom subdomain for
+      Azure AD auth, and optional diagnostic logging to Log Analytics.
+    tags:
+      - cognitive-services
+      - ai-services
+      - vision
+      - language
+      - speech
+      - ai-ml
+      - terraform
+      - bicep
+      - caf
+  - id: catalog-ai-ml-azure-bot-service
+    title: Azure Bot Service
+    category: ai-ml
+    status: implemented
+    path: ai-ml/azure-bot-service/
+    source: https://learn.microsoft.com/en-us/azure/bot-service/bot-service-overview
+    origin: custom
+    description: >
+      Azure Bot Service (Bot Channels Registration, F0) for connecting a conversational bot to
+      Teams, Webchat, Slack, and other channels. Includes App Insights workspace-based telemetry.
+      Requires pre-created Azure AD app registration for Microsoft App ID.
+    tags:
+      - bot-service
+      - bot-framework
+      - conversational-ai
+      - teams
+      - ai-ml
+      - terraform
+      - bicep
+      - caf
+  - id: devops-acr-premium
+    title: Azure Container Registry Premium (Geo-Replication)
+    category: devops
+    status: implemented
+    path: devops/acr-premium/
+    source: https://learn.microsoft.com/en-us/azure/container-registry/container-registry-geo-replication
+    origin: custom
+    description: >
+      ACR Premium with geo-replication across multiple Azure regions. System-assigned managed identity,
+      admin user disabled, and diagnostic settings forwarded to Log Analytics.
+    tags:
+      - container-registry
+      - acr
+      - geo-replication
+      - devops
+      - terraform
+      - bicep
+      - caf
+  - id: web-static-web-apps-hybrid
+    title: Azure Static Web Apps (Hybrid Rendering)
+    category: web
+    status: implemented
+    path: web/static-web-apps-hybrid/
+    source: https://learn.microsoft.com/en-us/azure/static-web-apps/overview
+    origin: custom
+    description: >
+      Static Web Apps Standard SKU with hybrid rendering (SSR + static). Staging environments,
+      custom domains, and Log Analytics integration.
+    tags:
+      - static-web-apps
+      - hybrid-rendering
+      - ssr
+      - web
+      - terraform
+      - bicep
+      - caf
+  - id: ai-ml-openai-batch
+    title: Azure OpenAI Batch API
+    category: ai-ml
+    status: implemented
+    path: ai-ml/openai-batch/
+    source: https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/batch
+    origin: custom
+    description: >
+      Azure OpenAI Batch API for asynchronous large-scale inference. Blob Storage for JSONL
+      input/output, system-assigned identity, diagnostic settings to Log Analytics.
+    tags:
+      - openai
+      - batch
+      - ai-ml
+      - cognitive-services
+      - terraform
+      - bicep
+      - caf
+  - id: data-event-hubs-capture
+    title: Azure Event Hubs Capture to ADLS Gen2
+    category: data
+    status: implemented
+    path: data/event-hubs-capture/
+    source: https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-capture-overview
+    origin: custom
+    description: >
+      Event Hubs Standard with Capture enabled, archiving events to ADLS Gen2 in Avro format.
+      Configurable interval and size limits.
+    tags:
+      - event-hubs
+      - capture
+      - adls
+      - data-lake
+      - streaming
+      - terraform
+      - bicep
+      - caf
+  - id: integration-service-bus-dlq
+    title: Azure Service Bus Dead Letter Queue Processing
+    category: integration
+    status: implemented
+    path: integration/service-bus-dlq/
+    source: https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues
+    origin: custom
+    description: >
+      Service Bus Standard with orders queue and dlq-processor queue. Configurable max delivery count,
+      TTL, and dead-letter on expiration.
+    tags:
+      - service-bus
+      - dead-letter-queue
+      - dlq
+      - integration
+      - terraform
+      - bicep
+      - caf
+  - id: devops-monitor-workbooks
+    title: Azure Monitor Workbooks
+    category: devops
+    status: implemented
+    path: devops/monitor-workbooks/
+    source: https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/workbooks-overview
+    origin: custom
+    description: >
+      Azure Monitor Workbooks with Log Analytics workspace. Shared workbook template with KQL
+      parameter tiles and health overview section.
+    tags:
+      - monitor
+      - workbooks
+      - log-analytics
+      - devops
+      - terraform
+      - bicep
+      - caf
+  - id: networking-network-watcher
+    title: Azure Network Watcher
+    category: networking
+    status: implemented
+    path: networking/network-watcher/
+    source: https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+    origin: custom
+    description: >
+      Network Watcher with NSG Flow Logs v2 and Traffic Analytics. 30-day retention on storage,
+      10-minute Traffic Analytics interval to Log Analytics.
+    tags:
+      - network-watcher
+      - nsg-flow-logs
+      - traffic-analytics
+      - networking
+      - terraform
+      - bicep
+      - caf
+  - id: governance-policy-exemptions
+    title: Azure Policy Exemptions
+    category: governance
+    status: implemented
+    path: governance/policy-exemptions/
+    source: https://learn.microsoft.com/en-us/azure/governance/policy/concepts/exemption-structure
+    origin: custom
+    description: >
+      Policy assignment with Waiver and Mitigation exemption categories. Time-limited exemption
+      with expiry date. Built-in disk encryption audit policy applied at RG scope.
+    tags:
+      - policy
+      - exemptions
+      - governance
+      - compliance
+      - terraform
+      - bicep
+      - caf
+  - id: governance-cost-management
+    title: Azure Cost Management + Budgets
+    category: governance
+    status: implemented
+    path: governance/cost-management/
+    source: https://learn.microsoft.com/en-us/azure/cost-management-billing/cost-management-billing-overview
+    origin: custom
+    description: >
+      Monthly budget at resource group scope with 80% forecasted and 100% actual email alerts.
+      FinOps governance pattern for workload-level spend control.
+    tags:
+      - cost-management
+      - budgets
+      - finops
+      - governance
+      - terraform
+      - bicep
+      - caf
+  - id: governance-azure-lighthouse
+    title: Azure Lighthouse (CSP Delegation)
+    category: governance
+    status: implemented
+    path: governance/azure-lighthouse/
+    source: https://learn.microsoft.com/en-us/azure/lighthouse/overview
+    origin: custom
+    description: >
+      Azure Lighthouse cross-tenant delegation with Reader and Contributor authorisations for MSP/CSP.
+      Subscription-scoped assignment with definition and assignment resources.
+    tags:
+      - lighthouse
+      - csp
+      - msp
+      - governance
+      - delegation
+      - terraform
+      - bicep
+      - caf
+  - id: web-app-service-autoscale
+    title: Azure App Service Autoscale
+    category: web
+    status: implemented
+    path: web/app-service-autoscale/
+    source: https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview
+    origin: custom
+    description: >
+      App Service PremiumV3 Linux with Monitor Autoscale. CPU-based scale-out at 70% and scale-in
+      at 30%. Asymmetric cooldowns, system identity, HTTPS-only.
+    tags:
+      - app-service
+      - autoscale
+      - web
+      - terraform
+      - bicep
+      - caf
+  - id: compute-functions-flex-consumption
+    title: Azure Functions Flex Consumption Plan
+    category: compute
+    status: implemented
+    path: compute/functions-flex-consumption/
+    source: https://learn.microsoft.com/en-us/azure/azure-functions/flex-consumption-plan
+    origin: custom
+    description: >
+      Azure Functions on FC1 Flex Consumption Linux plan with App Insights, Storage Account,
+      and system-assigned identity.
+    tags:
+      - functions
+      - flex-consumption
+      - serverless
+      - compute
+      - terraform
+      - bicep
+      - caf
+  - id: database-sql-ledger
+    title: Azure SQL Ledger
+    category: database
+    status: implemented
+    path: database/sql-ledger/
+    source: https://learn.microsoft.com/en-us/azure/azure-sql/database/ledger-overview
+    origin: custom
+    description: >
+      Azure SQL Database with database-level Ledger enabled. GRS storage for digest archive,
+      90-day Log Analytics retention.
+    tags:
+      - sql
+      - ledger
+      - tamper-evidence
+      - database
+      - terraform
+      - bicep
+      - caf
+  - id: storage-lifecycle-management
+    title: Azure Storage Lifecycle Management
+    category: storage
+    status: implemented
+    path: storage/storage-lifecycle-mgmt/
+    source: https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview
+    origin: custom
+    description: >
+      StorageV2 GRS with lifecycle management policy. Tiering to Cool (30d), Archive (90d),
+      Delete (365d). Separate logs prefix rule. Versioning and change feed enabled.
+    tags:
+      - storage
+      - lifecycle-management
+      - blob
+      - cost-optimisation
+      - terraform
+      - bicep
+      - caf
+  - id: compute-service-fabric-managed
+    title: Azure Service Fabric Managed Cluster
+    category: compute
+    status: implemented
+    path: compute/service-fabric-managed/
+    source: https://learn.microsoft.com/en-us/azure/service-fabric/overview-managed-cluster
+    origin: custom
+    description: >
+      Service Fabric Managed Cluster (Basic SKU) with primary node type (3x Standard_D2s_v3).
+      Windows Server 2022, 128GB data disk, LB rule on port 443.
+    tags:
+      - service-fabric
+      - managed-cluster
+      - microservices
+      - stateful
+      - compute
+      - terraform
+      - bicep
+      - caf
+  - id: industry-azure-orbital
+    title: Azure Orbital Ground Station
+    category: industry
+    status: implemented
+    path: industry/azure-orbital/
+    source: https://learn.microsoft.com/en-us/azure/orbital/overview
+    origin: custom
+    description: >
+      Azure Orbital spacecraft registration with NORAD ID, TLE data, and S-band downlink link.
+      Ground station as a service for LEO satellite telemetry.
+    tags:
+      - orbital
+      - ground-station
+      - satellite
+      - industry
+      - terraform
+      - bicep
+      - caf
+  - id: industry-iot-hub-dps
+    title: Azure IoT Hub Device Provisioning Service
+    category: industry
+    status: implemented
+    path: industry/iot-hub-dps/
+    source: https://learn.microsoft.com/en-us/azure/iot-dps/about-iot-dps
+    origin: custom
+    description: >
+      IoT Hub S1 with DPS (hashed allocation). Zero-touch device provisioning pattern
+      with linked hub for automatic device registration.
+    tags:
+      - iot-hub
+      - dps
+      - device-provisioning
+      - industry
+      - terraform
+      - bicep
+      - caf
+  - id: security-defender-for-iot
+    title: Azure Defender for IoT
+    category: security
+    status: implemented
+    path: security/defender-for-iot/
+    source: https://learn.microsoft.com/en-us/azure/defender-for-iot/organizations/overview
+    origin: custom
+    description: >
+      Defender for IoT Security Solution on IoT Hub S1. All 15 recommendations enabled,
+      90-day Log Analytics retention, raw events export.
+    tags:
+      - defender
+      - iot
+      - security
+      - threat-detection
+      - terraform
+      - bicep
+      - caf
+  - id: security-managed-identity-federation
+    title: Azure Managed Identity Federation (Workload Identity)
+    category: security
+    status: implemented
+    path: security/managed-identity-federation/
+    source: https://learn.microsoft.com/en-us/azure/active-directory/workload-identities/workload-identity-federation
+    origin: custom
+    description: >
+      User-assigned managed identity with OIDC federated identity credential for AKS workload identity.
+      Storage Blob Data Reader RBAC assignment. Passwordless auth pattern.
+    tags:
+      - managed-identity
+      - workload-identity
+      - federation
+      - oidc
+      - security
+      - terraform
+      - bicep
+      - caf
+  - id: networking-firewall-premium
+    title: Azure Firewall Premium
+    category: networking
+    status: implemented
+    path: networking/firewall-premium/
+    source: https://learn.microsoft.com/en-us/azure/firewall/premium-features
+    origin: custom
+    description: >
+      Azure Firewall Premium with IDPS Alert mode, management subnet, Premium policy.
+      Diagnostic settings for all 4 log categories to 90-day Log Analytics workspace.
+    tags:
+      - firewall
+      - premium
+      - idps
+      - networking
+      - security
+      - terraform
+      - bicep
+      - caf
+  - id: networking-private-link-service
+    title: Azure Private Link Service
+    category: networking
+    status: implemented
+    path: networking/private-link-service/
+    source: https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview
+    origin: custom
+    description: >
+      Private Link Service with Standard ILB and NAT IP configuration. Provider subnet with
+      network policies disabled. Service alias for consumer Private Endpoint connections.
+    tags:
+      - private-link
+      - private-link-service
+      - networking
+      - terraform
+      - bicep
+      - caf
+  - id: networking-agic-aks
+    title: Azure Application Gateway Ingress Controller (AGIC) on AKS
+    category: networking
+    status: implemented
+    path: networking/agic-aks/
+    source: https://learn.microsoft.com/en-us/azure/application-gateway/ingress-controller-overview
+    origin: custom
+    description: >
+      AKS with AGIC add-on and WAF_v2 Application Gateway. Azure CNI, system identity,
+      OWASP 3.2 WAF in Detection mode.
+    tags:
+      - agic
+      - aks
+      - application-gateway
+      - waf
+      - ingress
+      - networking
+      - terraform
+      - bicep
+      - caf
+  - id: devops-image-builder
+    title: Azure Image Builder
+    category: devops
+    status: implemented
+    path: devops/image-builder/
+    source: https://learn.microsoft.com/en-us/azure/virtual-machines/image-builder-overview
+    origin: custom
+    description: >
+      Azure Image Builder with Shared Image Gallery. Ubuntu 22.04 LTS hardening template,
+      user-assigned identity, versioned SIG distribution.
+    tags:
+      - image-builder
+      - shared-image-gallery
+      - vm-images
+      - devops
+      - terraform
+      - bicep
+      - caf
+  - id: devops-azure-dev-box
+    title: Azure Dev Box
+    category: devops
+    status: implemented
+    path: devops/azure-dev-box/
+    source: https://learn.microsoft.com/en-us/azure/dev-box/overview-what-is-microsoft-dev-box
+    origin: custom
+    description: >
+      Azure Dev Center with Dev Box project. Cloud-hosted developer workstations.
+      System-assigned identity on Dev Center.
+    tags:
+      - dev-box
+      - devcenter
+      - developer-experience
+      - devops
+      - terraform
+      - bicep
+      - caf
+  - id: azure-deployment-environments
+    name: Azure Deployment Environments
+    category: devops
+    path: devops/deployment-environments/
+    status: implemented
+    description: Self-service cloud environments for development teams with governance guardrails
+    source: https://learn.microsoft.com/en-us/azure/deployment-environments/overview-what-is-azure-deployment-environments
+    origin: custom
+    tags:
+      - deployment-environments
+      - devcenter
+      - developer-experience
+      - devops
+      - terraform
+      - bicep
+      - caf
+  - id: azure-chaos-studio
+    name: Azure Chaos Studio
+    category: devops
+    path: devops/chaos-studio/
+    status: implemented
+    description: Resilience testing via controlled fault injection using Azure Chaos Studio
+    source: https://learn.microsoft.com/en-us/azure/chaos-studio/chaos-studio-overview
+    origin: custom
+    tags:
+      - chaos-studio
+      - chaos-engineering
+      - resilience
+      - sre
+      - terraform
+      - bicep
+      - caf
+  - id: azure-lab-services
+    name: Azure Lab Services
+    category: devops
+    path: devops/lab-services/
+    status: implemented
+    description: On-demand lab environments for training and education with auto-shutdown and quota controls
+    source: https://learn.microsoft.com/en-us/azure/lab-services/lab-services-overview
+    origin: custom
+    tags:
+      - lab-services
+      - education
+      - training
+      - devops
+      - terraform
+      - bicep
+      - caf
+  - id: azure-migrate
+    name: Azure Migrate
+    category: hybrid
+    path: hybrid/azure-migrate/
+    status: implemented
+    description: Cloud migration assessment and planning hub with Log Analytics and storage
+    source: https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview
+    origin: custom
+    tags:
+      - azure-migrate
+      - migration
+      - hybrid
+      - assessment
+      - terraform
+      - bicep
+      - caf
+  - id: azure-advisor
+    name: Azure Advisor + Recommendations
+    category: governance
+    path: governance/azure-advisor/
+    status: implemented
+    description: Proactive recommendation alerts using Azure Advisor with Monitor Action Groups
+    source: https://learn.microsoft.com/en-us/azure/advisor/advisor-overview
+    origin: custom
+    tags:
+      - azure-advisor
+      - recommendations
+      - governance
+      - monitoring
+      - terraform
+      - bicep
+      - caf
+  - id: azure-resource-graph
+    name: Azure Resource Graph
+    category: governance
+    path: governance/resource-graph/
+    status: implemented
+    description: Resource inventory and KQL queries stored as shared queries for team reuse
+    source: https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview
+    origin: custom
+    tags:
+      - resource-graph
+      - kql
+      - governance
+      - inventory
+      - terraform
+      - bicep
+      - caf
+  - id: azure-blueprints
+    name: Azure Blueprints
+    category: governance
+    path: governance/azure-blueprints/
+    status: implemented
+    description: Governance scaffolding (deprecated Nov 2026 � migrate to Bicep/Terraform modules)
+    source: https://learn.microsoft.com/en-us/azure/governance/blueprints/overview
+    origin: custom
+    tags:
+      - azure-blueprints
+      - governance
+      - scaffolding
+      - deprecated
+      - terraform
+      - bicep
+      - caf
+  - id: azure-management-groups
+    name: Azure Management Groups
+    category: governance
+    path: governance/management-groups/
+    status: implemented
+    description: CAF enterprise-scale management group hierarchy for policy and RBAC inheritance
+    source: https://learn.microsoft.com/en-us/azure/governance/management-groups/overview
+    origin: custom
+    tags:
+      - management-groups
+      - governance
+      - caf
+      - enterprise-scale
+      - terraform
+      - bicep
+  - id: arc-kubernetes
+    name: Azure Arc-enabled Kubernetes
+    category: hybrid
+    path: hybrid/arc-kubernetes/
+    status: implemented
+    description: Extend Azure management to on-premises and multi-cloud Kubernetes clusters via Arc
+    source: https://learn.microsoft.com/en-us/azure/azure-arc/kubernetes/overview
+    origin: custom
+    tags:
+      - azure-arc
+      - kubernetes
+      - hybrid
+      - gitops
+      - terraform
+      - bicep
+      - caf
+  - id: arc-sql-server
+    name: Azure Arc-enabled SQL Server
+    category: hybrid
+    path: hybrid/arc-sql-server/
+    status: implemented
+    description: Extend Azure SQL management to on-premises SQL Server instances via Arc
+    source: https://learn.microsoft.com/en-us/sql/sql-server/azure-arc/overview
+    origin: custom
+    tags:
+      - azure-arc
+      - sql-server
+      - hybrid
+      - terraform
+      - bicep
+      - caf
+  - id: azure-site-recovery--disaster-recovery-site-recovery
+    legacy_id: azure-site-recovery
+    name: Azure Site Recovery
+    category: disaster-recovery
+    path: disaster-recovery/site-recovery/
+    status: implemented
+    description: VM replication and automated failover across Azure regions
+    source: https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview
+    origin: custom
+    tags:
+      - site-recovery
+      - disaster-recovery
+      - bcdr
+      - terraform
+      - bicep
+      - caf
+  - id: azure-backup-vault
+    name: Azure Backup Vault
+    category: disaster-recovery
+    path: disaster-recovery/backup-vault/
+    status: implemented
+    description: Modern backup vault (DataProtection API) for Blobs, Disks, AKS, and PostgreSQL
+    source: https://learn.microsoft.com/en-us/azure/backup/backup-vault-overview
+    origin: custom
+    tags:
+      - backup-vault
+      - disaster-recovery
+      - data-protection
+      - terraform
+      - bicep
+      - caf
+  - id: azure-vpn-gateway
+    name: Azure VPN Gateway
+    category: networking
+    path: networking/vpn-gateway/
+    status: implemented
+    description: Site-to-site IPsec VPN connectivity between on-premises and Azure VNets
+    source: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways
+    origin: custom
+    tags:
+      - vpn-gateway
+      - networking
+      - hybrid
+      - ipsec
+      - terraform
+      - bicep
+      - caf
+  - id: azure-load-balancer-internal
+    name: Azure Load Balancer Internal
+    category: networking
+    path: networking/load-balancer-internal/
+    status: implemented
+    description: Internal Standard Load Balancer for private backend tier traffic distribution
+    source: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-internal-overview
+    origin: custom
+    tags:
+      - load-balancer
+      - networking
+      - internal
+      - terraform
+      - bicep
+      - caf
+  - id: azure-application-gateway-v2
+    name: Azure Application Gateway v2
+    category: networking
+    path: networking/application-gateway-v2/
+    status: implemented
+    description: WAF-enabled Application Gateway v2 for L7 load balancing and OWASP protection
+    source: https://learn.microsoft.com/en-us/azure/application-gateway/overview
+    origin: custom
+    tags:
+      - application-gateway
+      - waf
+      - networking
+      - l7-load-balancer
+      - terraform
+      - bicep
+      - caf
+  - id: azure-ai-search
+    name: Azure AI Search
+    category: ai-ml
+    path: ai-ml/azure-search/
+    status: implemented
+    description: Managed search-as-a-service with semantic AI ranking (formerly Cognitive Search)
+    source: https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search
+    origin: custom
+    tags:
+      - azure-search
+      - cognitive-search
+      - ai-ml
+      - semantic-search
+      - terraform
+      - bicep
+      - caf
+  - id: azure-document-intelligence
+    name: Azure Document Intelligence
+    category: ai-ml
+    path: ai-ml/azure-form-recognizer/
+    status: implemented
+    description: ML-powered document extraction for invoices, receipts, and custom forms
+    source: https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview
+    origin: custom
+    tags:
+      - document-intelligence
+      - form-recognizer
+      - ai-ml
+      - cognitive-services
+      - terraform
+      - bicep
+      - caf
+  - id: azure-video-indexer
+    name: Azure Video Indexer
+    category: ai-ml
+    path: ai-ml/azure-video-indexer/
+    status: implemented
+    description: AI-powered video analysis for transcription, faces, topics, and sentiment
+    source: https://learn.microsoft.com/en-us/azure/azure-video-indexer/video-indexer-overview
+    origin: custom
+    tags:
+      - video-indexer
+      - ai-ml
+      - media
+      - cognitive-services
+      - terraform
+      - bicep
+      - caf
+  - id: azure-key-vault-advanced
+    name: Azure Key Vault Advanced
+    category: security
+    path: security/azure-key-vault-advanced/
+    status: implemented
+    description: Production-grade Key Vault Premium with HSM, purge protection, RBAC, and private access
+    source: https://learn.microsoft.com/en-us/azure/key-vault/general/security-features
+    origin: custom
+    tags:
+      - key-vault
+      - security
+      - hsm
+      - private-endpoint
+      - terraform
+      - bicep
+      - caf
+  - id: azure-synapse-analytics-workspace
+    name: Azure Synapse Analytics
+    category: data
+    path: data/azure-synapse-analytics/
+    status: implemented
+    description: Unified analytics workspace with ADLS Gen2, SQL pools, and Spark
+    source: https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is
+    origin: custom
+    tags:
+      - synapse
+      - data-analytics
+      - spark
+      - data-warehouse
+      - terraform
+      - bicep
+      - caf
+  - id: azure-databricks
+    name: Azure Databricks
+    category: data
+    path: data/azure-databricks/
+    status: implemented
+    description: Apache Spark-based analytics platform with Premium workspace and Unity Catalog
+    source: https://learn.microsoft.com/en-us/azure/databricks/introduction/
+    origin: custom
+    tags:
+      - databricks
+      - spark
+      - data-analytics
+      - terraform
+      - bicep
+      - caf
+  - id: azure-data-factory
+    name: Azure Data Factory
+    category: data
+    path: data/azure-data-factory/
+    status: implemented
+    description: Serverless data integration and ETL/ELT pipelines with system identity
+    source: https://learn.microsoft.com/en-us/azure/data-factory/introduction
+    origin: custom
+    tags:
+      - data-factory
+      - etl
+      - data-integration
+      - terraform
+      - bicep
+      - caf
+  - id: azure-purview
+    name: Microsoft Purview
+    category: data
+    path: data/azure-purview/
+    status: implemented
+    description: Unified data governance, cataloging, and lineage with Microsoft Purview
+    source: https://learn.microsoft.com/en-us/azure/purview/overview
+    origin: custom
+    tags:
+      - purview
+      - data-governance
+      - data-catalog
+      - lineage
+      - terraform
+      - bicep
+      - caf
+  - id: azure-hdinsight
+    name: Azure HDInsight
+    category: data
+    path: data/azure-hdinsight/
+    status: implemented
+    description: Managed Hadoop/Spark clusters for big data processing with ADLS Gen2 storage
+    source: https://learn.microsoft.com/en-us/azure/hdinsight/hdinsight-overview
+    origin: custom
+    tags:
+      - hdinsight
+      - hadoop
+      - spark
+      - big-data
+      - terraform
+      - bicep
+      - caf
+  - id: azure-stream-analytics
+    name: Azure Stream Analytics
+    category: data
+    path: data/stream-analytics/
+    status: implemented
+    description: Real-time stream processing with SQL queries over IoT and event data
+    source: https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-introduction
+    origin: custom
+    tags:
+      - stream-analytics
+      - real-time
+      - iot
+      - event-processing
+      - terraform
+      - bicep
+      - caf
+  - id: azure-container-instances
+    name: Azure Container Instances
+    category: compute
+    path: compute/azure-container-instances/
+    status: implemented
+    description: Serverless on-demand container execution without VM management
+    source: https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview
+    origin: custom
+    tags:
+      - container-instances
+      - aci
+      - compute
+      - serverless
+      - terraform
+      - bicep
+      - caf
+  - id: azure-apim-developer-portal
+    name: Azure API Management Developer Portal
+    category: web
+    path: web/api-management-developer-portal/
+    status: implemented
+    description: API gateway with developer portal for API discovery, testing, and subscription
+    source: https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts
+    origin: custom
+    tags:
+      - api-management
+      - developer-portal
+      - web
+      - gateway
+      - terraform
+      - bicep
+      - caf
+  - id: azure-event-grid
+    name: Azure Event Grid
+    category: integration
+    path: integration/azure-event-grid/
+    status: implemented
+    description: Event-driven publish-subscribe messaging with custom topics and queue subscriptions
+    source: https://learn.microsoft.com/en-us/azure/event-grid/overview
+    origin: custom
+    tags:
+      - event-grid
+      - integration
+      - pub-sub
+      - event-driven
+      - terraform
+      - bicep
+      - caf
+  - id: azure-batch
+    name: Azure Batch
+    category: compute
+    path: compute/azure-batch/
+    status: implemented
+    description: Large-scale parallel and HPC workload processing with Azure Batch
+    source: https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview
+    origin: custom
+    tags:
+      - azure-batch
+      - hpc
+      - compute
+      - parallel
+      - terraform
+      - bicep
+      - caf
+  - id: azure-communication-services--integration-azure-communication-services
+    legacy_id: azure-communication-services
+    name: Azure Communication Services
+    category: integration
+    path: integration/azure-communication-services/
+    status: implemented
+    description: Multi-channel communications platform (SMS, email, voice, chat) embedded in apps
+    source: https://learn.microsoft.com/en-us/azure/communication-services/overview
+    origin: custom
+    tags:
+      - communication-services
+      - sms
+      - email
+      - chat
+      - integration
+      - terraform
+      - bicep
+      - caf
+  - id: azure-cyclecloud
+    name: Azure CycleCloud
+    category: compute
+    path: compute/azure-cyclecloud/
+    status: implemented
+    description: HPC cluster orchestration with auto-scaling compute nodes and scheduler support
+    source: https://learn.microsoft.com/en-us/azure/cyclecloud/overview
+    origin: custom
+    tags:
+      - cyclecloud
+      - hpc
+      - compute
+      - auto-scaling
+      - terraform
+      - bicep
+      - caf
+  - id: azure-vmss-autoscale
+    name: Azure VMSS Autoscale
+    category: compute
+    path: compute/azure-vmss-autoscale/
+    status: implemented
+    description: Virtual Machine Scale Sets with CPU-based autoscaling for elastic compute
+    source: https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview
+    origin: custom
+    tags:
+      - vmss
+      - autoscale
+      - compute
+      - elastic
+      - terraform
+      - bicep
+      - caf
+  - id: azure-hpc-cache
+    name: Azure HPC Cache
+    category: compute
+    path: compute/azure-hpc-cache/
+    status: implemented
+    description: High-throughput NFS caching for HPC workloads with sub-millisecond latency
+    source: https://learn.microsoft.com/en-us/azure/hpc-cache/hpc-cache-overview
+    origin: custom
+    tags:
+      - hpc-cache
+      - hpc
+      - nfs
+      - caching
+      - terraform
+      - bicep
+      - caf
+  - id: azure-route-server
+    name: Azure Route Server
+    category: networking
+    path: networking/azure-route-server/
+    status: implemented
+    description: Dynamic BGP routing between NVAs and Azure VNets via Route Server
+    source: https://learn.microsoft.com/en-us/azure/route-server/overview
+    origin: custom
+    tags:
+      - route-server
+      - bgp
+      - networking
+      - nva
+      - terraform
+      - bicep
+      - caf
+  - id: azure-virtual-network-manager
+    name: Azure Virtual Network Manager
+    category: networking
+    path: networking/azure-virtual-network-manager/
+    status: implemented
+    description: Centralized VNet governance with connectivity configurations and security admin rules
+    source: https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview
+    origin: custom
+    tags:
+      - virtual-network-manager
+      - networking
+      - governance
+      - connectivity
+      - terraform
+      - bicep
+      - caf
+  - id: azure-private-dns-resolver
+    name: Azure Private DNS Resolver
+    category: networking
+    path: networking/azure-private-dns-resolver/
+    status: implemented
+    description: Conditional DNS forwarding for hybrid DNS resolution without custom DNS VMs
+    source: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview
+    origin: custom
+    tags:
+      - private-dns-resolver
+      - dns
+      - networking
+      - hybrid
+      - terraform
+      - bicep
+      - caf
+  - id: azure-firewall-manager
+    pattern: 201
+    name: Azure Firewall Manager
+    category: networking
+    path: networking/azure-firewall-manager
+    description: Centralized Azure Firewall policy management with Premium tier, threat intelligence, and Log Analytics integration.
+    tags:
+      - firewall-manager
+      - firewall-policy
+      - premium
+      - networking
+      - terraform
+      - bicep
+      - caf
+  - id: azure-ddos-ip-protection
+    pattern: 202
+    name: Azure DDoS IP Protection
+    category: security
+    path: security/azure-ddos-ip-protection
+    description: Azure DDoS Protection Plan attached to a VNet for volumetric and protocol attack mitigation.
+    tags:
+      - ddos
+      - networking
+      - security
+      - terraform
+      - bicep
+      - caf
+  - id: microsoft-defender-for-cloud
+    pattern: 203
+    name: Microsoft Defender for Cloud
+    category: security
+    path: security/microsoft-defender-for-cloud
+    description: Security posture management and threat protection with Microsoft Defender for Cloud.
+    tags:
+      - defender
+      - cspm
+      - security
+      - threat-protection
+      - terraform
+      - bicep
+      - caf
+  - id: azure-attestation
+    pattern: 204
+    name: Azure Attestation
+    category: security
+    path: security/azure-attestation
+    description: Cryptographic verification of trusted execution environments (SGX, TDX, TPM).
+    tags:
+      - attestation
+      - sgx
+      - tdx
+      - security
+      - terraform
+      - bicep
+      - caf
+  - id: azure-sql-managed-instance-auto
+    pattern: 205
+    name: Azure SQL Managed Instance Auto-failover
+    category: database
+    path: database/azure-sql-managed-instance-auto
+    description: SQL Managed Instance with VNet isolation, GP_Gen5 SKU, and system-assigned identity.
+    tags:
+      - sql-managed-instance
+      - sql-mi
+      - database
+      - high-availability
+      - terraform
+      - bicep
+      - caf
+  - id: azure-cosmosdb-cassandra
+    pattern: 206
+    name: Azure CosmosDB Cassandra API
+    category: database
+    path: database/azure-cosmosdb-cassandra
+    description: Cosmos DB with Cassandra API, multi-region geo-replication, bounded staleness consistency.
+    tags:
+      - cosmos-db
+      - cassandra
+      - multi-region
+      - database
+      - terraform
+      - bicep
+      - caf
+  - id: azure-postgresql-geo-redundant
+    pattern: 207
+    name: Azure PostgreSQL Geo-Redundant
+    category: database
+    path: database/azure-postgresql-geo-redundant
+    description: PostgreSQL Flexible Server with geo-redundant backup and zone-redundant HA.
+    tags:
+      - postgresql
+      - geo-redundant
+      - high-availability
+      - database
+      - terraform
+      - bicep
+      - caf
+  - id: azure-file-sync
+    pattern: 208
+    name: Azure File Sync
+    category: storage
+    path: storage/azure-file-sync
+    description: Azure File Sync for cloud tiering and multi-site file synchronization.
+    tags: [file-sync, storage, hybrid, terraform, bicep, caf]
+  - id: azure-storage-account-secure
+    pattern: 209
+    name: Azure Storage Account Secure
+    category: storage
+    path: storage/azure-storage-account-secure
+    description: Hardened Azure Storage Account with GRS, private networking, versioning, and access key disabled.
+    tags: [storage, security, hardened, terraform, bicep, caf]
+  - id: azure-backup-blobs
+    pattern: 210
+    name: Azure Backup for Blobs
+    category: storage
+    path: storage/azure-backup-blobs
+    description: Azure Backup Vault with operational backup policy for Azure Blob Storage.
+    tags: [backup, blobs, storage, data-protection, terraform, bicep, caf]
+  - id: azure-static-web-apps-api
+    pattern: 211
+    name: Azure Static Web Apps + API
+    category: web
+    path: web/azure-static-web-apps-api
+    description: Azure Static Web Apps Standard with Application Insights for JAMstack apps with API.
+    tags: [static-web-apps, jamstack, serverless, web, terraform, bicep, caf]
+  - id: azure-app-service-environment
+    pattern: 212
+    name: Azure App Service Environment
+    category: web
+    path: web/azure-app-service-environment
+    description: ASEv3 ILB for high-isolation web hosting in a dedicated VNet.
+    tags: [ase, app-service-environment, isolation, web, terraform, bicep, caf]
+  - id: azure-front-door-cdn
+    pattern: 213
+    name: Azure Front Door CDN
+    category: web
+    path: web/azure-front-door-cdn
+    description: Azure Front Door Standard with CDN, origin group, and HTTPS-only routing.
+    tags: [front-door, cdn, waf, web, terraform, bicep, caf]
+  - id: azure-logic-apps-consumption
+    pattern: 214
+    name: Azure Logic Apps Consumption
+    category: integration
+    path: integration/azure-logic-apps-consumption
+    description: Serverless Logic Apps Consumption workflow with system-assigned identity.
+    tags: [logic-apps, consumption, workflow, integration, terraform, bicep, caf]
+  - id: azure-service-bus-geo-dr
+    pattern: 215
+    name: Azure Service Bus Geo-DR
+    category: integration
+    path: integration/azure-service-bus-geo-dr
+    description: Service Bus Premium with Geo-DR pairing across East US 2 and West US 2.
+    tags: [service-bus, geo-dr, integration, terraform, bicep, caf]
+  - id: azure-notification-hubs
+    pattern: 216
+    name: Azure Notification Hubs
+    category: integration
+    path: integration/azure-notification-hubs
+    description: Multi-platform push notification infrastructure (iOS, Android, Windows).
+    tags: [notification-hubs, push, mobile, integration, terraform, bicep, caf]
+  - id: azure-applied-ai-services
+    pattern: 217
+    name: Azure Applied AI Services
+    category: ai-ml
+    path: ai-ml/azure-applied-ai-services
+    description: Language and Computer Vision Applied AI services with system-assigned identity.
+    tags: [language, computer-vision, applied-ai, cognitive-services, ai-ml, terraform, bicep, caf]
+  - id: azure-openai-embeddings
+    pattern: 218
+    name: Azure OpenAI Embeddings
+    category: ai-ml
+    path: ai-ml/azure-openai-embeddings
+    description: Azure OpenAI text-embedding-ada-002 for vector search and RAG pipelines.
+    tags: [openai, embeddings, vector-search, rag, ai-ml, terraform, bicep, caf]
+  - id: azure-machine-learning-studio
+    pattern: 219
+    name: Azure Machine Learning Studio
+    category: ai-ml
+    path: ai-ml/azure-machine-learning-studio
+    description: AML Workspace with storage, Key Vault, and App Insights for ML workloads.
+    tags: [machine-learning, aml, mlops, ai-ml, terraform, bicep, caf]
+  - id: azure-monitor-logs
+    pattern: 220
+    name: Azure Monitor Logs
+    category: devops
+    path: devops/azure-monitor-logs
+    description: Centralized Log Analytics Workspace with Container Insights and VM Insights.
+    tags: [monitor, log-analytics, observability, devops, terraform, bicep, caf]
+  - id: azure-dashboard
+    pattern: 221
+    name: Azure Dashboard
+    category: devops
+    path: devops/azure-dashboard
+    description: Azure Portal Dashboard for centralized operational visibility.
+    tags: [dashboard, portal, monitoring, devops, terraform, bicep, caf]
+  - id: azure-load-testing
+    pattern: 222
+    name: Azure Load Testing
+    category: devops
+    path: devops/azure-load-testing-new
+    description: Azure Load Testing service for performance and scalability validation.
+    tags: [load-testing, performance, jmeter, devops, terraform, bicep, caf]
+  - id: azure-policy-initiatives
+    pattern: 223
+    name: Azure Policy Initiatives
+    category: governance
+    path: governance/azure-policy-initiatives
+    description: Custom Policy Set Definition for CAF baseline governance.
+    tags: [policy, initiatives, compliance, governance, terraform, bicep, caf]
+  - id: azure-tags-governance
+    pattern: 224
+    name: Azure Tags Governance
+    category: governance
+    path: governance/azure-tags-governance
+    description: Policy-based tag inheritance from Resource Group to child resources.
+    tags: [tags, governance, policy, terraform, bicep, caf]
+  - id: azure-managed-grafana
+    pattern: 225
+    name: Azure Managed Grafana
+    category: devops
+    path: devops/azure-managed-grafana
+    description: Azure Managed Grafana Standard with Azure Monitor Workspace for Prometheus metrics.
+    tags: [grafana, prometheus, monitoring, devops, terraform, bicep, caf]
+  - id: azure-data-explorer
+    pattern: 226
+    name: Azure Data Explorer
+    category: data
+    path: data/azure-data-explorer
+    description: ADX cluster with telemetry database for high-throughput KQL analytics.
+    tags: [data-explorer, kusto, kql, analytics, data, terraform, bicep, caf]
+  - id: azure-digital-twins
+    pattern: 227
+    name: Azure Digital Twins
+    category: compute
+    path: compute/azure-digital-twins
+    description: Azure Digital Twins for IoT/environment modeling with Event Hubs routing.
+    tags: [digital-twins, iot, dtdl, compute, terraform, bicep, caf]
+  - id: azure-spring-apps
+    pattern: 228
+    name: Azure Spring Apps
+    category: compute
+    path: compute/azure-spring-apps
+    description: Azure Spring Apps (Basic B0) for Java microservices hosting — retiring March 2028.
+    tags: [spring-apps, java, microservices, compute, terraform, bicep, caf]
+  - id: azure-container-apps-jobs
+    pattern: 229
+    name: Azure Container Apps Jobs
+    category: compute
+    path: compute/azure-container-apps-jobs
+    description: Container Apps Jobs for scheduled or event-driven batch container workloads.
+    tags: [container-apps, jobs, batch, keda, compute, terraform, bicep, caf]
+  - id: azure-kubernetes-fleet
+    pattern: 230
+    name: Azure Kubernetes Fleet Manager
+    category: compute
+    path: compute/azure-kubernetes-fleet
+    description: AKS Fleet Manager for multi-cluster governance and workload propagation.
+    tags: [aks, fleet, multi-cluster, kubernetes, compute, terraform, bicep, caf]
+  - id: azure-confidential-computing--security-azure-confidential-computing
+    legacy_id: azure-confidential-computing
+    pattern: 231
+    name: Azure Confidential Computing (SGX VMs)
+    category: security
+    path: security/azure-confidential-computing
+    description: Intel SGX DCsv3-series confidential VMs with hardware TEE, managed identity, and isolated subnet.
+    tags: [confidential-computing, sgx, tee, dcv3, security, terraform, bicep, caf]
+  - id: azure-red-hat-openshift
+    pattern: 232
+    name: Azure Red Hat OpenShift (ARO)
+    category: compute
+    path: compute/azure-red-hat-openshift
+    description: Managed OpenShift 4.13 cluster with dedicated master/worker subnets, public API, and ingress.
+    tags: [aro, openshift, kubernetes, redhat, compute, terraform, bicep, caf]
+  - id: azure-vmware-solution
+    pattern: 233
+    name: Azure VMware Solution (AVS)
+    category: hybrid
+    path: hybrid/azure-vmware-solution
+    description: AVS private cloud with AV36 3-node management cluster, /22 network block, and internet-disabled egress.
+    tags: [avs, vmware, vsphere, hybrid, terraform, bicep, caf]
+  - id: arc-data-services
+    pattern: 234
+    name: Azure Arc-enabled Data Services
+    category: hybrid
+    path: hybrid/arc-data-services
+    description: Arc Data Controller with Log Analytics, supporting Arc SQL MI and Arc PostgreSQL on any Kubernetes.
+    tags: [arc, data-services, sql-mi, postgresql, hybrid, terraform, bicep, caf]
+  - id: entra-external-id
+    pattern: 235
+    name: Microsoft Entra External ID (B2C)
+    category: security
+    path: security/entra-external-id
+    description: Azure AD B2C tenant (PremiumP1) for CIAM with user flows, MFA, and social identity providers.
+    tags: [b2c, entra, ciam, identity, security, terraform, bicep, caf]
+  - id: azure-ai-foundry
+    pattern: 236
+    name: Azure AI Foundry
+    category: ai-ml
+    path: ai-ml/azure-ai-foundry
+    description: AI Foundry Hub + Project with Storage, Key Vault, and Application Insights for enterprise AI development.
+    tags: [ai-foundry, ai-studio, hub, project, ai-ml, terraform, bicep, caf]
+  - id: azure-container-storage
+    pattern: 237
+    name: Azure Container Storage
+    category: storage
+    path: storage/azure-container-storage
+    description: AKS cluster with Azure Container Storage extension for NVMe/SCSI persistent volumes for stateful workloads.
+    tags: [container-storage, aks, nvme, persistent-volumes, storage, terraform, bicep, caf]
+  - id: azure-elastic-san
+    pattern: 238
+    name: Azure Elastic SAN
+    category: storage
+    path: storage/azure-elastic-san
+    description: Elastic SAN with Premium_LRS SKU, iSCSI volume group, and 256 GiB volume for consolidated block storage.
+    tags: [elastic-san, iscsi, block-storage, storage, terraform, bicep, caf]
+  - id: azure-payment-hsm
+    pattern: 239
+    name: Azure Payment HSM
+    category: security
+    path: security/azure-payment-hsm
+    description: Thales payShield 10K dedicated HSM for PCI-DSS payment key management in an isolated delegated subnet.
+    tags: [payment-hsm, hsm, pci-dss, thales, security, terraform, bicep, caf]
+  - id: backup-vms
+    pattern: 240
+    name: Azure Backup for VMs
+    category: disaster-recovery
+    path: disaster-recovery/backup-vms
+    description: Recovery Services Vault with daily VM backup policy, tiered retention, soft delete, and MSI.
+    tags: [backup, rsv, vm-backup, disaster-recovery, terraform, bicep, caf]
+  - id: site-recovery-avs
+    pattern: 241
+    name: Azure Site Recovery for AVS
+    category: disaster-recovery
+    path: disaster-recovery/site-recovery-avs
+    description: ASR infrastructure (RSV, fabrics, replication policy, container mapping) for AVS cross-region DR.
+    tags: [asr, site-recovery, avs, dr, disaster-recovery, terraform, bicep, caf]
+  - id: multi-region-active-active
+    pattern: 242
+    name: Multi-region Active-Active
+    category: reliability
+    path: reliability/multi-region-active-active
+    description: Azure Front Door + 2x App Service in separate regions with equal weight active-active traffic routing.
+    tags: [multi-region, active-active, front-door, app-service, reliability, terraform, bicep, caf]
+  - id: availability-zones
+    pattern: 243
+    name: Availability Zones Pattern
+    category: reliability
+    path: reliability/availability-zones
+    description: Zone-redundant Standard LB, zone-balanced VMSS (zones 1-3), and Premium Redis across 3 AZs.
+    tags: [availability-zones, vmss, load-balancer, redis, reliability, terraform, bicep, caf]
+  - id: azure-operator-nexus
+    pattern: 244
+    name: Azure Operator Nexus
+    category: industry
+    path: industry/azure-operator-nexus
+    description: Telco-grade on-premises bare-metal cluster with Network Fabric Controller for 5G and RAN workloads.
+    tags: [operator-nexus, telco, 5g, network-cloud, industry, terraform, bicep, caf]
+  - id: cyclecloud-slurm
+    pattern: 245
+    name: Azure CycleCloud + Slurm
+    category: hpc
+    path: hpc/cyclecloud-slurm
+    description: CycleCloud scheduler VM with Premium FileStorage and Slurm-ready HPC VNet for autoscaling HPC clusters.
+    tags: [cyclecloud, slurm, hpc, mpi, compute, terraform, bicep, caf]
+  - id: waf-governance
+    pattern: 246
+    name: Azure Well-Architected Governance
+    category: governance
+    path: governance/waf-governance
+    description: WAF governance with Log Analytics (90d), Monitor Action Group, and diagnostic settings for assessment telemetry.
+    tags: [waf, well-architected, governance, log-analytics, monitor, terraform, bicep, caf]
+  - id: sovereign-landing-zone
+    pattern: 247
+    name: Azure Sovereign Landing Zone
+    category: governance
+    path: governance/sovereign-landing-zone
+    description: Sovereign LZ with 365-day Log Analytics, Premium KV with purge protection, and allowed-locations policy.
+    tags: [sovereign, government, fedramp, landing-zone, governance, terraform, bicep, caf]
+  - id: apim-event-grid-fanout
+    pattern: 248
+    name: Multi-region APIM + Event Grid Fanout
+    category: integration
+    path: integration/apim-event-grid-fanout
+    description: APIM gateway publishing events to Event Grid topic with multi-subscriber fanout via webhooks.
+    tags: [apim, event-grid, fanout, integration, event-driven, terraform, bicep, caf]
+  - id: apim-internal-vnet
+    pattern: 249
+    name: Azure API Management Internal VNet
+    category: networking
+    path: networking/apim-internal-vnet
+    description: APIM Developer in Internal VNet mode with private-only gateway, no public endpoint.
+    tags: [apim, internal-vnet, api-gateway, networking, terraform, bicep, caf]
+  - id: private-endpoint-hub
+    pattern: 250
+    name: Azure Private Endpoint Hub
+    category: networking
+    path: networking/private-endpoint-hub
+    description: Centralized hub VNet with 12 private DNS zones, DNS Private Resolver, and private endpoints for Storage/KV.
+    tags: [private-endpoint, private-link, dns, hub-spoke, networking, terraform, bicep, caf]
+  - id: azure-sentinel
+    pattern: 251
+    name: Azure Monitor SIEM (Sentinel)
+    category: security
+    path: security/azure-sentinel
+    description: Microsoft Sentinel enabled on Log Analytics workspace for cloud-native SIEM and SOAR.
+    tags: [sentinel, siem, soar, log-analytics, security, terraform, bicep, caf]
+  - id: defender-for-containers
+    pattern: 252
+    name: Azure Defender for Containers
+    category: security
+    path: security/defender-for-containers
+    description: Defender for Containers subscription pricing + AKS with Defender DaemonSet add-on for runtime threat detection.
+    tags: [defender, containers, aks, security, terraform, bicep, caf]
+  - id: acr-tasks
+    pattern: 253
+    name: Azure Container Registry Tasks
+    category: devops
+    path: devops/acr-tasks
+    description: ACR Standard with SystemAssigned MSI and a build task triggered daily by timer.
+    tags: [acr, tasks, container-registry, devops, terraform, bicep, caf]
+  - id: devtest-labs
+    pattern: 254
+    name: Azure DevTest Labs
+    category: devops
+    path: devops/devtest-labs
+    description: DevTest Lab with cost-control policies for max VM count and allowed VM sizes.
+    tags: [devtest-labs, cost-control, dev, devops, terraform, bicep, caf]
+  - id: ai-search-semantic
+    pattern: 270
+    name: Azure AI Search with Semantic Ranking
+    category: ai-ml
+    origin: azure-architecture-center
+    path: ai-ml/ai-search-semantic
+    source: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/rag-solution-design-and-evaluation-guide
+    description: Azure AI Search with semantic ranker enabled for improved natural-language query relevance via SystemAssigned managed identity and credential-less blob storage indexing.
+    tags: [azure-ai-search, semantic-ranking, search-service, blob-indexing, rbac, ai-ml, terraform, caf]
+  - id: responsible-ai-dashboard
+    pattern: 271
+    name: Responsible AI Dashboard Infrastructure
+    category: ai-ml
+    origin: azure-architecture-center
+    path: ai-ml/responsible-ai-dashboard
+    source: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard
+    description: Azure Machine Learning workspace with Application Insights, Key Vault, Container Registry, and RBAC wiring for Responsible AI Dashboard fairness and interpretability analysis.
+    tags: [azure-ml, responsible-ai, rai-dashboard, model-governance, fairness, ai-ml, terraform, caf]
+  - id: health-endpoint-monitoring
+    pattern: 272
+    name: Health Endpoint Monitoring
+    category: reliability
+    origin: azure-architecture-center
+    path: reliability/health-endpoint-monitoring
+    source: https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring
+    description: App Service with a dedicated /health endpoint, Application Insights standard web test pinging from 3 global locations, and metric alerts for availability drops below 100%.
+    tags: [health-endpoint, monitoring, app-service, application-insights, availability, reliability, terraform, caf]
+  - id: virtual-wan
+    pattern: 273
+    name: Azure Virtual WAN Hub-Spoke
+    category: networking
+    origin: azure-architecture-center
+    path: networking/virtual-wan
+    source: https://learn.microsoft.com/en-us/azure/architecture/networking/hub-spoke-vwan-architecture
+    description: Azure Virtual WAN Standard hub with VPN Gateway, optional ExpressRoute Gateway, and two spoke VNets connected via Virtual Hub connections for simplified any-to-any routing.
+    tags: [virtual-wan, hub-spoke, vpn-gateway, expressroute, networking, terraform, caf]
+  - id: expressroute-vpn-coexist
+    pattern: 274
+    name: ExpressRoute and VPN Coexistence
+    category: networking
+    origin: azure-architecture-center
+    path: networking/expressroute-vpn-coexist
+    source: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/expressroute-vpn-failover
+    description: Coexisting ExpressRoute and site-to-site VPN gateways in the same VNet for redundant hybrid connectivity with VPN as encrypted failover path when ExpressRoute is unavailable.
+    tags: [expressroute, vpn, coexistence, failover, hybrid-networking, networking, terraform, caf]
+  - id: backup-policy-vms
+    pattern: 275
+    name: Azure Backup for VMs (Policy-Driven)
+    category: disaster-recovery
+    origin: azure-architecture-center
+    path: disaster-recovery/backup-policy-vms
+    source: https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-backup-vms
+    description: Recovery Services Vault with a policy-driven VM backup policy (daily schedule, tiered retention) and dynamic enrollment of VM IDs, with full diagnostic logging to Log Analytics.
+    tags: [backup, vm, recovery-services-vault, backup-policy, disaster-recovery, terraform, caf]
+  - id: document-intelligence-pipeline
+    pattern: 276
+    name: Document Intelligence Ingestion Pipeline
+    category: ai-ml
+    origin: azure-architecture-center
+    path: ai-ml/document-intelligence-pipeline
+    source: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/doc-intelligence-ingestion
+    description: End-to-end document ingestion pipeline using Azure AI Document Intelligence (Form Recognizer), Azure OpenAI (GPT-4o), Azure AI Search, and Key Vault with RBAC wiring and full diagnostic telemetry.
+    tags: [document-intelligence, form-recognizer, openai, ai-search, pipeline, ai-ml, terraform, caf]
 # Made with Bob
