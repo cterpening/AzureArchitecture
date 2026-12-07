@@ -40,8 +40,8 @@ cleanup. This starter is not a full copy of the Microsoft reference deployment.
 
 **Local checks:** Initialize Terraform with `terraform init -backend=false`,
 run `terraform validate`, and run `terraform test` with Terraform 1.7 or
-newer for the mock-provider tests. Compile Bicep using
-`bicep build bicep/main.bicep`. These checks do not deploy anything or prove
+newer for the mock-provider tests. Run the offline Bicep regression checks with
+`python bicep/tests/validate.py`. These checks do not deploy anything or prove
 reachability, subscription quota, policy, or regional SKU/zone availability.
 
 ## Architecture Overview

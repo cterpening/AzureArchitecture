@@ -11,9 +11,11 @@ gateway and Bastion subnets are reservations only. Bicep targets an existing
 resource group and does not create Terraform's monitoring resources or managed
 identity. See [the Terraform/Bicep comparison](../README.md#terraform-and-bicep-what-is-actually-provisioned).
 
-For an offline syntax and type check, run `bicep build main.bicep`. The Azure
-CLI validation and deployment examples below are separate, subscription-scoped
-steps.
+From this directory, run `python tests/validate.py` with Python 3.9+ and the
+Bicep CLI (tested with 0.49.2). The check compiles the template, verifies the
+peering dependencies and conditional firewall resources, and round-trips the
+default and no-firewall parameter sets. It does not sign in or simulate an Azure
+deployment. The Azure CLI examples below are separate subscription-scoped steps.
 
 ## Prerequisites
 
