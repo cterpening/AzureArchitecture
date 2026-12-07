@@ -114,6 +114,11 @@ Patterns still needing assessment (prioritised by likely usage):
 - [x] Set up GitHub Actions scheduled workflow — completed 2026-10-01. `.github/workflows/catalog-coverage.yml` runs weekly (Mon 07:00 UTC): checks URL health + opens issues for broken links; polls RSS feed and opens issues for new Architecture Center articles not yet in catalog.
 - [ ] Add quarterly manual step: review [Architecture Center changelog](https://learn.microsoft.com/en-us/azure/architecture/changelog), add new articles to backlog section 3 above
 
+
+### Later: Reconcile the full Architecture Center catalog
+
+- [ ] After the initial inventory reconciliation, extend the existing weekly workflow rather than adding a second schedule. Compare the official Architecture Center Browse inventory with our catalog and check that mapped Terraform and Bicep entry files still exist. Flag new articles, moved or retired sources, and missing entry files separately. Treat a failed or partial Microsoft fetch as incomplete, not as evidence that items were removed. Report changes for review; do not automatically delete entries, change coverage status, or create starter code. This is not a blocker for the Hub-spoke refresh.
+
 ---
 
 ## 5. AI Model Maintenance
