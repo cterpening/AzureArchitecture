@@ -118,9 +118,9 @@ jobs:
           }
 
           # Load catalog source URLs
-          $catalog = Get-Content "${{ github.workspace }}/catalog/azure-architecture-catalog.yaml" -Raw
-          $catalogUrls = [regex]::Matches($catalog, 'source:\s+"?([^"\n]+)"?') |
-            ForEach-Object { $_.Groups[1].Value.Trim() }
+          . ./scripts/read-catalog-entries.ps1
+          $catalogUrls = @(Get-ArchitectureCatalogEntry -CatalogPath 'catalog/azure-architecture-catalog.yaml' |
+            Where-Object Source | ForEach-Object { $_.Source })
 
           # Find RSS items whose link is not in the catalog
           $newArticles = @()
