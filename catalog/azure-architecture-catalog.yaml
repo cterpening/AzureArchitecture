@@ -250,7 +250,7 @@ entries:
     path: networking/hub-spoke-topology/
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
-      article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hub-spoke
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke
       origin: azure-architecture-center
       article_title: Hub-spoke network topology in Azure
       note: Foundational enterprise network segmentation pattern with centralized shared services

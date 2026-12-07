@@ -1,0 +1,60 @@
+# Runs against synthetic records; no cloud login, network calls, or deploy.
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+$root = Join-Path ([IO.Path]::GetTempPath()) ('coverage-test-' + [Guid]::NewGuid())
+New-Item -Path $root -ItemType Directory | Out-Null
+try {
+    foreach ($sub in @('catalog','scripts','networking/example/bicep','networking/alternate/bicep')) {
+        New-Item -Path (Join-Path $root $sub) -ItemType Directory -Force | Out-Null
+    }
+    foreach ($script in @('read-catalog-entries.ps1','export-site-coverage.ps1')) {
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot $script) -Destination (Join-Path $root 'scripts')
+    }
+    $export = Join-Path $root 'scripts/export-site-coverage.ps1'
+    $catalog = Join-Path $root 'catalog/azure-architecture-catalog.yaml'
+    $spec = Join-Path $root 'catalog/site-mappings.json'
+    $output = Join-Path $root 'coverage.js'
+    $source = 'https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke'
+    $text = @"
+entries:
+  - id: record-one
+    name: Private fixture note
+    path: networking/example
+    source: $source
+  - id: record-two
+    name: Another private fixture
+    path: networking/alternate
+    source:
+      article_url: $source
+"@
+    $mapping = '{"schema":1,"mappings":[{"id":"public-one","catalog_ids":["record-one","record-two"],"internalNote":"NEVER_EXPORT"}]}'
+    Set-Content -LiteralPath $catalog -Value $text
+    Set-Content -LiteralPath $spec -Value $mapping
+    Set-Content -LiteralPath (Join-Path $root 'networking/example/main.tf') -Value 'fixture'
+    Set-Content -LiteralPath (Join-Path $root 'networking/alternate/bicep/main.bicep') -Value 'fixture'
+    & $export -OutputPath $output
+    $js = Get-Content -LiteralPath $output -Raw
+    if ($js -match 'NEVER_EXPORT|networking/example|record-one|Private fixture|networking/alternate') { throw 'Private fields leaked.' }
+    $payload = $js.Trim() -replace '^window\.STARTER_COVERAGE = ', '' -replace ';$', ''
+    $result = @($payload | ConvertFrom-Json)
+    if ($result.Count -ne 1 -or $result[0].status -ne 'mapped' -or ($result[0].formats -join ',') -ne 'Bicep,Terraform' -or $result[0].source -cne $source) {
+        throw 'Expected two formats for one public mapping.'
+    }
+    function MustFail([string]$Message) {
+        $failed = $false
+        try { & $export -OutputPath $output } catch { $failed = $_.Exception.Message -like "*$Message*" }
+        if (-not $failed) { throw "Expected failure: $Message" }
+        if ((Get-Content -LiteralPath $output -Raw) -cne $js) { throw 'A failed export replaced the known good asset.' }
+    }
+    Set-Content -LiteralPath $spec -Value ($mapping.Replace('record-two','missing-id'))
+    MustFail 'Unknown or duplicate catalog ID'
+    Set-Content -LiteralPath $spec -Value $mapping
+    Set-Content -LiteralPath $catalog -Value ($text.Replace($source, 'https://example.com/private'))
+    MustFail 'canonical Microsoft Learn'
+    Set-Content -LiteralPath $catalog -Value $text
+    Remove-Item -LiteralPath (Join-Path $root 'networking/alternate/bicep/main.bicep')
+    MustFail 'no recognized entry file'
+    Write-Output 'Passed: stable join, two variants, public allowlist, bad ID, URL, missing file, atomic refusal.'
+} finally {
+    Remove-Item -LiteralPath $root -Recurse -Force
+}
