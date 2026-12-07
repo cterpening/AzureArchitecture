@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "mappings": [
+    {
+      "id": "hub-spoke",
+      "catalog_ids": ["networking-hub-spoke-topology"]
+    }
+  ]
+}
