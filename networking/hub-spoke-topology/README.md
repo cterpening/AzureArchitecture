@@ -5,13 +5,44 @@ This implementation provides a reusable hub-spoke network topology for Azure bas
 
 ## Source
 - Browse Index: https://learn.microsoft.com/en-us/azure/architecture/browse/
-- Original Source Article: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hub-spoke
+- Original Source Article: https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke
 - Source Status: Implemented
 
 ## Classification
 - Category: networking
 - Implementation Status: implemented
 - Solution Slug: `hub-spoke-topology`
+
+## Terraform and Bicep: what is actually provisioned
+
+Both starters default to one hub, two spokes, subnet NSGs, bidirectional VNet
+peering, and an enabled Standard Azure Firewall with a static public IP and
+spoke routes to the firewall. Both reserve subnets for Bastion and a virtual
+network gateway but **do not deploy** Bastion, VPN/ExpressRoute Gateway,
+private DNS, or a firewall policy or allow rules. The firewall's deny-by-default
+behavior means a spoke default route is not proof of working outbound traffic.
+
+| Area | Terraform | Bicep |
+|---|---|---|
+| Resource group | Creates and manages the group; location defaults to East US | Targets an existing group; location defaults to that group's location |
+| Firewall and spoke routes | Enabled by default, including the shipped example | Enabled by default, including the shipped example |
+| Monitoring | Optional, on by default: one Log Analytics workspace with hub diagnostics and firewall diagnostics if enabled | Not provisioned; configure separately |
+| Managed identity | Creates an unassigned user-assigned identity | Not provisioned |
+| Gateway transit and deletion lock | Off by default, with explicit opt-in | Off by default, with explicit opt-in |
+
+**Cost and deployment:** The default firewall, public IP and log ingestion are
+billable. For a **new** network-only lab, set `enable_firewall = false` and
+`enable_monitoring = false` in Terraform, or `enableFirewall = false` in
+Bicep. Review the plan or what-if before changing flags on an existing instance:
+disabling the firewall can remove the firewall, its IP, or spoke routes.
+Use isolated resources; do not delete an existing shared resource group as
+cleanup. This starter is not a full copy of the Microsoft reference deployment.
+
+**Local checks:** Initialize Terraform with `terraform init -backend=false`,
+run `terraform validate`, and run `terraform test` with Terraform 1.7 or
+newer for the mock-provider tests. Compile Bicep using
+`bicep build bicep/main.bicep`. These checks do not deploy anything or prove
+reachability, subscription quota, policy, or regional SKU/zone availability.
 
 ## Architecture Overview
 The hub-spoke topology separates shared infrastructure from application landing zones:
@@ -26,7 +57,7 @@ The hub-spoke topology separates shared infrastructure from application landing 
 
 ## Key Features
 - Reusable enterprise-ready hub-spoke network pattern
-- Terraform and Bicep implementations with equivalent resource models
+- Terraform and Bicep starters with the same core network topology and documented differences
 - Configurable number of spoke virtual networks
 - Optional Azure Firewall and route tables for centralized egress
 - Dedicated subnets for gateway, firewall, bastion, and shared services

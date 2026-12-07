@@ -174,7 +174,7 @@ resource firewall 'Microsoft.Network/azureFirewalls@2023-05-01' = if (enableFire
   }
 }
 
-resource spokeVnets 'Microsoft.Network/virtualNetworks@2023-05-01' = [for spoke in spokes: {
+resource spokeVnets 'Microsoft.Network/virtualNetworks@2023-05-01' = [for (spoke, i) in spokes: {
   name: spoke.vnetName
   location: location
   tags: union(tags, spoke.tags)
@@ -190,10 +190,10 @@ resource spokeVnets 'Microsoft.Network/virtualNetworks@2023-05-01' = [for spoke 
         properties: {
           addressPrefix: spoke.subnetPrefix
           routeTable: enableFirewall ? {
-            id: spokeRouteTables[indexOf(spokes, spoke)].id
+            id: spokeRouteTables[i].id
           } : null
           networkSecurityGroup: {
-            id: spokeNsgs[indexOf(spokes, spoke)].id
+            id: spokeNsgs[i].id
           }
         }
       }
@@ -219,7 +219,7 @@ resource spokeRouteTables 'Microsoft.Network/routeTables@2023-05-01' = [for spok
         properties: {
           addressPrefix: '0.0.0.0/0'
           nextHopType: 'VirtualAppliance'
-          nextHopIpAddress: firewall.properties.ipConfigurations[0].properties.privateIPAddress
+          nextHopIpAddress: firewall!.properties.ipConfigurations[0].properties.privateIPAddress
         }
       }
     ]
@@ -227,7 +227,8 @@ resource spokeRouteTables 'Microsoft.Network/routeTables@2023-05-01' = [for spok
 }]
 
 resource hubToSpokePeerings 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2023-05-01' = [for (spoke, i) in spokes: {
-  name: '${hubVnetName}/peer-${hubVnetName}-to-${spoke.vnetName}'
+  parent: hubVnet
+  name: 'peer-${hubVnetName}-to-${spoke.vnetName}'
   properties: {
     remoteVirtualNetwork: {
       id: spokeVnets[i].id
@@ -240,7 +241,8 @@ resource hubToSpokePeerings 'Microsoft.Network/virtualNetworks/virtualNetworkPee
 }]
 
 resource spokeToHubPeerings 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2023-05-01' = [for (spoke, i) in spokes: {
-  name: '${spoke.vnetName}/peer-${spoke.vnetName}-to-${hubVnetName}'
+  parent: spokeVnets[i]
+  name: 'peer-${spoke.vnetName}-to-${hubVnetName}'
   properties: {
     remoteVirtualNetwork: {
       id: hubVnet.id
@@ -263,6 +265,6 @@ resource resourceGroupLock 'Microsoft.Authorization/locks@2020-05-01' = if (enab
 output hubVnetId string = hubVnet.id
 output hubVnetNameOutput string = hubVnet.name
 output firewallId string = enableFirewall ? firewall.id : ''
-output firewallPrivateIp string = enableFirewall ? firewall.properties.ipConfigurations[0].properties.privateIPAddress : ''
+output firewallPrivateIp string = enableFirewall ? firewall!.properties.ipConfigurations[0].properties.privateIPAddress : ''
 output spokeVnetIds array = [for spoke in spokes: { name: spoke.name, id: resourceId('Microsoft.Network/virtualNetworks', spoke.vnetName) }]
 output spokeSubnetIds array = [for spoke in spokes: { name: spoke.name, subnetId: '${resourceId('Microsoft.Network/virtualNetworks', spoke.vnetName)}/subnets/${spoke.subnetName}' }]

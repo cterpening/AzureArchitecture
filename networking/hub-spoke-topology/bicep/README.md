@@ -2,6 +2,19 @@
 
 This directory contains the Bicep implementation for deploying a reusable Azure hub-spoke network topology.
 
+
+The template and example enable a **billable Azure Firewall and static public
+IP**. For a new no-firewall lab, set `enableFirewall=false` before first
+deployment. Do not toggle it in an existing environment without reviewing a
+what-if and the egress impact. Firewall allow rules are not supplied, and the
+gateway and Bastion subnets are reservations only. Bicep targets an existing
+resource group and does not create Terraform's monitoring resources or managed
+identity. See [the Terraform/Bicep comparison](../README.md#terraform-and-bicep-what-is-actually-provisioned).
+
+For an offline syntax and type check, run `bicep build main.bicep`. The Azure
+CLI validation and deployment examples below are separate, subscription-scoped
+steps.
+
 ## Prerequisites
 
 - Azure CLI with Bicep support
