@@ -1,0 +1,55 @@
+name: Hub-spoke starter checks
+
+on:
+  pull_request:
+    paths:
+      - 'networking/hub-spoke-topology/**'
+      - '.github/workflows/hub-spoke-validation.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'networking/hub-spoke-topology/**'
+      - '.github/workflows/hub-spoke-validation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    name: Terraform mock plans
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: networking/hub-spoke-topology
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        with:
+          terraform_version: '1.13.5'
+          terraform_wrapper: false
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate -no-color
+      - run: terraform test -no-color
+
+  bicep:
+    name: Bicep compile and assertions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: networking/hub-spoke-topology
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Download and verify Bicep CLI
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/Azure/bicep/releases/download/v0.49.2/bicep-linux-x64 \
+            --output "$RUNNER_TEMP/bicep"
+          printf '%s  %s\n' 0ab9de90c2493f206f8281bae74f9ee2d5ed3605548dab1adf41fef185e1f7c5 "$RUNNER_TEMP/bicep" | sha256sum --check
+          chmod +x "$RUNNER_TEMP/bicep"
+      - run: python3 bicep/tests/validate.py --bicep "$RUNNER_TEMP/bicep"
