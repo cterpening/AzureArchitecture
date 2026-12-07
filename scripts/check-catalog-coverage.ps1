@@ -38,24 +38,8 @@ if (-not (Test-Path $CatalogPath)) {
 # ---------------------------------------------------------------------------
 # Parse catalog — extract id, name, slug, source
 # ---------------------------------------------------------------------------
-$raw     = Get-Content $CatalogPath -Raw
-$entries = [System.Collections.Generic.List[PSCustomObject]]::new()
-
-# Simple line-by-line state machine — avoids requiring a YAML module
-$current = @{}
-foreach ($line in ($raw -split "`n")) {
-    if ($line -match '^\s*-\s+id:\s*(\d+)') {
-        if ($current.Count -gt 0) { $entries.Add([PSCustomObject]$current) }
-        $current = @{ id = [int]$Matches[1]; name = ""; slug = ""; source = "" }
-    } elseif ($line -match '^\s+name:\s+"?([^"]+)"?\s*$') {
-        $current.name   = $Matches[1].Trim()
-    } elseif ($line -match '^\s+slug:\s+(\S+)') {
-        $current.slug   = $Matches[1].Trim()
-    } elseif ($line -match '^\s+source:\s+"?([^"#]+)"?') {
-        $current.source = $Matches[1].Trim().TrimEnd('"')
-    }
-}
-if ($current.Count -gt 0) { $entries.Add([PSCustomObject]$current) }
+. (Join-Path $PSScriptRoot 'read-catalog-entries.ps1')
+$entries = @(Get-ArchitectureCatalogEntry -CatalogPath $CatalogPath)
 
 $total       = @($entries).Count
 $withUrl     = @($entries | Where-Object { $_.source -ne "" -and $_.source -ne "null" })
