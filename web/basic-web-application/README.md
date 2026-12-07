@@ -5,7 +5,7 @@ This starter contains Terraform and Bicep implementations of a basic Linux App S
 - Microsoft reference: [Basic web application](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/basic-web-app)
 - Terraform: [entry point](main.tf) and [example inputs](terraform.tfvars.example)
 - Bicep: [entry point](bicep/main.bicep), [example parameters](bicep/parameters.example.json), and [deployment notes](bicep/README.md)
-- Verification: both implementations exist. The next round of offline regression tests is pending; this update did not deploy to Azure.
+- Verification: the Bicep build and regression checks pass offline. A Terraform refresh is pending; this update did not deploy to Azure.
 
 ## Defaults and prerequisites
 
@@ -29,6 +29,8 @@ Run a Terraform plan with your chosen inputs or an Azure Resource Manager what-i
 
 For Terraform, preview destruction using the lab's original state and inputs. This starter manages the entire resource group; don't put unrelated resources in it. The configuration also enables purging its soft-deleted Key Vault on destroy. For Bicep, delete the resource group only if it is dedicated to this lab; otherwise identify and remove only the resources created for the lab.
 
-## Next validation pass
+## Offline checks
+
+Run `python3 bicep/tests/validate.py` from this starter with Bicep CLI on your path.
 
 Apply the [starter validation checklist](../../STARTER_VALIDATION.md). Cover the shared default SKUs, HTTPS-only settings, and staging-slot opt-in in both formats. Record the SQL firewall posture and monitoring differences explicitly; don't treat the existing broad rule as a required security invariant.

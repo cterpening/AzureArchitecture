@@ -8,6 +8,21 @@
 
 This pattern deploys a **centralised Private Endpoint Hub** for enterprise landing zones. A dedicated hub VNet hosts all private DNS zones and a DNS Private Resolver, enabling spoke workloads to resolve Azure PaaS service FQDNs to private IP addresses — both from Azure and from on-premises via ExpressRoute/VPN.
 
+## Implementation differences and verification
+
+Both starters define a hub VNet, private DNS zones with hub links, and private endpoints for **Storage Blob and Key Vault**. The Azure SQL DNS zone is a placeholder for a separate workload; this starter does not create a SQL server or SQL private endpoint.
+
+| Area | Terraform | Bicep |
+|---|---|---|
+| Resource group | Creates and manages the group | Uses an existing group |
+| Private endpoint DNS registration | Configures private DNS zone groups for Blob and Key Vault | Creates endpoints and DNS zones, but does not attach private DNS zone groups to the endpoints |
+| DNS Private Resolver | Creates inbound and outbound endpoints when enabled | Creates the resolver and inbound endpoint when enabled; reserves an outbound subnet but creates no outbound endpoint |
+| Cloud DNS suffixes | Uses commercial Azure zone names | Uses commercial Azure zone names; the compiler warns about hardcoded Azure suffixes |
+
+Zone and VNet links alone do not populate a private endpoint's DNS record. Verify DNS resolution and configure the missing DNS registration before relying on this Bicep starter for workloads. Do not assume these templates are equivalent or use the commercial zone names unchanged in Azure Government or Azure China.
+
+**Verification:** Bicep compiled offline with the DNS suffix warnings above. No current Terraform plan or Azure deployment is claimed. Adding the missing Bicep DNS integration and regression tests for both formats is separate follow-up work.
+
 ## Architecture
 
 ```
