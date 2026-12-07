@@ -12,6 +12,8 @@
     "peSubnetPrefix": { "value": "10.0.1.0/24" },
     "dnsInboundSubnetPrefix": { "value": "10.0.2.0/28" },
     "dnsOutboundSubnetPrefix": { "value": "10.0.3.0/28" },
-    "enableDnsResolver": { "value": true }
+    "enableDnsResolver": { "value": true },
+    "enableEndpointDnsZoneGroups": { "value": false },
+    "enableDnsOutboundEndpoint": { "value": false }
   }
 }

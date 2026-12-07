@@ -10,18 +10,20 @@ This pattern deploys a **centralised Private Endpoint Hub** for enterprise landi
 
 ## Implementation differences and verification
 
-Both starters define a hub VNet, private DNS zones with hub links, and private endpoints for **Storage Blob and Key Vault**. The Azure SQL DNS zone is a placeholder for a separate workload; this starter does not create a SQL server or SQL private endpoint.
+Both starters define a hub VNet, private DNS zones with hub links, and private endpoints for **Storage Blob and Key Vault**. The Azure SQL DNS zone is for a separate workload; this starter does not create a SQL server or SQL private endpoint.
 
 | Area | Terraform | Bicep |
 |---|---|---|
 | Resource group | Creates and manages the group | Uses an existing group |
-| Private endpoint DNS registration | Configures private DNS zone groups for Blob and Key Vault | Creates endpoints and DNS zones, but does not attach private DNS zone groups to the endpoints |
-| DNS Private Resolver | Creates inbound and outbound endpoints when enabled | Creates the resolver and inbound endpoint when enabled; reserves an outbound subnet but creates no outbound endpoint |
-| Cloud DNS suffixes | Uses commercial Azure zone names | Uses commercial Azure zone names; the compiler warns about hardcoded Azure suffixes |
+| Private endpoint DNS registration | Configures Blob and Key Vault zone groups | Set `enableEndpointDnsZoneGroups: true` to manage both zone groups; off by default for compatibility |
+| DNS Private Resolver | Creates inbound and outbound endpoints when enabled | Creates the resolver and inbound endpoint when enabled. Set `enableDnsOutboundEndpoint: true` to also create the outbound endpoint; off by default |
+| Cloud DNS suffixes | Uses commercial Azure zone names | Uses commercial Azure zone names; the compiler warns on hardcoded Azure suffixes |
 
-Zone and VNet links alone do not populate a private endpoint's DNS record. Verify DNS resolution and configure the missing DNS registration before relying on this Bicep starter for workloads. Do not assume these templates are equivalent or use the commercial zone names unchanged in Azure Government or Azure China.
+VNet links alone do not register private endpoint records. Before enabling managed zone groups on an existing deployment, check whether the endpoints already have manually managed groups. Review the change with ARM what-if and reconcile existing ownership rather than creating competing groups. In a fresh lab, enable the zone groups and verify that Blob and Key Vault names resolve to the private endpoints from the hub and intended spokes.
 
-**Verification:** Bicep compiled offline with the DNS suffix warnings above. No current Terraform plan or Azure deployment is claimed. Adding the missing Bicep DNS integration and regression tests for both formats is separate follow-up work.
+An outbound endpoint alone does not configure external DNS forwarding. Neither starter supplies a forwarding ruleset, ruleset links, forwarding rules, or target DNS servers; configure those separately if required. The additional outbound endpoint can incur charges. Do not use the commercial DNS zone names unchanged in Azure Government or Azure China.
+
+Run `python3 bicep/tests/validate.py` from this starter with Bicep CLI on the path. The test checks opt-in defaults, distinct Blob/Vault group targets, dependencies and resolver gating. The existing commercial-suffix lint warnings are expected. No Azure deployment, runtime DNS lookup, forwarding test, or fresh Terraform test was performed for this Bicep change.
 
 ## Architecture
 

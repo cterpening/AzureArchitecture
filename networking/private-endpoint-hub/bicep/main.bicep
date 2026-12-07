@@ -44,6 +44,12 @@ param dnsOutboundSubnetPrefix string = '10.0.3.0/28'
 @description('Deploy Azure DNS Private Resolver')
 param enableDnsResolver bool = true
 
+@description('Manage Blob and Key Vault private DNS zone groups; review existing groups before enabling')
+param enableEndpointDnsZoneGroups bool = false
+
+@description('Create the resolver outbound endpoint when the resolver is enabled; does not configure forwarding rules')
+param enableDnsOutboundEndpoint bool = false
+
 // =============================================================================
 // Variables
 // =============================================================================
@@ -82,6 +88,10 @@ var privateDnsZones = [
   'privatelink.azurewebsites.net'
   'privatelink.azurecr.io'
 ]
+
+// Indices are verified against the corresponding zone names by the offline test.
+var blobDnsZoneIndex = 0
+var keyVaultDnsZoneIndex = 4
 
 // =============================================================================
 // User-Assigned Managed Identity
@@ -274,6 +284,36 @@ resource keyVaultPe 'Microsoft.Network/privateEndpoints@2023-09-01' = {
   }
 }
 
+resource storageBlobDnsGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2023-09-01' = if (enableEndpointDnsZoneGroups) {
+  parent: storageBlobPe
+  name: 'default'
+  properties: {
+    privateDnsZoneConfigs: [
+      {
+        name: 'blob'
+        properties: {
+          privateDnsZoneId: dnsZones[blobDnsZoneIndex].id
+        }
+      }
+    ]
+  }
+}
+
+resource keyVaultDnsGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2023-09-01' = if (enableEndpointDnsZoneGroups) {
+  parent: keyVaultPe
+  name: 'default'
+  properties: {
+    privateDnsZoneConfigs: [
+      {
+        name: 'vault'
+        properties: {
+          privateDnsZoneId: dnsZones[keyVaultDnsZoneIndex].id
+        }
+      }
+    ]
+  }
+}
+
 // =============================================================================
 // DNS Private Resolver (optional)
 // =============================================================================
@@ -302,6 +342,17 @@ resource dnsInboundEndpoint 'Microsoft.Network/dnsResolvers/inboundEndpoints@202
         }
       }
     ]
+  }
+}
+
+resource dnsOutboundEndpoint 'Microsoft.Network/dnsResolvers/outboundEndpoints@2022-07-01' = if (enableDnsResolver && enableDnsOutboundEndpoint) {
+  parent: dnsResolver
+  name: 'outbound-endpoint'
+  location: location
+  properties: {
+    subnet: {
+      id: '${hubVnet.id}/subnets/snet-dns-outbound'
+    }
   }
 }
 
