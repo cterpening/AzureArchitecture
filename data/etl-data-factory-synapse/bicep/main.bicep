@@ -5,6 +5,9 @@ param workload string = 'etl-adf-syn'
 param owner string = 'platform-team'
 param costCenter string = 'CC-001'
 
+@secure()
+param sqlAdministratorLoginPassword string
+
 var tags = {
   Environment: environment
   Workload: workload
@@ -74,7 +77,7 @@ resource synapseWorkspace 'Microsoft.Synapse/workspaces@2021-06-01' = {
       filesystem: 'curated'
     }
     sqlAdministratorLogin: 'synadmin'
-    sqlAdministratorLoginPassword: 'P@ssw0rd1234!'
+    sqlAdministratorLoginPassword: sqlAdministratorLoginPassword
   }
 }
 

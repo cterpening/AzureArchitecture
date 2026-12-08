@@ -2,6 +2,8 @@
 
 Pattern #258 — Deploy an Azure SQL Database in the Hyperscale service tier (HS_Gen5_2) for unlimited storage scaling and rapid snapshot backups.
 
+The [Bicep template](bicep/main.bicep) requires the secure parameter `adminPassword`. Supply it at deployment through a Key Vault parameter reference or your deployment pipeline's secret store.
+
 ## Resources
 | Resource | Purpose |
 |---|---|

@@ -2,6 +2,8 @@
 
 Pattern #260 — Deploy Azure Synapse Analytics workspace with a Cosmos DB account (analytical store enabled) for HTAP zero-ETL analytics.
 
+The [Bicep template](bicep/main.bicep) requires the secure parameter `sqlAdministratorLoginPassword`. Supply it at deployment through a Key Vault parameter reference or your deployment pipeline's secret store.
+
 ## Resources
 | Resource | Purpose |
 |---|---|

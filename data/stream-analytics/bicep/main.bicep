@@ -29,7 +29,6 @@ resource streamAnalyticsJob 'Microsoft.StreamAnalytics/streamingjobs@2021-10-01-
     eventsOutOfOrderPolicy: 'Adjust'
     outputErrorPolicy: 'Stop'
     eventsOutOfOrderMaxDelayInSeconds: 50
-    streamingUnits: 3
     transformation: {
       name: 'transformation'
       properties: {

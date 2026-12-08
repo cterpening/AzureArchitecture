@@ -35,7 +35,7 @@ param dmzSubnetPrefix string = '10.0.1.0/24'
 param internalSubnetPrefix string = '10.0.2.0/24'
 
 @description('Address prefix for the Azure Bastion subnet')
-param bastionSubnetPrefix string = '10.0.3.0/27'
+param bastionSubnetPrefix string = '10.0.3.0/26'
 
 // VPN Gateway Configuration
 @description('SKU for the VPN Gateway')

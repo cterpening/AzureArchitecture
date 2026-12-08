@@ -325,9 +325,12 @@ output cosmosAccountEndpoint string = cosmosAccount.properties.documentEndpoint
 output cosmosAccountId string = cosmosAccount.id
 output redisHostname string = redis.properties.hostName
 output redisId string = redis.id
+@secure()
 output redisPrimaryConnectionString string = '${redis.properties.hostName}:${redis.properties.sslPort},password=${redis.listKeys().primaryKey},ssl=True,abortConnect=False'
+@secure()
 output cosmosPrimaryConnectionString string = cosmosAccount.listConnectionStrings().connectionStrings[0].connectionString
 output eventhubNamespaceName string = eventhubNamespace.name
+@secure()
 output eventhubSendConnectionString string = authRuleSend.listKeys().primaryConnectionString
 output storageAccountName string = storageAccount.name
 output storagePrimaryBlobHost string = replace(replace(storageAccount.properties.primaryEndpoints.blob, 'https://', ''), '/', '')

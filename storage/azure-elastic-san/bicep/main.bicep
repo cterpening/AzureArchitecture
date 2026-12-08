@@ -35,6 +35,7 @@ resource elasticSan 'Microsoft.ElasticSan/elasticSans@2023-01-01' = {
   tags: tags
   properties: {
     baseSizeTiB: 1
+    extendedCapacitySizeTiB: 0
     sku: {
       name: 'Premium_LRS'
     }

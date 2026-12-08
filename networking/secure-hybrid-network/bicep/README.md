@@ -9,8 +9,8 @@ The Bicep template deploys a complete secure hybrid network infrastructure inclu
 - VPN Gateway for site-to-site connectivity
 - Azure Firewall for centralized security
 - Azure Bastion for secure administrative access
-- Network Security Groups and Route Tables
-- Comprehensive monitoring and diagnostics
+- Network Security Groups for the DMZ and internal subnets
+- Log Analytics workspace
 
 ## Prerequisites
 
@@ -31,7 +31,7 @@ cp parameters.example.json parameters.json
 
 **Important**: Update the following required parameters:
 - `onPremisesGatewayIp`: Public IP of your on-premises VPN device
-- `vpnSharedKey`: Secure shared key for VPN connection (keep this secret!)
+- `vpnSharedKey` is a secure string. Replace the example placeholder with an ARM Key Vault parameter reference or supply the value through your deployment pipeline's secret store.
 - `onPremisesAddressSpace`: Address ranges of your on-premises network
 
 ### 2. Validate Template
@@ -42,40 +42,31 @@ az bicep build --file main.bicep
 
 ### 3. Deploy to Azure
 
-Deploy at subscription scope:
+Use an existing dedicated resource group. Set `RG_NAME` to its name, then preview and deploy the template.
 
 ```bash
-az deployment sub create \
-  --name secure-hybrid-network \
-  --location eastus \
+az deployment group what-if \
+  --resource-group "$RG_NAME" \
   --template-file main.bicep \
-  --parameters parameters.json
-```
+  --parameters @parameters.json
 
-Or deploy with inline parameters:
-
-```bash
-az deployment sub create \
+az deployment group create \
   --name secure-hybrid-network \
-  --location eastus \
+  --resource-group "$RG_NAME" \
   --template-file main.bicep \
-  --parameters \
-    projectName=myproject \
-    environment=prod \
-    onPremisesGatewayIp=203.0.113.1 \
-    vpnSharedKey=YourSecureSharedKey123!
+  --parameters @parameters.json
 ```
 
 ### 4. Monitor Deployment
 
 ```bash
 # Check deployment status
-az deployment sub show \
+az deployment group show --resource-group "$RG_NAME" \
   --name secure-hybrid-network \
   --query properties.provisioningState
 
 # View deployment outputs
-az deployment sub show \
+az deployment group show --resource-group "$RG_NAME" \
   --name secure-hybrid-network \
   --query properties.outputs
 ```
@@ -109,15 +100,13 @@ az deployment sub show \
 | `firewallSubnetPrefix` | string | 10.0.255.0/26 | Firewall subnet CIDR |
 | `dmzSubnetPrefix` | string | 10.0.1.0/24 | DMZ subnet CIDR |
 | `internalSubnetPrefix` | string | 10.0.2.0/24 | Internal subnet CIDR |
-| `bastionSubnetPrefix` | string | 10.0.3.0/27 | Bastion subnet CIDR |
+| `bastionSubnetPrefix` | string | 10.0.3.0/26 | Bastion subnet CIDR |
 
 ### Advanced Parameters
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `enableActiveActiveVpn` | bool | false | Active-active VPN configuration |
 | `enableBgp` | bool | false | Enable BGP routing |
-| `enableDdosProtection` | bool | false | Enable DDoS Protection Standard |
 | `firewallThreatIntelMode` | string | Alert | Threat intelligence mode |
 | `logAnalyticsRetentionDays` | int | 30 | Log retention period |
 
@@ -127,7 +116,6 @@ The deployment provides the following outputs:
 
 | Output | Description |
 |--------|-------------|
-| `resourceGroupName` | Name of the created resource group |
 | `vnetId` | Virtual network resource ID |
 | `vnetName` | Virtual network name |
 | `vpnGatewayId` | VPN Gateway resource ID |
@@ -136,8 +124,6 @@ The deployment provides the following outputs:
 | `firewallPrivateIp` | Azure Firewall private IP address |
 | `bastionId` | Azure Bastion resource ID |
 | `logAnalyticsWorkspaceId` | Log Analytics workspace ID |
-| `dmzSubnetId` | DMZ subnet resource ID |
-| `internalSubnetId` | Internal subnet resource ID |
 
 ## Post-Deployment Steps
 
@@ -146,9 +132,6 @@ The deployment provides the following outputs:
 Get the VPN configuration script:
 
 ```bash
-# Get resource group name from outputs
-RG_NAME=$(az deployment sub show --name secure-hybrid-network --query properties.outputs.resourceGroupName.value -o tsv)
-
 # Download VPN device configuration
 az network vpn-connection show-device-config-script \
   --name vpncon-secure-hybrid-prod \
@@ -192,28 +175,9 @@ Deploy VMs or other resources to the internal subnet and verify connectivity thr
 
 ## Architecture Notes
 
-### Modular Design
+The [entry template](main.bicep) defines the resources directly. The DMZ and internal subnets receive network security groups. Add the routes and firewall rules required for your traffic before relying on firewall inspection. Configure diagnostic settings separately to send logs to the workspace.
 
-The main Bicep template references several modules (not included in this simplified version):
-- `log-analytics.bicep`: Log Analytics workspace
-- `virtual-network.bicep`: VNet and subnets
-- `network-security-group.bicep`: NSG rules
-- `vpn-gateway.bicep`: VPN Gateway configuration
-- `local-network-gateway.bicep`: On-premises gateway
-- `vpn-connection.bicep`: Site-to-site connection
-- `azure-firewall.bicep`: Firewall and policies
-- `azure-bastion.bicep`: Bastion host
-- `route-table.bicep`: User-defined routes
-
-For a production deployment, you would create these module files or use a monolithic template.
-
-### Security Considerations
-
-- VPN shared key is marked as `@secure()` and won't appear in logs
-- All traffic flows through Azure Firewall for inspection
-- NSGs provide defense-in-depth at subnet level
-- Bastion eliminates need for public IPs on VMs
-- Comprehensive logging to Log Analytics
+Azure Bastion and its public IP are enabled by default. Set `enableBastion` to `false` to omit both. The VNet still reserves `AzureBastionSubnet`. For new deployments, its address range must be /26 or larger. [Azure Bastion subnet requirements](https://learn.microsoft.com/azure/bastion/configuration-settings#azure-bastion-subnet)
 
 ### Cost Optimization
 
@@ -228,7 +192,7 @@ For a production deployment, you would create these module files or use a monoli
 
 ```bash
 # View deployment errors
-az deployment sub show \
+az deployment group show --resource-group "$RG_NAME" \
   --name secure-hybrid-network \
   --query properties.error
 
@@ -257,11 +221,8 @@ az network vpn-connection show \
 To remove all deployed resources:
 
 ```bash
-# Get resource group name
-RG_NAME=$(az deployment sub show --name secure-hybrid-network --query properties.outputs.resourceGroupName.value -o tsv)
-
-# Delete resource group (this will delete all resources)
-az group delete --name $RG_NAME --yes --no-wait
+# Run only for a dedicated disposable test group.
+az group delete --name "$RG_NAME"
 ```
 
 ## Additional Resources

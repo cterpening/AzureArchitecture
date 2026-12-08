@@ -62,7 +62,7 @@ resource containerAppJob 'Microsoft.App/jobs@2023-05-01' = {
           name: 'processor'
           image: 'mcr.microsoft.com/azuredocs/containerapps-helloworld:latest'
           resources: {
-            cpu: '0.5'
+            cpu: json('0.5')
             memory: '1Gi'
           }
         }

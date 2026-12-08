@@ -2,6 +2,8 @@
 
 Pattern #245 — Deploy HPC infrastructure: a CycleCloud scheduler VM, Premium FileStorage share for Slurm workload exchange, and isolated HPC subnet.
 
+The [Bicep template](bicep/main.bicep) requires the secure parameter `adminPassword`. Supply it at deployment through a Key Vault parameter reference or your deployment pipeline's secret store.
+
 ## Resources
 
 | Resource | Purpose |

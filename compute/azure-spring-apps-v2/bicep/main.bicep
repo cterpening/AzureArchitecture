@@ -98,11 +98,11 @@ resource apiDeployment 'Microsoft.AppPlatform/Spring/apps/deployments@2023-12-01
         memory: '1Gi'
       }
       environmentVariables: {}
-      jvmOptions: '-Xmx512m'
-      runtimeVersion: 'Java_17'
     }
     source: {
       type: 'Jar'
+      jvmOptions: '-Xmx512m'
+      runtimeVersion: 'Java_17'
       relativePath: '<default>'
     }
   }

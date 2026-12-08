@@ -15,7 +15,7 @@ var tags = {
   CostCenter: costCenter
   DataClassification: 'Internal'
 }
-var acrName = 'acr${workload}${environment}'
+var acrName = replace('acr${workload}${environment}', '-', '')
 var lawName = 'law-${workload}-${environment}'
 var tmName = 'tm-${workload}-${environment}'
 var uidName = 'uid-${workload}-${environment}'
@@ -38,15 +38,16 @@ resource acr 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
   }
   properties: {
     adminUserEnabled: false
-    policies: {
-      georeplications: [
-        {
-          location: locationSecondary
-          regionEndpointEnabled: true
-          zoneRedundancy: 'Disabled'
-        }
-      ]
-    }
+  }
+}
+
+resource acrReplica 'Microsoft.ContainerRegistry/registries/replications@2023-07-01' = {
+  parent: acr
+  name: locationSecondary
+  location: locationSecondary
+  properties: {
+    regionEndpointEnabled: true
+    zoneRedundancy: 'Disabled'
   }
 }
 

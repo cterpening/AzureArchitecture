@@ -2,6 +2,8 @@
 
 Pattern #167 — On-demand lab environments for training and education using Azure Lab Services.
 
+The [Bicep template](bicep/main.bicep) requires the secure parameter `adminPassword`. Supply it at deployment through a Key Vault parameter reference or your deployment pipeline's secret store.
+
 ## Overview
 
 Azure Lab Services enables educators and trainers to create managed lab environments with pre-configured VMs. This pattern deploys a Lab Plan and a Lab with Windows Server VMs.

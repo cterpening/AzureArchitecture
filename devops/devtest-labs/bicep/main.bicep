@@ -13,6 +13,7 @@ resource lab 'Microsoft.DevTestLab/labs@2018-09-15' = {
   name: labName
   location: location
   tags: tags
+  properties: {}
 }
 
 resource vmCountPolicy 'Microsoft.DevTestLab/labs/policySets/policies@2018-09-15' = {

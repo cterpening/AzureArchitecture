@@ -123,7 +123,7 @@ resource containerMapping 'Microsoft.RecoveryServices/vaults/replicationFabrics/
     targetProtectionContainerId: containerSecondary.id
     policyId: replicationPolicy.id
     providerSpecificInput: {
-      instanceType: 'A2ACrossClusterMigration'
+      instanceType: 'A2A'
     }
   }
 }

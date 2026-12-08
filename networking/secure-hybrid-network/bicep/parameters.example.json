@@ -34,7 +34,7 @@
       "value": "10.0.2.0/24"
     },
     "bastionSubnetPrefix": {
-      "value": "10.0.3.0/27"
+      "value": "10.0.3.0/26"
     },
     "vpnGatewaySku": {
       "value": "VpnGw1"
@@ -42,14 +42,8 @@
     "vpnGatewayGeneration": {
       "value": "Generation1"
     },
-    "enableActiveActiveVpn": {
-      "value": false
-    },
     "enableBgp": {
       "value": false
-    },
-    "bgpAsn": {
-      "value": 65515
     },
     "onPremisesGatewayIp": {
       "value": "203.0.113.1"
@@ -66,32 +60,11 @@
     "firewallThreatIntelMode": {
       "value": "Alert"
     },
-    "enableFirewallDnsProxy": {
-      "value": true
-    },
-    "bastionSku": {
-      "value": "Basic"
-    },
     "enableBastion": {
       "value": true
     },
-    "enableDdosProtection": {
-      "value": false
-    },
     "logAnalyticsRetentionDays": {
       "value": 30
-    },
-    "enableNetworkWatcher": {
-      "value": true
-    },
-    "enableNsgFlowLogs": {
-      "value": true
-    },
-    "enableTrafficAnalytics": {
-      "value": true
-    },
-    "enableDiagnosticSettings": {
-      "value": true
     }
   }
 }

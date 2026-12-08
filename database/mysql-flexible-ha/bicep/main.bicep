@@ -6,6 +6,9 @@ param owner string = 'platform-team'
 param costCenter string = 'CC-001'
 param dataClassification string = 'Internal'
 
+@secure()
+param adminPassword string
+
 var tags = { Environment: environment, Workload: workload, ManagedBy: 'Bicep', Owner: owner, CostCenter: costCenter, DataClassification: dataClassification }
 
 resource mysqlServer 'Microsoft.DBforMySQL/flexibleServers@2023-06-01-preview' = {
@@ -18,7 +21,7 @@ resource mysqlServer 'Microsoft.DBforMySQL/flexibleServers@2023-06-01-preview' =
   }
   properties: {
     administratorLogin: 'mysqladmin'
-    administratorLoginPassword: 'P@ssw0rd1234!'
+    administratorLoginPassword: adminPassword
     version: '8.0.21'
     availabilityZone: '1'
     highAvailability: {

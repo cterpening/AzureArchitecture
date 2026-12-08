@@ -42,8 +42,8 @@ resource containerGroup 'Microsoft.ContainerInstance/containerGroups@2023-05-01'
           image: 'mcr.microsoft.com/azuredocs/aci-helloworld:latest'
           resources: {
             requests: {
-              cpu: '0.5'
-              memoryInGB: '1.5'
+              cpu: json('0.5')
+              memoryInGB: json('1.5')
             }
           }
           ports: [

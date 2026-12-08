@@ -2,6 +2,8 @@
 
 Pattern #257 — Deploy MySQL Flexible Server with Zone-Redundant HA, geo-redundant backup, and GeneralPurpose tier.
 
+The [Bicep template](bicep/main.bicep) requires the secure parameter `adminPassword`. Supply it at deployment through a Key Vault parameter reference or your deployment pipeline's secret store.
+
 ## Resources
 | Resource | Purpose |
 |---|---|

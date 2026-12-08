@@ -59,6 +59,7 @@ resource mariadbServer 'Microsoft.DBforMariaDB/servers@2018-06-01' = {
   properties: {
     administratorLogin: adminUsername
     administratorLoginPassword: adminPassword
+    createMode: 'Default'
     version: mariadbVersion
     sslEnforcement: 'Enabled'
     minimalTlsVersion: 'TLS1_2'
@@ -67,7 +68,7 @@ resource mariadbServer 'Microsoft.DBforMariaDB/servers@2018-06-01' = {
       storageMB: storageMb
       backupRetentionDays: 7
       geoRedundantBackup: 'Disabled'
-      autoGrow: 'Enabled'
+      storageAutogrow: 'Enabled'
     }
   }
 }

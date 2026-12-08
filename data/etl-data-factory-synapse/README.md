@@ -2,6 +2,8 @@
 
 **Pattern #262** | Category: `data` | CAF-compliant
 
+The [Bicep template](bicep/main.bicep) requires the secure parameter `sqlAdministratorLoginPassword`. Supply it at deployment through a Key Vault parameter reference or your deployment pipeline's secret store.
+
 ## Overview
 
 Modern ETL/ELT pipeline using Azure Data Factory for orchestration and Azure Synapse Analytics for large-scale transformation. ADLS Gen2 serves as the landing/curated zone, with raw and curated filesystem containers implementing a medallion-style data lake pattern.

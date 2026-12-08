@@ -16,6 +16,9 @@ param costCenter string = 'CC-001'
 @description('Data classification tag value')
 param dataClassification string = 'Internal'
 
+@secure()
+param adminPassword string
+
 var tags = {
   Environment: environment
   Workload: workload
@@ -126,7 +129,7 @@ resource vmss 'Microsoft.Compute/virtualMachineScaleSets@2023-03-01' = {
       osProfile: {
         computerNamePrefix: 'vmss'
         adminUsername: 'azureadmin'
-        adminPassword: 'P@ssw0rd1234!'
+        adminPassword: adminPassword
         linuxConfiguration: {
           disablePasswordAuthentication: false
         }

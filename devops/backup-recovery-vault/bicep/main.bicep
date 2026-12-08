@@ -71,15 +71,23 @@ resource recoveryVault 'Microsoft.RecoveryServices/vaults@2023-04-01' = {
   }
   properties: {
     publicNetworkAccess: 'Enabled'
-    redundancySettings: {
-      standardTierStorageRedundancy: 'GeoRedundant'
-      crossRegionRestore: 'Enabled'
-    }
     securitySettings: {
       immutabilitySettings: {
         state: immutabilityState
       }
     }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Vault backup storage configuration
+// ---------------------------------------------------------------------------
+resource vaultStorage 'Microsoft.RecoveryServices/vaults/backupstorageconfig@2023-04-01' = {
+  parent: recoveryVault
+  name: 'vaultstorageconfig'
+  properties: {
+    storageModelType: 'GeoRedundant'
+    crossRegionRestoreFlag: true
   }
 }
 
