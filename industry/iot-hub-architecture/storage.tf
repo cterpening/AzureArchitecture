@@ -1,9 +1,9 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Storage Account — cold path telemetry archive + IoT Hub file uploads
 # ---------------------------------------------------------------------------
 
 resource "azurerm_storage_account" "main" {
-  name                     = "st${var.project_name}${local.environment}${local.resource_suffix}"
+  name                     = "st${var.project_name}${var.environment}${local.resource_suffix}"
   location                 = azurerm_resource_group.main.location
   resource_group_name      = azurerm_resource_group.main.name
   account_tier             = "Standard"
@@ -63,7 +63,8 @@ resource "azurerm_storage_management_policy" "telemetry" {
 
 # Diagnostic settings — Storage Account blob service
 resource "azurerm_monitor_diagnostic_setting" "storage_blob" {
-  name                       = "diag-st-${var.project_name}-${local.environment}"
+  count                      = var.enable_monitoring ? 1 : 0
+  name                       = "diag-st-${var.project_name}-${var.environment}"
   target_resource_id         = "${azurerm_storage_account.main.id}/blobServices/default"
   log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
 

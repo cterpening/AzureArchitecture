@@ -148,3 +148,7 @@ az deployment group create \
 2. Integrate Azure Firewall in the same VNet and route `0.0.0.0/0` through the Firewall for FQDN-level egress control.
 3. Configure Traffic Analytics alert rules in Log Analytics for abnormal egress patterns.
 4. Add UDR (User Defined Route) to steer traffic through Azure Firewall before reaching NAT Gateway.
+
+### Existing NSG flow logs
+
+Azure stopped accepting new NSG flow logs in June 2025. Terraform defaults legacy flow logging off. Before upgrading an existing installation, set `enable_legacy_nsg_flow_log = true` to retain its flow log and inspect the plan. The storage account remains available for existing records. Plan a migration before the September 2027 retirement. [Microsoft flow-log migration guidance](https://learn.microsoft.com/azure/network-watcher/nsg-flow-logs-migrate)

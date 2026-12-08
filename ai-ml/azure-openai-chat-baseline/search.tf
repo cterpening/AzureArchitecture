@@ -1,4 +1,4 @@
-﻿# Azure Cognitive Search Service
+# Azure Cognitive Search Service
 resource "azurerm_search_service" "main" {
   name                = local.search_name
   resource_group_name = azurerm_resource_group.main.name

@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -104,7 +104,7 @@ resource "azurerm_key_vault" "main" {
 }
 
 resource "azurerm_servicebus_namespace" "main" {
-  name                = "sb-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "sb-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "Premium"

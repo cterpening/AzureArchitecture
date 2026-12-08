@@ -1,4 +1,4 @@
-﻿output "language_endpoint" {
+output "language_endpoint" {
   value = azurerm_cognitive_account.language.endpoint
 }
 

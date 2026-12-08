@@ -61,7 +61,7 @@ variable "internal_subnet_prefix" {
 variable "bastion_subnet_prefix" {
   description = "Address prefix for the Azure Bastion subnet"
   type        = string
-  default     = "10.0.3.0/27"
+  default     = "10.0.3.0/26"
 }
 
 # VPN Gateway Configuration
@@ -196,9 +196,9 @@ variable "enable_network_watcher" {
 }
 
 variable "enable_nsg_flow_logs" {
-  description = "Enable NSG flow logs"
+  description = "Keep existing legacy NSG flow logs during migration. Azure uses virtual network flow logs for new deployments."
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "enable_traffic_analytics" {

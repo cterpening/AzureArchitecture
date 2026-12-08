@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_mssql_server" "main" {
-  name                         = "sql-${var.workload}-${local.environment}"
+  name                         = "sql-${var.workload}-${var.environment}"
   resource_group_name          = azurerm_resource_group.main.name
   location                     = azurerm_resource_group.main.location
   version                      = "12.0"
@@ -23,7 +23,7 @@ resource "azurerm_mssql_server" "main" {
 }
 
 resource "azurerm_mssql_database" "hyperscale" {
-  name         = "db-hyperscale-${local.environment}"
+  name         = "db-hyperscale-${var.environment}"
   server_id    = azurerm_mssql_server.main.id
   collation    = "SQL_Latin1_General_CP1_CI_AS"
   license_type = "LicenseIncluded"

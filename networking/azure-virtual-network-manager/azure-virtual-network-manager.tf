@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -11,7 +11,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_network_manager" "main" {
-  name                = "vnm-${local.environment}"
+  name                = "vnm-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
 
@@ -20,7 +20,7 @@ resource "azurerm_network_manager" "main" {
   }
 
   scope_accesses = ["Connectivity", "SecurityAdmin"]
-  description    = "Virtual Network Manager for ${local.environment}"
+  description    = "Virtual Network Manager for ${var.environment}"
 
   tags = local.tags
 }

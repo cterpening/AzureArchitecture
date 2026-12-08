@@ -1,4 +1,4 @@
-﻿data "azurerm_subscription" "current" {}
+data "azurerm_subscription" "current" {}
 
 resource "azurerm_user_assigned_identity" "builder" {
   name                = local.identity_name

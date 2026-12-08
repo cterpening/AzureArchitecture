@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Proximity Placement Group (shared by all SAP tiers)
 # ---------------------------------------------------------------------------
 
@@ -83,7 +83,7 @@ resource "azurerm_network_interface" "ascs" {
   # 1 NIC when HA is off (ASCS only), 2 NICs when HA is on (ASCS + ERS)
   count = var.enable_ha ? 2 : 1
 
-  name                = "nic-ascs-${local.sap_sid_lower}-${count.index}-${local.environment}"
+  name                = "nic-ascs-${local.sap_sid_lower}-${count.index}-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   tags                = local.common_tags
@@ -110,7 +110,7 @@ resource "azurerm_network_interface_backend_address_pool_association" "ascs" {
 resource "azurerm_linux_virtual_machine" "ascs" {
   count = var.enable_ha ? 2 : 1
 
-  name                         = "vm-ascs-${local.sap_sid_lower}-${count.index}-${local.environment}"
+  name                         = "vm-ascs-${local.sap_sid_lower}-${count.index}-${var.environment}"
   location                     = azurerm_resource_group.main.location
   resource_group_name          = azurerm_resource_group.main.name
   size                         = var.ascs_vm_size
@@ -127,7 +127,7 @@ resource "azurerm_linux_virtual_machine" "ascs" {
   }
 
   os_disk {
-    name                 = "osdisk-ascs-${local.sap_sid_lower}-${count.index}-${local.environment}"
+    name                 = "osdisk-ascs-${local.sap_sid_lower}-${count.index}-${var.environment}"
     caching              = "ReadWrite"
     storage_account_type = "Premium_LRS"
     disk_size_gb         = var.ascs_os_disk_size_gb

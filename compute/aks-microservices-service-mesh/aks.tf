@@ -1,8 +1,8 @@
-﻿resource "azurerm_kubernetes_cluster" "main" {
+resource "azurerm_kubernetes_cluster" "main" {
   name                = local.aks_cluster_name
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
-  dns_prefix          = "${var.project_name}-${local.environment}"
+  dns_prefix          = "${var.project_name}-${var.environment}"
   kubernetes_version  = var.kubernetes_version
   tags                = local.common_tags
 
@@ -33,8 +33,11 @@
     outbound_type       = "loadBalancer"
   }
 
-  oms_agent {
-    log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
+  dynamic "oms_agent" {
+    for_each = var.enable_monitoring ? [1] : []
+    content {
+      log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
+    }
   }
 
   azure_policy_enabled              = true

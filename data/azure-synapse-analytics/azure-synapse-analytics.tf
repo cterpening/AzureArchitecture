@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -26,7 +26,7 @@ resource "azurerm_storage_data_lake_gen2_filesystem" "main" {
 }
 
 resource "azurerm_synapse_workspace" "main" {
-  name                                 = "synw-${local.environment}"
+  name                                 = "synw-${var.environment}"
   resource_group_name                  = azurerm_resource_group.main.name
   location                             = azurerm_resource_group.main.location
   storage_data_lake_gen2_filesystem_id = azurerm_storage_data_lake_gen2_filesystem.main.id

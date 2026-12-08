@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -99,4 +99,8 @@ variable "ha_mode" {
 variable "db_name" {
   type    = string
   default = "appdb"
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

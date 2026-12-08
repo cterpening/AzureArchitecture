@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ resource "azurerm_kubernetes_cluster" "aks" {
   name                = "aks-${local.prefix}"
   location            = local.location
   resource_group_name = azurerm_resource_group.rg.name
-  dns_prefix          = "aks-wi-${local.environment}"
+  dns_prefix          = "aks-wi-${var.environment}"
   kubernetes_version  = var.kubernetes_version
 
   # Enable OIDC issuer for Workload Identity
@@ -35,8 +35,11 @@ resource "azurerm_kubernetes_cluster" "aks" {
     type = "SystemAssigned"
   }
 
-  oms_agent {
-    log_analytics_workspace_id = azurerm_log_analytics_workspace.law.id
+  dynamic "oms_agent" {
+    for_each = var.enable_monitoring ? [1] : []
+    content {
+      log_analytics_workspace_id = azurerm_log_analytics_workspace.law[0].id
+    }
   }
 
   network_profile {
@@ -64,12 +67,12 @@ resource "azurerm_federated_identity_credential" "workload_fic" {
   resource_group_name = azurerm_resource_group.rg.name
   audience            = ["api://AzureADTokenExchange"]
   issuer              = azurerm_kubernetes_cluster.aks.oidc_issuer_url
-  parent_id           = azurerm_user_assigned_identity.main.id
+  parent_id           = azurerm_user_assigned_identity.workload.id
   subject             = "system:serviceaccount:default:workload-sa"
 }
 
 resource "azurerm_role_assignment" "kv_secrets_user" {
   scope                = azurerm_key_vault.kv.id
   role_definition_name = "Key Vault Secrets User"
-  principal_id         = azurerm_user_assigned_identity.main.principal_id
+  principal_id         = azurerm_user_assigned_identity.workload.principal_id
 }

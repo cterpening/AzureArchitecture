@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -30,10 +30,10 @@ resource "azurerm_container_registry" "main" {
 }
 
 resource "azurerm_kubernetes_cluster" "main" {
-  name                = "aks-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "aks-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
-  dns_prefix          = "${var.project_name}-${local.environment}"
+  dns_prefix          = "${var.project_name}-${var.environment}"
   tags                = local.common_tags
 
   default_node_pool {
@@ -51,8 +51,11 @@ resource "azurerm_kubernetes_cluster" "main" {
     type = "SystemAssigned"
   }
 
-  oms_agent {
-    log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  dynamic "oms_agent" {
+    for_each = var.enable_monitoring ? [1] : []
+    content {
+      log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+    }
   }
 
   network_profile {
@@ -91,7 +94,7 @@ resource "azurerm_role_assignment" "aks_acr_pull" {
 }
 
 resource "azurerm_servicebus_namespace" "main" {
-  name                = "sb-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "sb-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "Standard"

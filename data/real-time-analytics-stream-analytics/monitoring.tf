@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Optional CAF monitoring — set enable_monitoring = false to skip
 # ---------------------------------------------------------------------------
 
@@ -22,19 +22,15 @@ resource "azurerm_user_assigned_identity" "main" {
   tags                = local.tags
 }
 
-resource "azurerm_monitor_diagnostic_setting" "main" {
-  count = var.enable_monitoring ? 1 : 0
+# Workload-level diagnostic settings are defined alongside the streaming resources.
+resource "azurerm_application_insights" "main" {
+  count = (var.enable_monitoring && var.enable_diagnostics) ? 1 : 0
 
-  name                       = "diag-real-time-analytics-stream-analytics-${local.environment}"
-  target_resource_id         = azurerm_resource_group.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+  name                = local.app_insights_name
+  location            = azurerm_resource_group.main.location
+  resource_group_name = azurerm_resource_group.main.name
+  workspace_id        = azurerm_log_analytics_workspace.main[0].id
+  application_type    = "other"
 
-  enabled_log {
-    category_group = "allLogs"
-  }
-
-  metric {
-    category = "AllMetrics"
-    enabled  = true
-  }
+  tags = local.common_tags
 }

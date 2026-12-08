@@ -1,9 +1,9 @@
-﻿# Create a policy assignment at RG scope for the built-in Audit VMs
+# Create a policy assignment at RG scope for the built-in Audit VMs
 # with disk encryption policy, then grant a time-limited exemption
 data "azurerm_subscription" "current" {}
 
 resource "azurerm_resource_group_policy_assignment" "audit_disk_encryption" {
-  name                 = "audit-vm-disk-enc-${local.environment}"
+  name                 = "audit-vm-disk-enc-${var.environment}"
   resource_group_id    = azurerm_resource_group.main.id
   policy_definition_id = "/providers/Microsoft.Authorization/policyDefinitions/0961003e-5a0a-4549-abde-af6a37f2724d"
   display_name         = "Audit VMs without disk encryption"

@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = "stcc${local.environment}${substr(md5(local.environment), 0, 6)}"
+  name                     = "stcc${var.environment}${substr(md5(var.environment), 0, 6)}"
   resource_group_name      = azurerm_resource_group.main.name
   location                 = azurerm_resource_group.main.location
   account_tier             = "Standard"
@@ -25,7 +25,7 @@ resource "azurerm_storage_container" "locker" {
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-cyclecloud-${local.environment}"
+  name                = "vnet-cyclecloud-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   address_space       = ["10.0.0.0/16"]

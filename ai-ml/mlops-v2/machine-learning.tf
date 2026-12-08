@@ -1,4 +1,4 @@
-﻿resource "azurerm_machine_learning_workspace" "main" {
+resource "azurerm_machine_learning_workspace" "main" {
   name                    = local.aml_workspace_name
   location                = azurerm_resource_group.main.location
   resource_group_name     = azurerm_resource_group.main.name
@@ -15,7 +15,7 @@
 }
 
 resource "azurerm_machine_learning_compute_cluster" "main" {
-  name                          = "cc-${var.project_name}-${local.environment}"
+  name                          = "cc-${var.project_name}-${var.environment}"
   location                      = azurerm_resource_group.main.location
   machine_learning_workspace_id = azurerm_machine_learning_workspace.main.id
   vm_priority                   = var.compute_cluster_vm_priority
@@ -36,7 +36,7 @@ resource "azurerm_machine_learning_compute_cluster" "main" {
 
 resource "azurerm_machine_learning_compute_instance" "main" {
   count                         = var.enable_compute_instance ? 1 : 0
-  name                          = "ci-${var.project_name}-${local.environment}"
+  name                          = "ci-${var.project_name}-${var.environment}"
   location                      = azurerm_resource_group.main.location
   machine_learning_workspace_id = azurerm_machine_learning_workspace.main.id
   virtual_machine_size          = var.compute_instance_vm_size

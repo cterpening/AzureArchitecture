@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -93,4 +93,8 @@ variable "event_job_max_executions" {
   description = "Maximum concurrent event-driven job executions"
   type        = number
   default     = 10
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

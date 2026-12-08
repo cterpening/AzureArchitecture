@@ -36,3 +36,7 @@ terraform init && terraform validate && terraform plan
 - Change `exemption_category` to `Mitigation` for risk-acceptance scenarios
 - Set a shorter `exemption_expiry_date` for compliance window management
 - Replace the built-in policy definition with a custom initiative ID
+
+## Terraform diagnostics
+
+The policy assignment and exemption have no resource-scoped log category in the Azure Monitor index. The optional workspace and identity are available for integration. Terraform omits the previously invalid resource-level diagnostic setting. If an earlier configuration already managed `azurerm_monitor_diagnostic_setting.main[0]`, inspect the plan before updating. Removing that resource from configuration plans deletion of its managed diagnostic setting. [Azure Monitor resource log index](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)

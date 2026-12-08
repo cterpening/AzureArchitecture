@@ -1,4 +1,4 @@
-﻿# Storage Account for Batch data
+# Storage Account for Batch data
 resource "azurerm_storage_account" "main" {
   name                     = local.storage_account_name
   resource_group_name      = azurerm_resource_group.main.name
@@ -44,7 +44,7 @@ resource "azurerm_storage_container" "containers" {
 
 # Storage Account Diagnostic Settings
 resource "azurerm_monitor_diagnostic_setting" "storage" {
-  count = var.enable_diagnostic_settings ? 1 : 0
+  count = var.enable_monitoring && (var.enable_diagnostic_settings) ? 1 : 0
 
   name                       = "diag-storage"
   target_resource_id         = "${azurerm_storage_account.main.id}/blobServices/default"

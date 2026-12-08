@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -32,4 +32,20 @@ variable "log_retention_days" {
   description = "Log Analytics workspace retention in days."
   type        = number
   default     = 30
+}
+variable "managing_principal_id" {
+  description = "Object ID of the MSP security group/user to delegate access."
+  type        = string
+  default     = "00000000-0000-0000-0000-000000000001"
+}
+
+variable "managing_tenant_id" {
+  description = "The tenant ID of the managing service provider (MSP/CSP)."
+  type        = string
+  default     = "00000000-0000-0000-0000-000000000000"
+}
+
+variable "workload" {
+  type    = string
+  default = "lighthouse"
 }

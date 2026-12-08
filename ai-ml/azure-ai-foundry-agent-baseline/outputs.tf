@@ -46,7 +46,7 @@ output "app_insights_connection_string" {
 
 output "log_analytics_workspace_id" {
   description = "Log Analytics workspace ID"
-  value       = try(azurerm_log_analytics_workspace.main[0].id, null)
+  value       = try(azurerm_log_analytics_workspace.main.id, null)
 }
 
 output "managed_identity_principal_id" {

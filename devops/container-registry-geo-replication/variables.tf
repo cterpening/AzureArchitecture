@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -62,4 +62,8 @@ variable "public_network_access_enabled" {
   description = "Allow public network access to the registry. Set false for private-only."
   type        = bool
   default     = true
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

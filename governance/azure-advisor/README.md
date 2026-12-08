@@ -42,3 +42,7 @@ az deployment group create \
 
 - [Azure Advisor overview](https://learn.microsoft.com/en-us/azure/advisor/advisor-overview)
 - [Advisor alerts](https://learn.microsoft.com/en-us/azure/advisor/advisor-alerts-portal)
+
+## Terraform diagnostics
+
+Advisor recommendations are surfaced through the existing Activity Log alert and action group. The root always creates its Log Analytics workspace. The monitoring switch controls its optional user-assigned identity. Terraform omits the previously invalid resource-level diagnostic setting. If an earlier configuration already managed `azurerm_monitor_diagnostic_setting.main[0]`, inspect the plan before updating. Removing that resource from configuration plans deletion of its managed diagnostic setting. [Azure Monitor resource log index](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)

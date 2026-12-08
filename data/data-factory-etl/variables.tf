@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -61,4 +61,8 @@ variable "sql_admin_password" {
 variable "sql_sku" {
   type    = string
   default = "S1"
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

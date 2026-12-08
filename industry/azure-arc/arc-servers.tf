@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Managed identity used by the Arc onboarding workflow
 # ---------------------------------------------------------------------------
 
@@ -16,7 +16,9 @@ resource "azurerm_role_assignment" "arc_onboarding_role" {
 }
 
 resource "azurerm_role_assignment" "arc_law_contributor" {
-  scope                = try(azurerm_log_analytics_workspace.main[0].id, null)
+  count = var.enable_monitoring ? 1 : 0
+
+  scope                = azurerm_log_analytics_workspace.main[0].id
   role_definition_name = "Log Analytics Contributor"
   principal_id         = azurerm_user_assigned_identity.arc_onboarding.principal_id
 }

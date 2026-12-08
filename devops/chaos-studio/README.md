@@ -42,3 +42,9 @@ az deployment group create \
 
 - [Azure Chaos Studio overview](https://learn.microsoft.com/en-us/azure/chaos-studio/chaos-studio-overview)
 - [Chaos experiment concepts](https://learn.microsoft.com/en-us/azure/chaos-studio/chaos-studio-chaos-experiments)
+
+## Terraform diagnostics
+
+With monitoring enabled, Terraform sends ExperimentOrchestration logs from the deployed Chaos experiment to the workspace. If an earlier configuration already managed `azurerm_monitor_diagnostic_setting.main[0]`, inspect the plan before updating. Changing the target resource ID can replace the managed diagnostic setting. [Azure Monitor resource log index](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)
+
+Run `terraform init -backend=false`, `terraform validate` and `terraform test` locally. The diagnostic mock plans use Terraform CLI 1.11 or newer for plan-time ID overrides.

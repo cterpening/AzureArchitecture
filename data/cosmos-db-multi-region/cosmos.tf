@@ -1,4 +1,4 @@
-﻿resource "azurerm_resource_group" "main" {
+resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
   location = local.location
   tags     = local.common_tags
@@ -8,14 +8,6 @@
 # Log Analytics
 # ---------------------------------------------------------------------------
 
-resource "azurerm_log_analytics_workspace" "main" {
-  name                = local.log_analytics_name
-  resource_group_name = azurerm_resource_group.main.name
-  location            = azurerm_resource_group.main.location
-  sku                 = "PerGB2018"
-  retention_in_days   = local.log_retention_days
-  tags                = local.common_tags
-}
 
 # ---------------------------------------------------------------------------
 # User-Assigned Managed Identity
@@ -112,9 +104,10 @@ resource "azurerm_cosmosdb_account" "main" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "cosmos" {
-  name                       = "diag-cosmos-${var.project_name}-${local.environment}"
+  count                      = var.enable_monitoring ? 1 : 0
+  name                       = "diag-cosmos-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_cosmosdb_account.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
     category = "DataPlaneRequests"
@@ -221,7 +214,7 @@ resource "azurerm_private_endpoint" "cosmos" {
 
 resource "azurerm_consumption_budget_resource_group" "main" {
   count             = var.enable_budget_alert ? 1 : 0
-  name              = "budget-${var.project_name}-${local.environment}"
+  name              = "budget-${var.project_name}-${var.environment}"
   resource_group_id = azurerm_resource_group.main.id
   amount            = var.budget_amount
   time_grain        = "Monthly"

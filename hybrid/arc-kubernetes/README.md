@@ -34,3 +34,7 @@ az connectedk8s connect \
 
 - [Azure Arc-enabled Kubernetes overview](https://learn.microsoft.com/en-us/azure/azure-arc/kubernetes/overview)
 - [Connect a cluster](https://learn.microsoft.com/en-us/azure/azure-arc/kubernetes/quickstart-connect-cluster)
+
+## Terraform diagnostics
+
+The ARM deployment returns the intended cluster name and creates no connected cluster. Configure cluster diagnostics after registration against the actual connected cluster ID. The starter's original workspace is always created. Terraform omits the previously invalid resource-level diagnostic setting. If an earlier configuration already managed `azurerm_monitor_diagnostic_setting.main[0]`, inspect the plan before updating. Removing that resource from configuration plans deletion of its managed diagnostic setting. [Azure Monitor resource log index](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)

@@ -1,9 +1,9 @@
-﻿locals {
-  log_retention_days = var.log_retention_days
-  location           = var.location
+locals {
+  log_retention_days  = var.log_retention_days
+  location            = var.location
   resource_group_name = "rg-${var.workload}-${var.environment}"
   server_name         = "maria-${var.workload}-${var.environment}"
-  database_name       = "db-${var.workload}"
+  database_name       = replace("db_${var.workload}", "-", "_")
 
   tags = {
     Environment        = var.environment

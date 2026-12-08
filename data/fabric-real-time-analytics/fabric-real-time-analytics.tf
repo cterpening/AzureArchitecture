@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_eventhub_namespace" "main" {
-  name                = "evhns-${var.workload}-${local.environment}"
+  name                = "evhns-${var.workload}-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   sku                 = "Standard"
@@ -30,7 +30,7 @@ resource "azurerm_eventhub" "main" {
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = "stfabric${local.environment}"
+  name                     = "stfabric${var.environment}"
   resource_group_name      = azurerm_resource_group.main.name
   location                 = azurerm_resource_group.main.location
   account_tier             = "Standard"
@@ -63,7 +63,7 @@ resource "azurerm_resource_group_template_deployment" "fabric_capacity" {
       {
         type       = "Microsoft.Fabric/capacities"
         apiVersion = "2023-11-01"
-        name       = "fabric-${var.workload}-${local.environment}"
+        name       = "fabric-${var.workload}-${var.environment}"
         location   = local.location
         sku = {
           name = "F2"
@@ -80,7 +80,7 @@ resource "azurerm_resource_group_template_deployment" "fabric_capacity" {
     outputs = {
       fabricCapacityId = {
         type  = "string"
-        value = "[resourceId('Microsoft.Fabric/capacities', 'fabric-${var.workload}-${local.environment}')]"
+        value = "[resourceId('Microsoft.Fabric/capacities', 'fabric-${var.workload}-${var.environment}')]"
       }
     }
   })

@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -37,4 +37,8 @@ variable "log_retention_days" {
 variable "location_secondary" {
   type    = string
   default = "westus2"
+}
+variable "workload" {
+  type    = string
+  default = "aks-dr"
 }

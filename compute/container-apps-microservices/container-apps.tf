@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # VNet for Container Apps Environment (VNet injection)
 # ---------------------------------------------------------------------------
 
@@ -31,20 +31,12 @@ resource "azurerm_subnet" "cae" {
 # Log Analytics
 # ---------------------------------------------------------------------------
 
-resource "azurerm_log_analytics_workspace" "main" {
-  name                = local.log_analytics_name
-  resource_group_name = azurerm_resource_group.main.name
-  location            = azurerm_resource_group.main.location
-  sku                 = "PerGB2018"
-  retention_in_days   = local.log_retention_days
-  tags                = local.common_tags
-}
 
 resource "azurerm_application_insights" "main" {
   name                = local.app_insights_name
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
-  workspace_id        = azurerm_log_analytics_workspace.main.id
+  workspace_id        = one(azurerm_log_analytics_workspace.main[*].id)
   application_type    = "web"
   tags                = local.common_tags
 }
@@ -57,7 +49,7 @@ resource "azurerm_container_app_environment" "main" {
   name                       = local.cae_name
   resource_group_name        = azurerm_resource_group.main.name
   location                   = azurerm_resource_group.main.location
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = one(azurerm_log_analytics_workspace.main[*].id)
   infrastructure_subnet_id   = azurerm_subnet.cae.id
   tags                       = local.common_tags
 }
@@ -68,7 +60,7 @@ resource "azurerm_container_app_environment" "main" {
 
 resource "azurerm_container_app" "apps" {
   for_each                     = var.container_apps
-  name                         = "ca-${each.key}-${var.project_name}-${local.environment}"
+  name                         = "ca-${each.key}-${var.project_name}-${var.environment}"
   resource_group_name          = azurerm_resource_group.main.name
   container_app_environment_id = azurerm_container_app_environment.main.id
   revision_mode                = "Single"

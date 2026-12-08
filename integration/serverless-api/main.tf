@@ -10,7 +10,7 @@
 # - cosmos-db.tf: Optional Cosmos DB resources
 
 terraform {
-  required_version = ">= 1.0"
+  required_version = ">= 1.1"
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"

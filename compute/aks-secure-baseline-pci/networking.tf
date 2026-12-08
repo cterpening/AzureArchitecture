@@ -1,4 +1,4 @@
-﻿resource "azurerm_virtual_network" "main" {
+resource "azurerm_virtual_network" "main" {
   name                = local.vnet_name
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
@@ -61,7 +61,7 @@ resource "azurerm_public_ip" "firewall_mgmt" {
 }
 
 resource "azurerm_firewall_policy" "main" {
-  name                = "afwp-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "afwp-${var.project_name}-${var.environment}-${local.resource_suffix}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   sku                 = "Standard"

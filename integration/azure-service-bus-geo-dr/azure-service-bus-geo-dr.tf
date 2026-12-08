@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -15,7 +15,7 @@ resource "azurerm_resource_group" "secondary" {
 }
 
 resource "azurerm_servicebus_namespace" "primary" {
-  name                = "sbns-primary-${local.environment}"
+  name                = "sbns-primary-${var.environment}"
   location            = azurerm_resource_group.primary.location
   resource_group_name = azurerm_resource_group.primary.name
   sku                 = "Premium"
@@ -28,7 +28,7 @@ resource "azurerm_servicebus_namespace" "primary" {
 }
 
 resource "azurerm_servicebus_namespace" "secondary" {
-  name                = "sbns-secondary-${local.environment}"
+  name                = "sbns-secondary-${var.environment}"
   location            = azurerm_resource_group.secondary.location
   resource_group_name = azurerm_resource_group.secondary.name
   sku                 = "Premium"
@@ -41,7 +41,7 @@ resource "azurerm_servicebus_namespace" "secondary" {
 }
 
 resource "azurerm_servicebus_namespace_disaster_recovery_config" "main" {
-  name                 = "sbdr-${local.environment}"
+  name                 = "sbdr-${var.environment}"
   primary_namespace_id = azurerm_servicebus_namespace.primary.id
   partner_namespace_id = azurerm_servicebus_namespace.secondary.id
 }

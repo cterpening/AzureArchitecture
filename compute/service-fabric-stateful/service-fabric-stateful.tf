@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -91,13 +91,13 @@ resource "azurerm_storage_account" "main" {
 }
 
 resource "azurerm_service_fabric_cluster" "main" {
-  name                = "sf-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "sf-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   reliability_level   = var.reliability_level
   upgrade_mode        = "Automatic"
   vm_image            = "Windows"
-  management_endpoint = "https://sf-${var.project_name}-${local.environment}-${local.resource_suffix}.${local.location}.cloudapp.azure.com:19080"
+  management_endpoint = "https://sf-${var.project_name}-${var.environment}-${local.resource_suffix}.${local.location}.cloudapp.azure.com:19080"
   tags                = local.common_tags
 
   node_type {

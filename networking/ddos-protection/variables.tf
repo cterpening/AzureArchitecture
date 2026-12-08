@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -69,4 +69,8 @@ variable "alert_email" {
   description = "Email address for DDoS attack alerts"
   type        = string
   default     = "ops-team@example.com"
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

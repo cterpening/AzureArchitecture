@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -71,4 +71,9 @@ variable "capacity" {
     condition     = var.capacity >= 1 && var.capacity <= 125
     error_message = "Capacity must be between 1 and 125."
   }
+}
+variable "tags" {
+  description = "Additional tags to apply to all resources"
+  type        = map(string)
+  default     = {}
 }

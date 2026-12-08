@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -17,7 +17,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_search_service" "main" {
-  name                = "srch-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "srch-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = var.search_sku
@@ -33,12 +33,12 @@ resource "azurerm_search_service" "main" {
 }
 
 resource "azurerm_cognitive_account" "openai" {
-  name                  = "oai-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                  = "oai-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name   = azurerm_resource_group.main.name
   location              = var.openai_location
   kind                  = "OpenAI"
   sku_name              = "S0"
-  custom_subdomain_name = "oai-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  custom_subdomain_name = "oai-${var.project_name}-${var.environment}-${local.resource_suffix}"
   tags                  = local.common_tags
 
   identity {

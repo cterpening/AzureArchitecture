@@ -1,4 +1,4 @@
-﻿# App Service Plan
+# App Service Plan
 resource "azurerm_service_plan" "main" {
   name                = local.app_service_plan_name
   location            = azurerm_resource_group.main.location
@@ -18,7 +18,7 @@ resource "azurerm_linux_web_app" "main" {
   https_only          = true
 
   site_config {
-    always_on = local.environment == "prod" ? true : false
+    always_on = var.environment == "prod" ? true : false
 
     application_stack {
       dotnet_version = "7.0"
@@ -36,7 +36,7 @@ resource "azurerm_linux_web_app" "main" {
       "APPINSIGHTS_INSTRUMENTATIONKEY"             = var.enable_monitoring ? azurerm_application_insights.main[0].instrumentation_key : ""
       "APPLICATIONINSIGHTS_CONNECTION_STRING"      = var.enable_monitoring ? azurerm_application_insights.main[0].connection_string : ""
       "ApplicationInsightsAgent_EXTENSION_VERSION" = "~3"
-      "ASPNETCORE_ENVIRONMENT"                     = local.environment == "prod" ? "Production" : title(local.environment)
+      "ASPNETCORE_ENVIRONMENT"                     = var.environment == "prod" ? "Production" : title(var.environment)
       "WEBSITE_RUN_FROM_PACKAGE"                   = "1"
     },
     var.enable_key_vault ? {

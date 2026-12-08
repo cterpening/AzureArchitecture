@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -61,4 +61,8 @@ variable "container_cpu" {
 variable "container_memory_gb" {
   type    = number
   default = 1.5
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

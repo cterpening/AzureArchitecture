@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -48,7 +48,7 @@ resource "azurerm_key_vault_secret" "pg_admin_password" {
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "vnet-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   address_space       = [var.vnet_address_space]
@@ -87,7 +87,7 @@ resource "azurerm_private_dns_zone_virtual_network_link" "pg" {
 }
 
 resource "azurerm_postgresql_flexible_server" "main" {
-  name                   = "psql-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                   = "psql-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name    = azurerm_resource_group.main.name
   location               = azurerm_resource_group.main.location
   version                = var.pg_version
@@ -105,9 +105,12 @@ resource "azurerm_postgresql_flexible_server" "main" {
   backup_retention_days        = var.backup_retention_days
   geo_redundant_backup_enabled = var.geo_redundant_backup
 
-  high_availability {
-    mode                      = var.ha_mode
-    standby_availability_zone = var.ha_mode != "Disabled" ? "2" : null
+  dynamic "high_availability" {
+    for_each = var.ha_mode == "Disabled" ? [] : [var.ha_mode]
+    content {
+      mode                      = high_availability.value
+      standby_availability_zone = high_availability.value == "ZoneRedundant" ? "2" : null
+    }
   }
 
   maintenance_window {

@@ -1,0 +1,52 @@
+mock_provider "azurerm" {
+  mock_data "azurerm_client_config" {
+    defaults = {
+      tenant_id = "00000000-0000-0000-0000-000000000001"
+      object_id = "00000000-0000-0000-0000-000000000002"
+    }
+  }
+}
+mock_provider "random" {}
+
+run "default_linux_pool" {
+  command = plan
+
+  assert {
+    condition = (
+      azurerm_batch_pool.main.storage_image_reference[0].publisher == "Canonical" &&
+      azurerm_batch_pool.main.storage_image_reference[0].offer == "ubuntu-24_04-lts" &&
+      azurerm_batch_pool.main.storage_image_reference[0].sku == "server" &&
+      azurerm_batch_pool.main.storage_image_reference[0].version == "latest" &&
+      azurerm_batch_pool.main.node_agent_sku_id == "batch.node.ubuntu 24.04" &&
+      startswith(azurerm_batch_pool.main.start_task[0].command_line, "/bin/bash ")
+    )
+    error_message = "The default pool needs the Ubuntu 24.04 image, matching Batch agent, and Linux startup command."
+  }
+  assert {
+    condition     = length(azurerm_log_analytics_workspace.main) == 1
+    error_message = "Monitoring is enabled by default."
+  }
+}
+
+run "windows_pool_without_monitoring" {
+  command = plan
+  variables {
+    batch_pool_os_type = "windows"
+    enable_monitoring  = false
+  }
+  assert {
+    condition = (
+      azurerm_batch_pool.main.storage_image_reference[0].publisher == "MicrosoftWindowsServer" &&
+      azurerm_batch_pool.main.storage_image_reference[0].offer == "WindowsServer" &&
+      azurerm_batch_pool.main.storage_image_reference[0].sku == "2022-datacenter" &&
+      azurerm_batch_pool.main.storage_image_reference[0].version == "latest" &&
+      azurerm_batch_pool.main.node_agent_sku_id == "batch.node.windows amd64" &&
+      startswith(azurerm_batch_pool.main.start_task[0].command_line, "cmd /c ")
+    )
+    error_message = "Selecting Windows must switch the image, Batch agent, and startup command together."
+  }
+  assert {
+    condition     = length(azurerm_log_analytics_workspace.main) == 0
+    error_message = "Opting out of monitoring must omit the workspace."
+  }
+}

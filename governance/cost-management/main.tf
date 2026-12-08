@@ -33,19 +33,3 @@ resource "azurerm_log_analytics_workspace" "main" {
   retention_in_days   = 30
   tags                = local.tags
 }
-
-resource "azurerm_monitor_diagnostic_setting" "main" {
-  name                       = "diag-cost-management"
-  target_resource_id         = azurerm_consumption_budget_resource_group.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
-
-  enabled_log {
-    category_group = "allLogs"
-  }
-
-  metric {
-    category = "AllMetrics"
-    enabled  = true
-  }
-}
-

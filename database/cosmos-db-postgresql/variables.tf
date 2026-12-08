@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -81,4 +81,8 @@ variable "node_vcores" {
 variable "ha_enabled" {
   type    = bool
   default = false
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

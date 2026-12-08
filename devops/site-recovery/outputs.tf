@@ -1,4 +1,4 @@
-﻿output "primary_resource_group" {
+output "primary_resource_group" {
   value = azurerm_resource_group.primary.name
 }
 

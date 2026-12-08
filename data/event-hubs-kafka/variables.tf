@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -75,4 +75,8 @@ variable "message_retention_days" {
   description = "Message retention period in days"
   type        = number
   default     = 1
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

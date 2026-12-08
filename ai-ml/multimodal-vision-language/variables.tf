@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -73,4 +73,8 @@ variable "apim_publisher_name" {
 variable "apim_publisher_email" {
   type    = string
   default = "platform@example.com"
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

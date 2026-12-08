@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -28,7 +28,7 @@ resource "azurerm_eventgrid_topic" "orders" {
 }
 
 resource "azurerm_eventgrid_domain" "main" {
-  name                = "evgd-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "evgd-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   tags                = local.common_tags
@@ -45,7 +45,7 @@ resource "azurerm_eventgrid_domain_topic" "inventory" {
 }
 
 resource "azurerm_servicebus_namespace" "main" {
-  name                = "sb-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "sb-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "Standard"
@@ -101,7 +101,7 @@ resource "azurerm_service_plan" "func" {
 }
 
 resource "azurerm_linux_function_app" "dlq" {
-  name                       = "func-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                       = "func-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name        = azurerm_resource_group.main.name
   location                   = azurerm_resource_group.main.location
   service_plan_id            = azurerm_service_plan.func.id

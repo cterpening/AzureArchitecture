@@ -1,4 +1,4 @@
-﻿output "resource_group_name" {
+output "resource_group_name" {
   value = azurerm_resource_group.main.name
 }
 
@@ -15,7 +15,7 @@ output "key_vault_uri" {
 }
 
 output "app_insights_connection_string" {
-  value     = azurerm_application_insights.main.connection_string
+  value     = one(azurerm_application_insights.main[*].connection_string)
   sensitive = true
 }
 

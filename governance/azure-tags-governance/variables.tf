@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -23,7 +23,7 @@ variable "cost_center" {
 }
 
 variable "enable_monitoring" {
-  description = "Enable Log Analytics workspace, diagnostics, and monitoring resources (CAF optional)."
+  description = "Create a Log Analytics workspace and a user-assigned identity."
   type        = bool
   default     = true
 }

@@ -51,3 +51,7 @@ az deployment group create \
 
 - [Azure Resource Graph overview](https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview)
 - [Starter queries](https://learn.microsoft.com/en-us/azure/governance/resource-graph/samples/starter)
+
+## Terraform diagnostics
+
+The shared Resource Graph query has no resource-scoped log category in the Azure Monitor index. The optional workspace and identity are available for integration. Terraform omits the previously invalid resource-level diagnostic setting. If an earlier configuration already managed `azurerm_monitor_diagnostic_setting.main[0]`, inspect the plan before updating. Removing that resource from configuration plans deletion of its managed diagnostic setting. [Azure Monitor resource log index](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)

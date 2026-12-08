@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -15,7 +15,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_notification_hub_namespace" "main" {
-  name                = "nhns-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "nhns-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   namespace_type      = "NotificationHub"
@@ -24,7 +24,7 @@ resource "azurerm_notification_hub_namespace" "main" {
 }
 
 resource "azurerm_notification_hub" "main" {
-  name                = "nh-${var.project_name}-${local.environment}"
+  name                = "nh-${var.project_name}-${var.environment}"
   namespace_name      = azurerm_notification_hub_namespace.main.name
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
@@ -52,7 +52,7 @@ resource "azurerm_notification_hub" "main" {
 }
 
 resource "azurerm_servicebus_namespace" "main" {
-  name                = "sb-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "sb-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "Standard"

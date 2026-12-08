@@ -29,7 +29,7 @@ variable "data_classification" {
 }
 
 variable "enable_monitoring" {
-  description = "Enable Log Analytics workspace, diagnostic settings, and monitoring resources (CAF optional)."
+  description = "Create a Log Analytics workspace."
   type        = bool
   default     = true
 }

@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -84,4 +84,8 @@ variable "gcm_api_key" {
   type      = string
   default   = ""
   sensitive = true
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

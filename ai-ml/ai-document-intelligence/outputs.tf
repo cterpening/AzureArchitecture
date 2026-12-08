@@ -1,4 +1,4 @@
-﻿output "resource_group_name" { value = azurerm_resource_group.main.name }
+output "resource_group_name" { value = azurerm_resource_group.main.name }
 
 output "document_intelligence_id" { value = azurerm_cognitive_account.docintel.id }
 

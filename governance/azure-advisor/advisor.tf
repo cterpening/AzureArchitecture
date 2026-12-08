@@ -2,8 +2,8 @@
 
 resource "azurerm_log_analytics_workspace" "this" {
   name                = local.log_workspace_name
-  resource_group_name = azurerm_resource_group.this.name
-  location            = azurerm_resource_group.this.location
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
   sku                 = "PerGB2018"
   retention_in_days   = 30
   tags                = local.tags
@@ -11,7 +11,7 @@ resource "azurerm_log_analytics_workspace" "this" {
 
 resource "azurerm_monitor_action_group" "advisor" {
   name                = local.action_group_name
-  resource_group_name = azurerm_resource_group.this.name
+  resource_group_name = azurerm_resource_group.main.name
   short_name          = "advisor"
 
   email_receiver {
@@ -25,8 +25,8 @@ resource "azurerm_monitor_action_group" "advisor" {
 # Azure Advisor Alert — High severity recommendations
 resource "azurerm_monitor_activity_log_alert" "advisor" {
   name                = local.advisor_alert_name
-  resource_group_name = azurerm_resource_group.this.name
-  scopes              = [azurerm_resource_group.this.id]
+  resource_group_name = azurerm_resource_group.main.name
+  scopes              = [azurerm_resource_group.main.id]
   description         = "Alert when Azure Advisor generates a high-severity recommendation"
 
   criteria {

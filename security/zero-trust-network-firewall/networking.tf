@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Hub Virtual Network
 # ---------------------------------------------------------------------------
 
@@ -175,7 +175,7 @@ resource "azurerm_subnet_route_table_association" "management" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_network_watcher" "main" {
-  name                = "nw-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "nw-${var.project_name}-${var.environment}-${local.resource_suffix}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   tags                = local.common_tags
@@ -191,8 +191,15 @@ resource "azurerm_storage_account" "flow_logs" {
   tags                     = local.common_tags
 }
 
+moved {
+  from = azurerm_network_watcher_flow_log.workload
+  to   = azurerm_network_watcher_flow_log.workload[0]
+}
+
 resource "azurerm_network_watcher_flow_log" "workload" {
-  name                      = "flowlog-workload-${var.project_name}-${local.environment}"
+  count = var.enable_legacy_nsg_flow_log ? 1 : 0
+
+  name                      = "flowlog-workload-${var.project_name}-${var.environment}"
   network_watcher_name      = azurerm_network_watcher.main.name
   resource_group_name       = azurerm_resource_group.main.name
   network_security_group_id = azurerm_network_security_group.workload.id
@@ -205,11 +212,14 @@ resource "azurerm_network_watcher_flow_log" "workload" {
     days    = 90
   }
 
-  traffic_analytics {
-    enabled               = true
-    workspace_id          = try(azurerm_log_analytics_workspace.main[0].workspace_id, null)
-    workspace_region      = azurerm_resource_group.main.location
-    workspace_resource_id = try(azurerm_log_analytics_workspace.main[0].id, null)
-    interval_in_minutes   = 10
+  dynamic "traffic_analytics" {
+    for_each = var.enable_monitoring ? [1] : []
+    content {
+      enabled               = true
+      workspace_id          = azurerm_log_analytics_workspace.main[0].workspace_id
+      workspace_region      = azurerm_resource_group.main.location
+      workspace_resource_id = azurerm_log_analytics_workspace.main[0].id
+      interval_in_minutes   = 10
+    }
   }
 }

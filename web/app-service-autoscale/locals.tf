@@ -1,6 +1,6 @@
-﻿locals {
-  log_retention_days = var.log_retention_days
-  location           = var.location
+locals {
+  log_retention_days  = var.log_retention_days
+  location            = var.location
   resource_group_name = "rg-${var.workload}-${var.environment}"
   plan_name           = "asp-${var.workload}-${var.environment}"
   app_name            = "app-${var.workload}-${var.environment}"

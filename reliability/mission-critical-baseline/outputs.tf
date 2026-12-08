@@ -52,5 +52,5 @@ output "key_vault_uri" {
 
 output "log_analytics_workspace_id" {
   description = "Log Analytics workspace ID"
-  value       = azurerm_log_analytics_workspace.main.id
+  value       = one(azurerm_log_analytics_workspace.main[*].id)
 }

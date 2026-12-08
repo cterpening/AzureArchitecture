@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -9,5 +9,5 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_sentinel_log_analytics_workspace_onboarding" "main" {
-  workspace_id = azurerm_log_analytics_workspace.main.id
+  workspace_id = one(azurerm_log_analytics_workspace.main[*].id)
 }

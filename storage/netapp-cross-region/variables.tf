@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -37,4 +37,13 @@ variable "log_retention_days" {
 variable "secondary_location" {
   type    = string
   default = "westus2"
+}
+variable "data_classification" {
+  type    = string
+  default = "Internal"
+}
+
+variable "workload" {
+  type    = string
+  default = "netapp-crr"
 }

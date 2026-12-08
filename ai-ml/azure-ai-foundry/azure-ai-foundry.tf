@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = "staifoundry${local.environment}"
+  name                     = "staifoundry${var.environment}"
   resource_group_name      = azurerm_resource_group.main.name
   location                 = azurerm_resource_group.main.location
   account_tier             = "Standard"
@@ -18,7 +18,7 @@ resource "azurerm_storage_account" "main" {
 }
 
 resource "azurerm_key_vault" "main" {
-  name                = "kv-ai-foundry-${local.environment}"
+  name                = "kv-ai-foundry-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku_name            = "standard"
@@ -40,7 +40,7 @@ resource "azurerm_resource_group_template_deployment" "ai_foundry_hub" {
       {
         type       = "Microsoft.MachineLearningServices/workspaces"
         apiVersion = "2024-01-01-preview"
-        name       = "mlw-hub-${var.workload}-${local.environment}"
+        name       = "mlw-hub-${var.workload}-${var.environment}"
         location   = local.location
         tags       = local.tags
         kind       = "Hub"
@@ -50,13 +50,13 @@ resource "azurerm_resource_group_template_deployment" "ai_foundry_hub" {
         properties = {
           storageAccount      = azurerm_storage_account.main.id
           keyVault            = azurerm_key_vault.main.id
-          applicationInsights = azurerm_application_insights.main.id
+          applicationInsights = one(azurerm_application_insights.main[*].id)
         }
       },
       {
         type       = "Microsoft.MachineLearningServices/workspaces"
         apiVersion = "2024-01-01-preview"
-        name       = "mlw-proj-${var.workload}-${local.environment}"
+        name       = "mlw-proj-${var.workload}-${var.environment}"
         location   = local.location
         tags       = local.tags
         kind       = "Project"
@@ -64,10 +64,10 @@ resource "azurerm_resource_group_template_deployment" "ai_foundry_hub" {
           type = "SystemAssigned"
         }
         dependsOn = [
-          "[resourceId('Microsoft.MachineLearningServices/workspaces', 'mlw-hub-${var.workload}-${local.environment}')]"
+          "[resourceId('Microsoft.MachineLearningServices/workspaces', 'mlw-hub-${var.workload}-${var.environment}')]"
         ]
         properties = {
-          hubResourceId = "[resourceId('Microsoft.MachineLearningServices/workspaces', 'mlw-hub-${var.workload}-${local.environment}')]"
+          hubResourceId = "[resourceId('Microsoft.MachineLearningServices/workspaces', 'mlw-hub-${var.workload}-${var.environment}')]"
         }
       }
     ]

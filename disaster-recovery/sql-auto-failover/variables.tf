@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -43,4 +43,8 @@ variable "sql_admin_password" {
   type      = string
   sensitive = true
   default   = "P@ssw0rd1234!"
+}
+variable "workload" {
+  type    = string
+  default = "sql-dr"
 }

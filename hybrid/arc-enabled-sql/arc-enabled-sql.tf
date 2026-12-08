@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -22,7 +22,7 @@ resource "azurerm_resource_group_template_deployment" "arc_sql_policy" {
       {
         type       = "Microsoft.Authorization/policyAssignments"
         apiVersion = "2022-06-01"
-        name       = "arc-sql-assessment-${local.environment}"
+        name       = "arc-sql-assessment-${var.environment}"
         properties = {
           displayName        = "Arc SQL Server - Enable SQL Assessment"
           policyDefinitionId = "/providers/Microsoft.Authorization/policyDefinitions/f91991d1-5383-4c95-8ee5-5ac423dd8bb1"

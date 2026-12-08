@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -51,4 +51,8 @@ variable "member_cluster_ids" {
   description = "List of existing AKS cluster resource IDs to enroll as fleet members"
   type        = list(string)
   default     = []
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

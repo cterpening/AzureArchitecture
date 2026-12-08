@@ -144,12 +144,12 @@ output "log_analytics_workspace_id" {
 
 output "log_analytics_workspace_name" {
   description = "Name of the Log Analytics Workspace"
-  value       = azurerm_log_analytics_workspace.main.name
+  value       = one(azurerm_log_analytics_workspace.main[*].name)
 }
 
 output "network_watcher_id" {
   description = "ID of the Network Watcher"
-  value       = var.enable_network_watcher ? azurerm_network_watcher.main[0].id : null
+  value       = var.enable_network_watcher ? one(azurerm_network_watcher.main[*].id) : null
 }
 
 # Deployment Instructions
@@ -194,7 +194,7 @@ output "deployment_instructions" {
     - VPN Gateway: ${azurerm_virtual_network_gateway.vpn.name}
     - Azure Firewall: ${azurerm_firewall.main.name}
     - Azure Bastion: ${var.enable_bastion ? azurerm_bastion_host.main[0].name : "Not deployed"}
-    - Log Analytics: ${azurerm_log_analytics_workspace.main.name}
+    - Log Analytics: ${coalesce(one(azurerm_log_analytics_workspace.main[*].name), "disabled")}
     
     For more information, see the README.md and ARCHITECTURE.md files.
   EOT

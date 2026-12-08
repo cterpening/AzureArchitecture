@@ -1,4 +1,4 @@
-﻿# Virtual Network
+# Virtual Network
 resource "azurerm_virtual_network" "main" {
   count = var.enable_vnet_integration ? 1 : 0
 

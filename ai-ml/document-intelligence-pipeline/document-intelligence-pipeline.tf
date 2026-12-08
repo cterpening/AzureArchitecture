@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -43,12 +43,12 @@ resource "azurerm_storage_container" "results" {
 }
 
 resource "azurerm_cognitive_account" "doc_intelligence" {
-  name                  = "docintel-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                  = "docintel-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name   = azurerm_resource_group.main.name
   location              = azurerm_resource_group.main.location
   kind                  = "FormRecognizer"
   sku_name              = "S0"
-  custom_subdomain_name = "docintel-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  custom_subdomain_name = "docintel-${var.project_name}-${var.environment}-${local.resource_suffix}"
   tags                  = merge(local.common_tags, var.tags)
 
   identity {
@@ -57,12 +57,12 @@ resource "azurerm_cognitive_account" "doc_intelligence" {
 }
 
 resource "azurerm_cognitive_account" "openai" {
-  name                  = "oai-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                  = "oai-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name   = azurerm_resource_group.main.name
   location              = var.openai_location
   kind                  = "OpenAI"
   sku_name              = "S0"
-  custom_subdomain_name = "oai-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  custom_subdomain_name = "oai-${var.project_name}-${var.environment}-${local.resource_suffix}"
   tags                  = merge(local.common_tags, var.tags)
 
   identity {
@@ -91,7 +91,7 @@ resource "azurerm_cognitive_deployment" "gpt4o" {
 }
 
 resource "azurerm_search_service" "main" {
-  name                = "srch-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "srch-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "standard"

@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -9,13 +9,13 @@ resource "azurerm_resource_group" "global" {
 }
 
 resource "azurerm_traffic_manager_profile" "main" {
-  name                   = "tm-${var.workload}-${local.environment}"
+  name                   = "tm-${var.workload}-${var.environment}"
   resource_group_name    = azurerm_resource_group.global.name
   traffic_routing_method = "Weighted"
   tags                   = local.tags
 
   dns_config {
-    relative_name = "${var.workload}-${local.environment}"
+    relative_name = "${var.workload}-${var.environment}"
     ttl           = 30
   }
 
@@ -31,14 +31,14 @@ resource "azurerm_traffic_manager_profile" "main" {
 
 resource "azurerm_resource_group" "stamp" {
   for_each = { for s in local.stamps : s.name => s }
-  name     = "rg-${var.workload}-stamp${each.key}-${local.environment}"
+  name     = "rg-${var.workload}-stamp${each.key}-${var.environment}"
   location = local.location
   tags     = merge(local.tags, { StampIndex = each.key })
 }
 
 resource "azurerm_service_plan" "stamp" {
   for_each            = { for s in local.stamps : s.name => s }
-  name                = "asp-${var.workload}-stamp${each.key}-${local.environment}"
+  name                = "asp-${var.workload}-stamp${each.key}-${var.environment}"
   resource_group_name = azurerm_resource_group.stamp[each.key].name
   location            = azurerm_resource_group.stamp[each.key].location
   os_type             = "Linux"
@@ -48,7 +48,7 @@ resource "azurerm_service_plan" "stamp" {
 
 resource "azurerm_linux_web_app" "stamp" {
   for_each            = { for s in local.stamps : s.name => s }
-  name                = "app-${var.workload}-stamp${each.key}-${local.environment}"
+  name                = "app-${var.workload}-stamp${each.key}-${var.environment}"
   resource_group_name = azurerm_resource_group.stamp[each.key].name
   location            = azurerm_resource_group.stamp[each.key].location
   service_plan_id     = azurerm_service_plan.stamp[each.key].id

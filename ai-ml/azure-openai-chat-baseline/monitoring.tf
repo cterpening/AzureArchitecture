@@ -1,6 +1,6 @@
-﻿# Log Analytics Workspace
+# Log Analytics Workspace
 resource "azurerm_log_analytics_workspace" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = local.log_analytics_name
   location            = local.location
   resource_group_name = azurerm_resource_group.main.name
@@ -12,7 +12,7 @@ resource "azurerm_log_analytics_workspace" "main" {
 
 # Application Insights
 resource "azurerm_application_insights" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = local.app_insights_name
   location            = local.location
   resource_group_name = azurerm_resource_group.main.name
@@ -24,7 +24,7 @@ resource "azurerm_application_insights" "main" {
 
 # Diagnostic Settings for Azure OpenAI
 resource "azurerm_monitor_diagnostic_setting" "openai" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "openai-diagnostics"
   target_resource_id         = azurerm_cognitive_account.openai.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
@@ -45,7 +45,7 @@ resource "azurerm_monitor_diagnostic_setting" "openai" {
 
 # Diagnostic Settings for Cognitive Search
 resource "azurerm_monitor_diagnostic_setting" "search" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "search-diagnostics"
   target_resource_id         = azurerm_search_service.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
@@ -62,7 +62,7 @@ resource "azurerm_monitor_diagnostic_setting" "search" {
 
 # Diagnostic Settings for Cosmos DB
 resource "azurerm_monitor_diagnostic_setting" "cosmos" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "cosmos-diagnostics"
   target_resource_id         = azurerm_cosmosdb_account.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
@@ -87,7 +87,7 @@ resource "azurerm_monitor_diagnostic_setting" "cosmos" {
 
 # Diagnostic Settings for Storage Account
 resource "azurerm_monitor_diagnostic_setting" "storage" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "storage-diagnostics"
   target_resource_id         = azurerm_storage_account.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
@@ -100,7 +100,7 @@ resource "azurerm_monitor_diagnostic_setting" "storage" {
 
 # Diagnostic Settings for App Service
 resource "azurerm_monitor_diagnostic_setting" "app_service" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "app-service-diagnostics"
   target_resource_id         = azurerm_linux_web_app.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
@@ -125,7 +125,7 @@ resource "azurerm_monitor_diagnostic_setting" "app_service" {
 
 # Diagnostic Settings for Key Vault
 resource "azurerm_monitor_diagnostic_setting" "key_vault" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "key-vault-diagnostics"
   target_resource_id         = azurerm_key_vault.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
@@ -142,7 +142,7 @@ resource "azurerm_monitor_diagnostic_setting" "key_vault" {
 
 # Alert: High OpenAI Token Usage
 resource "azurerm_monitor_metric_alert" "openai_tokens" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "${local.openai_name}-high-token-usage"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = [azurerm_cognitive_account.openai.id]
@@ -164,7 +164,7 @@ resource "azurerm_monitor_metric_alert" "openai_tokens" {
 
 # Alert: High OpenAI Error Rate
 resource "azurerm_monitor_metric_alert" "openai_errors" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "${local.openai_name}-high-error-rate"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = [azurerm_cognitive_account.openai.id]
@@ -186,7 +186,7 @@ resource "azurerm_monitor_metric_alert" "openai_errors" {
 
 # Alert: High App Service Response Time
 resource "azurerm_monitor_metric_alert" "app_service_response_time" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "${local.app_service_name}-high-response-time"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = [azurerm_linux_web_app.main.id]
@@ -208,7 +208,7 @@ resource "azurerm_monitor_metric_alert" "app_service_response_time" {
 
 # Alert: High Cosmos DB RU Consumption
 resource "azurerm_monitor_metric_alert" "cosmos_ru" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "${local.cosmos_name}-high-ru-consumption"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = [azurerm_cosmosdb_account.main.id]
@@ -230,7 +230,7 @@ resource "azurerm_monitor_metric_alert" "cosmos_ru" {
 
 # Alert: Search Service Throttling
 resource "azurerm_monitor_metric_alert" "search_throttling" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "${local.search_name}-throttling"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = [azurerm_search_service.main.id]

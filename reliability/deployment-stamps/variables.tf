@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -38,4 +38,8 @@ variable "stamp_count" {
   type        = number
   default     = 2
   description = "Number of deployment stamps to create"
+}
+variable "workload" {
+  type    = string
+  default = "deploy-stamp"
 }

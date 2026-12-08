@@ -1,9 +1,9 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Optional CAF monitoring — set enable_monitoring = false to skip
 # ---------------------------------------------------------------------------
 
 resource "azurerm_log_analytics_workspace" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = local.log_analytics_name
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
@@ -13,7 +13,6 @@ resource "azurerm_log_analytics_workspace" "main" {
 }
 
 resource "azurerm_user_assigned_identity" "cc_vm" {
-  count = var.enable_monitoring ? 1 : 0
   name                = local.managed_identity
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
@@ -21,9 +20,9 @@ resource "azurerm_user_assigned_identity" "cc_vm" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-confidential-computing"
-  target_resource_id         = azurerm_linux_virtual_machine.main.id
+  target_resource_id         = azurerm_linux_virtual_machine.confidential.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
@@ -34,4 +33,9 @@ resource "azurerm_monitor_diagnostic_setting" "main" {
     category = "AllMetrics"
     enabled  = true
   }
+}
+# Keep the existing workload identity when upgrading a counted configuration.
+moved {
+  from = azurerm_user_assigned_identity.cc_vm[0]
+  to   = azurerm_user_assigned_identity.cc_vm
 }

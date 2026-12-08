@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -77,4 +77,9 @@ variable "enable_ha" {
   description = "Enable High Availability (SameZone) for the MySQL Flexible Server"
   type        = bool
   default     = false
+}
+variable "tags" {
+  description = "Additional tags to apply to all resources"
+  type        = map(string)
+  default     = {}
 }

@@ -1,10 +1,10 @@
-﻿# ============================================================================
+# ============================================================================
 # Service Bus Resources
 # ============================================================================
 
 # Service Bus Namespace
 resource "azurerm_servicebus_namespace" "main" {
-  name                = "sb-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "sb-${var.project_name}-${var.environment}-${local.resource_suffix}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   sku                 = var.service_bus_sku

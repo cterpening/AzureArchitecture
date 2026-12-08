@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -15,14 +15,14 @@ resource "azurerm_resource_group" "secondary" {
 }
 
 resource "azurerm_netapp_account" "primary" {
-  name                = "anf-primary-${local.environment}"
+  name                = "anf-primary-${var.environment}"
   resource_group_name = azurerm_resource_group.primary.name
   location            = azurerm_resource_group.primary.location
   tags                = local.tags
 }
 
 resource "azurerm_netapp_pool" "primary" {
-  name                = "pool-primary-${local.environment}"
+  name                = "pool-primary-${var.environment}"
   resource_group_name = azurerm_resource_group.primary.name
   location            = azurerm_resource_group.primary.location
   account_name        = azurerm_netapp_account.primary.name
@@ -32,14 +32,14 @@ resource "azurerm_netapp_pool" "primary" {
 }
 
 resource "azurerm_netapp_account" "secondary" {
-  name                = "anf-secondary-${local.environment}"
+  name                = "anf-secondary-${var.environment}"
   resource_group_name = azurerm_resource_group.secondary.name
   location            = azurerm_resource_group.secondary.location
   tags                = local.tags
 }
 
 resource "azurerm_netapp_pool" "secondary" {
-  name                = "pool-secondary-${local.environment}"
+  name                = "pool-secondary-${var.environment}"
   resource_group_name = azurerm_resource_group.secondary.name
   location            = azurerm_resource_group.secondary.location
   account_name        = azurerm_netapp_account.secondary.name

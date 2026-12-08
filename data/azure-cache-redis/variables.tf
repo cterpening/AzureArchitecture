@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -74,4 +74,8 @@ variable "redis_capacity" {
 variable "enable_geo_replication" {
   type    = bool
   default = false
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

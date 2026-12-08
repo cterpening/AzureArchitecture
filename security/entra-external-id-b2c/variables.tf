@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -69,4 +69,8 @@ variable "b2c_signin_policy" {
   description = "B2C sign-in user flow name (e.g. B2C_1_SignInSignUp)"
   type        = string
   default     = "B2C_1_SignInSignUp"
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

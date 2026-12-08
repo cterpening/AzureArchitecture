@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -54,7 +54,7 @@ resource "azurerm_storage_container" "outputs" {
 }
 
 resource "azurerm_cognitive_account" "openai" {
-  name                  = "oai-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                  = "oai-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name   = azurerm_resource_group.main.name
   location              = var.openai_location
   kind                  = "OpenAI"
@@ -88,7 +88,7 @@ resource "azurerm_cognitive_deployment" "gpt4o" {
 }
 
 resource "azurerm_cognitive_account" "vision" {
-  name                  = "cv-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                  = "cv-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name   = azurerm_resource_group.main.name
   location              = azurerm_resource_group.main.location
   kind                  = "ComputerVision"
@@ -102,7 +102,7 @@ resource "azurerm_cognitive_account" "vision" {
 }
 
 resource "azurerm_cognitive_account" "speech" {
-  name                = "spch-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "spch-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   kind                = "SpeechServices"
@@ -111,7 +111,7 @@ resource "azurerm_cognitive_account" "speech" {
 }
 
 resource "azurerm_api_management" "main" {
-  name                = "apim-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "apim-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   publisher_name      = var.apim_publisher_name

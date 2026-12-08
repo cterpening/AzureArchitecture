@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -65,4 +65,9 @@ variable "redis_subnet_cidr" {
   description = "CIDR for the Redis private endpoint subnet."
   type        = string
   default     = "10.0.1.0/24"
+}
+variable "tags" {
+  description = "Additional tags to merge with common tags."
+  type        = map(string)
+  default     = {}
 }

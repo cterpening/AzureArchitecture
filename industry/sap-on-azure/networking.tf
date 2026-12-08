@@ -1,4 +1,4 @@
-﻿resource "azurerm_virtual_network" "main" {
+resource "azurerm_virtual_network" "main" {
   name                = local.vnet_name
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
@@ -60,7 +60,7 @@ resource "azurerm_subnet" "bastion" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_network_security_group" "app" {
-  name                = "nsg-app-${local.sap_sid_lower}-${local.environment}"
+  name                = "nsg-app-${local.sap_sid_lower}-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   tags                = local.common_tags
@@ -103,7 +103,7 @@ resource "azurerm_network_security_group" "app" {
 }
 
 resource "azurerm_network_security_group" "db" {
-  name                = "nsg-db-${local.sap_sid_lower}-${local.environment}"
+  name                = "nsg-db-${local.sap_sid_lower}-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   tags                = local.common_tags
@@ -158,7 +158,7 @@ resource "azurerm_network_security_group" "db" {
 }
 
 resource "azurerm_network_security_group" "mgmt" {
-  name                = "nsg-mgmt-${local.sap_sid_lower}-${local.environment}"
+  name                = "nsg-mgmt-${local.sap_sid_lower}-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   tags                = local.common_tags
@@ -202,7 +202,7 @@ resource "azurerm_subnet_network_security_group_association" "mgmt" {
 resource "azurerm_public_ip" "bastion" {
   count = var.enable_bastion ? 1 : 0
 
-  name                = "pip-bastion-${var.project_name}-${local.environment}"
+  name                = "pip-bastion-${var.project_name}-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   allocation_method   = "Static"
@@ -213,7 +213,7 @@ resource "azurerm_public_ip" "bastion" {
 resource "azurerm_bastion_host" "main" {
   count = var.enable_bastion ? 1 : 0
 
-  name                = "bas-${var.project_name}-${local.environment}"
+  name                = "bas-${var.project_name}-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   tags                = local.common_tags

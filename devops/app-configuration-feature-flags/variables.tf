@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -55,4 +55,8 @@ variable "sku" {
     condition     = contains(["free", "standard"], var.sku)
     error_message = "Must be free or standard."
   }
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

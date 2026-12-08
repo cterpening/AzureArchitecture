@@ -24,14 +24,6 @@ resource "azurerm_resource_group" "global" {
 # Log Analytics Workspace (primary region)
 # ---------------------------------------------------------------------------
 
-resource "azurerm_log_analytics_workspace" "main" {
-  name                = "log-${var.project_name}-${var.environment}-${local.resource_suffix}"
-  resource_group_name = azurerm_resource_group.primary.name
-  location            = azurerm_resource_group.primary.location
-  sku                 = "PerGB2018"
-  retention_in_days   = var.log_retention_days
-  tags                = local.common_tags
-}
 
 # ---------------------------------------------------------------------------
 # Front Door — global load balancer with WAF
@@ -139,8 +131,11 @@ resource "azurerm_kubernetes_cluster" "primary" {
     type = "SystemAssigned"
   }
 
-  oms_agent {
-    log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  dynamic "oms_agent" {
+    for_each = var.enable_monitoring ? [1] : []
+    content {
+      log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+    }
   }
 
   network_profile {
@@ -189,8 +184,11 @@ resource "azurerm_kubernetes_cluster" "secondary" {
     type = "SystemAssigned"
   }
 
-  oms_agent {
-    log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  dynamic "oms_agent" {
+    for_each = var.enable_monitoring ? [1] : []
+    content {
+      log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+    }
   }
 
   network_profile {
@@ -281,9 +279,10 @@ resource "azurerm_eventhub" "health_events" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_monitor_diagnostic_setting" "aks_primary_diag" {
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-aks-primary-${local.resource_suffix}"
   target_resource_id         = azurerm_kubernetes_cluster.primary.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
     category = "kube-apiserver"
@@ -298,9 +297,10 @@ resource "azurerm_monitor_diagnostic_setting" "aks_primary_diag" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "cosmos_diag" {
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-cosmos-${local.resource_suffix}"
   target_resource_id         = azurerm_cosmosdb_account.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
     category = "DataPlaneRequests"

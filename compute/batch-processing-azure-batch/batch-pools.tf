@@ -1,17 +1,17 @@
-﻿# Azure Batch Pool
+# Azure Batch Pool
 resource "azurerm_batch_pool" "main" {
   name                = local.batch_pool_name
   resource_group_name = azurerm_resource_group.main.name
   account_name        = azurerm_batch_account.main.name
-  display_name        = "Batch Pool - ${local.environment}"
+  display_name        = "Batch Pool - ${var.environment}"
   vm_size             = var.batch_pool_vm_size
-  node_agent_sku_id   = var.batch_pool_node_agent_sku
+  node_agent_sku_id   = coalesce(var.batch_pool_node_agent_sku, var.batch_pool_os_type == "linux" ? "batch.node.ubuntu 24.04" : "batch.node.windows amd64")
 
   # Storage configuration
   storage_image_reference {
     publisher = var.batch_pool_os_type == "linux" ? "Canonical" : "MicrosoftWindowsServer"
-    offer     = var.batch_pool_os_type == "linux" ? "0001-com-ubuntu-server-focal" : "WindowsServer"
-    sku       = var.batch_pool_os_type == "linux" ? "20_04-lts" : "2022-datacenter"
+    offer     = var.batch_pool_os_type == "linux" ? "ubuntu-24_04-lts" : "WindowsServer"
+    sku       = var.batch_pool_os_type == "linux" ? "server" : "2022-datacenter"
     version   = "latest"
   }
 
@@ -37,7 +37,8 @@ resource "azurerm_batch_pool" "main" {
   dynamic "start_task" {
     for_each = var.enable_start_task ? [1] : []
     content {
-      command_line     = var.start_task_command
+      command_line = coalesce(var.start_task_command, var.batch_pool_os_type == "linux" ?
+      "/bin/bash -c 'apt-get update && apt-get install -y python3 python3-pip'" : "cmd /c echo Starting node setup")
       wait_for_success = true
 
       user_identity {
@@ -100,7 +101,7 @@ resource "azurerm_batch_pool" "main" {
 
 # User Assigned Identity for Batch Pool
 resource "azurerm_user_assigned_identity" "batch_pool" {
-  name                = "id-batch-pool-${local.environment}"
+  name                = "id-batch-pool-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = local.location
   tags                = local.common_tags

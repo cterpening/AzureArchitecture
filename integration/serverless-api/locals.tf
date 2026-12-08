@@ -1,4 +1,4 @@
-﻿locals {
+locals {
   environment        = var.environment
   location           = var.location
   log_retention_days = var.log_retention_days

@@ -1,9 +1,8 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Optional CAF monitoring — set enable_monitoring = false to skip
 # ---------------------------------------------------------------------------
 
 resource "azurerm_log_analytics_workspace" "sentinel" {
-  count = var.enable_monitoring ? 1 : 0
   name                = local.sentinel_law_name
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
@@ -13,10 +12,10 @@ resource "azurerm_log_analytics_workspace" "sentinel" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-azure-sentinel-siem"
-  target_resource_id         = azurerm_log_analytics_workspace.main[0].id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+  target_resource_id         = azurerm_log_analytics_workspace.sentinel.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.sentinel.id
 
   enabled_log {
     category_group = "allLogs"
@@ -26,4 +25,8 @@ resource "azurerm_monitor_diagnostic_setting" "main" {
     category = "AllMetrics"
     enabled  = true
   }
+}
+moved {
+  from = azurerm_log_analytics_workspace.sentinel[0]
+  to   = azurerm_log_analytics_workspace.sentinel
 }

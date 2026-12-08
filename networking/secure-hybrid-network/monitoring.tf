@@ -1,6 +1,6 @@
 # Log Analytics Workspace
 resource "azurerm_log_analytics_workspace" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = local.log_analytics_name
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
@@ -11,8 +11,7 @@ resource "azurerm_log_analytics_workspace" "main" {
 
 # Network Watcher
 resource "azurerm_network_watcher" "main" {
-  count = var.enable_monitoring ? 1 : 0
-  count               = var.enable_network_watcher ? 1 : 0
+  count               = var.enable_monitoring && (var.enable_network_watcher) ? 1 : 0
   name                = local.network_watcher_name
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
@@ -21,9 +20,8 @@ resource "azurerm_network_watcher" "main" {
 
 # Storage Account for NSG Flow Logs
 resource "azurerm_storage_account" "flow_logs" {
-  count = var.enable_monitoring ? 1 : 0
-  count                    = var.enable_nsg_flow_logs ? 1 : 0
-  name                     = "stflowlogs${replace(local.resource_suffix, "-", "")}"
+  count                    = var.enable_monitoring && (var.enable_nsg_flow_logs) ? 1 : 0
+  name                     = local.flow_log_storage_name
   resource_group_name      = azurerm_resource_group.main.name
   location                 = azurerm_resource_group.main.location
   account_tier             = "Standard"
@@ -33,8 +31,7 @@ resource "azurerm_storage_account" "flow_logs" {
 
 # NSG Flow Logs for DMZ Subnet
 resource "azurerm_network_watcher_flow_log" "dmz" {
-  count = var.enable_monitoring ? 1 : 0
-  count                     = var.enable_nsg_flow_logs ? 1 : 0
+  count                     = var.enable_monitoring && var.enable_network_watcher && var.enable_nsg_flow_logs ? 1 : 0
   name                      = "nwfl-dmz-${local.resource_suffix}"
   network_watcher_name      = azurerm_network_watcher.main[0].name
   resource_group_name       = azurerm_resource_group.main.name
@@ -50,8 +47,8 @@ resource "azurerm_network_watcher_flow_log" "dmz" {
 
   traffic_analytics {
     enabled               = var.enable_traffic_analytics
-    workspace_id          = azurerm_log_analytics_workspace.main.workspace_id
-    workspace_region      = azurerm_log_analytics_workspace.main.location
+    workspace_id          = azurerm_log_analytics_workspace.main[0].workspace_id
+    workspace_region      = azurerm_log_analytics_workspace.main[0].location
     workspace_resource_id = azurerm_log_analytics_workspace.main[0].id
     interval_in_minutes   = 10
   }
@@ -61,8 +58,7 @@ resource "azurerm_network_watcher_flow_log" "dmz" {
 
 # NSG Flow Logs for Internal Subnet
 resource "azurerm_network_watcher_flow_log" "internal" {
-  count = var.enable_monitoring ? 1 : 0
-  count                     = var.enable_nsg_flow_logs ? 1 : 0
+  count                     = var.enable_monitoring && var.enable_network_watcher && var.enable_nsg_flow_logs ? 1 : 0
   name                      = "nwfl-internal-${local.resource_suffix}"
   network_watcher_name      = azurerm_network_watcher.main[0].name
   resource_group_name       = azurerm_resource_group.main.name
@@ -78,8 +74,8 @@ resource "azurerm_network_watcher_flow_log" "internal" {
 
   traffic_analytics {
     enabled               = var.enable_traffic_analytics
-    workspace_id          = azurerm_log_analytics_workspace.main.workspace_id
-    workspace_region      = azurerm_log_analytics_workspace.main.location
+    workspace_id          = azurerm_log_analytics_workspace.main[0].workspace_id
+    workspace_region      = azurerm_log_analytics_workspace.main[0].location
     workspace_resource_id = azurerm_log_analytics_workspace.main[0].id
     interval_in_minutes   = 10
   }
@@ -89,8 +85,7 @@ resource "azurerm_network_watcher_flow_log" "internal" {
 
 # Diagnostic Settings for VPN Gateway
 resource "azurerm_monitor_diagnostic_setting" "vpn_gateway" {
-  count = var.enable_monitoring ? 1 : 0
-  count                      = var.enable_diagnostic_settings ? 1 : 0
+  count                      = var.enable_monitoring && (var.enable_diagnostic_settings) ? 1 : 0
   name                       = "diag-vpngw-${local.resource_suffix}"
   target_resource_id         = azurerm_virtual_network_gateway.vpn.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
@@ -113,8 +108,7 @@ resource "azurerm_monitor_diagnostic_setting" "vpn_gateway" {
 
 # Diagnostic Settings for Azure Firewall
 resource "azurerm_monitor_diagnostic_setting" "firewall" {
-  count = var.enable_monitoring ? 1 : 0
-  count                      = var.enable_diagnostic_settings ? 1 : 0
+  count                      = var.enable_monitoring && (var.enable_diagnostic_settings) ? 1 : 0
   name                       = "diag-afw-${local.resource_suffix}"
   target_resource_id         = azurerm_firewall.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
@@ -139,8 +133,7 @@ resource "azurerm_monitor_diagnostic_setting" "firewall" {
 
 # Diagnostic Settings for Azure Bastion
 resource "azurerm_monitor_diagnostic_setting" "bastion" {
-  count = var.enable_monitoring ? 1 : 0
-  count                      = var.enable_bastion && var.enable_diagnostic_settings ? 1 : 0
+  count                      = var.enable_monitoring && (var.enable_bastion && var.enable_diagnostic_settings) ? 1 : 0
   name                       = "diag-bas-${local.resource_suffix}"
   target_resource_id         = azurerm_bastion_host.main[0].id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
@@ -157,8 +150,7 @@ resource "azurerm_monitor_diagnostic_setting" "bastion" {
 
 # Diagnostic Settings for Virtual Network
 resource "azurerm_monitor_diagnostic_setting" "vnet" {
-  count = var.enable_monitoring ? 1 : 0
-  count                      = var.enable_diagnostic_settings ? 1 : 0
+  count                      = var.enable_monitoring && (var.enable_diagnostic_settings) ? 1 : 0
   name                       = "diag-vnet-${local.resource_suffix}"
   target_resource_id         = azurerm_virtual_network.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
@@ -175,7 +167,7 @@ resource "azurerm_monitor_diagnostic_setting" "vnet" {
 
 # Metric Alert for VPN Gateway Tunnel Down
 resource "azurerm_monitor_metric_alert" "vpn_tunnel_down" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "alert-vpn-tunnel-down-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = [azurerm_virtual_network_gateway.vpn.id]
@@ -197,7 +189,7 @@ resource "azurerm_monitor_metric_alert" "vpn_tunnel_down" {
 
 # Metric Alert for Firewall Health
 resource "azurerm_monitor_metric_alert" "firewall_health" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "alert-firewall-health-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = [azurerm_firewall.main.id]
@@ -219,7 +211,7 @@ resource "azurerm_monitor_metric_alert" "firewall_health" {
 
 # Metric Alert for High SNAT Port Utilization
 resource "azurerm_monitor_metric_alert" "snat_port_utilization" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "alert-snat-utilization-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = [azurerm_firewall.main.id]

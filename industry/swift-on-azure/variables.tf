@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -70,4 +70,8 @@ variable "hsm_private_ip" {
 variable "hsm_management_ip" {
   type    = string
   default = "10.20.2.5"
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

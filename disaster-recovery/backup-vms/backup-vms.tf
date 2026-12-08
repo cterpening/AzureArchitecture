@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_recovery_services_vault" "main" {
-  name                = "rsv-${var.workload}-${local.environment}"
+  name                = "rsv-${var.workload}-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "Standard"
@@ -22,7 +22,7 @@ resource "azurerm_recovery_services_vault" "main" {
 }
 
 resource "azurerm_backup_policy_vm" "daily" {
-  name                = "bkpol-vm-daily-${local.environment}"
+  name                = "bkpol-vm-daily-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   recovery_vault_name = azurerm_recovery_services_vault.main.name
 

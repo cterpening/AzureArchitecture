@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -23,7 +23,7 @@ variable "cost_center" {
 }
 
 variable "enable_monitoring" {
-  description = "Enable Log Analytics workspace, diagnostics, and monitoring resources (CAF optional)."
+  description = "Enable workspace diagnostics. Sentinel requires the workspace in both modes."
   type        = bool
   default     = true
 }
@@ -45,4 +45,8 @@ variable "project_name" {
 variable "resource_suffix" {
   type    = string
   default = ""
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

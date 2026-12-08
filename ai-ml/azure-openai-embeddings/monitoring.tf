@@ -1,10 +1,10 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Optional CAF monitoring — set enable_monitoring = false to skip
 # ---------------------------------------------------------------------------
 
 resource "azurerm_log_analytics_workspace" "main" {
-  count = var.enable_monitoring ? 1 : 0
-  name                = "log-oai-embed-${local.environment}"
+  count               = var.enable_monitoring ? 1 : 0
+  name                = "log-oai-embed-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "PerGB2018"
@@ -13,7 +13,7 @@ resource "azurerm_log_analytics_workspace" "main" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-main"
   target_resource_id         = azurerm_cognitive_account.openai.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id

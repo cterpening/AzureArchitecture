@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -92,4 +92,9 @@ variable "topics" {
       subscriptions         = ["consumer-a", "consumer-b"]
     }
   }
+}
+variable "tags" {
+  description = "Extra tags"
+  type        = map(string)
+  default     = {}
 }

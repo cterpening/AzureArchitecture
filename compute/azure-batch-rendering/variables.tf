@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -69,4 +69,8 @@ variable "spot_pool_max_nodes" {
   description = "Max low-priority nodes on the spot pool"
   type        = number
   default     = 10
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

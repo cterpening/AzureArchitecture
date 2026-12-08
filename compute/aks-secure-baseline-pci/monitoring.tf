@@ -1,5 +1,5 @@
-﻿resource "azurerm_log_analytics_workspace" "main" {
-  count = var.enable_monitoring ? 1 : 0
+resource "azurerm_log_analytics_workspace" "main" {
+  count               = var.enable_monitoring ? 1 : 0
   name                = local.log_analytics_name
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
@@ -9,8 +9,8 @@
 }
 
 resource "azurerm_monitor_diagnostic_setting" "aks" {
-  count = var.enable_monitoring ? 1 : 0
-  name                       = "diag-aks-${var.project_name}-${local.environment}"
+  count                      = var.enable_monitoring ? 1 : 0
+  name                       = "diag-aks-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_kubernetes_cluster.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
@@ -28,8 +28,8 @@ resource "azurerm_monitor_diagnostic_setting" "aks" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "firewall" {
-  count = var.enable_monitoring ? 1 : 0
-  name                       = "diag-afw-${var.project_name}-${local.environment}"
+  count                      = var.enable_monitoring ? 1 : 0
+  name                       = "diag-afw-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_firewall.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 

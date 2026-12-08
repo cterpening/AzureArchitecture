@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -55,4 +55,8 @@ variable "aks_node_count" {
 variable "aks_vm_size" {
   type    = string
   default = "Standard_D4s_v3"
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

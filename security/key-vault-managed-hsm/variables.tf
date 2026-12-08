@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -51,4 +51,8 @@ variable "deploy_managed_hsm" {
   description = "Whether to deploy Managed HSM (incurs additional cost)"
   type        = bool
   default     = false
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

@@ -17,19 +17,3 @@ resource "azurerm_resource_group" "main" {
   location = var.location
   tags     = local.tags
 }
-
-resource "azurerm_monitor_diagnostic_setting" "main" {
-  name                       = "diag-functions-flex-consumption"
-  target_resource_id         = azurerm_linux_function_app.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
-
-  enabled_log {
-    category_group = "allLogs"
-  }
-
-  metric {
-    category = "AllMetrics"
-    enabled  = true
-  }
-}
-

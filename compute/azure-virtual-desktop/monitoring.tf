@@ -1,12 +1,11 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Optional CAF monitoring — controlled by var.enable_monitoring (default: true)
 # Set enable_monitoring = false to deploy without Log Analytics / diagnostics.
 # ---------------------------------------------------------------------------
 
 resource "azurerm_log_analytics_workspace" "main" {
-  count = var.enable_monitoring ? 1 : 0
-
-  name                = "log-azure-virtual-desktop-${local.environment}"
+  count               = var.enable_monitoring ? 1 : 0
+  name                = local.log_analytics_name
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "PerGB2018"
@@ -17,7 +16,7 @@ resource "azurerm_log_analytics_workspace" "main" {
 resource "azurerm_monitor_diagnostic_setting" "main" {
   count = var.enable_monitoring ? 1 : 0
 
-  name                       = "diag-azure-virtual-desktop-${local.environment}"
+  name                       = "diag-azure-virtual-desktop-${var.environment}"
   target_resource_id         = azurerm_virtual_desktop_host_pool.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 

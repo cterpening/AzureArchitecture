@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -15,14 +15,14 @@ resource "azurerm_resource_group" "secondary" {
 }
 
 resource "azurerm_cdn_frontdoor_profile" "main" {
-  name                = "afd-${var.workload}-${local.environment}"
+  name                = "afd-${var.workload}-${var.environment}"
   resource_group_name = azurerm_resource_group.primary.name
   sku_name            = "Premium_AzureFrontDoor"
   tags                = local.tags
 }
 
 resource "azurerm_kubernetes_cluster" "primary" {
-  name                = "aks-${var.workload}-primary-${local.environment}"
+  name                = "aks-${var.workload}-primary-${var.environment}"
   location            = azurerm_resource_group.primary.location
   resource_group_name = azurerm_resource_group.primary.name
   dns_prefix          = "${var.workload}-primary"
@@ -42,7 +42,7 @@ resource "azurerm_kubernetes_cluster" "primary" {
 }
 
 resource "azurerm_kubernetes_cluster" "secondary" {
-  name                = "aks-${var.workload}-secondary-${local.environment}"
+  name                = "aks-${var.workload}-secondary-${var.environment}"
   location            = azurerm_resource_group.secondary.location
   resource_group_name = azurerm_resource_group.secondary.name
   dns_prefix          = "${var.workload}-secondary"
@@ -62,7 +62,7 @@ resource "azurerm_kubernetes_cluster" "secondary" {
 }
 
 resource "azurerm_cosmosdb_account" "main" {
-  name                = "cosmos-${var.workload}-${local.environment}"
+  name                = "cosmos-${var.workload}-${var.environment}"
   location            = azurerm_resource_group.primary.location
   resource_group_name = azurerm_resource_group.primary.name
   offer_type          = "Standard"

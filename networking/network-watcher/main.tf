@@ -3,7 +3,7 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 3.0"
+      version = "~> 4.58"
     }
   }
 }
@@ -24,19 +24,3 @@ resource "azurerm_user_assigned_identity" "main" {
   location            = azurerm_resource_group.main.location
   tags                = local.tags
 }
-
-resource "azurerm_monitor_diagnostic_setting" "main" {
-  name                       = "diag-network-watcher"
-  target_resource_id         = azurerm_network_watcher.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
-
-  enabled_log {
-    category_group = "allLogs"
-  }
-
-  metric {
-    category = "AllMetrics"
-    enabled  = true
-  }
-}
-

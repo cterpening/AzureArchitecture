@@ -1,4 +1,4 @@
-﻿# Azure Content Safety Service (optional)
+# Azure Content Safety Service (optional)
 resource "azurerm_cognitive_account" "content_safety" {
   count               = var.enable_content_safety ? 1 : 0
   name                = local.content_safety_name

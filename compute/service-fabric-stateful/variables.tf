@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -56,4 +56,8 @@ variable "reliability_level" {
 variable "primary_node_count" {
   type    = number
   default = 5
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

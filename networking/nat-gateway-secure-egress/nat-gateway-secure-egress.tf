@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -15,7 +15,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_public_ip_prefix" "nat" {
-  name                = "pip-prefix-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "pip-prefix-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   prefix_length       = var.public_ip_prefix_length
@@ -25,7 +25,7 @@ resource "azurerm_public_ip_prefix" "nat" {
 }
 
 resource "azurerm_public_ip" "nat" {
-  name                = "pip-nat-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "pip-nat-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   allocation_method   = "Static"
@@ -35,7 +35,7 @@ resource "azurerm_public_ip" "nat" {
 }
 
 resource "azurerm_nat_gateway" "main" {
-  name                    = "ng-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                    = "ng-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name     = azurerm_resource_group.main.name
   location                = azurerm_resource_group.main.location
   sku_name                = "Standard"
@@ -55,7 +55,7 @@ resource "azurerm_nat_gateway_public_ip_prefix_association" "main" {
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "vnet-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   address_space       = [var.vnet_address_space]
@@ -70,7 +70,7 @@ resource "azurerm_subnet" "workload" {
 }
 
 resource "azurerm_subnet_nat_gateway_association" "workload" {
-  subnet_id      = azurerm_subnet.main.id
+  subnet_id      = azurerm_subnet.workload.id
   nat_gateway_id = azurerm_nat_gateway.main.id
 }
 
@@ -113,12 +113,12 @@ resource "azurerm_network_security_group" "workload" {
 }
 
 resource "azurerm_subnet_network_security_group_association" "workload" {
-  subnet_id                 = azurerm_subnet.main.id
-  network_security_group_id = azurerm_network_security_group.main.id
+  subnet_id                 = azurerm_subnet.workload.id
+  network_security_group_id = azurerm_network_security_group.workload.id
 }
 
 resource "azurerm_public_ip" "bastion" {
-  name                = "pip-bastion-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "pip-bastion-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   allocation_method   = "Static"
@@ -128,7 +128,7 @@ resource "azurerm_public_ip" "bastion" {
 }
 
 resource "azurerm_bastion_host" "main" {
-  name                = "bas-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "bas-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   tags                = local.common_tags
@@ -141,7 +141,7 @@ resource "azurerm_bastion_host" "main" {
 }
 
 resource "azurerm_network_watcher" "main" {
-  name                = "nw-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "nw-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   tags                = local.common_tags
@@ -158,11 +158,13 @@ resource "azurerm_storage_account" "flow_logs" {
 }
 
 resource "azurerm_network_watcher_flow_log" "workload" {
+  count = var.enable_legacy_nsg_flow_log ? 1 : 0
+
   network_watcher_name = azurerm_network_watcher.main.name
   resource_group_name  = azurerm_resource_group.main.name
   name                 = "fl-workload-${local.resource_suffix}"
 
-  network_security_group_id = azurerm_network_security_group.main.id
+  network_security_group_id = azurerm_network_security_group.workload.id
   storage_account_id        = azurerm_storage_account.flow_logs.id
   enabled                   = true
   version                   = 2
@@ -172,11 +174,18 @@ resource "azurerm_network_watcher_flow_log" "workload" {
     days    = var.flow_log_retention_days
   }
 
-  traffic_analytics {
-    enabled               = true
-    workspace_id          = azurerm_log_analytics_workspace.main.workspace_id
-    workspace_region      = azurerm_log_analytics_workspace.main.location
-    workspace_resource_id = azurerm_log_analytics_workspace.main.id
-    interval_in_minutes   = 10
+  dynamic "traffic_analytics" {
+    for_each = var.enable_monitoring ? [1] : []
+    content {
+      enabled               = true
+      workspace_id          = azurerm_log_analytics_workspace.main[0].workspace_id
+      workspace_region      = azurerm_log_analytics_workspace.main[0].location
+      workspace_resource_id = azurerm_log_analytics_workspace.main[0].id
+      interval_in_minutes   = 10
+    }
   }
+}
+moved {
+  from = azurerm_network_watcher_flow_log.workload
+  to   = azurerm_network_watcher_flow_log.workload[0]
 }

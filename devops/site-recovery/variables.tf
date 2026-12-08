@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -44,4 +44,9 @@ variable "location_secondary" {
   description = "Secondary (recovery) Azure region"
   type        = string
   default     = "westus2"
+}
+variable "workload" {
+  description = "Workload name"
+  type        = string
+  default     = "site-recovery"
 }

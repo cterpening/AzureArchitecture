@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -57,4 +57,8 @@ variable "forwarding_domain" {
   description = "On-premises domain for conditional forwarding"
   type        = string
   default     = "corp.contoso.com."
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

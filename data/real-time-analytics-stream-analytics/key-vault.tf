@@ -65,7 +65,7 @@ resource "azurerm_key_vault_secret" "storage_connection_string" {
 
 # Secret - Application Insights Instrumentation Key
 resource "azurerm_key_vault_secret" "app_insights_key" {
-  count = var.enable_key_vault && var.enable_diagnostics ? 1 : 0
+  count = var.enable_key_vault && (var.enable_monitoring && var.enable_diagnostics) ? 1 : 0
 
   name         = "app-insights-instrumentation-key"
   value        = azurerm_application_insights.main[0].instrumentation_key
@@ -74,11 +74,11 @@ resource "azurerm_key_vault_secret" "app_insights_key" {
 
 # Diagnostic Settings for Key Vault
 resource "azurerm_monitor_diagnostic_setting" "key_vault" {
-  count = var.enable_key_vault && var.enable_diagnostics ? 1 : 0
+  count = var.enable_key_vault && (var.enable_monitoring && var.enable_diagnostics) ? 1 : 0
 
   name                       = "keyvault-diagnostics"
   target_resource_id         = azurerm_key_vault.main[0].id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+  log_analytics_workspace_id = one(azurerm_log_analytics_workspace.main[*].id)
 
   enabled_log {
     category = "AuditEvent"

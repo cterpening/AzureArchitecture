@@ -1,9 +1,9 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Optional CAF monitoring — set enable_monitoring = false to skip
 # ---------------------------------------------------------------------------
 
 resource "azurerm_log_analytics_workspace" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "law-${var.project_name}-${local.resource_suffix}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
@@ -13,7 +13,7 @@ resource "azurerm_log_analytics_workspace" "main" {
 }
 
 resource "azurerm_application_insights" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "appi-${var.project_name}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
@@ -23,7 +23,7 @@ resource "azurerm_application_insights" "main" {
 }
 
 resource "azurerm_monitor_action_group" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "ag-${var.project_name}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   short_name          = "mon-alerts"
@@ -37,7 +37,7 @@ resource "azurerm_monitor_action_group" "main" {
 }
 
 resource "azurerm_monitor_metric_alert" "cpu" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "alert-cpu-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = [azurerm_resource_group.main.id]
@@ -53,20 +53,20 @@ resource "azurerm_monitor_metric_alert" "cpu" {
   }
 
   action {
-    action_group_id = azurerm_monitor_action_group.main.id
+    action_group_id = azurerm_monitor_action_group.main[0].id
   }
 }
 
 resource "azurerm_user_assigned_identity" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "id-azure-monitor-baseline"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
-  tags                = local.tags
+  tags                = local.common_tags
 }
 
 resource "azurerm_monitor_diagnostic_setting" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-azure-monitor-baseline"
   target_resource_id         = azurerm_log_analytics_workspace.main[0].id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id

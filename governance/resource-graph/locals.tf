@@ -1,4 +1,4 @@
-﻿locals {
+locals {
   log_retention_days = var.log_retention_days
   location           = var.location
   # ---------------------------------------------------------------------------
@@ -16,4 +16,7 @@
     CostCenter         = var.cost_center
     DataClassification = "Internal"
   }
+}
+locals {
+  shared_query_name = "query-${var.workload}-${var.environment}"
 }

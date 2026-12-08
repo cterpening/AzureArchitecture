@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -47,4 +47,13 @@ variable "b2c_domain" {
 variable "b2c_country_code" {
   type    = string
   default = "US"
+}
+variable "data_classification" {
+  type    = string
+  default = "Confidential"
+}
+
+variable "workload" {
+  type    = string
+  default = "entra-b2c"
 }

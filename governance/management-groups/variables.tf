@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -32,4 +32,15 @@ variable "log_retention_days" {
   description = "Log Analytics workspace retention in days."
   type        = number
   default     = 30
+}
+variable "root_management_group_id" {
+  description = "Tenant Root Group ID (from Azure Portal > Management Groups)"
+  type        = string
+  default     = "mg-root"
+}
+
+variable "workload" {
+  description = "Workload prefix"
+  type        = string
+  default     = "contoso"
 }

@@ -305,3 +305,7 @@ For non-production environments, set `firewall_sku_tier = "Standard"`. IDPS and 
 - [Azure network security overview](https://learn.microsoft.com/en-us/azure/security/fundamentals/network-overview)
 - [CAF Naming Conventions](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/resource-naming)
 - [CAF Resource Abbreviations](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/resource-abbreviations)
+
+## Existing Terraform flow logs
+
+Azure has retired creation of new NSG flow logs. Existing deployments that manage these logs must set `enable_legacy_nsg_flow_log = true` before upgrading to keep their current resources while planning migration. Review the plan and preserve your log storage account and retention policy before changing this setting. [Microsoft migration guide](https://learn.microsoft.com/azure/network-watcher/nsg-flow-logs-migrate)

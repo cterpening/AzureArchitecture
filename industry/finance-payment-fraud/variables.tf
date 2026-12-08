@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -53,4 +53,9 @@ variable "streaming_units" {
   description = "Number of streaming units for Stream Analytics."
   type        = number
   default     = 6
+}
+variable "tags" {
+  description = "Additional tags to merge with common tags."
+  type        = map(string)
+  default     = {}
 }

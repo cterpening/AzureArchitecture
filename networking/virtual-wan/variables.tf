@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -56,4 +56,20 @@ variable "enable_expressroute_gateway" {
   description = "Deploy an ExpressRoute Gateway in the hub (requires Express Route circuit)"
   type        = bool
   default     = false
+}
+variable "data_classification" {
+  type    = string
+  default = "Internal"
+}
+
+variable "tags" {
+  description = "Additional tags merged onto all resources"
+  type        = map(string)
+  default     = {}
+}
+
+variable "workload" {
+  description = "Workload name used in resource naming and CAF tags"
+  type        = string
+  default     = "virtual-wan"
 }

@@ -1,4 +1,4 @@
-﻿# Local values for hub-spoke topology
+# Local values for hub-spoke topology
 locals {
   log_retention_days = var.log_retention_days
   location           = var.location

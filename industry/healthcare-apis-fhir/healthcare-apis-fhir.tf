@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -17,14 +17,14 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_healthcare_workspace" "main" {
-  name                = "hdws-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "hdws-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   tags                = local.common_tags
 }
 
 resource "azurerm_healthcare_fhir_service" "main" {
-  name                = "fhir-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "fhir-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   workspace_id        = azurerm_healthcare_workspace.main.id

@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-${var.workload}-${local.environment}"
+  name                = "vnet-${var.workload}-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   address_space       = ["10.0.0.0/16"]
@@ -48,7 +48,7 @@ resource "azurerm_resource_group_template_deployment" "payment_hsm" {
       {
         type       = "Microsoft.HardwareSecurityModules/dedicatedHSMs"
         apiVersion = "2021-11-30"
-        name       = "phsm-${var.workload}-${local.environment}"
+        name       = "phsm-${var.workload}-${var.environment}"
         location   = local.location
         sku = {
           name = "payShield10K_LMK1_CPS60"

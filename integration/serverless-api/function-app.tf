@@ -1,4 +1,4 @@
-﻿# App Service Plan for Functions
+# App Service Plan for Functions
 resource "azurerm_service_plan" "main" {
   name                = "${var.resource_prefix}-asp-${random_string.suffix.result}"
   location            = azurerm_resource_group.main.location
@@ -25,8 +25,8 @@ resource "azurerm_linux_function_app" "main" {
 
   site_config {
     always_on                              = var.function_app_always_on
-    application_insights_key               = azurerm_application_insights.main.instrumentation_key
-    application_insights_connection_string = azurerm_application_insights.main.connection_string
+    application_insights_key               = one(azurerm_application_insights.main[*].instrumentation_key)
+    application_insights_connection_string = one(azurerm_application_insights.main[*].connection_string)
 
     application_stack {
       dotnet_version              = var.dotnet_version

@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -91,4 +91,8 @@ variable "db_min_dtu" {
 variable "db_max_dtu" {
   type    = number
   default = 50
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -62,4 +62,21 @@ variable "vm_ids" {
   description = "List of VM resource IDs to enroll in the backup policy"
   type        = list(string)
   default     = []
+}
+variable "data_classification" {
+  description = "Data classification applied to every resource tag (Internal, Confidential, Public)"
+  type        = string
+  default     = "Internal"
+}
+
+variable "tags" {
+  description = "Additional tags merged onto every resource (merged with common_tags)"
+  type        = map(string)
+  default     = {}
+}
+
+variable "workload" {
+  description = "Workload name for resource naming"
+  type        = string
+  default     = "vm-backup"
 }

@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -32,4 +32,9 @@ variable "log_retention_days" {
   description = "Log Analytics workspace retention in days."
   type        = number
   default     = 30
+}
+variable "workload" {
+  description = "Workload name"
+  type        = string
+  default     = "spring-apps"
 }

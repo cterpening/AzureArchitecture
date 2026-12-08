@@ -1,4 +1,4 @@
-﻿# Azure Chaos Studio — Chaos experiment infrastructure
+# Azure Chaos Studio — Chaos experiment infrastructure
 # Uses ARM template deployment since azurerm_chaos_studio_* resources require
 # a target resource to already exist. We deploy a VNet + subnet as the target.
 
@@ -30,7 +30,7 @@ resource "azurerm_resource_group_template_deployment" "chaos_experiment" {
       {
         type       = "Microsoft.Chaos/experiments"
         apiVersion = "2023-04-01-preview"
-        name       = "exp-${var.workload}-${local.environment}"
+        name       = local.experiment_name
         location   = local.location
         identity = {
           type = "SystemAssigned"

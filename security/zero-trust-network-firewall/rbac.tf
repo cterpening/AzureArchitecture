@@ -24,7 +24,14 @@ resource "azurerm_role_assignment" "firewall_kv_reader" {
 }
 
 # Log Analytics Contributor — for workspace operations
+moved {
+  from = azurerm_role_assignment.identity_log_analytics
+  to   = azurerm_role_assignment.identity_log_analytics[0]
+}
+
 resource "azurerm_role_assignment" "identity_log_analytics" {
+  count = var.enable_monitoring ? 1 : 0
+
   scope                = try(azurerm_log_analytics_workspace.main[0].id, null)
   role_definition_name = "Log Analytics Contributor"
   principal_id         = azurerm_user_assigned_identity.main.principal_id

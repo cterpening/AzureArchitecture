@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -41,8 +41,10 @@ resource "azurerm_security_center_subscription_pricing" "defender_arm" {
 }
 
 resource "azurerm_security_center_workspace" "sc_workspace" {
+  count = var.enable_monitoring ? 1 : 0
+
   scope        = "/subscriptions/${data.azurerm_client_config.current.subscription_id}"
-  workspace_id = azurerm_log_analytics_workspace.law.id
+  workspace_id = azurerm_log_analytics_workspace.law[0].id
 }
 
 resource "azurerm_security_center_contact" "contact" {
@@ -52,7 +54,7 @@ resource "azurerm_security_center_contact" "contact" {
 }
 
 resource "azurerm_subscription_policy_assignment" "asb" {
-  name                 = "asb-${local.environment}"
+  name                 = "asb-${var.environment}"
   display_name         = "Azure Security Benchmark"
   policy_definition_id = "/providers/Microsoft.Authorization/policySetDefinitions/1f3afdf9-d0c9-4c3d-847f-89da613e70a8"
   subscription_id      = "/subscriptions/${data.azurerm_client_config.current.subscription_id}"
@@ -65,7 +67,7 @@ resource "azurerm_subscription_policy_assignment" "asb" {
 }
 
 resource "azurerm_subscription_policy_assignment" "require_tags" {
-  name                 = "require-tags-${local.environment}"
+  name                 = "require-tags-${var.environment}"
   display_name         = "Require mandatory tags on resource groups"
   policy_definition_id = "/providers/Microsoft.Authorization/policyDefinitions/96670d01-0a4d-4649-9c89-2d3abc0a5025"
   subscription_id      = "/subscriptions/${data.azurerm_client_config.current.subscription_id}"

@@ -1,4 +1,4 @@
-﻿# App Service Plan
+# App Service Plan
 resource "azurerm_service_plan" "main" {
   name                = local.app_service_plan_name
   resource_group_name = azurerm_resource_group.main.name
@@ -61,7 +61,7 @@ resource "azurerm_linux_web_app" "main" {
     "AZURE_STORAGE_CONTAINER_NAME" = azurerm_storage_container.documents.name
 
     # Application Insights
-    "APPLICATIONINSIGHTS_CONNECTION_STRING" = azurerm_application_insights.main.connection_string
+    "APPLICATIONINSIGHTS_CONNECTION_STRING" = one(azurerm_application_insights.main[*].connection_string)
 
     # Content Safety (if enabled)
     "AZURE_CONTENT_SAFETY_ENDPOINT" = var.enable_content_safety ? azurerm_cognitive_account.content_safety[0].endpoint : ""

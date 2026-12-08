@@ -119,3 +119,5 @@ az deployment group create \
 - Add Logic App webhook for automated PagerDuty/ServiceNow incident creation
 - Add additional services to `monitored_services` for fine-grained filtering
 - Integrate with Azure Monitor Workbooks for health dashboard visualization
+
+Terraform keeps the Log Analytics workspace in both monitoring-flag configurations. The primary resource type has no Azure Monitor resource-log or metric categories for a diagnostic setting. Review any proposed removal of the old diagnostic setting when upgrading existing state. [Azure Monitor supported resources](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)

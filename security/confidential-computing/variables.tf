@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -59,6 +59,9 @@ variable "admin_password" {
 }
 
 variable "ssh_public_key" {
-  type    = string
-  default = ""
+  type = string
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -47,4 +47,9 @@ variable "resource_suffix" {
   description = "Optional resource suffix override."
   type        = string
   default     = ""
+}
+variable "tags" {
+  description = "Additional tags to merge with common tags."
+  type        = map(string)
+  default     = {}
 }

@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_communication_service" "main" {
-  name                = "acs-${local.environment}"
+  name                = "acs-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   data_location       = "United States"
   tags                = local.tags

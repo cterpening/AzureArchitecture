@@ -1,4 +1,4 @@
-﻿output "resource_group_name" {
+output "resource_group_name" {
   value = azurerm_resource_group.main.name
 }
 
@@ -19,5 +19,5 @@ output "key_vault_uri" {
 }
 
 output "log_analytics_workspace_id" {
-  value = try(azurerm_log_analytics_workspace.main[0].id, null)
+  value = try(azurerm_log_analytics_workspace.main.id, null)
 }

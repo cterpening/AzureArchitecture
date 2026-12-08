@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -47,7 +47,7 @@ resource "azurerm_data_share_account" "main" {
     type = "SystemAssigned"
   }
 
-  tags = local.common_tags
+  tags = { for key, value in local.common_tags : lower(key) => value }
 }
 
 resource "azurerm_data_share" "main" {

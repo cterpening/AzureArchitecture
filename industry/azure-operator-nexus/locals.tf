@@ -1,4 +1,5 @@
-﻿locals {
+locals {
+  nexus_cluster_name = "nexus-cluster-${var.environment}"
   log_retention_days = var.log_retention_days
   location           = var.location
   # ---------------------------------------------------------------------------

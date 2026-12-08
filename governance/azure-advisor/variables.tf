@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -23,7 +23,7 @@ variable "cost_center" {
 }
 
 variable "enable_monitoring" {
-  description = "Enable Log Analytics workspace, diagnostics, and monitoring resources (CAF optional)."
+  description = "Create a user-assigned identity."
   type        = bool
   default     = true
 }
@@ -32,4 +32,15 @@ variable "log_retention_days" {
   description = "Log Analytics workspace retention in days."
   type        = number
   default     = 30
+}
+variable "alert_email" {
+  description = "Email for Advisor alerts"
+  type        = string
+  default     = "alerts@example.com"
+}
+
+variable "workload" {
+  description = "Workload name"
+  type        = string
+  default     = "advisor"
 }

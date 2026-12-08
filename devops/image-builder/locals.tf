@@ -1,6 +1,6 @@
-﻿locals {
-  log_retention_days = var.log_retention_days
-  location           = var.location
+locals {
+  log_retention_days  = var.log_retention_days
+  location            = var.location
   resource_group_name = "rg-${var.workload}-${var.environment}"
   gallery_name        = replace("sig${var.workload}${var.environment}", "-", "")
   template_name       = "it-${var.workload}-${var.environment}"

@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -42,4 +42,13 @@ variable "primary_location" {
 variable "secondary_location" {
   type    = string
   default = "westus2"
+}
+variable "data_classification" {
+  type    = string
+  default = "Internal"
+}
+
+variable "workload" {
+  type    = string
+  default = "multi-region-aa"
 }

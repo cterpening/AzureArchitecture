@@ -1,4 +1,4 @@
-﻿###############################################################################
+###############################################################################
 # Log Analytics Workspace
 ###############################################################################
 resource "azurerm_log_analytics_workspace" "main" {
@@ -30,14 +30,16 @@ resource "azurerm_monitor_action_group" "main" {
 # Metric Alert — CPU > 85% on any VM in the resource group
 ###############################################################################
 resource "azurerm_monitor_metric_alert" "cpu_high" {
-  name                = "alert-cpu-high-${local.environment}"
-  resource_group_name = azurerm_resource_group.main.name
-  scopes              = [azurerm_resource_group.main.id]
-  description         = "Alert when average CPU > 85% for 5 minutes"
-  severity            = 2
-  frequency           = "PT5M"
-  window_size         = "PT5M"
-  tags                = local.tags
+  name                     = "alert-cpu-high-${var.environment}"
+  resource_group_name      = azurerm_resource_group.main.name
+  scopes                   = [azurerm_resource_group.main.id]
+  target_resource_type     = "Microsoft.Compute/virtualMachines"
+  target_resource_location = var.location
+  description              = "Alert when average CPU > 85% for 5 minutes"
+  severity                 = 2
+  frequency                = "PT5M"
+  window_size              = "PT5M"
+  tags                     = local.tags
 
   criteria {
     metric_namespace = "Microsoft.Compute/virtualMachines"
@@ -56,10 +58,10 @@ resource "azurerm_monitor_metric_alert" "cpu_high" {
 # Activity Log Alert — resource deletion in the resource group
 ###############################################################################
 resource "azurerm_monitor_activity_log_alert" "resource_delete" {
-  name                = "alert-resource-delete-${local.environment}"
+  name                = "alert-resource-delete-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = [azurerm_resource_group.main.id]
-  description         = "Alert when any resource in the resource group is deleted"
+  description         = "Alert when the resource group is deleted"
   tags                = local.tags
 
   criteria {
@@ -76,7 +78,7 @@ resource "azurerm_monitor_activity_log_alert" "resource_delete" {
 # Log Query Alert — detect error-level log entries in workspace
 ###############################################################################
 resource "azurerm_monitor_scheduled_query_rules_alert_v2" "error_logs" {
-  name                 = "alert-error-logs-${local.environment}"
+  name                 = "alert-error-logs-${var.environment}"
   resource_group_name  = azurerm_resource_group.main.name
   location             = azurerm_resource_group.main.location
   description          = "Alert when > 10 error-level log entries in 5 minutes"

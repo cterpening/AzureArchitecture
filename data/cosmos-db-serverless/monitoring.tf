@@ -1,23 +1,21 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Optional CAF monitoring — controlled by var.enable_monitoring (default: true)
 # Set enable_monitoring = false to deploy without Log Analytics / diagnostics.
 # ---------------------------------------------------------------------------
 
 resource "azurerm_log_analytics_workspace" "main" {
-  count = var.enable_monitoring ? 1 : 0
-
-  name                = "log-cosmos-db-serverless-${local.environment}"
+  count               = var.enable_monitoring ? 1 : 0
+  name                = "log-cosmos-db-serverless"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "PerGB2018"
-  retention_in_days   = local.log_retention_days
+  retention_in_days   = var.log_retention_days
   tags                = local.tags
 }
 
 resource "azurerm_monitor_diagnostic_setting" "main" {
-  count = var.enable_monitoring ? 1 : 0
-
-  name                       = "diag-cosmos-db-serverless-${local.environment}"
+  count                      = var.enable_monitoring ? 1 : 0
+  name                       = "diag-cosmos-db-serverless"
   target_resource_id         = azurerm_cosmosdb_account.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 

@@ -1,4 +1,4 @@
-﻿# Log Analytics Workspace
+# Log Analytics Workspace
 resource "azurerm_log_analytics_workspace" "main" {
   count = var.enable_monitoring ? 1 : 0
 

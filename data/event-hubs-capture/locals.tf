@@ -1,6 +1,6 @@
-﻿locals {
-  log_retention_days = var.log_retention_days
-  location           = var.location
+locals {
+  log_retention_days  = var.log_retention_days
+  location            = var.location
   resource_group_name = "rg-${var.workload}-${var.environment}"
   namespace_name      = "evhns-${var.workload}-${var.environment}"
   eventhub_name       = "evh-${var.workload}-${var.environment}"

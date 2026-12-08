@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -17,7 +17,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_servicebus_namespace" "main" {
-  name                = "sb-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "sb-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "Standard"
@@ -55,7 +55,7 @@ resource "azurerm_storage_account" "logic_apps" {
 }
 
 resource "azurerm_service_plan" "logic_apps" {
-  name                = "asp-logic-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "asp-logic-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   os_type             = "Windows"
@@ -64,7 +64,7 @@ resource "azurerm_service_plan" "logic_apps" {
 }
 
 resource "azurerm_logic_app_standard" "main" {
-  name                       = "logic-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                       = "logic-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name        = azurerm_resource_group.main.name
   location                   = azurerm_resource_group.main.location
   app_service_plan_id        = azurerm_service_plan.logic_apps.id
@@ -80,12 +80,12 @@ resource "azurerm_logic_app_standard" "main" {
     FUNCTIONS_WORKER_RUNTIME       = "node"
     WEBSITE_NODE_DEFAULT_VERSION   = "~18"
     SERVICEBUS_CONNECTION_STRING   = azurerm_servicebus_namespace.main.default_primary_connection_string
-    APPINSIGHTS_INSTRUMENTATIONKEY = azurerm_application_insights.main.instrumentation_key
+    APPINSIGHTS_INSTRUMENTATIONKEY = one(azurerm_application_insights.main[*].instrumentation_key)
   }
 }
 
 resource "azurerm_logic_app_integration_account" "main" {
-  name                = "ia-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "ia-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku_name            = "Basic"

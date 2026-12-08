@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -11,7 +11,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = "stdbx${local.environment}"
+  name                     = "stdbx${var.environment}"
   resource_group_name      = azurerm_resource_group.main.name
   location                 = azurerm_resource_group.main.location
   account_tier             = "Standard"
@@ -41,7 +41,7 @@ resource "azurerm_storage_data_lake_gen2_filesystem" "gold" {
 }
 
 resource "azurerm_databricks_workspace" "main" {
-  name                = "dbw-${var.workload}-${local.environment}"
+  name                = "dbw-${var.workload}-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "premium"
@@ -49,7 +49,7 @@ resource "azurerm_databricks_workspace" "main" {
 }
 
 resource "azurerm_key_vault" "main" {
-  name                       = "kv-${var.workload}-${local.environment}"
+  name                       = "kv-${var.workload}-${var.environment}"
   location                   = azurerm_resource_group.main.location
   resource_group_name        = azurerm_resource_group.main.name
   tenant_id                  = data.azurerm_client_config.current.tenant_id

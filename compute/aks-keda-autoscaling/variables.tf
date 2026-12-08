@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -65,4 +65,8 @@ variable "workload_vm_size" {
 variable "workload_max_nodes" {
   type    = number
   default = 10
+}
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

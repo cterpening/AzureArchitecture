@@ -1,4 +1,4 @@
-﻿data "azurerm_client_config" "current" {}
+data "azurerm_client_config" "current" {}
 
 resource "random_string" "suffix" {
   length  = 6
@@ -9,8 +9,8 @@ resource "random_string" "suffix" {
 locals {
   log_retention_days = var.log_retention_days
   location           = var.location
-  resource_suffix = random_string.suffix.result
-  sap_sid_lower   = lower(var.sap_sid)
+  resource_suffix    = random_string.suffix.result
+  sap_sid_lower      = lower(var.sap_sid)
 
   resource_group_name = "rg-${var.project_name}-${var.environment}-${local.resource_suffix}"
   vnet_name           = "vnet-${var.project_name}-${var.environment}-${local.resource_suffix}"

@@ -1,3 +1,3 @@
-﻿output "sql_mi_fqdn" {
+output "sql_mi_fqdn" {
   value = azurerm_mssql_managed_instance.primary.fqdn
 }

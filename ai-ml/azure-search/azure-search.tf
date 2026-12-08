@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_search_service" "main" {
-  name                = "srch-${local.environment}-${substr(md5("aisearch"), 0, 6)}"
+  name                = "srch-${var.environment}-${substr(md5("aisearch"), 0, 6)}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "standard"

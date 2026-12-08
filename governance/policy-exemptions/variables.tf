@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -23,7 +23,7 @@ variable "cost_center" {
 }
 
 variable "enable_monitoring" {
-  description = "Enable Log Analytics workspace, diagnostics, and monitoring resources (CAF optional)."
+  description = "Create a Log Analytics workspace and a user-assigned identity."
   type        = bool
   default     = true
 }
@@ -32,4 +32,9 @@ variable "log_retention_days" {
   description = "Log Analytics workspace retention in days."
   type        = number
   default     = 30
+}
+variable "exemption_expiry_date" {
+  description = "ISO 8601 date when the exemption expires (e.g., 2025-12-31T00:00:00Z)."
+  type        = string
+  default     = "2026-12-31T00:00:00Z"
 }

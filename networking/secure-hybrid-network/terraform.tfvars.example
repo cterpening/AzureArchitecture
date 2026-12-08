@@ -9,7 +9,7 @@ gateway_subnet_prefix    = "10.0.0.0/27"
 firewall_subnet_prefix   = "10.0.255.0/26"
 dmz_subnet_prefix        = "10.0.1.0/24"
 internal_subnet_prefix   = "10.0.2.0/24"
-bastion_subnet_prefix    = "10.0.3.0/27"
+bastion_subnet_prefix    = "10.0.3.0/26"
 
 # VPN Gateway Configuration
 vpn_gateway_sku        = "VpnGw1"
@@ -43,7 +43,7 @@ enable_ddos_protection = false  # Set to true for production (additional cost)
 # Monitoring Configuration
 log_analytics_retention_days = 30
 enable_network_watcher       = true
-enable_nsg_flow_logs         = true
+enable_nsg_flow_logs         = false
 enable_traffic_analytics     = true
 enable_diagnostic_settings   = true
 

@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -38,4 +38,9 @@ variable "kubernetes_version" {
   description = "Kubernetes version"
   type        = string
   default     = "1.29"
+}
+variable "workload" {
+  description = "Workload name"
+  type        = string
+  default     = "aks-wi"
 }

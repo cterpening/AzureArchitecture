@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -20,7 +20,7 @@ resource "azurerm_monitor_scheduled_query_rules_alert_v2" "errors" {
   name                 = "alert-errors-${local.resource_suffix}"
   resource_group_name  = azurerm_resource_group.main.name
   location             = azurerm_resource_group.main.location
-  scopes               = [azurerm_log_analytics_workspace.main.id]
+  scopes               = [one(azurerm_log_analytics_workspace.main[*].id)]
   evaluation_frequency = "PT5M"
   window_duration      = "PT15M"
   severity             = 2
@@ -33,7 +33,7 @@ resource "azurerm_monitor_scheduled_query_rules_alert_v2" "errors" {
   }
 
   action {
-    action_groups = [azurerm_monitor_action_group.main.id]
+    action_groups = [one(azurerm_monitor_action_group.main[*].id)]
   }
 
   tags = local.common_tags

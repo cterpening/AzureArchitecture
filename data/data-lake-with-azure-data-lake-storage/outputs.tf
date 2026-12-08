@@ -25,12 +25,12 @@ output "container_names" {
 
 output "log_analytics_workspace_name" {
   description = "Log Analytics workspace name."
-  value       = azurerm_log_analytics_workspace.main.name
+  value       = one(azurerm_log_analytics_workspace.main[*].name)
 }
 
 output "application_insights_name" {
   description = "Application Insights name."
-  value       = azurerm_application_insights.main.name
+  value       = one(azurerm_application_insights.main[*].name)
 }
 
 output "key_vault_name" {

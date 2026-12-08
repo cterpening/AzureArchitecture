@@ -1,6 +1,6 @@
-﻿# Log Analytics Workspace
+# Log Analytics Workspace
 resource "azurerm_log_analytics_workspace" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = local.log_analytics_name
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
@@ -12,7 +12,7 @@ resource "azurerm_log_analytics_workspace" "main" {
 
 # Application Insights
 resource "azurerm_application_insights" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = local.app_insights_name
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
@@ -24,7 +24,7 @@ resource "azurerm_application_insights" "main" {
 
 # Application Gateway Diagnostics
 resource "azurerm_monitor_diagnostic_setting" "app_gateway" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "${local.app_gateway_name}-diagnostics"
   target_resource_id         = azurerm_application_gateway.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
@@ -48,7 +48,7 @@ resource "azurerm_monitor_diagnostic_setting" "app_gateway" {
 
 # API Management Diagnostics
 resource "azurerm_monitor_diagnostic_setting" "apim" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "${local.apim_name}-diagnostics"
   target_resource_id         = azurerm_api_management.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
@@ -64,7 +64,7 @@ resource "azurerm_monitor_diagnostic_setting" "apim" {
 
 # Key Vault Diagnostics
 resource "azurerm_monitor_diagnostic_setting" "key_vault" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "${local.key_vault_name}-diagnostics"
   target_resource_id         = azurerm_key_vault.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id

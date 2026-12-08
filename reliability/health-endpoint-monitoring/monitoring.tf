@@ -1,5 +1,5 @@
-﻿resource "azurerm_log_analytics_workspace" "main" {
-  count = var.enable_monitoring ? 1 : 0
+resource "azurerm_log_analytics_workspace" "main" {
+  count               = var.enable_monitoring ? 1 : 0
   name                = "log-${local.name_prefix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
@@ -9,7 +9,7 @@
 }
 
 resource "azurerm_application_insights" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "appi-${local.name_prefix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
@@ -20,7 +20,7 @@ resource "azurerm_application_insights" "main" {
 
 # Standard web test — pings the health endpoint every 5 min from 3 locations
 resource "azurerm_application_insights_standard_web_test" "health" {
-  count = var.enable_monitoring ? 1 : 0
+  count                   = var.enable_monitoring ? 1 : 0
   name                    = "webtest-health-${local.name_prefix}"
   resource_group_name     = azurerm_resource_group.main.name
   location                = azurerm_resource_group.main.location
@@ -44,7 +44,7 @@ resource "azurerm_application_insights_standard_web_test" "health" {
 
 # Alert fires when availability drops below threshold
 resource "azurerm_monitor_metric_alert" "availability" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "alert-availability-${local.name_prefix}"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = [azurerm_application_insights.main[0].id]
@@ -63,12 +63,12 @@ resource "azurerm_monitor_metric_alert" "availability" {
   }
 
   action {
-    action_group_id = azurerm_monitor_action_group.main.id
+    action_group_id = azurerm_monitor_action_group.main[0].id
   }
 }
 
 resource "azurerm_monitor_action_group" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "ag-${local.name_prefix}"
   resource_group_name = azurerm_resource_group.main.name
   short_name          = "healthalert"
@@ -81,7 +81,7 @@ resource "azurerm_monitor_action_group" "main" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "app_service" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-app-service"
   target_resource_id         = azurerm_linux_web_app.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id

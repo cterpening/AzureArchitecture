@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -52,6 +52,5 @@ variable "resource_suffix" {
 variable "agent_public_key_certificate" {
   type        = string
   description = "Base64-encoded public key for Arc agent"
-  default     = ""
   sensitive   = true
 }

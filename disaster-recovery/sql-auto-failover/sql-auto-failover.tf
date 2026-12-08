@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -15,7 +15,7 @@ resource "azurerm_resource_group" "secondary" {
 }
 
 resource "azurerm_mssql_server" "primary" {
-  name                         = "sql-${var.workload}-primary-${local.environment}"
+  name                         = "sql-${var.workload}-primary-${var.environment}"
   resource_group_name          = azurerm_resource_group.primary.name
   location                     = azurerm_resource_group.primary.location
   version                      = "12.0"
@@ -30,7 +30,7 @@ resource "azurerm_mssql_server" "primary" {
 }
 
 resource "azurerm_mssql_server" "secondary" {
-  name                         = "sql-${var.workload}-secondary-${local.environment}"
+  name                         = "sql-${var.workload}-secondary-${var.environment}"
   resource_group_name          = azurerm_resource_group.secondary.name
   location                     = azurerm_resource_group.secondary.location
   version                      = "12.0"
@@ -54,7 +54,7 @@ resource "azurerm_mssql_database" "main" {
 }
 
 resource "azurerm_mssql_failover_group" "main" {
-  name      = "fog-${var.workload}-${local.environment}"
+  name      = "fog-${var.workload}-${var.environment}"
   server_id = azurerm_mssql_server.primary.id
   databases = [azurerm_mssql_database.main.id]
   tags      = local.tags

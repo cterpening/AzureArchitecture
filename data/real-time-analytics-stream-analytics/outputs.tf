@@ -99,23 +99,23 @@ output "key_vault_uri" {
 # Monitoring
 output "log_analytics_workspace_id" {
   description = "ID of the Log Analytics workspace"
-  value       = var.enable_diagnostics ? azurerm_log_analytics_workspace.main[0].id : null
+  value       = (var.enable_monitoring && var.enable_diagnostics) ? one(azurerm_log_analytics_workspace.main[*].id) : null
 }
 
 output "application_insights_name" {
   description = "Name of Application Insights"
-  value       = var.enable_diagnostics ? azurerm_application_insights.main[0].name : null
+  value       = (var.enable_monitoring && var.enable_diagnostics) ? azurerm_application_insights.main[0].name : null
 }
 
 output "application_insights_instrumentation_key" {
   description = "Instrumentation key for Application Insights"
-  value       = var.enable_diagnostics ? azurerm_application_insights.main[0].instrumentation_key : null
+  value       = (var.enable_monitoring && var.enable_diagnostics) ? azurerm_application_insights.main[0].instrumentation_key : null
   sensitive   = true
 }
 
 output "application_insights_connection_string" {
   description = "Connection string for Application Insights"
-  value       = var.enable_diagnostics ? azurerm_application_insights.main[0].connection_string : null
+  value       = (var.enable_monitoring && var.enable_diagnostics) ? azurerm_application_insights.main[0].connection_string : null
   sensitive   = true
 }
 

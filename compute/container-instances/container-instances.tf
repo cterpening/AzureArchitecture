@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -17,7 +17,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "vnet-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   address_space       = ["10.0.0.0/16"]
@@ -61,7 +61,7 @@ resource "azurerm_role_assignment" "aci_acr_pull" {
 }
 
 resource "azurerm_container_group" "web" {
-  name                = "aci-web-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "aci-web-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   ip_address_type     = "Private"
@@ -94,20 +94,23 @@ resource "azurerm_container_group" "web" {
     }
 
     environment_variables = {
-      ENVIRONMENT = local.environment
+      ENVIRONMENT = var.environment
     }
   }
 
-  diagnostics {
-    log_analytics {
-      workspace_id  = azurerm_log_analytics_workspace.main.workspace_id
-      workspace_key = azurerm_log_analytics_workspace.main.primary_shared_key
+  dynamic "diagnostics" {
+    for_each = var.enable_monitoring ? [1] : []
+    content {
+      log_analytics {
+        workspace_id  = azurerm_log_analytics_workspace.main[0].workspace_id
+        workspace_key = azurerm_log_analytics_workspace.main[0].primary_shared_key
+      }
     }
   }
 }
 
 resource "azurerm_container_group" "init" {
-  name                = "aci-init-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "aci-init-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   ip_address_type     = "None"
@@ -124,7 +127,7 @@ resource "azurerm_container_group" "init" {
     commands = ["/bin/sh", "-c", "echo 'init completed'"]
 
     environment_variables = {
-      ENVIRONMENT = local.environment
+      ENVIRONMENT = var.environment
     }
   }
 }

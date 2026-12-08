@@ -29,7 +29,7 @@ variable "cost_center" {
 }
 
 variable "enable_monitoring" {
-  description = "Enable Log Analytics workspace, diagnostic settings, and monitoring resources (CAF optional)."
+  description = "Create a Log Analytics workspace and resource diagnostics."
   type        = bool
   default     = true
 }
