@@ -256,6 +256,9 @@ def manifest(browse, pages, toc, external, occurrences, catalog, resolved, previ
                 by_url[canonical]["catalog_ids"].append(row["catalog_id"])
             else:
                 status = "outside_current_inventory"
+        review = decisions.get("unresolved_sources", {}).get(row["catalog_id"])
+        if status == "source_not_found" and review and review["original_source"] == link:
+            item["source_review"] = review
         item["source_status"] = status
         catalog_report.append(item)
 
@@ -346,6 +349,20 @@ def coverage_table(data):
     for row in articles:
         for path, reason in row.get("related_starters_for_review", {}).items():
             lines.append(f"- [{path}](../{path}/) — {reason} [Microsoft article]({row['url']})")
+    reviewed = [row for row in data["catalog"] if "source_review" in row]
+    if reviewed:
+        lines.extend(["", "## Historical sources with no verified replacement", "",
+                      "The original Microsoft URLs returned HTTP 404 or 410. The pages below cover related subjects. "
+                      "A confirmed replacement requires a redirect, matching Microsoft document identity, "
+                      "or an explicit migration reference. These candidates receive no implementation credit.", "",
+                      "| Catalog ID and historical source | Current Microsoft candidate | Scope comparison |",
+                      "| --- | --- | --- |"])
+        for row in reviewed:
+            review = row["source_review"]
+            candidate = f"[{review['candidate_title']}]({review['candidate_url']}) ({review['candidate_kind']})"
+            if "candidate_alias" in review:
+                candidate += f" · [Similar historical URL]({review['candidate_alias']})"
+            lines.append(f"| [{row['catalog_id']}]({row['source']}) | {candidate} | {review['reason']} |")
     lines.extend(["", "## Starter folders without catalog IDs", "",
                   "| Folder | Terraform | Bicep |", "| --- | --- | --- |"])
     for row in data["uncatalogued_starters"]:

@@ -100,5 +100,80 @@
     "reference-architectures/containers/aks-multi-region/aks-multi-cluster": {
       "disaster-recovery/aks-cross-region": "This uncatalogued starter provisions two AKS clusters, a replicated registry and priority DNS routing. Its README source returns 404. The current Microsoft baseline needs a distinct topology comparison."
     }
+  },
+  "unresolved_sources": {
+    "ai-ml-openai-apim-gateway": {
+      "original_source": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-architecture",
+      "candidate_kind": "Architecture variant",
+      "candidate_title": "Foundry model gateway",
+      "candidate_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/generative-ai-gateway",
+      "reason": "Both use an AI gateway. The current design covers multiple model providers and gateway capabilities. The starter fronts Azure OpenAI with API Management.",
+      "reviewed_on": "2026-12-08",
+      "candidate_document_id": "ab893449-4556-c03b-0b89-08fa558f0b7a"
+    },
+    "backup-policy-vms": {
+      "original_source": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-backup-vms",
+      "candidate_kind": "Product guidance",
+      "candidate_title": "About Azure VM backup",
+      "candidate_url": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-introduction",
+      "reason": "The service documentation explains how VM backup works. The starter creates a Recovery Services vault and VM backup policy and can register existing VM IDs for protection.",
+      "reviewed_on": "2026-12-08",
+      "candidate_document_id": "2bdbfa0f-4305-1b2f-2dd9-a8c23e789a78"
+    },
+    "compute-azure-red-hat-openshift": {
+      "original_source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aro/aro",
+      "candidate_kind": "Architecture variant",
+      "candidate_title": "OpenShift for financial services",
+      "candidate_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aro/azure-redhat-openshift-financial-services-workloads",
+      "reason": "The architecture addresses regulated financial workloads. The starter provisions a general-purpose cluster with public API and ingress endpoints.",
+      "reviewed_on": "2026-12-08",
+      "candidate_document_id": "16c53f22-b733-94d7-c483-fa81979005c2"
+    },
+    "data-azure-data-explorer": {
+      "original_source": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-data-explorer-interactive-analytics",
+      "candidate_kind": "Architecture Center landing page",
+      "candidate_title": "Analytics architecture guide",
+      "candidate_url": "https://learn.microsoft.com/en-us/azure/architecture/analytics/analytics-get-started",
+      "reason": "The similarly named Interactive Azure Data Explorer article redirects here. The destination surveys analytics services. The starter provisions an Azure Data Explorer cluster and database.",
+      "candidate_alias": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/interactive-azure-data-explorer",
+      "reviewed_on": "2026-12-08",
+      "candidate_document_id": "637a55a9-3fbe-39cb-811a-8d88a9661650"
+    },
+    "data-microsoft-fabric-analytics": {
+      "original_source": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start",
+      "candidate_kind": "Design guidance",
+      "candidate_title": "Choose a Fabric deployment pattern",
+      "candidate_url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/fabric-deployment-patterns",
+      "reason": "The guide compares organizational choices for capacities, workspaces and items. The starter provisions capacity in Bicep and supporting Azure resources.",
+      "reviewed_on": "2026-12-08",
+      "candidate_document_id": "89d7b8e7-5636-e7f9-a7e6-47f56abbc304"
+    },
+    "database-sql-managed-instance": {
+      "original_source": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/sql-managed-instance-landing-zone",
+      "candidate_kind": "Product guidance",
+      "candidate_title": "SQL Managed Instance connectivity architecture",
+      "candidate_url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/connectivity-architecture-overview?view=azuresql",
+      "reason": "The guide describes the connectivity of a SQL managed instance. The starter provisions the instance and its supporting network, identity and monitoring resources.",
+      "reviewed_on": "2026-12-08",
+      "candidate_document_id": "64f8e2d2-c0c8-8aa6-bfbc-abad09537ac5"
+    },
+    "document-intelligence-pipeline": {
+      "original_source": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/doc-intelligence-ingestion",
+      "candidate_kind": "Architecture variant",
+      "candidate_title": "Automate PDF forms processing",
+      "candidate_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/automate-pdf-forms-processing",
+      "reason": "The official workflow uses Logic Apps, Functions and Cosmos DB for PDF forms. The starter combines Document Intelligence, Azure OpenAI, Azure AI Search and Blob Storage.",
+      "reviewed_on": "2026-12-08",
+      "candidate_document_id": "905c2453-9ffd-19e6-8d14-01275ffaa9bf"
+    },
+    "web-static-website": {
+      "original_source": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/static-web-app-with-api",
+      "candidate_kind": "Product guidance",
+      "candidate_title": "Azure Static Web Apps overview",
+      "candidate_url": "https://learn.microsoft.com/en-us/azure/static-web-apps/overview",
+      "reason": "The product guide covers hosting and API integration. The starter creates the Static Web Apps host and optionally its custom domain. It supplies no API backend.",
+      "reviewed_on": "2026-12-08",
+      "candidate_document_id": "67ef84a6-1076-d717-54da-4ed62b322c45"
+    }
   }
 }

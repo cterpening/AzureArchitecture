@@ -57,6 +57,30 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(rows[guide]["implementation"], "not_applicable")
         self.assertEqual(data["counts"]["catalog_status"], {"custom": 1, "redirect_review": 1})
 
+    def test_missing_source_candidate_does_not_map_an_article(self):
+        current = inventory.CENTER + "example-scenario/current"
+        missing = inventory.CENTER + "example-scenario/old"
+        catalog = {"starter": {"catalog_id": "starter", "path": "nonexistent",
+                               "origin": "azure-architecture-center", "source": missing}}
+        docs = {missing: {"http_status": 404}, current: {"http_status": 200, "canonical": current,
+                                                        "document_id": "abc", "topic": "example-scenario"}}
+        review = {"original_source": missing, "candidate_url": current}
+        decisions = {"unresolved_sources": {"starter": review}}
+        def run():
+            return inventory.manifest({current: "Example"}, 1, {current: "Example"}, {}, 1,
+                                      catalog, docs, None, decisions)
+        report = run()
+        self.assertEqual(report["catalog"][0]["source_status"], "source_not_found")
+        self.assertEqual(report["catalog"][0]["source_review"], review)
+        self.assertEqual(report["articles"][0]["implementation"], "planned")
+        review["original_source"] = inventory.CENTER + "a-different-original-url"
+        self.assertNotIn("source_review", run()["catalog"][0])
+        review["original_source"] = missing
+        docs[missing] = docs[current]
+        recovered = run()["catalog"][0]
+        self.assertEqual(recovered["source_status"], "redirect_review")
+        self.assertNotIn("source_review", recovered)
+
     def test_partial_fetch_preserves_inventory_and_suppresses_removals(self):
         with tempfile.TemporaryDirectory() as directory:
             index = Path(directory) / "inventory.json"
