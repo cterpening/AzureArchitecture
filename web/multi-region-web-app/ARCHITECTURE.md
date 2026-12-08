@@ -65,7 +65,7 @@ This document provides detailed design notes for the multi-region web applicatio
 **Decision**: Use Azure Traffic Manager instead of Front Door in the baseline implementation.
 
 **Rationale**:
-- Directly matches the failover-oriented web pattern
+- Shows a DNS-based alternative to the Front Door path in current [Microsoft multi-region guidance](https://learn.microsoft.com/en-us/azure/architecture/web-apps/guides/multi-region-app-service/multi-region-app-service)
 - Simpler DNS-based routing model
 - Lower cost and operational complexity
 - Adequate for showing regional failover concepts
@@ -104,9 +104,9 @@ This document provides detailed design notes for the multi-region web applicatio
 ## Request Flow
 
 ### Normal Operation
-1. User resolves the Traffic Manager DNS name
+1. The client resolves its configured hostname through Traffic Manager
 2. Traffic Manager returns the primary regional endpoint
-3. Requests go to the primary web app
+3. Requests go directly to the primary web app; for HTTPS the requested hostname needs a binding and matching certificate on both apps, not supplied here
 4. Application uses regional services such as SQL, Key Vault, and monitoring
 5. Telemetry flows to the shared operational workspace and regional app insights resources
 
@@ -130,7 +130,7 @@ Each region contains:
 Each region contains:
 - One SQL logical server
 - One SQL database
-- Firewall rule allowing Azure service access
+- Broad SQL firewall rule allowing Azure service access; not restricted to this deployment
 - Azure AD administrator configuration
 
 ### Security and Secret Management

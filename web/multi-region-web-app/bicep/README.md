@@ -113,8 +113,10 @@ az sql server list --resource-group multiregionweb-rg --output table
 
 ```bash
 nslookup tm-multiregionweb-prod.trafficmanager.net
-curl https://tm-multiregionweb-prod.trafficmanager.net
+curl --fail https://<regional-app-hostname>/health
 ```
+
+The application must serve the configured health path. The template does not bind a custom hostname or TLS certificate in either region, so the Traffic Manager DNS label alone is not a verified HTTPS endpoint. See [Microsoft's custom domain setup](https://learn.microsoft.com/en-us/azure/app-service/web-sites-traffic-manager-custom-domain-name).
 
 ## Operational Notes
 

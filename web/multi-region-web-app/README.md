@@ -5,8 +5,9 @@ This implementation provides a multi-region web application architecture on Azur
 
 ## Source
 - Browse Index: https://learn.microsoft.com/en-us/azure/architecture/browse/
-- Original Source Article: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/multi-region
-- Source Status: Implemented
+- [Legacy source](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/multi-region) now redirects to the zone-redundant App Service baseline.
+- [Current multi-region App Service guidance](https://learn.microsoft.com/en-us/azure/architecture/web-apps/guides/multi-region-app-service/multi-region-app-service) uses Azure Front Door for active-passive routing. This starter uses Traffic Manager instead.
+- Source coverage: partial, DNS-failover variant only. It does not implement Front Door, WAF, private origins, or data failover.
 
 ## Classification
 - Category: web
@@ -32,7 +33,7 @@ This solution implements a multi-region web pattern with the following component
 - Application Insights and Log Analytics observability
 - Configurable SQL SKUs and App Service SKUs per deployment
 - Optional staging slots in both regions
-- Outputs for failover URL, regional endpoints, and database hosts
+- Outputs for the routing DNS name, regional HTTPS endpoints, and database hosts
 
 ## Deployed Azure Resources
 
@@ -161,8 +162,10 @@ az webapp list --resource-group <rg-name> --output table
 ### Test DNS Failover
 ```bash
 nslookup <traffic-manager-dns>.trafficmanager.net
-curl https://<traffic-manager-dns>.trafficmanager.net
+curl --fail https://<regional-app-hostname>/health
 ```
+
+Deploy the application and its readiness route in both regions before interpreting probe health. Traffic Manager is DNS only. Neither template configures a hostname or TLS certificate binding for the Traffic Manager name. Test the regional HTTPS endpoints first; for a client-facing HTTPS failover name, [configure a shared custom hostname](https://learn.microsoft.com/en-us/azure/app-service/web-sites-traffic-manager-custom-domain-name) and its certificate binding on both apps, then test that name.
 
 ### Review Regional SQL Servers
 ```bash
@@ -173,7 +176,8 @@ az sql server list --resource-group <rg-name> --output table
 - Enforce HTTPS-only on all web apps
 - Use managed identities instead of embedded credentials
 - Configure SQL Azure AD administrators explicitly
-- Store connection strings and app secrets in regional Key Vaults
+- Terraform generates SQL admin passwords, puts connection strings in Key Vault and grants the main apps secret access, but credentials still appear in Terraform state. Protect the backend. Bicep takes a secure SQL password parameter and creates vaults without corresponding secret or access-policy setup.
+- The SQL `AllowAzureServices` rule is broad, not a private or subscription-scoped allowlist. Replace it with an intentional access design before production.
 - Consider private endpoints and VNet integration for stronger isolation
 - Add Web Application Firewall and Front Door if internet-facing production hardening is required
 
@@ -183,6 +187,10 @@ az sql server list --resource-group <rg-name> --output table
 - Regional data consistency strategy must be defined for real production use
 - Health probe path should reflect meaningful application readiness
 - Run failover exercises regularly to validate DNS, app readiness, and data assumptions
+
+## Offline verification
+
+Run `terraform init -backend=false`, `terraform validate`, and `terraform test` (Terraform 1.7+ for mock providers). The tests use mock plans for default routing, monitoring off with staging kept, and staging off. These checks do not deploy to Azure or prove live TLS, regional failover, data recovery, or parity across formats. Bicep always provisions its monitoring workspace and Application Insights; it does not add Terraform's App Service diagnostic settings.
 
 ## Cost Considerations
 - Cost is approximately doubled versus a single-region deployment because app and data tiers exist in both regions
