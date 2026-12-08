@@ -5,26 +5,27 @@ This directory contains example scripts and configurations for working with Azur
 ## Contents
 
 - `simple-batch-job.py` - Python script for submitting a simple batch job
-- `batch-job-config.json` - Example job configuration
 - `task-processor.py` - Example task processing script
 - `start-task.sh` - Example start task script for Linux nodes
 - `start-task.ps1` - Example start task script for Windows nodes
-- `autoscale-formula.txt` - Example auto-scaling formula
 
 ## Prerequisites
 
 - Azure CLI installed and configured
-- Python 3.8+ with `azure-batch` package
-- Azure Batch account created and configured
-- Storage account with input/output containers
+- Python 3.10+ for the Python examples
+- A Batch account with shared-key authentication and an existing pool with a supported node image. The default task runs Bash on Linux. Supply a Windows command with `--command` for a Windows pool.
+- A storage account with input/output containers for the optional blob helpers
 
 ## Setup
 
 ### Install Python Dependencies
 
 ```bash
-pip install azure-batch azure-storage-blob azure-identity
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
 ```
+
+The job example uses `BatchServiceClient` from Azure Batch 14.2.0. Microsoft changed the client API in version 15 and schedules retirement of the service API used by 14.2.0 for June 1, 2028. The tests exercise the installed SDK with local service responses. [SDK migration notes](https://learn.microsoft.com/en-us/python/api/overview/azure/batch-readme) · [Batch retirement schedule](https://github.com/Azure/Batch/issues/140)
 
 ### Configure Environment Variables
 
@@ -32,9 +33,12 @@ pip install azure-batch azure-storage-blob azure-identity
 export BATCH_ACCOUNT_NAME="your-batch-account"
 export BATCH_ACCOUNT_URL="https://your-batch-account.eastus.batch.azure.com"
 export BATCH_ACCOUNT_KEY="your-batch-account-key"
+# Optional for the blob input/output helpers
 export STORAGE_ACCOUNT_NAME="your-storage-account"
 export STORAGE_ACCOUNT_KEY="your-storage-account-key"
 ```
+
+Pass the pool's data-plane name for `--pool-id`. Terraform exposes it in `batch_pool_name` and Bicep in `batchPoolName`. The optional Python blob helpers sign access to existing inputs and the output container for 24 hours. Allow enough time for queuing and execution when using them.
 
 ## Usage Examples
 
@@ -44,8 +48,10 @@ export STORAGE_ACCOUNT_KEY="your-storage-account-key"
 python simple-batch-job.py \
   --job-id my-job-001 \
   --pool-id batch-pool \
-  --task-count 10
+  --task-count 10 --monitor
 ```
+
+The script enables automatic job termination after submitting all tasks. With `--monitor`, a failed task or a timeout returns exit code 1 and preserves the job for inspection. The default timeout is 30 minutes. Set `--timeout-minutes` to adjust it. `--cleanup` also waits for successful completion before requesting deletion. [Azure Batch job lifecycle](https://learn.microsoft.com/en-us/azure/batch/jobs-and-tasks)
 
 ### 2. Upload Input Files
 
