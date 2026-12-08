@@ -111,3 +111,5 @@ az deployment group create \
 - Add webhook receiver for PagerDuty/Opsgenie integration
 - Configure alert processing rules for maintenance windows
 - Extend log retention to 90+ days for SOC/compliance requirements
+
+Terraform keeps the Log Analytics workspace in both monitoring-flag configurations. The primary resource type has no Azure Monitor resource-log or metric categories for a diagnostic setting. Review any proposed removal of the old diagnostic setting when upgrading existing state. [Azure Monitor supported resources](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)

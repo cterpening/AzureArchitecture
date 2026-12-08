@@ -35,3 +35,5 @@ terraform init && terraform validate && terraform plan
 - Edit `data_json` to add KQL query tiles, metric charts, and grid visualisations
 - Set `source_id` to an Application Insights resource to link AI telemetry
 - Share the workbook with specific resource groups using RBAC `Monitoring Reader` role
+
+Terraform keeps the Log Analytics workspace in both monitoring-flag configurations. The primary resource type has no Azure Monitor resource-log or metric categories for a diagnostic setting. Review any proposed removal of the old diagnostic setting when upgrading existing state. [Azure Monitor supported resources](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)

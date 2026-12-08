@@ -35,3 +35,5 @@ terraform init && terraform validate && terraform plan
 - Add `contact_roles` for Owner/Contributor notifications without hardcoded emails
 - Change `time_grain` to `Quarterly` or `Annually` for longer windows
 - Scope budgets at subscription or management group level for broader coverage
+
+Terraform keeps the Log Analytics workspace in both monitoring-flag configurations. The primary resource type has no Azure Monitor resource-log or metric categories for a diagnostic setting. Review any proposed removal of the old diagnostic setting when upgrading existing state. [Azure Monitor supported resources](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)

@@ -18,7 +18,7 @@ resource "azurerm_monitor_action_group" "main" {
 # Service Health Alert — Service Issues (outages)
 ###############################################################################
 resource "azurerm_monitor_activity_log_alert" "service_issue" {
-  name                = "alert-svchealth-issue-${local.environment}"
+  name                = "alert-svchealth-issue-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = ["/subscriptions/${data.azurerm_client_config.current.subscription_id}"]
   description         = "Alert on Azure service outages affecting monitored regions"
@@ -43,7 +43,7 @@ resource "azurerm_monitor_activity_log_alert" "service_issue" {
 # Service Health Alert — Planned Maintenance
 ###############################################################################
 resource "azurerm_monitor_activity_log_alert" "planned_maintenance" {
-  name                = "alert-svchealth-maintenance-${local.environment}"
+  name                = "alert-svchealth-maintenance-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = ["/subscriptions/${data.azurerm_client_config.current.subscription_id}"]
   description         = "Alert on planned maintenance events"
@@ -68,7 +68,7 @@ resource "azurerm_monitor_activity_log_alert" "planned_maintenance" {
 # Service Health Alert — Health Advisories
 ###############################################################################
 resource "azurerm_monitor_activity_log_alert" "health_advisory" {
-  name                = "alert-svchealth-advisory-${local.environment}"
+  name                = "alert-svchealth-advisory-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = ["/subscriptions/${data.azurerm_client_config.current.subscription_id}"]
   description         = "Alert on Azure service health advisories and security advisories"
