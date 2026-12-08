@@ -1,4 +1,4 @@
-﻿# Create a policy assignment at RG scope for the built-in Audit VMs
+# Create a policy assignment at RG scope for the built-in Audit VMs
 # with disk encryption policy, then grant a time-limited exemption
 data "azurerm_subscription" "current" {}
 

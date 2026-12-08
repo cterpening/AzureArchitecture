@@ -1,4 +1,4 @@
-﻿data "azurerm_subscription" "current" {}
+data "azurerm_subscription" "current" {}
 
 resource "azurerm_consumption_budget_resource_group" "monthly" {
   name              = "budget-${var.workload}-${var.environment}-monthly"

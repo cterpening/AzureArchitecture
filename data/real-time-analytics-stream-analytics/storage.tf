@@ -86,7 +86,7 @@ resource "azurerm_storage_management_policy" "main" {
 
 # Diagnostic Settings for Storage Account
 resource "azurerm_monitor_diagnostic_setting" "storage_account" {
-  count = var.enable_diagnostics ? 1 : 0
+  count = (var.enable_monitoring && var.enable_diagnostics) ? 1 : 0
 
   name                       = "storage-diagnostics"
   target_resource_id         = "${azurerm_storage_account.main.id}/blobServices/default"

@@ -1,4 +1,4 @@
-﻿# Key Vault for secrets management
+# Key Vault for secrets management
 resource "azurerm_key_vault" "main" {
   name                       = local.key_vault_name
   resource_group_name        = azurerm_resource_group.main.name
@@ -91,7 +91,7 @@ resource "azurerm_key_vault_secret" "storage_connection_string" {
 
 # Key Vault Diagnostic Settings
 resource "azurerm_monitor_diagnostic_setting" "key_vault" {
-  count = var.enable_diagnostic_settings ? 1 : 0
+  count = var.enable_monitoring && (var.enable_diagnostic_settings) ? 1 : 0
 
   name                       = "diag-keyvault"
   target_resource_id         = azurerm_key_vault.main.id

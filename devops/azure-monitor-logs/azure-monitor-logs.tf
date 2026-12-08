@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_log_analytics_solution" "container_insights" {
-  count = var.enable_monitoring ? 1 : 0
+  count                 = var.enable_monitoring ? 1 : 0
   solution_name         = "ContainerInsights"
   location              = azurerm_resource_group.main.location
   resource_group_name   = azurerm_resource_group.main.name
@@ -23,7 +23,7 @@ resource "azurerm_log_analytics_solution" "container_insights" {
 }
 
 resource "azurerm_log_analytics_solution" "vm_insights" {
-  count = var.enable_monitoring ? 1 : 0
+  count                 = var.enable_monitoring ? 1 : 0
   solution_name         = "VMInsights"
   location              = azurerm_resource_group.main.location
   resource_group_name   = azurerm_resource_group.main.name

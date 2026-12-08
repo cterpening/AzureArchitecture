@@ -3,11 +3,11 @@
 }
 
 output "sentinel_workspace_id" {
-  value = one(azurerm_log_analytics_workspace.sentinel[*].id)
+  value = azurerm_log_analytics_workspace.sentinel.id
 }
 
 output "sentinel_workspace_name" {
-  value = one(azurerm_log_analytics_workspace.sentinel[*].name)
+  value = azurerm_log_analytics_workspace.sentinel.name
 }
 
 output "automation_account_id" {

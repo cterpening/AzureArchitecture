@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -17,8 +17,11 @@ resource "azurerm_firewall_policy" "main" {
 
   threat_intelligence_mode = "Alert"
 
-  insights {
-    enabled                            = true
-    default_log_analytics_workspace_id = one(azurerm_log_analytics_workspace.main[*].id)
+  dynamic "insights" {
+    for_each = var.enable_monitoring ? [1] : []
+    content {
+      enabled                            = true
+      default_log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+    }
   }
 }

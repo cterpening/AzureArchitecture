@@ -1,4 +1,4 @@
-﻿output "resource_group_name" {
+output "resource_group_name" {
   value = azurerm_resource_group.main.name
 }
 
@@ -19,7 +19,7 @@ output "vnet_id" {
 }
 
 output "workload_subnet_id" {
-  value = azurerm_subnet.main.id
+  value = azurerm_subnet.workload.id
 }
 
 output "bastion_host_dns_name" {

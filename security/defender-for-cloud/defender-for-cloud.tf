@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -41,8 +41,10 @@ resource "azurerm_security_center_subscription_pricing" "defender_arm" {
 }
 
 resource "azurerm_security_center_workspace" "sc_workspace" {
+  count = var.enable_monitoring ? 1 : 0
+
   scope        = "/subscriptions/${data.azurerm_client_config.current.subscription_id}"
-  workspace_id = one(azurerm_log_analytics_workspace.law[*].id)
+  workspace_id = azurerm_log_analytics_workspace.law[0].id
 }
 
 resource "azurerm_security_center_contact" "contact" {

@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Key Vault — secrets for agents (API keys, connection strings)
 # ---------------------------------------------------------------------------
 
@@ -21,7 +21,7 @@ resource "azurerm_role_assignment" "identity_kv_secrets" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "key_vault" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-kv-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_key_vault.main.id
   log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main.id, null)

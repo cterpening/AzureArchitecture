@@ -1,4 +1,4 @@
-﻿# Azure Lab Services — Lab Plan + Lab
+# Azure Lab Services — Lab Plan + Lab
 # azurerm_lab_service_plan and azurerm_lab_service_lab are available in azurerm 3.x
 
 resource "azurerm_lab_service_plan" "this" {

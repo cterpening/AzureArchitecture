@@ -1,4 +1,4 @@
-﻿resource "azurerm_machine_learning_workspace" "main" {
+resource "azurerm_machine_learning_workspace" "main" {
   name                    = local.aml_workspace_name
   location                = azurerm_resource_group.main.location
   resource_group_name     = azurerm_resource_group.main.name

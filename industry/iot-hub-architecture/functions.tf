@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Azure Functions — event-driven processing of telemetry and alerts
 # ---------------------------------------------------------------------------
 
@@ -62,7 +62,7 @@ resource "azurerm_linux_function_app" "main" {
 
 # Diagnostic settings — Function App
 resource "azurerm_monitor_diagnostic_setting" "functions" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-func-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_linux_function_app.main.id
   log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)

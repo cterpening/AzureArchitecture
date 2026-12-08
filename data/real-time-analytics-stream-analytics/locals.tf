@@ -1,4 +1,4 @@
-﻿locals {
+locals {
   log_retention_days = var.log_retention_days
   location           = var.location
   # ---------------------------------------------------------------------------
@@ -35,17 +35,17 @@ locals {
   event_hub_consumer_group = "stream-analytics-consumer"
 
   # Storage containers
-  event_hub_name = "evh-input-${local.resource_suffix}"
+  event_hub_name           = "evh-input-${local.resource_suffix}"
   event_hub_namespace_name = "evhns-${local.resource_suffix}"
-  key_vault_name = "kv-${local.resource_suffix}"
-  sql_admin_login = "sqladmin"
+  key_vault_name           = "kv-${local.resource_suffix}"
+  sql_admin_login          = "sqladmin"
 
   # Stream Analytics query
-  sql_database_name = "sqldb-analytics-${local.resource_suffix}"
-  sql_server_name = "sql-${local.resource_suffix}"
-  storage_account_name = replace("st${local.resource_suffix}", "-", "")
+  sql_database_name         = "sqldb-analytics-${local.resource_suffix}"
+  sql_server_name           = "sql-${local.resource_suffix}"
+  storage_account_name      = replace("st${local.resource_suffix}", "-", "")
   stream_analytics_job_name = "asa-job-${local.resource_suffix}"
-  stream_analytics_query = <<-QUERY
+  stream_analytics_query    = <<-QUERY
     -- Input from Event Hub
     WITH FilteredEvents AS (
         SELECT
@@ -87,7 +87,11 @@ locals {
     FROM
         FilteredEvents
   QUERY
-  resource_suffix = "${var.environment}-${var.location}-${random_string.suffix.result}"
+  resource_suffix           = "${var.environment}-${var.location}-${random_string.suffix.result}"
 
   # Resource names
+}
+
+locals {
+  app_insights_name = "appi-${local.resource_suffix}"
 }

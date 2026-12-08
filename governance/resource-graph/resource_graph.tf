@@ -1,4 +1,4 @@
-﻿# Azure Resource Graph — Shared KQL query
+# Azure Resource Graph — Shared KQL query
 
 # Resource Graph shared queries are stored as Microsoft.ResourceGraph/queries
 resource "azurerm_resource_group_template_deployment" "resource_graph_query" {

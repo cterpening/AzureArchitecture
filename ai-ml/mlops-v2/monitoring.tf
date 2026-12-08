@@ -1,4 +1,4 @@
-﻿resource "azurerm_log_analytics_workspace" "main" {
+resource "azurerm_log_analytics_workspace" "main" {
   name                = local.log_analytics_name
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
@@ -17,7 +17,7 @@ resource "azurerm_application_insights" "main" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "aml_workspace" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-mlw-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_machine_learning_workspace.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
@@ -33,7 +33,7 @@ resource "azurerm_monitor_diagnostic_setting" "aml_workspace" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "key_vault" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-kv-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_key_vault.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
@@ -47,7 +47,7 @@ resource "azurerm_monitor_diagnostic_setting" "key_vault" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "storage_blob" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-st-blob-${var.project_name}-${var.environment}"
   target_resource_id         = "${azurerm_storage_account.main.id}/blobServices/default"
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
@@ -63,7 +63,7 @@ resource "azurerm_monitor_diagnostic_setting" "storage_blob" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "container_registry" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-acr-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_container_registry.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id

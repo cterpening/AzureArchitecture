@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # IoT Hub
 # ---------------------------------------------------------------------------
 
@@ -72,7 +72,7 @@ resource "azurerm_iothub" "main" {
 
 # Diagnostic settings — IoT Hub
 resource "azurerm_monitor_diagnostic_setting" "iothub" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-iothub-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_iothub.main.id
   log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)

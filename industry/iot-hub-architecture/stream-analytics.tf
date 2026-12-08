@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Stream Analytics — real-time telemetry processing
 # ---------------------------------------------------------------------------
 
@@ -114,7 +114,7 @@ resource "azurerm_stream_analytics_output_cosmosdb" "device_state" {
 
 # Diagnostic settings — Stream Analytics
 resource "azurerm_monitor_diagnostic_setting" "stream_analytics" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-asa-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_stream_analytics_job.main.id
   log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)

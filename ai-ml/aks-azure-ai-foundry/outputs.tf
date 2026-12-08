@@ -5,5 +5,5 @@ output "aks_oidc_issuer_url" { value = azurerm_kubernetes_cluster.main.oidc_issu
 output "acr_login_server" { value = azurerm_container_registry.main.login_server }
 output "openai_endpoint" { value = azurerm_cognitive_account.openai.endpoint }
 output "key_vault_uri" { value = azurerm_key_vault.main.vault_uri }
-output "log_analytics_workspace_id" { value = azurerm_log_analytics_workspace.main.id }
+output "log_analytics_workspace_id" { value = one(azurerm_log_analytics_workspace.main[*].id) }
 output "managed_identity_principal_id" { value = azurerm_user_assigned_identity.aks.principal_id }

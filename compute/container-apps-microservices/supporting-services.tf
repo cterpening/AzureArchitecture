@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Azure Container Registry
 # ---------------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ resource "azurerm_container_registry" "main" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "acr" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-acr-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_container_registry.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
@@ -57,7 +57,7 @@ resource "azurerm_servicebus_queue" "notifications" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "servicebus" {
-  count                      = var.enable_service_bus ? 1 : 0
+  count                      = var.enable_monitoring && (var.enable_service_bus) ? 1 : 0
   name                       = "diag-sb-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_servicebus_namespace.main[0].id
   log_analytics_workspace_id = one(azurerm_log_analytics_workspace.main[*].id)

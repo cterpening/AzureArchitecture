@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -64,7 +64,7 @@ resource "azurerm_network_security_group" "workload" {
 }
 
 resource "azurerm_subnet_network_security_group_association" "workload" {
-  subnet_id                 = azurerm_subnet.main.id
+  subnet_id                 = azurerm_subnet.workload.id
   network_security_group_id = azurerm_network_security_group.workload.id
 }
 
@@ -92,9 +92,12 @@ resource "azurerm_firewall_policy" "main" {
   sku                 = "Premium"
   tags                = local.tags
 
-  insights {
-    enabled                            = true
-    default_log_analytics_workspace_id = one(azurerm_log_analytics_workspace.main[*].id)
+  dynamic "insights" {
+    for_each = var.enable_monitoring ? [1] : []
+    content {
+      enabled                            = true
+      default_log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+    }
   }
 }
 

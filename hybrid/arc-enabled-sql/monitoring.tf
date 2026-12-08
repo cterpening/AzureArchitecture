@@ -1,9 +1,9 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Optional CAF monitoring — set enable_monitoring = false to skip
 # ---------------------------------------------------------------------------
 
 resource "azurerm_log_analytics_workspace" "law" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "law-${local.prefix}"
   location            = local.location
   resource_group_name = azurerm_resource_group.rg.name

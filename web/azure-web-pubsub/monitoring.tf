@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Optional CAF monitoring — controlled by var.enable_monitoring (default: true)
 # Set enable_monitoring = false to deploy without Log Analytics / diagnostics.
 # ---------------------------------------------------------------------------

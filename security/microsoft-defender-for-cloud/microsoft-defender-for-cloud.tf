@@ -1,4 +1,6 @@
-﻿# ---------------------------------------------------------------------------
+data "azurerm_subscription" "current" {}
+
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -9,8 +11,10 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_security_center_workspace" "main" {
-  scope        = "/subscriptions/00000000-0000-0000-0000-000000000000"
-  workspace_id = one(azurerm_log_analytics_workspace.main[*].id)
+  count = var.enable_monitoring ? 1 : 0
+
+  scope        = data.azurerm_subscription.current.id
+  workspace_id = azurerm_log_analytics_workspace.main[0].id
 }
 
 resource "azurerm_security_center_contact" "main" {

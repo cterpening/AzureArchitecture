@@ -1,4 +1,4 @@
-﻿# SQL Server
+# SQL Server
 resource "azurerm_mssql_server" "main" {
   name                         = local.sql_server_name
   location                     = azurerm_resource_group.main.location

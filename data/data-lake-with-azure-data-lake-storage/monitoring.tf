@@ -1,4 +1,4 @@
-﻿resource "azurerm_log_analytics_workspace" "main" {
+resource "azurerm_log_analytics_workspace" "main" {
   count = var.enable_monitoring ? 1 : 0
 
   name                = local.log_analytics_name

@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Cosmos DB — warm path device state and recent event storage
 # ---------------------------------------------------------------------------
 
@@ -85,7 +85,7 @@ resource "azurerm_cosmosdb_sql_container" "device_events" {
 
 # Diagnostic settings — Cosmos DB
 resource "azurerm_monitor_diagnostic_setting" "cosmosdb" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-cosmos-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_cosmosdb_account.main.id
   log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)

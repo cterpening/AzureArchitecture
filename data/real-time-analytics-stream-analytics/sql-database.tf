@@ -67,7 +67,7 @@ resource "azurerm_mssql_firewall_rule" "allowed_ips" {
 
 # Diagnostic Settings for SQL Database
 resource "azurerm_monitor_diagnostic_setting" "sql_database" {
-  count = var.enable_sql_output && var.enable_diagnostics ? 1 : 0
+  count = var.enable_sql_output && (var.enable_monitoring && var.enable_diagnostics) ? 1 : 0
 
   name                       = "sql-database-diagnostics"
   target_resource_id         = azurerm_mssql_database.main[0].id

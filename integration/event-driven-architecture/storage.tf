@@ -1,4 +1,4 @@
-﻿# Storage Account for Functions and Event Archive
+# Storage Account for Functions and Event Archive
 resource "azurerm_storage_account" "main" {
   name                     = "st${var.project_name}${var.environment}${local.resource_suffix}"
   resource_group_name      = azurerm_resource_group.main.name

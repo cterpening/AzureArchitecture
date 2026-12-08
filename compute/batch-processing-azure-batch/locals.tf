@@ -1,5 +1,5 @@
-﻿locals {
-  location           = var.location
+locals {
+  location = var.location
   # Resource naming
   resource_suffix = "${var.project_name}-${var.environment}"
 

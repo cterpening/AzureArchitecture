@@ -1,4 +1,4 @@
-﻿# App Service Plan
+# App Service Plan
 resource "azurerm_service_plan" "main" {
   name                = local.app_service_plan_name
   location            = azurerm_resource_group.main.location

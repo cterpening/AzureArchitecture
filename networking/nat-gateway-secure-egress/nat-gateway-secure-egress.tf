@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -70,7 +70,7 @@ resource "azurerm_subnet" "workload" {
 }
 
 resource "azurerm_subnet_nat_gateway_association" "workload" {
-  subnet_id      = azurerm_subnet.main.id
+  subnet_id      = azurerm_subnet.workload.id
   nat_gateway_id = azurerm_nat_gateway.main.id
 }
 
@@ -113,7 +113,7 @@ resource "azurerm_network_security_group" "workload" {
 }
 
 resource "azurerm_subnet_network_security_group_association" "workload" {
-  subnet_id                 = azurerm_subnet.main.id
+  subnet_id                 = azurerm_subnet.workload.id
   network_security_group_id = azurerm_network_security_group.workload.id
 }
 
@@ -158,6 +158,8 @@ resource "azurerm_storage_account" "flow_logs" {
 }
 
 resource "azurerm_network_watcher_flow_log" "workload" {
+  count = var.enable_legacy_nsg_flow_log ? 1 : 0
+
   network_watcher_name = azurerm_network_watcher.main.name
   resource_group_name  = azurerm_resource_group.main.name
   name                 = "fl-workload-${local.resource_suffix}"
@@ -172,11 +174,18 @@ resource "azurerm_network_watcher_flow_log" "workload" {
     days    = var.flow_log_retention_days
   }
 
-  traffic_analytics {
-    enabled               = true
-    workspace_id          = one(azurerm_log_analytics_workspace.main[*].workspace_id)
-    workspace_region      = one(azurerm_log_analytics_workspace.main[*].location)
-    workspace_resource_id = one(azurerm_log_analytics_workspace.main[*].id)
-    interval_in_minutes   = 10
+  dynamic "traffic_analytics" {
+    for_each = var.enable_monitoring ? [1] : []
+    content {
+      enabled               = true
+      workspace_id          = azurerm_log_analytics_workspace.main[0].workspace_id
+      workspace_region      = azurerm_log_analytics_workspace.main[0].location
+      workspace_resource_id = azurerm_log_analytics_workspace.main[0].id
+      interval_in_minutes   = 10
+    }
   }
+}
+moved {
+  from = azurerm_network_watcher_flow_log.workload
+  to   = azurerm_network_watcher_flow_log.workload[0]
 }

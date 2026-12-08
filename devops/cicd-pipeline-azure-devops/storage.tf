@@ -1,4 +1,4 @@
-﻿# Storage Account for pipeline artifacts and logs
+# Storage Account for pipeline artifacts and logs
 resource "azurerm_storage_account" "main" {
   name                     = local.storage_account_name
   location                 = azurerm_resource_group.main.location

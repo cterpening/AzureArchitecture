@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -98,10 +98,13 @@ resource "azurerm_container_group" "web" {
     }
   }
 
-  diagnostics {
-    log_analytics {
-      workspace_id  = one(azurerm_log_analytics_workspace.main[*].workspace_id)
-      workspace_key = one(azurerm_log_analytics_workspace.main[*].primary_shared_key)
+  dynamic "diagnostics" {
+    for_each = var.enable_monitoring ? [1] : []
+    content {
+      log_analytics {
+        workspace_id  = azurerm_log_analytics_workspace.main[0].workspace_id
+        workspace_key = azurerm_log_analytics_workspace.main[0].primary_shared_key
+      }
     }
   }
 }

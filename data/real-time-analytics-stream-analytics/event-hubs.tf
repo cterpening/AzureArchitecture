@@ -54,7 +54,7 @@ resource "azurerm_eventhub_authorization_rule" "producer" {
 
 # Diagnostic Settings for Event Hub Namespace
 resource "azurerm_monitor_diagnostic_setting" "eventhub_namespace" {
-  count = var.enable_diagnostics ? 1 : 0
+  count = (var.enable_monitoring && var.enable_diagnostics) ? 1 : 0
 
   name                       = "eventhub-diagnostics"
   target_resource_id         = azurerm_eventhub_namespace.main.id

@@ -1,4 +1,4 @@
-﻿# Azure Batch Account
+# Azure Batch Account
 resource "azurerm_batch_account" "main" {
   name                                = local.batch_account_name
   resource_group_name                 = azurerm_resource_group.main.name
@@ -16,7 +16,7 @@ resource "azurerm_batch_account" "main" {
 
 # Batch Account Diagnostic Settings
 resource "azurerm_monitor_diagnostic_setting" "batch" {
-  count = var.enable_diagnostic_settings ? 1 : 0
+  count = var.enable_monitoring && (var.enable_diagnostic_settings) ? 1 : 0
 
   name                       = "diag-batch"
   target_resource_id         = azurerm_batch_account.main.id

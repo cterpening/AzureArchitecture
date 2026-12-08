@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Optional CAF monitoring — controlled by var.enable_monitoring (default: true)
 # Set enable_monitoring = false to deploy without Log Analytics / diagnostics.
 # ---------------------------------------------------------------------------
@@ -14,18 +14,4 @@ resource "azurerm_log_analytics_workspace" "main" {
   tags                = local.tags
 }
 
-resource "azurerm_monitor_diagnostic_setting" "main" {
-  count = var.enable_monitoring ? 1 : 0
-  name                       = "diag-arc-sql-server"
-  target_resource_id         = azurerm_arc_machine.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
-
-  enabled_log {
-    category_group = "allLogs"
-  }
-
-  metric {
-    category = "AllMetrics"
-    enabled  = true
-  }
-}
+# Connected machines must be onboarded separately before configuring machine diagnostics.

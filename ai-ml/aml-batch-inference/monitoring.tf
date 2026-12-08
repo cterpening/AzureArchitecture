@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # The machine learning workspace requires Application Insights and its backing workspace.
 # ---------------------------------------------------------------------------
 
@@ -21,7 +21,7 @@ resource "azurerm_application_insights" "main" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "aml" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-aml"
   target_resource_id         = azurerm_machine_learning_workspace.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id

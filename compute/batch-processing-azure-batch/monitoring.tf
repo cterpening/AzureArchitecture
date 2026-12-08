@@ -1,6 +1,6 @@
-﻿# Log Analytics Workspace
+# Log Analytics Workspace
 resource "azurerm_log_analytics_workspace" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = local.log_analytics_name
   resource_group_name = azurerm_resource_group.main.name
   location            = local.location
@@ -12,7 +12,7 @@ resource "azurerm_log_analytics_workspace" "main" {
 
 # Application Insights
 resource "azurerm_application_insights" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = local.app_insights_name
   resource_group_name = azurerm_resource_group.main.name
   location            = local.location
@@ -24,7 +24,7 @@ resource "azurerm_application_insights" "main" {
 
 # Action Group for Alerts
 resource "azurerm_monitor_action_group" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "ag-${var.project_name}-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   short_name          = "batch-ag"
@@ -39,7 +39,7 @@ resource "azurerm_monitor_action_group" "main" {
 
 # Alert: High Task Failure Rate
 resource "azurerm_monitor_metric_alert" "task_failures" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "alert-batch-task-failures-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = [azurerm_batch_account.main.id]
@@ -65,7 +65,7 @@ resource "azurerm_monitor_metric_alert" "task_failures" {
 
 # Alert: Pool Allocation Failures
 resource "azurerm_monitor_metric_alert" "pool_allocation_failures" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "alert-batch-pool-failures-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = [azurerm_batch_account.main.id]
@@ -91,7 +91,7 @@ resource "azurerm_monitor_metric_alert" "pool_allocation_failures" {
 
 # Alert: High Core Count Usage
 resource "azurerm_monitor_metric_alert" "core_count" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "alert-batch-core-count-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = [azurerm_batch_account.main.id]
@@ -117,7 +117,7 @@ resource "azurerm_monitor_metric_alert" "core_count" {
 
 # Alert: Storage Account Availability
 resource "azurerm_monitor_metric_alert" "storage_availability" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "alert-storage-availability-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = [azurerm_storage_account.main.id]

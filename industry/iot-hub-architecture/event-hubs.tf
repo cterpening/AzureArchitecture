@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Event Hubs — message fan-out from IoT Hub routing
 # ---------------------------------------------------------------------------
 
@@ -71,7 +71,7 @@ resource "azurerm_eventhub_authorization_rule" "streamanalytics_listen" {
 
 # Diagnostic settings — Event Hubs namespace
 resource "azurerm_monitor_diagnostic_setting" "eventhub_namespace" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-evhns-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_eventhub_namespace.main.id
   log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)

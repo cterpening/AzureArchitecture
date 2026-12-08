@@ -1,4 +1,4 @@
-﻿resource "azurerm_resource_group" "main" {
+resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
   location = local.location
   tags     = local.common_tags
@@ -170,7 +170,7 @@ resource "azurerm_synapse_spark_pool" "main" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_monitor_diagnostic_setting" "synapse" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-syn-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_synapse_workspace.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id

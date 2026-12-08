@@ -1,4 +1,4 @@
-﻿resource "azurerm_kubernetes_cluster" "main" {
+resource "azurerm_kubernetes_cluster" "main" {
   name                = local.aks_cluster_name
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
@@ -30,7 +30,12 @@
     outbound_type       = "loadBalancer"
   }
 
-  oms_agent { log_analytics_workspace_id = one(azurerm_log_analytics_workspace.main[*].id) }
+  dynamic "oms_agent" {
+    for_each = var.enable_monitoring ? [1] : []
+    content {
+      log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+    }
+  }
   azure_policy_enabled              = true
   role_based_access_control_enabled = true
 

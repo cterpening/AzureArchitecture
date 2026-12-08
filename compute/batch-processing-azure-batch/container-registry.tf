@@ -1,4 +1,4 @@
-﻿# Azure Container Registry (optional, for containerized workloads)
+# Azure Container Registry (optional, for containerized workloads)
 resource "azurerm_container_registry" "main" {
   count = var.enable_container_registry ? 1 : 0
 
@@ -45,7 +45,7 @@ resource "azurerm_role_assignment" "batch_pool_acr" {
 
 # Container Registry Diagnostic Settings
 resource "azurerm_monitor_diagnostic_setting" "acr" {
-  count = var.enable_container_registry && var.enable_diagnostic_settings ? 1 : 0
+  count = var.enable_monitoring && (var.enable_container_registry && var.enable_diagnostic_settings) ? 1 : 0
 
   name                       = "diag-acr"
   target_resource_id         = azurerm_container_registry.main[0].id

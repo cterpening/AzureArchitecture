@@ -1,4 +1,4 @@
-﻿# Azure Batch Pool
+# Azure Batch Pool
 resource "azurerm_batch_pool" "main" {
   name                = local.batch_pool_name
   resource_group_name = azurerm_resource_group.main.name

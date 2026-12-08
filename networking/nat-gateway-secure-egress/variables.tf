@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -59,7 +59,7 @@ variable "workload_subnet_prefix" {
 
 variable "bastion_subnet_prefix" {
   type    = string
-  default = "10.0.255.0/27"
+  default = "10.0.255.0/26"
 }
 
 variable "public_ip_prefix_length" {
@@ -81,4 +81,10 @@ variable "flow_log_retention_days" {
 variable "tags" {
   type    = map(string)
   default = {}
+}
+
+variable "enable_legacy_nsg_flow_log" {
+  description = "Keep an existing NSG flow log. Set true before upgrading an existing flow log. New NSG flow logs cannot be created in Azure."
+  type        = bool
+  default     = false
 }

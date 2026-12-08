@@ -87,7 +87,7 @@ resource "azurerm_stream_analytics_output_blob" "main" {
 
 # Diagnostic Settings for Stream Analytics Job
 resource "azurerm_monitor_diagnostic_setting" "stream_analytics" {
-  count = var.enable_diagnostics ? 1 : 0
+  count = (var.enable_monitoring && var.enable_diagnostics) ? 1 : 0
 
   name                       = "stream-analytics-diagnostics"
   target_resource_id         = azurerm_stream_analytics_job.main.id

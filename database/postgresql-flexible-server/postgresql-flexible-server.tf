@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -105,9 +105,12 @@ resource "azurerm_postgresql_flexible_server" "main" {
   backup_retention_days        = var.backup_retention_days
   geo_redundant_backup_enabled = var.geo_redundant_backup
 
-  high_availability {
-    mode                      = var.ha_mode
-    standby_availability_zone = var.ha_mode != "Disabled" ? "2" : null
+  dynamic "high_availability" {
+    for_each = var.ha_mode == "Disabled" ? [] : [var.ha_mode]
+    content {
+      mode                      = high_availability.value
+      standby_availability_zone = high_availability.value == "ZoneRedundant" ? "2" : null
+    }
   }
 
   maintenance_window {

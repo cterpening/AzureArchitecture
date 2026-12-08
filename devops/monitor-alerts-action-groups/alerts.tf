@@ -1,4 +1,4 @@
-﻿###############################################################################
+###############################################################################
 # Log Analytics Workspace
 ###############################################################################
 resource "azurerm_log_analytics_workspace" "main" {
@@ -30,16 +30,16 @@ resource "azurerm_monitor_action_group" "main" {
 # Metric Alert — CPU > 85% on any VM in the resource group
 ###############################################################################
 resource "azurerm_monitor_metric_alert" "cpu_high" {
-  name                = "alert-cpu-high-${var.environment}"
-  resource_group_name = azurerm_resource_group.main.name
-  scopes              = [azurerm_resource_group.main.id]
+  name                     = "alert-cpu-high-${var.environment}"
+  resource_group_name      = azurerm_resource_group.main.name
+  scopes                   = [azurerm_resource_group.main.id]
   target_resource_type     = "Microsoft.Compute/virtualMachines"
   target_resource_location = var.location
   description              = "Alert when average CPU > 85% for 5 minutes"
-  severity            = 2
-  frequency           = "PT5M"
-  window_size         = "PT5M"
-  tags                = local.tags
+  severity                 = 2
+  frequency                = "PT5M"
+  window_size              = "PT5M"
+  tags                     = local.tags
 
   criteria {
     metric_namespace = "Microsoft.Compute/virtualMachines"

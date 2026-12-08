@@ -1,4 +1,4 @@
-﻿output "resource_group_name" {
+output "resource_group_name" {
   value = azurerm_resource_group.main.name
 }
 
@@ -11,5 +11,5 @@ output "audit_storage_name" {
 }
 
 output "breakglass_identity_client_id" {
-  value = azurerm_user_assigned_identity.breakglass.client_id
+  value = one(azurerm_user_assigned_identity.breakglass[*].client_id)
 }

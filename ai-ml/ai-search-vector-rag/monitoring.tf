@@ -1,9 +1,9 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Optional CAF monitoring — set enable_monitoring = false to skip
 # ---------------------------------------------------------------------------
 
 resource "azurerm_log_analytics_workspace" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "log-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
@@ -13,7 +13,7 @@ resource "azurerm_log_analytics_workspace" "main" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "search_diag" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-search-${local.resource_suffix}"
   target_resource_id         = azurerm_search_service.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
@@ -29,7 +29,7 @@ resource "azurerm_monitor_diagnostic_setting" "search_diag" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "openai_diag" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-openai-${local.resource_suffix}"
   target_resource_id         = azurerm_cognitive_account.openai.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
@@ -45,7 +45,7 @@ resource "azurerm_monitor_diagnostic_setting" "openai_diag" {
 }
 
 resource "azurerm_consumption_budget_resource_group" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count             = var.enable_monitoring ? 1 : 0
   name              = "budget-${var.project_name}-${var.environment}"
   resource_group_id = azurerm_resource_group.main.id
   amount            = var.monthly_budget_amount

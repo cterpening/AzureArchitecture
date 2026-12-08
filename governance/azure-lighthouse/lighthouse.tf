@@ -1,4 +1,4 @@
-﻿data "azurerm_subscription" "current" {}
+data "azurerm_subscription" "current" {}
 
 # Lighthouse delegation grants a managing tenant (MSP/CSP) access
 # to this customer subscription with scoped RBAC roles.
@@ -22,7 +22,7 @@ resource "azurerm_lighthouse_definition" "msp_access" {
 }
 
 resource "azurerm_lighthouse_assignment" "msp_access" {
-  name                     = "lh-assignment-${var.workload}-${var.environment}"
+  name                     = uuidv5("url", "${data.azurerm_subscription.current.id}/lh-assignment-${var.workload}-${var.environment}")
   scope                    = data.azurerm_subscription.current.id
   lighthouse_definition_id = azurerm_lighthouse_definition.msp_access.id
 }

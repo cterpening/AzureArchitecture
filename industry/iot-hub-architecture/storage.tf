@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Storage Account — cold path telemetry archive + IoT Hub file uploads
 # ---------------------------------------------------------------------------
 
@@ -63,7 +63,7 @@ resource "azurerm_storage_management_policy" "telemetry" {
 
 # Diagnostic settings — Storage Account blob service
 resource "azurerm_monitor_diagnostic_setting" "storage_blob" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-st-${var.project_name}-${var.environment}"
   target_resource_id         = "${azurerm_storage_account.main.id}/blobServices/default"
   log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)

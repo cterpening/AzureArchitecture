@@ -1,9 +1,9 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Optional CAF monitoring — set enable_monitoring = false to skip
 # ---------------------------------------------------------------------------
 
 resource "azurerm_log_analytics_workspace" "law" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "law-${local.prefix}-security"
   location            = local.location
   resource_group_name = azurerm_resource_group.rg.name
@@ -12,18 +12,4 @@ resource "azurerm_log_analytics_workspace" "law" {
   tags                = local.tags
 }
 
-resource "azurerm_monitor_diagnostic_setting" "main" {
-  count = var.enable_monitoring ? 1 : 0
-  name                       = "diag-defender-for-cloud"
-  target_resource_id         = azurerm_security_center_subscription_pricing.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.law[0].id
-
-  enabled_log {
-    category_group = "allLogs"
-  }
-
-  metric {
-    category = "AllMetrics"
-    enabled  = true
-  }
-}
+# Defender pricing objects configure subscription plans. Export security events through Defender continuous export.

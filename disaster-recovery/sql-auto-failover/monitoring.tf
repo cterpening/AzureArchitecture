@@ -1,9 +1,9 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Optional CAF monitoring — set enable_monitoring = false to skip
 # ---------------------------------------------------------------------------
 
 resource "azurerm_log_analytics_workspace" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   name                = "law-${var.workload}-${var.environment}"
   location            = azurerm_resource_group.primary.location
   resource_group_name = azurerm_resource_group.primary.name
@@ -13,7 +13,7 @@ resource "azurerm_log_analytics_workspace" "main" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "sql_primary" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-sql-primary"
   target_resource_id         = azurerm_mssql_server.primary.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
@@ -25,7 +25,7 @@ resource "azurerm_monitor_diagnostic_setting" "sql_primary" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "db" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-db"
   target_resource_id         = azurerm_mssql_database.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
