@@ -1,0 +1,175 @@
+"""Static CAF checks and changed-starter Terraform validation for the CAF workflow."""
+import argparse
+import datetime
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+
+ROOT = Path(__file__).resolve().parents[1]
+EXCEPTIONS = Path(__file__).with_name("caf-diagnostic-exceptions.json")
+TAGS = ("Environment", "Workload", "ManagedBy", "Owner", "CostCenter", "DataClassification")
+SUPPORT = {"azurerm_resource_group", "azurerm_user_assigned_identity", "azurerm_log_analytics_workspace"}
+RESOURCE = re.compile(r'(?m)^\s*resource\s+"([^"]+)"\s+"[^"]+"\s*\{')
+ARM_TYPE = re.compile(r'(?im)^\s*"?type"?\s*[:=]\s*"(Microsoft\.[^"]+)"')
+AZAPI = re.compile(r'(?m)^[ \t]*resource\s+"azapi_resource"\s+"[^"]+"\s*\{')
+AZAPI_TOKENS = re.compile(r'(?P<diagnostic>\btype\s*=\s*"Microsoft\.Insights/diagnosticSettings@'
+                          r'\d{4}-\d{2}-\d{2}(?:-preview)?")|"(?:\\.|[^"\\])*"|[{}]', re.I)
+IDENTITY = re.compile(r'\bidentity\s*\{[^}]*\btype\s*=\s*"(?:SystemAssigned|UserAssigned)(?:,\s*(?:SystemAssigned|UserAssigned))*"', re.I)
+COMMENTS = re.compile(r'"(?:\\.|[^"\\])*"|/\*[\s\S]*?\*/|//[^\n]*|\#[^\n]*')
+LOGS = "https://learn.microsoft.com/azure/azure-monitor/reference/logs-index"
+METRICS = "https://learn.microsoft.com/azure/azure-monitor/reference/metrics-index"
+
+
+def starter_roots(root):
+    """Find deployable main.tf files, including nested custom starter folders."""
+    roots = set()
+    for directory, folders, files in os.walk(root):
+        relative = Path(directory).relative_to(root)
+        excluded = {"modules", "tests", "examples"}
+        if relative == Path("."):
+            excluded.update({"catalog", "scripts"})
+        folders[:] = [name for name in folders if not name.startswith((".", "_")) and name not in excluded]
+        if len(relative.parts) >= 2 and "main.tf" in files:
+            roots.add(relative)
+    return roots
+
+
+def has_azapi_diagnostics(content):
+    for resource in AZAPI.finditer(content):
+        depth = 1
+        for token in AZAPI_TOKENS.finditer(content, resource.end()):
+            if token[0] == "{":
+                depth += 1
+            elif token[0] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            elif depth == 1 and token.lastgroup == "diagnostic":
+                return True
+    return False
+
+
+def starter_checks(directory, exception):
+    # Terraform evaluates the .tf files directly in a module. A child's identity
+    # or diagnostic setting cannot establish that the parent declares one.
+    content = "\n".join(f.read_text(encoding="utf-8-sig") for f in sorted(directory.glob("*.tf")))
+    content = COMMENTS.sub(lambda m: m[0] if m[0].startswith('"') else "\n", content)
+    missing = [tag for tag in TAGS if not re.search(
+        rf'(?:^|[{{,])\s*(?:"{tag}"|{tag})\s*=', content, re.M | re.I)]
+    resources = set(RESOURCE.findall(content))
+    arm_types = set(ARM_TYPE.findall(content))
+    identity = "azurerm_user_assigned_identity" in resources or bool(IDENTITY.search(content))
+    # Management-group settings can be declared through the dedicated ARM API.
+    diagnostic = "azurerm_monitor_diagnostic_setting" in resources or has_azapi_diagnostics(content)
+    status = "Declared" if diagnostic else "Missing"
+    if not diagnostic and exception:
+        # An exception is tied to the inspected resource types, including
+        # nested ARM resources. A newly introduced workload needs review.
+        metadata_only = "azurerm_resource_group_template_deployment" in resources and not exception.get("arm_types")
+        same_template = not metadata_only or bool(re.search(r'(?m)^\s*resources\s*=\s*\[\s*\]', content))
+        if (same_template and resources - SUPPORT == set(exception["resources"].split())
+                and arm_types == set(exception.get("arm_types", "").split())
+                and not re.search(r'(?m)^\s*module\s+"', content)):
+            status = "Reviewed exception"
+    return missing, identity, status
+
+
+def scan(root, report, fail_on_gap):
+    exceptions = json.loads(EXCEPTIONS.read_text(encoding="utf-8"))
+    results = {path.as_posix(): starter_checks(root / path, exceptions.get(path.as_posix()))
+               for path in sorted(starter_roots(root))}
+    total = len(results)
+    gaps = [path for path, (missing, identity, status) in results.items()
+            if missing or not identity or status == "Missing"]
+    passing = total - len(gaps)
+    reviewed = [path for path in results if results[path][2] == "Reviewed exception"]
+    declared = sum(status == "Declared" for _, _, status in results.values())
+    tags = sum(not missing for missing, _, _ in results.values())
+    identities = sum(identity for _, identity, _ in results.values())
+    summary = f"{passing} / {total} starters passed the applicable source checks."
+    lines = [
+        "# CAF Compliance Scan Report", "", f"**Generated:** {datetime.date.today().isoformat()}  ",
+        f"**Patterns scanned:** {total}  ", summary, "",
+        "This scan checks each starter's root Terraform module for tag keys, a managed identity declaration "
+        "and a diagnostic setting. "
+        "Resource-level tag coverage, target eligibility and operational telemetry require separate verification.",
+        "", "| Check | Declared | Reviewed exceptions | Missing |", "|---|---:|---:|---:|",
+        f"| All six CAF tag keys | {tags} | 0 | {total - tags} |",
+        f"| Managed identity | {identities} | 0 | {total - identities} |",
+        f"| Diagnostic setting | {declared} | {len(reviewed)} | {total - declared - len(reviewed)} |",
+        "", "## Per-pattern results", "", "| Pattern | Tags | Managed identity | Diagnostic setting |",
+        "|---|---|---|---|",
+    ]
+    for path, (missing, identity, status) in results.items():
+        tag_status = "Missing " + ", ".join(missing) if missing else "Declared"
+        lines.append(f"| `{path}` | {tag_status} | {'Declared' if identity else 'Missing'} | {status} |")
+    if reviewed:
+        lines.extend(["", "## Reviewed diagnostic exceptions", "",
+                      f"These decisions concern the primary workload in each starter. See Microsoft's "
+                      f"[resource log index]({LOGS}) and [metric index]({METRICS}).", ""])
+        for path in reviewed:
+            entry = exceptions[path]
+            link = f" [Microsoft Learn]({entry['source']})" if entry.get("source") else ""
+            lines.append(f"- `{path}` — {entry['reason']}{link}")
+    if gaps:
+        lines.extend(["", "## Starters with gaps", "", *[f"- `{p}`" for p in gaps]])
+    if not total:
+        lines.extend(["", "No Terraform starter entry points found."])
+    report.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"{summary} Report written to {report}.")
+    return bool(total and (not fail_on_gap or not gaps))
+
+
+def changed_roots(root, base, head):
+    # NUL-terminated filenames remain data, including quotes, whitespace and newlines.
+    data = subprocess.check_output(
+        ["git", "diff", "--name-only", "--no-renames", "-z", f"{base}...{head}", "--", "*.tf"],
+        cwd=root)
+    roots = starter_roots(root)
+    changed = set()
+    for name in os.fsdecode(data).split("\0"):
+        if name:
+            changed.update(parent for parent in Path(name).parents if parent in roots)
+    return sorted(changed)
+
+
+def validate_changed(root, base, head):
+    roots = changed_roots(root, base, head)
+    failures = []
+    for relative in roots:
+        directory = root / relative
+        print(f"Validating {relative.as_posix()}", flush=True)
+        for args in (["init", "-input=false", "-backend=false", "-no-color"], ["validate", "-no-color"]):
+            if subprocess.run(["terraform", *args], cwd=directory).returncode:
+                failures.append(f"{relative.as_posix()} ({args[0]})")
+                break
+    if failures:
+        print("Terraform failed for " + ", ".join(failures), file=sys.stderr)
+    elif not roots:
+        print("No changed Terraform starters.")
+    return not failures
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    scan_cmd = commands.add_parser("scan")
+    scan_cmd.add_argument("--root", type=Path, default=ROOT)
+    scan_cmd.add_argument("--report", type=Path, required=True)
+    scan_cmd.add_argument("--fail-on-gap", action="store_true")
+    changes = commands.add_parser("validate-changed")
+    changes.add_argument("--root", type=Path, default=ROOT)
+    changes.add_argument("--base", required=True)
+    changes.add_argument("--head", required=True)
+    args = parser.parse_args()
+    if args.command == "scan":
+        return not scan(args.root.resolve(), args.report, args.fail_on_gap)
+    return not validate_changed(args.root.resolve(), args.base, args.head)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
