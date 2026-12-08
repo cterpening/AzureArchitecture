@@ -56,14 +56,15 @@ az deployment group create \
 
 ### 6. Deploy with Inline Parameters
 
+Copy `parameters.example.json` to `parameters.json` and set the Key Vault resource ID and secret name for the SQL admin password.
+
 ```bash
 az deployment group create \
   --resource-group myapp-dev-rg \
   --template-file main.bicep \
-  --parameters \
+  --parameters parameters.json \
     projectName=myapp \
     environment=dev \
-    sqlAdminPassword='YourSecurePassword123!' \
     enableMonitoring=true \
     enableKeyVault=true
 ```

@@ -72,9 +72,14 @@ resource uid 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
   tags: tags
 }
 
+resource blobService 'Microsoft.Storage/storageAccounts/blobServices@2023-01-01' existing = {
+  name: 'default'
+  parent: auditStorage
+}
+
 resource diagStorage 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
   name: 'diag-pim-audit-storage'
-  scope: auditStorage
+  scope: blobService
   properties: {
     workspaceId: law.id
     logs: [

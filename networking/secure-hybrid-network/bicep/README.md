@@ -31,7 +31,7 @@ cp parameters.example.json parameters.json
 
 **Important**: Update the following required parameters:
 - `onPremisesGatewayIp`: Public IP of your on-premises VPN device
-- `vpnSharedKey` is a secure string. Replace the example placeholder with an ARM Key Vault parameter reference or supply the value through your deployment pipeline's secret store.
+- `vpnSharedKey` is a secure string. Set the example Key Vault resource ID and secret name or supply the value through your deployment pipeline's secret store.
 - `onPremisesAddressSpace`: Address ranges of your on-premises network
 
 ### 2. Validate Template

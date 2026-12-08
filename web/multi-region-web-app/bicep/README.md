@@ -36,7 +36,7 @@ copy parameters.example.json parameters.json
 ```
 
 Update:
-- SQL admin password
+- Key Vault resource ID and secret name for the SQL admin password
 - SQL Azure AD admin login and object ID
 - Primary and secondary regions
 - Traffic Manager profile and DNS names

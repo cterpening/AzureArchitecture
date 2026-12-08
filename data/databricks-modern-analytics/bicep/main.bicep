@@ -75,9 +75,14 @@ resource kv 'Microsoft.KeyVault/vaults@2023-07-01' = {
   }
 }
 
+resource blobService 'Microsoft.Storage/storageAccounts/blobServices@2023-01-01' existing = {
+  name: 'default'
+  parent: storage
+}
+
 resource diagStorage 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
   name: 'diag-storage'
-  scope: storage
+  scope: blobService
   properties: {
     workspaceId: law.id
     logs: [

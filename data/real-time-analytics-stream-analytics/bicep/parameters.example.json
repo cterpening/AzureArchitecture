@@ -30,7 +30,10 @@
       "value": 3
     },
     "sqlAdminPassword": {
-      "value": "YourSecurePassword123!"
+      "reference": {
+        "keyVault": { "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.KeyVault/vaults/kv-example" },
+        "secretName": "sql-admin-password"
+      }
     },
     "sqlDatabaseSku": {
       "value": "S1"

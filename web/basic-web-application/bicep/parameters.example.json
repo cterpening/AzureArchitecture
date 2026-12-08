@@ -23,7 +23,10 @@
       "value": "sqladmin"
     },
     "sqlAdminPassword": {
-      "value": "REPLACE_WITH_SECURE_PASSWORD"
+      "reference": {
+        "keyVault": { "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.KeyVault/vaults/kv-example" },
+        "secretName": "sql-admin-password"
+      }
     },
     "sqlAadAdminLogin": {
       "value": "admin@yourdomain.com"

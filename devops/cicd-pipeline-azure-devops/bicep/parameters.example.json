@@ -21,7 +21,10 @@
       "value": "sqladmin"
     },
     "sqlAdminPassword": {
-      "value": "CHANGE-THIS-PASSWORD"
+      "reference": {
+        "keyVault": { "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.KeyVault/vaults/kv-example" },
+        "secretName": "sql-admin-password"
+      }
     },
     "enableMonitoring": {
       "value": true

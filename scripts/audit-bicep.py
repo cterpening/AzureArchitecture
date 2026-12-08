@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIAGNOSTIC = re.compile(r"^(.*?)\((\d+),(\d+)\) : (Warning|Error) ([^:]+): (.*)$")
 CREDENTIAL_KEYS = {
     "adminpassword", "administratorloginpassword", "sqladministratorloginpassword",
-    "clientsecret", "password",
+    "clientsecret", "password", "sharedkey",
 }
 JSON_TYPES = {
     "array": list, "bool": bool, "int": int, "object": dict, "secureobject": dict,
@@ -88,13 +88,21 @@ def validate_sample(template, sample):
             continue
         parameter = supplied[name]
         if "reference" in parameter:
-            if spec.get("type", "").lower() != "securestring" or "value" in parameter:
+            reference = parameter["reference"]
+            vault = reference.get("keyVault") if isinstance(reference, dict) else None
+            if (spec.get("type", "").lower() != "securestring" or "value" in parameter
+                    or not isinstance(vault, dict) or not re.fullmatch(
+                        r"/subscriptions/[^/]+/resourceGroups/[^/]+/providers/Microsoft\.KeyVault/vaults/[^/]+",
+                        str(vault.get("id", "")), re.I) or not reference.get("secretName")):
                 errors.append(f"invalid Key Vault reference: {name}")
             continue
         if "value" not in parameter:
             errors.append(f"missing parameter value: {name}")
             continue
         value = parameter["value"]
+        if spec["type"].lower() in {"securestring", "secureobject"} and value:
+            errors.append(f"secure parameter has a literal sample value: {name}")
+            continue
         expected = JSON_TYPES.get(spec.get("type", "").lower())
         if expected and type(value) is not expected:
             errors.append(f"wrong parameter type: {name}")
@@ -136,7 +144,8 @@ def check_template(template, classification, path):
         errors.extend(f"missing workload resource: {name}" for name in sorted(expected) if name.lower() not in actual)
     for name, spec in template.get("parameters", {}).items():
         value = spec.get("defaultValue")
-        if spec.get("type", "").lower() == "securestring" and isinstance(value, str) and value and not value.startswith("["):
+        if (spec.get("type", "").lower() in {"securestring", "secureobject"} and value
+                and (not isinstance(value, str) or not value.startswith("[") or value.startswith("[["))):
             errors.append(f"secure parameter has a literal default: {name}")
     for resource in declarations:
         resource_type = resource["type"].lower()
@@ -145,6 +154,9 @@ def check_template(template, classification, path):
             continue
         for issue in sorted(set(credential_issues(props, template.get("parameters", {})))):
             errors.append(f"{resource_type} {issue}")
+        if (resource_type == "microsoft.insights/diagnosticsettings" and props.get("logs")
+                and re.search(r"resourceId\('Microsoft\.Storage/storageAccounts'\s*,", str(resource.get("scope", "")), re.I)):
+            errors.append("storage data-plane logs must target a storage service instead of the storage account")
         if resource_type == "microsoft.documentdb/databaseaccounts" and props.get("databaseAccountOfferType") != "Standard":
             errors.append("Cosmos DB account must select its Standard offer")
         if resource_type == "microsoft.insights/metricalerts":

@@ -22,7 +22,7 @@ cp parameters.example.json parameters.json
 ```
 
 Edit `parameters.json` with your values, especially:
-- `sqlAdminPassword` - Set a secure password
+- `sqlAdminPassword` - Set the sample Key Vault resource ID and secret name
 - `location` - Your preferred Azure region
 - `environment` - dev, staging, or prod
 - `tags` - Your organization's tags

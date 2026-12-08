@@ -33,13 +33,14 @@ This directory contains the Bicep infrastructure-as-code templates for deploying
 
 ### Using Azure CLI with inline parameters
 
+Copy `parameters.example.json` to `parameters.json` and set the Key Vault resource ID and secret name for the SQL admin password.
+
 ```bash
 az deployment group create \
   --resource-group basicweb-rg \
   --template-file main.bicep \
-  --parameters \
+  --parameters parameters.json \
     resourcePrefix=basicweb \
-    sqlAdminPassword='YourSecurePassword123!' \
     sqlAadAdminLogin='admin@yourdomain.com' \
     sqlAadAdminObjectId='00000000-0000-0000-0000-000000000000'
 ```
