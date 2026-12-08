@@ -30,7 +30,7 @@ resource "azurerm_linux_virtual_machine_scale_set" "main" {
   sku                             = "Standard_D2s_v3"
   instances                       = 2
   admin_username                  = "azureuser"
-  admin_password                  = "VmssAdmin@123!"
+  admin_password                  = var.admin_password
   disable_password_authentication = false
 
   source_image_reference {

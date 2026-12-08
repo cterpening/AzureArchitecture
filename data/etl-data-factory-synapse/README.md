@@ -66,6 +66,10 @@ terraform apply
 
 ## Notes
 
-- Synapse SQL administrator password is a placeholder; use Key Vault reference or Terraform variable with sensitive = true in production
+- Synapse SQL administrator password is a <supply securely at runtime>; use Key Vault reference or Terraform variable with sensitive = true in production
 - Synapse Spark Pool uses auto-pause after 15 minutes to minimize cost in dev/test
 - ADF SystemAssigned MSI should be granted `Storage Blob Data Contributor` on the storage account
+
+## Terraform credentials
+
+Inject `TF_VAR_sql_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.

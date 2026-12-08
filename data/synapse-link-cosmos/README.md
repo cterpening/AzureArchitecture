@@ -18,3 +18,7 @@ The [Bicep template](bicep/main.bicep) requires the secure parameter `sqlAdminis
 - `analytical_storage_enabled = true` on Cosmos DB account enables Synapse Link
 - `analytical_storage_ttl = -1` on container = infinite retention in analytical store
 - Synapse Link eliminates ETL: Cosmos DB transactional data flows to Synapse columnar store automatically
+
+## Terraform credentials
+
+Inject `TF_VAR_sql_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.

@@ -74,3 +74,7 @@ terraform apply -var="project_name=mycitus" -var="environment=dev" -var="admin_p
 - Private endpoint not configured
 - Read replica not configured
 - pgBouncer connection pooling available as cluster parameter
+
+## Terraform credentials
+
+Inject `TF_VAR_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.

@@ -1,18 +1,18 @@
-project_name   = "akspci"
-environment    = "prod"
-location       = "eastus"
-owner          = "Security-Team"
-cost_center    = "Security"
-kubernetes_version  = "1.29"
-system_node_count   = 3
-node_vm_sku         = "Standard_D4s_v3"
-enable_auto_scaling = true
-node_min_count      = 2
-node_max_count      = 10
-vnet_address_space      = ["10.20.0.0/16"]
-aks_subnet_prefix       = "10.20.1.0/24"
-pod_subnet_prefix       = "10.20.2.0/24"
-fw_subnet_prefix        = "10.20.3.0/26"
-fw_mgmt_subnet_prefix   = "10.20.3.64/26"
-log_retention_days      = 90
-tags = { Compliance = "PCI-DSS", Criticality = "High" }
+project_name = "akspci"
+environment  = "prod"
+location     = "eastus"
+owner        = "Security-Team"
+cost_center  = "Security"
+# Omit kubernetes_version to let AKS recommend a version for this region.
+system_node_count     = 3
+node_vm_sku           = "Standard_D4s_v3"
+enable_auto_scaling   = true
+node_min_count        = 2
+node_max_count        = 10
+vnet_address_space    = ["10.20.0.0/16"]
+aks_subnet_prefix     = "10.20.1.0/24"
+pod_subnet_prefix     = "10.20.2.0/24"
+fw_subnet_prefix      = "10.20.3.0/26"
+fw_mgmt_subnet_prefix = "10.20.3.64/26"
+log_retention_days    = 90
+tags                  = { Compliance = "PCI-DSS", Criticality = "High" }

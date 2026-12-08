@@ -38,3 +38,7 @@ terraform init && terraform validate && terraform plan
 - Enable Azure AD authentication and disable SQL auth for production
 - Configure Azure Confidential Ledger for cross-organisation verification
 - Add Transparent Data Encryption (TDE) with customer-managed keys
+
+## Terraform credentials
+
+Inject `TF_VAR_sql_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.

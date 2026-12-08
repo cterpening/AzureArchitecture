@@ -36,7 +36,7 @@ variable "admin_username" {
 variable "admin_password" {
   type      = string
   sensitive = true
-  default   = "Password1234!"
+  nullable  = false
 }
 
 variable "enable_monitoring" {

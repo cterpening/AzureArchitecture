@@ -16,3 +16,7 @@ The [Bicep template](bicep/main.bicep) requires the secure parameter `adminPassw
 - Read replicas (0–4) add read scale-out capacity
 - Backup is near-instant (log snapshots, not full copy)
 - SKU `HS_Gen5_2` = Hyperscale Gen5, 2 vCores
+
+## Terraform credentials
+
+Inject `TF_VAR_sql_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.

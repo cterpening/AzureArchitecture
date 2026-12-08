@@ -42,3 +42,16 @@ variable "workload" {
   type    = string
   default = "aro"
 }
+
+variable "service_principal_client_id" {
+  description = "Application ID of the OpenShift service principal."
+  type        = string
+  nullable    = false
+}
+
+variable "service_principal_client_secret" {
+  description = "Client secret for the OpenShift service principal."
+  type        = string
+  nullable    = false
+  sensitive   = true
+}

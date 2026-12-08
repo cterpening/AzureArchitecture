@@ -39,3 +39,10 @@ variable "log_retention_days" {
   type        = number
   default     = 30
 }
+
+variable "admin_password" {
+  description = "Administrator password for this workload."
+  type        = string
+  nullable    = false
+  sensitive   = true
+}

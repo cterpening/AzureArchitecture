@@ -47,7 +47,7 @@ resource "azurerm_stream_analytics_output_mssql" "main" {
   database                  = azurerm_mssql_database.main[0].name
   table                     = "AggregatedEvents"
   user                      = local.sql_admin_login
-  password                  = random_password.sql_admin[0].result
+  password                  = azurerm_mssql_server.main[0].administrator_login_password
 }
 
 # Stream Analytics Output - Blob Storage

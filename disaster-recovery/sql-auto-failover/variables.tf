@@ -42,7 +42,7 @@ variable "location_secondary" {
 variable "sql_admin_password" {
   type      = string
   sensitive = true
-  default   = "P@ssw0rd1234!"
+  nullable  = false
 }
 variable "workload" {
   type    = string

@@ -41,3 +41,7 @@ terraform plan
 - Compute nodes are auto-provisioned by CycleCloud on job submission
 - H-series (HBv3) or N-series VMs recommended for actual HPC jobs
 - Proximity placement groups improve MPI latency between compute nodes
+
+## Terraform credentials
+
+Inject `TF_VAR_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.

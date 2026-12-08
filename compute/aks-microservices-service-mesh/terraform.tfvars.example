@@ -1,10 +1,10 @@
-project_name   = "aksmesh"
-environment    = "prod"
-location       = "eastus"
-owner          = "Platform-Team"
-cost_center    = "Engineering"
+project_name = "aksmesh"
+environment  = "prod"
+location     = "eastus"
+owner        = "Platform-Team"
+cost_center  = "Engineering"
 
-kubernetes_version  = "1.29"
+# Omit kubernetes_version to let AKS recommend a version for this region.
 system_node_count   = 3
 system_node_vm_sku  = "Standard_D4s_v3"
 user_node_count     = 3
@@ -16,9 +16,9 @@ node_max_count      = 10
 service_mesh_mode      = "Istio"
 enable_ingress_gateway = true
 
-vnet_address_space   = ["10.10.0.0/16"]
-aks_subnet_prefix    = "10.10.1.0/24"
-pod_subnet_prefix    = "10.10.2.0/24"
+vnet_address_space = ["10.10.0.0/16"]
+aks_subnet_prefix  = "10.10.1.0/24"
+pod_subnet_prefix  = "10.10.2.0/24"
 
 log_retention_days = 30
 

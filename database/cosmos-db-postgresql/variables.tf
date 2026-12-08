@@ -50,7 +50,7 @@ variable "resource_suffix" {
 variable "admin_password" {
   type      = string
   sensitive = true
-  default   = "P@ssw0rd1234!"
+  nullable  = false
 }
 
 variable "coordinator_storage_mb" {

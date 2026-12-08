@@ -36,6 +36,6 @@ variable "log_retention_days" {
 
 variable "admin_password" {
   type      = string
-  default   = "P@ssw0rd1234!"
   sensitive = true
+  nullable  = false
 }

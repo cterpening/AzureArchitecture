@@ -128,7 +128,7 @@ variable "enable_private_cluster" {
 variable "kubernetes_version" {
   description = "Kubernetes version"
   type        = string
-  default     = "1.27"
+  default     = null
 }
 
 variable "load_balancer_sku" {

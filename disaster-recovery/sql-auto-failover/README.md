@@ -57,7 +57,7 @@ terraform apply
 | `location_secondary` | `westus2` | Secondary Azure region |
 | `environment` | `dev` | Environment tag |
 | `workload` | `sql-dr` | Workload name |
-| `sql_admin_password` | placeholder | SQL admin password (sensitive) |
+| `sql_admin_password` | <supply securely at runtime> | SQL admin password (sensitive) |
 | `owner` | `platform-team` | Owner tag |
 | `cost_center` | `CC-001` | Cost center tag |
 
@@ -67,3 +67,7 @@ terraform apply
 - Grace period of 60 minutes before automatic failover prevents flapping on transient failures
 - Applications should connect to the failover group listener, not the server FQDN directly
 - Secondary server read-only listener available for offloading read workloads
+
+## Terraform credentials
+
+Inject `TF_VAR_sql_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.

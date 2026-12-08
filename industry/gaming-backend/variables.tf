@@ -76,7 +76,7 @@ variable "subnet_apim_prefix" {
 variable "aks_kubernetes_version" {
   description = "Kubernetes version for the AKS cluster"
   type        = string
-  default     = "1.29"
+  default     = null
 }
 
 variable "aks_system_vm_size" {

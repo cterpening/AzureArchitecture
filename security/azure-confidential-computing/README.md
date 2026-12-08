@@ -38,3 +38,7 @@ terraform plan
 - VM size `Standard_DC2s_v3` provides Intel SGX enclaves
 - Ubuntu Confidential VM SKU (`20_04-lts-cvm`) includes the SGX driver
 - System-assigned managed identity enables Key Vault / Attestation access
+
+## Terraform credentials
+
+Inject `TF_VAR_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.

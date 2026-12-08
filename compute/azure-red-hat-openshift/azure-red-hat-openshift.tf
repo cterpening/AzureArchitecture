@@ -72,7 +72,7 @@ resource "azurerm_redhat_openshift_cluster" "main" {
   }
 
   service_principal {
-    client_id     = "00000000-0000-0000-0000-000000000001"
-    client_secret = "placeholder-secret"
+    client_id     = var.service_principal_client_id
+    client_secret = var.service_principal_client_secret
   }
 }

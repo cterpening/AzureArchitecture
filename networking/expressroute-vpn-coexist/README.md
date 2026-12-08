@@ -56,7 +56,7 @@ This pattern deploys an ExpressRoute Gateway and VPN Gateway in the same Gateway
 ```bash
 cd networking/expressroute-vpn-coexist
 terraform init
-terraform plan -var="shared_key=<your-psk>" -out=tfplan
+terraform plan -out=tfplan
 terraform apply tfplan
 ```
 
@@ -70,4 +70,7 @@ terraform apply tfplan
 - ExpressRoute circuit connection (`azurerm_express_route_circuit_connection`) not deployed — requires active circuit
 - BGP not enabled on VPN Gateway — enable for dynamic route propagation in production
 - No workload subnets beyond GatewaySubnet — add application subnets after deployment
-- `shared_key` has an insecure default — always override before applying
+
+## Terraform credentials
+
+Inject `TF_VAR_shared_key` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.

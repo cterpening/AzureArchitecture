@@ -41,3 +41,7 @@ terraform plan
 - Standard SKU LB and PIPs are required — Basic SKU does not support zones
 - VMSS `zone_balance = true` distributes VMs evenly across zones 1, 2, 3
 - Redis Premium tier required for zone pinning
+
+## Terraform credentials
+
+Inject `TF_VAR_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.

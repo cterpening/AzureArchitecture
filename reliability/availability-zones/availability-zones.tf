@@ -62,7 +62,7 @@ resource "azurerm_linux_virtual_machine_scale_set" "main" {
   instances                       = 3
   admin_username                  = "azureadmin"
   disable_password_authentication = false
-  admin_password                  = "P@ssw0rd1234!"
+  admin_password                  = var.admin_password
   zones                           = ["1", "2", "3"]
   zone_balance                    = true
   tags                            = local.tags

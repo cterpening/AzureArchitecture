@@ -91,3 +91,7 @@ Internet
 - [AKS baseline for PCI-DSS](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-pci/aks-pci-intro)
 - [AKS secure baseline](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks)
 - [AKS egress with Azure Firewall](https://learn.microsoft.com/en-us/azure/aks/limit-egress-traffic)
+
+## Terraform Kubernetes version
+
+Fresh clusters use the AKS recommended version for their region. To keep an explicit version on an existing cluster, set `kubernetes_version` to its supported version and review the plan before upgrading. [AKS version support](https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions)

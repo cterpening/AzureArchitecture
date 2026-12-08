@@ -42,3 +42,10 @@ variable "workload" {
   type    = string
   default = "az-pattern"
 }
+
+variable "admin_password" {
+  description = "Administrator password for this workload."
+  type        = string
+  nullable    = false
+  sensitive   = true
+}

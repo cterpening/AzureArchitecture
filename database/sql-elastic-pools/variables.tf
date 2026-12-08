@@ -55,7 +55,7 @@ variable "sql_admin_login" {
 variable "sql_admin_password" {
   type      = string
   sensitive = true
-  default   = "P@ssw0rd1234!"
+  nullable  = false
 }
 
 variable "pool_sku_name" {

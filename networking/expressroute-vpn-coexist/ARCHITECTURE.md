@@ -73,7 +73,7 @@ This pattern places an ExpressRoute Gateway and a VPN Gateway in the same Gatewa
 
 ## Security Model
 - Pre-shared key is `sensitive = true` — masked in Terraform plan output
-- Default PSK is a placeholder — **must be overridden before deployment**
+- Default PSK is a <supply securely at runtime> — **must be overridden before deployment**
 - All 6 CAF tags applied — enables Policy-based governance
 - Diagnostic logs on VPN Gateway provide tunnel event and IKE audit trail
 

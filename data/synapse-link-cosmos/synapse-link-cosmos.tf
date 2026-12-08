@@ -30,7 +30,7 @@ resource "azurerm_synapse_workspace" "main" {
   location                             = azurerm_resource_group.main.location
   storage_data_lake_gen2_filesystem_id = azurerm_storage_data_lake_gen2_filesystem.main.id
   sql_administrator_login              = "synadmin"
-  sql_administrator_login_password     = "P@ssw0rd1234!"
+  sql_administrator_login_password     = var.sql_admin_password
   tags                                 = local.tags
 
   identity {

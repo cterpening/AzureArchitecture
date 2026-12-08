@@ -19,3 +19,7 @@ Azure Synapse Analytics integrates data warehousing, big data exploration, and d
 ## References
 
 - [Azure Synapse Analytics](https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is)
+
+## Terraform credentials
+
+Inject `TF_VAR_sql_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.
