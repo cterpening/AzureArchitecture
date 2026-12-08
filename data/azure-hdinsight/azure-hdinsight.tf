@@ -29,11 +29,11 @@ resource "azurerm_hdinsight_hadoop_cluster" "main" {
   name                = "hdi-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
-  cluster_version     = "4.0"
+  cluster_version     = "5.1"
   tier                = "Standard"
 
   component_version {
-    hadoop = "3.1"
+    hadoop = "3.3"
   }
 
   gateway {
@@ -49,13 +49,13 @@ resource "azurerm_hdinsight_hadoop_cluster" "main" {
 
   roles {
     head_node {
-      vm_size  = "Standard_D3_V2"
+      vm_size  = var.head_node_vm_size
       username = "hdissh"
       password = var.node_password
     }
     worker_node {
       target_instance_count = 2
-      vm_size               = "Standard_D3_V2"
+      vm_size               = var.worker_node_vm_size
       username              = "hdissh"
       password              = var.node_password
     }

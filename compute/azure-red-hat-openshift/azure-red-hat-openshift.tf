@@ -42,7 +42,7 @@ resource "azurerm_redhat_openshift_cluster" "main" {
 
   cluster_profile {
     domain       = "aro${var.environment}"
-    version      = "4.13.40"
+    version      = var.openshift_version
     fips_enabled = false
   }
 
