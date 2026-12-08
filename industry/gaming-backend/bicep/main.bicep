@@ -38,8 +38,8 @@ param dataSubnetPrefix string = '10.20.2.0/24'
 param apimSubnetPrefix string = '10.20.3.0/24'
 
 // AKS
-@description('Kubernetes version.')
-param kubernetesVersion string = '1.29'
+@description('Optional version offered in the target region. Leave empty for the AKS default.')
+param kubernetesVersion string = ''
 
 @description('System node pool VM size.')
 param systemVmSize string = 'Standard_D2ds_v5'

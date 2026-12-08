@@ -4,7 +4,6 @@
   "parameters": {
     "projectName": { "value": "aksmesh" },
     "environment": { "value": "prod" },
-    "kubernetesVersion": { "value": "1.29" },
     "enableIstio": { "value": true },
     "enableIngressGateway": { "value": true },
     "enableAutoScaling": { "value": true },

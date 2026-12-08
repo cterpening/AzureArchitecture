@@ -26,6 +26,11 @@ JSON_TYPES = {
     "array": list, "bool": bool, "int": int, "object": dict, "secureobject": dict,
     "string": str, "securestring": str,
 }
+# These starters let AKS choose the regional default and retain an explicit override.
+REGIONAL_AKS_STARTERS = {
+    "ai-ml/aks-azure-ai-foundry", "compute/aks-baseline", "compute/aks-microservices-service-mesh",
+    "compute/aks-secure-baseline-pci", "compute/aks-workload-identity", "industry/gaming-backend",
+}
 # Workload resources that define these representative starters, independent of
 # Bicep symbolic names. Dedicated starter suites also check conditions and wiring.
 WORKLOAD_TYPES = {
@@ -138,6 +143,18 @@ def check_template(template, classification, path):
     if classification == "starter" and not resources:
         errors.append("starter contains no resource declarations")
     declarations = resources.values() if isinstance(resources, dict) else resources
+    if "/".join(path.parts[:2]) in REGIONAL_AKS_STARTERS and path.name in {"main.bicep", "game-servers.bicep"}:
+        if template.get("parameters", {}).get("kubernetesVersion", {}).get("defaultValue") != "":
+            errors.append("kubernetesVersion must default to the region's AKS version")
+        for resource in declarations:
+            if resource["type"].lower() == "microsoft.containerservice/managedclusters":
+                override = "if(empty(parameters('kubernetesVersion')), createObject(), createObject('kubernetesVersion', parameters('kubernetesVersion')))"
+                if override not in str(resource.get("properties", {})):
+                    errors.append("AKS must omit kubernetesVersion by default and send an explicit override")
+        if path.as_posix() == "industry/gaming-backend/bicep/main.bicep":
+            if not any(r.get("properties", {}).get("parameters", {}).get("kubernetesVersion", {}).get("value")
+                       == "[parameters('kubernetesVersion')]" for r in declarations if r["type"].lower() == "microsoft.resources/deployments"):
+                errors.append("the gaming backend must forward kubernetesVersion to its game server module")
     if classification == "starter":
         expected = WORKLOAD_TYPES.get(path.parents[1].as_posix(), set())
         actual = {resource["type"].lower() for resource in declarations}

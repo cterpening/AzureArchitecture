@@ -11,9 +11,6 @@
     "dnsPrefix": {
       "value": "aks-baseline-prod"
     },
-    "kubernetesVersion": {
-      "value": "1.27"
-    },
     "vnetAddressSpace": {
       "value": "10.0.0.0/16"
     },

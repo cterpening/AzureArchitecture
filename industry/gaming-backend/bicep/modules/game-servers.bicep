@@ -7,7 +7,7 @@ param aksSubnetPrefix string
 param dataSubnetPrefix string
 param apimSubnetPrefix string
 param location string
-param kubernetesVersion string
+param kubernetesVersion string = ''
 param systemVmSize string
 param gameVmSize string
 param gameNodeMinCount int
@@ -100,7 +100,7 @@ resource aks 'Microsoft.ContainerService/managedClusters@2024-01-01' = {
     type: 'SystemAssigned'
   }
   properties: {
-    kubernetesVersion: kubernetesVersion
+    ...(empty(kubernetesVersion) ? {} : { kubernetesVersion: kubernetesVersion })
     dnsPrefix: aksClusterName
     enableRBAC: true
     agentPoolProfiles: [

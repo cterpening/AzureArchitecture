@@ -19,7 +19,8 @@ param logRetentionDays int = 30
 param tags object = {}
 param owner string = 'AI-Team'
 param costCenter string = 'AI-ML'
-param kubernetesVersion string = '1.29'
+@description('Optional version offered in the target region. Leave empty for the AKS default.')
+param kubernetesVersion string = ''
 param cpuNodeCount int = 2
 param cpuNodeVmSku string = 'Standard_D4s_v3'
 param enableGpuNodes bool = false
@@ -226,7 +227,7 @@ resource aks 'Microsoft.ContainerService/managedClusters@2024-01-01' = {
   }
   properties: {
     dnsPrefix: '${projectName}-${environment}'
-    kubernetesVersion: kubernetesVersion
+    ...(empty(kubernetesVersion) ? {} : { kubernetesVersion: kubernetesVersion })
     agentPoolProfiles: enableGpuNodes
       ? [systemPoolProfile, cpuWorkerPoolProfile, gpuWorkerPoolProfile]
       : [systemPoolProfile, cpuWorkerPoolProfile]

@@ -177,7 +177,7 @@ kubectl get pods --all-namespaces
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | `location` | Azure region | Resource group location |
-| `kubernetesVersion` | Kubernetes version | `1.27` |
+| `kubernetesVersion` | Optional version offered in the target region | AKS regional default |
 | `skuTier` | AKS SKU tier (Free or Standard) | `Standard` |
 | `acrSku` | ACR SKU (Basic, Standard, Premium) | `Standard` |
 | `logAnalyticsRetentionDays` | Log retention in days | `30` |

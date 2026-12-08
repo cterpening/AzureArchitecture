@@ -7,8 +7,8 @@ param location string = resourceGroup().location
 @description('DNS prefix for the AKS cluster')
 param dnsPrefix string
 
-@description('Kubernetes version')
-param kubernetesVersion string = '1.27'
+@description('Optional version offered in the target region. Leave empty for the AKS default.')
+param kubernetesVersion string = ''
 
 @description('Address space for the virtual network')
 param vnetAddressSpace string = '10.0.0.0/16'
@@ -205,7 +205,7 @@ resource aks 'Microsoft.ContainerService/managedClusters@2023-10-01' = {
     tier: skuTier
   }
   properties: {
-    kubernetesVersion: kubernetesVersion
+    ...(empty(kubernetesVersion) ? {} : { kubernetesVersion: kubernetesVersion })
     dnsPrefix: dnsPrefix
     enableRBAC: true
     apiServerAccessProfile: enablePrivateCluster ? {

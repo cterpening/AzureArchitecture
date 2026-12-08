@@ -156,7 +156,6 @@ az deployment group create \
     projectName="aks" \
     environment="prod" \
     location="eastus" \
-    kubernetesVersion="1.28" \
     systemNodeCount=3 \
     systemNodeVmSize="Standard_D4s_v3" \
     userNodeCount=3 \

@@ -18,8 +18,8 @@ param owner string = 'platform-team@example.com'
 @description('Cost center')
 param costCenter string = 'CC-K8S-001'
 
-@description('Kubernetes version')
-param kubernetesVersion string = '1.29'
+@description('Optional version offered in the target region. Leave empty for the AKS default.')
+param kubernetesVersion string = ''
 
 @description('Tenant ID')
 param tenantId string = subscription().tenantId
@@ -70,7 +70,7 @@ resource aksCluster 'Microsoft.ContainerService/managedClusters@2023-10-01' = {
   }
   properties: {
     dnsPrefix: 'aks-wi-${environment}'
-    kubernetesVersion: kubernetesVersion
+    ...(empty(kubernetesVersion) ? {} : { kubernetesVersion: kubernetesVersion })
     oidcIssuerProfile: {
       enabled: true
     }

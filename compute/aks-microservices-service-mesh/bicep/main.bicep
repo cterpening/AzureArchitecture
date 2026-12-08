@@ -19,7 +19,8 @@ param logRetentionDays int = 30
 param tags object = {}
 param owner string = 'Platform-Team'
 param costCenter string = 'Engineering'
-param kubernetesVersion string = '1.29'
+@description('Optional version offered in the target region. Leave empty for the AKS default.')
+param kubernetesVersion string = ''
 param systemNodeCount int = 3
 param systemNodeVmSku string = 'Standard_D4s_v3'
 param userNodeCount int = 3
@@ -141,7 +142,7 @@ resource aks 'Microsoft.ContainerService/managedClusters@2024-01-01' = {
   }
   properties: {
     dnsPrefix: '${projectName}-${environment}'
-    kubernetesVersion: kubernetesVersion
+    ...(empty(kubernetesVersion) ? {} : { kubernetesVersion: kubernetesVersion })
     agentPoolProfiles: [
       {
         name: 'system'

@@ -129,7 +129,6 @@ Equivalent parameters in `bicep/parameters.json`:
 {
   "clusterName": "aks-baseline",
   "location": "eastus",
-  "kubernetesVersion": "1.27",
   "systemNodeCount": 3,
   "userNodeCountMin": 3,
   "userNodeCountMax": 10,
