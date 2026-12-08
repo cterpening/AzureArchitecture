@@ -1,4 +1,4 @@
-﻿# Azure OpenAI Service
+# Azure OpenAI Service
 resource "azurerm_cognitive_account" "openai" {
   name                = local.openai_name
   location            = local.location

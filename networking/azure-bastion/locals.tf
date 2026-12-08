@@ -1,6 +1,6 @@
-﻿locals {
-  log_retention_days = var.log_retention_days
-  location           = var.location
+locals {
+  log_retention_days  = var.log_retention_days
+  location            = var.location
   resource_group_name = "rg-${var.workload}-${var.environment}"
   vnet_name           = "vnet-${var.workload}-${var.environment}"
   bastion_subnet_name = "AzureBastionSubnet" # must be exactly this name

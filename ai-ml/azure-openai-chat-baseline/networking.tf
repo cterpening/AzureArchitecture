@@ -1,4 +1,4 @@
-﻿# Virtual Network (only created if private endpoints are enabled)
+# Virtual Network (only created if private endpoints are enabled)
 resource "azurerm_virtual_network" "main" {
   count               = var.enable_private_endpoints ? 1 : 0
   name                = local.vnet_name

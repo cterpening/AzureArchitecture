@@ -1,4 +1,4 @@
-﻿output "primary_aks_fqdn" {
+output "primary_aks_fqdn" {
   value = azurerm_kubernetes_cluster.primary.fqdn
 }
 

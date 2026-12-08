@@ -3,7 +3,7 @@ terraform {
 
   required_providers {
     azurerm = {
-      source  = "hashicorp/azurerm"
+      source = "hashicorp/azurerm"
       # Pin to the specific minor version you tested, e.g. ~> 3.116
       version = "~> 3.0"
     }

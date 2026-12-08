@@ -1,6 +1,6 @@
-﻿locals {
-  log_retention_days = var.log_retention_days
-  location           = var.location
+locals {
+  log_retention_days  = var.log_retention_days
+  location            = var.location
   resource_group_name = "rg-${var.workload}-${var.environment}"
   primary_app_name    = "app-${var.workload}-primary-${var.environment}"
   secondary_app_name  = "app-${var.workload}-secondary-${var.environment}"

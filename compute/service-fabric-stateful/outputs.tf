@@ -1,4 +1,4 @@
-﻿output "resource_group_name" {
+output "resource_group_name" {
   value = azurerm_service_fabric_cluster.main.resource_group_name
 }
 

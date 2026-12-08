@@ -273,7 +273,7 @@ resource "azurerm_eventhub" "health_events" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_monitor_diagnostic_setting" "aks_primary_diag" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-aks-primary-${local.resource_suffix}"
   target_resource_id         = azurerm_kubernetes_cluster.primary.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
@@ -291,7 +291,7 @@ resource "azurerm_monitor_diagnostic_setting" "aks_primary_diag" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "cosmos_diag" {
-  count = var.enable_monitoring ? 1 : 0
+  count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-cosmos-${local.resource_suffix}"
   target_resource_id         = azurerm_cosmosdb_account.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id

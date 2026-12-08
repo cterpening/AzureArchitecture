@@ -1,4 +1,4 @@
-﻿output "failover_group_id" {
+output "failover_group_id" {
   value = azurerm_mssql_failover_group.main.id
 }
 

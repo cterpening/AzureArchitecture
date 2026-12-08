@@ -1,4 +1,4 @@
-﻿# Random suffix for unique resource names
+# Random suffix for unique resource names
 resource "random_string" "suffix" {
   length  = 6
   special = false

@@ -1,4 +1,4 @@
-﻿resource "azurerm_key_vault" "main" {
+resource "azurerm_key_vault" "main" {
   name                       = local.key_vault_name
   resource_group_name        = azurerm_resource_group.main.name
   location                   = azurerm_resource_group.main.location

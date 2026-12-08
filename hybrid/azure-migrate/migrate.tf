@@ -1,4 +1,4 @@
-﻿# Azure Migrate — Migration project infrastructure
+# Azure Migrate — Migration project infrastructure
 # azurerm_migrate_project does not exist in 3.x — use ARM template deployment
 
 resource "azurerm_log_analytics_workspace" "this" {

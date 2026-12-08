@@ -1,4 +1,4 @@
-﻿data "azurerm_client_config" "current" {}
+data "azurerm_client_config" "current" {}
 
 resource "random_string" "suffix" {
   length  = 4
@@ -9,7 +9,7 @@ resource "random_string" "suffix" {
 locals {
   log_retention_days = var.log_retention_days
   location           = var.location
-  name_prefix = "${var.project_name}-${var.environment}"
+  name_prefix        = "${var.project_name}-${var.environment}"
 
   default_tags = {
     environment = var.environment

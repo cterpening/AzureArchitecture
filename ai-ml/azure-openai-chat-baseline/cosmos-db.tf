@@ -1,4 +1,4 @@
-﻿# Azure Cosmos DB Account
+# Azure Cosmos DB Account
 resource "azurerm_cosmosdb_account" "main" {
   name                = local.cosmos_name
   location            = local.location

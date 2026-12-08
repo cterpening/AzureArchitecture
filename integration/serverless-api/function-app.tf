@@ -1,4 +1,4 @@
-﻿# App Service Plan for Functions
+# App Service Plan for Functions
 resource "azurerm_service_plan" "main" {
   name                = "${var.resource_prefix}-asp-${random_string.suffix.result}"
   location            = azurerm_resource_group.main.location

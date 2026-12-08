@@ -1,4 +1,4 @@
-﻿# Get current client configuration
+# Get current client configuration
 data "azurerm_client_config" "current" {}
 
 # Azure Key Vault
