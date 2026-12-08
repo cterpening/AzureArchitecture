@@ -1,5 +1,7 @@
 # Static Website - CAF Integration Guide
 
+> Design reference only: the `main.bicep` in this directory creates an Azure Static Web Apps host. It does not deploy the Storage/CDN/Front Door design below. Do not run the commands in this guide against that template expecting those resources.
+
 **Status**: ✅ CAF-Compliant Architecture Ready
 
 ## Architecture Overview

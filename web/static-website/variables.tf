@@ -61,13 +61,8 @@ variable "enable_application_insights" {
   default     = true
 }
 
-variable "log_retention_days" {
-  description = "Log Analytics workspace retention in days"
-  type        = number
-  default     = 30
-}
 variable "enable_monitoring" {
-  description = "Enable monitoring resources (Log Analytics, UAMI, diagnostic settings)"
+  description = "Create the Log Analytics workspace and allow optional Application Insights"
   type        = bool
   default     = true
 }

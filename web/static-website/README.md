@@ -1,136 +1,39 @@
-# Static Website with Azure Static Web Apps
+# Static website host with Azure Static Web Apps
 
-## Summary
+This starter provisions the Azure Static Web Apps **host**, not a deployed website or an integrated API. Both Terraform and Bicep can create the host with Free or Standard SKU and optionally register a custom domain. Site files, an API backend, authentication rules, DNS records, and a deployment workflow are separate work.
 
-This architecture demonstrates a modern static website deployment using Azure Static Web Apps with integrated CDN, custom domains, and serverless API support. It's ideal for JAMstack applications, SPAs, and static content sites.
+## Architecture Center scope
 
-## Source
+- Legacy catalog reference: [Static web app with API](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/static-web-app-with-api). That URL returned HTTP 404 during this refresh.
+- Current product reference: [Azure Static Web Apps overview](https://learn.microsoft.com/en-us/azure/static-web-apps/overview).
+- Implementation coverage: **partial, host only**. Static Web Apps can serve globally distributed assets and route requests to a managed or linked API. Neither code path supplies those assets, provisions or links an API, or configures a build. No separate Storage, CDN, Front Door, WAF, or private networking resources are included.
 
-- Browse Index: https://learn.microsoft.com/en-us/azure/architecture/browse/
-- Original Source Article: https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/static-web-app-with-api
-- Source Status: Implemented
+## Choose an entry point
 
-## Classification
+| Capability | Terraform | Bicep |
+|---|---|---|
+| Resource group | Creates one | Takes an existing group |
+| Host | Free by default; set `sku_tier` and `sku_size` consistently | Free by default; set `skuTier` and `skuSize` consistently |
+| Custom domain | Optional CNAME validation; DNS is separate | Optional registration; DNS is separate |
+| Monitoring | Workspace and Application Insights on by default; switches below | Both off by default; `enableApplicationInsights` enables both |
+| Identity | Existing standalone user-assigned identity definition, not attached to the host | None |
+| Deployment token | Sensitive output, still stored in Terraform state | Not returned from template deployment |
 
-- Category: web
-- Implementation Status: planned
-- Solution Slug: `static-website`
+Terraform: `enable_monitoring = false` disables both telemetry resources. With monitoring on, `enable_application_insights = false` keeps just the workspace. Creating these resources alone does not wire up request telemetry or alerts. If updating an existing Terraform deployment, inspect the plan first: the workspace address moves to `azurerm_log_analytics_workspace.main[0]`; intentionally disabling monitoring can plan destruction of existing telemetry resources.
 
-## Architecture Overview
+Protect Terraform state as a secret. Do not print the deployment token in logs. Use [Microsoft's token management guidance](https://learn.microsoft.com/en-us/azure/static-web-apps/deployment-token-management) for a content deployment. If the old Bicep template was deployed, its token might already be in the deployment history; removing the output does not revoke it. Review that exposure and rotate the token through the normal workflow if warranted.
 
-This solution demonstrates a static website architecture using:
-- **Azure Static Web Apps**: Hosting for static content and SPAs
-- **Azure Functions**: Serverless API backend (integrated)
-- **Azure CDN**: Global content delivery (built-in)
-- **GitHub/Azure DevOps**: CI/CD integration
-- **Azure Front Door**: Optional advanced routing and WAF
+## Verify offline
 
-## Key Features
+From this directory:
 
-- **Global Distribution**: Built-in CDN for fast content delivery
-- **Automatic Deployment**: CI/CD from GitHub or Azure DevOps
-- **Serverless APIs**: Integrated Azure Functions support
-- **Custom Domains**: Free SSL certificates
-- **Authentication**: Built-in authentication providers
-- **Preview Environments**: Automatic staging environments for PRs
+```sh
+terraform init -backend=false
+terraform validate
+terraform test
+python bicep/tests/validate.py
+```
 
-## Deployed Azure Resources
+Terraform tests require Terraform 1.7+ for mock providers and use plans only. The Bicep test requires a standalone Bicep CLI (or pass `--bicep <path>`). These checks verify the host shape, monitoring options and Bicep output contract. They do not deploy to Azure or verify DNS, content deployment, API routing, billing, or service availability in a given cloud.
 
-- Azure Static Web Apps instance
-- Azure Functions (integrated, optional)
-- Storage Account (managed by Static Web Apps)
-- CDN endpoints (built-in)
-- Custom domain and SSL certificate (optional)
-
-## Prerequisites
-
-- Azure subscription
-- GitHub or Azure DevOps account
-- Static site generator or SPA framework (React, Vue, Angular, etc.)
-- Node.js for local development
-
-## Architecture Components
-
-### Azure Static Web Apps
-- Hosts static HTML, CSS, JavaScript, and assets
-- Integrated CDN for global distribution
-- Automatic HTTPS with custom domains
-- Built-in authentication (Azure AD, GitHub, Twitter, etc.)
-- Staging environments for pull requests
-- API integration with Azure Functions
-
-### Integrated Azure Functions
-- Serverless API endpoints
-- Automatic routing under /api path
-- Shared authentication context
-- No separate deployment required
-
-### CI/CD Integration
-- Automatic builds on git push
-- GitHub Actions or Azure Pipelines
-- Preview deployments for pull requests
-- Production deployment on merge
-
-## Configuration Options
-
-Key configuration parameters:
-- Static Web Apps SKU (Free or Standard)
-- Build configuration (framework, output directory)
-- API location and runtime
-- Custom domain settings
-- Authentication providers
-- Routing rules and redirects
-- Environment variables
-
-## Security Considerations
-
-- HTTPS enforced by default
-- Built-in DDoS protection
-- Authentication and authorization built-in
-- Role-based access control for APIs
-- Environment variable encryption
-- Content Security Policy headers
-- CORS configuration
-
-## Cost Considerations
-
-- Free tier: 100 GB bandwidth, 0.5 GB storage per app
-- Standard tier: 100 GB bandwidth included, additional bandwidth charged
-- Azure Functions: Included in Standard tier, separate billing in Free tier
-- Custom domains: Free SSL certificates included
-
-Cost optimization tips:
-- Use Free tier for personal projects and small sites
-- Standard tier for production workloads
-- Monitor bandwidth usage
-- Optimize images and assets
-- Use CDN caching effectively
-
-## Operational Considerations
-
-- Configure custom domains and SSL
-- Set up authentication providers
-- Configure routing rules in staticwebapp.config.json
-- Implement monitoring with Application Insights
-- Set up alerts for availability and performance
-- Use preview environments for testing
-- Implement proper caching strategies
-
-## Known Gaps
-
-- Infrastructure as code (Terraform/Bicep) not yet implemented
-- Sample static site code not included
-- Authentication configuration examples not provided
-- Advanced routing scenarios not documented
-- Performance optimization guide not included
-
-## Next Steps
-
-1. Create Terraform or Bicep templates
-2. Add sample static site (React/Vue/Angular)
-3. Document authentication setup
-4. Add staticwebapp.config.json examples
-5. Create API function examples
-6. Document custom domain configuration
-7. Add performance optimization guide
-8. Create monitoring dashboard templates
+See [architecture notes](ARCHITECTURE.md), the [Terraform settings example](terraform.tfvars.example), and the [Bicep entry point](bicep/README.md).

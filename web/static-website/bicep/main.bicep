@@ -1,5 +1,5 @@
 // Static Website with Azure Static Web Apps
-// This Bicep template deploys a static website using Azure Static Web Apps
+// This template provisions a host only, not website content or an API.
 
 @description('Prefix for all resource names')
 param resourcePrefix string = 'staticweb'
@@ -101,6 +101,5 @@ output resourceGroupName string = resourceGroup().name
 output staticWebAppName string = staticWebApp.name
 output staticWebAppUrl string = 'https://${staticWebApp.properties.defaultHostname}'
 output staticWebAppId string = staticWebApp.id
-output apiKey string = staticWebApp.listSecrets().properties.apiKey
-output applicationInsightsInstrumentationKey string = enableApplicationInsights ? appInsights.properties.InstrumentationKey : ''
-output applicationInsightsConnectionString string = enableApplicationInsights ? appInsights.properties.ConnectionString : ''
+output applicationInsightsInstrumentationKey string = enableApplicationInsights ? appInsights!.properties.InstrumentationKey : ''
+output applicationInsightsConnectionString string = enableApplicationInsights ? appInsights!.properties.ConnectionString : ''

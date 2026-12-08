@@ -6,7 +6,7 @@
 # - monitoring.tf: Optional Log Analytics and Application Insights
 
 terraform {
-  required_version = ">= 1.0"
+  required_version = ">= 1.1"
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"

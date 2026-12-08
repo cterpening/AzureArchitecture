@@ -32,12 +32,12 @@ output "custom_domain_validation_token" {
 
 output "application_insights_instrumentation_key" {
   description = "Instrumentation key for Application Insights"
-  value       = var.enable_application_insights ? azurerm_application_insights.main[0].instrumentation_key : null
+  value       = var.enable_monitoring && var.enable_application_insights ? azurerm_application_insights.main[0].instrumentation_key : null
   sensitive   = true
 }
 
 output "application_insights_connection_string" {
   description = "Connection string for Application Insights"
-  value       = var.enable_application_insights ? azurerm_application_insights.main[0].connection_string : null
+  value       = var.enable_monitoring && var.enable_application_insights ? azurerm_application_insights.main[0].connection_string : null
   sensitive   = true
 }
