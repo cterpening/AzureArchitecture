@@ -120,3 +120,25 @@ variable "enable_monitoring" {
   type        = bool
   default     = true
 }
+
+variable "production_sql_secret_uri" {
+  description = "Optional HTTPS URI of the application's SQL connection secret for production. Use a versionless Key Vault secret URI for rotation."
+  type        = string
+  default     = null
+
+  validation {
+    condition     = var.production_sql_secret_uri == null || can(regex("^https://[A-Za-z0-9.-]+/secrets/[A-Za-z0-9-]+$", var.production_sql_secret_uri))
+    error_message = "Supply a versionless Key Vault secret URI, such as https://app-vault.vault.azure.net/secrets/app-sql."
+  }
+}
+
+variable "staging_sql_secret_uri" {
+  description = "Optional HTTPS URI of the application's SQL connection secret for staging. Use a versionless Key Vault secret URI for rotation."
+  type        = string
+  default     = null
+
+  validation {
+    condition     = var.staging_sql_secret_uri == null || can(regex("^https://[A-Za-z0-9.-]+/secrets/[A-Za-z0-9-]+$", var.staging_sql_secret_uri))
+    error_message = "Supply a versionless Key Vault secret URI, such as https://app-vault.vault.azure.net/secrets/app-sql."
+  }
+}

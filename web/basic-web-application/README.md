@@ -1,11 +1,11 @@
 # Basic Web Application on Azure
 
-This starter contains Terraform and Bicep implementations of a basic Linux App Service web app, backed by Azure SQL Database and Key Vault. It provisions infrastructure only: no application, schema, or health endpoint is included.
+This starter contains Terraform and Bicep implementations of a basic Linux App Service web app, backed by Azure SQL Database and Key Vault. Deploy the bundled .NET sample separately to serve its home page, `/health` endpoint and optional SQL items API. [Sample application](examples/README.md)
 
 - Microsoft reference: [Basic web application](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/basic-web-app)
 - Terraform: [entry point](main.tf) and [example inputs](terraform.tfvars.example)
 - Bicep: [entry point](bicep/main.bicep), [example parameters](bicep/parameters.example.json), and [deployment notes](bicep/README.md)
-- Verification: the Bicep build and regression checks pass offline. Terraform validation and both mock plans also pass. Neither suite deploys to Azure.
+- Verification: the Bicep build and regression checks pass offline. Terraform validation and the native mock plans also pass. Neither suite deploys to Azure.
 
 ## Defaults and prerequisites
 
@@ -19,6 +19,14 @@ This starter contains Terraform and Bicep implementations of a basic Linux App S
 
 Use an isolated subscription or resource group and an identity permitted to create the listed resources. Don't commit password values or Terraform state. Store state securely because it can hold secrets. Supply Bicep's password through a secure parameter mechanism rather than writing a real value into the checked-in sample.
 
+## Connect the sample to SQL
+
+Each environment accepts a versionless Key Vault secret URI containing an application-specific SQL connection string. Supply `production_sql_secret_uri` in Terraform or `productionSqlSecretUri` in Bicep. To use the items API in staging, enable the slot on a supported plan tier and supply its own `staging_sql_secret_uri` or `stagingSqlSecretUri`. App Service exposes each reference to .NET as `DefaultConnection` and keeps its configured value with that slot during swaps.
+
+First deploy the identities, then grant each identity permission to read its application secret in the chosen vault. The outputs expose the production and staging principal IDs. Apply the URI settings after the grants take effect. Use a database principal scoped to the application's database. The starter's separately stored `SqlConnectionString` contains the SQL server administrator credential. For existing apps, carry forward other configured connection strings and sticky settings when reviewing the deployment plan. [App Service Key Vault access and reference refresh](https://learn.microsoft.com/azure/app-service/app-service-key-vault-references)
+
+With the URI omitted, the sample serves its home and health endpoints and returns HTTP 503 on the items API. The health check reports process availability. Use an items request against the intended database to verify SQL access.
+
 ## Security boundary
 
 The web app is HTTPS-only, but this is **not a private-network starter**. Both variants currently create the Azure SQL “Allow Azure services” firewall rule. It is broader than limiting access to this web app, and neither variant creates a SQL private endpoint. Don't deploy this configuration as-is for a private-only or regulated workload. It also does not configure autoscale or disaster recovery.
@@ -31,7 +39,7 @@ For Terraform, preview destruction using the lab's original state and inputs. Th
 
 ## Offline checks
 
-For Terraform, run `terraform init -backend=false`, `terraform validate`, and `terraform test`. The plans use mock providers to cover B1/S0, HTTPS, staging opt-in, and disabling all monitoring without leaving Application Insights references. Tested with Terraform 1.13.5 and AzureRM 4.58.0.
+For Terraform, run `terraform init -backend=false`, `terraform validate`, and `terraform test`. The mock plans cover B1/S0, HTTPS, staging opt-in, monitoring opt-out, and independent slot-sticky Key Vault references. Tested with Terraform 1.13.5 and AzureRM 4.58.0.
 
 Run `python3 bicep/tests/validate.py` from this starter with Bicep CLI on your path.
 
@@ -45,7 +53,7 @@ The Linux app, staging slot and sample application use .NET 10 LTS. Update your 
 
 The deployer and app each have a standalone Terraform access policy. Terraform waits for the deployer's secret-write policy before creating the SQL connection secret. Fresh deployments create these policies automatically.
 
-For existing deployments, back up state and identify the actual vault ARM ID and object ID of the deployment principal. Import the policy that the old template created inline before applying the upgrade. The new configuration omits the inline policy argument so AzureRM can preserve the existing policy during adoption. Leave the existing app policy in state.
+For existing deployments, back up state and identify the actual vault ARM ID and object ID of the deployment principal. Import the policy that the old template created inline before applying the upgrade. The new configuration omits the inline policy argument so AzureRM can preserve the existing policy during adoption. Leave the existing app policy in state. Perform the adoption as the principal named by the old inline grant. A different signed-in principal changes the configured object ID and can replace the imported grant.
 
 ```text
 terraform import azurerm_key_vault_access_policy.deployer "<vault-id>/objectId/<deployer-object-id>"

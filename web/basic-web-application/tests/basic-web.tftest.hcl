@@ -18,6 +18,11 @@ run "default_web_starter" {
   command = plan
 
   assert {
+    condition     = length(azurerm_linux_web_app.main.connection_string) == 0
+    error_message = "The sample must start without an application SQL credential by default."
+  }
+
+  assert {
     condition     = contains(azurerm_key_vault_access_policy.deployer.secret_permissions, "Set") && toset(azurerm_key_vault_access_policy.app_service.secret_permissions) == toset(["Get", "List"])
     error_message = "The deploying principal needs its own secret-write policy."
   }
@@ -55,5 +60,29 @@ run "staging_without_monitoring" {
   assert {
     condition     = !contains(keys(azurerm_linux_web_app.main.app_settings), "APPINSIGHTS_INSTRUMENTATIONKEY") && !contains(keys(azurerm_linux_web_app_slot.staging[0].app_settings), "APPLICATIONINSIGHTS_CONNECTION_STRING")
     error_message = "Neither site nor slot should refer to disabled Application Insights."
+  }
+}
+
+run "application_sql_references" {
+  command = plan
+
+  variables {
+    app_service_sku           = "S1"
+    enable_staging_slot       = true
+    production_sql_secret_uri = "https://production-example.vault.azure.net/secrets/application-sql"
+    staging_sql_secret_uri    = "https://staging-example.vault.azure.net/secrets/application-sql"
+  }
+
+  assert {
+    condition = (
+      one(azurerm_linux_web_app.main.connection_string).name == "DefaultConnection" &&
+      one(azurerm_linux_web_app.main.connection_string).type == "SQLAzure" &&
+      one(azurerm_linux_web_app.main.connection_string).value == "@Microsoft.KeyVault(SecretUri=${var.production_sql_secret_uri})" &&
+      one(azurerm_linux_web_app_slot.staging[0].connection_string).name == "DefaultConnection" &&
+      one(azurerm_linux_web_app_slot.staging[0].connection_string).type == "SQLAzure" &&
+      one(azurerm_linux_web_app_slot.staging[0].connection_string).value == "@Microsoft.KeyVault(SecretUri=${var.staging_sql_secret_uri})" &&
+      contains(azurerm_linux_web_app.main.sticky_settings[0].connection_string_names, "DefaultConnection")
+    )
+    error_message = "Each slot must use its own Key Vault reference and keep DefaultConnection bound to the slot."
   }
 }

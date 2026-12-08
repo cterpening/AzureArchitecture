@@ -39,3 +39,7 @@ enable_staging_slot   = false # Set to true to enable staging slot
 
 # Monitoring
 log_retention_days = 30
+
+# Optional application-scoped SQL connections. Grant the corresponding site identities secret read access first.
+# production_sql_secret_uri = "https://prod-app-vault.vault.azure.net/secrets/app-sql"
+# staging_sql_secret_uri    = "https://stage-app-vault.vault.azure.net/secrets/app-sql"

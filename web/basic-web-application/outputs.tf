@@ -64,3 +64,8 @@ output "staging_slot_url" {
   description = "URL of the staging deployment slot"
   value       = var.enable_staging_slot ? "https://${azurerm_linux_web_app_slot.staging[0].default_hostname}" : null
 }
+
+output "staging_slot_principal_id" {
+  description = "System-assigned identity to authorize for a staging SQL connection secret."
+  value       = var.enable_staging_slot ? azurerm_linux_web_app_slot.staging[0].identity[0].principal_id : null
+}

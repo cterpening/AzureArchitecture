@@ -95,6 +95,12 @@ param healthCheckPath string = '/health'
 @description('Enable staging deployment slot')
 param enableStagingSlot bool = false
 
+@description('Optional versionless Key Vault secret URI containing the production application SQL connection string.')
+param productionSqlSecretUri string = ''
+
+@description('Optional versionless Key Vault secret URI containing the staging application SQL connection string.')
+param stagingSqlSecretUri string = ''
+
 // Variables
 var uniqueSuffix = uniqueString(resourceGroup().id)
 var logAnalyticsName = '${resourcePrefix}-law-${uniqueSuffix}'
@@ -224,6 +230,13 @@ resource appService 'Microsoft.Web/sites@2023-01-01' = {
       alwaysOn: appServiceAlwaysOn
       linuxFxVersion: 'DOTNETCORE|${dotnetVersion}'
       healthCheckPath: healthCheckPath
+      connectionStrings: empty(productionSqlSecretUri) ? null : [
+        {
+          name: 'DefaultConnection'
+          type: 'SQLAzure'
+          connectionString: '@Microsoft.KeyVault(SecretUri=${productionSqlSecretUri})'
+        }
+      ]
       appSettings: [
         {
           name: 'APPINSIGHTS_INSTRUMENTATIONKEY'
@@ -291,6 +304,13 @@ resource appServiceStagingSlot 'Microsoft.Web/sites/slots@2023-01-01' = if (enab
     siteConfig: {
       alwaysOn: appServiceAlwaysOn
       linuxFxVersion: 'DOTNETCORE|${dotnetVersion}'
+      connectionStrings: empty(stagingSqlSecretUri) ? null : [
+        {
+          name: 'DefaultConnection'
+          type: 'SQLAzure'
+          connectionString: '@Microsoft.KeyVault(SecretUri=${stagingSqlSecretUri})'
+        }
+      ]
       appSettings: [
         {
           name: 'APPINSIGHTS_INSTRUMENTATIONKEY'
@@ -313,6 +333,16 @@ resource appServiceStagingSlot 'Microsoft.Web/sites/slots@2023-01-01' = if (enab
   }
 }
 
+resource stickySqlConnection 'Microsoft.Web/sites/config@2023-01-01' = if (!empty(productionSqlSecretUri) || (enableStagingSlot && !empty(stagingSqlSecretUri))) {
+  parent: appService
+  name: 'slotConfigNames'
+  properties: {
+    connectionStringNames: [
+      'DefaultConnection'
+    ]
+  }
+}
+
 // Outputs
 output resourceGroupName string = resourceGroup().name
 output appServiceName string = appService.name
@@ -327,3 +357,4 @@ output applicationInsightsName string = appInsights.name
 output applicationInsightsInstrumentationKey string = appInsights.properties.InstrumentationKey
 output applicationInsightsConnectionString string = appInsights.properties.ConnectionString
 output stagingSlotUrl string = enableStagingSlot ? 'https://${appServiceStagingSlot!.properties.defaultHostName}' : ''
+output stagingSlotPrincipalId string = enableStagingSlot ? appServiceStagingSlot!.identity.principalId : ''

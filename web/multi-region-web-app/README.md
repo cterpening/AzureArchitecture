@@ -223,7 +223,7 @@ From the starter directory, run `terraform init -backend=false`, `terraform vali
 
 The deployer and app each have a standalone Terraform access policy. Terraform waits for the deployer's secret-write policy before creating the SQL connection secret. Fresh deployments create these policies automatically.
 
-For existing deployments, back up state and identify the actual vault ARM ID and object ID of the deployment principal. Import the policy that the old template created inline before applying the upgrade. The new configuration omits the inline policy argument so AzureRM can preserve the existing policy during adoption. Leave the existing app policy in state.
+For existing deployments, back up state and identify the actual vault ARM ID and object ID of the deployment principal. Import the policy that the old template created inline before applying the upgrade. The new configuration omits the inline policy argument so AzureRM can preserve the existing policy during adoption. Leave the existing app policy in state. Perform the adoption as the principal named by the old inline grant. A different signed-in principal changes the configured object ID and can replace the imported grant.
 
 Use the matching vault ID for each region.
 

@@ -47,15 +47,9 @@ examples/
 
 ### Azure Deployment
 
-The application is configured to use:
-- **Managed Identity**: For Azure SQL authentication
-- **Application Insights**: Automatically configured via environment variables
-- **Key Vault**: App Service can resolve a Key Vault reference supplied in its connection-string settings.
+App Service resolves the production or staging application's Key Vault reference and exposes it under the connection-string name `DefaultConnection`. Configure the secret URI and authorize the corresponding site identity as described in the [starter instructions](../README.md#connect-the-sample-to-sql).
 
-Connection string format for Managed Identity:
-```
-Server=tcp:your-server.database.windows.net,1433;Initial Catalog=AppDatabase;Authentication=Active Directory Default;
-```
+Choose a SQL identity with access to the target database. For managed identity authentication, grant that application's identity the required database permissions and include `Authentication=Active Directory Managed Identity` in its connection string. Alternatively, store a database-scoped SQL credential in the application secret. The sample uses Entity Framework's `EnsureCreatedAsync` at startup. Provision the `Items` table beforehand or grant schema creation permission in a disposable lab database.
 
 ## Running Locally
 
@@ -169,7 +163,7 @@ The application uses these environment variables when deployed to Azure:
 |----------|-------------|--------|
 | `ASPNETCORE_ENVIRONMENT` | Environment name | App Service configuration |
 | `APPLICATIONINSIGHTS_CONNECTION_STRING` | App Insights connection | Terraform/Bicep deployment |
-| `ConnectionStrings__DefaultConnection` | Database connection | App Service configuration |
+| `DefaultConnection` | Named SQLAzure connection string resolved from Key Vault | Optional Terraform or Bicep inputs |
 
 ## Database Migrations
 

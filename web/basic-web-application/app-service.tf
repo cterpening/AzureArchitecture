@@ -28,6 +28,22 @@ resource "azurerm_linux_web_app" "main" {
     health_check_eviction_time_in_min = var.health_check_path == null ? null : 10
   }
 
+  dynamic "connection_string" {
+    for_each = var.production_sql_secret_uri[*]
+    content {
+      name  = "DefaultConnection"
+      type  = "SQLAzure"
+      value = "@Microsoft.KeyVault(SecretUri=${connection_string.value})"
+    }
+  }
+
+  dynamic "sticky_settings" {
+    for_each = var.production_sql_secret_uri != null || (var.enable_staging_slot && var.staging_sql_secret_uri != null) ? [1] : []
+    content {
+      connection_string_names = ["DefaultConnection"]
+    }
+  }
+
   app_settings = merge(
     { ASPNETCORE_ENVIRONMENT = local.environment },
     local.application_insights_app_settings,
@@ -52,6 +68,15 @@ resource "azurerm_linux_web_app_slot" "staging" {
 
     application_stack {
       dotnet_version = var.dotnet_version
+    }
+  }
+
+  dynamic "connection_string" {
+    for_each = var.staging_sql_secret_uri[*]
+    content {
+      name  = "DefaultConnection"
+      type  = "SQLAzure"
+      value = "@Microsoft.KeyVault(SecretUri=${connection_string.value})"
     }
   }
 
