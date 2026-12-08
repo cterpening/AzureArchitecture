@@ -35,6 +35,15 @@ Give each lane a clear file owner. The test lane and implementation lanes should
 
 ### Validate, integrate, and move on
 
+**Log every batch, even when blocked.** Add one dated entry to the [starter
+refresh log](STARTER_REFRESH_LOG.md) before handing off. Record the exact files
+or scope changed, what was actually run for each language and what passed or
+failed, anything merely inspected or carried forward, and whether an Azure
+deployment occurred. Include the evidence commit or CI run if available; if
+the log ships in the same commit, say so rather than guessing a commit SHA.
+Name blockers and the next concrete step. A chat summary is not the work log.
+
+
 1. Start from current `main`. Keep the review narrow: one starter and its tests/docs. Use [Hub-spoke's workflow](.github/workflows/hub-spoke-validation.yml) as the example for Terraform backend-disabled initialization, validation and mock plans, and for Bicep compile and structural checks. Use the equivalent checked-in commands for the starter you're actually changing.
 2. Do not run Terraform apply, deploy Bicep, or change Azure resources as part of routine refresh work. Offline checks do not prove routing, policy, quota, permissions, or live regional availability. Record whether each check ran locally, in CI, or in an authorized sandbox.
 3. After independent review and passing relevant checks, integrate the verified batch directly to **private `main`**. No PR is required. Re-read the latest head before pushing; resolve conflicts without discarding someone else's changes. Verify the landed commit and check any workflow that actually triggered. If it didn't run, say so rather than claiming CI passed.
