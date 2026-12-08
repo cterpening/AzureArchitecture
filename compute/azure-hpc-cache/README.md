@@ -4,7 +4,7 @@ Pattern #197 — High-throughput NFS caching for HPC workloads with Azure HPC Ca
 
 ## Overview
 
-Azure HPC Cache accelerates file access for compute-intensive workloads by caching NFS data in Azure. This pattern deploys an HPC Cache (Standard_2G, 3TB) in a dedicated subnet.
+Microsoft retired Azure HPC Cache on September 30, 2025. This historical example describes a Standard_2G, 3 TB cache for NFS data in a dedicated subnet. [Microsoft lifecycle announcement and migration guidance](https://learn.microsoft.com/lifecycle/announcements/azure-products-retirement-september-2025)
 
 ## Resources Deployed
 

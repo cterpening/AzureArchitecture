@@ -2,7 +2,7 @@
 
 ## Summary
 
-Azure Database for MariaDB (Basic B_Gen5_1) with SSL enforcement, TLS 1.2, public network access disabled, automatic storage growth, and 7-day backup retention. Note: Azure Database for MariaDB is scheduled for retirement on September 19, 2025 — consider migrating to Azure Database for MySQL Flexible Server.
+This historical configuration describes an Azure Database for MariaDB server (Basic B_Gen5_1) with SSL enforcement, TLS 1.2, disabled public network access, automatic storage growth, and 7-day backup retention.
 
 ## Source
 
@@ -18,7 +18,7 @@ Azure Database for MariaDB (Basic B_Gen5_1) with SSL enforcement, TLS 1.2, publi
 
 ## ⚠️ Retirement Notice
 
-Azure Database for MariaDB is **retiring on September 19, 2025**. For new workloads, use Azure Database for MySQL Flexible Server which supports MariaDB-compatible workloads. Existing MariaDB servers should be migrated.
+Microsoft retired Azure Database for MariaDB on September 19, 2025. Use the linked migration guidance to evaluate Azure Database for MySQL Flexible Server. [Microsoft lifecycle announcement and migration guidance](https://learn.microsoft.com/lifecycle/announcements/azure-products-retirement-september-2025)
 
 ## Architecture Overview
 
