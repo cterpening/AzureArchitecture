@@ -1,0 +1,30 @@
+parameters:
+  - name: environment
+    type: string
+  - name: azureSubscription
+    type: string
+  - name: resourceGroupName
+    type: string
+  - name: webAppName
+    type: string
+  - name: deployToSlot
+    type: boolean
+    default: false
+  - name: slotName
+    type: string
+    default: staging
+
+steps:
+  - download: buildPipeline
+    artifact: drop
+  - task: AzureWebApp@1
+    displayName: Deploy application to ${{ parameters.environment }}
+    inputs:
+      azureSubscription: ${{ parameters.azureSubscription }}
+      appType: webAppLinux
+      appName: ${{ parameters.webAppName }}
+      package: '$(Pipeline.Workspace)/buildPipeline/drop/**/*.zip'
+      deployToSlotOrASE: ${{ parameters.deployToSlot }}
+      ${{ if parameters.deployToSlot }}:
+        resourceGroupName: ${{ parameters.resourceGroupName }}
+        slotName: ${{ parameters.slotName }}

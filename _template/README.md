@@ -4,7 +4,7 @@
 
 <!-- TODO: 2-3 sentence description of what this pattern solves and when to use it. -->
 
-**Source**: [<!-- TODO: Article title -->](<!-- TODO: https://learn.microsoft.com/en-us/azure/architecture/... -->)
+**Source**: <!-- TODO: add a Markdown link to the original Microsoft architecture article. -->
 
 **Category**: <!-- TODO: integration | data | ai-ml | networking | security | web | compute | devops | hybrid | industry -->
 
@@ -177,7 +177,7 @@ feature flags, scaling options. -->
 
 ## References
 
-- [Source Architecture](<!-- TODO: link -->)
+- <!-- TODO: add a Markdown link to the original Microsoft architecture article. -->
 - [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
 - [CAF Naming Conventions](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/resource-naming)
 - [CAF Resource Abbreviations](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/resource-abbreviations)

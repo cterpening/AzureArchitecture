@@ -10,14 +10,14 @@
 
 | Module | Pillar | Status | Assessment Doc | Remediation Needed | Priority |
 |--------|--------|--------|---------------|--------------------|----------|
-| Storage Account | Security | ✅ Assessment Complete | [STORAGE_ACCOUNT_ASSESSMENT.md](CAF_ASSESSMENTS/STORAGE_ACCOUNT_ASSESSMENT.md) | Diagnostic logging, network isolation, managed identity | HIGH |
-| App Service | Reliability | ✅ Assessment Complete | [APP_SERVICE_ASSESSMENT.md](CAF_ASSESSMENTS/APP_SERVICE_ASSESSMENT.md) | Tier upgrade to Standard+, auto-scaling, monitoring, backups, slots | HIGH |
+| Storage Account | Security | ✅ Assessment Complete | [STORAGE_ACCOUNT_ASSESSMENT.md](_archive/CAF_ASSESSMENTS/STORAGE_ACCOUNT_ASSESSMENT.md) | Diagnostic logging, network isolation, managed identity | HIGH |
+| App Service | Reliability | ✅ Assessment Complete | [APP_SERVICE_ASSESSMENT.md](_archive/CAF_ASSESSMENTS/APP_SERVICE_ASSESSMENT.md) | Tier upgrade to Standard+, auto-scaling, monitoring, backups, slots | HIGH |
 | Virtual Network | Operational Excellence | ✅ Assessment Complete | [NETWORK_SECURITY_MODULE](networking/network-security-module/) | Multi-tier NSGs, diagnostics, service endpoints, flow logs | HIGH |
-| SQL Database | Security | 🟡 Assessment Complete (HIGH RISK) | [SQL_DATABASE_ASSESSMENT.md](CAF_ASSESSMENTS/SQL_DATABASE_ASSESSMENT.md) | No auditing, no threat detection, firewall too permissive, no diagnostics | CRITICAL |
-| AKS Cluster | Cost Optimization & Reliability | 🟡 Assessment Complete (MEDIUM) | [AKS_CLUSTER_ASSESSMENT.md](CAF_ASSESSMENTS/AKS_CLUSTER_ASSESSMENT_part1.md) | No spot instances ($12K savings/yr), no backup, no pod limits, no PSS | HIGH |
-| Cosmos DB | Reliability & Cost | 🟡 Assessment Complete (MEDIUM) | [COSMOS_DB_ASSESSMENT.md](CAF_ASSESSMENTS/COSMOS_DB_ASSESSMENT_part1.md) | No autoscale (30-50% cost savings), no multi-region, no CMK, no monitoring | HIGH |
-| Key Vault | Security | 🟡 Assessment Complete (HIGH RISK) | [KEY_VAULT_ASSESSMENT.md](CAF_ASSESSMENTS/KEY_VAULT_ASSESSMENT_part1.md) | Purge protection disabled, no network ACLs, no audit logging, no rotation | CRITICAL |
-| Network Security Groups | Operational Excellence | ✅ COMPLETE | [NSG_ASSESSMENT.md](CAF_ASSESSMENTS/NSG_ASSESSMENT_part1.md) | Flow logs, monitoring, rule documentation, automation | MEDIUM |
+| SQL Database | Security | 🟡 Assessment Complete (HIGH RISK) | [SQL_DATABASE_ASSESSMENT.md](_archive/CAF_ASSESSMENTS/SQL_DATABASE_ASSESSMENT_part1.md) | No auditing, no threat detection, firewall too permissive, no diagnostics | CRITICAL |
+| AKS Cluster | Cost Optimization & Reliability | 🟡 Assessment Complete (MEDIUM) | [AKS_CLUSTER_ASSESSMENT.md](_archive/CAF_ASSESSMENTS/AKS_CLUSTER_ASSESSMENT_part1.md) | No spot instances ($12K savings/yr), no backup, no pod limits, no PSS | HIGH |
+| Cosmos DB | Reliability & Cost | 🟡 Assessment Complete (MEDIUM) | [COSMOS_DB_ASSESSMENT.md](_archive/CAF_ASSESSMENTS/COSMOS_DB_ASSESSMENT_part1_part1.md) | No autoscale (30-50% cost savings), no multi-region, no CMK, no monitoring | HIGH |
+| Key Vault | Security | 🟡 Assessment Complete (HIGH RISK) | [KEY_VAULT_ASSESSMENT.md](_archive/CAF_ASSESSMENTS/KEY_VAULT_ASSESSMENT_part1_part1.md) | Purge protection disabled, no network ACLs, no audit logging, no rotation | CRITICAL |
+| Network Security Groups | Operational Excellence | ✅ COMPLETE | [NSG_ASSESSMENT.md](_archive/CAF_ASSESSMENTS/NSG_ASSESSMENT_part1.md) | Flow logs, monitoring, rule documentation, automation | MEDIUM |
 
 ---
 
@@ -26,45 +26,45 @@
 ### Web
 | Architecture | Status | Notes | Assessment Date |
 |--|--|--|--|
-| Basic Web Application | ✅ 75% Compliant | [Assessment](CAF_ASSESSMENTS/BASIC_WEB_APPLICATION_ASSESSMENT.md) | 2026-05-11 |
-| Multi-Region Web App | ✅ 78% Compliant | [Assessment](CAF_ASSESSMENTS/MULTI_REGION_WEB_APP_ASSESSMENT.md) | 2026-05-11 |
-| Static Website | ✅ 85% Compliant | [Assessment](CAF_ASSESSMENTS/STATIC_WEBSITE_ASSESSMENT.md) | 2026-05-11 |
+| Basic Web Application | ✅ 75% Compliant | [Assessment](_archive/CAF_ASSESSMENTS/BASIC_WEB_APPLICATION_ASSESSMENT.md) | 2026-05-11 |
+| Multi-Region Web App | ✅ 78% Compliant | [Assessment](web/multi-region-web-app/assessment/CAF_ASSESSMENT.md) | 2026-05-11 |
+| Static Website | ✅ 85% Compliant | [Assessment](web/static-website/assessment/CAF_ASSESSMENT.md) | 2026-05-11 |
 
 ### Compute
 | Architecture | Status | Notes | Assessment Date |
 |--|--|--|--|
-| AKS Baseline | ✅ 71% Compliant | [Assessment](CAF_ASSESSMENTS/AKS_BASELINE_ASSESSMENT.md) | 2026-05-11 |
-| Batch Processing | ✅ 68% Compliant | [Assessment](CAF_ASSESSMENTS/BATCH_PROCESSING_ASSESSMENT.md) | 2026-05-11 |
+| AKS Baseline | ✅ 71% Compliant | [Assessment](compute/aks-baseline/assessment/CAF_ASSESSMENT.md) | 2026-05-11 |
+| Batch Processing | ✅ 68% Compliant | [Assessment](compute/batch-processing-azure-batch/assessment/CAF_ASSESSMENT.md) | 2026-05-11 |
 
 ### Networking
 | Architecture | Status | Notes | Assessment Date |
 |--|--|--|--|
-| Hub-Spoke Topology | ✅ 79% Compliant | [Assessment](CAF_ASSESSMENTS/HUB_SPOKE_TOPOLOGY_ASSESSMENT_part1_part1.md) | 2026-05-11 |
-| Secure Hybrid Network | ✅ 73% Compliant | [Assessment](CAF_ASSESSMENTS/SECURE_HYBRID_NETWORK_ASSESSMENT.md) | 2026-05-11 |
+| Hub-Spoke Topology | ✅ 79% Compliant | [Assessment](_archive/CAF_ASSESSMENTS/HUB_SPOKE_TOPOLOGY_ASSESSMENT_part1_part1.md) | 2026-05-11 |
+| Secure Hybrid Network | ✅ 73% Compliant | [Assessment](networking/secure-hybrid-network/assessment/CAF_ASSESSMENT.md) | 2026-05-11 |
 
 ### Integration
 | Architecture | Status | Notes | Assessment Date |
 |--|--|--|--|
-| Serverless API | ✅ 77% Compliant | [Assessment](CAF_ASSESSMENTS/SERVERLESS_API_ASSESSMENT.md) | 2026-05-11 |
-| Event-Driven Architecture | ✅ 82% Compliant | [Assessment](CAF_ASSESSMENTS/EVENT_DRIVEN_ARCHITECTURE_ASSESSMENT_part1.md) | 2026-05-11 |
-| Event Hubs + Functions | ✅ 80% Compliant | [Assessment](CAF_ASSESSMENTS/EVENT_HUBS_FUNCTIONS_ASSESSMENT.md) | 2026-05-11 |
-| API Gateway + Application Gateway | ✅ 82% Compliant | [Assessment](CAF_ASSESSMENTS/API_GATEWAY_APPLICATION_GATEWAY_ASSESSMENT_part1_part1.md) | 2026-05-11 |
+| Serverless API | ✅ 77% Compliant | [Assessment](integration/serverless-api/assessment/CAF_ASSESSMENT.md) | 2026-05-11 |
+| Event-Driven Architecture | ✅ 82% Compliant | [Assessment](integration/event-driven-architecture/assessment/CAF_ASSESSMENT.md) | 2026-05-11 |
+| Event Hubs + Functions | ✅ 80% Compliant | [Assessment](integration/event-hubs-functions-performance/assessment/CAF_ASSESSMENT.md) | 2026-05-11 |
+| API Gateway + Application Gateway | ✅ 82% Compliant | [Assessment](_archive/CAF_ASSESSMENTS/API_GATEWAY_APPLICATION_GATEWAY_ASSESSMENT_part1_part1.md) | 2026-05-11 |
 
 ### Data
 | Architecture | Status | Notes | Assessment Date |
 |--|--|--|--|
-| Data Lake | ✅ 100% Compliant | [Assessment](CAF_ASSESSMENTS/DATA_LAKE_REFERENCE_ARCHITECTURE_ASSESSMENT_part1.md) | 2026-05-11 |
-| Real-Time Analytics | ✅ 68% Compliant | [Assessment](CAF_ASSESSMENTS/REAL_TIME_ANALYTICS_ASSESSMENT_part1_part1_part1.md) | 2026-05-11 |
+| Data Lake | ✅ 100% Compliant | [Assessment](_archive/CAF_ASSESSMENTS/DATA_LAKE_REFERENCE_ARCHITECTURE_ASSESSMENT_part1.md) | 2026-05-11 |
+| Real-Time Analytics | ✅ 68% Compliant | [Assessment](_archive/CAF_ASSESSMENTS/REAL_TIME_ANALYTICS_ASSESSMENT_part1_part1_part1.md) | 2026-05-11 |
 
 ### DevOps
 | Architecture | Status | Notes | Assessment Date |
 |--|--|--|--|
-| CI/CD Pipeline | ✅ 76% Compliant | [Assessment](CAF_ASSESSMENTS/CI_CD_PIPELINE_ASSESSMENT.md) | 2026-05-11 |
+| CI/CD Pipeline | ✅ 76% Compliant | [Assessment](devops/cicd-pipeline-azure-devops/assessment/CAF_ASSESSMENT.md) | 2026-05-11 |
 
 ### AI/ML
 | Architecture | Status | Notes | Assessment Date |
 |--|--|--|--|
-| Azure OpenAI Chat | ✅ 72% Compliant | [Assessment](CAF_ASSESSMENTS/AZURE_OPENAI_CHAT_ASSESSMENT.md) | 2026-05-11 |
+| Azure OpenAI Chat | ✅ 72% Compliant | [Assessment](ai-ml/azure-openai-chat-baseline/assessment/CAF_ASSESSMENT.md) | 2026-05-11 |
 
 ---
 

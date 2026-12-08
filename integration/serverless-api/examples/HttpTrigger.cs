@@ -9,6 +9,19 @@ namespace ServerlessApi.Examples
     public class HttpTrigger
     {
         private readonly ILogger _logger;
+        private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
+
+        private static async Task<Item?> ReadItem(HttpRequestData request)
+        {
+            try
+            {
+                return await JsonSerializer.DeserializeAsync<Item>(request.Body, JsonOptions);
+            }
+            catch (JsonException)
+            {
+                return null;
+            }
+        }
 
         public HttpTrigger(ILoggerFactory loggerFactory)
         {
@@ -60,8 +73,7 @@ namespace ServerlessApi.Examples
         {
             _logger.LogInformation("CreateItem function processed a request.");
 
-            string requestBody = await new StreamReader(req.Body).ReadToEndAsync();
-            var item = JsonSerializer.Deserialize<Item>(requestBody);
+            var item = await ReadItem(req);
 
             if (item == null || string.IsNullOrEmpty(item.Name))
             {
@@ -76,7 +88,7 @@ namespace ServerlessApi.Examples
 
             var response = req.CreateResponse(HttpStatusCode.Created);
             response.Headers.Add("Location", $"/api/items/{item.Id}");
-            await response.WriteAsJsonAsync(item);
+            await response.WriteAsJsonAsync(item, HttpStatusCode.Created);
             return response;
         }
 
@@ -94,8 +106,7 @@ namespace ServerlessApi.Examples
                 return badResponse;
             }
 
-            string requestBody = await new StreamReader(req.Body).ReadToEndAsync();
-            var item = JsonSerializer.Deserialize<Item>(requestBody);
+            var item = await ReadItem(req);
 
             if (item == null || string.IsNullOrEmpty(item.Name))
             {

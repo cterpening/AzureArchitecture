@@ -5,17 +5,16 @@ async function testAPI() {
     
     try {
         const response = await fetch('/api/message');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
         
-        resultDiv.innerHTML = `
-            <h3>API Response:</h3>
-            <pre>${JSON.stringify(data, null, 2)}</pre>
-        `;
+        const title = document.createElement('h3');
+        title.textContent = 'API response';
+        const body = document.createElement('pre');
+        body.textContent = JSON.stringify(data, null, 2);
+        resultDiv.replaceChildren(title, body);
     } catch (error) {
-        resultDiv.innerHTML = `
-            <p style="color: red;">Error: ${error.message}</p>
-            <p>Note: API endpoint needs to be deployed separately</p>
-        `;
+        resultDiv.textContent = `Error: ${error.message}. The API endpoint must be deployed separately.`;
     }
 }
 

@@ -1,0 +1,26 @@
+parameters:
+  - name: environment
+    type: string
+  - name: azureSubscription
+    type: string
+  - name: resourceGroupName
+    type: string
+
+steps:
+  - download: buildPipeline
+    artifact: infrastructure
+  - task: AzureCLI@2
+    displayName: Deploy infrastructure to ${{ parameters.environment }}
+    inputs:
+      azureSubscription: ${{ parameters.azureSubscription }}
+      scriptType: bash
+      scriptLocation: inlineScript
+      workingDirectory: '$(Pipeline.Workspace)/buildPipeline/infrastructure'
+      inlineScript: |
+        set -euo pipefail
+        az deployment group create --resource-group "$RESOURCE_GROUP" \
+          --template-file "$TEMPLATE_FILE" --parameters "@$PARAMETER_FILE"
+    env:
+      RESOURCE_GROUP: ${{ parameters.resourceGroupName }}
+      TEMPLATE_FILE: $(infrastructureTemplate)
+      PARAMETER_FILE: $(${{ parameters.environment }}InfrastructureParameters)

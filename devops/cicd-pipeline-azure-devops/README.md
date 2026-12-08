@@ -80,10 +80,9 @@ This solution implements a complete CI/CD pipeline using Azure DevOps services i
 
 ### Pipeline Variables
 - `azureSubscription`: Azure service connection name
-- `resourceGroupName`: Target resource group
-- `webAppName`: App Service name
-- `sqlServerName`: SQL Server name
-- `environmentName`: Deployment environment
+- Set `devResourceGroupName`, `stagingResourceGroupName`, `prodResourceGroupName` and the corresponding `devWebAppName`, `stagingWebAppName` and `prodWebAppName` in the example's variable group.
+- Set the CI pipeline's `infrastructureSource` to the application's infrastructure directory (default `infra`). Set `infrastructureTemplate` to the Bicep entry file relative to that directory. Set `devInfrastructureParameters`, `stagingInfrastructureParameters` and `prodInfrastructureParameters` to the respective JSON parameter files. Store secrets in Key Vault and use parameter references.
+- The sample uses Azure DevOps Services pipeline artifacts. Replace the CI pipeline name in the [CD pipeline](examples/azure-pipelines-cd.yml), keep its [step templates](examples/templates) beside it, and configure target resource groups and environment approvals before use.
 
 ## Security Considerations
 

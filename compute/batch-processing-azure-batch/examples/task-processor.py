@@ -173,7 +173,8 @@ def main():
     print(f"Successful: {success_count}")
     print(f"Errors: {error_count}")
     print(f"Total time: {total_time:.2f} seconds")
-    print(f"Average time: {total_time / len(results):.2f} seconds")
+    if results:
+        print(f"Average time: {total_time / len(results):.2f} seconds")
     
     # Print errors if any
     if error_count > 0:

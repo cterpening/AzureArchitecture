@@ -16,7 +16,7 @@ public class ServiceBusProcessor
 
     [Function("ServiceBusOrderProcessor")]
     public async Task ProcessOrder(
-        [ServiceBusTrigger("orders", "order-processor", Connection = "ServiceBusConnection")]
+        [ServiceBusTrigger("orders", "order-processor", Connection = "ServiceBusConnection", AutoCompleteMessages = false)]
         ServiceBusReceivedMessage message,
         ServiceBusMessageActions messageActions)
     {
@@ -45,8 +45,8 @@ public class ServiceBusProcessor
                     _logger.LogWarning("Failed to deserialize message body");
                     await messageActions.DeadLetterMessageAsync(
                         message,
-                        "DeserializationFailed",
-                        "Unable to deserialize message body");
+                        deadLetterReason: "DeserializationFailed",
+                        deadLetterErrorDescription: "Unable to deserialize message body");
                     return;
                 }
 
@@ -73,8 +73,8 @@ public class ServiceBusProcessor
                 // Move to dead-letter queue for invalid messages
                 await messageActions.DeadLetterMessageAsync(
                     message,
-                    "DeserializationFailed",
-                    ex.Message);
+                    deadLetterReason: "DeserializationFailed",
+                    deadLetterErrorDescription: ex.Message);
             }
             catch (Exception ex)
             {
@@ -89,8 +89,8 @@ public class ServiceBusProcessor
                     
                     await messageActions.DeadLetterMessageAsync(
                         message,
-                        "MaxDeliveryAttemptsExceeded",
-                        ex.Message);
+                        deadLetterReason: "MaxDeliveryAttemptsExceeded",
+                        deadLetterErrorDescription: ex.Message);
                 }
                 else
                 {
@@ -103,7 +103,7 @@ public class ServiceBusProcessor
 
     [Function("ServiceBusEventProcessor")]
     public async Task ProcessEvent(
-        [ServiceBusTrigger("events", "event-processor", Connection = "ServiceBusConnection")]
+        [ServiceBusTrigger("events", "event-processor", Connection = "ServiceBusConnection", AutoCompleteMessages = false)]
         ServiceBusReceivedMessage message,
         ServiceBusMessageActions messageActions)
     {
@@ -127,8 +127,8 @@ public class ServiceBusProcessor
                     _logger.LogWarning("Failed to deserialize event message");
                     await messageActions.DeadLetterMessageAsync(
                         message,
-                        "DeserializationFailed",
-                        "Unable to deserialize message body");
+                        deadLetterReason: "DeserializationFailed",
+                        deadLetterErrorDescription: "Unable to deserialize message body");
                     return;
                 }
 
@@ -145,8 +145,8 @@ public class ServiceBusProcessor
                 {
                     await messageActions.DeadLetterMessageAsync(
                         message,
-                        "ProcessingFailed",
-                        ex.Message);
+                        deadLetterReason: "ProcessingFailed",
+                        deadLetterErrorDescription: ex.Message);
                 }
                 else
                 {
@@ -158,7 +158,7 @@ public class ServiceBusProcessor
 
     [Function("DeadLetterProcessor")]
     public async Task ProcessDeadLetter(
-        [ServiceBusTrigger("orders", "order-processor/$DeadLetterQueue", Connection = "ServiceBusConnection")]
+        [ServiceBusTrigger("orders", "order-processor/$DeadLetterQueue", Connection = "ServiceBusConnection", AutoCompleteMessages = false)]
         ServiceBusReceivedMessage message,
         ServiceBusMessageActions messageActions)
     {

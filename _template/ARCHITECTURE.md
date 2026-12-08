@@ -1,6 +1,6 @@
 # <!-- TODO: Architecture Title --> — Architecture Notes
 
-**Source**: [<!-- TODO: Article title -->](<!-- TODO: link -->)
+**Source**: <!-- TODO: add a Markdown link to the original Microsoft architecture article. -->
 
 ---
 

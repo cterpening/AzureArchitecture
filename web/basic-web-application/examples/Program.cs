@@ -16,7 +16,7 @@ builder.Services.AddHealthChecks();
 
 // Configure SQL Database connection
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-if (!string.IsNullOrEmpty(connectionString))
+if (!string.IsNullOrWhiteSpace(connectionString))
 {
     builder.Services.AddDbContext<AppDbContext>(options =>
         options.UseSqlServer(connectionString));
@@ -48,27 +48,28 @@ app.MapGet("/", () => Results.Ok(new
     timestamp = DateTime.UtcNow
 }));
 
-// API endpoint to get items
-app.MapGet("/api/items", async (AppDbContext db) =>
+if (!string.IsNullOrWhiteSpace(connectionString))
 {
-    var items = await db.Items.ToListAsync();
-    return Results.Ok(items);
-});
-
-// API endpoint to create item
-app.MapPost("/api/items", async (AppDbContext db, Item item) =>
+    app.MapGet("/api/items", async (AppDbContext db) => Results.Ok(await db.Items.ToListAsync()));
+    app.MapPost("/api/items", async (AppDbContext db, Item item) =>
+    {
+        db.Items.Add(item);
+        await db.SaveChangesAsync();
+        return Results.Created($"/api/items/{item.Id}", item);
+    });
+    app.MapGet("/api/items/{id}", async (AppDbContext db, int id) =>
+    {
+        var item = await db.Items.FindAsync(id);
+        return item is not null ? Results.Ok(item) : Results.NotFound();
+    });
+}
+else
 {
-    db.Items.Add(item);
-    await db.SaveChangesAsync();
-    return Results.Created($"/api/items/{item.Id}", item);
-});
-
-// API endpoint to get item by id
-app.MapGet("/api/items/{id}", async (AppDbContext db, int id) =>
-{
-    var item = await db.Items.FindAsync(id);
-    return item is not null ? Results.Ok(item) : Results.NotFound();
-});
+    static IResult DatabaseUnavailable() => Results.Problem("Configure DefaultConnection to use the items API.",
+        statusCode: StatusCodes.Status503ServiceUnavailable);
+    app.MapMethods("/api/items", new[] { "GET", "POST" }, DatabaseUnavailable);
+    app.MapGet("/api/items/{id:int}", DatabaseUnavailable);
+}
 
 // Error handling endpoint
 app.MapGet("/error", () => Results.Problem("An error occurred processing your request."));

@@ -11,6 +11,7 @@ resources:
         branches:
           include:
             - main
+            - develop
 
 pool:
   vmImage: 'ubuntu-latest'
@@ -21,7 +22,7 @@ variables:
 stages:
   - stage: DeployDev
     displayName: 'Deploy to Development'
-    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/develop'))
+    condition: and(succeeded(), eq(variables['resources.pipeline.buildPipeline.sourceBranch'], 'refs/heads/develop'))
     jobs:
       - deployment: DeployDevJob
         displayName: 'Deploy to Dev Environment'
@@ -41,13 +42,14 @@ stages:
                     environment: 'dev'
                     azureSubscription: $(azureSubscription)
                     webAppName: $(devWebAppName)
+                    resourceGroupName: $(devResourceGroupName)
 
   - stage: DeployStaging
     displayName: 'Deploy to Staging'
-    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    dependsOn: []
+    condition: and(succeeded(), eq(variables['resources.pipeline.buildPipeline.sourceBranch'], 'refs/heads/main'))
     jobs:
-      - deployment: DeployStaging
-Job
+      - deployment: DeployStagingJob
         displayName: 'Deploy to Staging Slot'
         environment: 'Staging'
         strategy:
@@ -65,11 +67,12 @@ Job
                     environment: 'staging'
                     azureSubscription: $(azureSubscription)
                     webAppName: $(stagingWebAppName)
+                    resourceGroupName: $(stagingResourceGroupName)
                     deployToSlot: true
                     slotName: 'staging'
 
                 - task: AzureAppServiceManage@0
-                  displayName: 'Run Smoke Tests on Staging Slot'
+                  displayName: 'Start Staging Slot'
                   inputs:
                     azureSubscription: $(azureSubscription)
                     Action: 'Start Azure App Service'
@@ -80,7 +83,8 @@ Job
 
   - stage: DeployProduction
     displayName: 'Deploy to Production'
-    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    dependsOn: DeployStaging
+    condition: and(succeeded(), eq(variables['resources.pipeline.buildPipeline.sourceBranch'], 'refs/heads/main'))
     jobs:
       - deployment: DeployProductionJob
         displayName: 'Deploy to Production'
@@ -109,7 +113,6 @@ Job
                     resourceGroupName: $(prodResourceGroupName)
                     slotName: 'staging'
                     package: '$(Pipeline.Workspace)/buildPipeline/drop/**/*.zip'
-                    runtimeStack: 'DOTNETCORE|7.0'
 
                 - task: AzureAppServiceManage@0
                   displayName: 'Start Staging Slot'

@@ -85,6 +85,8 @@ def get_unit(event_type: str) -> str:
 def send_events(connection_string: str, num_events: int, batch_size: int, 
                 delay: float, verbose: bool):
     """Send events to Event Hub."""
+    if batch_size <= 0 or num_events < 0:
+        raise ValueError("Batch size must be positive and event count must be non-negative")
     producer = EventHubProducerClient.from_connection_string(
         conn_str=connection_string
     )
@@ -121,6 +123,8 @@ def send_events(connection_string: str, num_events: int, batch_size: int,
                               f"{event['EventType']}: {event['Value']} {event['Unit']}")
                 except ValueError:
                     # Batch is full, send it
+                    if not batch_count:
+                        raise ValueError("One event is too large for an empty Event Hubs batch")
                     break
             
             # Send the batch
@@ -138,8 +142,6 @@ def send_events(connection_string: str, num_events: int, batch_size: int,
     
     except KeyboardInterrupt:
         print("\nInterrupted by user")
-    except Exception as e:
-        print(f"Error: {e}")
     finally:
         producer.close()
         print("-" * 60)

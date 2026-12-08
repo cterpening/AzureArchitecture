@@ -16,7 +16,9 @@ pool:
 
 variables:
   buildConfiguration: 'Release'
-  dotnetVersion: '7.x'
+  dotnetVersion: '10.x'
+  # Directory in the application repo containing the deployment template and its inputs.
+  infrastructureSource: 'infra'
 
 stages:
   - stage: Build
@@ -66,28 +68,26 @@ stages:
               arguments: '--configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)/app --no-build'
               zipAfterPublish: true
 
-          - task: PublishBuildArtifacts@1
+          - task: PublishPipelineArtifact@1
             displayName: 'Publish Build Artifacts'
             inputs:
-              PathtoPublish: '$(Build.ArtifactStagingDirectory)/app'
-              ArtifactName: 'drop'
-              publishLocation: 'Container'
+              targetPath: '$(Build.ArtifactStagingDirectory)/app'
+              artifact: 'drop'
 
           - task: CopyFiles@2
             displayName: 'Copy Infrastructure Files'
             inputs:
-              SourceFolder: '$(Build.SourcesDirectory)'
+              SourceFolder: '$(Build.SourcesDirectory)/$(infrastructureSource)'
               Contents: |
                 **/*.tf
                 **/*.bicep
                 **/*.json
               TargetFolder: '$(Build.ArtifactStagingDirectory)/infrastructure'
 
-          - task: PublishBuildArtifacts@1
+          - task: PublishPipelineArtifact@1
             displayName: 'Publish Infrastructure Artifacts'
             inputs:
-              PathtoPublish: '$(Build.ArtifactStagingDirectory)/infrastructure'
-              ArtifactName: 'infrastructure'
-              publishLocation: 'Container'
+              targetPath: '$(Build.ArtifactStagingDirectory)/infrastructure'
+              artifact: 'infrastructure'
 
 # Made with Bob

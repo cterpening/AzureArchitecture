@@ -218,6 +218,8 @@ Ensure managed identity has the following roles:
 
 ## Production Considerations
 
+The demo accepts a browser-supplied user ID. Before exposing chat history to real users, authenticate requests and derive that ID from the verified identity. The local tests cover the API and database query using mocked services. Run `python -m unittest discover -s tests` in this directory after installing the example requirements.
+
 1. **Add authentication** - Implement user authentication (Azure AD, etc.)
 2. **Rate limiting** - Add rate limiting to prevent abuse
 3. **Caching** - Cache search results and embeddings
