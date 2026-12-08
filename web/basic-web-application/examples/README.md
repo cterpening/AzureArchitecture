@@ -14,8 +14,8 @@ This is a minimal API application that:
 ## Prerequisites
 
 - .NET 10.0 SDK
-- Azure SQL Database (deployed via Terraform or Bicep)
-- Application Insights instance
+- An accessible SQL database for the items API. The home and health endpoints also run with an empty `DefaultConnection`.
+- An Application Insights connection string to send telemetry to Azure.
 
 ## Project Structure
 
@@ -50,7 +50,7 @@ examples/
 The application is configured to use:
 - **Managed Identity**: For Azure SQL authentication
 - **Application Insights**: Automatically configured via environment variables
-- **Key Vault**: For retrieving connection strings (optional)
+- **Key Vault**: App Service can resolve a Key Vault reference supplied in its connection-string settings.
 
 Connection string format for Managed Identity:
 ```
@@ -202,9 +202,7 @@ The application automatically sends telemetry to Application Insights:
 
 ### Health Checks
 
-The `/health` endpoint checks:
-- Application responsiveness
-- Database connectivity (if configured)
+The `/health` endpoint reports application responsiveness. Use the items API to exercise a configured SQL connection. When `DefaultConnection` is empty, the items endpoints return HTTP 503.
 
 ## Testing
 
