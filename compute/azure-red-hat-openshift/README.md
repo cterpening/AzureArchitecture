@@ -1,6 +1,6 @@
 # Azure Red Hat OpenShift (ARO)
 
-Pattern #232 — Deploy a managed Red Hat OpenShift 4.13 cluster on Azure with dedicated master/worker subnets, public API and ingress, and CAF-compliant tagging.
+Pattern #232 — Deploy a managed Red Hat OpenShift cluster on Azure with dedicated master/worker subnets, public API and ingress, and CAF-compliant tagging.
 
 The [Bicep template](bicep/main.bicep) requires the secure parameter `spClientSecret`. Supply it at deployment through a Key Vault parameter reference or your deployment pipeline's secret store.
 
@@ -15,6 +15,8 @@ The [Bicep template](bicep/main.bicep) requires the secure parameter `spClientSe
 | `azurerm_redhat_openshift_cluster` | ARO managed cluster |
 
 ## Usage
+
+Choose a version offered by `az aro get-versions --location <region>` and set `TF_VAR_openshift_version`. For an existing cluster, keep its current version in this input while reviewing the plan. Changing the version in this AzureRM configuration replaces the cluster. Follow the service upgrade procedure for an in-place upgrade. [ARO support lifecycle](https://learn.microsoft.com/en-us/azure/openshift/support-lifecycle) and [ARO cluster upgrades](https://learn.microsoft.com/en-us/azure/openshift/howto-upgrade)
 
 ```bash
 terraform init -backend=false

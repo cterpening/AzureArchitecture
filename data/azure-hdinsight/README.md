@@ -4,7 +4,7 @@ Pattern #188 — Managed Hadoop/Spark clusters for big data processing with Azur
 
 ## Overview
 
-Azure HDInsight is a managed cloud service for open-source analytics frameworks. This pattern deploys an HDInsight Hadoop 3.1 cluster with ADLS Gen2 storage.
+Azure HDInsight is a managed cloud service for open-source analytics frameworks. This pattern deploys an HDInsight 5.1 cluster running Hadoop 3.3 with ADLS Gen2 storage.
 
 ## Resources Deployed
 
@@ -21,3 +21,7 @@ Azure HDInsight is a managed cloud service for open-source analytics frameworks.
 ## Terraform credentials
 
 Inject `TF_VAR_gateway_password`, `TF_VAR_node_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.
+
+## Existing clusters
+
+Microsoft retired HDInsight 4.0 on March 31, 2025. Provision the replacement separately, migrate jobs and data dependencies, and validate the new cluster before retiring the old one. Head and worker nodes default to four-vCPU E4a v4 instances. Set `head_node_vm_size` and `worker_node_vm_size` for regional availability and workload capacity. [HDInsight retirement guidance](https://learn.microsoft.com/en-us/azure/hdinsight/hdinsight-component-retirements-and-action-required) and [Cluster migration procedure](https://learn.microsoft.com/en-us/azure/hdinsight/hdinsight-upgrade-cluster)

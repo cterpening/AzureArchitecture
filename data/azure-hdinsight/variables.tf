@@ -47,3 +47,15 @@ variable "node_password" {
   nullable    = false
   sensitive   = true
 }
+
+variable "head_node_vm_size" {
+  description = "HDInsight head node size available in the target region."
+  type        = string
+  default     = "Standard_E4a_V4"
+}
+
+variable "worker_node_vm_size" {
+  description = "HDInsight worker node size available in the target region."
+  type        = string
+  default     = "Standard_E4a_V4"
+}

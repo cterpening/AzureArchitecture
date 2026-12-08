@@ -55,3 +55,9 @@ variable "service_principal_client_secret" {
   nullable    = false
   sensitive   = true
 }
+
+variable "openshift_version" {
+  description = "ARO installation version available in the target region (az aro get-versions --location <region>)."
+  type        = string
+  nullable    = false
+}
