@@ -94,6 +94,18 @@ az deployment group create \
 - Cosmos DB serverless: pay-per-request
 - Key Vault Premium: ~$1/10,000 operations
 
+## Local Terraform checks
+
+Run these commands from this starter directory. Both test cases use mock providers and plan only.
+
+```sh
+terraform init -backend=false -input=false
+terraform validate
+terraform test -verbose
+```
+
+The tests check the workspace, both AKS monitoring agents and three diagnostic settings with monitoring enabled and disabled. Terraform 1.13.5 and AzureRM 3.117.1 planned 21 resources with the defaults and 17 with monitoring disabled. Both plans exclude `azurerm_key_vault_access_policy.aks_primary` because the mock returns an empty kubelet identity list for a system-assigned AKS cluster. The production policy reads the primary cluster’s kubelet object ID. Whole-configuration validation includes the policy. Confirm its effective permissions in an authorized Azure deployment.
+
 ## Known Gaps
 
 - Private ingress (Application Gateway per stamp) not included — extend with `azurerm_application_gateway` per stamp

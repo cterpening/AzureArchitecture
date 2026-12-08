@@ -131,8 +131,11 @@ resource "azurerm_kubernetes_cluster" "primary" {
     type = "SystemAssigned"
   }
 
-  oms_agent {
-    log_analytics_workspace_id = one(azurerm_log_analytics_workspace.main[*].id)
+  dynamic "oms_agent" {
+    for_each = var.enable_monitoring ? [1] : []
+    content {
+      log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+    }
   }
 
   network_profile {
@@ -181,8 +184,11 @@ resource "azurerm_kubernetes_cluster" "secondary" {
     type = "SystemAssigned"
   }
 
-  oms_agent {
-    log_analytics_workspace_id = one(azurerm_log_analytics_workspace.main[*].id)
+  dynamic "oms_agent" {
+    for_each = var.enable_monitoring ? [1] : []
+    content {
+      log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+    }
   }
 
   network_profile {
