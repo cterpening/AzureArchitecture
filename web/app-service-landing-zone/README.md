@@ -28,11 +28,11 @@ Both formats still default to Node.js 18, which is [end of life](https://nodejs.
 - **Naming**: `asp-`, `app-`, `kv-`, `log-`, `appi-`, `id-`, `vnet-`
 - **Tagging**: 6 mandatory CAF tags
 - **Network**: VNet integration, HTTPS-only
-- **Monitoring**: Both formats provision Application Insights and Log Analytics. Terraform has App Service diagnostic settings; the Bicep template does not configure an equivalent setting.
+- **Monitoring**: Both formats provision Application Insights and Log Analytics. Terraform can disable its diagnostic settings and monitoring resources without removing the app identity or its Key Vault grant. Bicep deploys Application Insights and Log Analytics but does not configure the App Service diagnostic setting or Key Vault Secrets User grant.
 
 ## Offline checks
 
-From this starter, use `terraform init -backend=false` and `terraform validate` for Terraform, or `bicep build bicep/main.bicep --no-restore` for Bicep. These commands do not deploy Azure resources. A compile or validation pass does not establish runtime support, reachability, or parity with the Microsoft baseline. The default P1v3 plan and monitoring can incur costs if deployed.
+From this starter, run `terraform init -backend=false`, `terraform validate`, and `terraform test`, or run `python3 bicep/tests/validate.py` with Bicep CLI on your path. The two Terraform mock plans check defaults and the monitoring opt-out. Bicep asserts HTTPS, the user-assigned identity, and outbound integration with the delegated subnet. Tested with Terraform 1.13.5, AzureRM 3.117.1, and Bicep CLI 0.49.2. These commands do not deploy Azure resources. A compile or validation pass does not establish runtime support, reachability, or parity with the Microsoft baseline. The default P1v3 plan and monitoring can incur costs if deployed.
 
 ## References
 

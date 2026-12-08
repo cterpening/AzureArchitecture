@@ -1,4 +1,4 @@
-﻿variable "location" {
+variable "location" {
   description = "Azure region for all resources."
   type        = string
   default     = "eastus2"
@@ -62,4 +62,10 @@ variable "vnet_address_space" {
 variable "app_subnet_prefix" {
   type    = string
   default = "10.30.1.0/24"
+}
+
+variable "tags" {
+  description = "Additional tags to merge with the starter defaults."
+  type        = map(string)
+  default     = {}
 }

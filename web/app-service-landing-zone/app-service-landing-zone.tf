@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -91,10 +91,14 @@ resource "azurerm_linux_web_app" "main" {
     }
   }
 
-  app_settings = {
-    KEY_VAULT_URI                        = azurerm_key_vault.main.vault_uri
-    AZURE_CLIENT_ID                      = azurerm_user_assigned_identity.main.client_id
-    APPINSIGHTS_INSTRUMENTATIONKEY       = azurerm_application_insights.main.instrumentation_key
-    APPLICATIONINSIGHTS_CONNECTION_STRING = azurerm_application_insights.main.connection_string
-  }
+  app_settings = merge(
+    {
+      KEY_VAULT_URI   = azurerm_key_vault.main.vault_uri
+      AZURE_CLIENT_ID = azurerm_user_assigned_identity.main.client_id
+    },
+    var.enable_monitoring ? {
+      APPINSIGHTS_INSTRUMENTATIONKEY        = azurerm_application_insights.main[0].instrumentation_key
+      APPLICATIONINSIGHTS_CONNECTION_STRING = azurerm_application_insights.main[0].connection_string
+    } : {},
+  )
 }
