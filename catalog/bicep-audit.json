@@ -1,44 +1,55 @@
 {
   "bicep": "Bicep CLI version 0.49.2 (b34271ac51)",
-  "checkoutCommit": "cc4e7f78070c0ad7681e3283aca11e19e6169278",
-  "checkedUtc": "2026-12-08T20:03:14+00:00",
+  "checkoutCommit": "7b1f094ec5608b3232742f5aa1697fd7e29817b5",
+  "checkedUtc": "2026-12-08T20:14:50+00:00",
   "mode": "Local compilation (--no-restore), ARM structural and parameter checks, and starter suites. No Azure deployment.",
   "summary": {
-    "files": 308,
-    "active": 295,
+    "files": 304,
+    "active": 297,
     "activeCompileFailures": 0,
     "activeStructuralFailures": 0,
-    "legacyFragments": 13,
-    "legacyCompileFailures": 12,
-    "checkedJsonSamples": 33,
-    "legacyJsonSamples": 2,
-    "suitesPassed": 7,
-    "suites": 7,
-    "compilerWarningsAcrossInvocations": 163,
+    "legacyFragments": 7,
+    "legacyCompileFailures": 7,
+    "checkedJsonSamples": 35,
+    "legacyJsonSamples": 1,
+    "suitesPassed": 10,
+    "suites": 10,
+    "compilerWarningsAcrossInvocations": 138,
     "warningsByCode": {
-      "BCP037": 2,
+      "BCP037": 1,
       "BCP053": 1,
       "BCP081": 5,
       "BCP187": 1,
       "BCP318": 28,
       "BCP334": 16,
       "adminusername-should-not-be-literal": 5,
-      "no-hardcoded-env-urls": 12,
+      "no-hardcoded-env-urls": 10,
       "no-unnecessary-dependson": 2,
-      "no-unused-params": 71,
-      "no-unused-vars": 16,
+      "no-unused-params": 57,
+      "no-unused-vars": 8,
       "prefer-unquoted-property-names": 1,
       "use-resource-symbol-reference": 1,
       "use-secure-value-for-secure-inputs": 2
     }
   },
   "legacyJsonSamples": [
-    "networking/network-security-module/bicep/parameters.json",
     "web/basic-web-application/bicep/parameters_caf_compliant.json"
   ],
   "suites": [
     {
+      "path": "database/sql-database-security-module/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
       "path": "networking/hub-spoke-topology/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "networking/network-security-module/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "networking/network-watcher/bicep/tests/validate.py",
       "status": "passed"
     },
     {
@@ -915,72 +926,16 @@
       "structuralChecks": "passed"
     },
     {
-      "path": "database/sql-database-security-module/bicep/main_part1_part1.bicep",
-      "kind": "legacy-fragment",
-      "compile": "failed",
-      "warnings": {
-        "BCP037": 1,
-        "no-hardcoded-env-urls": 1,
-        "no-unused-params": 4
-      },
-      "errors": {
-        "BCP065": {
-          "count": 1,
-          "firstLocation": "database/sql-database-security-module/bicep/main_part1_part1.bicep:101",
-          "example": "Function \"utcNow\" is not valid at this location. It can only be used as a parameter default value."
-        },
-        "BCP062": {
-          "count": 2,
-          "firstLocation": "database/sql-database-security-module/bicep/main_part1_part1.bicep:113",
-          "example": "The referenced declaration with name \"commonTags\" is not valid."
-        },
-        "BCP003": {
-          "count": 1,
-          "firstLocation": "database/sql-database-security-module/bicep/main_part1_part1.bicep:291",
-          "example": "The string at this location is not terminated. Terminate the string with a single quote character."
-        },
-        "BCP018": {
-          "count": 1,
-          "firstLocation": "database/sql-database-security-module/bicep/main_part1_part1.bicep:291",
-          "example": "Expected the \"}\" character at this location."
-        }
-      }
-    },
-    {
-      "path": "database/sql-database-security-module/bicep/main_part1_part2.bicep",
-      "kind": "legacy-fragment",
-      "compile": "failed",
-      "warnings": {
-        "no-hardcoded-env-urls": 1
-      },
-      "errors": {
-        "BCP007": {
-          "count": 41,
-          "firstLocation": "database/sql-database-security-module/bicep/main_part1_part2.bicep:1",
-          "example": "This declaration type is not recognized. Specify a metadata, parameter, variable, resource, or output declaration."
-        },
-        "BCP004": {
-          "count": 1,
-          "firstLocation": "database/sql-database-security-module/bicep/main_part1_part2.bicep:1",
-          "example": "The string at this location is not terminated due to an unexpected new line character."
-        },
-        "BCP057": {
-          "count": 24,
-          "firstLocation": "database/sql-database-security-module/bicep/main_part1_part2.bicep:47",
-          "example": "The name \"enablePrivateEndpoint\" does not exist in the current context."
-        },
-        "BCP063": {
-          "count": 1,
-          "firstLocation": "database/sql-database-security-module/bicep/main_part1_part2.bicep:79",
-          "example": "The name \"environment\" is not a parameter, variable, resource or module."
-        }
-      }
-    },
-    {
-      "path": "database/sql-database-security-module/bicep/main_part2.bicep",
-      "kind": "legacy-fragment",
+      "path": "database/sql-database-security-module/bicep/main.bicep",
+      "kind": "starter",
       "compile": "passed",
-      "warnings": {}
+      "warnings": {
+        "no-unused-params": 2
+      },
+      "samples": {
+        "parameters.example.json": "passed"
+      },
+      "structuralChecks": "passed"
     },
     {
       "path": "database/sql-elastic-pools/bicep/main.bicep",
@@ -2008,86 +1963,14 @@
       "structuralChecks": "passed"
     },
     {
-      "path": "networking/network-security-module/bicep/main_part1.bicep",
-      "kind": "legacy-fragment",
-      "compile": "failed",
-      "warnings": {
-        "no-unused-params": 6,
-        "no-unused-vars": 4
+      "path": "networking/network-security-module/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "samples": {
+        "parameters.json": "passed"
       },
-      "errors": {
-        "BCP065": {
-          "count": 1,
-          "firstLocation": "networking/network-security-module/bicep/main_part1.bicep:85",
-          "example": "Function \"utcNow\" is not valid at this location. It can only be used as a parameter default value."
-        },
-        "BCP062": {
-          "count": 1,
-          "firstLocation": "networking/network-security-module/bicep/main_part1.bicep:101",
-          "example": "The referenced declaration with name \"commonTags\" is not valid."
-        },
-        "BCP057": {
-          "count": 3,
-          "firstLocation": "networking/network-security-module/bicep/main_part1.bicep:144",
-          "example": "The name \"nsgApp\" does not exist in the current context."
-        },
-        "BCP003": {
-          "count": 1,
-          "firstLocation": "networking/network-security-module/bicep/main_part1.bicep:308",
-          "example": "The string at this location is not terminated. Terminate the string with a single quote character."
-        },
-        "BCP018": {
-          "count": 1,
-          "firstLocation": "networking/network-security-module/bicep/main_part1.bicep:308",
-          "example": "Expected the \"}\" character at this location."
-        }
-      }
-    },
-    {
-      "path": "networking/network-security-module/bicep/main_part2.bicep",
-      "kind": "legacy-fragment",
-      "compile": "failed",
-      "warnings": {},
-      "errors": {
-        "BCP007": {
-          "count": 26,
-          "firstLocation": "networking/network-security-module/bicep/main_part2.bicep:1",
-          "example": "This declaration type is not recognized. Specify a metadata, parameter, variable, resource, or output declaration."
-        },
-        "BCP004": {
-          "count": 1,
-          "firstLocation": "networking/network-security-module/bicep/main_part2.bicep:1",
-          "example": "The string at this location is not terminated due to an unexpected new line character."
-        },
-        "BCP057": {
-          "count": 28,
-          "firstLocation": "networking/network-security-module/bicep/main_part2.bicep:36",
-          "example": "The name \"nsgAppName\" does not exist in the current context."
-        },
-        "BCP018": {
-          "count": 1,
-          "firstLocation": "networking/network-security-module/bicep/main_part2.bicep:291",
-          "example": "Expected the \"(\" character at this location."
-        }
-      }
-    },
-    {
-      "path": "networking/network-security-module/bicep/main_part3.bicep",
-      "kind": "legacy-fragment",
-      "compile": "failed",
-      "warnings": {},
-      "errors": {
-        "BCP007": {
-          "count": 17,
-          "firstLocation": "networking/network-security-module/bicep/main_part3.bicep:1",
-          "example": "This declaration type is not recognized. Specify a metadata, parameter, variable, resource, or output declaration."
-        },
-        "BCP057": {
-          "count": 40,
-          "firstLocation": "networking/network-security-module/bicep/main_part3.bicep:19",
-          "example": "The name \"logAnalyticsWorkspaceId\" does not exist in the current context."
-        }
-      }
+      "structuralChecks": "passed"
     },
     {
       "path": "networking/network-watcher/bicep/main.bicep",
@@ -2526,39 +2409,14 @@
       "compile": "failed",
       "warnings": {
         "BCP037": 1,
-        "no-unused-params": 11,
-        "no-unused-vars": 6
+        "no-unused-params": 5,
+        "no-unused-vars": 2
       },
       "errors": {
-        "BCP065": {
-          "count": 1,
-          "firstLocation": "networking/network-security-module/bicep/main_part1.bicep:85",
-          "example": "Function \"utcNow\" is not valid at this location. It can only be used as a parameter default value."
-        },
-        "BCP062": {
-          "count": 1,
-          "firstLocation": "networking/network-security-module/bicep/main_part1.bicep:101",
-          "example": "The referenced declaration with name \"commonTags\" is not valid."
-        },
-        "BCP057": {
-          "count": 3,
-          "firstLocation": "networking/network-security-module/bicep/main_part1.bicep:144",
-          "example": "The name \"nsgApp\" does not exist in the current context."
-        },
-        "BCP003": {
-          "count": 1,
-          "firstLocation": "networking/network-security-module/bicep/main_part1.bicep:308",
-          "example": "The string at this location is not terminated. Terminate the string with a single quote character."
-        },
-        "BCP018": {
-          "count": 1,
-          "firstLocation": "networking/network-security-module/bicep/main_part1.bicep:308",
-          "example": "Expected the \"}\" character at this location."
-        },
-        "BCP104": {
+        "BCP091": {
           "count": 1,
           "firstLocation": "web/basic-web-application/bicep/main_updated_part1.bicep:150",
-          "example": "The referenced module has errors."
+          "example": "An error occurred reading file. Could not find file 'networking\\network-security-module\\bicep\\main_part1.bicep'."
         },
         "BCP088": {
           "count": 1,
