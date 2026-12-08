@@ -298,10 +298,10 @@ entries:
     path: web/multi-region-web-app/
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
-      article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/multi-region
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/web-apps/guides/multi-region-app-service/multi-region-app-service
       origin: azure-architecture-center
-      article_title: Run a web application in multiple regions
-      note: Regional App Service deployment pattern with Traffic Manager-based failover
+      article_title: Multiple-region architectures for Azure App Service disaster recovery
+      note: Partial active-passive implementation using Traffic Manager DNS routing. The Microsoft example uses Front Door.
     implementation:
       type: terraform,bicep
       has_architecture_doc: true
@@ -310,6 +310,17 @@ entries:
       architecture_path: web/multi-region-web-app/ARCHITECTURE.md
       terraform_path: web/multi-region-web-app/
       bicep_path: web/multi-region-web-app/bicep/
+    verification:
+      terraform:
+        status: offline_passed
+        checks: Terraform validate and five mock plans with AzureRM 4.58.0
+        test_path: web/multi-region-web-app/tests/routing.tftest.hcl
+      bicep:
+        status: offline_passed
+        checks: Template compilation and sample, runtime, routing and slot assertions
+        test_path: web/multi-region-web-app/bicep/tests/validate.py
+      evidence_log: STARTER_REFRESH_LOG.md
+      sandbox_deployment: not_verified
     tags:
       - web
       - app-service
@@ -321,7 +332,7 @@ entries:
       - terraform
       - bicep
     notes:
-      - Full Terraform and Bicep implementations
+      - Terraform and Bicep implement the Traffic Manager variant
       - Dual-region App Service and SQL deployment model
       - Traffic Manager priority routing for regional failover
       - Regional Key Vault and Application Insights resources

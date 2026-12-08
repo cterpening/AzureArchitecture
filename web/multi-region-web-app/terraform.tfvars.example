@@ -34,7 +34,7 @@ database_zone_redundant = false
 # App Service configuration
 app_service_sku       = "S1"
 app_service_always_on = true
-dotnet_version        = "8.0"
+dotnet_version        = "10.0"
 environment           = "Production"
 health_check_path     = "/health"
 enable_staging_slot   = true

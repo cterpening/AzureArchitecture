@@ -54,9 +54,10 @@ This solution implements a multi-region web pattern with the following component
 
 ## Prerequisites
 - Azure subscription with permissions to create web, SQL, monitoring, and DNS resources
-- Terraform 1.5.0 or later OR Azure CLI with Bicep support
+- Terraform 1.5.0 or later for the root module, or Azure CLI with Bicep support for the group-scoped template. Terraform mock tests require CLI 1.7 or later.
+- For an authenticated Terraform preview with AzureRM 4.58.0, set `ARM_SUBSCRIPTION_ID` to the target subscription. The provider uses its legacy registration set by default. Where an administrator has already registered the required namespaces, set `ARM_RESOURCE_PROVIDER_REGISTRATIONS=none`. [AzureRM 4 upgrade guide](https://registry.terraform.io/providers/hashicorp/azurerm/4.58.0/docs/guides/4.0-upgrade-guide)
 - Azure AD administrator object ID for SQL logical servers
-- Non-production naming strategy for globally unique Key Vault and web app names
+- For a new deployment, choose a short, unique alphanumeric prefix (seven characters or fewer). With the example prefix `multiregionweb`, the secondary vault name loses its unique suffix at the 24-character limit and the Bicep secondary app name can exceed the 40-character limit for sites with slots. Preserve existing naming inputs during a provider upgrade.
 - Understanding of failover implications for application state and data replication strategy
 
 ## Architecture Components
@@ -69,7 +70,7 @@ Azure Traffic Manager provides DNS-based health probing and endpoint priority ro
 
 ### Regional Web Tiers
 Each region hosts an App Service plan and Linux web app:
-- Same runtime and configuration in both regions
+- Both Linux apps and their optional staging slots default to .NET 10. Terraform uses `dotnet_version = "10.0"`. Bicep emits `DOTNETCORE|10.0`. Both support a runtime override. [Microsoft App Service Linux runtime identifiers](https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/azure-web-app-v1?view=azure-pipelines)
 - Region-specific application settings
 - Optional staging slot for deployment validation before swap
 
@@ -117,6 +118,10 @@ Equivalent parameters in `bicep/parameters.example.json`:
 ```
 
 ## Deployment Instructions
+
+The [Terraform root](main.tf) and [regional app and slot definitions](app-service.tf) use the [example variables](terraform.tfvars.example). The [Bicep entry point](bicep/main.bicep) targets an existing resource group and uses the [example parameters](bicep/parameters.example.json). Replace the example identity, password and naming values before an authenticated preview. Check the Linux runtime list for the target cloud (`az webapp list-runtimes --os linux`) and App Service SKU availability and quota in both regions.
+
+When upgrading an existing Terraform deployment from AzureRM 3.x, back up the state, select the same backend and workspace, and run `terraform init -upgrade`. Review `terraform plan` using the deployment's existing inputs. Explicit runtime inputs take precedence over the new default. Check the application and its dependencies for .NET 10 compatibility before changing the runtime. [AzureRM Linux app and slot runtime support](https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v4.54.0)
 
 ### Using Terraform
 
@@ -190,16 +195,18 @@ az sql server list --resource-group <rg-name> --output table
 
 ## Offline verification
 
-Run `terraform init -backend=false`, `terraform validate`, and `terraform test` (Terraform 1.7+ for mock providers). The tests use mock plans for default routing, monitoring off with staging kept, and staging off. Run `python bicep/tests/validate.py` with the standalone Bicep CLI on PATH. The Bicep check compiles the documented entry point, `bicep/main.bicep`, and inspects its template. These checks do not deploy to Azure or prove live TLS, regional failover, data recovery, or parity across formats. Bicep always provisions its monitoring workspace and Application Insights; it does not add Terraform's App Service diagnostic settings.
+From the starter directory, run `terraform init -backend=false`, `terraform validate`, and `terraform test`. The mock plans check the default runtime on both apps and slots, routing, and monitoring and staging opt-outs. Run `python bicep/tests/validate.py` with Bicep CLI on PATH, or pass `--bicep <executable>`. It checks the group-scoped template and sample, including the runtime on both regional loops and the staging condition. Bicep always provisions its workspace and Application Insights. Only Terraform configures App Service diagnostic settings. The other Bicep fragments in this directory are outside the supported entry point.
 
 ## Cost Considerations
+- The defaults provision two S1 App Service plans, two S0 SQL databases, Traffic Manager and monitoring. For Terraform lab cleanup, review `terraform plan -destroy` in the same backend and workspace with the original inputs before destroying dedicated test resources. Bicep cleanup is described in the [deployment guide](bicep/README.md).
 - Cost is approximately doubled versus a single-region deployment because app and data tiers exist in both regions
 - Traffic Manager adds low overhead compared to regional application resources
 - Log Analytics and Application Insights ingestion costs scale with usage
-- Staging slots and higher SKUs increase baseline spend
+- Staging slots share their App Service plan and have no separate slot charge. They require a Standard or higher supported tier. Disable staging when selecting a Basic SKU. [App Service staging slots](https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots)
 
 ## Known Gaps
-- The default .NET 8 runtime reached end of upstream support on November 10, 2026 ([Microsoft .NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)). Treat this as a reference starter until a supported runtime is validated in both App Service and the Terraform provider, then updated in both implementations.
+- Terraform defines the deployer's Key Vault access policy inline and each web app's policy as a separate resource. These two management modes can overwrite each other's changes. Review live policies before upgrading existing state. [AzureRM Key Vault access policy guidance](https://registry.terraform.io/providers/hashicorp/azurerm/4.58.0/docs/resources/key_vault_access_policy)
+- The offline tests verify the requested runtime configuration. Runtime availability in a specific region, application startup, TLS bindings and end-to-end failover require separate verification. Older explicit runtime inputs need a support review. [Microsoft .NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)
 - SQL failover groups and geo-replication are not included by default
 - No Front Door or Application Gateway WAF layer is included
 - No shared distributed cache or session store is included

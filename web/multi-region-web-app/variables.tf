@@ -111,9 +111,9 @@ variable "app_service_always_on" {
 }
 
 variable "dotnet_version" {
-  description = ".NET version for the regional web apps"
+  description = ".NET version for regional web apps and staging slots"
   type        = string
-  default     = "8.0"
+  default     = "10.0"
 }
 
 variable "environment" {

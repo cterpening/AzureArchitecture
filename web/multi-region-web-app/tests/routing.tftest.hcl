@@ -33,10 +33,37 @@ run "default_regional_routing" {
     condition = alltrue([
       for role, app in azurerm_linux_web_app.regional :
       app.https_only && app.site_config[0].health_check_path == "/health" &&
+      app.site_config[0].health_check_eviction_time_in_min == 10 &&
       contains(keys(app.app_settings), "APPLICATIONINSIGHTS_CONNECTION_STRING") &&
       azurerm_linux_web_app_slot.staging[role].https_only
     ])
     error_message = "Both regional apps should use HTTPS, readiness checks and telemetry, and have an HTTPS-only staging slot."
+  }
+
+  assert {
+    condition = alltrue([
+      for region in ["primary", "secondary"] :
+      azurerm_linux_web_app.regional[region].site_config[0].application_stack[0].dotnet_version == "10.0" &&
+      azurerm_linux_web_app_slot.staging[region].site_config[0].application_stack[0].dotnet_version == "10.0"
+    ])
+    error_message = "Both regional apps and staging slots must default to .NET 10."
+  }
+}
+
+run "runtime_override_reaches_both_regions_and_slots" {
+  command = plan
+
+  variables {
+    dotnet_version = "8.0"
+  }
+
+  assert {
+    condition = alltrue([
+      for region in ["primary", "secondary"] :
+      azurerm_linux_web_app.regional[region].site_config[0].application_stack[0].dotnet_version == "8.0" &&
+      azurerm_linux_web_app_slot.staging[region].site_config[0].application_stack[0].dotnet_version == "8.0"
+    ])
+    error_message = "A runtime override must reach both regional apps and both staging slots."
   }
 }
 
@@ -76,5 +103,13 @@ run "staging_off" {
       length(azurerm_application_insights.regional) == 2
     )
     error_message = "Turning off staging should preserve both regional apps and their telemetry."
+  }
+}
+
+# AzureRM requires the App Service health path and eviction interval together.
+run "omitted_app_health_check" {
+  command = plan
+  variables {
+    health_check_path = null
   }
 }

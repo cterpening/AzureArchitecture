@@ -11,8 +11,8 @@ This directory contains the Bicep implementation for deploying a multi-region we
 
 ## Files
 
-- `main.bicep` - Main template for Traffic Manager, regional App Service stacks, SQL, Key Vault, and monitoring
-- `parameters.example.json` - Example parameter file to copy and customize
+- [main.bicep](main.bicep) deploys Traffic Manager, regional App Service stacks, SQL, Key Vault and monitoring.
+- [parameters.example.json](parameters.example.json) contains sample inputs to copy and customize.
 
 ## Deployment Steps
 
@@ -84,6 +84,7 @@ az deployment group create \
 | `sqlAadAdminLogin` | SQL Azure AD admin login | Required |
 | `sqlAadAdminObjectId` | SQL Azure AD admin object ID | Required |
 | `appServiceSku` | Regional App Service SKU | `S1` |
+| `dotnetVersion` | Linux .NET runtime for both apps and their staging slots | `10.0` |
 | `databaseSku` | SQL database SKU | `S0` |
 | `enableStagingSlot` | Enable staging slots in both regions | `true` |
 
@@ -120,7 +121,7 @@ The application must serve the configured health path. The template does not bin
 
 ## Offline check
 
-From the starter root, run `python bicep/tests/validate.py` with the standalone Bicep CLI on PATH. It compiles only `main.bicep` and checks the generated routing, probes, endpoints, and optional HTTPS slots without deploying. The other Bicep files are not covered by this test.
+From the starter root, run `python bicep/tests/validate.py` with the standalone Bicep CLI on PATH. It compiles `main.bicep` and checks the sample inputs, routing, probes, endpoints, app and slot runtimes, and staging condition. The split Bicep fragments are outside this entry point.
 
 ## Operational Notes
 
@@ -131,5 +132,9 @@ From the starter root, run `python bicep/tests/validate.py` with the standalone 
 
 ## Cleanup
 
+After an authorized test deployment, list the resources in the dedicated test group and verify that they all belong to that test. Use its actual name when deleting it.
+
 ```bash
-az group delete --name multiregionweb-rg --yes --no-wait
+az resource list --resource-group <dedicated-test-group> --output table
+az group delete --name <dedicated-test-group>
+```

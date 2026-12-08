@@ -20,8 +20,9 @@ resource "azurerm_linux_web_app" "regional" {
   tags                = merge(var.tags, { RegionRole = each.key })
 
   site_config {
-    always_on         = var.app_service_always_on
-    health_check_path = var.health_check_path
+    always_on                         = var.app_service_always_on
+    health_check_path                 = var.health_check_path
+    health_check_eviction_time_in_min = var.health_check_path == null ? null : 10
 
     application_stack {
       dotnet_version = var.dotnet_version

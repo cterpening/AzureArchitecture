@@ -146,12 +146,12 @@ Patterns still needing assessment (prioritised by likely usage):
 
 ---
 
-### Next starter refresh: App Service runtimes and provider compatibility
+### App Service runtimes and provider compatibility
 
-- [ ] Migrate only `web/app-service-landing-zone` and `web/multi-region-web-app` to a tested AzureRM 4.x release before changing runtime defaults. Plan for the subscription ID and provider-registration changes in the [AzureRM 4.0 upgrade guide](https://github.com/hashicorp/terraform-provider-azurerm/blob/main/website/docs/guides/4.0-upgrade-guide.html.markdown).
-- [ ] Keep Terraform and Bicep defaults aligned: target Node.js 24 LTS for Landing Zone and .NET 10 LTS for Multi-region App Service. AzureRM added Linux Web App and slot support in [4.58.0 for Node.js 24](https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v4.58.0) and [4.54.0 for .NET 10](https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v4.54.0). Verify the exact Azure runtime identifiers and cloud/region availability before claiming deployment support.
-- [ ] Assert the effective runtime on each app and staging slot that the starter creates. Run mock Terraform plans and compile and structurally validate Bicep, including existing optional-feature cases. Document the [Terraform 1.7+ mock-test minimum](https://developer.hashicorp.com/terraform/language/tests/mocking) separately from any supported deployment minimum. Report offline and live validation separately; do not apply just to verify this change.
-- [ ] Keep `web/static-website` out of the App Service runtime migration. It creates a Static Web Apps host only; any future managed API runtime is separate.
+- [x] Refreshed `web/app-service-landing-zone` (Node.js 24) and `web/multi-region-web-app` (.NET 10) in separate batches with AzureRM 4.58.0. Documented subscription ID, provider registration and state upgrade considerations in both starter READMEs.
+- [x] Verified runtime configuration on each supported app and staging slot, exercised optional features, and documented the deployment and test CLI minimums. Local commands, versions, results and negative controls are in the [starter refresh log](STARTER_REFRESH_LOG.md). Live cloud and region availability still need verification before claiming deployment support.
+- [x] Kept the Static Web Apps host out of the App Service runtime migration.
+- [ ] `web-multi-region-web-app`, Terraform: reconcile inline and standalone Key Vault access policies, including a migration path for existing state. Both styles currently manage policies on the same vault. [AzureRM policy guidance](https://registry.terraform.io/providers/hashicorp/azurerm/4.58.0/docs/resources/key_vault_access_policy)
 
 ---
 

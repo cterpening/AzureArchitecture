@@ -62,7 +62,7 @@
       "value": true
     },
     "dotnetVersion": {
-      "value": "8.0"
+      "value": "10.0"
     },
     "environment": {
       "value": "Production"

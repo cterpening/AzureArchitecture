@@ -3,6 +3,8 @@
 ## Overview
 This document provides detailed design notes for the multi-region web application implementation. It describes the regional topology, failover behavior, monitoring design, security controls, and the trade-offs involved in deploying App Service workloads across two Azure regions.
 
+Both formats deploy two Linux web apps on separate plans. The regional apps and their optional staging slots share the configured .NET version and default to .NET 10. Traffic Manager routes to the production apps. Staging slots do not receive Traffic Manager traffic.
+
 ## Architecture Diagram
 
 ```text
