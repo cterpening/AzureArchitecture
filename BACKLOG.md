@@ -11,7 +11,7 @@ This is the single source of truth for all planned work. Items are ordered by pr
 > Source: PHASE_5_AUDIT_TRACKER.md (14 patterns manually audited May 2026) + conversation 2026-09-29
 
 ### 1a. Automated compliance scan script
-- [x] Build `scripts/caf-scan.ps1` — completed 2026-09-30. Scans all 262 patterns; outputs `scripts/caf-scan-report.md`. **Latest run: 262/262 (100%) fully compliant** — all tag, identity, and diagnostic settings gaps resolved 2026-10-01.
+- [x] Built the CAF source scanner in September 2026. The December scan covered 267 Terraform starters, including nested folders. See the [current report](scripts/caf-scan-report.md) for declared tag keys, identities, diagnostic settings and reviewed exceptions.
 
 ### 1b. Known tag gaps (from Phase 5 audit)
 - [x] Rename `Project` → `Workload` tag in: `web/basic-web-application`, `integration/serverless-api`, `web/static-website`, `web/multi-region-web-app` — already correct in current Terraform (verified 2026-09-30)
@@ -149,6 +149,10 @@ Patterns still needing assessment (prioritised by likely usage):
 
 ### App Service runtimes and provider compatibility
 
+- [ ] Choose the hosting plan for the [Serverless API](integration/serverless-api/README.md#hosting-and-runtime-support) before migrating beyond .NET 8. Flex Consumption supports .NET 10 on Linux. The current classic Consumption deployment requires a migration and cutover.
+- [ ] Confirm the [36 unresolved Azure Monitor category settings](catalog/diagnostic-category-review.md) against service-specific documentation or authorized deployment evidence.
+
+
 - [x] Refreshed `web/app-service-landing-zone` (Node.js 24) and `web/multi-region-web-app` (.NET 10) in separate batches with AzureRM 4.58.0. Documented subscription ID, provider registration and state upgrade considerations in both starter READMEs.
 - [x] Verified runtime configuration on each supported app and staging slot, exercised optional features, and documented the deployment and test CLI minimums. Local commands, versions, results and negative controls are in the [starter refresh log](STARTER_REFRESH_LOG.md). Live cloud and region availability still need verification before claiming deployment support.
 - [x] Kept the Static Web Apps host out of the App Service runtime migration.
@@ -160,7 +164,7 @@ Patterns still needing assessment (prioritised by likely usage):
 
 | Item | Completed | Notes |
 |---|---|---|
-| Patterns #1–#260 implemented | Sep 2026 | Terraform + Bicep, all validated |
+| Patterns #1–#260 catalogued | Sep 2026 | Historical milestone. Current entry points and test outcomes are in the [repository audit](catalog/repository-audit.md). |
 | `origin:` field added to all catalog entries | 2026-09-29 | `azure-architecture-center` or `custom` |
 | `custom/` folder convention established | 2026-09-29 | New custom patterns go here |
 | CAF assessments migrated to `<pattern>/assessment/` | 2026-09-29 | Old `CAF_ASSESSMENTS/` archived |
