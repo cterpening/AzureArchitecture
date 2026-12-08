@@ -153,7 +153,7 @@ resource "azurerm_batch_pool" "main" {
   account_name        = azurerm_batch_account.main.name
   
   vm_size             = var.batch_pool_vm_size
-  node_agent_sku_id   = "batch.node.ubuntu 20.04"
+  node_agent_sku_id   = "batch.node.ubuntu 24.04"
   
   auto_scale {
     evaluation_interval = "PT5M"

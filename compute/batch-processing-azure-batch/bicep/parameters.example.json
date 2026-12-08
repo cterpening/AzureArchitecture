@@ -81,9 +81,6 @@
     "enableStartTask": {
       "value": false
     },
-    "startTaskCommand": {
-      "value": "/bin/bash -c \"echo Starting node setup\""
-    },
     "osType": {
       "value": "Linux"
     }

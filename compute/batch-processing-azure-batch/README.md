@@ -108,6 +108,8 @@ tags = {
 
 ### Pool Configuration Options
 
+Both templates pair Canonical `ubuntu-24_04-lts:server:latest` with `batch.node.ubuntu 24.04` on Linux. Windows uses Windows Server 2022 Datacenter with `batch.node.windows amd64`. List supported image/agent pairs for your Batch account with `az batch pool supported-images list`. Existing Terraform pools using the previous Linux default require replacement when their image or agent changes. Drain active jobs first. If an existing `.tfvars` sets the retired 20.04 node agent explicitly, remove that override to select the OS default. [Microsoft’s Batch pool example](https://learn.microsoft.com/en-us/azure/batch/create-pool-extensions) · [Image discovery](https://learn.microsoft.com/en-us/azure/batch/batch-linux-nodes#list-of-virtual-machine-images)
+
 - **VM Size**: Choose based on workload requirements (CPU, memory, GPU)
 - **Node Count**: Set min/max for auto-scaling
 - **OS**: Windows or Linux

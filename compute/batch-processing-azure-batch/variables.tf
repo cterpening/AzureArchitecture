@@ -47,9 +47,9 @@ variable "batch_pool_vm_size" {
 }
 
 variable "batch_pool_node_agent_sku" {
-  description = "Node agent SKU ID for the pool"
+  description = "Optional node agent SKU override for the selected pool image. Defaults to the matching Linux or Windows agent."
   type        = string
-  default     = "batch.node.ubuntu 20.04"
+  default     = null
 }
 
 variable "batch_pool_os_type" {
@@ -279,9 +279,9 @@ variable "enable_start_task" {
 }
 
 variable "start_task_command" {
-  description = "Command to run on pool node startup"
+  description = "Optional startup command. Linux defaults to installing Python and Windows uses a cmd startup message."
   type        = string
-  default     = "/bin/bash -c 'apt-get update && apt-get install -y python3 python3-pip'"
+  default     = null
 }
 
 variable "start_task_max_retries" {

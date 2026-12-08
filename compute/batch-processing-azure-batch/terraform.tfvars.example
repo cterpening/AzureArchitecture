@@ -5,7 +5,6 @@ project_name = "batch"
 
 # Batch Pool Configuration
 batch_pool_vm_size            = "Standard_D2s_v3"
-batch_pool_node_agent_sku     = "batch.node.ubuntu 20.04"
 batch_pool_os_type            = "linux"
 enable_auto_scale             = true
 batch_pool_node_count_min     = 0
@@ -41,7 +40,6 @@ application_insights_type    = "other"
 
 # Start Task Configuration
 enable_start_task      = true
-start_task_command     = "/bin/bash -c 'apt-get update && apt-get install -y python3 python3-pip'"
 start_task_max_retries = 3
 
 # Tags

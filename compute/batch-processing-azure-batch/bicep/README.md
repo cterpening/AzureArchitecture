@@ -94,6 +94,8 @@ az deployment group create \
 | `lowPriorityNodes` | Number of low-priority nodes | 0 | No |
 | `osType` | Operating system (Linux/Windows) | Linux | No |
 
+Linux pools use Canonical Ubuntu 24.04 LTS with the Ubuntu 24.04 Batch agent. Windows pools use Windows Server 2022 Datacenter with the Windows amd64 agent. An existing pool may require a new pool name to change its VM configuration. Check supported images in the Batch account before moving jobs. [Microsoft’s Batch pool example](https://learn.microsoft.com/en-us/azure/batch/create-pool-extensions)
+
 ### Auto-Scaling Configuration
 
 | Parameter | Description | Default | Required |

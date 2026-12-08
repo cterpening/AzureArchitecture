@@ -111,15 +111,15 @@ param enableAppInsights bool = true
 @description('Enable start task on pool nodes')
 param enableStartTask bool = false
 
-@description('Start task command line')
-param startTaskCommand string = '/bin/bash -c "echo Starting node setup"'
-
 @description('OS type for batch pool')
 @allowed([
   'Linux'
   'Windows'
 ])
 param osType string = 'Linux'
+
+@description('Start task command line for the selected operating system')
+param startTaskCommand string = osType == 'Linux' ? '/bin/bash -c "echo Starting node setup"' : 'cmd /c echo Starting node setup'
 
 // Variables
 var commonTags = union(tags, {
@@ -136,6 +136,27 @@ var appInsightsName = 'appi-${projectName}-${environment}-${uniqueString(resourc
 var vnetName = 'vnet-${projectName}-${environment}'
 var batchSubnetName = 'snet-batch'
 var nsgName = 'nsg-${projectName}-batch-${environment}'
+
+var poolImages = {
+  Linux: {
+    imageReference: {
+      publisher: 'Canonical'
+      offer: 'ubuntu-24_04-lts'
+      sku: 'server'
+      version: 'latest'
+    }
+    nodeAgentSkuId: 'batch.node.ubuntu 24.04'
+  }
+  Windows: {
+    imageReference: {
+      publisher: 'MicrosoftWindowsServer'
+      offer: 'WindowsServer'
+      sku: '2022-datacenter'
+      version: 'latest'
+    }
+    nodeAgentSkuId: 'batch.node.windows amd64'
+  }
+}
 
 // Storage Account for Batch
 resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
@@ -374,26 +395,8 @@ resource batchPool 'Microsoft.Batch/batchAccounts/pools@2024-02-01' = {
   name: poolName
   properties: {
     vmSize: vmSize
-    deploymentConfiguration: osType == 'Linux' ? {
-      virtualMachineConfiguration: {
-        imageReference: {
-          publisher: 'Canonical'
-          offer: '0001-com-ubuntu-server-jammy'
-          sku: '22_04-lts-gen2'
-          version: 'latest'
-        }
-        nodeAgentSkuId: 'batch.node.ubuntu 22.04'
-      }
-    } : {
-      virtualMachineConfiguration: {
-        imageReference: {
-          publisher: 'MicrosoftWindowsServer'
-          offer: 'WindowsServer'
-          sku: '2022-datacenter'
-          version: 'latest'
-        }
-        nodeAgentSkuId: 'batch.node.windows amd64'
-      }
+    deploymentConfiguration: {
+      virtualMachineConfiguration: poolImages[osType]
     }
     scaleSettings: enableAutoScale ? {
       autoScale: {
