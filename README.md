@@ -20,6 +20,10 @@ The [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architec
 - Track implementation status in a machine-readable catalog (`catalog/azure-architecture-catalog.yaml`)
 - Provide detailed documentation in each solution folder
 
+## Refreshing an existing starter
+
+Follow the [starter refresh runbook and validation checklist](STARTER_VALIDATION.md) for the Terraform and Bicep pair. It covers how to split the work across Codex sessions, run checks, document evidence, and land verified changes on private `main`. Use [the backlog](BACKLOG.md) for gaps and blocked work.
+
 ## Folder Convention
 
 ```text
