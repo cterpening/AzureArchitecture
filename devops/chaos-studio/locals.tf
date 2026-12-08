@@ -1,4 +1,5 @@
 ﻿locals {
+  experiment_name = "exp-${var.workload}-${var.environment}"
   log_retention_days = var.log_retention_days
   location           = var.location
   resource_group_name = "rg-${var.workload}-${var.environment}"

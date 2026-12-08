@@ -53,7 +53,7 @@ resource "azurerm_resource_group_template_deployment" "nexus_cluster" {
       {
         type       = "Microsoft.NetworkCloud/clusters"
         apiVersion = "2023-07-01"
-        name       = "nexus-cluster-${var.environment}"
+        name       = local.nexus_cluster_name
         location   = local.location
         tags       = local.tags
         extendedLocation = {

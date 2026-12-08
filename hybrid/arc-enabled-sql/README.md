@@ -84,3 +84,7 @@ Invoke-WebRequest -Uri https://aka.ms/AzureArcData -OutFile .\AzureArcData.ps1
 | Owner | platform-team@example.com |
 | CostCenter | CC-HYBRID-002 |
 | DataClassification | Confidential |
+
+## Terraform diagnostics
+
+Terraform provisions Azure-side assessment infrastructure. Register the SQL Server and Arc-enabled machine separately before configuring server-specific telemetry. Terraform omits the previously invalid resource-level diagnostic setting. If an earlier configuration already managed `azurerm_monitor_diagnostic_setting.main[0]`, inspect the plan before updating. Removing that resource from configuration plans deletion of its managed diagnostic setting. [Azure Monitor resource log index](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)

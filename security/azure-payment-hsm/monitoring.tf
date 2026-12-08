@@ -19,19 +19,3 @@ resource "azurerm_log_analytics_workspace" "main" {
   retention_in_days   = 30
   tags                = local.tags
 }
-
-resource "azurerm_monitor_diagnostic_setting" "main" {
-  count = var.enable_monitoring ? 1 : 0
-  name                       = "diag-azure-payment-hsm"
-  target_resource_id         = azurerm_payment_hsm.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
-
-  enabled_log {
-    category_group = "allLogs"
-  }
-
-  metric {
-    category = "AllMetrics"
-    enabled  = true
-  }
-}

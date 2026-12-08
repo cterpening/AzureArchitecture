@@ -37,3 +37,9 @@ terraform plan
 - Key Vault Premium tier required for HSM-backed keys (CMK)
 - `purge_protection_enabled = true` prevents vault deletion for 90 days
 - Bicep uses `targetScope = 'subscription'` for resource group creation
+
+## Terraform diagnostics
+
+With monitoring enabled, Terraform sends the landing zone vault's AuditEvent logs and platform metrics to its workspace. The scope of this diagnostic setting is the vault. The root currently contains placeholder tenant and subscription IDs; substitute the intended values before any live deployment. If an earlier configuration already managed `azurerm_monitor_diagnostic_setting.main[0]`, inspect the plan before updating. Changing the target resource ID can replace the managed diagnostic setting. [Azure Monitor resource log index](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)
+
+Run `terraform init -backend=false`, `terraform validate` and `terraform test` locally. The diagnostic mock plans use Terraform CLI 1.11 or newer for plan-time ID overrides.

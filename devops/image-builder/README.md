@@ -39,3 +39,7 @@ terraform init && terraform validate && terraform plan
 - Add more `customize` steps for your security baseline (CIS benchmarks, etc.)
 - Add Windows image definitions for Windows Server 2022
 - Set replication regions list for multi-region image distribution
+
+## Terraform diagnostics
+
+Image Builder uses Microsoft.VirtualMachineImages/imageTemplates through an ARM deployment. The Azure Monitor index lists no resource log category for image templates. Inspect the build output in the Image Builder staging resource group. Terraform omits the previously invalid resource-level diagnostic setting. If an earlier configuration already managed `azurerm_monitor_diagnostic_setting.main[0]`, inspect the plan before updating. Removing that resource from configuration plans deletion of its managed diagnostic setting. [Azure Monitor resource log index](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)

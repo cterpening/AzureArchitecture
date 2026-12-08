@@ -15,11 +15,11 @@ resource "azurerm_log_analytics_workspace" "main" {
 resource "azurerm_monitor_diagnostic_setting" "main" {
   count = var.enable_monitoring ? 1 : 0
   name                       = "diag-sovereign-landing-zone"
-  target_resource_id         = azurerm_management_group.main.id
+  target_resource_id         = azurerm_key_vault.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
-    category_group = "allLogs"
+    category = "AuditEvent"
   }
 
   metric {
