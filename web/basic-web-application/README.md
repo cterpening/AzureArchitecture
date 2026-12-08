@@ -31,8 +31,12 @@ For Terraform, preview destruction using the lab's original state and inputs. Th
 
 ## Offline checks
 
-For Terraform, run `terraform init -backend=false`, `terraform validate`, and `terraform test`. The plans use mock providers to cover B1/S0, HTTPS, staging opt-in, and disabling all monitoring without leaving Application Insights references. Tested with Terraform 1.13.5 and AzureRM 3.117.1.
+For Terraform, run `terraform init -backend=false`, `terraform validate`, and `terraform test`. The plans use mock providers to cover B1/S0, HTTPS, staging opt-in, and disabling all monitoring without leaving Application Insights references. Tested with Terraform 1.13.5 and AzureRM 4.58.0.
 
 Run `python3 bicep/tests/validate.py` from this starter with Bicep CLI on your path.
 
 Apply the [starter validation checklist](../../STARTER_VALIDATION.md). Cover the shared default SKUs, HTTPS-only settings, and staging-slot opt-in in both formats. Record the SQL firewall posture and monitoring differences explicitly; don't treat the existing broad rule as a required security invariant.
+
+## Runtime upgrade
+
+The Linux app, staging slot and sample application use .NET 10 LTS. Update your Terraform lock with `terraform init -upgrade` in a reviewed checkout when moving from AzureRM 3.x. Supply the target subscription ID and review the plan for existing apps and Key Vault policies before applying. Deploy matching application binaries when switching the host runtime. [Azure App Service .NET guidance](https://learn.microsoft.com/azure/app-service/configure-language-dotnetcore)

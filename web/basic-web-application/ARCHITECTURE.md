@@ -58,7 +58,7 @@ External Users ──HTTPS──▶ App Service ──SQL──▶ Azure SQL Dat
 
 **Configuration**:
 - OS: Linux
-- Runtime: .NET 6.0/7.0/8.0
+- The Linux web app and its optional staging slot default to .NET 10 LTS.
 - SKU: B1 (Basic) for dev, S1+ for production
 - Always On: Enabled for production workloads
 - HTTPS Only: Enforced

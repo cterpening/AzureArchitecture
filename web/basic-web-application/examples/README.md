@@ -1,6 +1,6 @@
 # Basic Web Application - Example Code
 
-This directory contains a simple .NET 8.0 web application that demonstrates the basic web application architecture pattern.
+This directory contains a simple .NET 10.0 web application that demonstrates the basic web application architecture pattern.
 
 ## Overview
 
@@ -13,7 +13,7 @@ This is a minimal API application that:
 
 ## Prerequisites
 
-- .NET 8.0 SDK
+- .NET 10.0 SDK
 - Azure SQL Database (deployed via Terraform or Bicep)
 - Application Insights instance
 

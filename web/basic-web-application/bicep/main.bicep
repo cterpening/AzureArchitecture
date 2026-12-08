@@ -77,8 +77,9 @@ param appServiceAlwaysOn bool = false
   '6.0'
   '7.0'
   '8.0'
+  '10.0'
 ])
-param dotnetVersion string = '8.0'
+param dotnetVersion string = '10.0'
 
 @description('Environment name')
 @allowed([

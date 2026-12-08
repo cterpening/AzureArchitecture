@@ -27,7 +27,7 @@ def main():
         template = json.loads(output.read_text(encoding="utf-8-sig"))
     definitions = template["parameters"]
     sample = json.loads((root / "parameters.example.json").read_text(encoding="utf-8-sig"))["parameters"]
-    for name, expected in (("appServiceSku", "B1"), ("databaseSku", "S0"), ("enableStagingSlot", False)):
+    for name, expected in (("appServiceSku", "B1"), ("databaseSku", "S0"), ("enableStagingSlot", False), ("dotnetVersion", "10.0")):
         require(definitions[name]["defaultValue"] == expected, f"{name}: unexpected template default")
         require(sample.get(name, {"value": expected})["value"] == expected,
                 f"{name}: sample disagrees with the expected default")
@@ -35,6 +35,9 @@ def main():
     resources = {resource["type"]: resource for resource in template["resources"]}
     app = resources["Microsoft.Web/sites"]
     slot = resources["Microsoft.Web/sites/slots"]
+    for site in (app, slot):
+        require(site["properties"]["siteConfig"]["linuxFxVersion"] == "[format('DOTNETCORE|{0}', parameters('dotnetVersion'))]",
+                "Both deployment slots must follow the selected .NET runtime")
     require(app["properties"]["httpsOnly"] is True and slot["properties"]["httpsOnly"] is True,
             "App and staging slot must both be HTTPS-only")
     require(slot.get("condition") == "[parameters('enableStagingSlot')]",

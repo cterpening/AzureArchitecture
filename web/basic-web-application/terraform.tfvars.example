@@ -29,7 +29,7 @@ database_zone_redundant = false
 # App Service Configuration
 app_service_sku       = "B1"  # B1, S1, P1v2, P2v2, etc.
 app_service_always_on = false # Set to true for production (requires S1 or higher)
-dotnet_version        = "8.0"
+dotnet_version        = "10.0"
 environment           = "Development"
 health_check_path     = "/health"
 enable_staging_slot   = false # Set to true to enable staging slot

@@ -24,7 +24,8 @@ resource "azurerm_linux_web_app" "main" {
       dotnet_version = var.dotnet_version
     }
 
-    health_check_path = var.health_check_path
+    health_check_path                 = var.health_check_path
+    health_check_eviction_time_in_min = var.health_check_path == null ? null : 10
   }
 
   app_settings = merge(
