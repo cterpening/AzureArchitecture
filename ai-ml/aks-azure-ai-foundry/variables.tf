@@ -72,7 +72,7 @@ variable "gpu_node_vm_sku" {
 variable "kubernetes_version" {
   description = "AKS Kubernetes version"
   type        = string
-  default     = "1.29"
+  default     = null
 }
 
 variable "openai_deployments" {

@@ -5,4 +5,4 @@ owner               = "data-team"
 cost_center         = "CC-000"
 data_classification = "Confidential"
 sql_admin_login     = "sqladmin"
-sql_admin_password  = "P@ssw0rd1234!"
+# Provide TF_VAR_sql_admin_password from your secret store before planning.

@@ -20,6 +20,7 @@ import json
 import os
 from pathlib import Path
 import re
+import secrets
 import shutil
 import subprocess
 import tempfile
@@ -69,10 +70,12 @@ def shared_suite(work, root, source):
         "sap_sid": "AUD", "subscription_id": "00000000-0000-0000-0000-000000000001",
         "sql_aad_admin_object_id": "00000000-0000-0000-0000-000000000002",
         "agent_public_key_certificate": "AQAB",
+        "service_principal_client_id": "00000000-0000-0000-0000-000000000004",
     }
     # Values only reach mocked providers in the temporary copy.
-    for name in ("sql_admin_password", "synapse_sql_password", "admin_password", "vpn_shared_key"):
-        fixture[name] = "Mock-Provider-Test-Only-92!"
+    for name in required:
+        if name.endswith(("password", "shared_key", "client_secret", "access_token")):
+            fixture[name] = secrets.token_urlsafe(24) + "Aa9!"
     for name in ("ssh_public_key", "admin_ssh_public_key"):
         fixture[name] = (REPO / "scripts" / "fixtures" / "terraform-test.pub").read_text().strip()
     missing = required - fixture.keys()

@@ -1,17 +1,17 @@
-project_name   = "aksfoundry"
-environment    = "dev"
-location       = "eastus"
-owner          = "AI-Team"
-cost_center    = "AI-ML"
+project_name = "aksfoundry"
+environment  = "dev"
+location     = "eastus"
+owner        = "AI-Team"
+cost_center  = "AI-ML"
 
-kubernetes_version  = "1.29"
-cpu_node_count      = 2
-cpu_node_vm_sku     = "Standard_D4s_v3"
-enable_gpu_nodes    = false
+# Omit kubernetes_version to let AKS recommend a version for this region.
+cpu_node_count   = 2
+cpu_node_vm_sku  = "Standard_D4s_v3"
+enable_gpu_nodes = false
 
-vnet_address_space  = ["10.30.0.0/16"]
-aks_subnet_prefix   = "10.30.1.0/24"
-pod_subnet_prefix   = "10.30.2.0/24"
+vnet_address_space = ["10.30.0.0/16"]
+aks_subnet_prefix  = "10.30.1.0/24"
+pod_subnet_prefix  = "10.30.2.0/24"
 
 openai_deployments = [
   { name = "gpt-4o", model = "gpt-4o", version = "2024-05-13", capacity = 10 },
@@ -19,4 +19,4 @@ openai_deployments = [
 ]
 
 log_retention_days = 30
-tags = { UseCase = "GenAI" }
+tags               = { UseCase = "GenAI" }

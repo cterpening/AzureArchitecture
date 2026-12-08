@@ -81,3 +81,7 @@ kubectl annotate serviceaccount workload-sa \
 | Owner | platform-team@example.com |
 | CostCenter | CC-K8S-001 |
 | DataClassification | Internal |
+
+## Terraform Kubernetes version
+
+Fresh clusters use the AKS recommended version for their region. To keep an explicit version on an existing cluster, set `kubernetes_version` to its supported version and review the plan before upgrading. [AKS version support](https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions)

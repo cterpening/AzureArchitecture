@@ -13,7 +13,7 @@ resource "azurerm_mysql_flexible_server" "main" {
   resource_group_name    = azurerm_resource_group.main.name
   location               = azurerm_resource_group.main.location
   administrator_login    = "mysqladmin"
-  administrator_password = "P@ssw0rd1234!"
+  administrator_password = var.admin_password
   sku_name               = "GP_Standard_D2ds_v4"
   version                = "8.0.21"
   zone                   = "1"

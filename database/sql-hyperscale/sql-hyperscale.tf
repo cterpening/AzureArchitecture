@@ -14,7 +14,7 @@ resource "azurerm_mssql_server" "main" {
   location                     = azurerm_resource_group.main.location
   version                      = "12.0"
   administrator_login          = "sqladmin"
-  administrator_login_password = "P@ssw0rd1234!"
+  administrator_login_password = var.sql_admin_password
   tags                         = local.tags
 
   identity {

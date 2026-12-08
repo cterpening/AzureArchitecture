@@ -2,7 +2,7 @@
 # Copy this file to terraform.tfvars and customize the values
 
 # Basic Configuration
-project_name = "openai-chat"
+project_name = "openaichat"
 environment  = "dev"
 location     = "eastus"
 
@@ -16,37 +16,37 @@ tags = {
 # Azure OpenAI Configuration
 # Use gpt-4o (latest) or gpt-4o-mini (cost-optimized) for new deployments.
 # Legacy versions (gpt-4 0613, gpt-35-turbo 0301) are deprecated — do not use for new workloads.
-openai_sku_name            = "S0"
-gpt_model_name             = "gpt-4o"
-gpt_model_version          = "2024-11-20"
-gpt_deployment_capacity    = 10
-embedding_model_name       = "text-embedding-3-large"
-embedding_model_version    = "1"
+openai_sku_name               = "S0"
+gpt_model_name                = "gpt-4o"
+gpt_model_version             = "2024-11-20"
+gpt_deployment_capacity       = 10
+embedding_model_name          = "text-embedding-3-large"
+embedding_model_version       = "1"
 embedding_deployment_capacity = 10
 
 # Cognitive Search Configuration
-search_sku                 = "standard"
-search_replica_count       = 1
-search_partition_count     = 1
-enable_semantic_search     = true
+search_sku             = "standard"
+search_replica_count   = 1
+search_partition_count = 1
+enable_semantic_search = true
 
 # Cosmos DB Configuration
-cosmos_consistency_level   = "Session"
+cosmos_consistency_level = "Session"
 
 # Storage Configuration
-storage_replication_type   = "LRS"
+storage_replication_type = "LRS"
 
 # App Service Configuration
-app_service_sku            = "P1v3"
+app_service_sku = "P1v3"
 
 # Networking Configuration
-enable_private_endpoints   = false
-vnet_address_space         = "10.0.0.0/16"
-allowed_ip_addresses       = []
-allowed_origins            = ["*"]
+enable_private_endpoints = false
+vnet_address_space       = "10.0.0.0/16"
+allowed_ip_addresses     = []
+allowed_origins          = ["*"]
 
 # Security Configuration
-enable_content_safety      = false
+enable_content_safety = false
 
 # Monitoring Configuration
-log_retention_days         = 30
+log_retention_days = 30

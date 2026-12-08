@@ -33,3 +33,10 @@ variable "log_retention_days" {
   type        = number
   default     = 30
 }
+
+variable "sql_admin_password" {
+  description = "SQL administrator password."
+  type        = string
+  nullable    = false
+  sensitive   = true
+}

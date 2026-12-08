@@ -36,3 +36,7 @@ terraform init && terraform validate && terraform plan
 - Upgrade to Standard SKU for multiple node types and zone redundancy
 - Add additional node types for stateless services
 - Configure custom certificates for cluster security
+
+## Terraform credentials
+
+Inject `TF_VAR_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.

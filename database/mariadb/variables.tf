@@ -43,8 +43,8 @@ variable "admin_username" {
 variable "admin_password" {
   description = "Admin login password (sensitive)."
   type        = string
-  default     = "P@ssw0rd123!"
   sensitive   = true
+  nullable    = false
 }
 
 variable "sku_name" {

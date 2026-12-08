@@ -95,3 +95,7 @@ az deployment group create \
 - Private endpoint not configured — add `azurerm_private_endpoint` for VNet-connected scenarios
 - Elastic Job Agent not configured — add for cross-database job orchestration
 - Read replica / geo-replication not configured
+
+## Terraform credentials
+
+Inject `TF_VAR_sql_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.

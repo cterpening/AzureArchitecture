@@ -5,4 +5,4 @@ owner               = "platform-team"
 cost_center         = "CC-000"
 data_classification = "Internal"
 admin_username      = "sfadmin"
-admin_password      = "Password1234!"
+# Provide TF_VAR_admin_password from your secret store before planning.

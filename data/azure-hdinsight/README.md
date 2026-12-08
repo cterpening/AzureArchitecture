@@ -17,3 +17,7 @@ Azure HDInsight is a managed cloud service for open-source analytics frameworks.
 ## References
 
 - [Azure HDInsight overview](https://learn.microsoft.com/en-us/azure/hdinsight/hdinsight-overview)
+
+## Terraform credentials
+
+Inject `TF_VAR_gateway_password`, `TF_VAR_node_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.

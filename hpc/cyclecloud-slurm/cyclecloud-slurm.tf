@@ -59,7 +59,7 @@ resource "azurerm_linux_virtual_machine" "cyclecloud" {
   size                            = "Standard_D4s_v3"
   admin_username                  = "hpcadmin"
   disable_password_authentication = false
-  admin_password                  = "P@ssw0rd1234!"
+  admin_password                  = var.admin_password
   tags                            = local.tags
 
   network_interface_ids = [azurerm_network_interface.cyclecloud.id]

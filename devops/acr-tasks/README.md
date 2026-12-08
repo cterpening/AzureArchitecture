@@ -12,3 +12,7 @@ Pattern #253 — Deploy ACR Standard with a build task that auto-builds a Docker
 ## Notes
 - Replace `context_access_token` with a real GitHub PAT in production
 - ACR Tasks support multi-step YAML tasks, base image updates, and event triggers
+
+## Terraform credentials
+
+Inject `TF_VAR_context_access_token` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.

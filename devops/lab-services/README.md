@@ -45,3 +45,7 @@ az deployment group create \
 
 - [Azure Lab Services overview](https://learn.microsoft.com/en-us/azure/lab-services/lab-services-overview)
 - [Lab Plans](https://learn.microsoft.com/en-us/azure/lab-services/concept-lab-plan)
+
+## Terraform credentials
+
+Inject `TF_VAR_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.

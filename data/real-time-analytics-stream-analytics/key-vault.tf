@@ -41,7 +41,7 @@ resource "azurerm_key_vault_secret" "sql_connection_string" {
   count = var.enable_key_vault && var.enable_sql_output ? 1 : 0
 
   name         = "sql-connection-string"
-  value        = "Server=tcp:${azurerm_mssql_server.main[0].fully_qualified_domain_name},1433;Initial Catalog=${azurerm_mssql_database.main[0].name};Persist Security Info=False;User ID=${local.sql_admin_login};Password=${random_password.sql_admin[0].result};MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;"
+  value        = "Server=tcp:${azurerm_mssql_server.main[0].fully_qualified_domain_name},1433;Initial Catalog=${azurerm_mssql_database.main[0].name};Persist Security Info=False;User ID=${local.sql_admin_login};Password=${azurerm_mssql_server.main[0].administrator_login_password};MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;"
   key_vault_id = azurerm_key_vault.main[0].id
 }
 

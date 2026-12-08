@@ -42,3 +42,10 @@ variable "workload" {
   type    = string
   default = "acr-tasks"
 }
+
+variable "context_access_token" {
+  description = "Read token for the container build source repository."
+  type        = string
+  nullable    = false
+  sensitive   = true
+}

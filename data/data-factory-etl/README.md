@@ -98,3 +98,7 @@ az deployment group create \
 - Self-hosted integration runtime not configured — add `azurerm_data_factory_integration_runtime_self_hosted` for on-premises sources
 - Trigger definitions (schedule, tumbling window) not included — add `azurerm_data_factory_trigger_schedule`
 - Pipeline definitions require ADF Studio or ARM template pipelines — this IaC provisions the infrastructure
+
+## Terraform credentials
+
+Inject `TF_VAR_sql_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.

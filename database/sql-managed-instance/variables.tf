@@ -65,7 +65,7 @@ variable "sqlmi_admin_login" {
 variable "sqlmi_admin_password" {
   type      = string
   sensitive = true
-  default   = "ChangeMe123!"
+  nullable  = false
 }
 
 variable "sqlmi_sku" {

@@ -37,7 +37,7 @@ resource "azurerm_hdinsight_hadoop_cluster" "main" {
   }
 
   gateway {
-    password = "HdiGateway@123!"
+    password = var.gateway_password
     username = "hdiadmin"
   }
 
@@ -51,18 +51,18 @@ resource "azurerm_hdinsight_hadoop_cluster" "main" {
     head_node {
       vm_size  = "Standard_D3_V2"
       username = "hdissh"
-      password = "HdiSsh@123!"
+      password = var.node_password
     }
     worker_node {
       target_instance_count = 2
       vm_size               = "Standard_D3_V2"
       username              = "hdissh"
-      password              = "HdiSsh@123!"
+      password              = var.node_password
     }
     zookeeper_node {
       vm_size  = "Standard_A2_V2"
       username = "hdissh"
-      password = "HdiSsh@123!"
+      password = var.node_password
     }
   }
 

@@ -12,3 +12,7 @@ Pattern #257 — Deploy MySQL Flexible Server with Zone-Redundant HA, geo-redund
 - `ZoneRedundant` HA: primary in Zone 1, synchronous standby in Zone 2
 - Geo-redundant backup: enables cross-region restore capability
 - Failover is automatic (~60-120 seconds RTO)
+
+## Terraform credentials
+
+Inject `TF_VAR_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.

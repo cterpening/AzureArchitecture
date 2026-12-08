@@ -353,3 +353,5 @@ For issues and questions:
 ## License
 
 This implementation is provided as-is under the MIT License.
+
+Set `TF_VAR_sql_admin_password` to reuse a SQL credential or omit it to generate one. The Stream Analytics SQL output and Key Vault connection string use the same password as the SQL server.

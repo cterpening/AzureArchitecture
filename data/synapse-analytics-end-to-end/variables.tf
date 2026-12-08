@@ -63,7 +63,7 @@ variable "synapse_admin_password" {
   description = "Synapse SQL admin password"
   type        = string
   sensitive   = true
-  default     = "ChangeMe123!"
+  nullable    = false
 }
 
 variable "storage_replication" {

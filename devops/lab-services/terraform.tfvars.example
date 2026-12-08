@@ -1,5 +1,7 @@
-location     = "eastus2"
-environment  = "dev"
-workload     = "labsvc"
-owner        = "education-team@example.com"
-cost_center  = "CC-EDU-001"
+location    = "eastus2"
+environment = "dev"
+workload    = "labsvc"
+owner       = "education-team@example.com"
+cost_center = "CC-EDU-001"
+
+# Provide TF_VAR_admin_password from your secret store before planning.

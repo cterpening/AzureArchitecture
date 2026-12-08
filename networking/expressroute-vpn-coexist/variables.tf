@@ -62,7 +62,7 @@ variable "shared_key" {
   description = "Pre-shared key for the VPN connection"
   type        = string
   sensitive   = true
-  default     = "changeme-use-keyvault"
+  nullable    = false
 }
 
 variable "enable_expressroute" {

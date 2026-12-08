@@ -1,7 +1,5 @@
 location              = "eastus2"
 environment           = "dev"
-workload              = "govexempt"
 owner                 = "governance-team"
 cost_center           = "CC-000"
-data_classification   = "Internal"
 exemption_expiry_date = "2026-12-31T00:00:00Z"

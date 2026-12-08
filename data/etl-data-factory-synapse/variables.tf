@@ -37,3 +37,10 @@ variable "workload" {
   type    = string
   default = "etl-adf-syn"
 }
+
+variable "sql_admin_password" {
+  description = "SQL administrator password."
+  type        = string
+  nullable    = false
+  sensitive   = true
+}

@@ -45,7 +45,7 @@ resource "azurerm_lab_service_lab" "this" {
   virtual_machine {
     admin_user {
       username = "labadmin"
-      password = "LabAdmin123!"
+      password = var.admin_password
     }
     image_reference {
       offer     = "WindowsServer"

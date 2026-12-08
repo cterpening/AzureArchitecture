@@ -37,3 +37,7 @@ terraform plan
 - Service principal must be pre-created and granted `Contributor` on the VNet
 - ARO provisions a separate managed resource group for cluster infrastructure
 - Worker count is 3 by default (minimum for HA)
+
+## Terraform credentials
+
+Provide `TF_VAR_service_principal_client_id` for the OpenShift application and inject `TF_VAR_service_principal_client_secret` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.

@@ -200,3 +200,7 @@ az monitor action-group update \
 | **Total (dev, no optional features)** | **~$340/mo** |
 
 Production costs scale primarily with AKS node count, Cosmos RU provisioning, and Event Hubs throughput units.
+
+## Terraform Kubernetes version
+
+Fresh clusters use the AKS recommended version for their region. To keep an explicit version on an existing cluster, set `aks_kubernetes_version` to its supported version and review the plan before upgrading. [AKS version support](https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions)

@@ -77,3 +77,7 @@ terraform apply -var-file=terraform.tfvars.example -var="admin_password=<secure-
 - VNet service endpoint or Private Endpoint not included
 - Firewall rules not included (public access disabled)
 - **Migration path**: Azure Database for MariaDB → Azure Database for MySQL Flexible Server
+
+## Terraform credentials
+
+Inject `TF_VAR_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.

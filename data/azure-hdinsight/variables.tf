@@ -33,3 +33,17 @@ variable "log_retention_days" {
   type        = number
   default     = 30
 }
+
+variable "gateway_password" {
+  description = "Password for the HDInsight HTTPS gateway administrator."
+  type        = string
+  nullable    = false
+  sensitive   = true
+}
+
+variable "node_password" {
+  description = "SSH password for the HDInsight cluster nodes."
+  type        = string
+  nullable    = false
+  sensitive   = true
+}

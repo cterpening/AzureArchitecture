@@ -113,7 +113,7 @@ variable "admin_password" {
   description = "Local admin password for session hosts"
   type        = string
   sensitive   = true
-  default     = "ChangeMe123!"
+  nullable    = false
 }
 
 variable "domain_name" {

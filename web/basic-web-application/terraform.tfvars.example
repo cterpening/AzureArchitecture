@@ -1,3 +1,6 @@
+# Replace this example subscription ID before deploying.
+subscription_id = "00000000-0000-0000-0000-000000000001"
+
 # Basic Web Application - Terraform Variables Example
 # Copy this file to terraform.tfvars and update with your values
 
@@ -16,14 +19,14 @@ tags = {
 }
 
 # SQL Server Configuration
-sql_admin_username       = "sqladmin"
-sql_aad_admin_login      = "admin@yourdomain.com"
-sql_aad_admin_object_id  = "00000000-0000-0000-0000-000000000000"
+sql_admin_username      = "sqladmin"
+sql_aad_admin_login     = "admin@yourdomain.com"
+sql_aad_admin_object_id = "00000000-0000-0000-0000-000000000000"
 
 # Database Configuration
 database_name           = "AppDatabase"
 database_max_size_gb    = 2
-database_sku            = "S0"  # Basic, S0, S1, P1, etc.
+database_sku            = "S0" # Basic, S0, S1, P1, etc.
 database_zone_redundant = false
 
 # App Service Configuration

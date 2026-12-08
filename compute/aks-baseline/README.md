@@ -63,7 +63,7 @@ The AKS baseline architecture implements a production-ready Kubernetes cluster w
 ## Architecture Components
 
 ### AKS Cluster Configuration
-- **Kubernetes Version**: Latest stable version (1.27+)
+- **Kubernetes Version**: AKS recommended version for the target region
 - **Network Plugin**: Azure CNI for advanced networking
 - **Network Policy**: Azure Network Policy or Calico
 - **Load Balancer**: Standard SKU load balancer
@@ -342,3 +342,7 @@ kubectl apply -f examples/ingress.yaml
 - [AKS Security Best Practices](https://learn.microsoft.com/en-us/azure/aks/security-best-practices)
 - [AKS Networking Concepts](https://learn.microsoft.com/en-us/azure/aks/concepts-network)
 - [AKS Monitoring](https://learn.microsoft.com/en-us/azure/aks/monitor-aks)
+
+## Terraform Kubernetes version
+
+Fresh clusters use the AKS recommended version for their region. To keep an explicit version on an existing cluster, set `kubernetes_version` to its supported version and review the plan before upgrading. [AKS version support](https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions)

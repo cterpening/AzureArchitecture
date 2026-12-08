@@ -43,7 +43,7 @@ resource "azurerm_linux_virtual_machine" "sgx" {
   size                            = "Standard_DC2s_v3"
   admin_username                  = "azureadmin"
   disable_password_authentication = false
-  admin_password                  = "P@ssw0rd1234!"
+  admin_password                  = var.admin_password
   tags                            = local.tags
 
   network_interface_ids = [
