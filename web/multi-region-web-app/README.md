@@ -190,7 +190,7 @@ az sql server list --resource-group <rg-name> --output table
 
 ## Offline verification
 
-Run `terraform init -backend=false`, `terraform validate`, and `terraform test` (Terraform 1.7+ for mock providers). The tests use mock plans for default routing, monitoring off with staging kept, and staging off. These checks do not deploy to Azure or prove live TLS, regional failover, data recovery, or parity across formats. Bicep always provisions its monitoring workspace and Application Insights; it does not add Terraform's App Service diagnostic settings.
+Run `terraform init -backend=false`, `terraform validate`, and `terraform test` (Terraform 1.7+ for mock providers). The tests use mock plans for default routing, monitoring off with staging kept, and staging off. Run `python bicep/tests/validate.py` with the standalone Bicep CLI on PATH. The Bicep check compiles the documented entry point, `bicep/main.bicep`, and inspects its template. These checks do not deploy to Azure or prove live TLS, regional failover, data recovery, or parity across formats. Bicep always provisions its monitoring workspace and Application Insights; it does not add Terraform's App Service diagnostic settings.
 
 ## Cost Considerations
 - Cost is approximately doubled versus a single-region deployment because app and data tiers exist in both regions
@@ -199,6 +199,7 @@ Run `terraform init -backend=false`, `terraform validate`, and `terraform test` 
 - Staging slots and higher SKUs increase baseline spend
 
 ## Known Gaps
+- The default .NET 8 runtime reached end of upstream support on November 10, 2026 ([Microsoft .NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)). Treat this as a reference starter until a supported runtime is validated in both App Service and the Terraform provider, then updated in both implementations.
 - SQL failover groups and geo-replication are not included by default
 - No Front Door or Application Gateway WAF layer is included
 - No shared distributed cache or session store is included

@@ -118,6 +118,10 @@ curl --fail https://<regional-app-hostname>/health
 
 The application must serve the configured health path. The template does not bind a custom hostname or TLS certificate in either region, so the Traffic Manager DNS label alone is not a verified HTTPS endpoint. See [Microsoft's custom domain setup](https://learn.microsoft.com/en-us/azure/app-service/web-sites-traffic-manager-custom-domain-name).
 
+## Offline check
+
+From the starter root, run `python bicep/tests/validate.py` with the standalone Bicep CLI on PATH. It compiles only `main.bicep` and checks the generated routing, probes, endpoints, and optional HTTPS slots without deploying. The other Bicep files are not covered by this test.
+
 ## Operational Notes
 
 - Traffic Manager provides DNS-based failover, not proxy-based traffic steering
