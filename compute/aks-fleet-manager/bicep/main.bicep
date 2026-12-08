@@ -49,7 +49,7 @@ resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
   }
 }
 
-resource fleetManager 'Microsoft.ContainerService/fleets@2023-10-15' = {
+resource fleetManager 'Microsoft.ContainerService/fleets@2024-04-01' = {
   name: fleetName
   location: location
   tags: commonTags

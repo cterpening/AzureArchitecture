@@ -81,16 +81,24 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
     minimumTlsVersion: 'TLS1_2'
     supportsHttpsTrafficOnly: true
     allowBlobPublicAccess: true
+  }
+}
+
+resource blobService 'Microsoft.Storage/storageAccounts/blobServices@2025-08-01' = {
+  parent: storageAccount
+  name: 'default'
+  properties: {
     staticWebsite: {
       enabled: true
       indexDocument: 'index.html'
-      error404Document: '404.html'
+      errorDocument404Path: '404.html'
     }
   }
 }
 
 resource mediaContainer 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-01-01' = {
-  name: '${storageAccount.name}/default/media'
+  parent: blobService
+  name: 'media'
   properties: {
     publicAccess: 'Blob'
   }

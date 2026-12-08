@@ -7,6 +7,9 @@ param owner string = 'media-team@example.com'
 @description('Cost center')
 param costCenter string = 'CC-MEDIA-001'
 
+@description('Resource ID of the Standard general-purpose v2 storage account for Video Indexer.')
+param storageAccountId string
+
 var tags = {
   Environment: environment
   Workload: 'videoindexer'
@@ -24,7 +27,9 @@ resource videoIndexer 'Microsoft.VideoIndexer/accounts@2024-01-01' = {
     type: 'SystemAssigned'
   }
   properties: {
-    tenantId: subscription().tenantId
+    storageServices: {
+      resourceId: storageAccountId
+    }
   }
 }
 

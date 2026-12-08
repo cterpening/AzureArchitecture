@@ -46,6 +46,7 @@ resource sfCluster 'Microsoft.ServiceFabric/managedClusters@2022-10-01-preview' 
   }
   properties: {
     clusterUpgradeCadence: 'Wave0'
+    dnsName: clusterName
     adminUserName: adminUsername
     adminPassword: adminPassword
     clientConnectionPort: 19000

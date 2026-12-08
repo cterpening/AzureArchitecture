@@ -35,6 +35,8 @@ WORKLOAD_TYPES = {
     "database/mysql-flexible-server": {"Microsoft.DBforMySQL/flexibleServers/databases"},
     "devops/monitor-alerts-action-groups": {"Microsoft.Insights/actionGroups", "Microsoft.Insights/metricAlerts"},
     "disaster-recovery/backup-vault": {"Microsoft.DataProtection/backupVaults"},
+    "disaster-recovery/aks-cross-region": {"Microsoft.ContainerRegistry/registries/replications"},
+    "devops/backup-recovery-vault": {"Microsoft.RecoveryServices/vaults/backupstorageconfig"},
     "governance/sovereign-landing-zone": {"Microsoft.Authorization/policyAssignments", "Microsoft.Resources/resourceGroups"},
     "hpc/cyclecloud-hpc": {"Microsoft.Compute/virtualMachines", "Microsoft.Storage/storageAccounts"},
     "hybrid/arc-enabled-kubernetes": {"Microsoft.Kubernetes/connectedClusters", "Microsoft.KubernetesConfiguration/extensions"},
@@ -45,6 +47,7 @@ WORKLOAD_TYPES = {
     "security/managed-identity-federation": {"Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials"},
     "storage/storage-lifecycle-mgmt": {"Microsoft.Storage/storageAccounts/managementPolicies"},
     "web/app-service-autoscale": {"Microsoft.Web/sites", "Microsoft.Insights/autoscalesettings"},
+    "web/static-web-apps-cdn": {"Microsoft.Storage/storageAccounts/blobServices", "Microsoft.Cdn/profiles/endpoints"},
 }
 
 
