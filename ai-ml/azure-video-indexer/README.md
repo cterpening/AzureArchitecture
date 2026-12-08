@@ -15,4 +15,6 @@ Azure Video Indexer uses AI to extract insights from video and audio files: tran
 
 ## References
 
+Terraform sends the Video Indexer account's `Audit` and `IndexingLogs` categories to Log Analytics. Set `log_retention_days` to change the workspace retention (30 days by default). Set `enable_monitoring = false` to omit the workspace, supplementary identity and diagnostic setting. [Supported Video Indexer logs](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/supported-logs/microsoft-videoindexer-accounts-logs)
+
 - [Azure Video Indexer overview](https://learn.microsoft.com/en-us/azure/azure-video-indexer/video-indexer-overview)

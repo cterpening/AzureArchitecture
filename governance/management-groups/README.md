@@ -27,6 +27,8 @@ Tenant Root Group
 
 ## Prerequisites
 
+Terraform creates a diagnostic setting on each of the four management groups in this starter. AzAPI manages the settings through the management-group API. The workspace receives `Administrative` and `Policy` activity logs with `log_retention_days` days of retention (default 30). Set `enable_monitoring = false` to remove the four managed settings, workspace and supplementary identity. The deployment identity needs diagnostic setting permissions on the four child groups and access to the workspace. [Management group diagnostic settings API](https://learn.microsoft.com/en-us/rest/api/monitor/management-group-diagnostic-settings/create-or-update?view=rest-monitor-2020-01-01-preview)
+
 - Must run with tenant-level permissions (`User Access Administrator` or `Owner` on Tenant Root)
 
 ## Usage

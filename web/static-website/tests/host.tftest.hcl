@@ -19,6 +19,7 @@ run "default_host" {
       length(azurerm_static_web_app_custom_domain.main) == 0 &&
       length(azurerm_log_analytics_workspace.main) == 1 &&
       length(azurerm_application_insights.main) == 1 &&
+      toset([for log in azurerm_monitor_diagnostic_setting.site[0].enabled_log : log.category]) == toset(["StaticSiteDiagnosticLogs", "StaticSiteHttpLogs"]) &&
       azurerm_user_assigned_identity.main.tags["Workload"] == "StaticWebsite"
     )
     error_message = "Unexpected default host, monitoring, or identity configuration."
@@ -41,6 +42,7 @@ run "standard_host_with_domain_and_no_monitoring" {
       azurerm_static_web_app_custom_domain.main[0].domain_name == "www.example.com" &&
       azurerm_static_web_app_custom_domain.main[0].validation_type == "cname-delegation" &&
       length(azurerm_log_analytics_workspace.main) == 0 &&
+      length(azurerm_monitor_diagnostic_setting.site) == 0 &&
       length(azurerm_application_insights.main) == 0 &&
       output.application_insights_connection_string == null &&
       azurerm_user_assigned_identity.main.name == "id-static-website"
@@ -60,6 +62,7 @@ run "workspace_only" {
     condition = (
       length(azurerm_log_analytics_workspace.main) == 1 &&
       length(azurerm_application_insights.main) == 0 &&
+      length(azurerm_monitor_diagnostic_setting.site) == 1 &&
       output.application_insights_instrumentation_key == null
     )
     error_message = "Turning off Application Insights should leave the workspace."

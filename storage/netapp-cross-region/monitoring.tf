@@ -16,8 +16,22 @@ resource "azurerm_log_analytics_workspace" "main" {
   resource_group_name = azurerm_resource_group.primary.name
   location            = azurerm_resource_group.primary.location
   sku                 = "PerGB2018"
-  retention_in_days   = 30
+  retention_in_days   = var.log_retention_days
   tags                = local.tags
 }
 
-# Select supported NetApp volume metrics on a deployed volume. This starter defines account and pool resources.
+
+resource "azurerm_monitor_diagnostic_setting" "capacity_pool" {
+  for_each = var.enable_monitoring ? {
+    primary   = azurerm_netapp_pool.primary.id
+    secondary = azurerm_netapp_pool.secondary.id
+  } : {}
+  name                       = "capacity-pool-metrics"
+  target_resource_id         = each.value
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+
+  metric {
+    category = "AllMetrics"
+    enabled  = true
+  }
+}

@@ -16,8 +16,28 @@ resource "azurerm_log_analytics_workspace" "main" {
   resource_group_name = azurerm_resource_group.monitoring.name
   location            = azurerm_resource_group.monitoring.location
   sku                 = "PerGB2018"
-  retention_in_days   = 30
+  retention_in_days   = local.log_retention_days
   tags                = local.tags
 }
 
-# Management group changes are available through the Activity Log.
+resource "azapi_resource" "activity_logs" {
+  for_each = var.enable_monitoring ? {
+    platform       = azurerm_management_group.platform.id
+    workloads      = azurerm_management_group.workloads.id
+    sandbox        = azurerm_management_group.sandbox.id
+    decommissioned = azurerm_management_group.decommissioned.id
+  } : {}
+
+  type      = "Microsoft.Insights/diagnosticSettings@2020-01-01-preview"
+  name      = "management-group-activity"
+  parent_id = each.value
+  body = jsonencode({
+    properties = {
+      workspaceId = azurerm_log_analytics_workspace.main[0].id
+      logs = [
+        { category = "Administrative", enabled = true },
+        { category = "Policy", enabled = true }
+      ]
+    }
+  })
+}

@@ -7,6 +7,7 @@ locals {
   resource_group_name = "rg-azure-video-indexer-${var.environment}"
   log_analytics_name  = "log-azure-video-indexer-${var.environment}"
   identity_name       = "id-azure-video-indexer-${var.environment}"
+  video_indexer_name  = "vi-${var.environment}"
 
   tags = {
     Environment        = var.environment
