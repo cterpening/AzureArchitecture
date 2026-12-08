@@ -11,7 +11,7 @@ import sys
 import json
 import time
 import argparse
-from datetime import datetime
+from datetime import datetime, timezone
 
 
 def process_file(input_path: str, output_path: str, operation: str) -> dict:
@@ -61,7 +61,7 @@ def process_file(input_path: str, output_path: str, operation: str) -> dict:
             'output_file': output_path,
             'operation': operation,
             'elapsed_time': elapsed_time,
-            'timestamp': datetime.utcnow().isoformat()
+            'timestamp': datetime.now(timezone.utc).replace(tzinfo=None).isoformat()
         }
     
     except Exception as e:
@@ -74,7 +74,7 @@ def process_file(input_path: str, output_path: str, operation: str) -> dict:
             'operation': operation,
             'error': str(e),
             'elapsed_time': elapsed_time,
-            'timestamp': datetime.utcnow().isoformat()
+            'timestamp': datetime.now(timezone.utc).replace(tzinfo=None).isoformat()
         }
 
 
@@ -145,7 +145,7 @@ def main():
     print(f"Input: {args.input}")
     print(f"Output: {args.output}")
     print(f"Operation: {args.operation}")
-    print(f"Start time: {datetime.utcnow().isoformat()}")
+    print(f"Start time: {datetime.now(timezone.utc).replace(tzinfo=None).isoformat()}")
     print("=" * 80)
     
     # Process files
@@ -190,7 +190,7 @@ def main():
         print(f"\nResults saved to: {args.results_file}")
     
     print("=" * 80)
-    print(f"End time: {datetime.utcnow().isoformat()}")
+    print(f"End time: {datetime.now(timezone.utc).replace(tzinfo=None).isoformat()}")
     print("=" * 80)
     
     # Exit with error code if any processing failed

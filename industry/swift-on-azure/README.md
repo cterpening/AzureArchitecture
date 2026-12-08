@@ -2,15 +2,15 @@
 
 ## Summary
 
-Implements the [SWIFT Connectivity on Azure](https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-swift-cscp) pattern — an isolated network topology for SWIFT Alliance Connect Virtual messaging with dedicated HSM for key management, Key Vault Premium, Service Bus Premium for message queuing, and NSG-enforced network segmentation.
+This custom starter draws on [SWIFT Alliance Connect Virtual on Azure](https://learn.microsoft.com/en-us/industry/financial-services/architecture/swift-on-azure-vsrx-content) and provides an isolated network topology for SWIFT Alliance Connect Virtual messaging with dedicated HSM for key management, Key Vault Premium, Service Bus Premium for message queuing, and NSG-enforced network segmentation.
 
 > ⚠️ **Dedicated HSM Prerequisites**: `azurerm_dedicated_hardware_security_module` requires Dedicated HSM quota approval. HSM provisioning is not available in sandbox subscriptions. The Terraform definition validates correctly. Bicep does not include the HSM resource (deployed via ARM separately). SWIFT also requires the Alliance Connect Virtual license.
 
 ## Source
 
 - **Browse URL**: <https://learn.microsoft.com/en-us/azure/architecture/browse/>
-- **Article URL**: <https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-swift-cscp>
-- **Article Title**: SWIFT CSP-CSCF on Azure
+- **Article URL**: <https://learn.microsoft.com/en-us/industry/financial-services/architecture/swift-on-azure-vsrx-content>
+- **Article Title**: SWIFT Alliance Connect Virtual on Azure
 
 ## Category
 

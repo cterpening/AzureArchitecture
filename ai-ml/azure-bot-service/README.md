@@ -6,7 +6,7 @@ Azure Bot Service (Bot Channels Registration, F0 SKU) for connecting a conversat
 
 ## Source
 
-[Azure Bot Service overview](https://learn.microsoft.com/en-us/azure/bot-service/bot-service-overview)
+[Azure Bot Service overview](https://learn.microsoft.com/en-us/azure/bot-service/bot-overview?view=azure-bot-service-4.0)
 
 ## Category
 

@@ -64,14 +64,16 @@ foreach ($entry in $withUrl) {
     $status = "UNKNOWN"
     $code   = 0
     try {
-        $resp   = Invoke-WebRequest -Uri $entry.source -Method Head -UseBasicParsing `
-                    -TimeoutSec 10 -ErrorAction Stop
+        $resp = Invoke-WebRequest -Uri $entry.source -Method Head -UseBasicParsing `
+                    -TimeoutSec 10 -SkipHttpErrorCheck -ErrorAction Stop
+        if ($resp.StatusCode -in 403, 405, 501) {
+            $resp = Invoke-WebRequest -Uri $entry.source -Method Get -UseBasicParsing `
+                        -TimeoutSec 10 -SkipHttpErrorCheck -ErrorAction Stop
+        }
         $code   = $resp.StatusCode
         $status = if ($code -eq 200) { "OK" } else { "HTTP $code" }
     } catch {
-        $msg    = $_.Exception.Message
-        $code   = if ($_.Exception.Response) { [int]$_.Exception.Response.StatusCode } else { 0 }
-        $status = if ($code -gt 0) { "HTTP $code" } else { "ERROR: $($msg -replace '`n',' ')" }
+        $status = "ERROR: $($_.Exception.Message -replace '[\r\n]+',' ')"
     }
 
     $results.Add([PSCustomObject]@{

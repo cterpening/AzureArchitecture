@@ -1,6 +1,6 @@
 # Azure AI Foundry RAG with Azure AI Search
 
-> **Source**: [Azure Architecture Center — Build a RAG solution using Azure OpenAI and Azure AI Search](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/rag-solution-design-and-evaluation-guide)
+> **Source**: [Azure Architecture Center — Design and develop a RAG solution](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide)
 > **Category**: AI & Machine Learning
 > **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
 
@@ -172,7 +172,7 @@ After deployment, create the search index schema:
 
 ## References
 
-- [RAG solution design guide](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/rag-solution-design-and-evaluation-guide)
+- [RAG solution design guide](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide)
 - [Azure AI Search vector search](https://learn.microsoft.com/en-us/azure/search/vector-search-overview)
 - [Azure OpenAI on your data](https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/use-your-data)
 - [Semantic ranking](https://learn.microsoft.com/en-us/azure/search/semantic-search-overview)

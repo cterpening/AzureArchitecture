@@ -234,10 +234,10 @@ The [private inventory](architecture-center-inventory.json) includes every artic
 | [data/synapse-link-cosmos](../data/synapse-link-cosmos/) | [Entry](../data/synapse-link-cosmos/main.tf) | [Entry](../data/synapse-link-cosmos/bicep/main.bicep) |
 | [database/cosmos-mongodb](../database/cosmos-mongodb/) | [Entry](../database/cosmos-mongodb/main.tf) | [Entry](../database/cosmos-mongodb/bicep/main.bicep) |
 | [database/mysql-flexible-ha](../database/mysql-flexible-ha/) | [Entry](../database/mysql-flexible-ha/main.tf) | [Entry](../database/mysql-flexible-ha/bicep/main.bicep) |
-| [database/sql-database-security-module](../database/sql-database-security-module/) | Missing | Missing |
+| [database/sql-database-security-module](../database/sql-database-security-module/) | Missing | [Entry](../database/sql-database-security-module/bicep/main.bicep) |
 | [disaster-recovery/aks-cross-region](../disaster-recovery/aks-cross-region/) | [Entry](../disaster-recovery/aks-cross-region/main.tf) | [Entry](../disaster-recovery/aks-cross-region/bicep/main.bicep) |
 | [disaster-recovery/sql-auto-failover](../disaster-recovery/sql-auto-failover/) | [Entry](../disaster-recovery/sql-auto-failover/main.tf) | [Entry](../disaster-recovery/sql-auto-failover/bicep/main.bicep) |
-| [networking/network-security-module](../networking/network-security-module/) | Missing | Missing |
+| [networking/network-security-module](../networking/network-security-module/) | Missing | [Entry](../networking/network-security-module/bicep/main.bicep) |
 | [reliability/deployment-stamps](../reliability/deployment-stamps/) | [Entry](../reliability/deployment-stamps/main.tf) | [Entry](../reliability/deployment-stamps/bicep/main.bicep) |
 | [reliability/mission-critical-web](../reliability/mission-critical-web/) | [Entry](../reliability/mission-critical-web/main.tf) | [Entry](../reliability/mission-critical-web/bicep/main.bicep) |
 | [security/pim](../security/pim/) | [Entry](../security/pim/main.tf) | [Entry](../security/pim/bicep/main.bicep) |

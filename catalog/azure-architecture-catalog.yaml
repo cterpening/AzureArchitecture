@@ -1096,9 +1096,9 @@ entries:
     path: ai-ml/azure-ai-foundry-rag/
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
-      article_url: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/rag-solution-design-and-evaluation-guide
+      article_url: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide
       origin: azure-architecture-center
-      article_title: Build a RAG solution using Azure OpenAI and Azure AI Search
+      article_title: Design and develop a RAG solution
       note: Azure OpenAI (gpt-4o + ada-002) + AI Search (vector + hybrid + semantic) + Azure Functions RAG orchestrator
     implementation:
       type: terraform,bicep
@@ -2117,10 +2117,10 @@ entries:
     category: industry
     status: implemented
     path: industry/swift-on-azure
-    source: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-swift-cscp
+    source: https://learn.microsoft.com/en-us/industry/financial-services/architecture/swift-on-azure-vsrx-content
     origin: custom
     description: >
-      SWIFT CSP-CSCF compliant topology with isolated VNet, NSG deny-all, Dedicated HSM
+      Custom SWIFT connectivity topology with isolated VNet, NSG deny-all, Dedicated HSM
       (payShield10K), Key Vault Premium, Service Bus Premium with duplicate detection,
       and Confidential data classification tags.
     tags:
@@ -3710,7 +3710,7 @@ entries:
     category: ai-ml
     status: implemented
     path: ai-ml/azure-bot-service/
-    source: https://learn.microsoft.com/en-us/azure/bot-service/bot-service-overview
+    source: https://learn.microsoft.com/en-us/azure/bot-service/bot-overview?view=azure-bot-service-4.0
     origin: custom
     description: >
       Azure Bot Service (Bot Channels Registration, F0) for connecting a conversational bot to
@@ -5167,7 +5167,7 @@ entries:
     category: ai-ml
     origin: azure-architecture-center
     path: ai-ml/ai-search-semantic
-    source: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/rag-solution-design-and-evaluation-guide
+    source: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide
     description: Azure AI Search with semantic ranker enabled for improved natural-language query relevance via SystemAssigned managed identity and credential-less blob storage indexing.
     tags: [azure-ai-search, semantic-ranking, search-service, blob-indexing, rbac, ai-ml, terraform, caf]
   - id: responsible-ai-dashboard

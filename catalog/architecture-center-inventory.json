@@ -17,7 +17,7 @@
     "catalogued_folders": 251,
     "uncatalogued_folders": 18,
     "distinct_starter_folders": 269,
-    "active_folders_with_entry_points": 267,
+    "active_folders_with_entry_points": 269,
     "by_kind": {
       "architecture": 208,
       "guidance": 295,
@@ -29,8 +29,8 @@
     },
     "article_status": {
       "catalog_mapped": 21,
-      "guidance_mapped": 5,
-      "not_applicable": 292,
+      "guidance_mapped": 6,
+      "not_applicable": 291,
       "planned": 187
     },
     "catalog_status": {
@@ -39,8 +39,8 @@
       "redirect_review": 13,
       "reviewed_redirect_variant": 4,
       "scope_mismatch": 2,
-      "source_matched": 23,
-      "source_not_found": 10,
+      "source_matched": 25,
+      "source_not_found": 8,
       "source_unrecorded": 54
     }
   },
@@ -566,10 +566,13 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "ai-ml-azure-ai-foundry-rag",
+        "ai-search-semantic"
+      ],
       "id": "aac-3af9f374-a221-1037-1a5d-18c1596ad135",
       "kind": "guidance",
-      "implementation": "not_applicable"
+      "implementation": "guidance_mapped"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/secure-multitenant-rag",
@@ -7389,13 +7392,13 @@
       "catalog_id": "ai-ml-azure-ai-foundry-rag",
       "path": "ai-ml/azure-ai-foundry-rag",
       "origin": "azure-architecture-center",
-      "source": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/rag-solution-design-and-evaluation-guide",
+      "source": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
       "entry_points": {
         "terraform": "ai-ml/azure-ai-foundry-rag/main.tf",
         "bicep": "ai-ml/azure-ai-foundry-rag/bicep/main.bicep"
       },
-      "http_status": 404,
-      "source_status": "source_not_found"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+      "source_status": "source_matched"
     },
     {
       "catalog_id": "ai-ml-azure-openai-chat-baseline",
@@ -7482,13 +7485,13 @@
       "catalog_id": "ai-search-semantic",
       "path": "ai-ml/ai-search-semantic",
       "origin": "azure-architecture-center",
-      "source": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/rag-solution-design-and-evaluation-guide",
+      "source": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
       "entry_points": {
         "terraform": "ai-ml/ai-search-semantic/main.tf",
         "bicep": "ai-ml/ai-search-semantic/bicep/main.bicep"
       },
-      "http_status": 404,
-      "source_status": "source_not_found"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+      "source_status": "source_matched"
     },
     {
       "catalog_id": "aks-fleet-manager",
@@ -8562,7 +8565,7 @@
       "catalog_id": "catalog-ai-ml-azure-bot-service",
       "path": "ai-ml/azure-bot-service",
       "origin": "custom",
-      "source": "https://learn.microsoft.com/en-us/azure/bot-service/bot-service-overview",
+      "source": "https://learn.microsoft.com/en-us/azure/bot-service/bot-overview",
       "entry_points": {
         "terraform": "ai-ml/azure-bot-service/main.tf",
         "bicep": "ai-ml/azure-bot-service/bicep/main.bicep"
@@ -9614,7 +9617,7 @@
       "catalog_id": "industry-swift-on-azure",
       "path": "industry/swift-on-azure",
       "origin": "custom",
-      "source": "https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-swift-cscp",
+      "source": "https://learn.microsoft.com/en-us/industry/financial-services/architecture/swift-on-azure-vsrx-content",
       "entry_points": {
         "terraform": "industry/swift-on-azure/main.tf",
         "bicep": "industry/swift-on-azure/bicep/main.bicep"
@@ -10367,14 +10370,10 @@
       "path": "database/sql-database-security-module",
       "entry_points": {
         "terraform": null,
-        "bicep": null
+        "bicep": "database/sql-database-security-module/bicep/main.bicep"
       },
       "readme_source_urls": [],
-      "bicep_fragments_without_entry": [
-        "database/sql-database-security-module/bicep/main_part1_part1.bicep",
-        "database/sql-database-security-module/bicep/main_part1_part2.bicep",
-        "database/sql-database-security-module/bicep/main_part2.bicep"
-      ],
+      "bicep_fragments_without_entry": [],
       "readme_sources": []
     },
     {
@@ -10417,14 +10416,10 @@
       "path": "networking/network-security-module",
       "entry_points": {
         "terraform": null,
-        "bicep": null
+        "bicep": "networking/network-security-module/bicep/main.bicep"
       },
       "readme_source_urls": [],
-      "bicep_fragments_without_entry": [
-        "networking/network-security-module/bicep/main_part1.bicep",
-        "networking/network-security-module/bicep/main_part2.bicep",
-        "networking/network-security-module/bicep/main_part3.bicep"
-      ],
+      "bicep_fragments_without_entry": [],
       "readme_sources": []
     },
     {

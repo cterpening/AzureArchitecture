@@ -11,7 +11,7 @@ from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 from openai import AzureOpenAI
 from azure.search.documents import SearchClient
 from azure.cosmos import CosmosClient
-from datetime import datetime
+from datetime import datetime, timezone
 import uuid
 
 # Configure logging
@@ -202,8 +202,8 @@ def create_session(session_id: str, user_id: str):
         session = {
             'id': session_id,
             'userId': user_id,
-            'createdAt': datetime.utcnow().isoformat(),
-            'lastActivity': datetime.utcnow().isoformat()
+            'createdAt': datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),
+            'lastActivity': datetime.now(timezone.utc).replace(tzinfo=None).isoformat()
         }
         get_database().get_container_client(COSMOS_DB_SESSIONS_CONTAINER).create_item(session)
     except Exception as e:
@@ -221,7 +221,7 @@ def save_message(session_id: str, user_id: str, role: str, content: str):
             'userId': user_id,
             'role': role,
             'content': content,
-            'timestamp': datetime.utcnow().isoformat()
+            'timestamp': datetime.now(timezone.utc).replace(tzinfo=None).isoformat()
         }
         get_database().get_container_client(COSMOS_DB_MESSAGES_CONTAINER).create_item(message)
     except Exception as e:
