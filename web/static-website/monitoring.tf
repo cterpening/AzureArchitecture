@@ -30,3 +30,18 @@ resource "azurerm_user_assigned_identity" "main" {
   location            = azurerm_resource_group.main.location
   tags                = var.tags
 }
+
+resource "azurerm_monitor_diagnostic_setting" "site" {
+  count                      = var.enable_monitoring ? 1 : 0
+  name                       = "site"
+  target_resource_id         = azurerm_static_web_app.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+
+  enabled_log {
+    category = "StaticSiteDiagnosticLogs"
+  }
+
+  enabled_log {
+    category = "StaticSiteHttpLogs"
+  }
+}

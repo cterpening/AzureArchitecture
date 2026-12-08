@@ -31,7 +31,7 @@ variable "enable_monitoring" {
 variable "log_retention_days" {
   description = "Log Analytics workspace retention in days."
   type        = number
-  default     = 30
+  default     = 90
 }
 variable "workload" {
   description = "Workload name"

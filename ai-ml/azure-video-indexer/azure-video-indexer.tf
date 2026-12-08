@@ -20,7 +20,7 @@ resource "azurerm_resource_group_template_deployment" "video_indexer" {
       {
         type       = "Microsoft.VideoIndexer/accounts"
         apiVersion = "2024-01-01"
-        name       = "vi-${var.environment}"
+        name       = local.video_indexer_name
         location   = local.location
         identity = {
           type = "SystemAssigned"

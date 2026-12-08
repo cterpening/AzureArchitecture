@@ -23,4 +23,4 @@ A content deployment is separate. A GitHub Actions or Azure Pipelines workflow n
 
 Do not expose deployment tokens in ARM outputs, build logs, or public files. Terraform marks its existing output sensitive, which suppresses ordinary display but does not remove it from state. Handle the state backend accordingly. The unattached Terraform identity is not an authentication or network control.
 
-An optional workspace and Application Insights component do not establish application logging. Wire and verify telemetry separately. No diagnostics target for a Storage account is included: this starter does not provision one. The [CAF integration guide](bicep/CAF_INTEGRATION_GUIDE.md) describes a different design, not the behavior of this template.
+Terraform exports host HTTP and diagnostic logs to its optional workspace. Instrument application code separately to produce application telemetry in Application Insights. No diagnostics target for a Storage account is included: this starter does not provision one. The [CAF integration guide](bicep/CAF_INTEGRATION_GUIDE.md) describes a different design, not the behavior of this template.

@@ -13,3 +13,7 @@ Pattern #256 — Deploy ANF accounts and Premium capacity pools in two regions f
 - CRR volumes (azurerm_netapp_volume with `data_protection_replication`) added post-deployment
 - Premium tier: < 1 ms latency, 64 MiB/s per TiB throughput
 - CRR supports async replication (10/30/60 min RPO options)
+
+## Terraform pool metrics
+
+With monitoring enabled, Terraform exports supported metrics from both capacity pools to the primary Log Analytics workspace. The exported pool metrics include provisioned capacity. Set `enable_monitoring = false` to omit both diagnostic settings and the workspace. [Microsoft capacity pool metrics](https://learn.microsoft.com/azure/azure-monitor/reference/supported-metrics/microsoft-netapp-netappaccounts-capacitypools-metrics)
