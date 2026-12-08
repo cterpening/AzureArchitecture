@@ -2,6 +2,8 @@
 
 Pattern #232 — Deploy a managed Red Hat OpenShift 4.13 cluster on Azure with dedicated master/worker subnets, public API and ingress, and CAF-compliant tagging.
 
+The [Bicep template](bicep/main.bicep) requires the secure parameter `spClientSecret`. Supply it at deployment through a Key Vault parameter reference or your deployment pipeline's secret store.
+
 ## Resources
 
 | Resource | Purpose |

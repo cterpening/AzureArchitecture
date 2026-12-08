@@ -85,7 +85,7 @@ resource cpuAlert 'Microsoft.Insights/metricAlerts@2018-03-01' = {
           criterionType: 'StaticThresholdCriterion'
           metricNamespace: 'Microsoft.Compute/virtualMachines'
           metricName: 'Percentage CPU'
-          aggregation: 'Average'
+          timeAggregation: 'Average'
           operator: 'GreaterThan'
           threshold: 85
         }

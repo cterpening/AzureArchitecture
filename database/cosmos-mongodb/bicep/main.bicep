@@ -16,6 +16,7 @@ resource cosmosAccount 'Microsoft.DocumentDB/databaseAccounts@2023-04-15' = {
   kind: 'MongoDB'
   identity: { type: 'SystemAssigned' }
   properties: {
+    databaseAccountOfferType: 'Standard'
     apiProperties: { serverVersion: '4.2' }
     consistencyPolicy: { defaultConsistencyLevel: 'Session' }
     locations: [

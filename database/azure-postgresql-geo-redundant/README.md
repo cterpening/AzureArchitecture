@@ -2,6 +2,8 @@
 
 Pattern #207 — Azure Database for PostgreSQL Flexible Server with geo-redundant backup and zone-redundant HA.
 
+The [Bicep template](bicep/main.bicep) requires the secure parameter `adminPassword`. Supply it at deployment through a Key Vault parameter reference or your deployment pipeline's secret store.
+
 ## Resources Deployed
 
 | Resource | Description |

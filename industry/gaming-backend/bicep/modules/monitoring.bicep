@@ -54,6 +54,7 @@ resource opsActionGroup 'Microsoft.Insights/actionGroups@2023-01-01' = {
 // ---------------------------------------------------------------------------
 
 output logAnalyticsWorkspaceId string = logAnalytics.id
+@secure()
 output logAnalyticsWorkspaceKey string = logAnalytics.listKeys().primarySharedKey
 output appInsightsConnectionString string = appInsights.properties.ConnectionString
 output opsActionGroupId string = opsActionGroup.id

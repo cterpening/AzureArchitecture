@@ -6,6 +6,9 @@ param owner string = 'platform-team'
 param costCenter string = 'CC-001'
 param dataClassification string = 'Internal'
 
+@secure()
+param sqlAdministratorLoginPassword string
+
 var tags = { Environment: environment, Workload: workload, ManagedBy: 'Bicep', Owner: owner, CostCenter: costCenter, DataClassification: dataClassification }
 var storageName = 'stsynapse${environment}'
 var synapseWorkspaceName = 'syn-${workload}-${environment}'
@@ -34,7 +37,7 @@ resource synapseWorkspace 'Microsoft.Synapse/workspaces@2021-06-01' = {
       filesystem: 'synapse-fs'
     }
     sqlAdministratorLogin: 'synadmin'
-    sqlAdministratorLoginPassword: 'P@ssw0rd1234!'
+    sqlAdministratorLoginPassword: sqlAdministratorLoginPassword
   }
 }
 
@@ -44,6 +47,7 @@ resource cosmosAccount 'Microsoft.DocumentDB/databaseAccounts@2023-04-15' = {
   tags: tags
   identity: { type: 'SystemAssigned' }
   properties: {
+    databaseAccountOfferType: 'Standard'
     enableAnalyticalStorage: true
     consistencyPolicy: { defaultConsistencyLevel: 'Session' }
     locations: [

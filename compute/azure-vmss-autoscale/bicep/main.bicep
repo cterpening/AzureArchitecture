@@ -7,6 +7,9 @@ param owner string = 'compute-team@example.com'
 @description('Cost center')
 param costCenter string = 'CC-COMPUTE-001'
 
+@secure()
+param adminPassword string
+
 var tags = {
   Environment: environment
   Workload: 'vmss'
@@ -60,7 +63,7 @@ resource vmss 'Microsoft.Compute/virtualMachineScaleSets@2023-09-01' = {
       osProfile: {
         computerNamePrefix: 'vmss'
         adminUsername: 'azureuser'
-        adminPassword: 'VmssAdmin@123!'
+        adminPassword: adminPassword
       }
       networkProfile: {
         networkInterfaceConfigurations: [

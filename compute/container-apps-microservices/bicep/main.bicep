@@ -203,7 +203,7 @@ resource frontendApp 'Microsoft.App/containerApps@2023-05-01' = {
           name: 'frontend'
           image: 'mcr.microsoft.com/azuredocs/containerapps-helloworld:latest'
           resources: {
-            cpu: '0.25'
+            cpu: json('0.25')
             memory: '0.5Gi'
           }
         }
@@ -246,7 +246,7 @@ resource apiApp 'Microsoft.App/containerApps@2023-05-01' = {
           name: 'api'
           image: 'mcr.microsoft.com/azuredocs/containerapps-helloworld:latest'
           resources: {
-            cpu: '0.5'
+            cpu: json('0.5')
             memory: '1Gi'
           }
         }

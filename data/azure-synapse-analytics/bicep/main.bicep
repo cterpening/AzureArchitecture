@@ -7,6 +7,9 @@ param owner string = 'data-team@example.com'
 @description('Cost center')
 param costCenter string = 'CC-DATA-001'
 
+@secure()
+param sqlAdministratorLoginPassword string
+
 var storageAccountName = 'stsynapse${environment}${take(uniqueString(resourceGroup().id), 6)}'
 
 var tags = {
@@ -43,7 +46,7 @@ resource synapseWorkspace 'Microsoft.Synapse/workspaces@2021-06-01' = {
       filesystem: 'synapse-fs'
     }
     sqlAdministratorLogin: 'sqladmin'
-    sqlAdministratorLoginPassword: 'SynW@Admin123!'
+    sqlAdministratorLoginPassword: sqlAdministratorLoginPassword
   }
 }
 

@@ -1,0 +1,241 @@
+"""Compile tracked Bicep files, check ARM contracts and samples, and run starter suites.
+
+The CLI must be on PATH or passed with --bicep. On a fresh machine, restore the
+sovereign landing zone's pinned public AVM module once with "bicep restore
+governance/sovereign-landing-zone/bicep/main.bicep". All checks use --no-restore.
+Historical split files are compiled and reported separately from active failures.
+"""
+import argparse
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DIAGNOSTIC = re.compile(r"^(.*?)\((\d+),(\d+)\) : (Warning|Error) ([^:]+): (.*)$")
+CREDENTIAL_KEYS = {
+    "adminpassword", "administratorloginpassword", "sqladministratorloginpassword",
+    "clientsecret", "password",
+}
+JSON_TYPES = {
+    "array": list, "bool": bool, "int": int, "object": dict, "secureobject": dict,
+    "string": str, "securestring": str,
+}
+
+
+def run(*args):
+    return subprocess.run(args, cwd=ROOT, capture_output=True, encoding="utf-8", errors="replace")
+
+
+def tracked(*patterns):
+    result = run("git", "ls-files", "-z", "--", *patterns)
+    result.check_returncode()
+    return [Path(name) for name in result.stdout.split("\0") if name]
+
+
+def read_json(path):
+    return json.loads((ROOT / path).read_text(encoding="utf-8-sig"))
+
+
+def kind(path):
+    if re.search(r"_part\d+\.bicep$", path.name):
+        return "legacy-fragment"
+    if path.parts[0] == "_template":
+        return "scaffold"
+    if path.suffix == ".bicepparam":
+        return "parameter-file"
+    if path.as_posix() == "governance/azure-blueprints/bicep/main.bicep":
+        return "guidance-only"
+    return "starter" if path.name == "main.bicep" else "module"
+
+
+def validate_sample(template, sample):
+    supplied = sample["parameters"]
+    declared = template.get("parameters", {})
+    errors = [f"undeclared parameter: {name}" for name in sorted(supplied.keys() - declared.keys())]
+    for name, spec in declared.items():
+        if name not in supplied:
+            if "defaultValue" not in spec:
+                errors.append(f"missing required parameter: {name}")
+            continue
+        parameter = supplied[name]
+        if "reference" in parameter:
+            if spec.get("type", "").lower() != "securestring" or "value" in parameter:
+                errors.append(f"invalid Key Vault reference: {name}")
+            continue
+        if "value" not in parameter:
+            errors.append(f"missing parameter value: {name}")
+            continue
+        value = parameter["value"]
+        expected = JSON_TYPES.get(spec.get("type", "").lower())
+        if expected and type(value) is not expected:
+            errors.append(f"wrong parameter type: {name}")
+            continue
+        if "allowedValues" in spec and value not in spec["allowedValues"]:
+            errors.append(f"parameter outside allowedValues: {name}")
+        if isinstance(value, (str, list)):
+            if not spec.get("minLength", 0) <= len(value) <= spec.get("maxLength", len(value)):
+                errors.append(f"parameter outside length bounds: {name}")
+        if type(value) is int and not spec.get("minValue", value) <= value <= spec.get("maxValue", value):
+            errors.append(f"parameter outside numeric bounds: {name}")
+    return errors
+
+
+def literal_credentials(obj):
+    if isinstance(obj, dict):
+        for name, value in obj.items():
+            if name.lower() in CREDENTIAL_KEYS and isinstance(value, str) and value and not value.startswith("["):
+                yield name
+            yield from literal_credentials(value)
+    elif isinstance(obj, list):
+        for value in obj:
+            yield from literal_credentials(value)
+
+
+def check_template(template, classification):
+    errors = []
+    resources = template["resources"]
+    if classification == "starter" and not resources:
+        errors.append("starter contains no resource declarations")
+    for name, spec in template.get("parameters", {}).items():
+        value = spec.get("defaultValue")
+        if spec.get("type", "").lower() == "securestring" and isinstance(value, str) and value and not value.startswith("["):
+            errors.append(f"secure parameter has a literal default: {name}")
+    for resource in resources.values() if isinstance(resources, dict) else resources:
+        resource_type = resource["type"].lower()
+        props = resource.get("properties", {})
+        if not isinstance(props, dict):
+            continue
+        for key in sorted(set(literal_credentials(props))):
+            errors.append(f"{resource_type} has a literal credential in {key}")
+        if resource_type == "microsoft.documentdb/databaseaccounts" and props.get("databaseAccountOfferType") != "Standard":
+            errors.append("Cosmos DB account must select its Standard offer")
+        if resource_type == "microsoft.insights/metricalerts":
+            for criterion in props["criteria"].get("allOf", []):
+                if criterion.get("criterionType") == "StaticThresholdCriterion" and "timeAggregation" not in criterion:
+                    errors.append("static metric criterion is missing timeAggregation")
+        if resource_type == "microsoft.orbital/spacecrafts" and not {"tleLine1", "tleLine2"} <= props.keys():
+            errors.append("spacecraft requires both TLE lines")
+        if resource_type == "microsoft.elasticsan/elasticsans" and "extendedCapacitySizeTiB" not in props:
+            errors.append("Elastic SAN requires extendedCapacitySizeTiB")
+    for name, output in template.get("outputs", {}).items():
+        expression = str(output.get("value", "")).lower()
+        if any(call in expression for call in ("listkeys(", "listconnectionstrings(")):
+            if output.get("type", "").lower() not in {"securestring", "secureobject"}:
+                errors.append(f"key or connection-string output must be secure: {name}")
+    return errors
+
+
+def diagnostics(stderr):
+    warnings, errors = Counter(), {}
+    for line in stderr.splitlines():
+        match = DIAGNOSTIC.match(line)
+        if not match:
+            continue
+        source, row, _, severity, code, message = match.groups()
+        if severity == "Warning":
+            warnings[code] += 1
+            continue
+        if code not in errors:
+            path = Path(source)
+            relative = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.name
+            errors[code] = {"count": 0, "firstLocation": f"{relative}:{row}",
+                            "example": message.split(" [https:")[0]}
+        errors[code]["count"] += 1
+    return dict(sorted(warnings.items())), errors
+
+
+def audit_file(binary, path, samples):
+    category = kind(path)
+    command = "build-params" if category == "parameter-file" else "build"
+    result = run(binary, command, str(path), "--no-restore", "--stdout")
+    warnings, errors = diagnostics(result.stderr)
+    record = {"path": path.as_posix(), "kind": category,
+              "compile": "failed" if result.returncode else "passed", "warnings": warnings}
+    if result.returncode:
+        record["errors"] = errors or {"cli": result.stderr.strip() or f"exit {result.returncode}"}
+        return record
+    if category == "legacy-fragment":
+        return record
+    compiled = json.loads(result.stdout)
+    if category == "parameter-file":
+        issues = validate_sample(json.loads(compiled["templateJson"]), json.loads(compiled["parametersJson"]))
+    else:
+        issues = check_template(compiled, category)
+        if path.name == "main.bicep":
+            for sample in samples.get(path.parent, []):
+                try:
+                    sample_issues = validate_sample(compiled, read_json(sample))
+                except (ValueError, TypeError, KeyError, AttributeError) as error:
+                    sample_issues = [f"invalid parameters document ({type(error).__name__})"]
+                issues.extend(f"{sample.name}: {message}" for message in sample_issues)
+                record.setdefault("samples", {})[sample.name] = "failed" if sample_issues else "passed"
+    record["structuralChecks"] = "failed" if issues else "passed"
+    if issues:
+        record["issues"] = issues
+    return record
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--bicep", default="bicep")
+    parser.add_argument("--jobs", type=int, default=4)
+    parser.add_argument("--report", type=Path, default=ROOT / "catalog/bicep-audit.json")
+    args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
+    version = run(args.bicep, "--version")
+    version.check_returncode()
+    inputs = tracked("*.bicep", "*.bicepparam")
+    sample_files = tracked("*/bicep/*parameters*.json")
+    by_directory = {}
+    legacy_samples = []
+    for path in sample_files:
+        if path.name == "parameters_caf_compliant.json" or not (ROOT / path.parent / "main.bicep").exists():
+            legacy_samples.append(path.as_posix())
+        else:
+            by_directory.setdefault(path.parent, []).append(path)
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        files = list(pool.map(lambda path: audit_file(args.bicep, path, by_directory), inputs))
+    suites = []
+    for suite in tracked("*/bicep/tests/validate.py"):
+        print(f"Running {suite.as_posix()}", flush=True)
+        result = run(sys.executable, str(suite), "--bicep", args.bicep)
+        item = {"path": suite.as_posix(), "status": "failed" if result.returncode else "passed"}
+        if result.returncode:
+            item["error"] = (result.stderr or result.stdout).strip().splitlines()[-1]
+        suites.append(item)
+    active = [f for f in files if f["kind"] != "legacy-fragment"]
+    warnings = Counter()
+    for item in files:
+        warnings.update(item["warnings"])
+    summary = {
+        "files": len(files), "active": len(active),
+        "activeCompileFailures": sum(f["compile"] == "failed" for f in active),
+        "activeStructuralFailures": sum(f.get("structuralChecks") == "failed" for f in active),
+        "legacyFragments": len(files) - len(active),
+        "legacyCompileFailures": sum(f["compile"] == "failed" for f in files if f["kind"] == "legacy-fragment"),
+        "checkedJsonSamples": sum(len(f.get("samples", {})) for f in active),
+        "legacyJsonSamples": len(legacy_samples),
+        "suitesPassed": sum(s["status"] == "passed" for s in suites), "suites": len(suites),
+        "compilerWarningsAcrossInvocations": sum(warnings.values()), "warningsByCode": dict(sorted(warnings.items())),
+    }
+    head = run("git", "rev-parse", "HEAD")
+    head.check_returncode()
+    report = {"bicep": version.stdout.strip(), "checkoutCommit": head.stdout.strip(),
+              "checkedUtc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+              "mode": "Local compilation (--no-restore), ARM structural and parameter checks, and starter suites. No Azure deployment.",
+              "summary": summary, "legacyJsonSamples": legacy_samples, "suites": suites, "files": files}
+    args.report.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps(summary, indent=2))
+    return int(bool(summary["activeCompileFailures"] or summary["activeStructuralFailures"]
+                    or summary["suitesPassed"] != summary["suites"]))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

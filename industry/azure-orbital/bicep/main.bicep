@@ -56,10 +56,8 @@ resource spacecraft 'Microsoft.Orbital/spacecrafts@2022-11-01' = {
   properties: {
     noradId: noradId
     titleLine: '${spacecraftDisplayName} (ZARYA)'
-    tleLines: [
-      '1 25544U 98067A   21156.30527927  .00003432  00000-0  70541-4 0  9993'
-      '2 25544  51.6445 213.7621 0003475  90.8339 270.1338 15.48930856285869'
-    ]
+    tleLine1: '1 25544U 98067A   21156.30527927  .00003432  00000-0  70541-4 0  9993'
+    tleLine2: '2 25544  51.6445 213.7621 0003475  90.8339 270.1338 15.48930856285869'
     links: [
       {
         name: 'Downlink-S-Band'

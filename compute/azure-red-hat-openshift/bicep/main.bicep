@@ -24,7 +24,7 @@ param spClientId string = '00000000-0000-0000-0000-000000000001'
 
 @secure()
 @description('Service principal client secret for ARO')
-param spClientSecret string = 'placeholder-secret'
+param spClientSecret string
 
 var tags = {
   Environment: environment

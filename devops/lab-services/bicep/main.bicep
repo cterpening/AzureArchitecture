@@ -13,6 +13,9 @@ param owner string = 'education-team@example.com'
 @description('Cost center tag')
 param costCenter string = 'CC-EDU-001'
 
+@secure()
+param adminPassword string
+
 var labPlanName = 'lp-${workload}-${environment}'
 var labName = 'lab-${workload}-${environment}'
 
@@ -68,7 +71,7 @@ resource lab 'Microsoft.LabServices/labs@2022-08-01' = {
     virtualMachineProfile: {
       adminUser: {
         username: 'labadmin'
-        password: 'LabAdmin123!'
+        password: adminPassword
       }
       imageReference: {
         offer: 'WindowsServer'

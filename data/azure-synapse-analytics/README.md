@@ -2,6 +2,8 @@
 
 Pattern #184 — Unified analytics platform combining big data and data warehousing.
 
+The [Bicep template](bicep/main.bicep) requires the secure parameter `sqlAdministratorLoginPassword`. Supply it at deployment through a Key Vault parameter reference or your deployment pipeline's secret store.
+
 ## Overview
 
 Azure Synapse Analytics integrates data warehousing, big data exploration, and data integration. This pattern deploys a Synapse workspace with ADLS Gen2 storage.

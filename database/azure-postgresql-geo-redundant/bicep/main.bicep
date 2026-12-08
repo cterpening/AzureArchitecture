@@ -8,7 +8,7 @@ param owner string = 'db-team@example.com'
 param costCenter string = 'CC-DB-003'
 @secure()
 @description('Admin password')
-param adminPassword string = 'P@ssw0rd1234!'
+param adminPassword string
 
 var tags = {
   Environment: environment
