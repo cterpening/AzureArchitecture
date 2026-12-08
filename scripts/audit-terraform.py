@@ -211,21 +211,28 @@ def aks_mock_targets(work, errors, graph):
     return sorted(leaves), sorted(excluded)
 
 
+def input_sha256(root, files, destination=None):
+    """Fingerprint the inputs in a checkout and optionally copy the same bytes for testing."""
+    digest = hashlib.sha256()
+    for path in sorted(files):
+        relative = path.relative_to(root)
+        content = (REPO / path).read_bytes()
+        if destination is not None:
+            dest = destination / relative
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(content)
+        if path.suffix not in (".md", ".bicep", ".png", ".svg") and "bicep" not in path.parts:
+            digest.update(relative.as_posix().encode() + b"\0" + content)
+    return digest.hexdigest()
+
+
 def check(root, files, temp, cli, plugin_dir):
     # Each worker processes one root at a time. Share installations within that
     # worker only. Each root keeps its own lock, module data and backend metadata.
     mirror = str(plugin_dir) if plugin_dir else None
     with tempfile.TemporaryDirectory(dir=temp) as work:
         work = Path(work)
-        digest = hashlib.sha256()
-        for path in sorted(files):
-            dest = work / path.relative_to(root)
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            content = (REPO / path).read_bytes()
-            dest.write_bytes(content)
-            # Include Terraform, test and auxiliary template inputs in provenance.
-            if path.suffix not in (".md", ".bicep", ".png", ".svg") and "bicep" not in path.parts:
-                digest.update(path.relative_to(root).as_posix().encode() + b"\0" + content)
+        fingerprint = input_sha256(root, files, work)
         env = {k: v for k, v in os.environ.items() if not k.startswith(("ARM_", "TF_CLI_ARGS", "TF_VAR_"))}
         data = work / ".terraform"
         env.update(TF_IN_AUTOMATION="1", TF_INPUT="0", CHECKPOINT_DISABLE="1", TF_DATA_DIR=str(data))
@@ -252,7 +259,7 @@ def check(root, files, temp, cli, plugin_dir):
         if mirror:
             args.append(f"-plugin-dir={mirror}")
         result = dict(root=root.as_posix(), init="failed", validate="not-run", mock="not-run",
-                      input_sha256=digest.hexdigest(), diagnostics=[])
+                      input_sha256=fingerprint, diagnostics=[])
         formatted = run(["fmt", "-check", "-recursive", "-no-color"])
         result["fmt"] = "passed" if formatted.returncode == 0 else "failed"
         if formatted.returncode:
