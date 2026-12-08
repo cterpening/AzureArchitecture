@@ -45,3 +45,7 @@ terraform plan
 ## Terraform credentials
 
 Inject `TF_VAR_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.
+
+## Terraform monitoring upgrade
+
+Terraform exports account transaction metrics and enables read, write and delete logs on the storage service endpoints used by this starter. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)

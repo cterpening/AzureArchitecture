@@ -26,12 +26,27 @@ resource "azurerm_monitor_diagnostic_setting" "main" {
   target_resource_id         = azurerm_storage_account.static.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.law[0].id
 
+  metric {
+    category = "Transaction"
+    enabled  = true
+  }
+}
+
+resource "azurerm_monitor_diagnostic_setting" "blob_service" {
+  count                      = var.enable_monitoring ? 1 : 0
+  name                       = "diag-cdn-blob-static-site-blob"
+  target_resource_id         = "${azurerm_storage_account.static.id}/blobServices/default"
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.law[0].id
+
   enabled_log {
-    category_group = "allLogs"
+    category = "StorageRead"
   }
 
-  metric {
-    category = "AllMetrics"
-    enabled  = true
+  enabled_log {
+    category = "StorageWrite"
+  }
+
+  enabled_log {
+    category = "StorageDelete"
   }
 }

@@ -23,11 +23,23 @@ resource "azurerm_log_analytics_workspace" "main" {
 resource "azurerm_monitor_diagnostic_setting" "hub" {
   count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-vhub"
-  target_resource_id         = azurerm_virtual_hub.main.id
+  target_resource_id         = azurerm_vpn_gateway.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
-    category_group = "allLogs"
+    category = "GatewayDiagnosticLog"
+  }
+
+  enabled_log {
+    category = "IKEDiagnosticLog"
+  }
+
+  enabled_log {
+    category = "RouteDiagnosticLog"
+  }
+
+  enabled_log {
+    category = "TunnelDiagnosticLog"
   }
 
   metric {

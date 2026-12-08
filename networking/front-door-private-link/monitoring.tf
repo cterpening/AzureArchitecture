@@ -20,35 +20,19 @@ resource "azurerm_monitor_diagnostic_setting" "frontdoor" {
 
   enabled_log {
     category = "FrontDoorAccessLog"
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
   }
 
   enabled_log {
     category = "FrontDoorHealthProbeLog"
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
   }
 
   enabled_log {
     category = "FrontDoorWebApplicationFirewallLog"
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
   }
 
   metric {
     category = "AllMetrics"
     enabled  = true
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
   }
 }
 

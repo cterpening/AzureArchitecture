@@ -73,6 +73,7 @@ def starter_checks(directory, exception):
         same_template = not metadata_only or bool(re.search(r'(?m)^\s*resources\s*=\s*\[\s*\]', content))
         if (same_template and resources - SUPPORT == set(exception["resources"].split())
                 and arm_types == set(exception.get("arm_types", "").split())
+                and ("requires" not in exception or re.search(exception["requires"], content))
                 and not re.search(r'(?m)^\s*module\s+"', content)):
             status = "Reviewed exception"
     return missing, identity, status

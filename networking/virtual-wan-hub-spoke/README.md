@@ -96,3 +96,7 @@ terraform apply -var="project_name=myproj" -var="deploy_firewall=true"
 - Add `azurerm_virtual_hub_gateway` for VPN or ExpressRoute connectivity
 - Configure Azure Firewall Policy with network and application rules
 - Add secondary hub for multi-region active-active topology
+
+## Terraform monitoring upgrade
+
+An upgrade can plan removal of the former resource-level diagnostic setting. The monitoring workspace remains controlled by the starter configuration. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)

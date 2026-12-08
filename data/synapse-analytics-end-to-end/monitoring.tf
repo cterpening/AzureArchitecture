@@ -13,19 +13,4 @@ resource "azurerm_log_analytics_workspace" "main" {
   tags                = local.common_tags
 }
 
-resource "azurerm_monitor_diagnostic_setting" "main" {
-  count = var.enable_monitoring ? 1 : 0
-
-  name                       = "diag-synapse-analytics-end-to-end-${var.environment}"
-  target_resource_id         = azurerm_synapse_workspace.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
-
-  enabled_log {
-    category_group = "allLogs"
-  }
-
-  metric {
-    category = "AllMetrics"
-    enabled  = true
-  }
-}
+# The workspace diagnostic setting is declared alongside the Synapse workspace in synapse.tf.

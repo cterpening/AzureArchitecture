@@ -38,7 +38,7 @@ Virtual WAN simplifies hub-spoke networking by offloading transit routing to the
 | Hub Connection (spoke1) | `conn-spoke1` | Attaches spoke1 to hub |
 | Hub Connection (spoke2) | `conn-spoke2` | Attaches spoke2 to hub |
 | Log Analytics Workspace | `log-virtual-wan-<env>` | Diagnostic sink |
-| Diagnostic Setting | `diag-virtual-wan-<env>` | allLogs from Virtual Hub |
+| Terraform diagnostic setting | `diag-vhub` | VPN gateway diagnostic logs and exportable metrics |
 
 ## Prerequisites
 - Azure subscription with Contributor or Network Contributor permissions
@@ -89,3 +89,7 @@ terraform apply tfplan
 - Add spoke subnets and workload resources
 - Introduce `azurerm_virtual_hub_routing_intent` with Azure Firewall for centralized traffic inspection
 - Add NSGs to spoke workload subnets
+
+## Terraform monitoring upgrade
+
+Terraform now sends VPN gateway telemetry to the monitoring workspace. Retargeting an existing hub setting can plan replacement. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)

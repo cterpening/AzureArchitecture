@@ -20,26 +20,14 @@ resource "azurerm_monitor_diagnostic_setting" "arc_cluster" {
 
   enabled_log {
     category = "AuditAdmin"
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
   }
 
   enabled_log {
     category = "Guard"
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
   }
 
   metric {
     category = "AllMetrics"
     enabled  = true
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
   }
 }

@@ -19,3 +19,7 @@ Azure Route Server simplifies dynamic routing between network virtual appliances
 ## References
 
 - [Azure Route Server overview](https://learn.microsoft.com/en-us/azure/route-server/overview)
+
+## Terraform monitoring upgrade
+
+An upgrade can plan removal of the former resource-level diagnostic setting. The monitoring workspace remains controlled by the starter configuration. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)

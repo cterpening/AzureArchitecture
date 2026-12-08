@@ -20,34 +20,18 @@ resource "azurerm_monitor_diagnostic_setting" "servicebus" {
 
   enabled_log {
     category = "OperationalLogs"
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
   }
 
   enabled_log {
     category = "VNetAndIPFilteringLogs"
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
   }
 
   enabled_log {
     category = "RuntimeAuditLogs"
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
   }
 
   metric {
     category = "AllMetrics"
     enabled  = true
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
   }
 }

@@ -18,3 +18,7 @@ Azure Private DNS Resolver enables DNS query resolution between on-premises and 
 ## References
 
 - [Azure Private DNS Resolver overview](https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview)
+
+## Terraform monitoring upgrade
+
+An upgrade can plan removal of the former resource-level diagnostic setting. The monitoring workspace remains controlled by the starter configuration. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)

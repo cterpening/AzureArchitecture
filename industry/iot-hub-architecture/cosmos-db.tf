@@ -95,9 +95,4 @@ resource "azurerm_monitor_diagnostic_setting" "cosmosdb" {
   enabled_log { category = "PartitionKeyStatistics" }
   enabled_log { category = "PartitionKeyRUConsumption" }
   enabled_log { category = "ControlPlaneRequests" }
-
-  metric {
-    category = "AllMetrics"
-    enabled  = true
-  }
 }

@@ -20,18 +20,4 @@ resource "azurerm_log_analytics_workspace" "main" {
   tags                = local.tags
 }
 
-resource "azurerm_monitor_diagnostic_setting" "main" {
-  count                      = var.enable_monitoring ? 1 : 0
-  name                       = "diag-azure-lighthouse"
-  target_resource_id         = azurerm_lighthouse_definition.msp_access.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
-
-  enabled_log {
-    category_group = "allLogs"
-  }
-
-  metric {
-    category = "AllMetrics"
-    enabled  = true
-  }
-}
+# Delegated management activity is visible in the customer subscription activity log. The registration definition has no listed resource-log category or exportable metric.

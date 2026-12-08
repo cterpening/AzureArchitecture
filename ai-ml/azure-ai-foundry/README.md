@@ -37,3 +37,7 @@ terraform plan
 - ARM template deployment used for the Hub + Project workspaces
 - The Hub is the organizational unit; Projects inherit connections from the Hub
 - Projects can deploy models via the model catalog and build AI agents
+
+## Terraform monitoring upgrade
+
+Terraform exports account transaction metrics and enables read, write and delete logs on the storage service endpoints used by this starter. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)

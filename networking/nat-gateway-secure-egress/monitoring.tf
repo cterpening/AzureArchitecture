@@ -20,18 +20,4 @@ resource "azurerm_user_assigned_identity" "main" {
   tags                = local.common_tags
 }
 
-resource "azurerm_monitor_diagnostic_setting" "main" {
-  count                      = var.enable_monitoring ? 1 : 0
-  name                       = "diag-nat-gateway-secure-egress"
-  target_resource_id         = azurerm_nat_gateway.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
-
-  enabled_log {
-    category_group = "allLogs"
-  }
-
-  metric {
-    category = "AllMetrics"
-    enabled  = true
-  }
-}
+# The Standard NAT gateway exposes platform metrics without diagnostic-settings export. Flow logs require a StandardV2 NAT gateway.

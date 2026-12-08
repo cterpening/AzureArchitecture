@@ -16,3 +16,7 @@ terraform init -backend=false
 terraform validate
 terraform plan
 ```
+
+## Terraform monitoring upgrade
+
+An upgrade can plan removal of the former resource-level diagnostic setting. The monitoring workspace remains controlled by the starter configuration. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)

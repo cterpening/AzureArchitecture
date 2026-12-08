@@ -67,3 +67,7 @@ az deployment group create \
 - [Azure DNS Private Resolver overview](https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview)
 - [DNS Private Resolver architecture](https://learn.microsoft.com/en-us/azure/dns/private-resolver-architecture)
 - [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/browse/)
+
+## Terraform monitoring upgrade
+
+An upgrade can plan removal of the former resource-level diagnostic setting. The monitoring workspace remains controlled by the starter configuration. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)

@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -68,6 +69,42 @@ class CafTests(unittest.TestCase):
         self.assertEqual(caf.starter_checks(file.parent, None)[2], "Missing")
         file.write_text(file.read_text() + '\nresource "azurerm_key_vault" "new" {}\n')
         self.assertEqual(caf.starter_checks(file.parent, exceptions[name])[2], "Missing")
+
+    def test_standard_nat_exception_expires_when_sku_changes(self):
+        name = "networking/nat-gateway-secure-egress"
+        exception = json.loads(caf.EXCEPTIONS.read_text())[name]
+        for source in (caf.ROOT / name).glob("*.tf"):
+            self.put(Path(name) / source.name, source.read_text(encoding="utf-8-sig"))
+        starter = self.root / name
+        self.assertEqual(caf.starter_checks(starter, exception)[2], "Reviewed exception")
+        config = starter / "nat-gateway-secure-egress.tf"
+        updated, changes = re.subn(r'(sku_name\s*=\s*)"Standard"', r'\1"StandardV2"', config.read_text())
+        self.assertEqual(changes, 1)
+        config.write_text(updated)
+        self.assertEqual(caf.starter_checks(starter, exception)[2], "Missing")
+
+    def test_known_diagnostic_categories(self):
+        # These resource types have no diagnostic-settings metric exports.
+        # Update together with the cited references in diagnostic-setting-scopes.md.
+        no_metrics = {
+            "azurerm_cosmosdb_account", "azurerm_dashboard_grafana", "azurerm_data_protection_backup_vault",
+            "azurerm_recovery_services_vault", "azurerm_static_web_app", "azurerm_synapse_workspace",
+            "azurerm_nat_gateway", "azurerm_private_dns_resolver", "azurerm_route_server", "azurerm_virtual_hub",
+        }
+        settings = re.compile(r'(?ms)^resource "azurerm_monitor_diagnostic_setting" "[^"]+" \{(.*?)^}')
+        for root in caf.starter_roots(caf.ROOT):
+            for file in (caf.ROOT / root).glob("*.tf"):
+                text = file.read_text(encoding="utf-8-sig")
+                for body in settings.findall(text):
+                    target = re.search(r'(?m)^\s*target_resource_id\s*=\s*(.+)$', body)
+                    if target is None:
+                        continue
+                    expression = target[1].strip()
+                    if expression.split(".")[0] in no_metrics:
+                        self.assertNotRegex(body, r'\bcategory\s*=\s*"AllMetrics"', str(file))
+                    if re.fullmatch(r'azurerm_storage_account\.\w+\.id', expression):
+                        self.assertNotRegex(body, r'\b(?:enabled_log|log)\s*\{', str(file))
+                    self.assertNotRegex(body, r'\bretention_policy\s*\{', str(file))
 
     def test_new_arm_target_expires_metadata_only_exception(self):
         name = "hybrid/arc-kubernetes"

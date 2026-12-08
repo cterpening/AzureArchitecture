@@ -29,9 +29,4 @@ resource "azurerm_monitor_diagnostic_setting" "vault" {
   enabled_log {
     category_group = "allLogs"
   }
-
-  metric {
-    category = "AllMetrics"
-    enabled  = true
-  }
 }

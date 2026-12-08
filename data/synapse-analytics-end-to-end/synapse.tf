@@ -175,21 +175,15 @@ resource "azurerm_monitor_diagnostic_setting" "synapse" {
   target_resource_id         = azurerm_synapse_workspace.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
-  enabled_log {
-    category = "SynapseRbacOperations"
-  }
-
-  enabled_log {
-    category = "GatewayApiRequests"
-  }
-
-  enabled_log {
-    category = "BuiltinSqlReqsEnded"
-  }
-
-  metric {
-    category = "AllMetrics"
-    enabled  = true
+  dynamic "enabled_log" {
+    for_each = toset([
+      "BuiltinSqlReqsEnded", "GatewayApiRequests", "IntegrationActivityRuns",
+      "IntegrationPipelineRuns", "IntegrationTriggerRuns", "SQLSecurityAuditEvents",
+      "SynapseLinkEvent", "SynapseRbacOperations",
+    ])
+    content {
+      category = enabled_log.value
+    }
   }
 }
 

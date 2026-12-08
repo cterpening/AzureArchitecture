@@ -97,3 +97,7 @@ terraform apply tfplan
 ## Terraform credentials
 
 Inject `TF_VAR_synapse_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.
+
+## Terraform monitoring upgrade
+
+Terraform consolidates workspace logs into one Synapse diagnostic setting. An upgrade can remove the former duplicate setting. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)

@@ -152,3 +152,7 @@ az deployment group create \
 ### Existing NSG flow logs
 
 Azure stopped accepting new NSG flow logs in June 2025. Terraform defaults legacy flow logging off. Before upgrading an existing installation, set `enable_legacy_nsg_flow_log = true` to retain its flow log and inspect the plan. The storage account remains available for existing records. Plan a migration before the September 2027 retirement. [Microsoft flow-log migration guidance](https://learn.microsoft.com/azure/network-watcher/nsg-flow-logs-migrate)
+
+## Terraform monitoring upgrade
+
+An upgrade can plan removal of the former resource-level diagnostic setting. The monitoring workspace remains controlled by the starter configuration. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)

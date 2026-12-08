@@ -20,34 +20,18 @@ resource "azurerm_monitor_diagnostic_setting" "openai" {
 
   enabled_log {
     category = "Audit"
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
   }
 
   enabled_log {
     category = "RequestResponse"
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
   }
 
   enabled_log {
     category = "Trace"
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
   }
 
   metric {
     category = "AllMetrics"
     enabled  = true
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
   }
 }

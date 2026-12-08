@@ -20,26 +20,9 @@ resource "azurerm_monitor_diagnostic_setting" "cosmos" {
 
   enabled_log {
     category = "DataPlaneRequests"
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
   }
 
   enabled_log {
     category = "QueryRuntimeStatistics"
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
-  }
-
-  metric {
-    category = "AllMetrics"
-    enabled  = true
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
   }
 }

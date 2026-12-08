@@ -20,34 +20,13 @@ resource "azurerm_monitor_diagnostic_setting" "vault" {
 
   enabled_log {
     category = "AzureBackupReport"
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
   }
 
   enabled_log {
     category = "CoreAzureBackup"
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
   }
 
   enabled_log {
     category = "AddonAzureBackupJobs"
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
-  }
-
-  metric {
-    category = "AllMetrics"
-    enabled  = true
-    retention_policy {
-      enabled = true
-      days    = local.log_retention_days
-    }
   }
 }

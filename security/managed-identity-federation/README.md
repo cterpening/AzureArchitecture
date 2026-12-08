@@ -38,3 +38,7 @@ terraform init && terraform validate && terraform plan
 - Change RBAC role to least privilege for the specific Azure service
 - Add multiple federated credentials for different service accounts
 - Use with Azure Container Apps for non-AKS workloads
+
+## Terraform monitoring upgrade
+
+An upgrade can plan removal of the former resource-level diagnostic setting. The monitoring workspace remains controlled by the starter configuration. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)

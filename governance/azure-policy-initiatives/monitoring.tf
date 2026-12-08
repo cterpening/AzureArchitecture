@@ -20,18 +20,4 @@ resource "azurerm_log_analytics_workspace" "main" {
   tags                = local.tags
 }
 
-resource "azurerm_monitor_diagnostic_setting" "main" {
-  count                      = var.enable_monitoring ? 1 : 0
-  name                       = "diag-azure-policy-initiatives"
-  target_resource_id         = azurerm_policy_set_definition.caf_initiative.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
-
-  enabled_log {
-    category_group = "allLogs"
-  }
-
-  metric {
-    category = "AllMetrics"
-    enabled  = true
-  }
-}
+# Policy definitions and initiatives have no listed resource-log category or exportable metric. Azure Policy operations are available in the activity log.

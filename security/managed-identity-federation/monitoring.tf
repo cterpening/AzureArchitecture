@@ -13,18 +13,4 @@ resource "azurerm_log_analytics_workspace" "main" {
   tags                = local.tags
 }
 
-resource "azurerm_monitor_diagnostic_setting" "main" {
-  count                      = var.enable_monitoring ? 1 : 0
-  name                       = "diag-managed-identity-federation"
-  target_resource_id         = azurerm_user_assigned_identity.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
-
-  enabled_log {
-    category_group = "allLogs"
-  }
-
-  metric {
-    category = "AllMetrics"
-    enabled  = true
-  }
-}
+# Managed identity sign-ins are available in Microsoft Entra sign-in logs. The user-assigned identity has no listed resource-log category or exportable metric.

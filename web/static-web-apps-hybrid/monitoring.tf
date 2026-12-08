@@ -20,11 +20,10 @@ resource "azurerm_monitor_diagnostic_setting" "main" {
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
-    category_group = "allLogs"
+    category = "StaticSiteDiagnosticLogs"
   }
 
-  metric {
-    category = "AllMetrics"
-    enabled  = true
+  enabled_log {
+    category = "StaticSiteHttpLogs"
   }
 }
