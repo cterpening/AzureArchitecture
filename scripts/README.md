@@ -1,5 +1,7 @@
 # Repository utilities
 
+See the [repository audit](../catalog/repository-audit.md#repeat-the-checks) for the full Terraform, Bicep, application and catalog commands.
+
 ## Validate a starter
 
 Use PowerShell 7 or Bash with Python 3, Terraform, and either the Bicep CLI or Azure CLI. From the repo root, run `pwsh -File scripts/validate-pattern.ps1 web/app-service-landing-zone` or `bash scripts/validate-pattern.sh web/app-service-landing-zone`. The validator checks formatting, initializes Terraform with its backend disabled, validates the root module, and compiles Bicep. Provider data and compiler outputs go to a temporary directory. Pass `-FixFmt` (PowerShell) or `--fix-fmt` (Bash) to apply Terraform formatting.

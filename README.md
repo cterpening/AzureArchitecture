@@ -6,6 +6,8 @@ This repository contains Azure infrastructure starters in Terraform and Bicep. I
 
 The [Architecture Center coverage table](catalog/architecture-center-coverage.md) lists each concrete architecture, its Terraform and Bicep entry status, and remaining implementation gaps. The [full inventory](catalog/architecture-center-inventory.json) also includes the guidance pages from Microsoft Learn, source redirects, missing entry files, and starter folders awaiting a catalog ID.
 
+The [local repository audit](catalog/repository-audit.md) records Terraform, Bicep, application and file checks, their results, and the commands to repeat them.
+
 ## Repository Goals
 
 - Faithfully implement published Azure Architecture Center reference architectures (marked `origin: azure-architecture-center`)

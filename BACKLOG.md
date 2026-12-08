@@ -2,7 +2,7 @@
 
 This is the single source of truth for all planned work. Items are ordered by priority within each section. Move items to `_archive/BACKLOG_DONE.md` when complete rather than deleting them.
 
-**Last updated:** 2026-10-01 (100% CAF compliance achieved)
+**Last updated:** 2026-12-08. Current local test results and remaining limits are in the [repository audit](catalog/repository-audit.md).
 
 ---
 
@@ -20,7 +20,7 @@ This is the single source of truth for all planned work. Items are ordered by pr
 - [x] Add `DataClassification` tag to all data/ai-ml workloads — all present (verified 2026-09-30)
 
 ### 1c. Known diagnostic settings gaps
-- [x] Make diagnostic settings unconditional — all unconditional in current Terraform (verified 2026-09-30). Note: `web/static-website` has no diagnostic setting resource; `azurerm_static_web_app` does not expose a diagnostic settings API surface in the AzureRM provider — not fixable.
+- [x] Make diagnostic settings unconditional — all unconditional in current Terraform (verified 2026-09-30). Updated 2026-12-08. The Static Web Apps host now exports its supported HTTP and diagnostic log categories when Terraform monitoring is enabled.
 
 ### 1d. Known managed identity gaps
 - [x] Add managed identity to `data/data-lake-with-azure-data-lake-storage` — `DataClassification = "Confidential"` present; storage identity tracked in CAF_ASSESSMENT.md Rev B remediation plan
@@ -65,8 +65,7 @@ Patterns still needing assessment (prioritised by likely usage):
 
 ## 3. Architecture Center Coverage — New Patterns
 
-> The Azure Architecture Center publishes ~1,000 articles.
-> This repo directly covers ~46 with `origin: azure-architecture-center`.
+> The reconciled English inventory contains 505 pages. Of 208 architecture or implementation scenarios, 21 have a confirmed starter mapping and 187 await confirmation or implementation. See the [complete coverage table](catalog/architecture-center-coverage.md).
 > New patterns go in `<category>/<slug>/` with source URL pointing to the article.
 
 ### High-value gaps identified (not yet implemented)
@@ -111,13 +110,15 @@ Patterns still needing assessment (prioritised by likely usage):
 > Mechanism to detect new/updated Architecture Center articles.
 
 - [x] Build `scripts/check-catalog-coverage.ps1` — completed 2026-10-01. Reads all `source:` URLs, checks HTTP 200, outputs `scripts/catalog-coverage-report.md`. Run quarterly or after catalog changes.
-- [x] Set up GitHub Actions scheduled workflow — completed 2026-10-01. `.github/workflows/catalog-coverage.yml` runs weekly (Mon 07:00 UTC): checks URL health + opens issues for broken links; polls RSS feed and opens issues for new Architecture Center articles not yet in catalog.
+- [x] Set up GitHub Actions scheduled workflow — completed 2026-10-01. `.github/workflows/catalog-coverage.yml` runs weekly (Mon 07:00 UTC): checks catalog URL health and reports article additions, moves and entry-point gaps from the official Learn indexes.
 - [ ] Add quarterly manual step: review [Architecture Center changelog](https://learn.microsoft.com/en-us/azure/architecture/changelog), add new articles to backlog section 3 above
 
 
-### Later: Reconcile the full Architecture Center catalog
+### Architecture Center catalog reconciliation
 
-- [ ] After the initial inventory reconciliation, extend the existing weekly workflow rather than adding a second schedule. Compare the official Architecture Center Browse inventory with our catalog and check that mapped Terraform and Bicep entry files still exist. Flag new articles, moved or retired sources, and missing entry files separately. Treat a failed or partial Microsoft fetch as incomplete, not as evidence that items were removed. Report changes for review; do not automatically delete entries, change coverage status, or create starter code. This is not a blocker for the Hub-spoke refresh.
+- [x] Reconciled both published indexes and extended the existing weekly workflow. The private drift report checks for additions, changed URLs, missing entries and missing local files. Incomplete upstream responses stop the check. [Reconciliation method](catalog/site-coverage.md#private-architecture-center-inventory)
+- [ ] Review the 187 open scenario mappings against existing implementations before creating new starters. Resolve the two missing Bicep entries among the 21 mapped scenarios and assign catalog IDs to the 18 unregistered folders. [Coverage table](catalog/architecture-center-coverage.md)
+- [ ] Resolve the eight source URLs that returned HTTP 404 and recover provenance for catalog IDs missing a citation. Review ambiguous redirects against the current article before marking a match. [Catalog evidence](catalog/architecture-center-inventory.json)
 
 ---
 
@@ -151,7 +152,7 @@ Patterns still needing assessment (prioritised by likely usage):
 - [x] Refreshed `web/app-service-landing-zone` (Node.js 24) and `web/multi-region-web-app` (.NET 10) in separate batches with AzureRM 4.58.0. Documented subscription ID, provider registration and state upgrade considerations in both starter READMEs.
 - [x] Verified runtime configuration on each supported app and staging slot, exercised optional features, and documented the deployment and test CLI minimums. Local commands, versions, results and negative controls are in the [starter refresh log](STARTER_REFRESH_LOG.md). Live cloud and region availability still need verification before claiming deployment support.
 - [x] Kept the Static Web Apps host out of the App Service runtime migration.
-- [ ] `web-multi-region-web-app`, Terraform: reconcile inline and standalone Key Vault access policies, including a migration path for existing state. Both styles currently manage policies on the same vault. [AzureRM policy guidance](https://registry.terraform.io/providers/hashicorp/azurerm/4.58.0/docs/resources/key_vault_access_policy)
+- [x] Basic and Multi-Region Web App now use standalone Terraform policies for the deployer and applications. Their READMEs document adoption of the existing inline deployer grant. Both starters passed local validation and mock tests.
 
 ---
 

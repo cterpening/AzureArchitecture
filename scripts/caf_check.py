@@ -92,8 +92,8 @@ def scan(root, report, fail_on_gap):
     identities = sum(identity for _, identity, _ in results.values())
     summary = f"{passing} / {total} starters passed the applicable source checks."
     lines = [
-        "# CAF Compliance Scan Report", "", f"**Generated:** {datetime.date.today().isoformat()}  ",
-        f"**Patterns scanned:** {total}  ", summary, "",
+        "# CAF Compliance Scan Report", "", f"**Generated:** {datetime.date.today().isoformat()}", "",
+        f"**Patterns scanned:** {total}", "", summary, "",
         "This scan checks each starter's root Terraform module for tag keys, a managed identity declaration "
         "and a diagnostic setting. "
         "Resource-level tag coverage, target eligibility and operational telemetry require separate verification.",
