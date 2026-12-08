@@ -262,6 +262,18 @@ entries:
       architecture_path: networking/hub-spoke-topology/ARCHITECTURE.md
       terraform_path: networking/hub-spoke-topology/
       bicep_path: networking/hub-spoke-topology/bicep/
+    verification:
+      terraform:
+        status: offline_passed
+        checks: terraform validate and three mock plans
+        test_path: networking/hub-spoke-topology/tests/topology.tftest.hcl
+        evidence_commit: 1715cacadfacfd78b9d29451adf89d8ac6e358d4
+      bicep:
+        status: offline_passed
+        checks: Bicep compile and structural assertions
+        test_path: networking/hub-spoke-topology/bicep/tests/validate.py
+        evidence_commit: 1715cacadfacfd78b9d29451adf89d8ac6e358d4
+      sandbox_deployment: not_verified
     tags:
       - networking
       - hub-spoke
