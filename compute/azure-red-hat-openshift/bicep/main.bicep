@@ -19,6 +19,10 @@ param dataClassification string = 'Internal'
 @description('ARO cluster domain prefix')
 param domain string = 'arodev'
 
+@minLength(1)
+@description('OpenShift version returned by az aro get-versions for the deployment region')
+param openShiftVersion string
+
 @description('Service principal client ID for ARO')
 param spClientId string = '00000000-0000-0000-0000-000000000001'
 
@@ -83,7 +87,7 @@ resource aroCluster 'Microsoft.RedHatOpenShift/openShiftClusters@2023-09-04' = {
   properties: {
     clusterProfile: {
       domain: domain
-      version: '4.13.40'
+      version: openShiftVersion
       fipsValidatedModules: 'Disabled'
     }
     networkProfile: {

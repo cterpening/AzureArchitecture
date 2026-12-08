@@ -36,7 +36,10 @@ Azure Red Hat OpenShift (ARO) is a jointly managed service by Microsoft and Red 
 
 ## Components
 
-### ARO Cluster (OpenShift 4.13)
+### ARO cluster
+
+For a new cluster, select an installable release with `az aro get-versions --location <region> --output table` and pass it as the Bicep parameter `openShiftVersion`. Available releases vary by region. [Azure CLI version lookup](https://learn.microsoft.com/en-us/cli/azure/aro#az-aro-get-versions)
+
 - 3 master nodes on `Standard_D8s_v3` in dedicated subnet
 - 3 worker nodes on `Standard_D4s_v3` (128 GB disk)
 - Fully managed control plane (upgrades, patching by Microsoft/Red Hat)
