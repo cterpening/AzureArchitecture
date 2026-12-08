@@ -157,7 +157,7 @@ resource "azurerm_batch_pool" "main" {
   
   auto_scale {
     evaluation_interval = "PT5M"
-    formula             = file("${path.module}/autoscale-formula.txt")
+    formula             = local.autoscale_formula
   }
   
   start_task {
@@ -515,52 +515,9 @@ connection_string = secret.value
 ### Auto-scaling Formula
 
 **Basic Formula**:
-```
-// Get pending tasks
-$pendingTasks = $PendingTasks.GetSample(TimeInterval_Minute * 5);
+The Terraform [autoscale formula](autoscale-formula.txt) targets one dedicated node per four pending tasks, using the average over five minutes. Batch already counts queued and running tasks in `$PendingTasks`. With less than 70% sample coverage, the formula keeps the current allocation subject to the configured minimum and maximum. Nodes finish their tasks before deallocation. Bicep accepts its own formula through `autoScaleFormula`.
 
-// Get running tasks
-$runningTasks = $RunningTasks.GetSample(TimeInterval_Minute * 5);
-
-// Calculate total tasks
-$totalTasks = $pendingTasks + $runningTasks;
-
-// Calculate target nodes (1 node per 4 tasks)
-$targetNodes = $totalTasks / 4;
-
-// Apply min/max constraints
-$targetNodes = max(0, $targetNodes);
-$targetNodes = min(10, $targetNodes);
-
-// Set target dedicated nodes
-$TargetDedicatedNodes = $targetNodes;
-$TargetLowPriorityNodes = 0;
-```
-
-**Advanced Formula with Time-based Scaling**:
-```
-// Time-based scaling for business hours
-$now = time();
-$isBusinessHours = $now.hour >= 8 && $now.hour < 18 && $now.weekday < 6;
-
-// Get task metrics
-$pendingTasks = $PendingTasks.GetSample(TimeInterval_Minute * 5);
-$runningTasks = $RunningTasks.GetSample(TimeInterval_Minute * 5);
-$totalTasks = $pendingTasks + $runningTasks;
-
-// Calculate base target
-$baseTarget = $totalTasks / 4;
-
-// Apply business hours multiplier
-$targetNodes = $isBusinessHours ? max(2, $baseTarget) : $baseTarget;
-
-// Apply constraints
-$targetNodes = max(0, $targetNodes);
-$targetNodes = min(20, $targetNodes);
-
-$TargetDedicatedNodes = $targetNodes;
-$TargetLowPriorityNodes = 0;
-```
+For time-based or mixed-priority policies, evaluate the formula with the target pool's task and node metrics before deploying it. [Azure Batch autoscale variables and examples](https://learn.microsoft.com/azure/batch/batch-automatic-scaling)
 
 ### Scaling Considerations
 

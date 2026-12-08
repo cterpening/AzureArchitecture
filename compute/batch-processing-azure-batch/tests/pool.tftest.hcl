@@ -13,6 +13,15 @@ run "default_linux_pool" {
 
   assert {
     condition = (
+      strcontains(azurerm_batch_pool.main.auto_scale[0].formula, "ceil(avg($PendingTasks.GetSample(window)) / 4)") &&
+      !strcontains(azurerm_batch_pool.main.auto_scale[0].formula, "$RunningTasks.GetSample") &&
+      strcontains(azurerm_batch_pool.main.auto_scale[0].formula, "min(10, max(0, target))")
+    )
+    error_message = "Autoscaling should bound the average pending-task count without counting running tasks twice."
+  }
+
+  assert {
+    condition = (
       azurerm_batch_pool.main.storage_image_reference[0].publisher == "Canonical" &&
       azurerm_batch_pool.main.storage_image_reference[0].offer == "ubuntu-24_04-lts" &&
       azurerm_batch_pool.main.storage_image_reference[0].sku == "server" &&
