@@ -1,4 +1,4 @@
-// Azure Network Watcher with NSG Flow Logs
+// Azure Network Watcher with virtual network flow logs
 // Pattern #147 — networking/network-watcher
 
 @description('Azure region.')
@@ -18,6 +18,9 @@ param costCenter string = 'CC-000'
 
 @description('Data classification tag.')
 param dataClassification string = 'Internal'
+
+@description('Maintain the original, already-existing NSG flow log instead of creating a VNet flow log.')
+param useLegacyNsgFlowLog bool = false
 
 var nwName = 'nw-${workload}-${environment}'
 var nsgName = 'nsg-${workload}-${environment}'
@@ -65,20 +68,40 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2022-07-01' = {
   tags: tags
 }
 
-resource nw 'Microsoft.Network/networkWatchers@2022-07-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-10-01' = if (!useLegacyNsgFlowLog) {
+  name: 'vnet-${workload}-${environment}'
+  location: location
+  tags: tags
+  properties: {
+    addressSpace: {
+      addressPrefixes: ['10.0.0.0/16']
+    }
+    subnets: [
+      {
+        name: 'workload'
+        properties: {
+          addressPrefix: '10.0.1.0/24'
+          networkSecurityGroup: { id: nsg.id }
+        }
+      }
+    ]
+  }
+}
+
+resource nw 'Microsoft.Network/networkWatchers@2024-10-01' = {
   name: nwName
   location: location
   tags: tags
 }
 
-resource flowLog 'Microsoft.Network/networkWatchers/flowLogs@2022-07-01' = {
+resource flowLog 'Microsoft.Network/networkWatchers/flowLogs@2024-10-01' = {
   parent: nw
-  name: 'fl-${workload}-${environment}'
+  name: useLegacyNsgFlowLog ? 'fl-${workload}-${environment}' : 'fl-vnet-${workload}-${environment}'
   location: location
   tags: tags
   properties: {
     storageId: storage.id
-    targetResourceId: nsg.id
+    targetResourceId: useLegacyNsgFlowLog ? nsg.id : vnet.id
     enabled: true
     format: {
       type: 'JSON'
@@ -92,6 +115,8 @@ resource flowLog 'Microsoft.Network/networkWatchers/flowLogs@2022-07-01' = {
       networkWatcherFlowAnalyticsConfiguration: {
         enabled: true
         workspaceResourceId: logWorkspace.id
+        workspaceId: logWorkspace.properties.customerId
+        workspaceRegion: logWorkspace.location
         trafficAnalyticsInterval: 10
       }
     }
