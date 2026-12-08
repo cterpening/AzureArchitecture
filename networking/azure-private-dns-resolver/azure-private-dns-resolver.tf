@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-privdns-${local.environment}"
+  name                = "vnet-privdns-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   address_space       = ["10.0.0.0/16"]
@@ -47,7 +47,7 @@ resource "azurerm_subnet" "outbound" {
 }
 
 resource "azurerm_private_dns_resolver" "main" {
-  name                = "dnsresolver-${local.environment}"
+  name                = "dnsresolver-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   virtual_network_id  = azurerm_virtual_network.main.id

@@ -15,7 +15,7 @@ output "log_analytics_workspace_id" {
 
 output "log_analytics_workspace_key" {
   description = "Primary shared key for the Log Analytics workspace"
-  value       = azurerm_log_analytics_workspace.main.primary_shared_key
+  value       = one(azurerm_log_analytics_workspace.main[*].primary_shared_key)
   sensitive   = true
 }
 

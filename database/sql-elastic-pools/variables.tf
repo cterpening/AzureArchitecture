@@ -92,3 +92,7 @@ variable "db_max_dtu" {
   type    = number
   default = 50
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

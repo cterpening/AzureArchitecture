@@ -11,7 +11,7 @@ output "oidc_issuer_url" {
 }
 
 output "workload_identity_client_id" {
-  value = azurerm_user_assigned_identity.main.client_id
+  value = azurerm_user_assigned_identity.workload.client_id
 }
 
 output "key_vault_uri" {

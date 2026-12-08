@@ -11,7 +11,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-${var.workload}-${local.environment}"
+  name                = "vnet-${var.workload}-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   address_space       = ["10.0.0.0/16"]
@@ -33,7 +33,7 @@ resource "azurerm_subnet" "private_endpoints" {
 }
 
 resource "azurerm_network_security_group" "workload" {
-  name                = "nsg-workload-${local.environment}"
+  name                = "nsg-workload-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   tags                = local.tags
@@ -65,7 +65,7 @@ resource "azurerm_network_security_group" "workload" {
 
 resource "azurerm_subnet_network_security_group_association" "workload" {
   subnet_id                 = azurerm_subnet.main.id
-  network_security_group_id = azurerm_network_security_group.main.id
+  network_security_group_id = azurerm_network_security_group.workload.id
 }
 
 resource "azurerm_subnet" "firewall" {
@@ -76,7 +76,7 @@ resource "azurerm_subnet" "firewall" {
 }
 
 resource "azurerm_public_ip" "firewall" {
-  name                = "pip-afw-${var.workload}-${local.environment}"
+  name                = "pip-afw-${var.workload}-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   allocation_method   = "Static"
@@ -86,7 +86,7 @@ resource "azurerm_public_ip" "firewall" {
 }
 
 resource "azurerm_firewall_policy" "main" {
-  name                = "afwp-${var.workload}-${local.environment}"
+  name                = "afwp-${var.workload}-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "Premium"
@@ -94,12 +94,12 @@ resource "azurerm_firewall_policy" "main" {
 
   insights {
     enabled                            = true
-    default_log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+    default_log_analytics_workspace_id = one(azurerm_log_analytics_workspace.main[*].id)
   }
 }
 
 resource "azurerm_firewall" "main" {
-  name                = "afw-${var.workload}-${local.environment}"
+  name                = "afw-${var.workload}-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   sku_name            = "AZFW_VNet"
@@ -116,7 +116,7 @@ resource "azurerm_firewall" "main" {
 }
 
 resource "azurerm_key_vault" "main" {
-  name                          = "kv-${var.workload}-${local.environment}"
+  name                          = "kv-${var.workload}-${var.environment}"
   location                      = azurerm_resource_group.main.location
   resource_group_name           = azurerm_resource_group.main.name
   tenant_id                     = data.azurerm_client_config.current.tenant_id

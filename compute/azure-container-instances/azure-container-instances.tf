@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_container_group" "main" {
-  name                = "aci-${local.environment}"
+  name                = "aci-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   ip_address_type     = "Public"

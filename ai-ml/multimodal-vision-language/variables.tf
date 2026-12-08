@@ -74,3 +74,7 @@ variable "apim_publisher_email" {
   type    = string
   default = "platform@example.com"
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

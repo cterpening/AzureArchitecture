@@ -48,3 +48,8 @@ variable "resource_suffix" {
   type        = string
   default     = ""
 }
+variable "tags" {
+  description = "Additional tags to merge with common tags."
+  type        = map(string)
+  default     = {}
+}

@@ -75,3 +75,7 @@ variable "enable_geo_replication" {
   type    = bool
   default = false
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

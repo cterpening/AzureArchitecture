@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-${var.workload}-${local.environment}"
+  name                = "vnet-${var.workload}-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   address_space       = ["10.0.0.0/16"]
@@ -24,7 +24,7 @@ resource "azurerm_subnet" "apim" {
 }
 
 resource "azurerm_api_management" "main" {
-  name                 = "apim-${var.workload}-${local.environment}"
+  name                 = "apim-${var.workload}-${var.environment}"
   resource_group_name  = azurerm_resource_group.main.name
   location             = azurerm_resource_group.main.location
   publisher_name       = "Platform Team"

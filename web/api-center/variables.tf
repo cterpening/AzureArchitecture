@@ -62,3 +62,7 @@ variable "apim_sku" {
   type        = string
   default     = "Developer_1"
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

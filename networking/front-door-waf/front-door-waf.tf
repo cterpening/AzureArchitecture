@@ -133,7 +133,7 @@ resource "azurerm_cdn_frontdoor_security_policy" "main" {
 }
 
 resource "azurerm_service_plan" "main" {
-  name                = "asp-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "asp-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   os_type             = "Linux"
@@ -142,7 +142,7 @@ resource "azurerm_service_plan" "main" {
 }
 
 resource "azurerm_linux_web_app" "main" {
-  name                = "app-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "app-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   service_plan_id     = azurerm_service_plan.main.id
@@ -156,7 +156,7 @@ resource "azurerm_linux_web_app" "main" {
   }
 
   app_settings = {
-    APPLICATIONINSIGHTS_CONNECTION_STRING = azurerm_application_insights.main.connection_string
+    APPLICATIONINSIGHTS_CONNECTION_STRING = one(azurerm_application_insights.main[*].connection_string)
     WEBSITE_NODE_DEFAULT_VERSION          = "~18"
   }
 

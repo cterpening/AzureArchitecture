@@ -15,7 +15,7 @@ resource "azurerm_resource_group" "secondary" {
 }
 
 resource "azurerm_service_plan" "primary" {
-  name                = "asp-${var.workload}-primary-${local.environment}"
+  name                = "asp-${var.workload}-primary-${var.environment}"
   resource_group_name = azurerm_resource_group.primary.name
   location            = azurerm_resource_group.primary.location
   os_type             = "Linux"
@@ -24,7 +24,7 @@ resource "azurerm_service_plan" "primary" {
 }
 
 resource "azurerm_linux_web_app" "primary" {
-  name                = "app-${var.workload}-primary-${local.environment}"
+  name                = "app-${var.workload}-primary-${var.environment}"
   resource_group_name = azurerm_resource_group.primary.name
   location            = azurerm_resource_group.primary.location
   service_plan_id     = azurerm_service_plan.primary.id
@@ -40,7 +40,7 @@ resource "azurerm_linux_web_app" "primary" {
 }
 
 resource "azurerm_service_plan" "secondary" {
-  name                = "asp-${var.workload}-secondary-${local.environment}"
+  name                = "asp-${var.workload}-secondary-${var.environment}"
   resource_group_name = azurerm_resource_group.secondary.name
   location            = azurerm_resource_group.secondary.location
   os_type             = "Linux"
@@ -49,7 +49,7 @@ resource "azurerm_service_plan" "secondary" {
 }
 
 resource "azurerm_linux_web_app" "secondary" {
-  name                = "app-${var.workload}-secondary-${local.environment}"
+  name                = "app-${var.workload}-secondary-${var.environment}"
   resource_group_name = azurerm_resource_group.secondary.name
   location            = azurerm_resource_group.secondary.location
   service_plan_id     = azurerm_service_plan.secondary.id
@@ -65,14 +65,14 @@ resource "azurerm_linux_web_app" "secondary" {
 }
 
 resource "azurerm_cdn_frontdoor_profile" "main" {
-  name                = "afd-${var.workload}-${local.environment}"
+  name                = "afd-${var.workload}-${var.environment}"
   resource_group_name = azurerm_resource_group.primary.name
   sku_name            = "Standard_AzureFrontDoor"
   tags                = local.tags
 }
 
 resource "azurerm_cdn_frontdoor_endpoint" "main" {
-  name                     = "fde-${var.workload}-${local.environment}"
+  name                     = "fde-${var.workload}-${var.environment}"
   cdn_frontdoor_profile_id = azurerm_cdn_frontdoor_profile.main.id
   tags                     = local.tags
 }

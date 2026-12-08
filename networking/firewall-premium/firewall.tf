@@ -1,11 +1,3 @@
-resource "azurerm_log_analytics_workspace" "main" {
-  name                = local.workspace_name
-  location            = azurerm_resource_group.main.location
-  resource_group_name = azurerm_resource_group.main.name
-  sku                 = "PerGB2018"
-  retention_in_days   = 90
-  tags                = local.tags
-}
 
 resource "azurerm_virtual_network" "main" {
   name                = local.vnet_name
@@ -82,9 +74,10 @@ resource "azurerm_firewall" "main" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "fw" {
+  count = var.enable_monitoring ? 1 : 0
   name                       = "diag-${local.fw_name}"
   target_resource_id         = azurerm_firewall.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
     category = "AzureFirewallApplicationRule"

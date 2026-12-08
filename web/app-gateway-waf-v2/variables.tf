@@ -72,3 +72,8 @@ variable "capacity" {
     error_message = "Capacity must be between 1 and 125."
   }
 }
+variable "tags" {
+  description = "Additional tags to apply to all resources"
+  type        = map(string)
+  default     = {}
+}

@@ -60,7 +60,7 @@ output "log_analytics_workspace_id" {
 
 output "log_analytics_workspace_name" {
   description = "Name of the Log Analytics Workspace"
-  value       = azurerm_log_analytics_workspace.main.name
+  value       = one(azurerm_log_analytics_workspace.main[*].name)
 }
 
 output "bastion_id" {

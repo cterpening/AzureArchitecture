@@ -5,19 +5,18 @@
 
 resource "azurerm_log_analytics_workspace" "main" {
   count = var.enable_monitoring ? 1 : 0
-
-  name                = "log-openai-batch-${local.environment}"
-  resource_group_name = azurerm_resource_group.main.name
+  name                = local.workspace_name
   location            = azurerm_resource_group.main.location
+  resource_group_name = azurerm_resource_group.main.name
   sku                 = "PerGB2018"
-  retention_in_days   = local.log_retention_days
+  retention_in_days   = 30
   tags                = local.tags
 }
 
 resource "azurerm_monitor_diagnostic_setting" "main" {
   count = var.enable_monitoring ? 1 : 0
 
-  name                       = "diag-openai-batch-${local.environment}"
+  name                       = "diag-openai-batch-${var.environment}"
   target_resource_id         = azurerm_cognitive_account.openai.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 

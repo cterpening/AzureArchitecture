@@ -76,3 +76,7 @@ variable "vpn_bgp_asn" {
   type        = number
   default     = 65515
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

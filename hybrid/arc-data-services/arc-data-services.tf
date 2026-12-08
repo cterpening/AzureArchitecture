@@ -22,7 +22,7 @@ resource "azurerm_resource_group_template_deployment" "arc_data_controller" {
       {
         type       = "Microsoft.AzureArcData/dataControllers"
         apiVersion = "2023-03-15-preview"
-        name       = "arc-dc-${var.workload}-${local.environment}"
+        name       = "arc-dc-${var.workload}-${var.environment}"
         location   = local.location
         extendedLocation = {
           name = "placeholder-custom-location"

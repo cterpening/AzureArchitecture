@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-${var.workload}-${local.environment}"
+  name                = "vnet-${var.workload}-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   address_space       = ["10.0.0.0/8"]
@@ -35,13 +35,13 @@ resource "azurerm_subnet" "worker" {
 }
 
 resource "azurerm_redhat_openshift_cluster" "main" {
-  name                = "aro-${var.workload}-${local.environment}"
+  name                = "aro-${var.workload}-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   tags                = local.tags
 
   cluster_profile {
-    domain       = "aro${local.environment}"
+    domain       = "aro${var.environment}"
     version      = "4.13.40"
     fips_enabled = false
   }

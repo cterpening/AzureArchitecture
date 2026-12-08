@@ -17,12 +17,12 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_sentinel_log_analytics_workspace_onboarding" "main" {
-  workspace_id = azurerm_log_analytics_workspace.sentinel.id
+  workspace_id = one(azurerm_log_analytics_workspace.sentinel[*].id)
 }
 
 resource "azurerm_sentinel_alert_rule_scheduled" "brute_force" {
   name                       = "rule-brute-force-signins"
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.sentinel.id
+  log_analytics_workspace_id = one(azurerm_log_analytics_workspace.sentinel[*].id)
   display_name               = "Brute Force Sign-in Attempt Detected"
   severity                   = "High"
   enabled                    = true
@@ -47,7 +47,7 @@ resource "azurerm_sentinel_alert_rule_scheduled" "brute_force" {
 
 resource "azurerm_sentinel_watchlist" "trusted_ips" {
   name                       = "TrustedIPRanges"
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.sentinel.id
+  log_analytics_workspace_id = one(azurerm_log_analytics_workspace.sentinel[*].id)
   display_name               = "Trusted IP Ranges"
   item_search_key            = "IPRange"
 

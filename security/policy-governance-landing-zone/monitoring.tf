@@ -17,7 +17,7 @@ resource "azurerm_user_assigned_identity" "main" {
   name                = "id-policy-governance-landing-zone"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
-  tags                = local.tags
+  tags                = local.common_tags
 }
 
 resource "azurerm_monitor_diagnostic_setting" "main" {

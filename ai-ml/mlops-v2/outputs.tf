@@ -41,7 +41,7 @@ output "app_insights_connection_string" {
 
 output "log_analytics_workspace_id" {
   description = "Resource ID of the Log Analytics workspace"
-  value       = try(azurerm_log_analytics_workspace.main[0].id, null)
+  value       = try(azurerm_log_analytics_workspace.main.id, null)
 }
 
 output "compute_cluster_name" {

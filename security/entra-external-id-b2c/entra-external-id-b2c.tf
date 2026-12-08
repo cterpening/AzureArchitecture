@@ -45,8 +45,8 @@ resource "azurerm_linux_web_app" "main" {
   }
 
   app_settings = {
-    APPINSIGHTS_INSTRUMENTATIONKEY        = azurerm_application_insights.main.instrumentation_key
-    APPLICATIONINSIGHTS_CONNECTION_STRING = azurerm_application_insights.main.connection_string
+    APPINSIGHTS_INSTRUMENTATIONKEY        = one(azurerm_application_insights.main[*].instrumentation_key)
+    APPLICATIONINSIGHTS_CONNECTION_STRING = one(azurerm_application_insights.main[*].connection_string)
     # B2C configuration — set post-deploy from B2C tenant
     B2C_TENANT_NAME   = var.b2c_tenant_name
     B2C_CLIENT_ID     = var.b2c_client_id

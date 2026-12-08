@@ -6,7 +6,6 @@
   # ---------------------------------------------------------------------------
   resource_group_name = "rg-ai-document-intelligence-${var.environment}"
   log_analytics_name  = "log-ai-document-intelligence-${var.environment}"
-  identity_name       = "id-ai-document-intelligence-${var.environment}"
 
   suffix        = var.resource_suffix != "" ? var.resource_suffix : random_string.suffix.result
   rg_name       = "rg-${var.project_name}-${var.environment}-${local.suffix}"

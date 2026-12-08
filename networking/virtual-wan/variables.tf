@@ -57,3 +57,19 @@ variable "enable_expressroute_gateway" {
   type        = bool
   default     = false
 }
+variable "data_classification" {
+  type    = string
+  default = "Internal"
+}
+
+variable "tags" {
+  description = "Additional tags merged onto all resources"
+  type        = map(string)
+  default     = {}
+}
+
+variable "workload" {
+  description = "Workload name used in resource naming and CAF tags"
+  type        = string
+  default     = "virtual-wan"
+}

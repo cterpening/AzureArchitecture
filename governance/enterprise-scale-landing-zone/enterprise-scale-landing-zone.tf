@@ -79,7 +79,7 @@ resource "azurerm_public_ip" "firewall" {
 }
 
 resource "azurerm_firewall" "main" {
-  name                = "fw-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "fw-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.connectivity.name
   location            = azurerm_resource_group.connectivity.location
   sku_name            = "AZFW_VNet"

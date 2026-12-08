@@ -17,3 +17,9 @@
     DataClassification = "Internal"
   }
 }
+locals {
+  decommissioned_name = "mg-${var.workload}-decommissioned"
+  platform_mg_name = "mg-${var.workload}-platform"
+  sandbox_mg_name = "mg-${var.workload}-sandbox"
+  workloads_mg_name = "mg-${var.workload}-workloads"
+}

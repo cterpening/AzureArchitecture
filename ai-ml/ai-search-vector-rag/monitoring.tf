@@ -4,7 +4,7 @@
 
 resource "azurerm_log_analytics_workspace" "main" {
   count = var.enable_monitoring ? 1 : 0
-  name                = "log-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "log-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "PerGB2018"
@@ -46,7 +46,7 @@ resource "azurerm_monitor_diagnostic_setting" "openai_diag" {
 
 resource "azurerm_consumption_budget_resource_group" "main" {
   count = var.enable_monitoring ? 1 : 0
-  name              = "budget-${var.project_name}-${local.environment}"
+  name              = "budget-${var.project_name}-${var.environment}"
   resource_group_id = azurerm_resource_group.main.id
   amount            = var.monthly_budget_amount
   time_grain        = "Monthly"

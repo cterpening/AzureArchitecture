@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-vmss-${local.environment}"
+  name                = "vnet-vmss-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   address_space       = ["10.0.0.0/16"]
@@ -24,7 +24,7 @@ resource "azurerm_subnet" "main" {
 }
 
 resource "azurerm_linux_virtual_machine_scale_set" "main" {
-  name                            = "vmss-${local.environment}"
+  name                            = "vmss-${var.environment}"
   resource_group_name             = azurerm_resource_group.main.name
   location                        = azurerm_resource_group.main.location
   sku                             = "Standard_D2s_v3"
@@ -63,7 +63,7 @@ resource "azurerm_linux_virtual_machine_scale_set" "main" {
 }
 
 resource "azurerm_monitor_autoscale_setting" "main" {
-  name                = "autoscale-vmss-${local.environment}"
+  name                = "autoscale-vmss-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   target_resource_id  = azurerm_linux_virtual_machine_scale_set.main.id

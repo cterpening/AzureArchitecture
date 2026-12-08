@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = "stsynapse${local.environment}"
+  name                     = "stsynapse${var.environment}"
   resource_group_name      = azurerm_resource_group.main.name
   location                 = azurerm_resource_group.main.location
   account_tier             = "Standard"
@@ -25,7 +25,7 @@ resource "azurerm_storage_data_lake_gen2_filesystem" "main" {
 }
 
 resource "azurerm_synapse_workspace" "main" {
-  name                                 = "syn-${var.workload}-${local.environment}"
+  name                                 = "syn-${var.workload}-${var.environment}"
   resource_group_name                  = azurerm_resource_group.main.name
   location                             = azurerm_resource_group.main.location
   storage_data_lake_gen2_filesystem_id = azurerm_storage_data_lake_gen2_filesystem.main.id
@@ -39,7 +39,7 @@ resource "azurerm_synapse_workspace" "main" {
 }
 
 resource "azurerm_cosmosdb_account" "main" {
-  name                = "cosmos-syn-${var.workload}-${local.environment}"
+  name                = "cosmos-syn-${var.workload}-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   offer_type          = "Standard"

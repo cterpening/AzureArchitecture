@@ -70,3 +70,7 @@ variable "b2c_signin_policy" {
   type        = string
   default     = "B2C_1_SignInSignUp"
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

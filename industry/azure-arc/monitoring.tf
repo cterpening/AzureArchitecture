@@ -14,7 +14,7 @@ resource "azurerm_log_analytics_solution" "vm_insights" {
   location              = azurerm_resource_group.main.location
   resource_group_name   = azurerm_resource_group.main.name
   workspace_resource_id = azurerm_log_analytics_workspace.main[0].id
-  workspace_name        = azurerm_log_analytics_workspace.main.name
+  workspace_name        = azurerm_log_analytics_workspace.main[0].name
 
   plan {
     publisher = "Microsoft"
@@ -30,7 +30,7 @@ resource "azurerm_log_analytics_solution" "change_tracking" {
   location              = azurerm_resource_group.main.location
   resource_group_name   = azurerm_resource_group.main.name
   workspace_resource_id = azurerm_log_analytics_workspace.main[0].id
-  workspace_name        = azurerm_log_analytics_workspace.main.name
+  workspace_name        = azurerm_log_analytics_workspace.main[0].name
 
   plan {
     publisher = "Microsoft"
@@ -41,14 +41,13 @@ resource "azurerm_log_analytics_solution" "change_tracking" {
 }
 
 resource "azurerm_log_analytics_solution" "update_management" {
-  count = var.enable_monitoring ? 1 : 0
-  count = var.enable_update_management ? 1 : 0
+  count = var.enable_monitoring && (var.enable_update_management) ? 1 : 0
 
   solution_name         = "Updates"
   location              = azurerm_resource_group.main.location
   resource_group_name   = azurerm_resource_group.main.name
   workspace_resource_id = azurerm_log_analytics_workspace.main[0].id
-  workspace_name        = azurerm_log_analytics_workspace.main.name
+  workspace_name        = azurerm_log_analytics_workspace.main[0].name
 
   plan {
     publisher = "Microsoft"

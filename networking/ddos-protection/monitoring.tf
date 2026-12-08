@@ -4,7 +4,7 @@
 
 resource "azurerm_log_analytics_workspace" "main" {
   count = var.enable_monitoring ? 1 : 0
-  name                = "log-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "log-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "PerGB2018"
@@ -29,7 +29,7 @@ resource "azurerm_monitor_metric_alert" "ddos_attack" {
   }
 
   action {
-    action_group_id = azurerm_monitor_action_group.main.id
+    action_group_id = azurerm_monitor_action_group.main[0].id
   }
 }
 

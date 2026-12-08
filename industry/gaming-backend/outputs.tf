@@ -87,7 +87,7 @@ output "log_analytics_workspace_id" {
 
 output "application_insights_connection_string" {
   description = "Application Insights connection string for game server SDK instrumentation"
-  value       = azurerm_application_insights.main.connection_string
+  value       = one(azurerm_application_insights.main[*].connection_string)
   sensitive   = true
 }
 

@@ -25,11 +25,11 @@ output "log_analytics_workspace_id" {
 
 output "application_insights_instrumentation_key" {
   description = "Application Insights instrumentation key"
-  value       = azurerm_application_insights.main.instrumentation_key
+  value       = one(azurerm_application_insights.main[*].instrumentation_key)
   sensitive   = true
 }
 
 output "web_test_id" {
   description = "Application Insights standard web test resource ID"
-  value       = azurerm_application_insights_standard_web_test.health.id
+  value       = one(azurerm_application_insights_standard_web_test.health[*].id)
 }

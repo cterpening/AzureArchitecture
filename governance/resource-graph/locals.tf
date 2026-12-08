@@ -17,3 +17,6 @@
     DataClassification = "Internal"
   }
 }
+locals {
+  shared_query_name = "query-${var.workload}-${var.environment}"
+}

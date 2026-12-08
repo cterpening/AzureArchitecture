@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_dev_test_lab" "main" {
-  name                = "dtl-${var.workload}-${local.environment}"
+  name                = "dtl-${var.workload}-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   tags                = local.tags

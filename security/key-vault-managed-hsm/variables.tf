@@ -52,3 +52,7 @@ variable "deploy_managed_hsm" {
   type        = bool
   default     = false
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

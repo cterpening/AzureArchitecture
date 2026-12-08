@@ -62,3 +62,7 @@ variable "container_memory_gb" {
   type    = number
   default = 1.5
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

@@ -56,3 +56,7 @@ variable "sku" {
     error_message = "Must be free or standard."
   }
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

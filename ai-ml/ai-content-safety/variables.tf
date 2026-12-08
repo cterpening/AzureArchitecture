@@ -33,3 +33,8 @@ variable "log_retention_days" {
   type        = number
   default     = 30
 }
+variable "workload" {
+  description = "Workload name"
+  type        = string
+  default     = "ai-content-safety"
+}

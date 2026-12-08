@@ -51,3 +51,7 @@ variable "databricks_sku" {
   type    = string
   default = "premium"
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

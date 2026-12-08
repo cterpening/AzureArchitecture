@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-${var.workload}-${local.environment}"
+  name                = "vnet-${var.workload}-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   address_space       = ["10.0.0.0/16"]
@@ -24,7 +24,7 @@ resource "azurerm_subnet" "hpc" {
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = "sthpc${local.environment}"
+  name                     = "sthpc${var.environment}"
   resource_group_name      = azurerm_resource_group.main.name
   location                 = azurerm_resource_group.main.location
   account_tier             = "Premium"
@@ -40,7 +40,7 @@ resource "azurerm_storage_share" "slurm" {
 }
 
 resource "azurerm_network_interface" "cyclecloud" {
-  name                = "nic-cyclecloud-${local.environment}"
+  name                = "nic-cyclecloud-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   tags                = local.tags
@@ -53,7 +53,7 @@ resource "azurerm_network_interface" "cyclecloud" {
 }
 
 resource "azurerm_linux_virtual_machine" "cyclecloud" {
-  name                            = "vm-cyclecloud-${local.environment}"
+  name                            = "vm-cyclecloud-${var.environment}"
   resource_group_name             = azurerm_resource_group.main.name
   location                        = azurerm_resource_group.main.location
   size                            = "Standard_D4s_v3"

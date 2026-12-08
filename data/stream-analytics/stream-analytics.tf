@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_stream_analytics_job" "main" {
-  name                                     = "asa-${local.environment}"
+  name                                     = "asa-${var.environment}"
   resource_group_name                      = azurerm_resource_group.main.name
   location                                 = azurerm_resource_group.main.location
   compatibility_level                      = "1.2"

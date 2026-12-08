@@ -3,5 +3,5 @@
 }
 
 output "workspace_customer_id" {
-  value = azurerm_log_analytics_workspace.main.workspace_id
+  value = one(azurerm_log_analytics_workspace.main[*].workspace_id)
 }

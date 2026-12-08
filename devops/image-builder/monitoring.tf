@@ -5,20 +5,18 @@
 
 resource "azurerm_log_analytics_workspace" "main" {
   count = var.enable_monitoring ? 1 : 0
-
-  name                = "log-image-builder-${local.environment}"
+  name                = "log-image-builder"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "PerGB2018"
-  retention_in_days   = local.log_retention_days
+  retention_in_days   = 30
   tags                = local.tags
 }
 
 resource "azurerm_monitor_diagnostic_setting" "main" {
   count = var.enable_monitoring ? 1 : 0
-
-  name                       = "diag-image-builder-${local.environment}"
-  target_resource_id         = azurerm_shared_image_gallery.main.id
+  name                       = "diag-image-builder"
+  target_resource_id         = azurerm_image_builder_template.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {

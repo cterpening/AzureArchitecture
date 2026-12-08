@@ -39,3 +39,7 @@ variable "stamp_count" {
   default     = 2
   description = "Number of deployment stamps to create"
 }
+variable "workload" {
+  type    = string
+  default = "deploy-stamp"
+}

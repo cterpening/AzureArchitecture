@@ -4,7 +4,7 @@
 
 resource "azurerm_log_analytics_workspace" "main" {
   count = var.enable_monitoring ? 1 : 0
-  name                = "log-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "log-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "PerGB2018"
@@ -40,5 +40,5 @@ resource "azurerm_user_assigned_identity" "main" {
   name                = "id-pim-conditional-access"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
-  tags                = local.tags
+  tags                = local.common_tags
 }

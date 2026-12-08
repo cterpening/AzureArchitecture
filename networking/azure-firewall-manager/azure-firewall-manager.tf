@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_firewall_policy" "main" {
-  name                = "fwpol-${local.environment}"
+  name                = "fwpol-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "Premium"
@@ -19,6 +19,6 @@ resource "azurerm_firewall_policy" "main" {
 
   insights {
     enabled                            = true
-    default_log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+    default_log_analytics_workspace_id = one(azurerm_log_analytics_workspace.main[*].id)
   }
 }

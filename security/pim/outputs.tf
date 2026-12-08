@@ -11,5 +11,5 @@ output "audit_storage_name" {
 }
 
 output "breakglass_identity_client_id" {
-  value = azurerm_user_assigned_identity.main.client_id
+  value = azurerm_user_assigned_identity.breakglass.client_id
 }

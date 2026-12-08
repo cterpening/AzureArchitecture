@@ -23,7 +23,7 @@ variable "cost_center" {
 }
 
 variable "enable_monitoring" {
-  description = "Enable Log Analytics workspace, diagnostics, and monitoring resources (CAF optional)."
+  description = "Enable optional diagnostics. The machine learning workspace requires Application Insights and its backing Log Analytics workspace."
   type        = bool
   default     = true
 }

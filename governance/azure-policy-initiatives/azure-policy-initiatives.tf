@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_policy_definition" "require_tags" {
-  name         = "require-mandatory-tags-${local.environment}"
+  name         = "require-mandatory-tags-${var.environment}"
   policy_type  = "Custom"
   mode         = "All"
   display_name = "Require Mandatory CAF Tags"
@@ -28,7 +28,7 @@ resource "azurerm_policy_definition" "require_tags" {
 }
 
 resource "azurerm_policy_set_definition" "caf_initiative" {
-  name         = "caf-baseline-${local.environment}"
+  name         = "caf-baseline-${var.environment}"
   policy_type  = "Custom"
   display_name = "CAF Baseline Initiative"
 

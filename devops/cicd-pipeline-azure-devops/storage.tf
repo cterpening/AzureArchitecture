@@ -4,7 +4,7 @@ resource "azurerm_storage_account" "main" {
   location                 = azurerm_resource_group.main.location
   resource_group_name      = azurerm_resource_group.main.name
   account_tier             = "Standard"
-  account_replication_type = local.environment == "prod" ? "GRS" : "LRS"
+  account_replication_type = var.environment == "prod" ? "GRS" : "LRS"
   account_kind             = "StorageV2"
   min_tls_version          = "TLS1_2"
 

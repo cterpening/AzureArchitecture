@@ -99,7 +99,7 @@ output "key_vault_uri" {
 # Monitoring
 output "log_analytics_workspace_id" {
   description = "ID of the Log Analytics workspace"
-  value       = var.enable_diagnostics ? azurerm_log_analytics_workspace.main[0].id : null
+  value       = var.enable_diagnostics ? one(azurerm_log_analytics_workspace.main[*].id) : null
 }
 
 output "application_insights_name" {

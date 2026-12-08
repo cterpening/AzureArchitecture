@@ -70,3 +70,7 @@ variable "cdn_sku" {
   type        = string
   default     = "Standard_Microsoft"
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

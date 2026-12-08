@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_dashboard_grafana" "main" {
-  name                              = "grafana-${local.environment}"
+  name                              = "grafana-${var.environment}"
   resource_group_name               = azurerm_resource_group.main.name
   location                          = azurerm_resource_group.main.location
   api_key_enabled                   = true
@@ -23,7 +23,7 @@ resource "azurerm_dashboard_grafana" "main" {
 }
 
 resource "azurerm_monitor_workspace" "main" {
-  name                = "amw-grafana-${local.environment}"
+  name                = "amw-grafana-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   tags                = local.tags

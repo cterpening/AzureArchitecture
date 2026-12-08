@@ -175,7 +175,7 @@ resource "azurerm_subnet_route_table_association" "management" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_network_watcher" "main" {
-  name                = "nw-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "nw-${var.project_name}-${var.environment}-${local.resource_suffix}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   tags                = local.common_tags
@@ -192,7 +192,7 @@ resource "azurerm_storage_account" "flow_logs" {
 }
 
 resource "azurerm_network_watcher_flow_log" "workload" {
-  name                      = "flowlog-workload-${var.project_name}-${local.environment}"
+  name                      = "flowlog-workload-${var.project_name}-${var.environment}"
   network_watcher_name      = azurerm_network_watcher.main.name
   resource_group_name       = azurerm_resource_group.main.name
   network_security_group_id = azurerm_network_security_group.workload.id

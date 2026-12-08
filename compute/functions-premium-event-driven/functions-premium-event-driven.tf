@@ -17,7 +17,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "vnet-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   address_space       = ["10.0.0.0/16"]
@@ -52,7 +52,7 @@ resource "azurerm_storage_account" "main" {
 }
 
 resource "azurerm_servicebus_namespace" "main" {
-  name                = "sb-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "sb-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "Standard"
@@ -72,7 +72,7 @@ resource "azurerm_servicebus_queue" "work" {
 }
 
 resource "azurerm_service_plan" "main" {
-  name                = "asp-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "asp-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   os_type             = "Linux"
@@ -81,7 +81,7 @@ resource "azurerm_service_plan" "main" {
 }
 
 resource "azurerm_linux_function_app" "main" {
-  name                       = "func-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                       = "func-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name        = azurerm_resource_group.main.name
   location                   = azurerm_resource_group.main.location
   service_plan_id            = azurerm_service_plan.main.id
@@ -104,8 +104,8 @@ resource "azurerm_linux_function_app" "main" {
 
   app_settings = {
     FUNCTIONS_EXTENSION_VERSION                   = "~4"
-    APPINSIGHTS_INSTRUMENTATIONKEY                = azurerm_application_insights.main.instrumentation_key
-    APPLICATIONINSIGHTS_CONNECTION_STRING         = azurerm_application_insights.main.connection_string
+    APPINSIGHTS_INSTRUMENTATIONKEY                = one(azurerm_application_insights.main[*].instrumentation_key)
+    APPLICATIONINSIGHTS_CONNECTION_STRING         = one(azurerm_application_insights.main[*].connection_string)
     ServiceBusConnection__fullyQualifiedNamespace = "${azurerm_servicebus_namespace.main.name}.servicebus.windows.net"
   }
 }

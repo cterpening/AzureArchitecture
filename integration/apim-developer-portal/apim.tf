@@ -23,9 +23,10 @@ resource "azurerm_api_management" "main" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_monitor_diagnostic_setting" "apim" {
-  name                       = "diag-apim-${var.project_name}-${local.environment}"
+  count = var.enable_monitoring ? 1 : 0
+  name                       = "diag-apim-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_api_management.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
     category = "GatewayLogs"

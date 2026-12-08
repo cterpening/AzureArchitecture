@@ -4,7 +4,7 @@
 
 # Key Vault
 resource "azurerm_key_vault" "main" {
-  name                       = "kv-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                       = "kv-${var.project_name}-${var.environment}-${local.resource_suffix}"
   location                   = azurerm_resource_group.main.location
   resource_group_name        = azurerm_resource_group.main.name
   tenant_id                  = data.azurerm_client_config.current.tenant_id

@@ -11,7 +11,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_storage_account" "audit" {
-  name                            = "stpimaudit${local.environment}"
+  name                            = "stpimaudit${var.environment}"
   resource_group_name             = azurerm_resource_group.main.name
   location                        = azurerm_resource_group.main.location
   account_tier                    = "Standard"
@@ -27,7 +27,7 @@ resource "azurerm_storage_account" "audit" {
 }
 
 resource "azurerm_key_vault" "main" {
-  name                          = "kv-${var.workload}-${local.environment}"
+  name                          = "kv-${var.workload}-${var.environment}"
   location                      = azurerm_resource_group.main.location
   resource_group_name           = azurerm_resource_group.main.name
   tenant_id                     = data.azurerm_client_config.current.tenant_id

@@ -33,3 +33,14 @@ variable "log_retention_days" {
   type        = number
   default     = 30
 }
+variable "alert_email" {
+  description = "Email for Advisor alerts"
+  type        = string
+  default     = "alerts@example.com"
+}
+
+variable "workload" {
+  description = "Workload name"
+  type        = string
+  default     = "advisor"
+}

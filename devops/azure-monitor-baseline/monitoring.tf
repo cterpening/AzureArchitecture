@@ -53,7 +53,7 @@ resource "azurerm_monitor_metric_alert" "cpu" {
   }
 
   action {
-    action_group_id = azurerm_monitor_action_group.main.id
+    action_group_id = azurerm_monitor_action_group.main[0].id
   }
 }
 
@@ -62,7 +62,7 @@ resource "azurerm_user_assigned_identity" "main" {
   name                = "id-azure-monitor-baseline"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
-  tags                = local.tags
+  tags                = local.common_tags
 }
 
 resource "azurerm_monitor_diagnostic_setting" "main" {

@@ -78,3 +78,8 @@ variable "enable_ha" {
   type        = bool
   default     = false
 }
+variable "tags" {
+  description = "Additional tags to apply to all resources"
+  type        = map(string)
+  default     = {}
+}

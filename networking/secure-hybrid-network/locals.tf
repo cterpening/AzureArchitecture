@@ -1,5 +1,4 @@
 ﻿locals {
-  log_retention_days = var.log_retention_days
   location           = var.location
   # Naming convention
   resource_suffix = "${var.project_name}-${var.environment}-${var.location}"

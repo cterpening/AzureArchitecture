@@ -38,3 +38,7 @@ variable "location_secondary" {
   type    = string
   default = "westus2"
 }
+variable "workload" {
+  type    = string
+  default = "aks-dr"
+}

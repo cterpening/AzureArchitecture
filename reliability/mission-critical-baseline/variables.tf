@@ -82,9 +82,3 @@ variable "enable_monitoring" {
   type        = bool
   default     = true
 }
-
-variable "log_retention_days" {
-  description = "Log Analytics workspace retention in days."
-  type        = number
-  default     = 30
-}

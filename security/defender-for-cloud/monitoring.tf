@@ -16,7 +16,7 @@ resource "azurerm_monitor_diagnostic_setting" "main" {
   count = var.enable_monitoring ? 1 : 0
   name                       = "diag-defender-for-cloud"
   target_resource_id         = azurerm_security_center_subscription_pricing.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.law[0].id
 
   enabled_log {
     category_group = "allLogs"

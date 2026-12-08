@@ -5,20 +5,18 @@
 
 resource "azurerm_log_analytics_workspace" "main" {
   count = var.enable_monitoring ? 1 : 0
-
-  name                = "log-static-web-apps-hybrid-${local.environment}"
-  resource_group_name = azurerm_resource_group.main.name
+  name                = local.workspace_name
   location            = azurerm_resource_group.main.location
+  resource_group_name = azurerm_resource_group.main.name
   sku                 = "PerGB2018"
-  retention_in_days   = local.log_retention_days
+  retention_in_days   = 30
   tags                = local.tags
 }
 
 resource "azurerm_monitor_diagnostic_setting" "main" {
   count = var.enable_monitoring ? 1 : 0
-
-  name                       = "diag-static-web-apps-hybrid-${local.environment}"
-  target_resource_id         = azurerm_static_web_app.main.id
+  name                       = "diag-static-web-apps-hybrid"
+  target_resource_id         = azurerm_static_site.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {

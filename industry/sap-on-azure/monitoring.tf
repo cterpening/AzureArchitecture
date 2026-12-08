@@ -14,7 +14,7 @@
 
 resource "azurerm_monitor_diagnostic_setting" "key_vault" {
   count = var.enable_monitoring ? 1 : 0
-  name                       = "diag-kv-${local.environment}"
+  name                       = "diag-kv-${var.environment}"
   target_resource_id         = azurerm_key_vault.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
@@ -33,10 +33,9 @@ resource "azurerm_monitor_diagnostic_setting" "key_vault" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_monitor_diagnostic_setting" "ilb_ascs" {
-  count = var.enable_monitoring ? 1 : 0
-  count = var.enable_ha ? 1 : 0
+  count = var.enable_monitoring && (var.enable_ha) ? 1 : 0
 
-  name                       = "diag-ilb-ascs-${local.environment}"
+  name                       = "diag-ilb-ascs-${var.environment}"
   target_resource_id         = azurerm_lb.ascs[0].id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
@@ -51,10 +50,9 @@ resource "azurerm_monitor_diagnostic_setting" "ilb_ascs" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_monitor_diagnostic_setting" "ilb_hana" {
-  count = var.enable_monitoring ? 1 : 0
-  count = var.enable_ha ? 1 : 0
+  count = var.enable_monitoring && (var.enable_ha) ? 1 : 0
 
-  name                       = "diag-ilb-hana-${local.environment}"
+  name                       = "diag-ilb-hana-${var.environment}"
   target_resource_id         = azurerm_lb.hana[0].id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 

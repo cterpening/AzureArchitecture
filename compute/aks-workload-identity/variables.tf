@@ -39,3 +39,8 @@ variable "kubernetes_version" {
   type        = string
   default     = "1.29"
 }
+variable "workload" {
+  description = "Workload name"
+  type        = string
+  default     = "aks-wi"
+}

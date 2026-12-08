@@ -85,3 +85,7 @@ variable "gcm_api_key" {
   default   = ""
   sensitive = true
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

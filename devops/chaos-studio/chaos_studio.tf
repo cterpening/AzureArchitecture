@@ -30,7 +30,7 @@ resource "azurerm_resource_group_template_deployment" "chaos_experiment" {
       {
         type       = "Microsoft.Chaos/experiments"
         apiVersion = "2023-04-01-preview"
-        name       = "exp-${var.workload}-${local.environment}"
+        name       = "exp-${var.workload}-${var.environment}"
         location   = local.location
         identity = {
           type = "SystemAssigned"

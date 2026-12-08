@@ -70,3 +70,7 @@ variable "alert_email" {
   type        = string
   default     = "ops-team@example.com"
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

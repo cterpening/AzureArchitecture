@@ -79,3 +79,7 @@ variable "token_limit_per_minute" {
   default     = 10000
   description = "Per-subscription token throttling limit per minute"
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

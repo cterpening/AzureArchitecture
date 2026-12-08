@@ -9,14 +9,14 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_cdn_frontdoor_profile" "main" {
-  name                = "afd-cdn-${local.environment}"
+  name                = "afd-cdn-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   sku_name            = "Standard_AzureFrontDoor"
   tags                = local.tags
 }
 
 resource "azurerm_cdn_frontdoor_endpoint" "main" {
-  name                     = "ep-${local.environment}"
+  name                     = "ep-${var.environment}"
   cdn_frontdoor_profile_id = azurerm_cdn_frontdoor_profile.main.id
   tags                     = local.tags
 }

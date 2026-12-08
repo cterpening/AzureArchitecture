@@ -3,7 +3,7 @@
 }
 
 output "log_analytics_workspace_id" {
-  value = azurerm_log_analytics_workspace.law.id
+  value = one(azurerm_log_analytics_workspace.law[*].id)
 }
 
 output "security_center_workspace_id" {

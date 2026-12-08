@@ -33,3 +33,7 @@ variable "log_retention_days" {
   type        = number
   default     = 30
 }
+variable "workload" {
+  type    = string
+  default = "etl-adf-syn"
+}

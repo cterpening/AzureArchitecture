@@ -17,3 +17,6 @@
     DataClassification = "Internal"
   }
 }
+locals {
+  blueprint_name = "bp-${var.workload}-${var.environment}"
+}

@@ -1,11 +1,3 @@
-resource "azurerm_log_analytics_workspace" "main" {
-  name                = local.workspace_name
-  location            = azurerm_resource_group.main.location
-  resource_group_name = azurerm_resource_group.main.name
-  sku                 = "PerGB2018"
-  retention_in_days   = 30
-  tags                = local.tags
-}
 
 resource "azurerm_storage_account" "flow_logs" {
   name                     = local.storage_name
@@ -56,9 +48,9 @@ resource "azurerm_network_watcher_flow_log" "main" {
 
   traffic_analytics {
     enabled               = true
-    workspace_id          = azurerm_log_analytics_workspace.main.workspace_id
-    workspace_region      = azurerm_log_analytics_workspace.main.location
-    workspace_resource_id = azurerm_log_analytics_workspace.main.id
+    workspace_id          = one(azurerm_log_analytics_workspace.main[*].workspace_id)
+    workspace_region      = one(azurerm_log_analytics_workspace.main[*].location)
+    workspace_resource_id = one(azurerm_log_analytics_workspace.main[*].id)
     interval_in_minutes   = 10
   }
 }

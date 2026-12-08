@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-vpngw-${local.environment}"
+  name                = "vnet-vpngw-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   address_space       = ["10.0.0.0/16"]
@@ -24,7 +24,7 @@ resource "azurerm_subnet" "gateway" {
 }
 
 resource "azurerm_public_ip" "vpngw" {
-  name                = "pip-vpngw-${local.environment}"
+  name                = "pip-vpngw-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   allocation_method   = "Static"
@@ -33,7 +33,7 @@ resource "azurerm_public_ip" "vpngw" {
 }
 
 resource "azurerm_virtual_network_gateway" "main" {
-  name                = "vpngw-${local.environment}"
+  name                = "vpngw-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   type                = "Vpn"

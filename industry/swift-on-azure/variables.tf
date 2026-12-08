@@ -71,3 +71,7 @@ variable "hsm_management_ip" {
   type    = string
   default = "10.20.2.5"
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

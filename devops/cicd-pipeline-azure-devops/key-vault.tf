@@ -11,7 +11,7 @@ resource "azurerm_key_vault" "main" {
   tenant_id                  = data.azurerm_client_config.current.tenant_id
   sku_name                   = "standard"
   soft_delete_retention_days = 90
-  purge_protection_enabled   = local.environment == "prod" ? true : false
+  purge_protection_enabled   = var.environment == "prod" ? true : false
 
   enable_rbac_authorization = true
 
@@ -41,7 +41,7 @@ resource "azurerm_key_vault_secret" "app_insights_key" {
   count = var.enable_key_vault && var.enable_monitoring ? 1 : 0
 
   name         = local.app_insights_key_secret_name
-  value        = azurerm_application_insights.main[0].instrumentation_key
+  value        = one(azurerm_application_insights.main[*].instrumentation_key)
   key_vault_id = azurerm_key_vault.main[0].id
 
   depends_on = [
@@ -68,7 +68,7 @@ resource "azurerm_monitor_diagnostic_setting" "key_vault" {
 
   name                       = "${local.key_vault_name}-diagnostics"
   target_resource_id         = azurerm_key_vault.main[0].id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+  log_analytics_workspace_id = one(azurerm_log_analytics_workspace.main[*].id)
 
   enabled_log {
     category = "AuditEvent"

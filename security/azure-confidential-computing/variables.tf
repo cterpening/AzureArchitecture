@@ -33,3 +33,12 @@ variable "log_retention_days" {
   type        = number
   default     = 30
 }
+variable "data_classification" {
+  type    = string
+  default = "Confidential"
+}
+
+variable "workload" {
+  type    = string
+  default = "confidential-computing"
+}

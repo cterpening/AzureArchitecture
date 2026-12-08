@@ -90,7 +90,7 @@ resource "azurerm_monitor_diagnostic_setting" "storage_account" {
 
   name                       = "storage-diagnostics"
   target_resource_id         = "${azurerm_storage_account.main.id}/blobServices/default"
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+  log_analytics_workspace_id = one(azurerm_log_analytics_workspace.main[*].id)
 
   enabled_log {
     category = "StorageRead"

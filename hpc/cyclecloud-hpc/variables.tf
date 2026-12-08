@@ -78,3 +78,8 @@ variable "hpc_subnet_cidr" {
   type        = string
   default     = "10.0.1.0/24"
 }
+variable "tags" {
+  description = "Additional tags to merge with common tags."
+  type        = map(string)
+  default     = {}
+}

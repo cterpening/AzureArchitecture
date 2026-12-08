@@ -24,7 +24,7 @@ resource "azurerm_monitor_diagnostic_setting" "main" {
   count = var.enable_monitoring ? 1 : 0
   name                       = "diag-aks-workload-identity"
   target_resource_id         = azurerm_kubernetes_cluster.aks.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.law[0].id
 
   enabled_log {
     category_group = "allLogs"

@@ -58,3 +58,7 @@ variable "forwarding_domain" {
   type        = string
   default     = "corp.contoso.com."
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

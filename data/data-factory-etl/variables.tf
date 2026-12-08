@@ -62,3 +62,7 @@ variable "sql_sku" {
   type    = string
   default = "S1"
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

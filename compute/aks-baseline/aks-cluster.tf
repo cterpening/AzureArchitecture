@@ -58,7 +58,7 @@ resource "azurerm_kubernetes_cluster" "aks" {
   dynamic "oms_agent" {
     for_each = var.enable_oms_agent ? [1] : []
     content {
-      log_analytics_workspace_id = azurerm_log_analytics_workspace.aks.id
+      log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
     }
   }
 

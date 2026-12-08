@@ -45,6 +45,6 @@ output "function_app_url" {
 
 output "app_insights_connection_string" {
   description = "Application Insights connection string"
-  value       = azurerm_application_insights.main.connection_string
+  value       = one(azurerm_application_insights.main[*].connection_string)
   sensitive   = true
 }

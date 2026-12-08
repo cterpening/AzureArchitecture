@@ -20,7 +20,7 @@ resource "azurerm_availability_set" "app" {
 resource "azurerm_network_interface" "app" {
   for_each = toset([for i in range(var.app_server_count) : tostring(i)])
 
-  name                = "nic-app-${local.sap_sid_lower}-${each.key}-${local.environment}"
+  name                = "nic-app-${local.sap_sid_lower}-${each.key}-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   tags                = local.common_tags
@@ -39,7 +39,7 @@ resource "azurerm_network_interface" "app" {
 resource "azurerm_linux_virtual_machine" "app" {
   for_each = toset([for i in range(var.app_server_count) : tostring(i)])
 
-  name                         = "vm-app-${local.sap_sid_lower}-${each.key}-${local.environment}"
+  name                         = "vm-app-${local.sap_sid_lower}-${each.key}-${var.environment}"
   location                     = azurerm_resource_group.main.location
   resource_group_name          = azurerm_resource_group.main.name
   size                         = var.app_vm_size
@@ -56,7 +56,7 @@ resource "azurerm_linux_virtual_machine" "app" {
   }
 
   os_disk {
-    name                 = "osdisk-app-${local.sap_sid_lower}-${each.key}-${local.environment}"
+    name                 = "osdisk-app-${local.sap_sid_lower}-${each.key}-${var.environment}"
     caching              = "ReadWrite"
     storage_account_type = "Premium_LRS"
     disk_size_gb         = var.app_os_disk_size_gb

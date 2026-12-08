@@ -7,5 +7,5 @@ output "firewall_private_ip" {
 }
 
 output "workload_identity_client_id" {
-  value = azurerm_user_assigned_identity.main.client_id
+  value = azurerm_user_assigned_identity.workload.client_id
 }

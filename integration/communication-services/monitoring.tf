@@ -15,8 +15,8 @@ resource "azurerm_log_analytics_workspace" "law" {
 resource "azurerm_monitor_diagnostic_setting" "main" {
   count = var.enable_monitoring ? 1 : 0
   name                       = "diag-communication-services"
-  target_resource_id         = azurerm_communication_service.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+  target_resource_id         = azurerm_communication_service.acs.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.law[0].id
 
   enabled_log {
     category_group = "allLogs"

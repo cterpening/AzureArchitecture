@@ -48,7 +48,7 @@ resource "azurerm_role_assignment" "appconfig_kv_reader" {
 }
 
 resource "azurerm_app_configuration" "main" {
-  name                       = "appcs-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                       = "appcs-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name        = azurerm_resource_group.main.name
   location                   = azurerm_resource_group.main.location
   sku                        = var.sku
@@ -75,7 +75,7 @@ resource "azurerm_role_assignment" "deployer_appconfig_owner" {
 resource "azurerm_app_configuration_key" "api_base_url" {
   configuration_store_id = azurerm_app_configuration.main.id
   key                    = "api:baseUrl"
-  label                  = local.environment
+  label                  = var.environment
   value                  = "https://api.${var.project_name}.example.com"
   content_type           = "text/plain"
 
@@ -85,7 +85,7 @@ resource "azurerm_app_configuration_key" "api_base_url" {
 resource "azurerm_app_configuration_key" "max_retry_count" {
   configuration_store_id = azurerm_app_configuration.main.id
   key                    = "api:maxRetryCount"
-  label                  = local.environment
+  label                  = var.environment
   value                  = "3"
   content_type           = "application/json"
 
@@ -95,7 +95,7 @@ resource "azurerm_app_configuration_key" "max_retry_count" {
 resource "azurerm_app_configuration_key" "db_password_ref" {
   configuration_store_id = azurerm_app_configuration.main.id
   key                    = "db:password"
-  label                  = local.environment
+  label                  = var.environment
   type                   = "vault"
   vault_key_reference    = azurerm_key_vault_secret.db_password.versionless_id
   content_type           = "application/vnd.microsoft.appconfig.keyvaultref+json;charset=utf-8"
@@ -107,7 +107,7 @@ resource "azurerm_app_configuration_feature" "beta_ui" {
   configuration_store_id = azurerm_app_configuration.main.id
   description            = "Enables the redesigned beta UI experience"
   name                   = "BetaUI"
-  label                  = local.environment
+  label                  = var.environment
   enabled                = false
 
   depends_on = [azurerm_role_assignment.deployer_appconfig_owner]
@@ -117,7 +117,7 @@ resource "azurerm_app_configuration_feature" "dark_mode" {
   configuration_store_id = azurerm_app_configuration.main.id
   description            = "Enables dark mode theme for all users"
   name                   = "DarkMode"
-  label                  = local.environment
+  label                  = var.environment
   enabled                = true
 
   depends_on = [azurerm_role_assignment.deployer_appconfig_owner]

@@ -4,7 +4,7 @@
 
 resource "azurerm_log_analytics_workspace" "main" {
   count = var.enable_monitoring ? 1 : 0
-  name                = "law-${var.workload}-${local.environment}"
+  name                = "law-${var.workload}-${var.environment}"
   location            = azurerm_resource_group.primary.location
   resource_group_name = azurerm_resource_group.primary.name
   sku                 = "PerGB2018"
@@ -33,8 +33,7 @@ resource "azurerm_monitor_diagnostic_setting" "acr" {
 }
 
 resource "azurerm_user_assigned_identity" "main" {
-  count = var.enable_monitoring ? 1 : 0
-  name                = "uid-${var.workload}-${local.environment}"
+  name                = "uid-${var.workload}-${var.environment}"
   resource_group_name = azurerm_resource_group.primary.name
   location            = azurerm_resource_group.primary.location
   tags                = local.tags
@@ -94,4 +93,9 @@ resource "azurerm_monitor_diagnostic_setting" "tm" {
     category = "AllMetrics"
     enabled  = true
   }
+}
+# Keep the existing workload identity when upgrading a counted configuration.
+moved {
+  from = azurerm_user_assigned_identity.main[0]
+  to   = azurerm_user_assigned_identity.main
 }

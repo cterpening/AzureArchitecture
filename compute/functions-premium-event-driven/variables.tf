@@ -52,3 +52,7 @@ variable "plan_sku" {
   type        = string
   default     = "EP1"
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

@@ -103,18 +103,18 @@ output "key_vault_uri" {
 # Application Insights
 output "application_insights_name" {
   description = "Application Insights name"
-  value       = azurerm_application_insights.main.name
+  value       = one(azurerm_application_insights.main[*].name)
 }
 
 output "application_insights_instrumentation_key" {
   description = "Application Insights instrumentation key"
-  value       = azurerm_application_insights.main.instrumentation_key
+  value       = one(azurerm_application_insights.main[*].instrumentation_key)
   sensitive   = true
 }
 
 output "application_insights_connection_string" {
   description = "Application Insights connection string"
-  value       = azurerm_application_insights.main.connection_string
+  value       = one(azurerm_application_insights.main[*].connection_string)
   sensitive   = true
 }
 
@@ -126,7 +126,7 @@ output "log_analytics_workspace_id" {
 
 output "log_analytics_workspace_name" {
   description = "Log Analytics workspace name"
-  value       = azurerm_log_analytics_workspace.main.name
+  value       = one(azurerm_log_analytics_workspace.main[*].name)
 }
 
 # Content Safety (if enabled)
@@ -162,7 +162,7 @@ output "deployment_instructions" {
     2. Upload documents to storage container: ${azurerm_storage_container.documents.name}
     3. Create and configure the search index in: ${azurerm_search_service.main.name}
     4. Access the application at: https://${azurerm_linux_web_app.main.default_hostname}
-    5. Monitor the application in Application Insights: ${azurerm_application_insights.main.name}
+    5. Monitor the application in Application Insights: ${coalesce(one(azurerm_application_insights.main[*].name), "disabled")}
     
     For detailed instructions, see the README.md and examples/ directory.
   EOT

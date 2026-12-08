@@ -15,7 +15,7 @@ resource "azurerm_resource_group" "secondary" {
 }
 
 resource "azurerm_postgresql_flexible_server" "primary" {
-  name                   = "pg-primary-${local.environment}"
+  name                   = "pg-primary-${var.environment}"
   resource_group_name    = azurerm_resource_group.primary.name
   location               = azurerm_resource_group.primary.location
   version                = "14"

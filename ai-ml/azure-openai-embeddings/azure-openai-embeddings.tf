@@ -9,12 +9,12 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_cognitive_account" "openai" {
-  name                  = "oai-embed-${local.environment}"
+  name                  = "oai-embed-${var.environment}"
   location              = azurerm_resource_group.main.location
   resource_group_name   = azurerm_resource_group.main.name
   kind                  = "OpenAI"
   sku_name              = "S0"
-  custom_subdomain_name = "oai-embed-${local.environment}"
+  custom_subdomain_name = "oai-embed-${var.environment}"
   tags                  = local.tags
 
   identity {
@@ -39,7 +39,7 @@ resource "azurerm_cognitive_deployment" "embeddings" {
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = "stoaiembed${local.environment}"
+  name                     = "stoaiembed${var.environment}"
   resource_group_name      = azurerm_resource_group.main.name
   location                 = azurerm_resource_group.main.location
   account_tier             = "Standard"

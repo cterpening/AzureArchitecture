@@ -113,12 +113,12 @@ output "deployment_instructions" {
     Deployment Instructions:
     
     1. Configure Azure DevOps Service Connection:
-       - Name: ${var.project_name}-${local.environment}
+       - Name: ${var.project_name}-${var.environment}
        - Subscription: Your Azure subscription
        - Resource Group: ${azurerm_resource_group.main.name}
     
     2. Set Pipeline Variables:
-       - azureSubscription: ${var.project_name}-${local.environment}
+       - azureSubscription: ${var.project_name}-${var.environment}
        - resourceGroupName: ${azurerm_resource_group.main.name}
        - webAppName: ${azurerm_linux_web_app.main.name}
        - sqlServerName: ${azurerm_mssql_server.main.name}

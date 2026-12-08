@@ -45,3 +45,8 @@ variable "location_secondary" {
   type        = string
   default     = "westus2"
 }
+variable "workload" {
+  description = "Workload name"
+  type        = string
+  default     = "site-recovery"
+}

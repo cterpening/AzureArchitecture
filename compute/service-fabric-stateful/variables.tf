@@ -57,3 +57,7 @@ variable "primary_node_count" {
   type    = number
   default = 5
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

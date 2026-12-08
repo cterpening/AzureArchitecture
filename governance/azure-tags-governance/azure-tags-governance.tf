@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_policy_definition" "inherit_rg_tags" {
-  name         = "inherit-rg-tags-${local.environment}"
+  name         = "inherit-rg-tags-${var.environment}"
   policy_type  = "Custom"
   mode         = "Indexed"
   display_name = "Inherit Resource Group Tags"

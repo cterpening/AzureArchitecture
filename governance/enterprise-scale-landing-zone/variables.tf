@@ -61,3 +61,7 @@ variable "firewall_subnet_cidr" {
   type    = string
   default = "10.0.1.0/26"
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

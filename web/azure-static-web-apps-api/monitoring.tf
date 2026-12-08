@@ -4,7 +4,7 @@
 
 resource "azurerm_application_insights" "main" {
   count = var.enable_monitoring ? 1 : 0
-  name                = "appi-swa-${local.environment}"
+  name                = "appi-swa-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   application_type    = "web"

@@ -49,7 +49,7 @@ resource "azurerm_api_management_logger" "appinsights" {
   name                = "app-insights-logger"
   api_management_name = azurerm_api_management.main.name
   resource_group_name = azurerm_resource_group.main.name
-  resource_id         = azurerm_application_insights.main.id
+  resource_id         = one(azurerm_application_insights.main[*].id)
 
   depends_on = [azurerm_api_management.main]
 }

@@ -129,7 +129,7 @@ resource "azurerm_monitor_metric_alert" "cosmos_request_units" {
   }
 
   action {
-    action_group_id = azurerm_monitor_action_group.ops.id
+    action_group_id = azurerm_monitor_action_group.ops[0].id
   }
 
   tags = local.tags
@@ -154,7 +154,7 @@ resource "azurerm_monitor_metric_alert" "redis_memory" {
   }
 
   action {
-    action_group_id = azurerm_monitor_action_group.ops.id
+    action_group_id = azurerm_monitor_action_group.ops[0].id
   }
 
   tags = local.tags

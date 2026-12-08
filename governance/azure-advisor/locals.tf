@@ -17,3 +17,8 @@
     DataClassification = "Internal"
   }
 }
+locals {
+  action_group_name = "ag-${var.workload}-${var.environment}"
+  advisor_alert_name = "alert-advisor-${var.workload}-${var.environment}"
+  log_workspace_name = "log-${var.workload}-${var.environment}"
+}

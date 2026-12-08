@@ -70,3 +70,7 @@ variable "backup_monthly_count" {
   default     = 12
   description = "Monthly backup retention count"
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

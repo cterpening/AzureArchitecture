@@ -70,3 +70,7 @@ variable "deploy_firewall" {
   type        = bool
   default     = false
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

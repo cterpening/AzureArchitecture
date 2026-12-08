@@ -54,3 +54,8 @@ variable "streaming_units" {
   type        = number
   default     = 6
 }
+variable "tags" {
+  description = "Additional tags to merge with common tags."
+  type        = map(string)
+  default     = {}
+}

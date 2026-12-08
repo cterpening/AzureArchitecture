@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-${var.workload}-${local.environment}"
+  name                = "vnet-${var.workload}-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   address_space       = ["10.0.0.0/16"]
@@ -31,7 +31,7 @@ resource "azurerm_subnet" "lb" {
 }
 
 resource "azurerm_public_ip" "lb" {
-  name                = "pip-lb-${var.workload}-${local.environment}"
+  name                = "pip-lb-${var.workload}-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   allocation_method   = "Static"
@@ -41,7 +41,7 @@ resource "azurerm_public_ip" "lb" {
 }
 
 resource "azurerm_lb" "main" {
-  name                = "lb-${var.workload}-${local.environment}"
+  name                = "lb-${var.workload}-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "Standard"
@@ -55,7 +55,7 @@ resource "azurerm_lb" "main" {
 }
 
 resource "azurerm_linux_virtual_machine_scale_set" "main" {
-  name                            = "vmss-${var.workload}-${local.environment}"
+  name                            = "vmss-${var.workload}-${var.environment}"
   resource_group_name             = azurerm_resource_group.main.name
   location                        = azurerm_resource_group.main.location
   sku                             = "Standard_D2s_v3"
@@ -96,7 +96,7 @@ resource "azurerm_linux_virtual_machine_scale_set" "main" {
 }
 
 resource "azurerm_redis_cache" "main" {
-  name                = "redis-${var.workload}-${local.environment}"
+  name                = "redis-${var.workload}-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   capacity            = 1

@@ -51,3 +51,7 @@ variable "app_service_sku" {
   type    = string
   default = "P1v3"
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

@@ -63,7 +63,7 @@ resource "azurerm_monitor_metric_alert" "availability" {
   }
 
   action {
-    action_group_id = azurerm_monitor_action_group.main.id
+    action_group_id = azurerm_monitor_action_group.main[0].id
   }
 }
 

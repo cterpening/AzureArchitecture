@@ -36,9 +36,10 @@ resource "azurerm_role_assignment" "identity_openai" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "openai" {
-  name                       = "diag-oai-${var.project_name}-${local.environment}"
+  count = var.enable_monitoring ? 1 : 0
+  name                       = "diag-oai-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_cognitive_account.openai.id
-  log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
+  log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main.id, null)
 
   enabled_log {
     category = "Audit"

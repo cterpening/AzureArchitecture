@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_managed_disk" "zrs_os" {
-  name                 = "disk-os-zrs-${local.environment}"
+  name                 = "disk-os-zrs-${var.environment}"
   resource_group_name  = azurerm_resource_group.main.name
   location             = azurerm_resource_group.main.location
   storage_account_type = "Premium_ZRS"
@@ -20,7 +20,7 @@ resource "azurerm_managed_disk" "zrs_os" {
 }
 
 resource "azurerm_managed_disk" "zrs_data" {
-  name                 = "disk-data-zrs-${local.environment}"
+  name                 = "disk-data-zrs-${var.environment}"
   resource_group_name  = azurerm_resource_group.main.name
   location             = azurerm_resource_group.main.location
   storage_account_type = "Premium_ZRS"

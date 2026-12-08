@@ -38,3 +38,12 @@ variable "secondary_location" {
   type    = string
   default = "westus2"
 }
+variable "data_classification" {
+  type    = string
+  default = "Internal"
+}
+
+variable "workload" {
+  type    = string
+  default = "asr-avs"
+}

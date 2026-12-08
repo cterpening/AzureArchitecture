@@ -100,3 +100,7 @@ variable "db_name" {
   type    = string
   default = "appdb"
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

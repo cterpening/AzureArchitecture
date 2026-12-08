@@ -93,3 +93,8 @@ variable "topics" {
     }
   }
 }
+variable "tags" {
+  description = "Extra tags"
+  type        = map(string)
+  default     = {}
+}

@@ -18,7 +18,7 @@ resource "azurerm_log_analytics_workspace" "main" {
 
 resource "azurerm_monitor_diagnostic_setting" "firewall" {
   count = var.enable_monitoring ? 1 : 0
-  name                       = "diag-afw-${var.project_name}-${local.environment}"
+  name                       = "diag-afw-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_firewall.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
@@ -66,7 +66,7 @@ resource "azurerm_monitor_diagnostic_setting" "firewall" {
 
 resource "azurerm_monitor_diagnostic_setting" "vnet" {
   count = var.enable_monitoring ? 1 : 0
-  name                       = "diag-vnet-${var.project_name}-${local.environment}"
+  name                       = "diag-vnet-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_virtual_network.hub.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
@@ -85,9 +85,8 @@ resource "azurerm_monitor_diagnostic_setting" "vnet" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_monitor_diagnostic_setting" "bastion" {
-  count = var.enable_monitoring ? 1 : 0
-  count                      = var.enable_bastion ? 1 : 0
-  name                       = "diag-bas-${var.project_name}-${local.environment}"
+  count = var.enable_monitoring && (var.enable_bastion) ? 1 : 0
+  name                       = "diag-bas-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_bastion_host.main[0].id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
@@ -107,7 +106,7 @@ resource "azurerm_monitor_diagnostic_setting" "bastion" {
 
 resource "azurerm_monitor_diagnostic_setting" "firewall_pip" {
   count = var.enable_monitoring ? 1 : 0
-  name                       = "diag-pip-afw-${var.project_name}-${local.environment}"
+  name                       = "diag-pip-afw-${var.project_name}-${var.environment}"
   target_resource_id         = azurerm_public_ip.firewall.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
@@ -135,7 +134,7 @@ resource "azurerm_monitor_diagnostic_setting" "firewall_pip" {
 
 resource "azurerm_monitor_action_group" "security" {
   count = var.enable_monitoring ? 1 : 0
-  name                = "ag-security-${var.project_name}-${local.environment}"
+  name                = "ag-security-${var.project_name}-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   short_name          = "security"
   tags                = local.common_tags
@@ -143,7 +142,7 @@ resource "azurerm_monitor_action_group" "security" {
 
 resource "azurerm_monitor_metric_alert" "firewall_health" {
   count = var.enable_monitoring ? 1 : 0
-  name                = "alert-afw-health-${var.project_name}-${local.environment}"
+  name                = "alert-afw-health-${var.project_name}-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   scopes              = [azurerm_firewall.main.id]
   description         = "Alert when Azure Firewall health drops below 100%"
@@ -159,6 +158,6 @@ resource "azurerm_monitor_metric_alert" "firewall_health" {
   }
 
   action {
-    action_group_id = azurerm_monitor_action_group.security.id
+    action_group_id = azurerm_monitor_action_group.security[0].id
   }
 }

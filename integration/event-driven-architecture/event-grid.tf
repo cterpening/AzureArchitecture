@@ -4,7 +4,7 @@
 
 # Event Grid Topic
 resource "azurerm_eventgrid_topic" "main" {
-  name                = "evgt-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "evgt-${var.project_name}-${var.environment}-${local.resource_suffix}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
 

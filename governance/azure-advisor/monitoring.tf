@@ -14,7 +14,7 @@ resource "azurerm_monitor_diagnostic_setting" "main" {
   count = var.enable_monitoring ? 1 : 0
   name                       = "diag-azure-advisor"
   target_resource_id         = azurerm_advisor_recommendations.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.this[0].id
 
   enabled_log {
     category_group = "allLogs"

@@ -83,3 +83,7 @@ variable "enable_semantic_search" {
   type    = bool
   default = true
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

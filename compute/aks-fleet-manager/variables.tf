@@ -52,3 +52,7 @@ variable "member_cluster_ids" {
   type        = list(string)
   default     = []
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

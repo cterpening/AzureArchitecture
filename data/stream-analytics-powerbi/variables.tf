@@ -52,3 +52,7 @@ variable "streaming_units" {
   type        = number
   default     = 3
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

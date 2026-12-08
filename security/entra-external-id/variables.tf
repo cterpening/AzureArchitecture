@@ -48,3 +48,12 @@ variable "b2c_country_code" {
   type    = string
   default = "US"
 }
+variable "data_classification" {
+  type    = string
+  default = "Confidential"
+}
+
+variable "workload" {
+  type    = string
+  default = "entra-b2c"
+}

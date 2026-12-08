@@ -9,14 +9,14 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_network_ddos_protection_plan" "main" {
-  name                = "ddos-plan-${local.environment}"
+  name                = "ddos-plan-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   tags                = local.tags
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-ddos-${local.environment}"
+  name                = "vnet-ddos-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   address_space       = ["10.10.0.0/16"]

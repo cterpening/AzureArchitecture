@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-sqlmi-${local.environment}"
+  name                = "vnet-sqlmi-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   address_space       = ["10.20.0.0/16"]
@@ -36,7 +36,7 @@ resource "azurerm_subnet" "mi" {
 }
 
 resource "azurerm_network_security_group" "mi" {
-  name                = "nsg-sqlmi-${local.environment}"
+  name                = "nsg-sqlmi-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   tags                = local.tags
@@ -48,7 +48,7 @@ resource "azurerm_subnet_network_security_group_association" "mi" {
 }
 
 resource "azurerm_route_table" "mi" {
-  name                = "rt-sqlmi-${local.environment}"
+  name                = "rt-sqlmi-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   tags                = local.tags
@@ -60,7 +60,7 @@ resource "azurerm_subnet_route_table_association" "mi" {
 }
 
 resource "azurerm_mssql_managed_instance" "primary" {
-  name                = "sqlmi-primary-${local.environment}"
+  name                = "sqlmi-primary-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   tags                = local.tags

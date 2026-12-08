@@ -26,12 +26,12 @@ resource "azurerm_lab_service_plan" "this" {
 }
 
 resource "azurerm_lab_service_lab" "this" {
-  name                = "lab-${var.workload}-${local.environment}"
+  name                = "lab-${var.workload}-${var.environment}"
   resource_group_name = azurerm_resource_group.this.name
   location            = azurerm_resource_group.this.location
   lab_plan_id         = azurerm_lab_service_plan.this.id
   title               = "Lab for ${var.workload}"
-  description         = "Azure Lab Services lab for ${var.workload} (${local.environment})"
+  description         = "Azure Lab Services lab for ${var.workload} (${var.environment})"
 
   security {
     open_access_enabled = false

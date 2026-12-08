@@ -82,3 +82,7 @@ variable "sqlmi_storage_size_gb" {
   type    = number
   default = 32
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}

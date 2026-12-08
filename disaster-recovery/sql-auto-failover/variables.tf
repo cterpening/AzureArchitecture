@@ -44,3 +44,7 @@ variable "sql_admin_password" {
   sensitive = true
   default   = "P@ssw0rd1234!"
 }
+variable "workload" {
+  type    = string
+  default = "sql-dr"
+}

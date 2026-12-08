@@ -14,7 +14,7 @@ resource "azurerm_resource_group_policy_assignment" "arc_governance" {
   resource_group_id    = azurerm_resource_group.main.id
   policy_definition_id = data.azurerm_policy_set_definition.arc_governance.id
   description          = "Enforces baseline security and monitoring configuration on all Azure Arc-enabled machines."
-  display_name         = "Arc Governance — ${var.project_name} ${local.environment}"
+  display_name         = "Arc Governance — ${var.project_name} ${var.environment}"
 
   identity {
     type = "SystemAssigned"

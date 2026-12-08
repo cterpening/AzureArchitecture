@@ -17,7 +17,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_stack_hci_cluster" "main" {
-  name                = "hci-${var.project_name}-${local.environment}-${local.resource_suffix}"
+  name                = "hci-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   client_id           = data.azurerm_client_config.current.client_id

@@ -6,9 +6,9 @@
 resource "azurerm_log_analytics_workspace" "main" {
   count = var.enable_monitoring ? 1 : 0
 
-  name                = "log-arc-kubernetes-${local.environment}"
-  resource_group_name = azurerm_resource_group.main.name
-  location            = azurerm_resource_group.main.location
+  name                = "log-arc-kubernetes-${var.environment}"
+  resource_group_name = azurerm_resource_group.this.name
+  location            = azurerm_resource_group.this.location
   sku                 = "PerGB2018"
   retention_in_days   = local.log_retention_days
   tags                = local.tags
@@ -16,9 +16,8 @@ resource "azurerm_log_analytics_workspace" "main" {
 
 resource "azurerm_monitor_diagnostic_setting" "main" {
   count = var.enable_monitoring ? 1 : 0
-
-  name                       = "diag-arc-kubernetes-${local.environment}"
-  target_resource_id         = azurerm_resource_group.main.id
+  name                       = "diag-arc-kubernetes"
+  target_resource_id         = azurerm_arc_kubernetes_cluster.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {

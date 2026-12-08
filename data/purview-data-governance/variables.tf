@@ -46,3 +46,7 @@ variable "resource_suffix" {
   type    = string
   default = ""
 }
+variable "tags" {
+  type    = map(string)
+  default = {}
+}
