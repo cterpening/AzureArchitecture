@@ -1,5 +1,7 @@
 # Network Security Module - Testing Guide
 
+The [Bicep entry point](bicep/main.bicep) deploys a VNet with four tier-specific subnets and NSGs. The [sample](bicep/parameters.json) leaves legacy NSG flow logging disabled. Azure stopped accepting new NSG flow logs after June 30, 2025. The existing-resource option requires a matching regional Network Watcher, storage account and workspace. [Microsoft retirement guidance](https://learn.microsoft.com/azure/network-watcher/nsg-flow-logs-overview)
+
 ## Connectivity Tests
 
 ### Test 1: Web Tier → App Tier (Should Allow)
@@ -234,8 +236,10 @@ Invoke-AzVMRunCommand -ResourceId $vmWeb.Id -CommandId "RunPowerShellScript" -Sc
 ### Bicep Validation
 
 ```bash
-# Validate template syntax
-bicep build main.bicep
+# Run offline regression checks from the repository root
+python networking/network-security-module/bicep/tests/validate.py --bicep bicep
+
+# Run the following Azure check from networking/network-security-module/bicep
 
 # Validate against schema
 az deployment group validate \
@@ -249,7 +253,7 @@ az deployment group validate \
 - [x] NSG rules documented in matrix
 - [x] Service endpoints enabled for PaaS
 - [x] Diagnostic logging configured
-- [x] Flow logs enabled for monitoring
+- [ ] Existing flow logs verified in the deployment environment
 - [x] Network segmentation by tier
 - [x] Least privilege access rules
 - [x] Tags applied to all resources

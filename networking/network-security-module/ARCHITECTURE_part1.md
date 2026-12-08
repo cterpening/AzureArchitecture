@@ -1,5 +1,7 @@
 # Network Security Module - Architecture & CAF Alignment
 
+The [Bicep entry point](bicep/main.bicep) deploys a VNet with four tier-specific subnets and NSGs. The [sample](bicep/parameters.json) leaves legacy NSG flow logging disabled. Azure stopped accepting new NSG flow logs after June 30, 2025. The existing-resource option requires a matching regional Network Watcher, storage account and workspace. [Microsoft retirement guidance](https://learn.microsoft.com/azure/network-watcher/nsg-flow-logs-overview)
+
 **Purpose**: Reusable, CAF-compliant networking module providing enterprise-grade network segmentation, security, and monitoring.
 
 **Status**: ✅ CAF Operational Excellence Aligned
@@ -175,7 +177,7 @@ AzureNetworkAnalytics_CL
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `enableFlowLogs` | bool | true | Enable NSG flow logs |
+| `enableFlowLogs` | bool | false | Manage existing NSG flow logs |
 | `flowLogsStorageAccountId` | string | required | Storage account for logs |
 | `logAnalyticsWorkspaceId` | string | required | Log Analytics workspace ID |
 | `flowLogsRetentionDays` | int | 90 | Flow log retention (30-365) |

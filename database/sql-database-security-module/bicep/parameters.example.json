@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "sqlServerName": { "value": "sql-app-example" },
+    "sqlAdminUsername": { "value": "sqladmin" },
+    "sqlAdminPassword": {
+      "reference": {
+        "keyVault": { "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.KeyVault/vaults/kv-example" },
+        "secretName": "sql-admin-password"
+      }
+    },
+    "sqlAadAdminLogin": { "value": "admin@example.org" },
+    "sqlAadAdminObjectId": { "value": "00000000-0000-0000-0000-000000000001" },
+    "environment": { "value": "prod" },
+    "databaseSku": { "value": "S0" },
+    "privateEndpointSubnetId": { "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/virtualNetworks/vnet-example/subnets/data-subnet" },
+    "vnetId": { "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/virtualNetworks/vnet-example" },
+    "logAnalyticsWorkspaceId": { "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/log-example" }
+  }
+}
