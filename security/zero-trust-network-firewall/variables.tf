@@ -186,3 +186,9 @@ variable "enable_monitoring" {
   type        = bool
   default     = true
 }
+
+variable "enable_legacy_nsg_flow_log" {
+  description = "Keep an existing workload NSG flow log during migration to virtual network flow logs."
+  type        = bool
+  default     = false
+}

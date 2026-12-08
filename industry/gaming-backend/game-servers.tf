@@ -30,8 +30,11 @@ resource "azurerm_kubernetes_cluster" "main" {
     outbound_type     = "loadBalancer"
   }
 
-  oms_agent {
-    log_analytics_workspace_id = try(azurerm_log_analytics_workspace.main[0].id, null)
+  dynamic "oms_agent" {
+    for_each = var.enable_monitoring ? [1] : []
+    content {
+      log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+    }
   }
 
   azure_policy_enabled = true
@@ -73,8 +76,15 @@ resource "azurerm_kubernetes_cluster_node_pool" "game_servers" {
 # RBAC: AKS managed identity → ACR pull (optional, for private container images)
 # ---------------------------------------------------------------------------
 
+moved {
+  from = azurerm_role_assignment.aks_law_monitoring
+  to   = azurerm_role_assignment.aks_law_monitoring[0]
+}
+
 resource "azurerm_role_assignment" "aks_law_monitoring" {
-  scope                = try(azurerm_log_analytics_workspace.main[0].id, null)
+  count = var.enable_monitoring ? 1 : 0
+
+  scope                = azurerm_log_analytics_workspace.main[0].id
   role_definition_name = "Log Analytics Contributor"
   principal_id         = azurerm_kubernetes_cluster.main.oms_agent[0].oms_agent_identity[0].object_id
 }

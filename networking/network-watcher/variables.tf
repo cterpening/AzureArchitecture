@@ -39,3 +39,9 @@ variable "log_retention_days" {
   type        = number
   default     = 30
 }
+
+variable "use_existing_nsg_flow_log" {
+  description = "Keep the existing NSG target during migration. New deployments use virtual network flow logs."
+  type        = bool
+  default     = false
+}

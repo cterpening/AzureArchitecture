@@ -1,7 +1,10 @@
-﻿locals {
-  location           = var.location
+locals {
+  location = var.location
   # Naming convention
   resource_suffix = "${var.project_name}-${var.environment}-${var.location}"
+
+  flow_log_name_candidate = "stflowlogs${replace(local.resource_suffix, "-", "")}"
+  flow_log_storage_name   = length(local.flow_log_name_candidate) <= 24 ? local.flow_log_name_candidate : "stflow${substr(sha256(local.resource_suffix), 0, 18)}"
 
   # Common tags
   common_tags = merge(

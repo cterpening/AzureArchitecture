@@ -1,4 +1,4 @@
-﻿# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Core workload resources
 # ---------------------------------------------------------------------------
 
@@ -31,6 +31,6 @@ resource "azurerm_kubernetes_cluster" "main" {
   }
 
   microsoft_defender {
-    log_analytics_workspace_id = one(azurerm_log_analytics_workspace.main[*].id)
+    log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
   }
 }

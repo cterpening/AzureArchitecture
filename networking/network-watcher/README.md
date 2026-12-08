@@ -1,7 +1,7 @@
 # Azure Network Watcher
 
 ## Summary
-Azure Network Watcher with NSG Flow Logs v2 and Traffic Analytics. Captures network traffic metadata to a storage account and forwards enriched analytics to Log Analytics for visualisation.
+Azure Network Watcher with virtual network flow logs and optional Traffic Analytics. Captures network traffic metadata to a storage account and forwards enriched analytics to Log Analytics for visualisation.
 
 ## Source
 [Azure Network Watcher overview](https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview)
@@ -13,14 +13,14 @@ networking
 ✅ implemented
 
 ## Architecture Overview
-A Network Watcher instance is provisioned (one per region per subscription). An NSG Flow Log v2 is configured on a sample NSG, writing Avro-formatted flow records to a Storage Account with 30-day retention. Traffic Analytics processes the flow data and surfaces it in Log Analytics within 10 minutes.
+A Network Watcher instance is provisioned (one per region per subscription). The flow log records traffic from the sample virtual network in Azure Storage. Enabling monitoring adds Traffic Analytics and its Log Analytics workspace.
 
 ## Deployed Resources
 | Resource | Description |
 |---|---|
 | `azurerm_network_watcher` | Network Watcher instance |
 | `azurerm_network_watcher_flow_log` | Flow Log v2 with Traffic Analytics |
-| `azurerm_network_security_group` | Sample NSG for flow log attachment |
+| `azurerm_network_security_group` | Sample NSG for existing legacy targets |
 | `azurerm_virtual_network` | Sample VNet |
 | `azurerm_storage_account` | Flow log raw data storage |
 | `azurerm_log_analytics_workspace` | Traffic Analytics destination |
@@ -36,6 +36,9 @@ terraform init && terraform validate && terraform plan
 ```
 
 ## Customisation
-- Attach the flow log to production NSGs using `network_security_group_id`
+- Terraform uses AzureRM 4.58 or later in the 4.x series. Set `ARM_SUBSCRIPTION_ID` for a live plan and run `terraform init -upgrade` when moving from 3.x.
+- For an existing NSG flow log, set `use_existing_nsg_flow_log = true` before upgrading. Review the migration plan before switching targets. [Microsoft migration guide](https://learn.microsoft.com/azure/network-watcher/nsg-flow-logs-migrate)
 - Reduce `interval_in_minutes` to 10 (minimum) for near-real-time analytics
 - Enable IP geolocation enrichment in Traffic Analytics settings
+
+Azure Monitor lists diagnostics for Network Watcher connection monitors. The regional Network Watcher uses the flow log and Traffic Analytics for traffic data. An initial upgrade plan may remove the old watcher-level diagnostic setting. [Azure Monitor resource reference](https://learn.microsoft.com/azure/azure-monitor/reference/metrics-index)

@@ -14,14 +14,21 @@ resource "azurerm_api_management" "main" {
 }
 
 # API Management Logger
+moved {
+  from = azurerm_api_management_logger.main
+  to   = azurerm_api_management_logger.main[0]
+}
+
 resource "azurerm_api_management_logger" "main" {
+  count = var.enable_monitoring ? 1 : 0
+
   name                = "appinsights-logger"
   api_management_name = azurerm_api_management.main.name
   resource_group_name = azurerm_resource_group.main.name
-  resource_id         = one(azurerm_application_insights.main[*].id)
+  resource_id         = azurerm_application_insights.main[0].id
 
   application_insights {
-    instrumentation_key = one(azurerm_application_insights.main[*].instrumentation_key)
+    instrumentation_key = azurerm_application_insights.main[0].instrumentation_key
   }
 }
 

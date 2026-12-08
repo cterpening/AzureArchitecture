@@ -14,3 +14,5 @@ Pattern #252 — Enable Microsoft Defender for Containers at subscription scope 
 - Defender for Containers provides runtime threat detection, vulnerability assessment, and compliance
 - `microsoft_defender` block on AKS deploys the Defender DaemonSet (Defender agent)
 - Subscription pricing must be enabled (`Standard` tier) for full protection
+
+Set `enable_monitoring = false` to skip additional AKS diagnostic settings. Defender keeps its workspace and sensor integration in both modes. Terraform retains the existing workspace through an explicit state-address move.

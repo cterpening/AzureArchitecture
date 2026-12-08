@@ -304,3 +304,7 @@ Contributions are welcome! Please ensure:
 ## License
 
 This solution is provided as-is under the MIT License.
+
+## Existing Terraform flow logs
+
+Azure has retired creation of new NSG flow logs. Existing deployments that manage these logs must set `enable_nsg_flow_logs = true` before upgrading to keep their current resources while planning migration. Review the plan and preserve your log storage account and retention policy before changing this setting. [Microsoft migration guide](https://learn.microsoft.com/azure/network-watcher/nsg-flow-logs-migrate)
