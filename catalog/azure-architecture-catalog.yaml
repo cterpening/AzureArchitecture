@@ -1419,18 +1419,29 @@ entries:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant
       origin: azure-architecture-center
-      article_title: App Service baseline architecture
+      article_title: Baseline highly available zone-redundant web application
       note: Linux App Service Plan P1v3, VNet integration, managed identity, Key Vault, App Insights, diagnostic logs
     implementation:
       type: terraform,bicep
       has_architecture_doc: true
-      has_examples: false
+      has_examples: true
       readme_path: web/app-service-landing-zone/README.md
       architecture_path: web/app-service-landing-zone/ARCHITECTURE.md
       terraform_path: web/app-service-landing-zone/
       bicep_path: web/app-service-landing-zone/bicep/
       has_terraform: true
       has_bicep: true
+    verification:
+      terraform:
+        status: offline_passed
+        checks: Terraform validate and two mock plans with AzureRM 4.58.0
+        test_path: web/app-service-landing-zone/tests/landing-zone.tftest.hcl
+      bicep:
+        status: offline_passed
+        checks: Template and sample parameter compilation plus runtime and resource assertions
+        test_path: web/app-service-landing-zone/bicep/tests/validate.py
+      evidence_log: STARTER_REFRESH_LOG.md
+      sandbox_deployment: not_verified
     tags:
       - app-service
       - web-app

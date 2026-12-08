@@ -43,9 +43,8 @@ resource "azurerm_monitor_diagnostic_setting" "app" {
     category = "AppServiceConsoleLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 

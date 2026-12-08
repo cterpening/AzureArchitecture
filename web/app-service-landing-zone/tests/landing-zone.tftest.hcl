@@ -13,6 +13,7 @@ variables {
 }
 
 override_resource {
+  # Terraform 1.11+ can provide the subnet ID while planning, so the app's wiring is testable.
   target          = azurerm_subnet.app
   override_during = plan
   values          = { id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.Network/virtualNetworks/vnet-test/subnets/snet-app" }
@@ -24,6 +25,11 @@ run "default_https_and_vnet_integration" {
   assert {
     condition     = azurerm_service_plan.main.sku_name == "P1v3" && azurerm_service_plan.main.os_type == "Linux" && azurerm_linux_web_app.main.https_only
     error_message = "The default plan must be Linux P1v3 with an HTTPS-only app."
+  }
+
+  assert {
+    condition     = azurerm_linux_web_app.main.site_config[0].application_stack[0].node_version == "24-lts"
+    error_message = "The Linux web app must run Node.js 24 LTS."
   }
 
   assert {

@@ -142,7 +142,7 @@ resource webApp 'Microsoft.Web/sites@2023-01-01' = {
     httpsOnly: true
     virtualNetworkSubnetId: '${vnet.id}/subnets/snet-app'
     siteConfig: {
-      linuxFxVersion: 'NODE|18-lts'
+      linuxFxVersion: 'NODE|24-lts'
       appSettings: [
         {
           name: 'KEY_VAULT_URI'
