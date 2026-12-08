@@ -18,6 +18,11 @@ run "default_regional_routing" {
   command = plan
 
   assert {
+    condition     = length(azurerm_key_vault_access_policy.deployer) == 2 && alltrue([for policy in azurerm_key_vault_access_policy.deployer : contains(policy.secret_permissions, "Set")])
+    error_message = "The deploying principal needs its own secret-write policy."
+  }
+
+  assert {
     condition = (
       azurerm_traffic_manager_profile.main.traffic_routing_method == "Priority" &&
       azurerm_traffic_manager_profile.main.monitor_config[0].protocol == "HTTPS" &&

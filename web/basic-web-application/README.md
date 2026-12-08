@@ -40,3 +40,15 @@ Apply the [starter validation checklist](../../STARTER_VALIDATION.md). Cover the
 ## Runtime upgrade
 
 The Linux app, staging slot and sample application use .NET 10 LTS. Update your Terraform lock with `terraform init -upgrade` in a reviewed checkout when moving from AzureRM 3.x. Supply the target subscription ID and review the plan for existing apps and Key Vault policies before applying. Deploy matching application binaries when switching the host runtime. [Azure App Service .NET guidance](https://learn.microsoft.com/azure/app-service/configure-language-dotnetcore)
+
+## Existing Terraform Key Vault policies
+
+The deployer and app each have a standalone Terraform access policy. Terraform waits for the deployer's secret-write policy before creating the SQL connection secret. Fresh deployments create these policies automatically.
+
+For existing deployments, back up state and identify the actual vault ARM ID and object ID of the deployment principal. Import the policy that the old template created inline before applying the upgrade. The new configuration omits the inline policy argument so AzureRM can preserve the existing policy during adoption. Leave the existing app policy in state.
+
+```text
+terraform import azurerm_key_vault_access_policy.deployer "<vault-id>/objectId/<deployer-object-id>"
+```
+
+Review the plan for unexpected changes to existing principals or permissions before applying. [AzureRM Key Vault access policy import](https://registry.terraform.io/providers/hashicorp/azurerm/4.58.0/docs/resources/key_vault_access_policy#import)

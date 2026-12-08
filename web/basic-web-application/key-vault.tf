@@ -11,16 +11,17 @@ resource "azurerm_key_vault" "main" {
   purge_protection_enabled   = false
   rbac_authorization_enabled = false
 
-  access_policy {
-    tenant_id = data.azurerm_client_config.current.tenant_id
-    object_id = data.azurerm_client_config.current.object_id
-
-    secret_permissions = [
-      "Get", "List", "Set", "Delete", "Purge"
-    ]
-  }
-
   tags = var.tags
+}
+
+resource "azurerm_key_vault_access_policy" "deployer" {
+  key_vault_id = azurerm_key_vault.main.id
+  tenant_id    = data.azurerm_client_config.current.tenant_id
+  object_id    = data.azurerm_client_config.current.object_id
+
+  secret_permissions = [
+    "Get", "List", "Set", "Delete", "Purge"
+  ]
 }
 
 # Grant App Service access to Key Vault

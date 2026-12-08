@@ -10,13 +10,15 @@ resource "azurerm_key_vault" "regional" {
   soft_delete_retention_days = 7
   purge_protection_enabled   = false
   tags                       = merge(var.tags, { RegionRole = each.key })
+}
 
-  access_policy {
-    tenant_id = data.azurerm_client_config.current.tenant_id
-    object_id = data.azurerm_client_config.current.object_id
+resource "azurerm_key_vault_access_policy" "deployer" {
+  for_each     = local.regions
+  key_vault_id = azurerm_key_vault.regional[each.key].id
+  tenant_id    = data.azurerm_client_config.current.tenant_id
+  object_id    = data.azurerm_client_config.current.object_id
 
-    secret_permissions = ["Get", "List", "Set", "Delete", "Purge"]
-  }
+  secret_permissions = ["Get", "List", "Set", "Delete", "Purge"]
 }
 
 # Grant Web App access to Key Vault

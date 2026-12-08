@@ -18,6 +18,11 @@ run "default_web_starter" {
   command = plan
 
   assert {
+    condition     = contains(azurerm_key_vault_access_policy.deployer.secret_permissions, "Set") && toset(azurerm_key_vault_access_policy.app_service.secret_permissions) == toset(["Get", "List"])
+    error_message = "The deploying principal needs its own secret-write policy."
+  }
+
+  assert {
     condition     = azurerm_service_plan.main.sku_name == "B1" && azurerm_mssql_database.main.sku_name == "S0" && azurerm_linux_web_app.main.https_only && azurerm_linux_web_app.main.site_config[0].application_stack[0].dotnet_version == "10.0"
     error_message = "The default starter must keep B1, S0, and HTTPS-only."
   }

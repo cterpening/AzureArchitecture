@@ -205,7 +205,6 @@ From the starter directory, run `terraform init -backend=false`, `terraform vali
 - Staging slots share their App Service plan and have no separate slot charge. They require a Standard or higher supported tier. Disable staging when selecting a Basic SKU. [App Service staging slots](https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots)
 
 ## Known Gaps
-- Terraform defines the deployer's Key Vault access policy inline and each web app's policy as a separate resource. These two management modes can overwrite each other's changes. Review live policies before upgrading existing state. [AzureRM Key Vault access policy guidance](https://registry.terraform.io/providers/hashicorp/azurerm/4.58.0/docs/resources/key_vault_access_policy)
 - The offline tests verify the requested runtime configuration. Runtime availability in a specific region, application startup, TLS bindings and end-to-end failover require separate verification. Older explicit runtime inputs need a support review. [Microsoft .NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)
 - SQL failover groups and geo-replication are not included by default
 - No Front Door or Application Gateway WAF layer is included
@@ -219,3 +218,18 @@ From the starter directory, run `terraform init -backend=false`, `terraform vali
 - Introduce shared distributed cache and externalized session state
 - Add deployment automation with staged regional rollout
 - Add synthetic monitoring and failover runbooks
+
+## Existing Terraform Key Vault policies
+
+The deployer and app each have a standalone Terraform access policy. Terraform waits for the deployer's secret-write policy before creating the SQL connection secret. Fresh deployments create these policies automatically.
+
+For existing deployments, back up state and identify the actual vault ARM ID and object ID of the deployment principal. Import the policy that the old template created inline before applying the upgrade. The new configuration omits the inline policy argument so AzureRM can preserve the existing policy during adoption. Leave the existing app policy in state.
+
+Use the matching vault ID for each region.
+
+```text
+terraform import 'azurerm_key_vault_access_policy.deployer["primary"]' "<primary-vault-id>/objectId/<deployer-object-id>"
+terraform import 'azurerm_key_vault_access_policy.deployer["secondary"]' "<secondary-vault-id>/objectId/<deployer-object-id>"
+```
+
+Review the plan for unexpected changes to existing principals or permissions before applying. [AzureRM Key Vault access policy import](https://registry.terraform.io/providers/hashicorp/azurerm/4.58.0/docs/resources/key_vault_access_policy#import)
