@@ -285,7 +285,9 @@ def check(root, files, temp, cli, plugin_dir):
             result["suite"] = "shared-workspace-contract"
         elif original_suites:
             result["suite"] = "starter-specific"
-            result["mock_scope"] = "targeted" if any(re.search(r'^\s*target\s*=', p.read_text(encoding="utf-8-sig"), re.M) for p in original_suites) else "full-plan"
+            targeted = any(re.search(r'\bplan_options\s*\{[^}]*?\btarget\s*=', suite.read_text(encoding="utf-8-sig"))
+                           for suite in original_suites)
+            result["mock_scope"] = "targeted" if targeted else "full-plan"
         safe = mock_only(work)
         if not safe:
             result["mock"] = "manual-review" if original_suites or "suite" in result else "no-suite"
