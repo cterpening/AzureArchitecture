@@ -23,10 +23,10 @@ source_index:
       azure-architecture-center patterns -> <category>/<slug>/
       custom patterns (new)              -> custom/<category>/<slug>/
 
-    The Azure Architecture Center (learn.microsoft.com/azure/architecture/browse)
-    publishes approximately 192 discrete reference architectures. This catalog
-    covers ~46 of those directly. The remaining entries are custom patterns that
-    follow the same quality bar and conventions.
+    The full English Browse and table-of-contents inventory, article-by-article
+    implementation gaps, and source resolution for each starter are recorded
+    in architecture-center-inventory.json and architecture-center-coverage.md.
+    Entries with an unspecified origin are tracked separately until reviewed.
 
 statuses:
   - implemented

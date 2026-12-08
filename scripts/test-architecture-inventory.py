@@ -1,0 +1,91 @@
+"""Offline regression fixtures for the two published indexes and catalog matching."""
+import importlib.util
+from pathlib import Path
+import json
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+spec = importlib.util.spec_from_file_location("inventory", Path(__file__).with_name("reconcile-architecture-inventory.py"))
+inventory = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(inventory)
+
+
+def card(path):
+    return {"url": "/azure/architecture/" + path, "locale": "en-us", "title": path}
+
+
+class InventoryTests(unittest.TestCase):
+    def test_browse_requires_complete_distinct_pages(self):
+        next_link = "/api/contentbrowser/search/architectures?$skip=1"
+        first = {"count": 2, "results": [card("one")], "@nextLink": next_link}
+        last = {"count": 2, "results": [card("two")]}
+        fetch = lambda url: first if url == inventory.FIRST else last
+        self.assertEqual(inventory.fetch_browse(fetch)[1], 2)
+        for broken in [{"count": 2, "results": []}, {"count": 3, "results": [card("two")]},
+                       {"count": 2, "results": [card("one")]}]:
+            with self.subTest(broken=broken), self.assertRaises(inventory.Incomplete):
+                inventory.fetch_browse(lambda url: first if url == inventory.FIRST else broken)
+        with self.assertRaises(inventory.Incomplete):
+            inventory.fetch_browse(lambda url: {"count": 2, "results": [card("one")]})
+
+    def test_toc_counts_repeated_links_and_excludes_external_targets(self):
+        link = {"href": "patterns/a", "toc_title": "Pattern A"}
+        data = {"items": [link, {"children": [link, {"href": "/azure/aks/a", "toc_title": "AKS"}]}],
+                "metadata": {"count_of_node_with_href": 3}}
+        internal, external, count = inventory.fetch_toc(lambda url: data)
+        self.assertEqual((len(internal), len(external), count), (1, 1, 3))
+        data["metadata"]["count_of_node_with_href"] = 4
+        with self.assertRaises(inventory.Incomplete):
+            inventory.fetch_toc(lambda url: data)
+
+    def test_custom_and_redirected_sources_are_not_confirmed_implementations(self):
+        arch = inventory.CENTER + "example-scenario/a"
+        guide = inventory.CENTER + "patterns/b"
+        old = inventory.CENTER + "example-scenario/old"
+        docs = {url: {"canonical": url, "document_id": str(i), "topic": topic, "http_status": 200}
+                for i, (url, topic) in enumerate(((arch, "example-scenario"), (guide, "design-pattern")))}
+        docs[old] = docs[arch]
+        catalog = {k: {"catalog_id": k, "path": "nonexistent", "origin": origin, "source": url}
+                   for k, origin, url in [("custom", "custom", arch), ("moved", "azure-architecture-center", old)]}
+        data = inventory.manifest({arch: "Example A"}, 1, {arch: "A", guide: "B"}, {}, 2, catalog, docs, None)
+        rows = {r["url"]: r for r in data["articles"]}
+        self.assertEqual(rows[arch]["implementation"], "planned")
+        self.assertEqual(rows[arch]["redirect_candidates"], ["moved"])
+        self.assertEqual(rows[arch]["sources"], ["browse", "toc"])
+        self.assertEqual(rows[guide]["implementation"], "not_applicable")
+        self.assertEqual(data["counts"]["catalog_status"], {"custom": 1, "redirect_review": 1})
+
+    def test_partial_fetch_preserves_inventory_and_suppresses_removals(self):
+        with tempfile.TemporaryDirectory() as directory:
+            index = Path(directory) / "inventory.json"
+            report = Path(directory) / "report.json"
+            index.write_text('{"articles":[]}', encoding="utf-8")
+            with patch.object(inventory, "INDEX", index), patch.object(
+                inventory, "fetch_browse", side_effect=inventory.Incomplete("partial pagination")
+            ), patch.object(sys, "argv", ["audit", "--write", "--report", str(report)]):
+                self.assertEqual(inventory.main(), 1)
+            self.assertEqual(index.read_text(encoding="utf-8"), '{"articles":[]}')
+            self.assertEqual(json.loads(report.read_text())["status"], "incomplete")
+            self.assertNotIn("absent_from_complete_indexes_review", json.loads(report.read_text()))
+
+    def test_checked_in_coverage_is_consistent(self):
+        data = json.loads(inventory.INDEX.read_text(encoding="utf-8"))
+        ids = {r["id"] for r in data["articles"]}
+        self.assertEqual(len(ids), data["counts"]["distinct_articles"])
+        self.assertEqual(len(data["articles"]), len(ids))
+        self.assertEqual(len(data["catalog"]), data["counts"]["catalog_entries"])
+        catalog = {r["catalog_id"]: r for r in data["catalog"]}
+        for r in data["articles"]:
+            self.assertTrue(set(r["catalog_ids"]) <= catalog.keys())
+            if r["kind"] == "architecture":
+                for lang in ("terraform", "bicep"):
+                    found = any(catalog[k]["entry_points"][lang] for k in r["catalog_ids"])
+                    self.assertEqual(r[lang], "entry_present" if found else "planned")
+        self.assertEqual(inventory.coverage_table(data), inventory.INDEX.with_name(
+            "architecture-center-coverage.md").read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()

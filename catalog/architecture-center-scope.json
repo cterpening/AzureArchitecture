@@ -1,0 +1,104 @@
+{
+  "architecture_concepts": [
+    "ai-ml/architecture/search-blob-metadata",
+    "ai-ml/guide/generative-ai-gateway",
+    "ai-ml/guide/generative-ai-gateway-custom-authentication",
+    "ai-ml/guide/generative-ai-gateway-monitoring",
+    "ai-ml/guide/generative-ai-gateway-multiple-models",
+    "ai-ml/guide/machine-learning-operations-v2",
+    "data-guide/disaster-recovery/dr-for-azure-data-platform-architecture",
+    "databases/architecture/azure-data-factory-enterprise-hardened",
+    "databases/architecture/azure-data-factory-mission-critical",
+    "databases/architecture/azure-data-factory-on-azure-landing-zones-index",
+    "databases/architecture/mongodb-atlas-baseline",
+    "databases/guide/transactional-out-box-cosmos",
+    "databases/idea/migrate-oracle-azure-iaas",
+    "databases/idea/migrate-oracle-odaa-exadata",
+    "example-scenario/azure-virtual-desktop/azure-virtual-desktop-multi-region-bcdr",
+    "example-scenario/file-storage/moodle-azure-netapp-files",
+    "example-scenario/gateway/application-gateway-before-azure-firewall",
+    "example-scenario/gateway/firewall-application-gateway",
+    "example-scenario/integration/queues-events",
+    "example-scenario/manufacturing/teamcenter-plm-netapp-files",
+    "guide/aks/aks-cicd-azure-pipelines",
+    "guide/aks/aks-firewall",
+    "guide/aks/blue-green-deployment-for-aks",
+    "guide/azure-sandbox/azure-sandbox",
+    "guide/devsecops/devsecops-on-aks",
+    "guide/fabric/fabric-secure-federated-access",
+    "guide/iot/iot-industrial-solution-architecture",
+    "guide/iot/machine-learning-inference-iot-edge",
+    "guide/networking/global-web-applications/mission-critical-content-delivery",
+    "guide/networking/global-web-applications/mission-critical-global-http-ingress",
+    "guide/sap/sap-internet-inbound-outbound",
+    "guide/sap/sap-netweaver",
+    "guide/sap/sap-s4hana",
+    "guide/sap/sap-whole-landscape",
+    "guide/sas/sas-overview",
+    "hybrid/arc-sql-managed-instance-disaster-recovery",
+    "landing-zones/azure-governance-visualizer-accelerator",
+    "landing-zones/subscription-vending",
+    "microservices/ci-cd-kubernetes",
+    "networking/architecture/massive-scale-azure-architecture",
+    "networking/architecture/trusted-internet-connections",
+    "networking/guide/cross-tenant-secure-access-private-endpoints",
+    "networking/guide/ipv6-architecture",
+    "networking/guide/network-virtual-appliance-high-availability",
+    "networking/guide/private-link-hub-spoke-network",
+    "networking/guide/private-link-virtual-wan-dns-guide",
+    "networking/guide/private-link-virtual-wan-dns-single-region-workload",
+    "networking/guide/private-link-virtual-wan-dns-virtual-hub-extension-pattern",
+    "networking/guide/sd-wan-integration-hub-spoke-network-topologies",
+    "pattern-implementations/network-secure-ingress",
+    "reference-architectures/containers/aks-gpu/gpu-aks",
+    "reference-architectures/hybrid-networking/expressroute-private-peering-connectivity",
+    "reference-architectures/hybrid-networking/expressroute-vpn-failover",
+    "reference-architectures/hybrid-networking/hybrid-vpn-connectivity",
+    "security/ransomware-resilient-backup-architecture",
+    "serverless/event-hubs-functions/event-hubs-functions",
+    "virtual-desktop/windows-365-azure-network-connection",
+    "virtual-machines/baseline-landing-zone",
+    "web-apps/guides/multi-region-app-service/multi-region-app-service",
+    "web-apps/guides/security/secure-single-page-application-authorization"
+  ],
+  "reviewed_sources": {
+    "ai-ml-azure-openai-chat-baseline": {
+      "relationship": "partial_variant",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-chat",
+      "reason": "The starter provisions a chat app and Azure OpenAI infrastructure. The redirected article describes the successor Foundry chat baseline."
+    },
+    "hybrid-azure-stack-hci": {
+      "relationship": "partial_variant",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-local-baseline",
+      "reason": "The starter describes Azure Stack HCI hybrid infrastructure. Azure Local is the successor product named in the baseline."
+    },
+    "virtual-wan": {
+      "relationship": "partial_variant",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke-virtual-wan-architecture",
+      "reason": "The starter defines Virtual WAN, a virtual hub, spokes and VPN connectivity. It implements a subset of the hub-and-spoke topology."
+    },
+    "web-basic-web-application": {
+      "relationship": "partial_variant",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/basic-web-app",
+      "reason": "Both cover a basic regional App Service web app with Azure SQL. The starter documents its own resource and networking scope."
+    },
+    "networking-front-door-waf": {
+      "relationship": "scope_mismatch",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/firewall-application-gateway",
+      "reason": "The starter uses Azure Front Door Premium with WAF. The article designs ingress and egress with Azure Firewall and Application Gateway."
+    },
+    "data-synapse-analytics-end-to-end": {
+      "relationship": "scope_mismatch",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end",
+      "reason": "The starter provisions Synapse resources. The current end-to-end Microsoft article describes Fabric workloads."
+    }
+  },
+  "related_starters": {
+    "ai-ml/guide/generative-ai-gateway": {
+      "ai-ml/openai-apim-gateway": "The existing API Management starter fronts Azure OpenAI, but its catalog source returns 404. Compare its gateway policies with the current Foundry design before assigning canonical coverage."
+    },
+    "reference-architectures/containers/aks-multi-region/aks-multi-cluster": {
+      "disaster-recovery/aks-cross-region": "This uncatalogued starter provisions two AKS clusters, a replicated registry and priority DNS routing. Its README source returns 404. The current Microsoft baseline needs a distinct topology comparison."
+    }
+  }
+}
