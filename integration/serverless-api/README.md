@@ -4,6 +4,10 @@
 
 This architecture demonstrates a serverless API implementation using Azure Functions for compute and Azure API Management for API gateway capabilities. It provides a scalable, cost-effective solution for building and exposing APIs.
 
+## Hosting and runtime support
+
+The current example targets .NET 8 on the classic Linux Consumption (Y1) plan. .NET 8 reached end of support on November 10, 2026. Azure Functions requires a different Linux hosting plan for .NET 10. Existing deployments need a side-by-side migration plan with review of triggers, settings, storage, API Management routing and cutover. Select the target plan before using this starter for a new supported deployment. [Functions runtime support](https://learn.microsoft.com/azure/azure-functions/functions-versions) · [.NET support dates](https://dotnet.microsoft.com/platform/support/policy/dotnet-core)
+
 ## Source
 
 - Browse Index: https://learn.microsoft.com/en-us/azure/architecture/browse/
