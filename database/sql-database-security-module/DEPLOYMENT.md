@@ -24,76 +24,25 @@
 
 ## Deployment
 
-### Deploy CAF-Compliant SQL Database
+The [entry template](bicep/main.bicep) deploys one SQL server and database. The [sample parameters](bicep/parameters.example.json) select S0 and reference the SQL password through Key Vault. Replace the example resource IDs, server name, Entra admin login and object ID. The deployment identity needs permission to resolve the Key Vault deployment reference. When auditing to storage, it also needs permission to list the audit account's keys.
+
+Run the local checks from the repository root.
 
 ```bash
-az deployment group create \
-  --resource-group rg-sql-prod \
-  --template-file database/sql-database-security-module/bicep/main_part1.bicep \
-  --parameters \
-    sqlServerName="sql-app-prod-eastus" \
-    databaseName="AppDatabase" \
-    environment="prod" \
-    sqlAdminUsername="sqladmin" \
-    sqlAdminPassword="YourSecurePassword@123" \
-    sqlAadAdminLogin="your-email@contoso.com" \
-    sqlAadAdminObjectId="<ObjectID>" \
-    databaseSku="S1" \
-    enableThreatDetection=true \
-    threatDetectionEmail="security-team@contoso.com" \
-    enableAuditing=true \
-    auditStorageAccountId="/subscriptions/.../storageAccounts/staudit..." \
-    enablePrivateEndpoint=true \
-    privateEndpointSubnetId="/subscriptions/.../subnets/data-subnet" \
-    vnetId="/subscriptions/.../virtualNetworks/vnet-..." \
-    logAnalyticsWorkspaceId="/subscriptions/.../workspaces/law-sql-prod" \
-    enableDiagnostics=true
+python database/sql-database-security-module/bicep/tests/validate.py --bicep bicep
 ```
 
-## Post-Deployment Configuration
-
-### 1. Create Database User for App Service
+Use an existing resource group for preview or deployment. The sample creates private connectivity only when its subnet and VNet IDs refer to real resources. With private mode enabled and no subnet supplied, public SQL access is disabled and clients have no private endpoint from this template. Turning off private mode enables the SQL public endpoint and the AllowAzureServices firewall rule.
 
 ```bash
-# Get app service managed identity details
-APP_ID=$(az webapp identity show -g rg-sql-prod -n app-prod --query principalId -o tsv)
-APP_NAME="app-prod"
-
-# Connect to database and run T-SQL
-sqlcmd -S sql-app-prod-eastus.database.windows.net -d AppDatabase -U sqladmin -P 'Password' -Q "
-  CREATE USER [$APP_NAME] FROM EXTERNAL PROVIDER;
-  ALTER ROLE db_datareader ADD MEMBER [$APP_NAME];
-  ALTER ROLE db_datawriter ADD MEMBER [$APP_NAME];
-"
+az deployment group what-if --resource-group rg-sql-prod \
+  --template-file database/sql-database-security-module/bicep/main.bicep \
+  --parameters @database/sql-database-security-module/bicep/parameters.example.json
 ```
 
-### 2. Update Key Vault Secrets
+For an authorized deployment, use `az deployment group create` with the same arguments. Storage auditing uses the supplied storage account. Audit forwarding to Azure Monitor requires an enabled diagnostics configuration and a workspace ID. The Basic tier retains short-term backups for seven days. Production can enable long-term backup retention. Geo-replication and an additional SQL region are outside this implementation.
 
-```bash
-KV_NAME="kv-app-prod-eastus"
-SQL_SERVER="sql-app-prod-eastus.database.windows.net"
-DB_NAME="AppDatabase"
-
-# Store connection string (using SQL auth for now)
-az keyvault secret set \
-  --vault-name $KV_NAME \
-  --name SqlConnectionString \
-  --value "Server=tcp:$SQL_SERVER,1433;Initial Catalog=$DB_NAME;Persist Security Info=False;User ID=sqladmin;Password=Password;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;"
-```
-
-### 3. Configure Storage Account Access Key for Auditing
-
-```bash
-# Get storage account key
-STORAGE_KEY=$(az storage account keys list -n staudit... -g rg-sql-prod --query '[0].value' -o tsv)
-
-# Update SQL Server auditing settings
-az sql server audit-policy update \
-  --resource-group rg-sql-prod \
-  --server sql-app-prod-eastus \
-  --storage-key $STORAGE_KEY \
-  --state Enabled
-```
+After deployment, provision database users through a SQL administrator reachable over the configured network. The [operations reference](OPERATIONS.md) includes example role grants, audit queries and checks.
 
 ## Verification
 
@@ -150,34 +99,8 @@ az monitor metrics alert create \
   --severity 2
 ```
 
-## CAF Compliance Verification
+## Verification scope and costs
 
-- [x] Encryption at-rest (TDE): **Enabled**
-- [x] Encryption in-transit (TLS 1.2): **Enforced**
-- [x] Access control (RBAC): **Managed Identity**
-- [x] Network isolation (Private Endpoint): **Configured**
-- [x] Audit logging: **Enabled to Storage + Log Analytics**
-- [x] Threat detection: **Enabled**
-- [x] Backup strategy: **30-day retention + LTR**
-- [x] Diagnostics: **All categories to Log Analytics**
-- [x] Tagging: **CAF standards applied**
-- [x] High availability: **Zone redundancy option**
+The offline checks inspect compiled resource settings, conditions and dependencies. Verify private DNS resolution, identity access, audit delivery and backup recovery in an authorized environment. Auditing to storage requires an account ID. Azure Monitor diagnostics require a workspace ID. Managed application users require a separate SQL role grant. Zone redundancy depends on the selected SKU and region.
 
-## Cost Optimization
-
-**Estimated Monthly Cost** (S1 SKU, eastus):
-- SQL Database (S1): ~$30
-- DTU: included in SKU
-- Storage: ~$1-2/GB
-- Backup storage: ~$0.10/GB/month
-- Audit logs (Storage): ~$1-2/month
-- Diagnostics (Log Analytics): Pay-per-GB
-
-**Cost Savings**:
-- Use private endpoints: Eliminates data transfer egress costs
-- Right-size SKU: Start at S0 ($15), upgrade as needed
-- Use serverless tier: Auto-pause when not in use (dev only)
-
-## Migration from v1.0 → v2.0
-
-See SQL_DATABASE_ASSESSMENT_part2.md for detailed migration guide.
+The database, private endpoint, retained backups, audit storage and ingested logs can incur charges. Use the Azure pricing calculator for the chosen SKU and region. For a disposable test, delete only the dedicated resource group after verification. Keep shared storage, networking and secrets outside the test group.

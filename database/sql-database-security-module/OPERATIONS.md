@@ -1,29 +1,22 @@
-// SQL Database Security Module - Part 2: RBAC and monitoring queries
-// This file contains helper resources and monitoring setup
+# SQL operations reference
 
-// ============================================================================
-// RBAC: DATABASE USER CREATION (Managed Identity)
-// ============================================================================
+These examples run after the Bicep deployment. Adjust the database, identity, thresholds, and queries for the target environment.
 
-// Note: Database users must be created via SQL script after deployment
-// This is because Bicep cannot execute T-SQL commands directly
+## Database roles
 
-// Example T-SQL script to run after deployment:
-/*
+```sql
 CREATE USER [app-service-name] FROM EXTERNAL PROVIDER;
 ALTER ROLE db_datareader ADD MEMBER [app-service-name];
 ALTER ROLE db_datawriter ADD MEMBER [app-service-name];
 
 -- Grant specific stored procedures
 GRANT EXECUTE ON [stored_procedure_name] TO [app-service-name];
-*/
+```
 
-// ============================================================================
-// MONITORING: LOG ANALYTICS QUERIES
-// ============================================================================
+## Azure Monitor queries
 
-/*
-### Query 1: Audit Trail - Who accessed what when?
+```kusto
+// Query 1: Audit Trail - Who accessed what when?
 AzureDiagnostics
 | where ResourceType == "SERVERS/DATABASES"
 | where Category == "SQLSecurityAuditEvents"
@@ -36,7 +29,7 @@ AzureDiagnostics
     Statement = statement_s
 | sort by TimeGenerated desc
 
-### Query 2: Failed Login Attempts
+// Query 2: Failed Login Attempts
 AzureDiagnostics
 | where ResourceType == "SERVERS/DATABASES"
 | where OperationName has "AUTHENTICATION" and succeeded_s == "false"
@@ -44,7 +37,7 @@ AzureDiagnostics
           by PrincipalName = principal_name_s, bin(TimeGenerated, 1h)
 | sort by FailedAttempts desc
 
-### Query 3: Database Performance Issues
+// Query 3: Database Performance Issues
 AzureDiagnostics
 | where ResourceType == "SERVERS/DATABASES"
 | where Category in ("Timeouts", "Deadlocks", "Errors")
@@ -52,7 +45,7 @@ AzureDiagnostics
           by Category, bin(TimeGenerated, 5m)
 | sort by TimeGenerated desc
 
-### Query 4: Long-Running Queries
+// Query 4: Long-Running Queries
 AzureDiagnostics
 | where ResourceType == "SERVERS/DATABASES"
 | where Category == "QueryStoreRuntimeStatistics"
@@ -61,13 +54,11 @@ AzureDiagnostics
           by query_id_d
 | sort by AvgDuration desc
 | limit 10
-*/
+```
 
-// ============================================================================
-// ALERT RULES (Example - create manually in Azure Portal or via IaC)
-// ============================================================================
+## Example alerts
 
-/*
+```text
 // High CPU Usage
 metricAlert:
   MetricName: "cpu_percent"
@@ -88,14 +79,12 @@ metricAlert:
   Threshold: 10
   Operator: GreaterThan
   Severity: 2 (Warning)
-*/
+```
 
-// ============================================================================
-// COMPLIANCE TESTING SCRIPTS
-// ============================================================================
+## Database checks
 
-/*
-### Test 1: Verify TDE is Enabled
+```sql
+-- Test 1: Verify TDE is Enabled
 SELECT
   name,
   is_encrypted
@@ -103,7 +92,7 @@ FROM sys.databases
 WHERE name = 'AppDatabase';
 -- Expected: is_encrypted = 1
 
-### Test 2: Verify Auditing
+-- Test 2: Verify Auditing
 SELECT
   server_audit_id,
   name,
@@ -111,7 +100,7 @@ SELECT
 FROM sys.server_audits;
 -- Expected: is_state_enabled = 1
 
-### Test 3: Verify Threat Detection
+-- Test 3: Verify Threat Detection
 SELECT
   name,
   threat_detection_type,
@@ -119,7 +108,7 @@ SELECT
 FROM sys.server_threat_detection_policies;
 -- Expected: threat_detection_state = 'Enabled'
 
-### Test 4: Check Database Users
+-- Test 4: Check Database Users
 SELECT
   name,
   type_desc,
@@ -127,4 +116,4 @@ SELECT
 FROM sys.database_principals
 WHERE type IN ('E', 'X', 'S');
 -- Expected: App service managed identity present
-*/
+```

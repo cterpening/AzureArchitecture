@@ -46,7 +46,7 @@
       "value": []
     },
     "enableFlowLogs": {
-      "value": true
+      "value": false
     },
     "flowLogsStorageAccountId": {
       "value": ""

@@ -44,10 +44,12 @@ param databaseMaxSizeGB int = 2
 @description('Enable zone redundancy')
 param enableZoneRedundancy bool = false
 
-@description('Enable geo-replication (requires secondary region)')
+@description('Reserved for compatibility. This single-region module accepts false.')
+@allowed([false])
 param enableGeoReplication bool = false
 
-@description('Secondary region for geo-replication')
+@description('Reserved for compatibility. This single-region module accepts an empty value.')
+@allowed([''])
 param secondaryRegion string = ''
 
 // Security Parameters
@@ -90,6 +92,9 @@ param enableLongTermRetention bool = true
 @description('Tags to apply')
 param tags object = {}
 
+@description('Value of the CreatedDate resource tag.')
+param createdDate string = utcNow('u')
+
 // ============================================================================
 // VARIABLES
 // ============================================================================
@@ -98,8 +103,11 @@ var commonTags = union(tags, {
   Environment: environment
   ManagedBy: 'Bicep'
   CAFCompliant: 'true'
-  CreatedDate: utcNow('u')
+  CreatedDate: createdDate
 })
+
+var auditToStorage = enableAuditing && !empty(auditStorageAccountId)
+var auditToMonitor = enableAuditing && enableDiagnostics && !empty(logAnalyticsWorkspaceId)
 
 var collation = 'SQL_Latin1_General_CP1_CI_AS'
 
@@ -163,8 +171,6 @@ resource sqlDatabase 'Microsoft.Sql/servers/databases@2023-05-01-preview' = {
     maxSizeBytes: databaseMaxSizeGB * 1024 * 1024 * 1024
     zoneRedundant: enableZoneRedundancy
 
-    // High Availability
-    highAvailabilityReplicaCount: environment == 'prod' ? 2 : 0
   }
 }
 
@@ -184,13 +190,13 @@ resource databaseTde 'Microsoft.Sql/servers/databases/transparentDataEncryption@
 // RESOURCES: SQL SERVER AUDITING (CRITICAL)
 // ============================================================================
 
-resource sqlServerAuditing 'Microsoft.Sql/servers/auditingSettings@2023-05-01-preview' = if (enableAuditing && !empty(auditStorageAccountId)) {
+resource sqlServerAuditing 'Microsoft.Sql/servers/auditingSettings@2023-05-01-preview' = if (auditToStorage || auditToMonitor) {
   parent: sqlServer
   name: 'default'
   properties: {
     state: 'Enabled'
-    storageEndpoint: 'https://${last(split(auditStorageAccountId, '/'))}.blob.core.windows.net'
-    storageAccountAccessKey: '' // Note: Requires Storage Account Key - consider managed identity in future
+    storageEndpoint: auditToStorage ? 'https://${last(split(auditStorageAccountId, '/'))}.blob.${az.environment().suffixes.storage}' : null
+    storageAccountAccessKey: auditToStorage ? listKeys(auditStorageAccountId, '2023-01-01').keys[0].value : null
     retentionDays: backupRetentionDays
     auditActionsAndGroups: [
       'SUCCESSFUL_DATABASE_AUTHENTICATION_GROUP'
@@ -199,7 +205,7 @@ resource sqlServerAuditing 'Microsoft.Sql/servers/auditingSettings@2023-05-01-pr
       'STATEMENT_COMPLETED_GROUP'
     ]
     isStorageSecondaryKeyInUse: false
-    isAzureMonitorTargetEnabled: true
+    isAzureMonitorTargetEnabled: auditToMonitor
     queueDelayMs: 4000
   }
 }
@@ -215,7 +221,7 @@ resource sqlServerThreatDetection 'Microsoft.Sql/servers/securityAlertPolicies@2
     state: 'Enabled'
     disabledAlerts: []
     emailAddresses: !empty(threatDetectionEmail) ? [threatDetectionEmail] : []
-    emailNotificationAdmins: true
+    emailAccountAdmins: true
     retentionDays: 30
   }
 }
@@ -228,7 +234,7 @@ resource backupShortTermRetention 'Microsoft.Sql/servers/databases/backupShortTe
   parent: sqlDatabase
   name: 'default'
   properties: {
-    retentionDays: backupRetentionDays
+    retentionDays: databaseSku == 'Basic' ? min(backupRetentionDays, 7) : backupRetentionDays
     diffBackupIntervalInHours: 24
   }
 }
@@ -237,9 +243,9 @@ resource backupLongTermRetention 'Microsoft.Sql/servers/databases/backupLongTerm
   parent: sqlDatabase
   name: 'default'
   properties: {
-    weeklyRetention: 'PT4W'      // 4 weeks
-    monthlyRetention: 'PT12M'    // 12 months
-    yearlyRetention: 'PT7Y'      // 7 years
+    weeklyRetention: 'P4W'      // 4 weeks
+    monthlyRetention: 'P12M'    // 12 months
+    yearlyRetention: 'P7Y'      // 7 years
     weekOfYear: 1
   }
 }
@@ -248,30 +254,20 @@ resource backupLongTermRetention 'Microsoft.Sql/servers/databases/backupLongTerm
 // RESOURCES: DIAGNOSTIC LOGGING (CRITICAL)
 // ============================================================================
 
-resource sqlServerDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = if (enableDiagnostics && !empty(logAnalyticsWorkspaceId)) {
+resource masterDatabase 'Microsoft.Sql/servers/databases@2023-05-01-preview' existing = {
+  parent: sqlServer
+  name: 'master'
+}
+
+resource sqlServerDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = if (auditToMonitor) {
   name: '${sqlServerName}-diagnostics'
-  scope: sqlServer
+  scope: masterDatabase
   properties: {
     workspaceId: logAnalyticsWorkspaceId
     logs: [
       {
         category: 'SQLSecurityAuditEvents'
         enabled: true
-      }
-      {
-        category: 'SQLInsights'
-        enabled: true
-      }
-      {
-        category: 'AutomaticTuning'
-        enabled: true
-      }
-    ]
-    metrics: [
-      {
-        category: 'Basic'
-        enabled: true
-        timeGrain: 'PT1M'
       }
     ]
   }
@@ -288,4 +284,130 @@ resource sqlDatabaseDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-0
         enabled: true
       }
       {
-        category: 'Aut
+        category: 'AutomaticTuning'
+        enabled: true
+      }
+      {
+        category: 'QueryStoreRuntimeStatistics'
+        enabled: true
+      }
+      {
+        category: 'QueryStoreWaitStatistics'
+        enabled: true
+      }
+      {
+        category: 'Errors'
+        enabled: true
+      }
+      {
+        category: 'DatabaseWaitStatistics'
+        enabled: true
+      }
+      {
+        category: 'Timeouts'
+        enabled: true
+      }
+      {
+        category: 'Blocks'
+        enabled: true
+      }
+      {
+        category: 'Deadlocks'
+        enabled: true
+      }
+    ]
+    metrics: [
+      {
+        category: 'Basic'
+        enabled: true
+        timeGrain: 'PT1M'
+      }
+    ]
+  }
+}
+
+// ============================================================================
+// RESOURCES: PRIVATE ENDPOINT (NETWORK ISOLATION)
+// ============================================================================
+
+resource sqlPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-05-01' = if (enablePrivateEndpoint && !empty(privateEndpointSubnetId)) {
+  name: 'pe-${sqlServerName}'
+  location: location
+  tags: commonTags
+  properties: {
+    subnet: {
+      id: privateEndpointSubnetId
+    }
+    privateLinkServiceConnections: [
+      {
+        name: 'sql-connection'
+        properties: {
+          privateLinkServiceId: sqlServer.id
+          groupIds: ['sqlServer']
+        }
+      }
+    ]
+  }
+}
+
+// ============================================================================
+// RESOURCES: PRIVATE DNS ZONE
+// ============================================================================
+
+resource privateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = if (enablePrivateEndpoint && !empty(vnetId)) {
+  name: 'privatelink${az.environment().suffixes.sqlServerHostname}'
+  location: 'global'
+  tags: commonTags
+}
+
+resource dnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = if (enablePrivateEndpoint && !empty(vnetId)) {
+  parent: privateDnsZone
+  name: 'link-${environment}'
+  location: 'global'
+  properties: {
+    registrationEnabled: false
+    virtualNetwork: {
+      id: vnetId
+    }
+  }
+}
+
+resource dnsGroupConfig 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2023-05-01' = if (enablePrivateEndpoint && !empty(privateEndpointSubnetId) && !empty(vnetId)) {
+  parent: sqlPrivateEndpoint
+  name: 'default'
+  properties: {
+    privateDnsZoneConfigs: [
+      {
+        name: 'config'
+        properties: {
+          privateDnsZoneId: privateDnsZone.id
+        }
+      }
+    ]
+  }
+}
+
+// ============================================================================
+// OUTPUTS
+// ============================================================================
+
+@description('SQL Server ID')
+output sqlServerId string = sqlServer.id
+
+@description('SQL Server name')
+output sqlServerName string = sqlServer.name
+
+@description('SQL Server FQDN')
+output sqlServerFqdn string = sqlServer.properties.fullyQualifiedDomainName
+
+@description('SQL Database ID')
+output sqlDatabaseId string = sqlDatabase.id
+
+@description('SQL Database name')
+output sqlDatabaseName string = sqlDatabase.name
+
+@description('Private endpoint ID')
+output privateEndpointId string = enablePrivateEndpoint && !empty(privateEndpointSubnetId) ? sqlPrivateEndpoint.id : ''
+
+@description('Private DNS zone ID')
+output privateDnsZoneId string = enablePrivateEndpoint && !empty(vnetId) ? privateDnsZone.id : ''
