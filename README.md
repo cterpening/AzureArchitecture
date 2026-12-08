@@ -2,14 +2,9 @@
 
 > **Built with [IBM Bob](https://www.ibm.com/products/ibm-bob)** — the majority of the implementations, documentation, IaC validation, and tracking in this repository were generated and maintained by IBM Bob, an AI software engineering assistant. Bob scaffolded each pattern, wrote and validated Terraform and Bicep, authored README and ARCHITECTURE docs, and managed all Git commits end-to-end with minimal human intervention.
 
-This repository is a collection of Azure infrastructure patterns implemented as Terraform and Bicep. It contains two types of entries:
+This repository contains Azure infrastructure starters in Terraform and Bicep. Its private catalog has 259 IDs covering 251 distinct folders. The catalog labels 53 IDs as Architecture Center sourced and 151 as custom. Another 55 have no recorded origin.
 
-| Origin | Count | Description |
-|---|---|---|
-| **`azure-architecture-center`** | ~46 | Directly sourced from a published [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/browse/) article. The source link in the catalog points to that specific page. |
-| **`custom`** | ~151 | Authored for this repository as well-structured IaC for a named Azure service or scenario. Not a direct mapping of a specific Architecture Center article, but follows the same conventions and quality bar. |
-
-The [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/browse/) publishes approximately **192 discrete reference architectures**. This repo directly covers ~46 of those. The goal for the `azure-architecture-center` entries is faithful coverage; `custom` entries fill in gaps with additional service and scenario patterns that are useful in practice.
+The [Architecture Center coverage table](catalog/architecture-center-coverage.md) lists each concrete architecture, its Terraform and Bicep entry status, and remaining implementation gaps. The [full inventory](catalog/architecture-center-inventory.json) also includes the guidance pages from Microsoft Learn, source redirects, missing entry files, and starter folders awaiting a catalog ID.
 
 ## Repository Goals
 

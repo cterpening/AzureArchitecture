@@ -24,7 +24,7 @@ function Get-ArchitectureCatalogEntry {
         $path = [regex]::Match($body, '(?m)^    path:[ \t]*(?<value>[^\r\n]+)').Groups['value'].Value.Trim().Trim('"').Trim("'")
         if (-not $title -or -not $path) { throw "Catalog entry $entryId needs a title/name and path." }
 
-        $src = [regex]::Match($body, '(?m)^    source:[ \t]*(?<value>[^\r\n]*)')
+        $src = [regex]::Match($body, '(?m)^    (?:source|source_url):[ \t]*(?<value>[^\r\n]*)')
         $source = $src.Groups['value'].Value.Trim().Trim('"').Trim("'")
         if ($src.Success -and -not $source) {
             $section = [regex]::Match($body, '(?ms)^    source:[ \t]*\r?\n(?<body>.*?)(?=^    \S|(?![\s\S]))')

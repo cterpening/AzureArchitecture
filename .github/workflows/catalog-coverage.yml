@@ -60,7 +60,7 @@ jobs:
               '### Action Required',
               '',
               '1. Visit each broken URL to determine if the article was retired, moved, or temporarily unavailable.',
-              '2. If retired: remove the catalog entry or update `source:` to the replacement article URL.',
+              '2. For a confirmed retirement, record the evidence and preserve the historical catalog ID.',
               '3. If moved: update `source:` in `catalog/azure-architecture-catalog.yaml`.',
               '4. If temporary outage: close this issue and re-check next week.',
               '',
@@ -96,101 +96,40 @@ jobs:
             }
 
   new-articles-check:
-    name: Detect new Architecture Center articles
+    name: Reconcile Microsoft Browse and Architecture Center TOC
     runs-on: ubuntu-latest
-
+    timeout-minutes: 35
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Fetch Architecture Center RSS feed and compare to catalog
-        id: rss
-        shell: pwsh
-        run: |
-          # Fetch the Azure Architecture Center RSS feed
-          $rssUrl = "https://learn.microsoft.com/api/search/rss?search=%22azure+architecture%22&locale=en-us&facet=contentType%3AReference+Architecture&maxresults=50"
-          try {
-            $response = Invoke-WebRequest -Uri $rssUrl -UseBasicParsing -TimeoutSec 30
-            [xml]$rss = $response.Content
-          } catch {
-            Write-Warning "Could not fetch RSS feed: $_"
-            exit 0
-          }
-
-          # Load catalog source URLs
-          . ./scripts/read-catalog-entries.ps1
-          $catalogUrls = @(Get-ArchitectureCatalogEntry -CatalogPath 'catalog/azure-architecture-catalog.yaml' |
-            Where-Object Source | ForEach-Object { $_.Source })
-
-          # Find RSS items whose link is not in the catalog
-          $newArticles = @()
-          foreach ($item in $rss.rss.channel.item) {
-            $link = $item.link
-            if ($link -and ($catalogUrls -notcontains $link.Trim())) {
-              $newArticles += [PSCustomObject]@{
-                Title = $item.title
-                Link  = $link.Trim()
-                Date  = $item.pubDate
-              }
-            }
-          }
-
-          if ($newArticles.Count -eq 0) {
-            Write-Host "No new articles detected outside catalog."
-            exit 0
-          }
-
-          # Write summary for issue creation
-          $summaryLines = $newArticles | ForEach-Object { "- [$($_.Title)]($($_.Link)) — $($_.Date)" }
-          $summary = $summaryLines -join "`n"
-          "new_articles<<EOF" | Out-File $env:GITHUB_OUTPUT -Append
-          $summary | Out-File $env:GITHUB_OUTPUT -Append
-          "EOF" | Out-File $env:GITHUB_OUTPUT -Append
-          "count=$($newArticles.Count)" | Out-File $env:GITHUB_OUTPUT -Append
-
-      - name: Open issue for new articles
-        if: steps.rss.outputs.count != '' && steps.rss.outputs.count != '0'
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install "PyYAML==6.0.3" "requests>=2.32,<3"
+      - run: python scripts/test-architecture-inventory.py
+      - name: Compare complete indexes and local entry points
+        run: python scripts/reconcile-architecture-inventory.py --report architecture-drift.json
+      - name: Upload the private drift report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: architecture-center-drift
+          path: architecture-drift.json
+      - name: Notify maintainers about newly indexed articles
+        if: success() && github.event.repository.private
         uses: actions/github-script@v7
         with:
           script: |
-            const newArticles = `${{ steps.rss.outputs.new_articles }}`;
-            const count = `${{ steps.rss.outputs.count }}`;
-            const today = new Date().toISOString().slice(0,10);
-
-            const title = `feat(catalog): ${count} new Architecture Center article(s) detected — ${today}`;
+            const fs = require('fs');
+            const report = JSON.parse(fs.readFileSync('architecture-drift.json', 'utf8'));
+            if (report.status !== 'complete' || !report.new_articles.length) return;
+            const title = 'Review newly indexed Architecture Center articles';
+            const { owner, repo } = context.repo;
+            const existing = await github.paginate(github.rest.issues.listForRepo,
+              { owner, repo, state: 'open', labels: 'new-pattern' });
+            if (existing.some(issue => issue.title === title)) return;
             const body = [
-              `## New Azure Architecture Center Articles (${count})`,
-              '',
-              'The weekly RSS check found articles not yet in the catalog:',
-              '',
-              newArticles,
-              '',
-              '### Action Required',
-              '',
-              '1. Review each article — does it represent a distinct deployable pattern?',
-              '2. If yes: add a new pattern folder and catalog entry following `CONTRIBUTING.md`.',
-              '3. If no (overview/guidance article): close this issue.',
-              '',
-              `_Generated by [coverage workflow](${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID})_`
+              'The complete English Browse and Architecture Center TOC indexes contain new articles.',
+              ...report.new_articles.map(url => '- ' + url),
+              'Review the private workflow artifact for source moves and missing entry files.'
             ].join('\n');
-
-            const { data: issues } = await github.rest.issues.listForRepo({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              state: 'open',
-              labels: 'new-pattern'
-            });
-
-            const existing = issues.find(i => i.title.startsWith('feat(catalog): '));
-            if (!existing) {
-              await github.rest.issues.create({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                title,
-                body,
-                labels: ['new-pattern', 'needs-triage']
-              });
-              console.log(`Created issue: ${title}`);
-            } else {
-              console.log(`Open issue already exists (#${existing.number}), skipping.`);
-            }
+            await github.rest.issues.create({ owner, repo, title, body, labels: ['new-pattern', 'needs-triage'] });

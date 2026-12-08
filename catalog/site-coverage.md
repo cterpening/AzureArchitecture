@@ -42,7 +42,7 @@ from those checks. Do not infer parity from two files existing.
 | Starter | What to reconcile before claiming public coverage |
 | --- | --- |
 | Hub-spoke | The source and both formats are already mapped. The public card must still say the project code is not public. |
-| Basic App Service | The older source redirects to the [current basic web app article](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/basic-web-app). Reconcile the catalog and public inventory against that canonical URL before mapping. |
+| Basic App Service | The private inventory confirms a partial variant of the [current basic web app article](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/basic-web-app). A public mapping still requires review. |
 | Private Endpoint Hub | [Microsoft's Private Link guide](https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network) resolves but isn't in the current public listing by that URL. Check whether to index the guide separately; compare DNS and resolver scope before mapping. |
 | App Service Landing Zone | The [zone-redundant baseline](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant) is indexed. Both private starters passed offline Node.js 24 checks. Any future mapping should describe the outbound VNet integration and disclose the missing WAF gateway, private ingress and zone redundancy. |
 | Multi-Region Web App | The private catalog now links to [Microsoft's multi-region App Service guidance](https://learn.microsoft.com/en-us/azure/architecture/web-apps/guides/multi-region-app-service/multi-region-app-service). Any future public mapping should identify the Traffic Manager DNS variant and disclose that Front Door and SQL data failover are outside this starter. |
@@ -51,4 +51,25 @@ from those checks. Do not infer parity from two files existing.
 When adding coverage, verify both entry points, run each format's offline tests
 for the default and one meaningful variation, and record intentional omissions.
 Publish only the reviewed mapping (not private code, paths, or verification
-details). For the broader compare, use the [catalog reconciliation backlog](../BACKLOG.md#later-reconcile-the-full-architecture-center-catalog).
+details). See the private inventory below for the full comparison.
+
+## Private Architecture Center inventory
+
+The [coverage table](architecture-center-coverage.md) is the human-readable view of the [machine-readable inventory](architecture-center-inventory.json). Each article has a stable `aac-` ID derived from Microsoft's document ID. The reconciliation preserves the existing ID when the URL or Microsoft document identity continues across refreshes.
+
+- Follow the Browse API's `@nextLink` until exhausted. Require one distinct English card per advertised result and a consistent count across pages. The browser itself uses this endpoint to populate its cards. [Microsoft Browse](https://learn.microsoft.com/en-us/azure/architecture/browse/)
+- Traverse every linked node in the official TOC and compare the count, including repeated links, to Microsoft's published total. Resolve in-scope pages to their HTML canonical URLs. Retain the separate external navigation links for traceability. [English Architecture Center TOC](https://learn.microsoft.com/en-us/azure/architecture/toc.json)
+- Use Microsoft's reference architecture, example scenario and solution idea topic metadata for concrete architectures. The [reviewed scope decisions](architecture-center-scope.json) also identify concept articles that describe specific deployment topologies. Design patterns, best practices, comparisons and navigation remain individually listed. Reassess new concept pages when reviewing drift.
+- Match the recorded catalog source to its canonical URL. Explicitly reviewed redirects may match a partial variant. A redirect to a broader or different subject requires review. HTTP 404 or 410 is recorded as source not found. Other failures remain unresolved. A source URL match describes a relationship and still requires starter-specific fidelity review.
+- Record a planned Terraform or Bicep gap for a concrete article without a matching starter entry in that language. Historical catalog IDs sharing one directory remain intact. Uncatalogued starter folders and their README references appear separately. Custom origins stay custom even when they cite a Microsoft article.
+- Scan active category folders for Terraform root files and the main Bicep template at the starter root or in `bicep/`. Split Bicep fragments without a documented entry are listed as missing. This includes reusable modules and nested `custom/<category>/<starter>` folders. Archive, template, documentation and tooling folders are excluded. Three assessment-only directories (`compute/batch-processing`, `data/azure-synapse-analytics-e2e`, `database/azure-cosmosdb-multi-region`) contain no IaC. Separate offline test and deployment records govern readiness.
+
+From the repository root with Python 3.10 or later:
+
+```sh
+python -m pip install PyYAML requests
+python scripts/test-architecture-inventory.py
+python scripts/reconcile-architecture-inventory.py --report architecture-drift.json
+```
+
+Review the report and source changes before running the same reconciliation with `--write` to regenerate the private JSON and Markdown. The weekly catalog workflow uploads a private drift report. It checks additions, absent index entries, moved sources, missing entry files and uncatalogued folders. Incomplete Browse, TOC or official-page fetches fail the check and suppress removal inferences. An article absent from complete indexes still requires a retirement review. Public site mappings have their own review.
