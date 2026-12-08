@@ -1,0 +1,106 @@
+{
+  "devops/azure-dashboard": {
+    "resources": "azurerm_dashboard",
+    "reason": "The Portal dashboard is Microsoft.Portal/dashboards. The resource-log index lists Microsoft.Dashboard/dashboards under a different provider."
+  },
+  "devops/image-builder": {
+    "resources": "azurerm_resource_group_template_deployment azurerm_role_assignment azurerm_shared_image azurerm_shared_image_gallery",
+    "arm_types": "Microsoft.VirtualMachineImages/imageTemplates",
+    "reason": "Image Builder writes customization and validation logs to its staging storage account.",
+    "source": "https://learn.microsoft.com/azure/virtual-machines/linux/image-builder-troubleshoot"
+  },
+  "devops/monitor-alerts-action-groups": {
+    "resources": "azurerm_monitor_action_group azurerm_monitor_activity_log_alert azurerm_monitor_metric_alert azurerm_monitor_scheduled_query_rules_alert_v2",
+    "reason": "The starter configures action groups and alert rules. These Azure Monitor control-plane objects have no listed resource log or exportable metric."
+  },
+  "devops/monitor-workbooks": {
+    "resources": "azurerm_application_insights_workbook",
+    "reason": "The deployed workbook is a visualization definition. The indexes do not list Microsoft.Insights/workbooks."
+  },
+  "devops/service-health-alerts": {
+    "resources": "azurerm_monitor_action_group azurerm_monitor_activity_log_alert",
+    "reason": "The action group and alert rules consume Service Health activity-log events. The indexes do not list resource logs or exportable metrics for those objects."
+  },
+  "governance/azure-advisor": {
+    "resources": "azurerm_monitor_action_group azurerm_monitor_activity_log_alert",
+    "reason": "An activity-log alert and an action group deliver Advisor notifications. Neither object has a listed resource log or exportable metric."
+  },
+  "governance/azure-blueprints": {
+    "resources": "azurerm_resource_group_template_deployment",
+    "reason": "The ARM deployment returns metadata and has an empty resources array. There is no blueprint assignment to monitor."
+  },
+  "governance/azure-tags-governance": {
+    "resources": "azurerm_policy_definition",
+    "reason": "The starter configures Azure Policy. The indexes do not list resource logs or exportable metrics for these policy definitions and assignments."
+  },
+  "governance/cost-management": {
+    "resources": "azurerm_consumption_budget_resource_group",
+    "reason": "The resource-group budget has no listed resource log or exportable metric."
+  },
+  "governance/policy-exemptions": {
+    "resources": "azurerm_resource_group_policy_assignment azurerm_resource_group_policy_exemption",
+    "reason": "Policy assignments and exemptions have no listed resource log or exportable metric."
+  },
+  "governance/resource-graph": {
+    "resources": "azurerm_resource_group_template_deployment",
+    "arm_types": "Microsoft.ResourceGraph/queries",
+    "reason": "The ARM deployment creates a shared query. The indexes do not list Microsoft.ResourceGraph/queries."
+  },
+  "hybrid/arc-data-services": {
+    "resources": "azurerm_resource_group_template_deployment",
+    "arm_types": "Microsoft.AzureArcData/dataControllers",
+    "reason": "Microsoft.AzureArcData/dataControllers has no listed resource log or exportable metric. Arc data services has a separate log upload integration.",
+    "source": "https://learn.microsoft.com/azure/azure-arc/data/upload-logs"
+  },
+  "hybrid/arc-kubernetes": {
+    "resources": "azurerm_resource_group_template_deployment",
+    "reason": "The ARM deployment returns connection information and has an empty resources array. The starter does not register a connected cluster."
+  },
+  "hybrid/arc-sql-server": {
+    "resources": "azurerm_resource_group_template_deployment",
+    "reason": "The ARM deployment returns instance metadata and has an empty resources array. Arc SQL Server registration is external."
+  },
+  "hybrid/azure-migrate": {
+    "resources": "azurerm_resource_group_template_deployment azurerm_storage_account",
+    "arm_types": "Microsoft.Migrate/MigrateProjects",
+    "reason": "The primary workload is a Migrate project. The indexes do not list Microsoft.Migrate/migrateProjects. This exception covers the project only."
+  },
+  "networking/azure-firewall-manager": {
+    "resources": "azurerm_firewall_policy",
+    "reason": "The starter creates a firewall policy. Azure Firewall traffic logs are emitted by a separately deployed firewall."
+  },
+  "networking/network-watcher": {
+    "resources": "azurerm_network_security_group azurerm_network_watcher azurerm_network_watcher_flow_log azurerm_storage_account azurerm_virtual_network",
+    "reason": "The starter declares a flow-log resource for the regional watcher. The listed connection-monitor metrics apply to a separate child resource.",
+    "source": "https://learn.microsoft.com/azure/network-watcher/vnet-flow-logs-overview"
+  },
+  "networking/private-dns-zones": {
+    "resources": "azurerm_private_dns_zone azurerm_private_dns_zone_virtual_network_link azurerm_virtual_network azurerm_virtual_network_peering",
+    "reason": "The Private DNS zone has no listed resource logs and its platform metrics do not support diagnostic-settings export.",
+    "source": "https://learn.microsoft.com/azure/azure-monitor/reference/supported-metrics/microsoft-network-privatednszones-metrics"
+  },
+  "security/azure-payment-hsm": {
+    "resources": "azurerm_resource_group_template_deployment azurerm_subnet azurerm_virtual_network",
+    "arm_types": "Microsoft.HardwareSecurityModules/dedicatedHSMs",
+    "reason": "The template provisions a dedicatedHSMs resource. The paymentHsmClusters resource-log categories apply to a different resource type."
+  },
+  "security/defender-for-cloud": {
+    "resources": "azurerm_security_center_contact azurerm_security_center_subscription_pricing azurerm_security_center_workspace azurerm_subscription_policy_assignment",
+    "reason": "The starter configures subscription-level Defender plans. Defender exports alerts and recommendations through continuous export.",
+    "source": "https://learn.microsoft.com/azure/defender-for-cloud/continuous-export"
+  },
+  "security/microsoft-defender-for-cloud": {
+    "resources": "azurerm_security_center_contact azurerm_security_center_workspace",
+    "reason": "The starter configures Defender contact and workspace settings. Defender exports alerts and recommendations through continuous export.",
+    "source": "https://learn.microsoft.com/azure/defender-for-cloud/continuous-export"
+  },
+  "security/policy-governance-landing-zone": {
+    "resources": "azurerm_policy_definition azurerm_policy_set_definition azurerm_resource_group_policy_assignment random_string",
+    "reason": "Policy definitions, initiatives and assignments have no listed resource logs or exportable metrics."
+  },
+  "storage/managed-disks-zrs": {
+    "resources": "azurerm_managed_disk",
+    "reason": "Managed disks have no listed resource logs and their platform metrics do not support diagnostic-settings export.",
+    "source": "https://learn.microsoft.com/azure/azure-monitor/reference/supported-metrics/microsoft-compute-disks-metrics"
+  }
+}

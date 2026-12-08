@@ -1,0 +1,134 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import caf_check as caf
+
+
+TAGS = "\n".join(f'    "{key}" = "example"' for key in caf.TAGS)
+IDENTITY = 'resource "azurerm_user_assigned_identity" "app" {}'
+DIAGNOSTIC = 'resource "azurerm_monitor_diagnostic_setting" "app" {}'
+
+
+class CafTests(unittest.TestCase):
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.root = Path(scratch.name)
+
+    def put(self, name, text=""):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        return path
+
+    def git(self, *args):
+        return subprocess.check_output(
+            ["git", "-c", "user.name=CAF test", "-c", "user.email=caf@example.invalid",
+             "-c", "commit.gpgsign=false", *args], cwd=self.root).decode().strip()
+
+    def commit(self):
+        self.git("add", "-A")
+        self.git("commit", "-qm", "fixture")
+        return self.git("rev-parse", "HEAD")
+
+    def test_nested_starters_and_real_source_gaps(self):
+        starter = "custom/group/one"
+        for prefix in ("_archive/old", "_template/starter", "scripts/tests/fixture", f"{starter}/.terraform/cache",
+                       f"{starter}/modules/child"):
+            self.put(f"{prefix}/main.tf", IDENTITY + "\n" + DIAGNOSTIC)
+        file = self.put(f"{starter}/main.tf")
+        self.put(f"{starter}/tags.tf", "locals {\n  tags = {\n" + TAGS + "\n  }\n}\n")
+        self.assertEqual(caf.starter_roots(self.root), {Path(starter)})
+        report = self.root / "scan.md"
+        file.write_text("/*\n" + IDENTITY + "\n*/\n# " + DIAGNOSTIC)
+        self.assertFalse(caf.scan(self.root, report, True))
+        self.assertIn(f"| `{starter}` | Declared | Missing | Missing |", report.read_text(encoding="utf-8"))
+        self.assertTrue(caf.scan(self.root, report, False))
+        file.write_text(IDENTITY + "\n" + DIAGNOSTIC)
+        self.assertTrue(caf.scan(self.root, report, True))
+        tags = self.root / starter / "tags.tf"
+        tags.write_text(tags.read_text().replace('"Owner"', '"OtherOwner"'))
+        self.assertFalse(caf.scan(self.root, report, True))
+        self.assertIn("Missing Owner", report.read_text(encoding="utf-8"))
+
+    def test_empty_scan_fails(self):
+        self.assertFalse(caf.scan(self.root, self.root / "scan.md", True))
+
+    def test_reviewed_exception_requires_current_workload(self):
+        name = "devops/azure-dashboard"
+        file = self.put(f"{name}/main.tf", 'resource "azurerm_dashboard" "main" {}\n' + IDENTITY)
+        exceptions = json.loads(caf.EXCEPTIONS.read_text())
+        self.assertEqual(caf.starter_checks(file.parent, exceptions[name])[2], "Reviewed exception")
+        self.assertEqual(caf.starter_checks(file.parent, None)[2], "Missing")
+        file.write_text(file.read_text() + '\nresource "azurerm_key_vault" "new" {}\n')
+        self.assertEqual(caf.starter_checks(file.parent, exceptions[name])[2], "Missing")
+
+    def test_new_arm_target_expires_metadata_only_exception(self):
+        name = "hybrid/arc-kubernetes"
+        file = self.put(f"{name}/main.tf", 'resource "azurerm_resource_group_template_deployment" "arm" {\n'
+                                            '  template_content = jsonencode({\n    resources = []\n  })\n}')
+        entry = json.loads(caf.EXCEPTIONS.read_text())[name]
+        self.assertEqual(caf.starter_checks(file.parent, entry)[2], "Reviewed exception")
+        file.write_text(file.read_text().replace("[]", "var.workloads"))
+        self.assertEqual(caf.starter_checks(file.parent, entry)[2], "Missing")
+
+    def test_azapi_requires_typed_diagnostic_resource(self):
+        arm_type = 'type = "Microsoft.Insights/diagnosticSettings@2020-01-01-preview"'
+        for block, expected in [
+                ("resource \"azapi_resource\" \"diag\" {\n  body = { properties = {} }\n  " + arm_type + "\n}", True),
+                ("resource \"azapi_resource\" \"other\" { body = { " + arm_type + " } }", False),
+                ('locals {\n  ' + arm_type + "\n}", False),
+                ('resource "azapi_resource" "other" {\n  ' + arm_type.replace("Settings@", "SettingsOther@") + "\n}", False),
+                ('# resource "azapi_resource" "other" {\n# ' + arm_type + "\n# }", False)]:
+            with self.subTest(block=block):
+                file = self.put("governance/groups/main.tf", block)
+                self.assertEqual(caf.starter_checks(file.parent, None)[2], "Declared" if expected else "Missing")
+
+    def test_changed_roots_from_git(self):
+        self.git("init", "-q")
+        first = Path("custom/team/starter's [$name]")
+        second = Path("networking/second")
+        gone = self.put("old/removed/main.tf")
+        for folder in (first, second):
+            self.put(folder / "main.tf")
+        base = self.commit()
+        self.put("README.md", "docs")
+        docs = self.commit()
+        self.assertEqual(caf.changed_roots(self.root, base, docs), [])
+        self.put(first / "modules/subnet/settings.tf")
+        self.put(first / "variables.tf")
+        single = self.commit()
+        self.assertEqual(caf.changed_roots(self.root, base, single), [first])
+        gone.unlink()
+        self.put(second / "network.tf")
+        both = self.commit()
+        self.assertEqual(caf.changed_roots(self.root, base, both), sorted([first, second]))
+        with self.assertRaises(subprocess.CalledProcessError):
+            caf.changed_roots(self.root, "missing-ref", both)
+
+    def test_init_and_validate_failures_propagate(self):
+        roots = [Path("custom/team/one"), Path("web/two"), Path("web/three")]
+        calls = []
+
+        def terraform(args, cwd):
+            action = (cwd.relative_to(self.root), args[1])
+            calls.append(action)
+            return subprocess.CompletedProcess(args, int(action in [(roots[0], "init"), (roots[1], "validate")]))
+
+        with patch.object(caf, "changed_roots", return_value=roots), patch.object(caf.subprocess, "run", terraform):
+            self.assertFalse(caf.validate_changed(self.root, "base", "head"))
+        self.assertEqual(calls, [(roots[0], "init"), (roots[1], "init"), (roots[1], "validate"),
+                                 (roots[2], "init"), (roots[2], "validate")])
+        with patch.object(caf, "changed_roots", return_value=[]), patch.object(caf.subprocess, "run") as run:
+            self.assertTrue(caf.validate_changed(self.root, "base", "head"))
+            run.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()
