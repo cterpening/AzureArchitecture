@@ -175,28 +175,9 @@ Deploy VMs or other resources to the internal subnet and verify connectivity thr
 
 ## Architecture Notes
 
-### Modular Design
+The [entry template](main.bicep) defines the resources directly. The DMZ and internal subnets receive network security groups. Add the routes and firewall rules required for your traffic before relying on firewall inspection. Configure diagnostic settings separately to send logs to the workspace.
 
-The main Bicep template references several modules (not included in this simplified version):
-- `log-analytics.bicep`: Log Analytics workspace
-- `virtual-network.bicep`: VNet and subnets
-- `network-security-group.bicep`: NSG rules
-- `vpn-gateway.bicep`: VPN Gateway configuration
-- `local-network-gateway.bicep`: On-premises gateway
-- `vpn-connection.bicep`: Site-to-site connection
-- `azure-firewall.bicep`: Firewall and policies
-- `azure-bastion.bicep`: Bastion host
-- `route-table.bicep`: User-defined routes
-
-For a production deployment, you would create these module files or use a monolithic template.
-
-### Security Considerations
-
-- VPN shared key is marked as `@secure()` and won't appear in logs
-- All traffic flows through Azure Firewall for inspection
-- NSGs provide defense-in-depth at subnet level
-- Bastion eliminates need for public IPs on VMs
-- Comprehensive logging to Log Analytics
+Azure Bastion and its public IP are enabled by default. Set `enableBastion` to `false` to omit both. The VNet still reserves `AzureBastionSubnet`. For new deployments, its address range must be /26 or larger. [Azure Bastion subnet requirements](https://learn.microsoft.com/azure/bastion/configuration-settings#azure-bastion-subnet)
 
 ### Cost Optimization
 

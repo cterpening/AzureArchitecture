@@ -26,6 +26,26 @@ JSON_TYPES = {
     "array": list, "bool": bool, "int": int, "object": dict, "secureobject": dict,
     "string": str, "securestring": str,
 }
+# Workload resources that define these representative starters, independent of
+# Bicep symbolic names. Dedicated starter suites also check conditions and wiring.
+WORKLOAD_TYPES = {
+    "ai-ml/ai-document-intelligence": {"Microsoft.CognitiveServices/accounts", "Microsoft.Storage/storageAccounts"},
+    "compute/aks-workload-identity": {"Microsoft.ContainerService/managedClusters", "Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials"},
+    "data/cosmos-db-serverless": {"Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers"},
+    "database/mysql-flexible-server": {"Microsoft.DBforMySQL/flexibleServers/databases"},
+    "devops/monitor-alerts-action-groups": {"Microsoft.Insights/actionGroups", "Microsoft.Insights/metricAlerts"},
+    "disaster-recovery/backup-vault": {"Microsoft.DataProtection/backupVaults"},
+    "governance/sovereign-landing-zone": {"Microsoft.Authorization/policyAssignments", "Microsoft.Resources/resourceGroups"},
+    "hpc/cyclecloud-hpc": {"Microsoft.Compute/virtualMachines", "Microsoft.Storage/storageAccounts"},
+    "hybrid/arc-enabled-kubernetes": {"Microsoft.Kubernetes/connectedClusters", "Microsoft.KubernetesConfiguration/extensions"},
+    "industry/azure-digital-twins": {"Microsoft.DigitalTwins/digitalTwinsInstances", "Microsoft.Devices/IotHubs"},
+    "integration/service-bus-premium": {"Microsoft.ServiceBus/namespaces/queues", "Microsoft.ServiceBus/namespaces/topics/subscriptions"},
+    "networking/private-dns-zones": {"Microsoft.Network/privateDnsZones/virtualNetworkLinks"},
+    "reliability/deployment-stamps": {"Microsoft.Network/trafficmanagerprofiles", "Microsoft.Web/sites"},
+    "security/managed-identity-federation": {"Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials"},
+    "storage/storage-lifecycle-mgmt": {"Microsoft.Storage/storageAccounts/managementPolicies"},
+    "web/app-service-autoscale": {"Microsoft.Web/sites", "Microsoft.Insights/autoscalesettings"},
+}
 
 
 def run(*args):
@@ -86,33 +106,42 @@ def validate_sample(template, sample):
     return errors
 
 
-def literal_credentials(obj):
+def credential_issues(obj, parameters):
     if isinstance(obj, dict):
         for name, value in obj.items():
-            if name.lower() in CREDENTIAL_KEYS and isinstance(value, str) and value and not value.startswith("["):
-                yield name
-            yield from literal_credentials(value)
+            if name.lower() in CREDENTIAL_KEYS and isinstance(value, str) and value:
+                if not value.startswith("[") or value.startswith("[["):
+                    yield f"has a literal credential in {name}"
+                parameter = re.fullmatch(r"\[parameters\('([^']+)'\)\]", value, re.IGNORECASE)
+                if parameter and parameter[1] in parameters and parameters[parameter[1]]["type"].lower() != "securestring":
+                    yield f"uses a non-secure parameter for {name}"
+            yield from credential_issues(value, parameters)
     elif isinstance(obj, list):
         for value in obj:
-            yield from literal_credentials(value)
+            yield from credential_issues(value, parameters)
 
 
-def check_template(template, classification):
+def check_template(template, classification, path):
     errors = []
     resources = template["resources"]
     if classification == "starter" and not resources:
         errors.append("starter contains no resource declarations")
+    declarations = resources.values() if isinstance(resources, dict) else resources
+    if classification == "starter":
+        expected = WORKLOAD_TYPES.get(path.parents[1].as_posix(), set())
+        actual = {resource["type"].lower() for resource in declarations}
+        errors.extend(f"missing workload resource: {name}" for name in sorted(expected) if name.lower() not in actual)
     for name, spec in template.get("parameters", {}).items():
         value = spec.get("defaultValue")
         if spec.get("type", "").lower() == "securestring" and isinstance(value, str) and value and not value.startswith("["):
             errors.append(f"secure parameter has a literal default: {name}")
-    for resource in resources.values() if isinstance(resources, dict) else resources:
+    for resource in declarations:
         resource_type = resource["type"].lower()
         props = resource.get("properties", {})
         if not isinstance(props, dict):
             continue
-        for key in sorted(set(literal_credentials(props))):
-            errors.append(f"{resource_type} has a literal credential in {key}")
+        for issue in sorted(set(credential_issues(props, template.get("parameters", {})))):
+            errors.append(f"{resource_type} {issue}")
         if resource_type == "microsoft.documentdb/databaseaccounts" and props.get("databaseAccountOfferType") != "Standard":
             errors.append("Cosmos DB account must select its Standard offer")
         if resource_type == "microsoft.insights/metricalerts":
@@ -144,8 +173,8 @@ def diagnostics(stderr):
         if code not in errors:
             path = Path(source)
             relative = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.name
-            errors[code] = {"count": 0, "firstLocation": f"{relative}:{row}",
-                            "example": message.split(" [https:")[0]}
+            example = message.split(" [https:")[0].replace(str(ROOT) + "\\", "").replace(ROOT.as_posix() + "/", "")
+            errors[code] = {"count": 0, "firstLocation": f"{relative}:{row}", "example": example}
         errors[code]["count"] += 1
     return dict(sorted(warnings.items())), errors
 
@@ -166,7 +195,7 @@ def audit_file(binary, path, samples):
     if category == "parameter-file":
         issues = validate_sample(json.loads(compiled["templateJson"]), json.loads(compiled["parametersJson"]))
     else:
-        issues = check_template(compiled, category)
+        issues = check_template(compiled, category, path)
         if path.name == "main.bicep":
             for sample in samples.get(path.parent, []):
                 try:
@@ -201,7 +230,11 @@ def main():
         else:
             by_directory.setdefault(path.parent, []).append(path)
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        files = list(pool.map(lambda path: audit_file(args.bicep, path, by_directory), inputs))
+        files = []
+        for index, record in enumerate(pool.map(lambda path: audit_file(args.bicep, path, by_directory), inputs), 1):
+            files.append(record)
+            if index % 50 == 0 or index == len(inputs):
+                print(f"Checked {index}/{len(inputs)} Bicep files", flush=True)
     suites = []
     for suite in tracked("*/bicep/tests/validate.py"):
         print(f"Running {suite.as_posix()}", flush=True)
