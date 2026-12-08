@@ -8,6 +8,12 @@ Use PowerShell 7 or Bash with Python 3, Terraform, and either the Bicep CLI or A
 
 The corresponding `validate-all.ps1` and `validate-all.sh` commands discover tracked starter entry points across categories, including single-language starters and nested custom folders. See the [starter checklist](../STARTER_VALIDATION.md) for the mock-plan and Bicep behavioral tests.
 
+## Maintain starter monitoring
+
+Use `./scripts/caf-scan.ps1 -FailOnGap` to check the current Terraform starters. Choose a diagnostic target and categories for the deployed service, then run the starter's validation and mock plans. The [scope guide](diagnostic-setting-scopes.md) documents verified targets, resource-level exceptions and migration effects.
+
+The [archived migration sources](archive/monitoring-migrations/) record the September and October 2026 bulk edits. The monitoring generators applied fixed target mappings and generic categories. The locals migration rewrote Terraform input references across starter directories. Current starters have individual monitoring contracts.
+
 ## Clean downloaded Terraform packages
 
 From PowerShell 7, preview package removal with `./scripts/cleanup-terraform.ps1 -Path <directory> -WhatIf`. From Bash use `bash scripts/cleanup-terraform.sh <directory> --dry-run`. Omit the preview flag to remove downloaded providers and modules under each `.terraform` directory. Terraform state, dependency locks and backend/workspace metadata are preserved. Run `terraform init` when the packages are needed again.
