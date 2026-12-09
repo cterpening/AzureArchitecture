@@ -1,0 +1,13 @@
+version: v0.1
+testId: event-hubs-device-events
+displayName: Event Hubs device telemetry
+testType: JMX
+testPlan: device-events.jmx
+engineInstances: 1
+configurationFiles:
+  - event-hubs-sampler.jar
+referenceIdentities:
+  - kind: Engine
+    type: SystemAssigned
+failureCriteria:
+  - percentage(error) > 0
