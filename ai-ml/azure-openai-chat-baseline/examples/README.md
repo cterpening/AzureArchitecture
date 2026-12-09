@@ -6,7 +6,7 @@ This directory contains a sample Python Flask application demonstrating the Azur
 
 The application provides:
 - Chat interface with conversation history
-- Document retrieval using Azure Cognitive Search
+- Document retrieval using Azure AI Search
 - RAG pattern for grounded responses
 - Session management with Cosmos DB
 - Managed identity authentication
@@ -50,7 +50,7 @@ examples/
 
 ## Running Locally
 
-1. **With managed identity (requires Azure CLI login):**
+1. **Run against Azure from a local development account:**
    ```bash
    az login
    python app.py
@@ -88,7 +88,7 @@ examples/
 The application implements the RAG pattern:
 
 1. **User sends a message**
-2. **Search for relevant documents** using Azure Cognitive Search
+2. **Search for relevant documents** using Azure AI Search
 3. **Retrieve conversation history** from Cosmos DB
 4. **Build context** with search results and history
 5. **Generate response** using Azure OpenAI
@@ -100,13 +100,12 @@ The application uses Azure Managed Identity for secure, credential-free authenti
 - Azure OpenAI Service
 - Azure Cognitive Search
 - Azure Cosmos DB
-- Azure Key Vault (if needed)
 
 ### Session Management
 
 - Each chat session is tracked in Cosmos DB
 - Conversation history is maintained per session
-- Sessions can be resumed across page refreshes
+- The browser keeps the session ID for the current page. An API client can continue a session by supplying its previous session and user IDs.
 
 ## API Endpoints
 

@@ -56,7 +56,7 @@ For a public test environment, set `enablePrivateEndpoints` to `false`. `allowed
    Remove-Item -LiteralPath $zip
    ```
 
-3. From an allowed client, open `https://<appHostname>/health`, then send a chat message that mentions your indexed document. Verify the source and reload its conversation history to exercise Search, inference and both Cosmos containers. A successful health check alone covers only the web process.
+3. From an allowed client, open `https://<appHostname>/health`, then send a chat message that mentions your indexed document. Verify the source and send a follow-up in the same session. Check the session and message records in Cosmos DB to confirm persistence. A successful health check alone covers only the web process.
 
 ## Check locally
 
