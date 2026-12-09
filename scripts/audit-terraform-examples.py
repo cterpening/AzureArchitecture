@@ -87,7 +87,9 @@ def check(sample, cli):
         )
         with tempfile.TemporaryDirectory(prefix="tfvars-check-") as folder:
             work = Path(folder)
-            refs = "\n".join(f"    {name} = var.{name}" for name in sorted(declarations))
+            # Terraform validates every declared input during plan. Ephemeral values cannot be persisted in outputs.
+            refs = "\n".join(f"    {name} = var.{name}" for name, spec in sorted(declarations.items())
+                             if not spec.get("ephemeral", False))
             blocks.append('output "checked_inputs" {\n  sensitive = true\n  value = {\n' + refs + '\n  }\n}\n')
             (work / "variables.tf").write_text("\n".join(blocks), encoding="utf-8")
             (work / "example.tfvars").write_text(source, encoding="utf-8")

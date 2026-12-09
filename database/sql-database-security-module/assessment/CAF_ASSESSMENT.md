@@ -4,7 +4,7 @@
 **Pattern:** `database/sql-database-security-module/`
 **Source:** https://learn.microsoft.com/en-us/azure/azure-sql/database/security-overview
 
-> **Assessment note:** This pattern is Bicep-only — no Terraform implementation exists. Assessment covers the Bicep in `bicep/main.bicep`.
+The September 2026 assessment covers the Bicep module. The [Terraform implementation and local tests](../README.md) were added in December.
 
 ---
 
@@ -129,5 +129,5 @@ _Add a new row each time the assessment is updated. Do not edit previous rows._
 
 ## Notes
 
-- No Terraform implementation exists for this pattern — Bicep only. If Terraform is added in future, a full Terraform-grounded assessment pass will be needed.
+- The score above reflects the September Bicep review. A Terraform-specific operational assessment can use the December module and its tests.
 - The pattern is named "security-module" but functions as a general SQL Database baseline. The name is a legacy artefact from Phase 5.

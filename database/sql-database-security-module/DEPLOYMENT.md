@@ -1,5 +1,7 @@
 # SQL Database Security Module - Deployment Guide
 
+The [Terraform module guide](README.md) covers the equivalent Terraform implementation and state adoption.
+
 ## Prerequisites
 
 1. **Storage Account** - For SQL audit logs
