@@ -1,7 +1,7 @@
 {
   "bicep": "Bicep CLI version 0.49.2 (b34271ac51)",
-  "checkoutCommit": "3841ac4c9f42c45dca8bccea238fa0416d935f4a",
-  "checkedUtc": "2026-12-09T10:57:59+00:00",
+  "checkoutCommit": "f77bb127bd4dd15ea8bf1e2104968fdf080c55f9",
+  "checkedUtc": "2026-12-09T11:05:40+00:00",
   "mode": "Local compilation (--no-restore), ARM structural and parameter checks, and starter suites. No Azure deployment.",
   "summary": {
     "files": 331,
