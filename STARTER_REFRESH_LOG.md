@@ -94,3 +94,8 @@ subscription identifiers, or other nonpublic environment details.
 
 - The shared Front Door Standard starter supports a new storage website, public media for Static Web Apps, or an existing origin. Both classic starters document side-by-side previews and migration. Ten mock plans passed across three Terraform roots and the compiled ARM tests checked route paths, origin host headers and optional resources. Custom domain validation, DNS switching and traffic remain operational steps.
 - Changed AVD session hosts from Windows 11 Enterprise multi-session 23H2 to 25H2. Corrected the classic Premium Redis Bicep engine to 6 and removed a conflicting Node 18 setting from the Front Door WAF Linux origin app. Terraform default and opt-out cases and the compiled host/OS tests passed. Updated the hybrid network VM CLI example, retired-service adoption instructions and outdated model dates.
+
+## 2026-12-08 | File Sync and cross-region AKS
+
+- File Sync Bicep now supports the staged Storage Sync identity, RBAC and the cloud endpoint that binds the share. Compiled tests checked the exact share and sync group. An intentionally miswired share failed the check.
+- Cross-region AKS Bicep now supports opt-in regional clusters, kubelet pull grants and optional endpoint routing. Terraform now gives the two resource groups distinct names, grants registry access and can route to the same two supplied ingress hostnames. The existing-state migration procedure covers duplicate group references and potential cluster replacement. Four full Terraform mock plans, two registry authorization-mode tests, the Bicep parameter file and compiled ARM tests passed. Workload deployment, DNS and regional failover remain environment-specific.

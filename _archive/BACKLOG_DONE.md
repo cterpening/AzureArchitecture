@@ -5,6 +5,7 @@
 | Backlog item | Outcome |
 | --- | --- |
 | Architecture Center coverage | Reviewed every previously open scenario against existing code. Registered the 18 unlisted starter folders. Seven additional scenarios have a verified infrastructure subset. The 180 remaining article-level gaps and their candidate folders have individual review records. [Coverage](../catalog/architecture-center-coverage.md) |
+| Per-language implementation gaps | Completed the staged Bicep File Sync cloud endpoint and regional AKS clusters. Repaired the Terraform region group names and documented existing state adoption. The coverage table identifies the remaining resource-group-only chat Bicep entry. [Implementation comparisons](../catalog/architecture-scenario-reviews.json) |
 | Source attribution | Recorded introducing commits and available citations for all previously uncited or unregistered entries. Reviewed redirect destinations and kept historical references where Microsoft has no verified successor. [Provenance review](../catalog/starter-provenance-review.json) |
 | Quarterly review | Added the recurring manual procedure and reviewed every changelog entry from October through December 8. [Quarterly record](../catalog/quarterly-architecture-center-review.md) |
 | Networking Bicep | Implemented and tested the missing Virtual WAN and ExpressRoute/VPN coexistence entry points. [Validation receipts](../STARTER_REFRESH_LOG.md) |

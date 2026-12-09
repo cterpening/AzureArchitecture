@@ -942,13 +942,16 @@
       "candidate_paths": [
         "storage/azure-file-sync"
       ],
-      "assessment": "Terraform provisions Azure Files, Storage Sync Service, a sync group and cloud endpoint. Bicep stops at the group and share. Windows Server setup and registration are external.",
+      "assessment": "Both languages bind an Azure Files share to a Storage Sync Service cloud endpoint in a sync group. The Bicep entry stages the service identity and RBAC, then enables the endpoint. Windows Server setup, the sync agent and server registration are external.",
       "verified_implementation": {
         "catalog_id": "azure-file-sync",
         "terraform": [
           "storage/azure-file-sync/azure-file-sync.tf"
         ],
-        "bicep": []
+        "bicep": [
+          "storage/azure-file-sync/bicep/main.bicep",
+          "storage/azure-file-sync/bicep/endpoint-access.bicep"
+        ]
       }
     },
     "aac-47dcc640-58a4-2c9c-9c17-1f60263b5276": {
@@ -1106,13 +1109,16 @@
       "candidate_paths": [
         "disaster-recovery/aks-cross-region"
       ],
-      "assessment": "Terraform provisions regional AKS clusters, a replicated registry and a priority Traffic Manager profile. The Bicep entry provisions registry and routing scaffolding without the clusters. Neither supplies the reference Front Door, regional hub security or deployed application endpoints.",
+      "assessment": "Both languages provision regional AKS clusters with registry pull access and a geo-replicated registry. Bicep cluster creation is opt-in. Both can route to caller-supplied ingress hostnames using a priority Traffic Manager profile. The reference Front Door, regional hub security and application deployment are outside this subset.",
       "verified_implementation": {
         "catalog_id": "disaster-recovery-aks-cross-region",
         "terraform": [
           "disaster-recovery/aks-cross-region/aks-cross-region.tf"
         ],
-        "bicep": []
+        "bicep": [
+          "disaster-recovery/aks-cross-region/bicep/main.bicep",
+          "disaster-recovery/aks-cross-region/bicep/registry-pull.bicep"
+        ]
       }
     },
     "aac-16c53f22-b733-94d7-c483-fa81979005c2": {
