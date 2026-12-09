@@ -1,0 +1,55 @@
+{
+  "apiVersion": "arcdata.microsoft.com/v5",
+  "kind": "DataController",
+  "metadata": {
+    "name": "datacontroller"
+  },
+  "spec": {
+    "infrastructure": "onpremises",
+    "credentials": {
+      "serviceAccount": "sa-arc-controller",
+      "dockerRegistry": "arc-private-registry"
+    },
+    "storage": {
+      "data": {
+        "accessMode": "ReadWriteOnce",
+        "className": "test-data",
+        "size": "16Gi"
+      },
+      "logs": {
+        "accessMode": "ReadWriteOnce",
+        "className": "test-logs",
+        "size": "12Gi"
+      }
+    },
+    "services": [
+      {
+        "name": "controller",
+        "serviceType": "NodePort",
+        "port": 30080
+      }
+    ],
+    "security": {
+      "allowDumps": false,
+      "allowNodeMetricsCollection": true,
+      "allowPodMetricsCollection": true
+    },
+    "settings": {
+      "azure": {
+        "autoUploadLogs": "false",
+        "autoUploadMetrics": "false"
+      },
+      "controller": {
+        "logs.rotation.days": "4"
+      }
+    },
+    "resources": {
+      "controller": {
+        "requests": {
+          "cpu": "600m",
+          "memory": "2Gi"
+        }
+      }
+    }
+  }
+}

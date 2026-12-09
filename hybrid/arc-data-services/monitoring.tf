@@ -1,23 +1,19 @@
-# ---------------------------------------------------------------------------
-# Optional CAF monitoring — set enable_monitoring = false to skip
-# ---------------------------------------------------------------------------
-
 resource "azurerm_log_analytics_workspace" "main" {
   count               = var.enable_monitoring ? 1 : 0
-  name                = "log-${var.workload}-${var.environment}"
-  resource_group_name = azurerm_resource_group.main.name
-  location            = azurerm_resource_group.main.location
+  name                = local.workspace_name
+  resource_group_name = local.resource_group_name
+  location            = var.location
   sku                 = "PerGB2018"
-  retention_in_days   = 30
+  retention_in_days   = var.log_retention_days
   tags                = local.tags
 }
 
+# Keep the existing optional identity for consumers who assigned it other roles.
+# Arc operates with the system-assigned identity of the preinstalled extension.
 resource "azurerm_user_assigned_identity" "main" {
   count               = var.enable_monitoring ? 1 : 0
   name                = "id-arc-data-services"
-  resource_group_name = azurerm_resource_group.main.name
-  location            = azurerm_resource_group.main.location
+  resource_group_name = local.resource_group_name
+  location            = var.location
   tags                = local.tags
 }
-
-# The template deploys an Arc data controller. Connected machines are external diagnostic targets.
