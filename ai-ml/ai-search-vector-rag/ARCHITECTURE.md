@@ -60,4 +60,6 @@ in Storage documents container
 
 ## CAF Tag Compliance
 
-All resources carry the 6 mandatory CAF tags. BCP037 linter warning on `semanticSearch` property is expected for this API version (type library behind API).
+All resources carry the 6 mandatory CAF tags.
+
+The opt-in document-image workflow grants the Search identity separate source-read, image-projection and Foundry-inference permissions. A reader can retrieve a grounded answer and download an extracted PNG or JPEG from the dedicated private asset account. [Managed image processing and retrieval](image-serving/README.md)

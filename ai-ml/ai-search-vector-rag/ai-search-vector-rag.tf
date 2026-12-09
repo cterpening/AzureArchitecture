@@ -29,7 +29,8 @@ resource "azurerm_search_service" "main" {
     type = "SystemAssigned"
   }
 
-  semantic_search_sku = var.enable_semantic_search ? "standard" : "disabled"
+  authentication_failure_mode = local.image_enabled ? "http403" : null
+  semantic_search_sku         = var.enable_semantic_search ? "standard" : "disabled"
 }
 
 resource "azurerm_cognitive_account" "openai" {
@@ -83,7 +84,7 @@ resource "azurerm_cognitive_deployment" "gpt4" {
 }
 
 resource "azurerm_storage_account" "corpus" {
-  name                     = "stcorpus${var.project_name}${local.resource_suffix}"
+  name                     = local.corpus_name
   resource_group_name      = azurerm_resource_group.main.name
   location                 = azurerm_resource_group.main.location
   account_tier             = "Standard"
@@ -109,7 +110,7 @@ resource "azurerm_role_assignment" "search_storage" {
 }
 
 resource "azurerm_key_vault" "main" {
-  name                      = "kv-${var.project_name}-${local.resource_suffix}"
+  name                      = local.vault_name
   resource_group_name       = azurerm_resource_group.main.name
   location                  = azurerm_resource_group.main.location
   tenant_id                 = data.azurerm_client_config.current.tenant_id

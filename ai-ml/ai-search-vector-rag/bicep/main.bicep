@@ -3,6 +3,15 @@
 @maxLength(12)
 param projectName string
 
+type ImageServing = {
+  foundryName: string
+  foundryResourceGroup: string
+  @minLength(36)
+  @maxLength(36)
+  readerPrincipalId: string
+}
+param imageServing ImageServing?
+
 @description('Deployment environment')
 @allowed(['dev', 'staging', 'prod'])
 param environment string = 'dev'
@@ -44,8 +53,10 @@ var commonTags = {
 var logAnalyticsName = 'log-${projectName}-${environment}-${resourceSuffix}'
 var searchServiceName = 'srch-${projectName}-${environment}-${resourceSuffix}'
 var openAiName = 'oai-${projectName}-${environment}-${resourceSuffix}'
-var storageAccountName = 'stcorpus${projectName}${resourceSuffix}'
-var keyVaultName = 'kv-${projectName}-${resourceSuffix}'
+var corpusCandidate = 'stcorpus${projectName}${resourceSuffix}'
+var storageAccountName = length(corpusCandidate) <= 24 ? corpusCandidate : 'stcorpus${take(projectName, 10)}${take(resourceSuffix, 6)}'
+var vaultCandidate = 'kv-${projectName}-${resourceSuffix}'
+var keyVaultName = length(vaultCandidate) <= 24 ? vaultCandidate : 'kv-${projectName}-${take(resourceSuffix, 8)}'
 
 resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
   name: logAnalyticsName
@@ -74,6 +85,7 @@ resource searchService 'Microsoft.Search/searchServices@2025-05-01' = {
     replicaCount: 1
     partitionCount: 1
     semanticSearch: enableSemanticSearch ? 'standard' : 'disabled'
+    ...(imageServing != null ? { authOptions: { aadOrApiKey: { aadAuthFailureMode: 'http403' } } } : {})
   }
 }
 
@@ -203,3 +215,32 @@ output openAiEndpoint string = openAiAccount.properties.endpoint
 output storageAccountName string = corpusStorage.name
 output keyVaultUri string = keyVault.properties.vaultUri
 output logAnalyticsWorkspaceId string = logAnalytics.id
+
+module imageStorage 'image-storage.bicep' = if (imageServing != null) {
+  name: 'image-storage'
+  params: {
+    assetName: 'stfig${take(projectName, 10)}${take(resourceSuffix, 8)}'
+    sourceName: corpusStorage.name
+    searchName: searchService.name
+    searchPrincipal: searchService.identity.principalId
+    readerPrincipal: imageServing!.readerPrincipalId
+    location: location
+    tags: commonTags
+  }
+  dependsOn: [documentsContainer]
+}
+module imageFoundryAccess 'image-foundry-access.bicep' = if (imageServing != null) {
+  name: 'image-model-access-${uniqueString(resourceGroup().id, searchServiceName)}'
+  scope: resourceGroup(imageServing.?foundryResourceGroup ?? resourceGroup().name)
+  params: {
+    foundryName: imageServing!.foundryName
+    searchPrincipal: searchService.identity.principalId
+  }
+}
+output imageSettings object = imageServing == null ? {} : {
+  search_endpoint: 'https://${searchService.name}.search.windows.net'
+  foundry_endpoint: 'https://${imageServing!.foundryName}.services.ai.azure.com'
+  source_storage_id: corpusStorage.id
+  asset_storage_id: imageStorage!.outputs.assetId
+  asset_endpoint: imageStorage!.outputs.endpoint
+}

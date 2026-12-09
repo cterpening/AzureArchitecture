@@ -1,0 +1,7 @@
+project_name = "images"
+resource_suffix = "demo42"
+image_serving = {
+  foundry_name = "examplefoundry"
+  foundry_resource_group = "rg-example-foundry"
+  reader_principal_id = "00000000-0000-0000-0000-000000000004"
+}

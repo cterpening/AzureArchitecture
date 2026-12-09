@@ -4,6 +4,8 @@
 
 Implements the [Azure AI Search Semantic + Vector RAG](https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview) pattern — Azure AI Search with semantic ranking and vector search capabilities, paired with Azure OpenAI embeddings (text-embedding-3-large) and GPT-4o completion for Retrieval-Augmented Generation (RAG).
 
+The optional document-image workflow adds managed image extraction, projection and retrieval for PDF figures. It includes a reproducible source document and local integration tests. [Document image serving](image-serving/README.md)
+
 ## Source
 
 - **Browse URL**: <https://learn.microsoft.com/en-us/azure/architecture/browse/>
@@ -61,12 +63,9 @@ terraform apply -var="project_name=myrag" -var="environment=dev"
 
 ## Cost Considerations
 
-- AI Search Standard: ~$250/month (1 replica, 1 partition)
-- OpenAI ada-002: ~$0.10/million tokens
-- OpenAI GPT-4: ~$0.03/1K input + $0.06/1K output tokens
+Search capacity depends on service tier, replicas, partitions and semantic usage. The base model deployments are text-embedding-3-large and GPT-4o. Standard image extraction adds document analysis, model inference, Blob transactions and storage. Estimate the intended region and deployment size before using Azure. [Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/)
 
 ## Known Gaps
 
-- AI Search index definition not configured — deploy via REST API or SDK
-- Skillset and indexer pipeline not configured
+- The baseline leaves the application index to the caller. The optional image workflow installs a Blob knowledge source that generates the data source, skillset, indexer and index. [Document image serving](image-serving/README.md)
 - Private endpoint for Search and OpenAI not included
