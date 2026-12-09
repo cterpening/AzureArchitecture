@@ -76,7 +76,7 @@ terraform init -backend=false
 terraform validate
 terraform test
 bicep build bicep/main.bicep --stdout | Out-Null
-python tests/validate.py --bicep bicep -v
+python bicep/tests/validate.py --bicep bicep -v
 ```
 
 December 9, 2026: Terraform 1.13.5 and AzureRM 4.58.0 passed formatting, backend-disabled initialization, validation and all three mock plans. Bicep 0.49.2 compiled the template. Python 3.13.14 passed two deployment snapshot tests and two database bootstrap tests. The bootstrap tests checked SQL scope and credential transport using a mock client. A live WordPress installation, Azure Private Link approval, DNS propagation and database failover were not exercised. The local Docker Linux daemon was unavailable.
