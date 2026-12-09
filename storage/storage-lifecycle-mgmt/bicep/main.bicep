@@ -19,6 +19,17 @@ param costCenter string = 'CC-000'
 @description('Data classification tag.')
 param dataClassification string = 'Internal'
 
+@sealed()
+type MainframeArchive = {
+  @minLength(3)
+  @maxLength(24)
+  accountName: string
+  @minLength(36)
+  @maxLength(36)
+  principalId: string
+}
+param mainframeArchive MainframeArchive?
+
 var storageName = toLower(take(replace('st${workload}${environment}', '-', ''), 24))
 
 var tags = {
@@ -104,3 +115,14 @@ resource lifecyclePolicy 'Microsoft.Storage/storageAccounts/managementPolicies@2
 }
 
 output storageAccountName string = storage.name
+
+module mainframe './mainframe.bicep' = if (mainframeArchive != null) {
+  name: 'mainframe-archive'
+  params: {
+    accountName: mainframeArchive!.accountName
+    principalId: mainframeArchive!.principalId
+    location: location
+    tags: tags
+    lifecycleAccountName: storage.name
+  }
+}

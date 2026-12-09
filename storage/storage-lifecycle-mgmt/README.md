@@ -1,5 +1,7 @@
 # Azure Storage Lifecycle Management
 
+An optional separate archive account supports verified binary mainframe offload, restore over SFTP, and conversion of fixed-length EBCDIC and packed-decimal records. [Archive and replicate mainframe files](examples/mainframe/README.md)
+
 ## Summary
 Azure Blob Storage (GRS, StorageV2) with two lifecycle management rules: tiering blobs to Cool after 30 days, Archive after 90 days, and deleting after 365 days; plus a dedicated logs-prefix rule for 180-day deletion.
 

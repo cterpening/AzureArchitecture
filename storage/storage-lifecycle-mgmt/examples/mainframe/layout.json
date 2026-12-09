@@ -1,0 +1,16 @@
+{
+  "encoding": "cp037",
+  "fields": [
+    {
+      "name": "account",
+      "type": "text",
+      "bytes": 8
+    },
+    {
+      "name": "amount",
+      "type": "packed",
+      "bytes": 4,
+      "scale": 2
+    }
+  ]
+}
