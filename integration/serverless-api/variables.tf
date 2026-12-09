@@ -30,13 +30,18 @@ variable "log_retention_days" {
 }
 
 variable "function_app_plan_sku" {
-  description = "SKU for the Function App Service Plan (Y1 for Consumption, EP1/EP2/EP3 for Premium)"
+  description = "Flex Consumption plan SKU. Existing Y1 or Premium deployments require a separate Flex app."
   type        = string
-  default     = "Y1"
+  default     = "FC1"
+
+  validation {
+    condition     = var.function_app_plan_sku == "FC1"
+    error_message = "The Flex Consumption starter requires FC1. Migrate classic Consumption or Premium apps to a separate Flex app before switching traffic."
+  }
 }
 
 variable "function_app_always_on" {
-  description = "Enable Always On for Function App (requires Premium plan)"
+  description = "Keep one HTTP instance always ready on Flex Consumption. This incurs baseline charges."
   type        = bool
   default     = false
 }
@@ -44,7 +49,7 @@ variable "function_app_always_on" {
 variable "dotnet_version" {
   description = ".NET version for the Function App"
   type        = string
-  default     = "8.0"
+  default     = "11.0"
 }
 
 variable "environment" {
@@ -79,6 +84,18 @@ variable "apim_subscription_required" {
   description = "Require subscription key for API access"
   type        = bool
   default     = true
+}
+
+variable "configure_api_backend" {
+  description = "Create the API, operations, credential and backend policy. Set false in a new environment to publish and verify the Flex app before configuring the gateway."
+  type        = bool
+  default     = true
+}
+
+variable "function_key_revision" {
+  description = "Change this nonsecret label after rotating the default Functions host key to refresh the gateway named value."
+  type        = string
+  default     = "1"
 }
 
 variable "apim_rate_limit_calls" {

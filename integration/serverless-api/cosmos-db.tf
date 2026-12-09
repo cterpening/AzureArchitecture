@@ -32,7 +32,7 @@ resource "azurerm_cosmosdb_sql_container" "main" {
   resource_group_name = azurerm_resource_group.main.name
   account_name        = azurerm_cosmosdb_account.main[0].name
   database_name       = azurerm_cosmosdb_sql_database.main[0].name
-  partition_key_path  = "/id"
+  partition_key_paths = ["/id"]
 
   indexing_policy {
     indexing_mode = "consistent"

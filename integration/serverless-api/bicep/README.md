@@ -1,106 +1,52 @@
-# Serverless API - Bicep Deployment
+# Deploy the serverless API with Bicep
 
-This directory contains the Bicep infrastructure-as-code templates for deploying a serverless API with Azure Functions and API Management.
+This template hosts the .NET 11 isolated Functions example on Linux Flex Consumption (FC1). It creates an API Management gateway, the Function app and plan, host and package storage, and Key Vault. Log Analytics and Application Insights are enabled by default. Cosmos DB is optional. The example's item handlers illustrate the HTTP contract and do not persist items. [Microsoft's .NET 11 Functions announcement](https://techcommunity.microsoft.com/blog/appsonazureblog/-net-11-is-now-generally-available-in-azure-functions/4571176)
 
-## Prerequisites
+## Deploy and publish
 
-- Azure CLI installed and configured
-- Azure subscription with appropriate permissions
-- Bicep CLI (included with Azure CLI 2.20.0+)
+Use Azure CLI, Bicep, the .NET 11 SDK and Azure Functions Core Tools v4 with Flex and .NET 11 publishing support. Choose a region that offers Flex Consumption. The deployment identity needs permission to assign the storage role, configure API Management, and read Function host keys. Replace the publisher identity in `parameters.example.json` with your own details. [Flex Consumption infrastructure reference](https://learn.microsoft.com/azure/azure-functions/functions-infrastructure-as-code)
 
-## Quick Start
-
-1. **Copy and configure parameters:**
-   ```bash
-   cp parameters.example.json parameters.json
-   # Edit parameters.json with your values
-   ```
-
-2. **Create a resource group:**
-   ```bash
-   az group create --name svrlessapi-rg --location eastus
-   ```
-
-3. **Deploy the template:**
-   ```bash
-   az deployment group create \
-     --resource-group svrlessapi-rg \
-     --template-file main.bicep \
-     --parameters parameters.json
-   ```
-
-## What Gets Deployed
-
-- **Log Analytics Workspace**: Centralized logging
-- **Application Insights**: Application monitoring
-- **Storage Account**: Function App storage
-- **Key Vault**: Secrets management
-- **App Service Plan**: Hosting plan for Functions
-- **Function App**: Serverless compute
-- **API Management**: API gateway and management
-- **Cosmos DB** (optional): NoSQL database
-
-## Key Parameters
-
-| Parameter | Description | Default |
-|-----------|-------------|---------|
-| `resourcePrefix` | Prefix for resource names | `svrlessapi` |
-| `functionAppPlanSku` | Function plan tier | `Y1` (Consumption) |
-| `apimPublisherName` | API Management publisher | Required |
-| `apimPublisherEmail` | Publisher email | Required |
-| `apimSku` | API Management tier | `Developer_1` |
-| `enableCosmosDb` | Deploy Cosmos DB | `false` |
-
-## Post-Deployment Steps
-
-1. **Deploy Function App code:**
-   ```bash
-   func azure functionapp publish <function-app-name>
-   ```
-
-2. **Get Function App key and update API Management:**
-   ```bash
-   # Get the function key
-   az functionapp keys list \
-     --resource-group svrlessapi-rg \
-     --name <function-app-name>
-   
-   # Update Key Vault secret
-   az keyvault secret set \
-     --vault-name <key-vault-name> \
-     --name FunctionAppKey \
-     --value <function-key>
-   ```
-
-3. **Test the API through API Management:**
-   ```bash
-   curl https://<apim-name>.azure-api.net/api/<endpoint>
-   ```
-
-## Cost Estimation
-
-Approximate monthly costs (East US region):
-
-- **Development (Consumption + Developer APIM)**: ~$50/month
-  - Function App (Consumption): ~$0 (free tier)
-  - API Management (Developer): ~$50
-  - Storage: ~$1
-  - Application Insights: ~$2-5
-
-- **Production (Premium + Standard APIM)**: ~$700/month
-  - Function App (EP1): ~$150
-  - API Management (Standard): ~$550
-  - Storage: ~$1
-  - Application Insights: ~$5-20
-
-## Cleanup
+Run these Bash commands from this Bicep directory. An initial deployment with API configuration deferred lets the Function app acquire its storage permission and start before APIM retrieves the host key.
 
 ```bash
-az group delete --name svrlessapi-rg --yes --no-wait
+cp parameters.example.json parameters.json
+group=svrlessapi-rg
+region=eastus
+az group create --name "$group" --location "$region"
+
+app=$(az deployment group create --resource-group "$group" --name serverless-host \
+  --template-file main.bicep --parameters @parameters.json location="$region" configureApiBackend=false \
+  --query properties.outputs.functionAppName.value --output tsv)
+
+(cd ../examples && func azure functionapp publish "$app")
+
+az deployment group create --resource-group "$group" --name serverless-api \
+  --template-file main.bicep --parameters @parameters.json location="$region" configureApiBackend=true
 ```
 
-## Additional Resources
+If the host key is temporarily unavailable, check that the deployed host can access its storage account, allow time for RBAC propagation and repeat the last deployment. APIM keeps the default function host key in a secret named value. Redeploy the API configuration after rotating that key. The backend forwards it using `x-functions-key`. Key values stay out of template outputs.
 
-- [Azure Functions Documentation](https://docs.microsoft.com/azure/azure-functions/)
-- [API Management Documentation](https://docs.microsoft.com/azure/api-management/)
-- [Bicep Documentation](https://docs.microsoft.com/azure/azure-resource-manager/bicep/)
+The gateway exposes `GET /api/health`, `GET` and `POST /api/items`, and `GET`, `PUT`, and `DELETE /api/items/{id}`. When `apimSubscriptionRequired` is true, send a valid APIM subscription key in the `Ocp-Apim-Subscription-Key` header.
+
+## Inputs and migration
+
+| Input | Default | Behavior |
+|---|---|---|
+| `resourcePrefix` | `svrlessapi` | Use 1–23 lowercase alphanumeric characters. Storage and vault names are shortened to their Azure limits. |
+| `functionAppPlanSku` | `FC1` | Linux Flex Consumption hosting. |
+| `dotnetVersion` | `11.0` | The isolated worker runtime must match the published package. Selecting `10.0` requires a package targeting .NET 10. |
+| `functionAppAlwaysOn` | `false` | Set true to fund one always-ready HTTP instance. The app uses 2,048 MB instances and can scale to 100. |
+| `enableMonitoring` | `true` | Controls the workspace, Application Insights component, Function telemetry setting and APIM logger. When disabled, the three monitoring outputs are empty strings. |
+| `logRetentionDays` | `30` | Retention for the monitoring workspace. |
+| `configureApiBackend` | `true` | Controls the APIM named value, API, operations, backend and policy. Use false for a host-first incremental deployment. |
+| `apimPublisherName`, `apimPublisherEmail` | Required | Publisher contact for the gateway. |
+| `apimSku`, `apimSubscriptionRequired` | `Developer_1`, `true` | APIM SKU and client subscription requirement. |
+| `enableCosmosDb` | `false` | Provisions the account, database and container independently of telemetry. |
+
+For existing Y1 or Elastic Premium deployments, replace the old SKU parameter with `FC1`. The new plan and Function app have Flex-specific names and a new system-assigned principal. Use incremental deployment, publish and test the replacement, then cut over the API backend. Verify custom DNS, permissions and downstream consumers before retiring the old host and plan. Incremental deployment skips conditionally disabled resources from earlier deployments. Review or remove those separately if needed. [Flex Consumption migration guidance](https://learn.microsoft.com/azure/azure-functions/migration/migrate-plan-consumption-to-flex)
+
+The host identity receives Storage Blob Data Owner on the dedicated storage account. The private `function-releases` container holds published packages. Flex deployment and host storage use managed identity. The template uses the deployment storage account's blob endpoint. The host's account-name shortcut targets public Azure and requires explicit service URI settings in sovereign clouds. [Identity-based host storage](https://learn.microsoft.com/azure/azure-functions/functions-reference#connecting-to-host-storage-with-an-identity)
+
+## Local verification
+
+Run `python tests/validate.py --bicep <path-to-bicep-cli>`. It compiles the template locally and checks the runtime, identity and package storage dependencies, optional telemetry, APIM routing and rendered policy. Azure regional capacity, runtime startup and role propagation require a live environment. [Azure Functions pricing](https://azure.microsoft.com/pricing/details/functions/) and [API Management pricing](https://azure.microsoft.com/pricing/details/api-management/)

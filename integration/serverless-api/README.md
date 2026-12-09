@@ -1,139 +1,30 @@
 # Serverless API with Azure Functions and API Management
 
-## Summary
-
-This architecture demonstrates a serverless API implementation using Azure Functions for compute and Azure API Management for API gateway capabilities. It provides a scalable, cost-effective solution for building and exposing APIs.
+This starter exposes six HTTP operations through Azure API Management (APIM). The sample C# worker demonstrates request handling and validation. It returns sample items and does not persist writes. [Example and local tests](examples/README.md) · [Architecture](ARCHITECTURE.md)
 
 ## Hosting and runtime support
 
-The current example targets .NET 8 on the classic Linux Consumption (Y1) plan. .NET 8 reached end of support on November 10, 2026. Azure Functions requires a different Linux hosting plan for .NET 10. Existing deployments need a side-by-side migration plan with review of triggers, settings, storage, API Management routing and cutover. Select the target plan before using this starter for a new supported deployment. [Functions runtime support](https://learn.microsoft.com/azure/azure-functions/functions-versions) · [.NET support dates](https://dotnet.microsoft.com/platform/support/policy/dotnet-core)
+Updated December 8, 2026. The application and its tests target **.NET 11**, using the isolated worker on Azure Functions v4. Both infrastructure implementations create a Linux Flex Consumption plan (`FC1`) with `dotnet-isolated` version `11.0`. The previous .NET 8 runtime reached end of support on November 10, 2026. Microsoft lists .NET 11 support through November 14, 2028. [Functions runtime support](https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions?tabs=csharp) · [.NET support dates](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)
+
+## What the starter deploys
+
+- A Flex Function App, a private deployment container, host storage and storage access for the app's managed identity.
+- API Management with a subscription-key option, a Functions backend, CORS, rate limiting and the six routes from the sample.
+- A Key Vault. Application Insights and its Log Analytics workspace are enabled by default. The optional Cosmos DB resources support extending the example.
+
+The Terraform entry point and its example inputs are in this directory. Bicep deploys at resource-group scope. Both require an APIM publisher name and email. Check Flex availability in the target region and review the plan or Bicep what-if before deploying. The two implementations are alternative owners for a stack. [Terraform configuration](main.tf) · [Terraform input example](terraform.tfvars.example) · [Bicep instructions](bicep/README.md)
+
+The templates also accept `10.0` for a separately built .NET 10 application. Keep the default `11.0` for the example shipped here. Its project and test targets determine the framework used at build time.
+
+## Migrating an existing classic app
+
+An existing Y1 or Premium app needs a **side-by-side cutover**. Applying the new Terraform configuration over the existing state can plan removal of the old app, change its grants, and redirect the gateway. An incremental Bicep deployment can also update a live gateway or shared resource with the same name. [Microsoft migration guide](https://learn.microsoft.com/en-us/azure/azure-functions/migration/migrate-plan-consumption-to-flex)
+
+1. Inventory the existing app settings, triggers, keys, host storage, identities, RBAC, custom domains, network access, monitoring and APIM policies. Retain the old app, its grants and the working gateway configuration for rollback.
+2. Stage a separate stack using a distinct resource group and prefix. For Terraform, use separate state. Set `configure_api_backend=false` (Terraform) or `configureApiBackend=false` (Bicep) for this initial, separate deployment. This allows the new app's identity to acquire storage access before the gateway requests a host key. Publish the .NET 11 application to the new app.
+3. Enable the new gateway backend configuration. Test the anonymous health route, the protected item routes, subscription behavior and telemetry. ARM copies the default host key into a secret APIM named value. After rotating the key, increment `function_key_revision` and apply the staged Terraform stack, or redeploy the Bicep template to refresh the named value. Setting the Terraform gateway flag back to false removes its managed API routes.
+4. Switch the existing gateway or its traffic routing only after the checks pass. Verify traffic against the new app. If needed, route back to the old backend. Retire the old resources only after the agreed rollback window. Flex uses separate apps for this staging procedure. [Flex hosting and deployment](https://learn.microsoft.com/en-us/azure/azure-functions/flex-consumption-plan)
 
 ## Source
 
-- Browse Index: https://learn.microsoft.com/en-us/azure/architecture/browse/
-- Original Source Article: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/serverless/web-app
-- Source Status: Implemented
-
-## Classification
-
-- Category: integration
-- Implementation Status: planned
-- Solution Slug: `serverless-api`
-
-## Architecture Overview
-
-This solution demonstrates a serverless API architecture using:
-- **Azure Functions**: Serverless compute for API logic
-- **Azure API Management**: API gateway and management
-- **Azure Cosmos DB**: NoSQL database (optional)
-- **Application Insights**: Monitoring and diagnostics
-- **Azure Key Vault**: Secrets and configuration management
-
-## Key Features
-
-- **Serverless**: Pay only for actual execution time
-- **Auto-scaling**: Automatic scaling based on demand
-- **API Gateway**: Centralized API management and security
-- **Low Latency**: Global distribution with API Management
-- **Developer Portal**: Built-in API documentation
-
-## Deployed Azure Resources
-
-- Azure Functions (Consumption or Premium plan)
-- API Management instance (Developer, Standard, or Premium tier)
-- Application Insights workspace
-- Storage Account (for Functions runtime)
-- Azure Key Vault (optional)
-- Azure Cosmos DB (optional)
-
-## Prerequisites
-
-- Azure subscription
-- Azure CLI or PowerShell
-- Function app code
-- API definitions (OpenAPI/Swagger)
-
-## Architecture Components
-
-### Azure Functions
-- HTTP-triggered functions for API endpoints
-- Consumption plan for cost optimization
-- Premium plan for VNET integration and better performance
-- Durable Functions for stateful workflows (optional)
-
-### API Management
-- API gateway for routing and transformation
-- Rate limiting and throttling
-- Authentication and authorization
-- API versioning and revisions
-- Developer portal for API consumers
-- Policy-based request/response transformation
-
-### Application Insights
-- End-to-end request tracking
-- Performance monitoring
-- Custom metrics and logging
-- Dependency tracking
-
-## Configuration Options
-
-Key configuration parameters:
-- Function App plan type (Consumption vs Premium)
-- API Management tier and capacity
-- API policies (rate limiting, caching, transformation)
-- Authentication methods (API keys, OAuth, Azure AD)
-- CORS settings
-- Custom domains and SSL certificates
-
-## Security Considerations
-
-- Use managed identities for service-to-service authentication
-- Store secrets in Azure Key Vault
-- Implement API Management policies for security
-- Enable OAuth 2.0 or Azure AD authentication
-- Configure IP restrictions and VNET integration
-- Use API Management subscription keys
-- Enable HTTPS only
-- Implement request validation
-
-## Cost Considerations
-
-- Azure Functions: Pay per execution (Consumption) or per hour (Premium)
-- API Management: Charged per unit and tier
-- Application Insights: Pay-as-you-go based on data volume
-- Storage Account: Minimal cost for Functions runtime
-
-Cost optimization tips:
-- Use Consumption plan for variable workloads
-- Use Developer tier for non-production environments
-- Implement caching to reduce backend calls
-- Monitor and optimize function execution time
-- Use API Management policies to reduce unnecessary calls
-
-## Operational Considerations
-
-- Configure deployment slots for Functions
-- Set up CI/CD pipelines
-- Implement health check endpoints
-- Configure Application Insights alerts
-- Use API Management revisions for safe updates
-- Monitor API usage and performance
-- Implement retry policies for resilience
-
-## Known Gaps
-
-- Infrastructure as code (Terraform/Bicep) not yet implemented
-- Sample function code not included
-- API Management policies not configured
-- Authentication setup not documented
-- Load testing scenarios not included
-
-## Next Steps
-
-1. Create Terraform or Bicep templates
-2. Add sample function code with HTTP triggers
-3. Document API Management policy examples
-4. Add authentication configuration guide
-5. Create OpenAPI/Swagger definitions
-6. Implement monitoring dashboard
-7. Add load testing scripts
+The [Azure Architecture Center article](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/serverless/web-app) describes the broader serverless web application pattern. This starter implements its HTTP API and gateway.

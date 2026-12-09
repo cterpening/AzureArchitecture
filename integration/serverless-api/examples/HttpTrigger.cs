@@ -88,7 +88,7 @@ namespace ServerlessApi.Examples
 
             var response = req.CreateResponse(HttpStatusCode.Created);
             response.Headers.Add("Location", $"/api/items/{item.Id}");
-            await response.WriteAsJsonAsync(item, HttpStatusCode.Created);
+            await response.WriteAsJsonAsync(item);
             return response;
         }
 

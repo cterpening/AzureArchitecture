@@ -2,7 +2,9 @@
 // This Bicep template deploys a serverless API using Azure Functions
 // with API Management as the gateway layer.
 
-@description('Prefix for all resource names')
+@description('Lowercase alphanumeric prefix for resource names.')
+@minLength(1)
+@maxLength(23)
 param resourcePrefix string = 'svrlessapi'
 
 @description('Azure region for resources')
@@ -15,30 +17,24 @@ param tags object = {
   ManagedBy: 'Bicep'
 }
 
+@description('Create the monitoring workspace, Application Insights and APIM logger.')
+param enableMonitoring bool = true
+
 @description('Log Analytics workspace retention in days')
 @minValue(30)
 @maxValue(730)
 param logRetentionDays int = 30
 
-@description('Function App Service Plan SKU')
-@allowed([
-  'Y1'
-  'EP1'
-  'EP2'
-  'EP3'
-])
-param functionAppPlanSku string = 'Y1'
+@description('Flex Consumption hosting SKU for the Function app.')
+@allowed(['FC1'])
+param functionAppPlanSku string = 'FC1'
 
-@description('Enable Always On for Function App')
+@description('Keep one HTTP instance always ready. This incurs baseline charges.')
 param functionAppAlwaysOn bool = false
 
-@description('.NET version for the Function App')
-@allowed([
-  '6.0'
-  '7.0'
-  '8.0'
-])
-param dotnetVersion string = '8.0'
+@description('Isolated .NET version. Publish a package with a matching target framework.')
+@allowed(['10.0', '11.0'])
+param dotnetVersion string = '11.0'
 
 @description('Environment name')
 @allowed([
@@ -69,10 +65,16 @@ param apimSku string = 'Developer_1'
 @description('Require subscription key for API access')
 param apimSubscriptionRequired bool = true
 
+@description('Configure API routes and retrieve the host key. Set false to publish a new host before exposing it.')
+param configureApiBackend bool = true
+
 @description('Number of calls allowed per rate limit period')
+@minValue(1)
 param apimRateLimitCalls int = 100
 
 @description('Rate limit period in seconds')
+@minValue(1)
+@maxValue(300)
 param apimRateLimitPeriod int = 60
 
 @description('Enable Cosmos DB deployment')
@@ -93,15 +95,15 @@ param cosmosThroughput int = 400
 var uniqueSuffix = uniqueString(resourceGroup().id)
 var logAnalyticsName = '${resourcePrefix}-law-${uniqueSuffix}'
 var appInsightsName = '${resourcePrefix}-ai-${uniqueSuffix}'
-var storageAccountName = '${resourcePrefix}st${uniqueSuffix}'
-var keyVaultName = '${resourcePrefix}-kv-${uniqueSuffix}'
-var appServicePlanName = '${resourcePrefix}-asp-${uniqueSuffix}'
-var functionAppName = '${resourcePrefix}-func-${uniqueSuffix}'
+var storageAccountName = '${take(resourcePrefix, 9)}st${length(resourcePrefix) <= 9 ? uniqueSuffix : uniqueString(resourceGroup().id, resourcePrefix)}'
+var keyVaultName = '${take(resourcePrefix, 7)}-kv-${length(resourcePrefix) <= 7 ? uniqueSuffix : uniqueString(resourceGroup().id, resourcePrefix)}'
+var appServicePlanName = '${resourcePrefix}-flex-asp-${uniqueSuffix}'
+var functionAppName = '${resourcePrefix}-flex-func-${uniqueSuffix}'
 var apimName = '${resourcePrefix}-apim-${uniqueSuffix}'
 var cosmosAccountName = '${resourcePrefix}-cosmos-${uniqueSuffix}'
 
 // Log Analytics Workspace
-resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
+resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = if (enableMonitoring) {
   name: logAnalyticsName
   location: location
   tags: tags
@@ -114,7 +116,7 @@ resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
 }
 
 // Application Insights
-resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
+resource appInsights 'Microsoft.Insights/components@2020-02-02' = if (enableMonitoring) {
   name: appInsightsName
   location: location
   tags: tags
@@ -137,6 +139,20 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   properties: {
     minimumTlsVersion: 'TLS1_2'
     supportsHttpsTrafficOnly: true
+    allowBlobPublicAccess: false
+  }
+}
+
+resource blobService 'Microsoft.Storage/storageAccounts/blobServices@2023-05-01' existing = {
+  parent: storageAccount
+  name: 'default'
+}
+
+resource deploymentContainer 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' = {
+  parent: blobService
+  name: 'function-releases'
+  properties: {
+    publicAccess: 'None'
   }
 }
 
@@ -159,12 +175,13 @@ resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
 }
 
 // App Service Plan for Functions
-resource appServicePlan 'Microsoft.Web/serverfarms@2023-01-01' = {
+resource appServicePlan 'Microsoft.Web/serverfarms@2024-04-01' = {
   name: appServicePlanName
   location: location
   tags: tags
   sku: {
     name: functionAppPlanSku
+    tier: 'FlexConsumption'
   }
   kind: 'linux'
   properties: {
@@ -173,7 +190,7 @@ resource appServicePlan 'Microsoft.Web/serverfarms@2023-01-01' = {
 }
 
 // Function App
-resource functionApp 'Microsoft.Web/sites@2023-01-01' = {
+resource functionApp 'Microsoft.Web/sites@2024-04-01' = {
   name: functionAppName
   location: location
   tags: tags
@@ -184,51 +201,50 @@ resource functionApp 'Microsoft.Web/sites@2023-01-01' = {
   properties: {
     serverFarmId: appServicePlan.id
     httpsOnly: true
+    functionAppConfig: {
+      runtime: {
+        name: 'dotnet-isolated'
+        version: dotnetVersion
+      }
+      deployment: {
+        storage: {
+          type: 'blobContainer'
+          value: '${storageAccount.properties.primaryEndpoints.blob}${deploymentContainer.name}'
+          authentication: {
+            type: 'SystemAssignedIdentity'
+          }
+        }
+      }
+      scaleAndConcurrency: {
+        maximumInstanceCount: 100
+        instanceMemoryMB: 2048
+        alwaysReady: functionAppAlwaysOn ? [{ name: 'http', instanceCount: 1 }] : []
+      }
+    }
     siteConfig: {
-      alwaysOn: functionAppAlwaysOn
-      linuxFxVersion: 'DOTNET-ISOLATED|${dotnetVersion}'
       cors: {
         allowedOrigins: corsAllowedOrigins
       }
-      appSettings: [
-        {
-          name: 'AzureWebJobsStorage'
-          value: 'DefaultEndpointsProtocol=https;AccountName=${storageAccount.name};EndpointSuffix=${az.environment().suffixes.storage};AccountKey=${storageAccount.listKeys().keys[0].value}'
-        }
-        {
-          name: 'WEBSITE_CONTENTAZUREFILECONNECTIONSTRING'
-          value: 'DefaultEndpointsProtocol=https;AccountName=${storageAccount.name};EndpointSuffix=${az.environment().suffixes.storage};AccountKey=${storageAccount.listKeys().keys[0].value}'
-        }
-        {
-          name: 'WEBSITE_CONTENTSHARE'
-          value: toLower(functionAppName)
-        }
-        {
-          name: 'FUNCTIONS_EXTENSION_VERSION'
-          value: '~4'
-        }
-        {
-          name: 'FUNCTIONS_WORKER_RUNTIME'
-          value: 'dotnet-isolated'
-        }
-        {
-          name: 'WEBSITE_RUN_FROM_PACKAGE'
-          value: '1'
-        }
-        {
-          name: 'APPINSIGHTS_INSTRUMENTATIONKEY'
-          value: appInsights.properties.InstrumentationKey
-        }
-        {
-          name: 'APPLICATIONINSIGHTS_CONNECTION_STRING'
-          value: appInsights.properties.ConnectionString
-        }
-        {
-          name: 'ASPNETCORE_ENVIRONMENT'
-          value: environment
-        }
-      ]
+      appSettings: concat([
+        { name: 'AzureWebJobsStorage__accountName', value: storageAccount.name }
+        { name: 'AzureWebJobsStorage__credential', value: 'managedidentity' }
+        { name: 'ASPNETCORE_ENVIRONMENT', value: environment }
+      ], enableMonitoring ? [
+        { name: 'APPLICATIONINSIGHTS_CONNECTION_STRING', value: appInsights!.properties.ConnectionString }
+      ] : [])
     }
+  }
+}
+
+var blobOwnerRoleId = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'b7e6dc6d-f1e8-4753-8033-0f276bb0955b')
+
+resource hostStorageRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  scope: storageAccount
+  name: guid(storageAccount.id, functionApp.id, blobOwnerRoleId)
+  properties: {
+    roleDefinitionId: blobOwnerRoleId
+    principalId: functionApp.identity.principalId
+    principalType: 'ServicePrincipal'
   }
 }
 
@@ -271,20 +287,20 @@ resource apiManagement 'Microsoft.ApiManagement/service@2023-05-01-preview' = {
 }
 
 // API Management Logger
-resource apimLogger 'Microsoft.ApiManagement/service/loggers@2023-05-01-preview' = {
+resource apimLogger 'Microsoft.ApiManagement/service/loggers@2023-05-01-preview' = if (enableMonitoring) {
   parent: apiManagement
   name: 'appinsights-logger'
   properties: {
     loggerType: 'applicationInsights'
     resourceId: appInsights.id
     credentials: {
-      instrumentationKey: appInsights.properties.InstrumentationKey
+      instrumentationKey: appInsights!.properties.InstrumentationKey
     }
   }
 }
 
 // API Management API
-resource apimApi 'Microsoft.ApiManagement/service/apis@2023-05-01-preview' = {
+resource apimApi 'Microsoft.ApiManagement/service/apis@2023-05-01-preview' = if (configureApiBackend) {
   parent: apiManagement
   name: 'functions-api'
   properties: {
@@ -296,8 +312,43 @@ resource apimApi 'Microsoft.ApiManagement/service/apis@2023-05-01-preview' = {
   }
 }
 
+var operations = [
+  { name: 'list-items', method: 'GET', path: '/items' }
+  { name: 'get-item', method: 'GET', path: '/items/{id}' }
+  { name: 'create-item', method: 'POST', path: '/items' }
+  { name: 'update-item', method: 'PUT', path: '/items/{id}' }
+  { name: 'delete-item', method: 'DELETE', path: '/items/{id}' }
+  { name: 'health', method: 'GET', path: '/health' }
+]
+
+resource apiOperations 'Microsoft.ApiManagement/service/apis/operations@2023-05-01-preview' = [for operation in operations: if (configureApiBackend) {
+  parent: apimApi
+  name: operation.name
+  properties: {
+    displayName: operation.name
+    method: operation.method
+    urlTemplate: operation.path
+    templateParameters: contains(operation.path, '{id}') ? [
+      { name: 'id', type: 'string', required: true }
+    ] : []
+  }
+}]
+
+resource functionKey 'Microsoft.ApiManagement/service/namedValues@2023-05-01-preview' = if (configureApiBackend) {
+  parent: apiManagement
+  name: 'function-key'
+  properties: {
+    displayName: 'function-key'
+    secret: true
+    value: listKeys('${functionApp.id}/host/default', '2024-04-01').functionKeys.default
+  }
+  dependsOn: [
+    hostStorageRole
+  ]
+}
+
 // API Management Backend
-resource apimBackend 'Microsoft.ApiManagement/service/backends@2023-05-01-preview' = {
+resource apimBackend 'Microsoft.ApiManagement/service/backends@2023-05-01-preview' = if (configureApiBackend) {
   parent: apiManagement
   name: 'functions-backend'
   properties: {
@@ -305,48 +356,22 @@ resource apimBackend 'Microsoft.ApiManagement/service/backends@2023-05-01-previe
     url: 'https://${functionApp.properties.defaultHostName}/api'
     credentials: {
       header: {
-        'x-functions-key': ['{{function-key}}']
+        'x-functions-key': ['{{${functionKey.name}}}']
       }
     }
   }
 }
 
+var originElements = join(map(corsAllowedOrigins, origin => '<origin>${replace(replace(replace(origin, '&', '&amp;'), '<', '&lt;'), '>', '&gt;')}</origin>'), '')
+
+var corsPolicy = empty(corsAllowedOrigins) ? '' : format(loadTextContent('api-cors.xml'), originElements)
+
 // API Management Policy
-resource apimApiPolicy 'Microsoft.ApiManagement/service/apis/policies@2023-05-01-preview' = {
+resource apimApiPolicy 'Microsoft.ApiManagement/service/apis/policies@2023-05-01-preview' = if (configureApiBackend) {
   parent: apimApi
   name: 'policy'
   properties: {
-    value: '''
-<policies>
-  <inbound>
-    <base />
-    <set-backend-service backend-id="functions-backend" />
-    <rate-limit calls="${apimRateLimitCalls}" renewal-period="${apimRateLimitPeriod}" />
-    <cors allow-credentials="false">
-      ${join(map(corsAllowedOrigins, origin => '<origin>${origin}</origin>'), '\n      ')}
-      <allowed-methods>
-        <method>GET</method>
-        <method>POST</method>
-        <method>PUT</method>
-        <method>DELETE</method>
-        <method>OPTIONS</method>
-      </allowed-methods>
-      <allowed-headers>
-        <header>*</header>
-      </allowed-headers>
-    </cors>
-  </inbound>
-  <backend>
-    <base />
-  </backend>
-  <outbound>
-    <base />
-  </outbound>
-  <on-error>
-    <base />
-  </on-error>
-</policies>
-'''
+    value: format(loadTextContent('api-policy.xml'), apimBackend.name, apimRateLimitCalls, apimRateLimitPeriod, corsPolicy)
     format: 'xml'
   }
 }
@@ -417,8 +442,8 @@ output apiManagementPortalUrl string = apiManagement.properties.developerPortalU
 output keyVaultName string = keyVault.name
 output keyVaultUri string = keyVault.properties.vaultUri
 output storageAccountName string = storageAccount.name
-output applicationInsightsName string = appInsights.name
-output applicationInsightsInstrumentationKey string = appInsights.properties.InstrumentationKey
-output applicationInsightsConnectionString string = appInsights.properties.ConnectionString
-output cosmosDbEndpoint string = enableCosmosDb ? cosmosAccount.properties.documentEndpoint : ''
+output applicationInsightsName string = enableMonitoring ? appInsights.name : ''
+output applicationInsightsInstrumentationKey string = enableMonitoring ? appInsights!.properties.InstrumentationKey : ''
+output applicationInsightsConnectionString string = enableMonitoring ? appInsights!.properties.ConnectionString : ''
+output cosmosDbEndpoint string = enableCosmosDb ? cosmosAccount!.properties.documentEndpoint : ''
 output apiBaseUrl string = '${apiManagement.properties.gatewayUrl}/api'

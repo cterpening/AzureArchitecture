@@ -16,27 +16,29 @@ tags = {
 }
 
 # Function App Configuration
-function_app_plan_sku  = "Y1"    # Y1 (Consumption), EP1/EP2/EP3 (Premium)
-function_app_always_on = false   # Set to true for Premium plan
-dotnet_version         = "8.0"
+function_app_plan_sku  = "FC1"
+function_app_always_on = false # Set to true for one billed, always-ready HTTP instance
+dotnet_version         = "11.0"
 environment            = "Development"
 
 # CORS Configuration
-cors_allowed_origins = ["*"]  # Restrict in production
+cors_allowed_origins = ["*"] # Restrict in production
 
 # API Management Configuration
-apim_publisher_name      = "Your Organization"
-apim_publisher_email     = "admin@yourdomain.com"
-apim_sku                 = "Developer_1"  # Developer_1, Basic_1, Standard_1, Premium_1
+apim_publisher_name        = "Your Organization"
+apim_publisher_email       = "admin@yourdomain.com"
+apim_sku                   = "Developer_1" # Developer_1, Basic_1, Standard_1, Premium_1
 apim_subscription_required = true
-apim_rate_limit_calls    = 100
-apim_rate_limit_period   = 60
+configure_api_backend      = true # Stage a new environment with false until the Flex app is published
+function_key_revision      = "1"  # Change after rotating the default Functions host key
+apim_rate_limit_calls      = 100
+apim_rate_limit_period     = 60
 
 # Cosmos DB Configuration (Optional)
-enable_cosmos_db       = false
-cosmos_database_name   = "ApiDatabase"
-cosmos_container_name  = "Items"
-cosmos_throughput      = 400  # Minimum 400 RU/s
+enable_cosmos_db      = false
+cosmos_database_name  = "ApiDatabase"
+cosmos_container_name = "Items"
+cosmos_throughput     = 400 # Minimum 400 RU/s
 
 # Monitoring
 log_retention_days = 30

@@ -1,218 +1,44 @@
-# Serverless API - Example Function Code
+# Serverless API example
 
-This directory contains example Azure Functions code demonstrating the serverless API pattern.
+This C# project targets **.NET 11** using Azure Functions v4 and the isolated worker. It demonstrates six HTTP routes. Item responses are examples. Create, update and delete do not persist data.
 
-## Overview
+| Method | Path | Result |
+|---|---|---|
+| GET | `/api/health` | Anonymous health check |
+| GET | `/api/items` | Sample item list |
+| GET | `/api/items/{id}` | Sample item with the supplied integer ID |
+| POST | `/api/items` | 201 and a Location header for a valid body |
+| PUT | `/api/items/{id}` | 200 for a valid ID and body |
+| DELETE | `/api/items/{id}` | 204 for a valid ID |
 
-This is a .NET 8 isolated worker Functions app that provides a REST API for managing items. It demonstrates:
-- HTTP-triggered functions
-- CRUD operations
-- Proper error handling
-- Application Insights integration
-- Health check endpoint
+## Build and test locally
 
-## Project Structure
+Install the .NET 11 SDK. For the HTTP host, install Azure Functions Core Tools v4 with .NET 11 support and Azurite. These commands run from this directory. [Isolated-worker requirements](https://learn.microsoft.com/en-us/azure/azure-functions/dotnet-isolated-process-guide#net-11)
 
-```
-examples/
-├── HttpTrigger.cs          # HTTP trigger functions
-├── Program.cs              # Application entry point
-├── ServerlessApi.csproj    # Project file
-├── host.json              # Function host configuration
-└── README.md              # This file
+```shell
+dotnet test ../tests/dotnet/ServerlessApi.Tests.csproj -c Release
+dotnet publish ServerlessApi.csproj -c Release
 ```
 
-## API Endpoints
+Start Azurite locally using `azurite`. Create an untracked `local.settings.json` in this directory with the following emulator settings, then run `func start`. Local Core Tools disables HTTP key enforcement by default.
 
-### GET /api/items
-Get all items.
-
-### GET /api/items/{id}
-Get a specific item by ID.
-
-### POST /api/items
-Create a new item.
-
-**Request Body:**
 ```json
 {
-  "name": "Item Name",
-  "description": "Item description"
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated"
+  }
 }
 ```
 
-### PUT /api/items/{id}
-Update an existing item.
-
-**Request Body:**
-```json
-{
-  "name": "Updated Name",
-  "description": "Updated description"
-}
+```shell
+curl http://localhost:7071/api/health
+curl -i -X POST http://localhost:7071/api/items -H "Content-Type: application/json" -d '{"name":"Test item"}'
 ```
 
-### DELETE /api/items/{id}
-Delete an item.
+## Azure configuration
 
-### GET /api/health
-Health check endpoint (anonymous access).
+The templates set the Flex runtime in the hosting configuration and grant the app identity access to storage. When monitoring is enabled, the host and worker use OpenTelemetry with the Application Insights connection string. In Azure the item routes require a function key. The configured APIM backend supplies that key and can separately require a subscription key from callers.
 
-## Local Development
-
-1. **Install prerequisites:**
-   - .NET 8 SDK
-   - Azure Functions Core Tools v4
-   - Azure Storage Emulator or Azurite
-
-2. **Restore dependencies:**
-   ```bash
-   dotnet restore
-   ```
-
-3. **Run locally:**
-   ```bash
-   func start
-   ```
-
-4. **Test endpoints:**
-   ```bash
-   # Get all items
-   curl http://localhost:7071/api/items
-   
-   # Create item
-   curl -X POST http://localhost:7071/api/items \
-     -H "Content-Type: application/json" \
-     -d '{"name":"Test Item","description":"Test"}'
-   ```
-
-## Deploying to Azure
-
-1. **Build the project:**
-   ```bash
-   dotnet publish -c Release
-   ```
-
-2. **Deploy using Azure Functions Core Tools:**
-   ```bash
-   func azure functionapp publish <function-app-name>
-   ```
-
-3. **Deploy using Azure CLI:**
-   ```bash
-   az functionapp deployment source config-zip \
-     --resource-group <rg-name> \
-     --name <function-app-name> \
-     --src publish.zip
-   ```
-
-## Configuration
-
-### Application Settings
-
-Required settings in Azure:
-- `AzureWebJobsStorage`: Storage account connection string
-- `APPLICATIONINSIGHTS_CONNECTION_STRING`: App Insights connection
-- `FUNCTIONS_WORKER_RUNTIME`: dotnet-isolated
-
-### Function Authorization
-
-Functions use `AuthorizationLevel.Function` which requires a function key. The health check endpoint uses `AuthorizationLevel.Anonymous`.
-
-## Integration with API Management
-
-When deployed behind API Management:
-1. API Management adds the function key automatically
-2. Rate limiting is handled by APIM policies
-3. CORS is configured in APIM
-4. Subscription keys control access
-
-## Monitoring
-
-### Application Insights
-
-The function automatically sends telemetry to Application Insights:
-- Request tracking
-- Dependency tracking
-- Exception logging
-- Custom metrics
-
-### Logs
-
-View logs in Azure Portal or using Azure CLI:
-```bash
-func azure functionapp logstream <function-app-name>
-```
-
-## Best Practices Demonstrated
-
-1. **Isolated Worker Model**: Uses .NET isolated worker for better performance
-2. **Dependency Injection**: Proper DI setup in Program.cs
-3. **Logging**: ILogger injection for structured logging
-4. **Error Handling**: Proper HTTP status codes and error messages
-5. **Health Checks**: Anonymous health endpoint for monitoring
-6. **RESTful Design**: Proper HTTP verbs and status codes
-
-## Extending the Example
-
-### Add Database Integration
-
-```csharp
-// Add Cosmos DB client
-services.AddSingleton<CosmosClient>(sp =>
-{
-    var connectionString = Environment.GetEnvironmentVariable("CosmosDbConnectionString");
-    return new CosmosClient(connectionString);
-});
-```
-
-### Add Authentication
-
-```csharp
-[Function("GetItems")]
-public async Task<HttpResponseData> GetItems(
-    [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "items")] HttpRequestData req,
-    FunctionContext context)
-{
-    // Validate JWT token
-    var principal = await ValidateTokenAsync(req);
-    if (principal == null)
-    {
-        return req.CreateResponse(HttpStatusCode.Unauthorized);
-    }
-    // ... rest of function
-}
-```
-
-### Add Caching
-
-```csharp
-// Add distributed cache
-services.AddStackExchangeRedisCache(options =>
-{
-    options.Configuration = Environment.GetEnvironmentVariable("RedisConnectionString");
-});
-```
-
-## Troubleshooting
-
-### Function won't start locally
-- Ensure Azure Storage Emulator or Azurite is running
-- Check `local.settings.json` configuration
-- Verify .NET 8 SDK is installed
-
-### Function won't deploy
-- Check function app runtime version (v4)
-- Verify storage account connection
-- Ensure correct publish profile
-
-### High latency
-- Check Application Insights for slow dependencies
-- Consider using Premium plan to avoid cold starts
-- Implement caching for frequently accessed data
-
-## Additional Resources
-
-- [Azure Functions .NET Isolated Worker](https://docs.microsoft.com/azure/azure-functions/dotnet-isolated-process-guide)
-- [HTTP Trigger Documentation](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger)
-- [Best Practices](https://docs.microsoft.com/azure/azure-functions/functions-best-practices)
+After provisioning the Flex app and verifying identity access, publish the project using current Core Tools from this directory with `func azure functionapp publish <function-app-name>`. The hosting templates provision infrastructure separately from the application package. For an existing classic app, follow the side-by-side procedure before sending production traffic. [Migration and routing](../README.md#migrating-an-existing-classic-app) · [Flex deployment technologies](https://learn.microsoft.com/en-us/azure/azure-functions/functions-deployment-technologies)

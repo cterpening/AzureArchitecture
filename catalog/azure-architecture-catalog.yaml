@@ -138,7 +138,7 @@ entries:
       - bicep
     notes:
       - Full Terraform and Bicep implementations
-      - .NET 8 example application included
+      - .NET 10 LTS example application included
       - Comprehensive architecture documentation
 
   - id: integration-serverless-api
@@ -170,7 +170,7 @@ entries:
       - bicep
     notes:
       - Full Terraform and Bicep implementations
-      - .NET 8 isolated worker Functions example
+      - .NET 11 isolated worker on Azure Functions v4, Linux Flex Consumption (FC1)
       - Optional Cosmos DB integration
 
   - id: web-static-website

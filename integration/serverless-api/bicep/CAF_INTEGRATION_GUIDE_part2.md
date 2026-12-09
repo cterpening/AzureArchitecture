@@ -1,3 +1,5 @@
+> Historical design notes. The [current Bicep deployment guide](README.md) covers the .NET 11 Flex Consumption template, its parameters and the supported publishing steps.
+
 tainer = database.container(containerId);
 
     if (req.method === "GET") {

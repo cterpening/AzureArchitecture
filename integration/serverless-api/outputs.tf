@@ -5,17 +5,17 @@ output "resource_group_name" {
 
 output "function_app_name" {
   description = "Name of the Function App"
-  value       = azurerm_linux_function_app.main.name
+  value       = azurerm_function_app_flex_consumption.main.name
 }
 
 output "function_app_url" {
   description = "Default URL of the Function App"
-  value       = "https://${azurerm_linux_function_app.main.default_hostname}"
+  value       = "https://${azurerm_function_app_flex_consumption.main.default_hostname}"
 }
 
 output "function_app_principal_id" {
   description = "Principal ID of the Function App managed identity"
-  value       = azurerm_linux_function_app.main.identity[0].principal_id
+  value       = azurerm_function_app_flex_consumption.main.identity[0].principal_id
 }
 
 output "api_management_name" {
@@ -83,5 +83,5 @@ output "cosmos_db_primary_key" {
 
 output "api_base_url" {
   description = "Base URL for API calls through API Management"
-  value       = "${azurerm_api_management.main.gateway_url}/api"
+  value       = var.configure_api_backend ? "${azurerm_api_management.main.gateway_url}/api" : null
 }

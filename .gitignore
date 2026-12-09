@@ -20,6 +20,7 @@ override.tf.json
 
 # Azure
 *.publishsettings
+/integration/serverless-api/examples/local.settings.json
 
 # IDE
 .vscode/

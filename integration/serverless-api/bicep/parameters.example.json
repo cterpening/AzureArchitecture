@@ -16,17 +16,20 @@
         "Owner": "YourName"
       }
     },
+    "enableMonitoring": {
+      "value": true
+    },
     "logRetentionDays": {
       "value": 30
     },
     "functionAppPlanSku": {
-      "value": "Y1"
+      "value": "FC1"
     },
     "functionAppAlwaysOn": {
       "value": false
     },
     "dotnetVersion": {
-      "value": "8.0"
+      "value": "11.0"
     },
     "environment": {
       "value": "Development"
@@ -42,6 +45,9 @@
     },
     "apimSku": {
       "value": "Developer_1"
+    },
+    "configureApiBackend": {
+      "value": true
     },
     "apimSubscriptionRequired": {
       "value": true

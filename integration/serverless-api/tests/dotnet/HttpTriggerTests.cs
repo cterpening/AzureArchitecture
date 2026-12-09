@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text;
+using System.Text.Json;
 using Azure.Core.Serialization;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
@@ -45,5 +46,20 @@ public class HttpTriggerTests
     {
         Assert.Equal(HttpStatusCode.BadRequest, (await functions.CreateItem(Request(json))).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await functions.UpdateItem(Request(json), "1")).StatusCode);
+    }
+
+    [Fact]
+    public async Task HealthReturnsJsonAndDeleteReturnsNoContent()
+    {
+        var health = await functions.HealthCheck(Request(""));
+        Assert.Equal(HttpStatusCode.OK, health.StatusCode);
+        health.Body.Position = 0;
+        using var json = await JsonDocument.ParseAsync(health.Body);
+        Assert.Equal("Healthy", json.RootElement.EnumerateObject()
+            .Single(p => p.Name.Equals("status", StringComparison.OrdinalIgnoreCase)).Value.GetString());
+
+        var deleted = await functions.DeleteItem(Request(""), "42");
+        Assert.Equal(HttpStatusCode.NoContent, deleted.StatusCode);
+        Assert.Equal(0, deleted.Body.Length);
     }
 }

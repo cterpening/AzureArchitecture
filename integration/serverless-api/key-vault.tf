@@ -7,6 +7,7 @@ resource "azurerm_key_vault" "main" {
   sku_name                   = "standard"
   soft_delete_retention_days = 7
   purge_protection_enabled   = false
+  rbac_authorization_enabled = false
   tags                       = var.tags
 }
 
@@ -14,7 +15,7 @@ resource "azurerm_key_vault" "main" {
 resource "azurerm_key_vault_access_policy" "function_app" {
   key_vault_id = azurerm_key_vault.main.id
   tenant_id    = data.azurerm_client_config.current.tenant_id
-  object_id    = azurerm_linux_function_app.main.identity[0].principal_id
+  object_id    = azurerm_function_app_flex_consumption.main.identity[0].principal_id
 
   secret_permissions = [
     "Get",

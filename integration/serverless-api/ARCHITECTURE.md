@@ -57,10 +57,8 @@ External Users ──HTTPS──▶ API Management ──▶ Azure Functions ─
 - Integration with Azure services
 
 **Configuration**:
-- Runtime: .NET 8 Isolated
-- Plan: Consumption (Y1) or Premium (EP1/EP2/EP3)
-- Triggers: HTTP
-- Always On: Optional (Premium only)
+- The six HTTP functions run on .NET 11 in the isolated worker on Functions v4.
+- Both templates select Linux Flex Consumption (FC1), 2,048 MB per instance and up to 100 instances. The always-ready option keeps one HTTP instance warm and incurs a baseline charge.
 
 ### 2. API Management
 
@@ -98,11 +96,7 @@ External Users ──HTTPS──▶ API Management ──▶ Azure Functions ─
 
 **Purpose**: Secure storage for secrets and keys.
 
-**Stored Items**:
-- Function app keys
-- API keys
-- Connection strings
-- Certificates
+The vault is available for application secrets. The gateway uses a secret APIM named value for its Functions host key.
 
 ### 5. Storage Account
 
@@ -131,19 +125,17 @@ External Users ──HTTPS──▶ API Management ──▶ Azure Functions ─
 1. **Client Request**:
    - Client sends HTTPS request to API Management gateway
    - API Management validates subscription key (if required)
-   - Rate limiting policy evaluated
+   - Rate limiting policy evaluated for subscription traffic
 
 2. **API Management Processing**:
    - CORS headers added
-   - Request transformation applied
    - Backend routing to Azure Functions
    - Function key added to request header
 
 3. **Function Execution**:
    - HTTP trigger activates function
    - Function processes business logic
-   - Accesses Cosmos DB if needed
-   - Retrieves secrets from Key Vault via managed identity
+   - Uses sample data. Persistent application storage requires application code.
 
 4. **Response**:
    - Function returns response
@@ -156,8 +148,8 @@ External Users ──HTTPS──▶ API Management ──▶ Azure Functions ─
 ### Identity and Access
 - **Managed Identity**: Functions use system-assigned managed identity
 - **Key Vault Access**: Granted via access policies
-- **API Keys**: Stored in Key Vault
-- **Subscription Keys**: Required for API Management access
+- The gateway's Functions host key is stored as a secret APIM named value.
+- APIM requires subscription keys by default. Its Functions backend sends a separate host key.
 
 ### Network Security
 - **HTTPS Only**: All traffic encrypted
@@ -174,11 +166,9 @@ External Users ──HTTPS──▶ API Management ──▶ Azure Functions ─
 
 ## Scalability
 
-### Azure Functions Scaling
-- **Consumption Plan**: Automatic scaling (0-200 instances)
-- **Premium Plan**: Pre-warmed instances, VNET integration
-- **Scale Controller**: Monitors queue depth and HTTP load
-- **Cold Start**: Minimal on Premium, present on Consumption
+### Azure Functions scaling
+
+The HTTP routes share the Flex HTTP scaling group. The default permits scale-to-zero. Enable the optional always-ready HTTP instance if the workload needs a warm instance.
 
 ### API Management Scaling
 - **Developer**: Single unit, no scaling
@@ -188,21 +178,7 @@ External Users ──HTTPS──▶ API Management ──▶ Azure Functions ─
 
 ## Cost Optimization
 
-### Development
-- Consumption plan for Functions (~$0)
-- Developer tier for API Management (~$50/month)
-- Minimal storage costs (~$1/month)
-
-### Production
-- Premium plan for Functions (~$150/month)
-- Standard/Premium API Management (~$550-2800/month)
-- Cosmos DB serverless or provisioned throughput
-
-### Cost Reduction Tips
-- Use Consumption plan for variable workloads
-- Implement caching in API Management
-- Optimize function execution time
-- Use reserved capacity for predictable workloads
+Flex consumption charges depend on execution and allocated memory. Always-ready instances add a baseline charge. APIM tier and capacity, Application Insights ingestion, storage and optional Cosmos DB throughput contribute separately. Estimate costs for the target region and traffic. [Azure pricing calculator](https://azure.microsoft.com/en-us/pricing/calculator/)
 
 ## Monitoring and Operations
 
@@ -231,7 +207,7 @@ External Users ──HTTPS──▶ API Management ──▶ Azure Functions ─
 3. **Use API Management policies** for cross-cutting concerns
 4. **Enable Application Insights** for all components
 5. **Implement health check endpoints**
-6. **Use deployment slots** for zero-downtime deployments
+6. Use a separate Flex app to stage a hosting migration and retain the working backend for rollback.
 7. **Version your APIs** properly
 8. **Implement retry logic** for transient failures
 9. **Cache responses** where appropriate
@@ -239,10 +215,10 @@ External Users ──HTTPS──▶ API Management ──▶ Azure Functions ─
 
 ## Limitations
 
-- **Consumption Plan**: 10-minute execution timeout
+- HTTP clients and platform load balancers impose response timeouts. Keep long-running work off the synchronous request path.
 - **API Management**: Request size limits (varies by tier)
 - **Cosmos DB**: Throughput limits per container
-- **Cold Starts**: Present in Consumption plan
+- Scaling from zero can add latency to the first request.
 
 ## Future Enhancements
 
@@ -255,6 +231,6 @@ External Users ──HTTPS──▶ API Management ──▶ Azure Functions ─
 
 ## References
 
-- [Azure Functions Documentation](https://docs.microsoft.com/azure/azure-functions/)
-- [API Management Documentation](https://docs.microsoft.com/azure/api-management/)
-- [Cosmos DB Documentation](https://docs.microsoft.com/azure/cosmos-db/)
+- [Azure Functions Documentation](https://learn.microsoft.com/en-us/azure/azure-functions/)
+- [API Management Documentation](https://learn.microsoft.com/en-us/azure/api-management/)
+- [Cosmos DB Documentation](https://learn.microsoft.com/en-us/azure/cosmos-db/)

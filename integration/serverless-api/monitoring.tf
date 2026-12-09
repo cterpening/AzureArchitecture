@@ -27,16 +27,15 @@ resource "azurerm_monitor_diagnostic_setting" "function_app" {
   count = var.enable_monitoring ? 1 : 0
 
   name                       = "${var.resource_prefix}-func-diag"
-  target_resource_id         = azurerm_linux_function_app.main.id
+  target_resource_id         = azurerm_function_app_flex_consumption.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
     category = "FunctionAppLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -52,9 +51,8 @@ resource "azurerm_monitor_diagnostic_setting" "apim" {
     category = "GatewayLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -68,7 +66,7 @@ resource "azurerm_consumption_budget_resource_group" "main" {
   time_grain        = "Monthly"
 
   time_period {
-    start_date = formatdate("YYYY-MM-01", timestamp())
+    start_date = formatdate("YYYY-MM-01'T'00:00:00'Z'", timestamp())
   }
 
   notification {
