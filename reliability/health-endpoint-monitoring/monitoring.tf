@@ -90,8 +90,7 @@ resource "azurerm_monitor_diagnostic_setting" "app_service" {
     category_group = "allLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

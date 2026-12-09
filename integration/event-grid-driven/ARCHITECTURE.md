@@ -44,7 +44,7 @@ Event Producers
 ┌─────────────────────────────────┐
 │  Azure Function App             │
 │  func-<project>-<env>           │
-│  Node 18, Consumption Y1        │
+│  Node 22, Consumption Y1        │
 └─────────────────────────────────┘
 ```
 

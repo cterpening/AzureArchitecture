@@ -36,9 +36,8 @@ resource "azurerm_monitor_diagnostic_setting" "frontdoor_diag" {
     category = "FrontDoorWebApplicationFirewallLog"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -52,8 +51,7 @@ resource "azurerm_monitor_diagnostic_setting" "webapp_diag" {
     category = "AppServiceHTTPLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

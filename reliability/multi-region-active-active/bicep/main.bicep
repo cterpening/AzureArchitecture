@@ -59,7 +59,7 @@ resource appPrimary 'Microsoft.Web/sites@2023-01-01' = {
     serverFarmId: aspPrimary.id
     siteConfig: {
       alwaysOn: true
-      linuxFxVersion: 'DOTNETCORE|8.0'
+      linuxFxVersion: 'DOTNETCORE|10.0'
     }
   }
 }
@@ -89,7 +89,7 @@ resource appSecondary 'Microsoft.Web/sites@2023-01-01' = {
     serverFarmId: aspSecondary.id
     siteConfig: {
       alwaysOn: true
-      linuxFxVersion: 'DOTNETCORE|8.0'
+      linuxFxVersion: 'DOTNETCORE|10.0'
     }
   }
 }

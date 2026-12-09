@@ -42,7 +42,7 @@
 - **Azure Service**: `Microsoft.Web/sites`
 - **SKU / Tier**: Inherits from App Service Plan
 - **Purpose**: Application runtime; exposes the `/health` endpoint that is externally probed
-- **Key Settings**: `https_only = true`; `health_check_path` configurable; `dotnet_version = "8.0"`
+- **Key Settings**: `https_only = true`; `health_check_path` configurable; `node_version = "24-lts"`
 - **Managed Identity**: `SystemAssigned` — enables passwordless access to Azure resources
 - **Diagnostics**: `azurerm_monitor_diagnostic_setting` → `category_group = "allLogs"` + `AllMetrics`
 

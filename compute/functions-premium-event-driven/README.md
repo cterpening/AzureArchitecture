@@ -25,7 +25,7 @@ Service Bus Queue (work-queue)
         │  trigger (ServiceBus extension)
         ▼
 Azure Functions Premium EP1
-  func-{name} (Linux/Node 18)
+  func-{name} (Linux/Node 24)
   • Always-on (no cold start)
   • VNet integrated → snet-functions
   • MSI: Azure Service Bus Data Receiver
@@ -79,3 +79,7 @@ func azure functionapp publish func-myfunction-dev-<suffix>
 - VNet subnet delegation enables private resource access without public endpoints.
 - `https_only = true` enforced.
 - Use `always_on = true` (Premium) to keep warm instances for low-latency response.
+
+## Runtime upgrade
+
+Set `ARM_SUBSCRIPTION_ID` or configure an explicit subscription ID for AzureRM 4. Review the plan and test deployed code and dependencies on Node.js 24 before switching traffic.

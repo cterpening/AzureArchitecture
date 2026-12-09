@@ -112,3 +112,7 @@ terraform apply -var="project_name=myapp"
 - [App Service health checks](https://learn.microsoft.com/en-us/azure/app-service/monitor-instances-health-check)
 - [Application Insights availability tests](https://learn.microsoft.com/en-us/azure/azure-monitor/app/availability-overview)
 - [CAF Resource Abbreviations](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/resource-abbreviations)
+
+## Runtime upgrade
+
+Set `ARM_SUBSCRIPTION_ID` or configure an explicit subscription ID for AzureRM 4. Review the plan and test deployed code and dependencies on Node.js 24 before switching traffic.

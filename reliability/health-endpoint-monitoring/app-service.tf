@@ -20,11 +20,12 @@ resource "azurerm_linux_web_app" "main" {
   }
 
   site_config {
-    always_on         = true
-    health_check_path = var.health_path
+    always_on                         = true
+    health_check_path                 = var.health_path
+    health_check_eviction_time_in_min = 10
 
     application_stack {
-      node_version = "18-lts"
+      node_version = "24-lts"
     }
   }
 

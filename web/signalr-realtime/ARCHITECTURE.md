@@ -3,7 +3,7 @@
 ## Design Decisions
 
 - **Azure SignalR Service in Default Mode**: Decouples client WebSocket connections from web application instances. The web app manages business logic and sends messages to SignalR, which handles thousands of persistent client connections efficiently without exhausting backend server resources.
-- **Node.js 18 LTS on App Service Linux B1**: Provides a reliable, cost-effective hosting runtime for Express/NestJS with the `@microsoft/signalr` server SDK.
+- **Node.js 24 LTS on App Service Linux B1**: Provides a reliable, cost-effective hosting runtime for Express/NestJS with the `@microsoft/signalr` server SDK.
 - **Workspace-Based Application Insights**: Consolidates application telemetry, dependency tracing, and SignalR diagnostic logs into a single Log Analytics workspace for unified querying via KQL.
 - **Managed Identity Enabled**: System-Assigned Managed Identity is provisioned on the Web App and SignalR service to establish a baseline for identity-based access control.
 
@@ -14,7 +14,7 @@
         │
         │ 1. Negotiate / Auth (/hub/negotiate)
         ▼
-[ Azure Linux Web App (Node.js 18 LTS) ]
+[ Azure Linux Web App (Node.js 24 LTS) ]
   │  (Runs SignalR Hub & Server SDK)
   │
   │ 2. Return SignalR Service Endpoint & Client Access Token

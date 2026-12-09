@@ -78,7 +78,7 @@
 
 ### ✅ Compliant
 - `azurerm_application_insights.main` provides real-time performance metrics and failure analysis for the relying party app
-- `azurerm_linux_web_app.main` uses Node 18 LTS — current LTS runtime
+- `azurerm_linux_web_app.main` uses Node 24 LTS — current LTS runtime
 - Key Vault standard SKU supports adequate throughput for secret retrieval at B2C scale
 
 ### ❌ Gaps

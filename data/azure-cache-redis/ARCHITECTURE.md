@@ -16,7 +16,7 @@ The cache resource in this starter uses classic Azure Cache for Redis. New custo
 
 ```
              ┌─────────────────────────────────┐
-             │  App Service (Node 18 LTS)       │
+             │  App Service (Node 24 LTS)       │
              │  app-<project>-<env>             │
              │  - REDIS_CONNECTION_STRING (KV)  │
              │  - App Insights integration      │

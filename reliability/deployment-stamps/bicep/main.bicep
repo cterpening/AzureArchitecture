@@ -97,7 +97,7 @@ resource app 'Microsoft.Web/sites@2023-01-01' = [for i in range(0, stampCount): 
   properties: {
     serverFarmId: asp[i].id
     siteConfig: {
-      linuxFxVersion: 'DOTNETCORE|8.0'
+      linuxFxVersion: 'DOTNETCORE|10.0'
     }
     httpsOnly: true
   }

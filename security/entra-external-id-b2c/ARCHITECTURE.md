@@ -6,7 +6,7 @@ The B2C settings in this starter require an existing Azure AD B2C customer and t
 
 - **App Service MSI** accesses Key Vault for B2C client secret — no secrets in app settings
 - **B2C tenant is portal-provisioned** — cannot be created via ARM/Terraform today
-- **Node.js 18 LTS** chosen as relying party runtime; replace with your stack
+- **Node.js 24 LTS** chosen as relying party runtime; replace with your stack
 - **OIDC/OAuth2** — B2C issues JWT tokens consumed by the app via standard OIDC flow
 
 ## Authentication Flow

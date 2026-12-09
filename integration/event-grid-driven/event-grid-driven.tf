@@ -111,7 +111,7 @@ resource "azurerm_linux_function_app" "dlq" {
 
   site_config {
     application_stack {
-      node_version = "18"
+      node_version = "22"
     }
   }
 

@@ -2,7 +2,7 @@
 
 ## Summary
 
-This pattern deploys a fully managed real-time messaging architecture using Azure SignalR Service in Default mode, paired with a Linux Web App (Node.js 18 LTS) on a Basic B1 plan. It provides bi-directional, push-based communication over WebSockets, Server-Sent Events, or Long Polling, integrated with Application Insights and Log Analytics for full observability.
+This pattern deploys a fully managed real-time messaging architecture using Azure SignalR Service in Default mode, paired with a Linux Web App (Node.js 24 LTS) on a Basic B1 plan. It provides bi-directional, push-based communication over WebSockets, Server-Sent Events, or Long Polling, integrated with Application Insights and Log Analytics for full observability.
 
 ## Source
 
@@ -19,7 +19,7 @@ This pattern deploys a fully managed real-time messaging architecture using Azur
 ## Architecture Overview
 
 - **Azure SignalR Service (Standard S1)** — Fully managed real-time messaging hub operating in `Default` mode (stateful server connection model), handling client WebSocket connections and broadcast routing.
-- **Azure Linux Web App (B1 Service Plan)** — Hosts the backend web application (Node.js 18 LTS) running the SignalR hub server, handling business logic and message dispatching.
+- **Azure Linux Web App (B1 Service Plan)** — Hosts the backend web application (Node.js 24 LTS) running the SignalR hub server, handling business logic and message dispatching.
 - **Application Insights & Log Analytics Workspace** — Workspace-based telemetry capturing application metrics, traces, exceptions, and SignalR diagnostic connectivity/messaging logs.
 - **Managed Identity** — System-assigned identities enabled on both SignalR Service and Web App for secure Azure resource access.
 
@@ -30,7 +30,7 @@ This pattern deploys a fully managed real-time messaging architecture using Azur
 | `azurerm_resource_group` | Lifecycle and access control boundary |
 | `azurerm_signalr_service` | Managed real-time WebSocket communication service (Standard S1) |
 | `azurerm_service_plan` | Dedicated Linux B1 App Service hosting plan |
-| `azurerm_linux_web_app` | Node.js 18 LTS application server hosting SignalR hubs |
+| `azurerm_linux_web_app` | Node.js 24 LTS application server hosting SignalR hubs |
 | `azurerm_application_insights` | Workspace-based application performance monitoring |
 | `azurerm_log_analytics_workspace` | Centralized log ingestion and analytics workspace |
 | `azurerm_monitor_diagnostic_setting` | Diagnostic streaming for SignalR allLogs and allMetrics |
@@ -98,3 +98,7 @@ az deployment group create \
 - Integrate Azure Key Vault to store and rotate SignalR connection strings.
 - Add VNet integration and private endpoints for end-to-end zero-trust networking.
 - Configure autoscaling rules on SignalR Service and App Service Plan based on connection load.
+
+## Runtime upgrade
+
+Set `ARM_SUBSCRIPTION_ID` or configure an explicit subscription ID for AzureRM 4. Review the plan and test deployed code and dependencies on Node.js 24 before switching traffic.

@@ -62,7 +62,7 @@ resource "azurerm_linux_web_app" "main" {
 
   site_config {
     application_stack {
-      node_version = "18-lts"
+      node_version = "24-lts"
     }
   }
 

@@ -95,7 +95,7 @@ resource webApp 'Microsoft.Web/sites@2022-09-01' = {
     httpsOnly: true
     siteConfig: {
       alwaysOn: true
-      linuxFxVersion: 'NODE|18-lts'
+      linuxFxVersion: 'NODE|24-lts'
       appSettings: [
         {
           name: 'APPINSIGHTS_INSTRUMENTATIONKEY'

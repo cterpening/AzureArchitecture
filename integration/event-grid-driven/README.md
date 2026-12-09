@@ -24,7 +24,7 @@ Implements the [Azure Event Grid event-driven architecture](https://learn.micros
 - **Event Grid Domain** — `inventory` domain topic for fan-out to multiple consumers
 - **Event Grid Event Subscription** — routes `inventory.*` events to Service Bus queue with 30 retry attempts
 - **Service Bus Standard** — `inventory-updates` queue as reliable delivery target
-- **Azure Function App** (Linux/Node 18, Consumption Y1) — serverless event processor
+- **Azure Function App** (Linux/Node 22, Consumption Y1) — serverless event processor
 - **Log Analytics** — Event Grid domain delivery failure logs and metrics
 
 ## Deployed Resources
@@ -70,3 +70,5 @@ terraform apply -var="project_name=myevg" -var="environment=dev"
 - Dead-letter event subscription storage account not configured
 - Private endpoint for Event Grid and Service Bus not included
 - Event Grid push delivery vs pull (MQTT) not demonstrated
+
+The Linux Consumption plan uses Node.js 22, the last supported major on Y1. Set `ARM_SUBSCRIPTION_ID` for AzureRM 4. Test the function package on Node 22 before updating an existing host. See [Functions language support](https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages).

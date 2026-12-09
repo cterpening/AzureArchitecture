@@ -146,7 +146,7 @@ resource funcApp 'Microsoft.Web/sites@2023-01-01' = {
     httpsOnly: true
     virtualNetworkSubnetId: '${vnet.id}/subnets/snet-functions'
     siteConfig: {
-      linuxFxVersion: 'NODE|18'
+      linuxFxVersion: 'NODE|24'
       alwaysOn: true
       appSettings: [
         { name: 'FUNCTIONS_EXTENSION_VERSION', value: '~4' }

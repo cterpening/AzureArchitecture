@@ -24,7 +24,7 @@ Implements the [Azure Front Door with Web Application Firewall](https://learn.mi
 - **WAF Policy** (Prevention mode) — OWASP DefaultRuleSet 2.1, BotManager 1.0, custom API rate-limit rule (100 req/min)
 - **Security Policy** — WAF attached to Front Door endpoint covering `/*`
 - **Origin Group** — health-probed backend pool with sample-based health evaluation
-- **App Service (Linux/Node 18)** — single origin backend with HTTPS-only enforcement
+- **App Service (Linux/Node 24)** — single origin backend with HTTPS-only enforcement
 - **Application Insights + Log Analytics** — request tracing and WAF log analysis
 
 ## Deployed Resources
@@ -37,7 +37,7 @@ Implements the [Azure Front Door with Web Application Firewall](https://learn.mi
 | WAF Policy | `waf<project><suffix>` | Prevention + DRS 2.1 + Bot |
 | Origin Group | `og-<project>-<suffix>` | HEAD /health, 30s |
 | App Service Plan | `asp-<project>-<env>-<suffix>` | Linux P1v3 |
-| Web App | `app-<project>-<env>-<suffix>` | Node 18 LTS |
+| Web App | `app-<project>-<env>-<suffix>` | Node 24 LTS |
 | Application Insights | `appi-<project>-<env>-<suffix>` | |
 | Log Analytics | `log-<project>-<env>-<suffix>` | PerGB2018 |
 
@@ -85,3 +85,7 @@ az deployment group create \
 - Custom domain + managed TLS certificate not configured — add `azurerm_cdn_frontdoor_custom_domain`
 - Private origin (private endpoint to App Service) not configured
 - Geo-filtering rule not included — add custom rule with `GeoMatch` operator
+
+## Runtime upgrade
+
+Set `ARM_SUBSCRIPTION_ID` or configure an explicit subscription ID for AzureRM 4. Review the plan and test deployed code and dependencies on Node.js 24 before switching traffic.

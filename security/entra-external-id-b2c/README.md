@@ -23,7 +23,7 @@ Customer identity and access management (CIAM) pattern using Microsoft Entra Ext
 ## Architecture Overview
 
 - **Azure AD B2C Tenant** — consumer identity store (portal-provisioned)
-- **App Service** (Linux Node.js 18) — relying party web application
+- **App Service** (Linux Node.js 24) — relying party web application
 - **Key Vault** — stores B2C client secret, accessed via App MSI
 - **Application Insights** — telemetry for the app
 - **Log Analytics** — workspace-based App Insights
@@ -100,3 +100,7 @@ terraform apply \
 - Add social identity providers
 - Implement conditional access policies in B2C
 - Set up B2C custom email verification via SendGrid
+
+## Runtime upgrade
+
+Set `ARM_SUBSCRIPTION_ID` or configure an explicit subscription ID for AzureRM 4. Review the plan and test deployed code and dependencies on Node.js 24 before switching traffic.

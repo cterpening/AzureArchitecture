@@ -97,13 +97,13 @@ resource "azurerm_linux_function_app" "main" {
 
   site_config {
     application_stack {
-      node_version = "18"
+      node_version = "24"
     }
     always_on = true
   }
 
   app_settings = {
-    FUNCTIONS_EXTENSION_VERSION                   = "~4"
+    FUNCTIONS_WORKER_RUNTIME                      = "node"
     APPINSIGHTS_INSTRUMENTATIONKEY                = one(azurerm_application_insights.main[*].instrumentation_key)
     APPLICATIONINSIGHTS_CONNECTION_STRING         = one(azurerm_application_insights.main[*].connection_string)
     ServiceBusConnection__fullyQualifiedNamespace = "${azurerm_servicebus_namespace.main.name}.servicebus.windows.net"

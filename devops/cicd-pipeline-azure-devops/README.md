@@ -191,3 +191,7 @@ This solution implements a complete CI/CD pipeline using Azure DevOps services i
 - [Azure Pipelines YAML Schema](https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/)
 - [App Service Deployment Best Practices](https://learn.microsoft.com/en-us/azure/app-service/deploy-best-practices)
 - [Infrastructure as Code Best Practices](https://learn.microsoft.com/en-us/azure/architecture/framework/devops/iac)
+
+## Runtime upgrade
+
+Set `ARM_SUBSCRIPTION_ID` or configure an explicit subscription ID for AzureRM 4. Review the plan and test deployed code and dependencies on the .NET 10 stack in both production and staging slots before switching traffic.

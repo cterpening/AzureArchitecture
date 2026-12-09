@@ -180,7 +180,7 @@ resource appService 'Microsoft.Web/sites@2023-01-01' = {
     serverFarmId: appServicePlan.id
     httpsOnly: true
     siteConfig: {
-      linuxFxVersion: 'DOTNETCORE|7.0'
+      linuxFxVersion: 'DOTNETCORE|10.0'
       alwaysOn: environment == 'prod'
       minTlsVersion: '1.2'
       ftpsState: 'FtpsOnly'
@@ -230,7 +230,7 @@ resource deploymentSlot 'Microsoft.Web/sites/slots@2023-01-01' = if (enableDeplo
     serverFarmId: appServicePlan.id
     httpsOnly: true
     siteConfig: {
-      linuxFxVersion: 'DOTNETCORE|7.0'
+      linuxFxVersion: 'DOTNETCORE|10.0'
       alwaysOn: false
       minTlsVersion: '1.2'
       ftpsState: 'FtpsOnly'

@@ -13,7 +13,7 @@ resource "azurerm_key_vault" "main" {
   soft_delete_retention_days = 90
   purge_protection_enabled   = var.environment == "prod" ? true : false
 
-  enable_rbac_authorization = true
+  rbac_authorization_enabled = true
 
   network_acls {
     bypass         = "AzureServices"
@@ -78,8 +78,7 @@ resource "azurerm_monitor_diagnostic_setting" "key_vault" {
     category = "AzurePolicyEvaluationDetails"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

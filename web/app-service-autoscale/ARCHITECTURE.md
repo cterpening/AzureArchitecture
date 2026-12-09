@@ -12,7 +12,7 @@ Azure Monitor Autoscale evaluates CPU (and optionally memory/queue) metrics on t
 │                                                     │
 │  [ App Service Plan (PremiumV3, Linux) ]            │
 │          │                                          │
-│          ├─ Hosts: App Service (Node 18 LTS)        │
+│          ├─ Hosts: App Service (Node 24 LTS)        │
 │          │                                          │
 │          └─ [ Monitor Autoscale Setting ]           │
 │                  │                                  │

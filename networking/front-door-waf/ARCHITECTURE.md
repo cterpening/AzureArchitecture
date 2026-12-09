@@ -36,7 +36,7 @@ Internet
                   ▼
          ┌─────────────────┐
          │  App Service    │
-         │  Linux Node 18  │
+         │  Linux Node 24  │
          │  HTTPS-only     │
          └────────┬────────┘
                   │

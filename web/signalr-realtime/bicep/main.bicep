@@ -126,7 +126,7 @@ resource webApp 'Microsoft.Web/sites@2022-09-01' = {
     serverFarmId: appServicePlan.id
     httpsOnly: true
     siteConfig: {
-      linuxFxVersion: 'NODE|18-lts'
+      linuxFxVersion: 'NODE|24-lts'
       appSettings: [
         {
           name: 'Azure__SignalR__ConnectionString'

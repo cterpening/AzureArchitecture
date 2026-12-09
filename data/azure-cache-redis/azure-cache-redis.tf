@@ -17,15 +17,15 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_redis_cache" "main" {
-  name                = "redis-${var.project_name}-${var.environment}-${local.resource_suffix}"
-  resource_group_name = azurerm_resource_group.main.name
-  location            = azurerm_resource_group.main.location
-  capacity            = var.redis_capacity
-  family              = var.redis_family
-  sku_name            = var.redis_sku
-  enable_non_ssl_port = false
-  minimum_tls_version = "1.2"
-  tags                = local.common_tags
+  name                 = "redis-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  resource_group_name  = azurerm_resource_group.main.name
+  location             = azurerm_resource_group.main.location
+  capacity             = var.redis_capacity
+  family               = var.redis_family
+  sku_name             = var.redis_sku
+  non_ssl_port_enabled = false
+  minimum_tls_version  = "1.2"
+  tags                 = local.common_tags
 
   redis_configuration {
     maxmemory_reserved            = 50
@@ -41,16 +41,16 @@ resource "azurerm_redis_cache" "main" {
 }
 
 resource "azurerm_redis_cache" "secondary" {
-  count               = var.redis_sku == "Premium" && var.enable_geo_replication ? 1 : 0
-  name                = "redis-${var.project_name}-${var.environment}-sec-${local.resource_suffix}"
-  resource_group_name = azurerm_resource_group.main.name
-  location            = var.secondary_location
-  capacity            = var.redis_capacity
-  family              = var.redis_family
-  sku_name            = var.redis_sku
-  enable_non_ssl_port = false
-  minimum_tls_version = "1.2"
-  tags                = merge(local.common_tags, { Role = "secondary" })
+  count                = var.redis_sku == "Premium" && var.enable_geo_replication ? 1 : 0
+  name                 = "redis-${var.project_name}-${var.environment}-sec-${local.resource_suffix}"
+  resource_group_name  = azurerm_resource_group.main.name
+  location             = var.secondary_location
+  capacity             = var.redis_capacity
+  family               = var.redis_family
+  sku_name             = var.redis_sku
+  non_ssl_port_enabled = false
+  minimum_tls_version  = "1.2"
+  tags                 = merge(local.common_tags, { Role = "secondary" })
 
   redis_configuration {}
 }
@@ -93,7 +93,7 @@ resource "azurerm_linux_web_app" "main" {
   site_config {
     always_on = true
     application_stack {
-      node_version = "18-lts"
+      node_version = "24-lts"
     }
   }
 
@@ -108,14 +108,14 @@ resource "azurerm_linux_web_app" "main" {
 }
 
 resource "azurerm_key_vault" "main" {
-  name                      = "kv-${var.project_name}-${local.resource_suffix}"
-  resource_group_name       = azurerm_resource_group.main.name
-  location                  = azurerm_resource_group.main.location
-  tenant_id                 = data.azurerm_client_config.current.tenant_id
-  sku_name                  = "standard"
-  purge_protection_enabled  = true
-  enable_rbac_authorization = true
-  tags                      = local.common_tags
+  name                       = "kv-${var.project_name}-${local.resource_suffix}"
+  resource_group_name        = azurerm_resource_group.main.name
+  location                   = azurerm_resource_group.main.location
+  tenant_id                  = data.azurerm_client_config.current.tenant_id
+  sku_name                   = "standard"
+  purge_protection_enabled   = true
+  rbac_authorization_enabled = true
+  tags                       = local.common_tags
 }
 
 resource "azurerm_key_vault_secret" "redis_conn" {

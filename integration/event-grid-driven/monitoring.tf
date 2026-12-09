@@ -22,8 +22,7 @@ resource "azurerm_monitor_diagnostic_setting" "evgd_diag" {
     category = "DeliveryFailures"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

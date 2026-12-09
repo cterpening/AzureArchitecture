@@ -23,7 +23,7 @@ Implements the [Azure Cache for Redis](https://learn.microsoft.com/en-us/azure/a
 ## Architecture Overview
 
 - **Azure Cache for Redis** (Standard C1 by default) — in-memory key/value store with TLS 1.2, SSL-only port
-- **App Service (Linux/Node 18)** — consumer application with Redis connection string in app settings
+- **App Service (Linux/Node 24)** — consumer application with Redis connection string in app settings
 - **Key Vault** — stores Redis primary connection string as a secret
 - **Application Insights + Log Analytics** — telemetry and Redis connected-client diagnostics
 - **Premium SKU** — optional zone-redundant deployment with RDB backup and geo-replication
@@ -35,7 +35,7 @@ Implements the [Azure Cache for Redis](https://learn.microsoft.com/en-us/azure/a
 | Resource Group | `rg-<project>-<env>-<suffix>` | |
 | Redis Cache | `redis-<project>-<env>-<suffix>` | Standard C1, TLS only |
 | App Service Plan | `asp-<project>-<env>-<suffix>` | Linux B2 |
-| Web App | `app-<project>-<env>-<suffix>` | Node 18 LTS |
+| Web App | `app-<project>-<env>-<suffix>` | Node 24 LTS |
 | Application Insights | `appi-<project>-<env>-<suffix>` | |
 | Key Vault | `kv-<project>-<suffix>` | Standard, RBAC auth |
 | Log Analytics | `log-<project>-<env>-<suffix>` | PerGB2018 |
@@ -91,3 +91,7 @@ az deployment group create \
 - Private endpoint for Redis not configured — add `azurerm_private_endpoint` for VNet-connected scenarios
 - Redis Cluster mode (sharding) not configured — available in Premium C3+
 - Azure Managed Redis (preview) not covered — successor service
+
+## Runtime upgrade
+
+Set `ARM_SUBSCRIPTION_ID` or configure an explicit subscription ID for AzureRM 4. Review the plan and test deployed code and dependencies on Node.js 24 before switching traffic.

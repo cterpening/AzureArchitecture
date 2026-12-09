@@ -165,7 +165,7 @@ This file configures:
    ```json
    {
      "platform": {
-       "apiRuntime": "node:18"
+       "apiRuntime": "node:22"
      }
    }
    ```

@@ -146,7 +146,7 @@ resource funcApp 'Microsoft.Web/sites@2022-09-01' = {
   properties: {
     serverFarmId: funcPlan.id
     siteConfig: {
-      linuxFxVersion: 'NODE|18'
+      linuxFxVersion: 'NODE|22'
       appSettings: [
         {
           name: 'AzureWebJobsStorage'

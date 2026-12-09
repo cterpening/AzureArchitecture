@@ -34,6 +34,6 @@
     ".wasm": "application/wasm"
   },
   "platform": {
-    "apiRuntime": "node:18"
+    "apiRuntime": "node:22"
   }
 }
