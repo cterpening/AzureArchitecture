@@ -21,7 +21,7 @@ Deploys **Azure AI Document Intelligence** (formerly Form Recognizer) — a clou
 │  │  • Layout model: general document structure          │  │
 │  │  • UserAssigned managed identity                     │  │
 │  └───────────────┬──────────────────────────────────────┘  │
-│                  │ reads via Storage Blob Data Contributor  │
+│                  │ optional training read via system ID     │
 │  ┌───────────────▼──────────────────────────────────────┐  │
 │  │  Storage Account (LRS)                               │  │
 │  │  • documents/  — source files (PDF, TIFF, JPEG, PNG) │  │
@@ -37,6 +37,10 @@ Deploys **Azure AI Document Intelligence** (formerly Form Recognizer) — a clou
 └────────────────────────────────────────────────────────────┘
 ```
 
+## Custom model training and promotion
+
+Train a two-field transfer form, evaluate it on held-out documents, then run a timer Function against an explicitly promoted model ID. The release package includes synthetic forms, service-compatible label generation, Azure SDK calls and repeatable tests. [Build and publish a custom extraction model](CUSTOM_MODELS.md)
+
 ## Document Models Available
 
 | Model | Use Case | API |
@@ -44,7 +48,7 @@ Deploys **Azure AI Document Intelligence** (formerly Form Recognizer) — a clou
 | `prebuilt-invoice` | Extract vendor, line items, totals | REST / SDK |
 | `prebuilt-receipt` | Retail receipts | REST / SDK |
 | `prebuilt-idDocument` | Passports, driver's licenses | REST / SDK |
-| `prebuilt-w2` | W2 tax forms | REST / SDK |
+| `prebuilt-tax.us.w2` | W2 tax forms | REST / SDK |
 | `prebuilt-layout` | General document structure + tables | REST / SDK |
 | Custom model | Train on your labeled data | REST / SDK |
 
@@ -85,26 +89,26 @@ az deployment group create \
 |------|---------|-------------|
 | `project_name` | — | Lowercase alphanumeric, max 12 chars |
 | `environment` | `dev` | `dev` \| `staging` \| `prod` |
-| `location` | `eastus` | Azure region |
+| `location` | `eastus2` in Terraform | Bicep uses the resource group location. The example parameter files choose East US. |
 | `docintel_sku` | `S0` | `F0` (free, dev) or `S0` (standard) |
 | `log_retention_days` | `30` | Log Analytics retention |
 
 ## Analyzing a Document (Python SDK)
 
 ```python
-from azure.ai.formrecognizer import DocumentAnalysisClient
+from azure.ai.documentintelligence import DocumentIntelligenceClient
 from azure.identity import DefaultAzureCredential
 
 endpoint = "<your-endpoint>"
-client = DocumentAnalysisClient(endpoint, DefaultAzureCredential())
+with DefaultAzureCredential() as auth, DocumentIntelligenceClient(endpoint, auth) as client:
+    with open("invoice.pdf", "rb") as source:
+        result = client.begin_analyze_document("prebuilt-invoice", source, content_type="application/pdf").result()
+    for invoice in result.documents or []:
+        for name in ("VendorName", "InvoiceTotal"):
+            field = (invoice.fields or {}).get(name)
+            if field:
+                print(name, field.content)
 
-with open("invoice.pdf", "rb") as f:
-    poller = client.begin_analyze_document("prebuilt-invoice", f)
-result = poller.result()
-
-for invoice in result.documents:
-    print(f"Vendor: {invoice.fields.get('VendorName').value}")
-    print(f"Total: {invoice.fields.get('InvoiceTotal').value}")
 ```
 
 ## References

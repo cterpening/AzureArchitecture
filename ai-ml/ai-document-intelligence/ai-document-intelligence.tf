@@ -48,7 +48,7 @@ resource "azurerm_cognitive_account" "docintel" {
   tags                  = local.common_tags
 
   identity {
-    type         = "UserAssigned"
+    type         = local.custom_enabled ? "SystemAssigned, UserAssigned" : "UserAssigned"
     identity_ids = [azurerm_user_assigned_identity.main.id]
   }
 }

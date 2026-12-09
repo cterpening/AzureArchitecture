@@ -13,7 +13,7 @@ Enterprises process millions of documents annually — invoices, contracts, rece
 The Terraform resource `azurerm_cognitive_account` with `kind = "FormRecognizer"` is the correct resource type for Azure AI Document Intelligence. The service was rebranded from "Form Recognizer" to "Azure AI Document Intelligence" in 2023, but the ARM resource kind remains `FormRecognizer`.
 
 ### 2. User-Assigned Managed Identity
-A user-assigned identity is used instead of system-assigned to allow the identity to be pre-created and granted permissions before the Document Intelligence service is provisioned. This supports least-privilege RBAC without storing API keys in application code.
+The foundation provides a user-assigned identity for callers. The custom-model option also enables the Document Intelligence account's system-assigned identity, which the service uses to read its private training container. The timer Function has its own identity for consuming released models and writing results. [Document Intelligence storage identity](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/authentication/managed-identities)
 
 ### 3. Storage Layout: documents/ and results/
 - `documents/` — input container for PDF, TIFF, JPEG, PNG source files
@@ -31,3 +31,5 @@ Required for `azurerm_cognitive_account` with network ACLs or managed identity. 
 ## Deviations from Reference Architecture
 - Private endpoints not included (add `azurerm_private_endpoint` for production VNet-integrated deployments)
 - Custom model training pipeline not automated (requires labeled data and training API calls post-deployment)
+
+The optional release stages labeled data, builds a versioned template model, checks two held-out documents and writes an immutable promotion record. The Function reads that record before analyzing new input versions. [Custom extraction model runbook](CUSTOM_MODELS.md)

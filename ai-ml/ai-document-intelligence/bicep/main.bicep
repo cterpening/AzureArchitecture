@@ -7,6 +7,13 @@ targetScope = 'resourceGroup'
 @maxLength(12)
 param projectName string
 
+type CustomModel = {
+  @minLength(1)
+  @maxLength(49)
+  modelId: string?
+}
+param customModel CustomModel?
+
 @description('Environment name')
 @allowed(['dev', 'staging', 'prod'])
 param environment string = 'dev'
@@ -108,7 +115,7 @@ resource docIntel 'Microsoft.CognitiveServices/accounts@2023-05-01' = {
     name: docIntelSku
   }
   identity: {
-    type: 'UserAssigned'
+    type: customModel != null ? 'SystemAssigned, UserAssigned' : 'UserAssigned'
     userAssignedIdentities: {
       '${identity.id}': {}
     }
@@ -173,3 +180,20 @@ output documentIntelligenceEndpoint string = docIntel.properties.endpoint
 output documentIntelligenceId string = docIntel.id
 output storageAccountName string = storage.name
 output managedIdentityClientId string = identity.properties.clientId
+
+module custom 'custom-model.bicep' = if (customModel != null) {
+  name: 'custom-document-model'
+  params: {
+    storageName: storage.name
+    accountName: docIntel.name
+    trainingPrincipal: docIntel.identity.principalId
+    modelId: customModel.?modelId ?? ''
+    location: location
+    tags: commonTags
+  }
+  dependsOn: [documentsContainer, resultsContainer]
+}
+output modelSettings object = customModel != null ? {
+  blob_endpoint: storage.properties.primaryEndpoints.blob
+  document_endpoint: docIntel.properties.endpoint
+} : {}
