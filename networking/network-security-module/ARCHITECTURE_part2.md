@@ -1,70 +1,15 @@
+# Effective network rules and troubleshooting
 
-- High availability NSG configuration
-- Failover-friendly design
-- Service endpoint resilience
+The subnet NSG and any NSG on the network interface both affect connectivity. Azure evaluates the lowest-numbered matching rule first. App, data and management have explicit inbound catch-all denies at priority 1000. The web tier has explicit Internet rules for HTTP, HTTPS, RDP and SSH. Azure's default rules still evaluate unmatched traffic, including virtual-network inbound traffic on web. [Rule matrix](ARCHITECTURE_part1.md) · [Azure default NSG rules](https://learn.microsoft.com/azure/virtual-network/network-security-groups-overview#default-security-rules)
 
-✅ **Cost Optimization**
-- Service endpoints eliminate data transfer costs
-- Flow logs retention configurable
-- No unnecessary premium SKUs
+Only the web tier explicitly denies outbound traffic to the Internet after its higher-priority allows. Data, app and management retain Azure's default outbound rules. Actual Internet reachability also depends on the subnet's outbound connectivity, routes and any firewall. The data tier accepts new inbound connections from the app subnet on TCP 1433 and 443. NSGs are stateful, so return traffic for an established permitted connection does not need a separate allow.
 
----
+## Inspect a deployment
 
-## Security Considerations
+List the explicit web rules in the target resource group. Replace the sample names with the deployment's names.
 
-### Network Isolation
-- **Data Tier**: Most restrictive - only accepts traffic from app tier
-- **App Tier**: Accepts from web and management, denies all others
-- **Web Tier**: Public-facing but blocks direct database access
-- **Management**: Limited to admin IP with RDP access
-
-### Denied by Default
-All NSGs follow "deny by default, allow by exception" principle
-
-### No Direct Internet Access
-Data tier has no internet outbound - communication only via app tier
-
----
-
-## Troubleshooting
-
-### Check Flow Logs
-
-```kusto
-// Query NSG flow logs in Log Analytics
-AzureNetworkAnalytics_CL
-| where TimeGenerated > ago(1d)
-| where (SourceIP == "10.0.1.10" or DestinationIP == "10.0.1.10")
-| project TimeGenerated, SourceIP, DestinationIP, DestinationPort, Action, AllowedOutFlows, DeniedInFlows
+```sh
+az network nsg rule list --resource-group rg-network --nsg-name nsg-app-web-prod --output table
 ```
 
-### Validate NSG Rules
-
-```bash
-# List all rules in NSG
-az network nsg rule list \
-  --resource-group rg-network \
-  --nsg-name nsg-app-web-prod
-```
-
-### Test Connectivity
-
-```powershell
-# From VM in web subnet to app subnet
-$sourceVm = Get-AzVM -ResourceGroupName rg-network -Name vm-web
-$destPort = 443
-
-Invoke-AzVMRunCommand -ResourceId $sourceVm.Id \
-  -CommandId "RunPowerShellScript" \
-  -ScriptPath "test-connectivity.ps1"
-```
-
----
-
-## Next Steps
-
-1. Deploy this module to your network resource group
-2. Update reference architectures to use this module
-3. Configure flow logs with storage account and Log Analytics
-4. Set up monitoring dashboards in Log Analytics
-5. Document network-specific runbooks for your operations team
+Use the NIC's effective security rules and Network Watcher IP flow verify to identify which rule allowed or denied a connection. Test application ports from the actual workload subnet with a listener running at the destination. A public-internet test also needs a reachable frontend. [Network Watcher troubleshooting](https://learn.microsoft.com/azure/virtual-network/diagnose-network-traffic-filter-problem) · [Local and deployment tests](TESTING.md)

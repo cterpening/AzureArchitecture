@@ -478,14 +478,13 @@ entries:
       - terraform
       - bicep
     notes:
-      - Implementation in progress
       - Includes Azure OpenAI Service with GPT models
-      - Azure Cognitive Search for RAG pattern
+      - Azure AI Search text retrieval for grounding chat responses
       - Cosmos DB for chat history
       - App Service for web interface
       - Managed identities for secure access
 
-      - Infrastructure provisioning with Terraform and Bicep
+      - Bicep provisions the resource group by default and the workload with deployWorkload enabled
 
   - id: ai-ml-mlops-v2
     title: MLOps v2 on Azure
@@ -5242,8 +5241,8 @@ entries:
     origin: azure-architecture-center
     path: reliability/health-endpoint-monitoring
     source: https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring
-    description: App Service with a dedicated /health endpoint, Application Insights standard web test pinging from 3 global locations, and metric alerts for availability drops below 100%.
-    tags: [health-endpoint, monitoring, app-service, application-insights, availability, reliability, terraform, caf]
+    description: Linux App Service with a configurable health path, three-location availability testing and an alert below 99% by default. Deploy an application that serves the health endpoint.
+    tags: [health-endpoint, monitoring, app-service, application-insights, availability, reliability, terraform, bicep, caf]
   - id: virtual-wan
     pattern: 273
     name: Azure Virtual WAN Hub-Spoke
@@ -5269,8 +5268,8 @@ entries:
     origin: azure-architecture-center
     path: disaster-recovery/backup-policy-vms
     source: https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-backup-vms
-    description: Recovery Services Vault with a policy-driven VM backup policy (daily schedule, tiered retention) and dynamic enrollment of VM IDs, with full diagnostic logging to Log Analytics.
-    tags: [backup, vm, recovery-services-vault, backup-policy, disaster-recovery, terraform, caf]
+    description: Recovery Services vault with a daily VM backup policy, tiered retention, optional diagnostics and opt-in protection for named VMs.
+    tags: [backup, vm, recovery-services-vault, backup-policy, disaster-recovery, terraform, bicep, caf]
   - id: document-intelligence-pipeline
     pattern: 276
     name: Document Intelligence Ingestion Pipeline
@@ -5278,8 +5277,8 @@ entries:
     origin: azure-architecture-center
     path: ai-ml/document-intelligence-pipeline
     source: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/doc-intelligence-ingestion
-    description: End-to-end document ingestion pipeline using Azure AI Document Intelligence (Form Recognizer), Azure OpenAI (GPT-4o), Azure AI Search, and Key Vault with RBAC wiring and full diagnostic telemetry.
-    tags: [document-intelligence, form-recognizer, openai, ai-search, pipeline, ai-ml, terraform, caf]
+    description: Foundational storage, Document Intelligence, Azure OpenAI, Azure AI Search and Key Vault resources with managed identity grants and optional diagnostics. The ingestion application and search index are supplied separately.
+    tags: [document-intelligence, form-recognizer, openai, ai-search, pipeline, ai-ml, terraform, bicep, caf]
 # Made with Bob
 
   - id: ai-ml-ai-foundry-llm-fine-tuning
@@ -5345,6 +5344,8 @@ entries:
     category: database
     path: database/sql-database-security-module
     source: https://learn.microsoft.com/en-us/azure/azure-sql/database/security-overview
+    description: Single-region Azure SQL Database with Microsoft Entra administration, encrypted storage, retention policies, and optional private endpoints, server auditing and database diagnostics.
+    tags: [sql-database, private-link, auditing, database, terraform, bicep]
 
   - id: disaster-recovery-aks-cross-region
     name: "Cross-Region AKS Disaster Recovery"
@@ -5367,6 +5368,8 @@ entries:
     category: networking
     path: networking/network-security-module
     origin: custom
+    description: Four-tier virtual network with a network security group on each subnet, optional diagnostics and integration with an existing DDoS plan.
+    tags: [virtual-network, network-security-group, networking, terraform, bicep]
 
   - id: reliability-deployment-stamps
     name: "Deployment Stamps Pattern"

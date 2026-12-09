@@ -2,6 +2,16 @@
 
 The Terraform and Bicep starters provision separate private `documents` and `results` blob containers, Document Intelligence, Azure OpenAI, Azure AI Search, and a purge-protected Key Vault. The search and Document Intelligence service identities receive Storage Blob Data Reader on the storage account. Optional diagnostics export logs and metrics from Search, Document Intelligence and OpenAI to Log Analytics. An ingestion workload must still call the services, persist its results and populate the search index. It needs its own authentication and data-plane permissions.
 
+## Terraform
+
+Terraform creates a resource group and a regional model deployment. Select an Azure subscription that can create those resources and grant roles at the storage account and vault. Terraform grants the deploying principal Key Vault Secrets Officer. From this directory, preview the plan using Terraform 1.3 or later and the AzureRM 3.x provider declared in [main.tf](main.tf).
+
+```sh
+terraform init
+terraform validate
+terraform plan -var="location=eastus2" -var="openai_location=eastus"
+```
+
 ## Bicep
 
 Run from the starter directory against an existing resource group. Workload resources default to East US 2 and the OpenAI account defaults to East US. Set `location` and `openaiLocation` to approved deployment regions. The default provisions billable service infrastructure. To include a model deployment, supply `deployModel=true` after confirming subscription eligibility, the selected region, quota and capacity. The compatibility settings are regional Standard, `gpt-4o` version `2024-11-20` and capacity 30. The Terraform entry provisions this model by default. [Model history and migration guidance](MODEL_HISTORY.md)

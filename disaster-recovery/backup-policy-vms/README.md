@@ -2,6 +2,18 @@
 
 Terraform and Bicep create a geo-redundant Recovery Services vault, enable cross-region restore and soft delete, and schedule a standard VM backup at 02:00 in the configured time zone (UTC by default). The policy retains seven daily points, four Sunday weekly points and 12 first-Sunday monthly points. Monitoring sends vault logs to Log Analytics. Both templates initially enroll zero VMs.
 
+## Terraform
+
+Terraform creates the vault resource group. Authenticate to the intended subscription and preview the default empty enrollment using Terraform 1.3 or later and the AzureRM 3.x provider in [main.tf](main.tf).
+
+```sh
+terraform init
+terraform validate
+terraform plan -var="location=eastus2"
+```
+
+For enrollment, set `vm_ids` to the full resource IDs of the existing VMs. Set `retention_daily_count`, `retention_weekly_count` and `retention_monthly_count` to adjust the policy. Review effects on retained recovery points before shortening retention.
+
 ## Bicep
 
 Run in the starter directory. The target resource group must already exist in the intended subscription. Set `location` to the region of the VMs. A new vault must be configured for geo-redundant storage before enrolling the first VM.

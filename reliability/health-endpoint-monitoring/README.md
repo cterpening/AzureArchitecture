@@ -6,11 +6,12 @@ With monitoring enabled, a workspace-based Application Insights component receiv
 
 ## Terraform
 
-Set `ARM_SUBSCRIPTION_ID` for AzureRM 4, then run from the starter directory. Supply an actual team address for the action group.
+Terraform creates a resource group. Set `ARM_SUBSCRIPTION_ID` for AzureRM 4, then run from the starter directory. Supply an actual team address for the action group.
 
 ```sh
 terraform init
 terraform validate
+terraform test
 terraform plan -var="workload=myapp" -var="alert_email=ops@your-domain.example"
 ```
 

@@ -1,10 +1,8 @@
 # Network Security Module - Architecture & CAF Alignment
 
-The [Bicep entry point](bicep/main.bicep) deploys a VNet with four tier-specific subnets and NSGs. The [sample](bicep/parameters.json) leaves legacy NSG flow logging disabled. Azure stopped accepting new NSG flow logs after June 30, 2025. The existing-resource option requires a matching regional Network Watcher, storage account and workspace. [Microsoft retirement guidance](https://learn.microsoft.com/azure/network-watcher/nsg-flow-logs-overview)
+The [Terraform module](README.md) and [Bicep entry point](bicep/main.bicep) each deploy a VNet with four tier-specific subnets and NSGs. The [sample](bicep/parameters.json) leaves legacy NSG flow logging disabled. Azure stopped accepting new NSG flow logs after June 30, 2025. The existing-resource option requires a matching regional Network Watcher, storage account and workspace. [Microsoft retirement guidance](https://learn.microsoft.com/azure/network-watcher/nsg-flow-logs-overview)
 
 **Purpose**: Reusable, CAF-compliant networking module providing enterprise-grade network segmentation, security, and monitoring.
-
-**Status**: ✅ CAF Operational Excellence Aligned
 
 **Target Architectures**: All reference implementations (web, compute, data, integration, DevOps)
 
@@ -45,12 +43,14 @@ VNet (10.0.0.0/16)
 
 ### Network Security Group Rules Matrix
 
+The tables show explicit rules. Setting `allowInternetToWeb` to false changes the two public web rules to deny. Management RDP requires a configured source address. Azure's built-in rules also affect unmatched traffic. [Effective rules](ARCHITECTURE_part2.md)
+
 #### Web Tier NSG
 
 | Source | Direction | Port | Destination | Action | Purpose |
 |--------|-----------|------|-------------|--------|----------|
 | Internet | Inbound | 443 | Web Subnet | Allow | HTTPS traffic |
-| Internet | Inbound | 80 | Web Subnet | Allow | HTTP redirect |
+| Internet | Inbound | 80 | Web Subnet | Allow | HTTP (the application handles redirection) |
 | Internet | Inbound | 3389 | Any | Deny | Block RDP |
 | Internet | Inbound | 22 | Any | Deny | Block SSH |
 | Web | Outbound | * | App Subnet | Allow | App tier communication |
@@ -66,7 +66,8 @@ VNet (10.0.0.0/16)
 | Mgmt Subnet | Inbound | * | App Subnet | Allow | Management access |
 | Any | Inbound | * | Any | Deny | Default deny |
 | App | Outbound | 1433 | Data Subnet | Allow | SQL Server (port 1433) |
-| App | Outbound | 443 | AzureCloud | Allow | Key Vault/Storage |
+| App | Outbound | 443 | AzureCloud | Allow | Azure services |
+| App | Outbound | 443 | Storage | Allow | Storage access |
 | App | Outbound | 443 | AzureMonitor | Allow | Diagnostics |
 
 #### Data Tier NSG (Most Restrictive)
@@ -76,7 +77,7 @@ VNet (10.0.0.0/16)
 | App Subnet | Inbound | 1433 | Data Subnet | Allow | SQL access |
 | App Subnet | Inbound | 443 | Data Subnet | Allow | Cosmos DB |
 | Any | Inbound | * | Any | Deny | Default deny (strict isolation) |
-| Data | Outbound | 443 | AzureMonitor | Allow | Diagnostics only |
+| Data | Outbound | 443 | AzureMonitor | Allow | Explicit Azure Monitor allow |
 
 #### Management Subnet NSG
 
@@ -90,14 +91,14 @@ VNet (10.0.0.0/16)
 
 ## Service Endpoints
 
-Service endpoints enable private connectivity to Azure services without traversing the public internet.
+Service endpoints route traffic to supported services over the Azure backbone. Grant the subnet access in the destination service firewall where required.
 
 **Enabled For**:
 - `Microsoft.Storage` - Web, App, Data subnets
 - `Microsoft.Sql` - App, Data subnets
 - `Microsoft.KeyVault` - Web, App, Data, Mgmt subnets
 - `Microsoft.ServiceBus` - Web, App subnets
-- `Microsoft.EventHub` - Web, App subnets
+- `Microsoft.EventHub` - Web subnet
 
 **Configuration**: Parameterized via `enableServiceEndpoints` (default: true)
 
@@ -107,7 +108,7 @@ Service endpoints enable private connectivity to Azure services without traversi
 
 ### NSG Diagnostics
 
-Each NSG has diagnostic settings configured:
+Supply a workspace resource ID to export the following two log categories from each NSG.
 
 **Logs Collected**:
 - `NetworkSecurityGroupEvent` - Security rule evaluations
@@ -119,7 +120,7 @@ Each NSG has diagnostic settings configured:
 
 Network flow logs capture traffic patterns for security analysis and troubleshooting.
 
-**Enabled For**: Web and Data subnets (configurable)
+**Existing exports**: Web and data NSGs, with explicit opt-in. For new collection, use VNet flow logs.
 
 **Configuration**:
 - Storage: Stored in blob storage (specify via `flowLogsStorageAccountId`)
@@ -127,19 +128,7 @@ Network flow logs capture traffic patterns for security analysis and troubleshoo
 - Retention: Configurable (default: 90 days)
 - Interval: 10-minute processing window
 
-**Queries Available**:
-```kusto
-// Top blocked flows
-AzureNetworkAnalytics_CL
-| where flowType_s == "MaliciousFlow"
-| summarize Count = count() by SourceIP, DestinationIP, DestinationPort
-| top 10 by Count
-
-// Policy rule hits
-AzureNetworkAnalytics_CL
-| where allExtractedFields_s contains "DenyRDP"
-| summarize RuleHits = count(), SourceIPs = dcount(SourceIP) by bin(TimeGenerated, 1h)
-```
+[Workspace queries and preconditions](TESTING.md)
 
 ---
 
@@ -171,6 +160,7 @@ AzureNetworkAnalytics_CL
 | `enableDdosProtection` | bool | false | Enable DDoS Protection Standard |
 | `ddosProtectionPlanId` | string | empty | DDoS plan resource ID |
 | `enableServiceEndpoints` | bool | true | Enable service endpoints for PaaS |
+| `allowInternetToWeb` | bool | true | Permit incoming Internet HTTP and HTTPS to the web tier |
 | `managementSourceIp` | string | empty | Allowed source IP for RDP |
 
 ### Monitoring
@@ -178,113 +168,34 @@ AzureNetworkAnalytics_CL
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `enableFlowLogs` | bool | false | Manage existing NSG flow logs |
-| `flowLogsStorageAccountId` | string | required | Storage account for logs |
-| `logAnalyticsWorkspaceId` | string | required | Log Analytics workspace ID |
+| `flowLogsStorageAccountId` | string | empty | Storage account for logs |
+| `logAnalyticsWorkspaceId` | string | empty | Log Analytics workspace ID |
 | `flowLogsRetentionDays` | int | 90 | Flow log retention (30-365) |
 
 ---
 
 ## Deployment
 
-### Prerequisites
+Run from this starter directory. An existing resource group is sufficient for the sample. To export diagnostics, supply a workspace ID. To maintain existing legacy flow logs, Bicep also expects the watcher `NetworkWatcher_<location>` and its web/data flow logs in this resource group, plus the storage account and workspace. Terraform accepts the watcher name and resource group as inputs.
 
-1. **Resource Group**: Deployment target
-2. **Storage Account**: For NSG flow logs (with appropriate permissions)
-3. **Log Analytics Workspace**: For diagnostics and analytics
-4. **Network Watcher**: Must exist in the region (created automatically by Azure)
-
-### Deploy via CLI
-
-```bash
-# Validate template
-az deployment group validate \
-  --resource-group rg-network \
-  --template-file main.bicep \
-  --parameters parameters.json
-
-# Deploy
-az deployment group create \
-  --resource-group rg-network \
-  --template-file main.bicep \
-  --parameters parameters.json
+```sh
+python bicep/tests/validate.py --bicep bicep
+az deployment group what-if --resource-group rg-network --template-file bicep/main.bicep --parameters @bicep/parameters.json
 ```
 
-### Deploy via PowerShell
-
-```powershell
-# Validate
-Test-AzResourceGroupDeployment `
-  -ResourceGroupName rg-network `
-  -TemplateFile main.bicep `
-  -TemplateParameterFile parameters.json
-
-# Deploy
-New-AzResourceGroupDeployment `
-  -ResourceGroupName rg-network `
-  -TemplateFile main.bicep `
-  -TemplateParameterFile parameters.json
-```
-
----
-
-## Usage in Reference Architectures
-
-### Import Module
+After reviewing the preview, use `az deployment group create` with the same arguments to deploy. From a Bicep file stored beside this document, reference the checked-in module directly.
 
 ```bicep
-module network 'br:registry.azure.com/network-security-module:1.0' = {
+param environment string = 'dev'
+module network './bicep/main.bicep' = {
   name: 'networkDeployment'
   params: {
-    location: location
     vnetName: 'vnet-app-${environment}'
     workloadName: 'app'
     environment: environment
-    logAnalyticsWorkspaceId: logAnalytics.id
-    flowLogsStorageAccountId: storageAccount.id
-    tags: tags
   }
 }
+output appSubnetId string = network.outputs.appSubnetId
 ```
 
-### Access Subnet IDs
-
-```bicep
-// In your resource definitions
-resource appService 'Microsoft.Web/sites@2023-01-01' = {
-  properties: {
-    virtualNetworkSubnetId: network.outputs.webSubnetId
-    // ...
-  }
-}
-
-resource appServicePlan 'Microsoft.Web/serverfarms@2023-01-01' = {
-  properties: {
-    vnetRouteAllEnabled: true
-    // ...
-  }
-}
-```
-
----
-
-## CAF Compliance Checklist
-
-✅ **Naming Conventions**
-- Resource names follow CAF pattern: `<type>-<workload>-<tier>-<environment>`
-- Example: `nsg-app-web-prod`
-
-✅ **Security Baseline**
-- Network segmentation by tier (web, app, data, management)
-- NSGs with least privilege rules
-- Managed identities for access control
-- Service endpoints for PaaS services
-- Diagnostic logging to Log Analytics
-
-✅ **Operational Excellence**
-- IaC with Bicep (no manual configuration)
-- NSG flow logs for monitoring
-- Network Watcher integration
-- Comprehensive tagging strategy
-- Documentation of network architecture
-
-✅ **Reliability**
+The Terraform equivalent returns `subnet_ids` and `nsg_ids` keyed by tier. The network resources use the deploying principal's permissions. [Terraform setup and adoption](README.md) · [Effective rules and troubleshooting](ARCHITECTURE_part2.md)

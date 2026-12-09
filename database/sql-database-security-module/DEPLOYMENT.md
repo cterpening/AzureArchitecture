@@ -4,25 +4,7 @@ The [Terraform module guide](README.md) covers the equivalent Terraform implemen
 
 ## Prerequisites
 
-1. **Storage Account** - For SQL audit logs
-   ```bash
-   az storage account create \
-     --name staudit{uniqueSuffix} \
-     --resource-group rg-sql-prod \
-     --kind StorageV2 \
-     --access-tier Hot
-   ```
-
-2. **Log Analytics Workspace** - For diagnostics
-   ```bash
-   az monitor log-analytics workspace create \
-     --resource-group rg-sql-prod \
-     --workspace-name law-sql-prod
-   ```
-
-3. **Virtual Network** (if using private endpoint)
-   - Created via network-security-module
-   - Data subnet with NSG allowing port 1433 from app tier
+The target resource group must already exist. Choose an existing network/subnet for private connectivity and a Log Analytics workspace or storage account for the audit destinations you plan to enable. A private endpoint needs a reachable subnet and the corresponding private DNS resolution. The Bicep deployment can accept an empty audit storage ID when forwarding only to a workspace.
 
 ## Deployment
 
@@ -42,64 +24,35 @@ az deployment group what-if --resource-group rg-sql-prod \
   --parameters @database/sql-database-security-module/bicep/parameters.example.json
 ```
 
-For an authorized deployment, use `az deployment group create` with the same arguments. Storage auditing uses the supplied storage account. Audit forwarding to Azure Monitor requires an enabled diagnostics configuration and a workspace ID. The Basic tier retains short-term backups for seven days. Production can enable long-term backup retention. Geo-replication and an additional SQL region are outside this implementation.
+For an authorized deployment, use `az deployment group create` with the same arguments. Storage auditing uses the supplied storage account. Audit forwarding to Azure Monitor requires an enabled diagnostics configuration and a workspace ID. The Basic tier retains short-term backups for seven days. Production can enable long-term backup retention. The Bicep compatibility parameters `enableGeoReplication` and `secondaryRegion` have no effect. This module provisions one SQL region.
 
 After deployment, provision database users through a SQL administrator reachable over the configured network. The [operations reference](OPERATIONS.md) includes example role grants, audit queries and checks.
 
 ## Verification
 
-### Check Deployment
+### Check deployment
 
-```bash
-# Verify TDE enabled
-az sql db show -g rg-sql-prod -s sql-app-prod-eastus -n AppDatabase \
-  --query properties
+Replace the sample server, database and resource group names with those deployed. Read the TDE configuration and the server audit policy. If threat detection was enabled, read the server's security alert policy resource.
 
-# Verify threat detection
-az sql server threat-policy show -g rg-sql-prod -s sql-app-prod-eastus
-
-# Verify auditing
-az sql server audit-policy show -g rg-sql-prod -s sql-app-prod-eastus
-
-# Verify private endpoint
-az network private-endpoint show -g rg-sql-prod -n pe-sql-app-prod-eastus
+```sh
+rg_name=rg-sql-prod
+sql_server=sql-app-prod-eastus
+db_name=AppDatabase
+az sql db tde show --resource-group "$rg_name" --server "$sql_server" --database "$db_name"
+az sql server audit-policy show --resource-group "$rg_name" --name "$sql_server"
+server_id=$(az sql server show --resource-group "$rg_name" --name "$sql_server" --query id --output tsv)
+az resource show --ids "$server_id/securityAlertPolicies/default" --api-version 2023-05-01-preview --query properties.state
 ```
 
-### Test Connectivity
+For a private deployment, check the endpoint's approval and resolve the SQL fully qualified domain name from the application network. Connect to the database using an authorized identity or use the SQL password prompt. The following example uses a SQL login and the public Azure DNS suffix. [TDE CLI commands](https://learn.microsoft.com/cli/azure/sql/db/tde) · [Server auditing CLI commands](https://learn.microsoft.com/cli/azure/sql/server/audit-policy)
 
-```bash
-# From app subnet
-sqlcmd -S sql-app-prod-eastus.database.windows.net -d AppDatabase -U sqladmin -P 'Password' -Q "SELECT @@VERSION"
-
-# Should succeed if private endpoint route configured correctly
+```sh
+sqlcmd -S "$sql_server.database.windows.net" -d "$db_name" -U sqladmin -Q "SELECT @@VERSION"
 ```
 
-## Monitoring
+### Check telemetry
 
-### View Audit Logs in Log Analytics
-
-```kusto
-AzureDiagnostics
-| where ResourceType == "SERVERS/DATABASES"
-| where Category == "SQLSecurityAuditEvents"
-| project TimeGenerated, OperationName, PrincipalName, Statement
-| top 100
-```
-
-### Set Up Alerts
-
-```bash
-# Alert on failed logins
-az monitor metrics alert create \
-  --resource-group rg-sql-prod \
-  --name "SQL-FailedLogins" \
-  --description "Alert on SQL failed login attempts" \
-  --scopes "/subscriptions/.../resourceGroups/rg-sql-prod/providers/Microsoft.Sql/servers/sql-app-prod-eastus" \
-  --condition "avg failed_login_count > 10" \
-  --window-size 5m \
-  --evaluation-frequency 1m \
-  --severity 2
-```
+Run a known query against the database, allow time for ingestion, then look for the resulting audit event in the workspace. The [operations reference](OPERATIONS.md) covers audit fields, database-scoped connection metrics and role checks.
 
 ## Verification scope and costs
 
