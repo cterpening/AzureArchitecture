@@ -6,6 +6,8 @@ Implements the [Azure AI Search Semantic + Vector RAG](https://learn.microsoft.c
 
 The optional document-image workflow adds managed image extraction, projection and retrieval for PDF figures. It includes a reproducible source document and local integration tests. [Document image serving](image-serving/README.md)
 
+The optional metadata workflow joins file content and author from Blob Storage with type and business impact from Table Storage. Readers can query both sources through one index. [File content and metadata](metadata/README.md)
+
 ## Source
 
 - **Browse URL**: <https://learn.microsoft.com/en-us/azure/architecture/browse/>
@@ -25,25 +27,25 @@ The optional document-image workflow adds managed image extraction, projection a
 - **Azure AI Search** (Standard) — semantic ranking enabled, system-assigned MI for indexer access
 - **Azure OpenAI** — `text-embedding-3-large` (vector embeddings) + `gpt-4o` (RAG completion)
 - **Storage Account** — `documents` container for document corpus (blob indexer source)
-- **Key Vault** — stores OpenAI API key and Search admin key
-- **RBAC** — Search MI has `Storage Blob Data Reader` on document corpus
+- **Key Vault** — Terraform stores the OpenAI API key and Search admin key. Bicep provisions the vault.
+- **RBAC** — Terraform grants the Search managed identity read access to the corpus. Bicep grants source read access for the enabled image and metadata workflows.
 - **Log Analytics** — Search OperationLogs for query and indexing telemetry
 
 ## Deployed Resources
 
 | Resource | CAF Name Pattern | Notes |
 |---|---|---|
-| Resource Group | `rg-<project>-<env>-<suffix>` | |
+| Resource Group | `rg-ai-search-vector-rag-<env>` | Terraform creates the group. Bicep uses the group supplied by the operator. |
 | AI Search Service | `srch-<project>-<env>-<suffix>` | Standard, semantic enabled |
-| Azure OpenAI | `oai-<project>-<env>-<suffix>` | Embeddings + GPT-4 |
+| Azure OpenAI | `oai-<project>-<env>-<suffix>` | Embeddings + GPT-4o |
 | Storage Account | `stcorpus<project><suffix>` | Documents container |
 | Key Vault | `kv-<project>-<suffix>` | RBAC mode |
-| Log Analytics | `log-<project>-<env>-<suffix>` | PerGB2018 |
+| Log Analytics | `log-ai-search-vector-rag-<env>` or `log-<project>-<env>-<suffix>` | Terraform and Bicep names respectively. PerGB2018. |
 
 ## Prerequisites
 
 - Azure OpenAI access approved for the subscription
-- Terraform ≥ 1.0, Azure CLI ≥ 2.50
+- Terraform 1.13.5 for the local mock tests or Bicep CLI 0.49.2 for snapshots. Azure CLI sign-in is required for cloud examples.
 
 ## Usage — Terraform
 

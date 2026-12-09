@@ -29,7 +29,7 @@ resource "azurerm_search_service" "main" {
     type = "SystemAssigned"
   }
 
-  authentication_failure_mode = local.image_enabled ? "http403" : null
+  authentication_failure_mode = (local.image_enabled || var.enable_metadata_search) ? "http403" : null
   semantic_search_sku         = var.enable_semantic_search ? "standard" : "disabled"
 }
 

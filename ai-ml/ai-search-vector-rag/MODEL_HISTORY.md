@@ -20,13 +20,13 @@ Tracks every model revision in this pattern. When models are updated, a new entr
 | Deployment | Model | Version | Change | Reason |
 |---|---|---|---|---|
 | `text-embedding-3-large` | `text-embedding-3-large` | `1` | Replaced `text-embedding-ada-002` v2 | ada-002 superseded; 3-large has better quality at lower cost per token |
-| `gpt-4o` | `gpt-4o` | `2024-11-20` | Replaced `gpt-4` 0613 | gpt-4 0613 retired Nov 2025; gpt-4o is the current flagship |
+| `gpt-4o` | `gpt-4o` | `2024-11-20` | Replaced `gpt-4` 0613 | gpt-4 0613 retired Nov 2025; gpt-4o was selected at that revision |
 
 **Reference:** `ai-ml/MODEL_INVENTORY.md` — Review 2026-09-29
 
 ---
 
-_Next revision (Rev C) due when MODEL_INVENTORY.md review flags new recommended versions._
+
 
 ## Rev C — December 8, 2026
 

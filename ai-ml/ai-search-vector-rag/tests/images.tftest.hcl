@@ -44,3 +44,18 @@ run "managed_image_search" {
     error_message = "Ingestion must use private assets, read-only originals and Foundry inference; the reader has separate access."
   }
 }
+
+run "table_and_blob_metadata" {
+  command = plan
+  variables { enable_metadata_search = true }
+  assert {
+    condition = (
+      azurerm_storage_container.metadata_documents[0].container_access_type == "private" &&
+      azurerm_storage_table.document_metadata[0].name == "DocumentMetadata" &&
+      azurerm_role_assignment.table_reader[0].role_definition_name == "Storage Table Data Reader" &&
+      azurerm_search_service.main.authentication_failure_mode == "http403" &&
+      length(azurerm_storage_account.image_assets) == 0
+    )
+    error_message = "Use independent private Blob and Table inputs, managed read permissions and Entra Search auth."
+  }
+}

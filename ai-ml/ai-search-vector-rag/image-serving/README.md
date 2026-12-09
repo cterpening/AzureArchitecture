@@ -19,7 +19,7 @@ terraform fmt -check -recursive
 terraform init -backend=false
 terraform validate
 terraform test
-python bicep/tests/images.py --bicep bicep
+python bicep/tests/validate.py --bicep bicep
 bicep build-params bicep/images-example.bicepparam --stdout
 ```
 

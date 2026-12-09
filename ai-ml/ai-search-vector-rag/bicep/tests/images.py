@@ -37,6 +37,16 @@ class Infra(unittest.TestCase):
         self.assertLessEqual(len(accounts[0]["name"]), 24)
         self.assertLessEqual(len(next(r for r in rows if r["type"].endswith("/vaults"))["name"]), 24)
 
+    def test_metadata_search(self):
+        rows = snapshot((ROOT / "metadata-example.bicepparam").read_text())
+        self.assertEqual(len([r for r in rows if r["type"].endswith("storageAccounts")]), 1)
+        self.assertTrue(any(r["name"].endswith("/DocumentMetadata") for r in rows))
+        grants = [r for r in rows if r["type"].endswith("roleAssignments")]
+        self.assertEqual(len(grants), 2)
+        for scope, role in (("/tables/DocumentMetadata", "76199698-9eea-4c19-bc75-cec21354c6b6"),
+                            ("/containers/metadata-documents", "2a2b9908-6ea1-4ae2-8e65-a410df84e7d1")):
+            self.assertTrue(any(scope in r["id"] and r["properties"]["roleDefinitionId"].endswith(role) for r in grants))
+
     def test_projection_identity_and_reader(self):
         rows = snapshot((ROOT / "images-example.bicepparam").read_text())
         assets = next(r for r in rows if r["type"].endswith("storageAccounts") and r["name"].startswith("stfig"))
@@ -55,9 +65,14 @@ class Infra(unittest.TestCase):
                          {"2a2b9908-6ea1-4ae2-8e65-a410df84e7d1", "1407120a-92aa-4202-b7e9-c0e197c71c8f"})
 
 
-if __name__ == "__main__":
+def main():
+    global CLI
     parser = argparse.ArgumentParser()
     parser.add_argument("--bicep", default="bicep")
     args, rest = parser.parse_known_args()
     CLI = args.bicep
-    unittest.main(argv=[__file__, *rest])
+    unittest.main(module=__name__, argv=[__file__, *rest])
+
+
+if __name__ == "__main__":
+    main()

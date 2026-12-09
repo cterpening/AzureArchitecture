@@ -11,6 +11,7 @@ type ImageServing = {
   readerPrincipalId: string
 }
 param imageServing ImageServing?
+param enableMetadataSearch bool = false
 
 @description('Deployment environment')
 @allowed(['dev', 'staging', 'prod'])
@@ -85,7 +86,7 @@ resource searchService 'Microsoft.Search/searchServices@2025-05-01' = {
     replicaCount: 1
     partitionCount: 1
     semanticSearch: enableSemanticSearch ? 'standard' : 'disabled'
-    ...(imageServing != null ? { authOptions: { aadOrApiKey: { aadAuthFailureMode: 'http403' } } } : {})
+    ...(imageServing != null || enableMetadataSearch ? { authOptions: { aadOrApiKey: { aadAuthFailureMode: 'http403' } } } : {})
   }
 }
 
@@ -244,3 +245,17 @@ output imageSettings object = imageServing == null ? {} : {
   asset_storage_id: imageStorage!.outputs.assetId
   asset_endpoint: imageStorage!.outputs.endpoint
 }
+
+module fileMetadata 'metadata.bicep' = if (enableMetadataSearch) {
+  name: 'file-metadata'
+  params: {
+    storageName: corpusStorage.name
+    searchPrincipal: searchService.identity.principalId
+  }
+}
+output metadataSettings object = enableMetadataSearch ? {
+  search_endpoint: 'https://${searchService.name}.search.windows.net'
+  storage_id: corpusStorage.id
+  blob_endpoint: corpusStorage.properties.primaryEndpoints.blob
+  table_endpoint: corpusStorage.properties.primaryEndpoints.table
+} : {}
