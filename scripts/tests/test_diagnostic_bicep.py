@@ -17,7 +17,9 @@ class DiagnosticScopeTests(unittest.TestCase):
         result = subprocess.run([BICEP, "build", str(ROOT / starter / "bicep/main.bicep"),
                                  "--no-restore", "--stdout"], capture_output=True, check=True)
         template = json.loads(result.stdout)
-        settings = [r for r in template["resources"] if r["type"].lower() == "microsoft.insights/diagnosticsettings"]
+        resources = template["resources"]
+        declarations = resources.values() if isinstance(resources, dict) else resources
+        settings = [r for r in declarations if r["type"].lower() == "microsoft.insights/diagnosticsettings"]
         return template["parameters"], settings
 
     def test_notification_destinations_and_scopes(self):
