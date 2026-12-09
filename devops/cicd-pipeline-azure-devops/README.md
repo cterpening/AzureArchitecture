@@ -1,6 +1,9 @@
 # CI/CD Pipeline with Azure DevOps
 
 ## Summary
+
+The [AKS release pipeline](examples/aks-release/README.md) pushes a digest-pinned image through staging and production registries and verifies the running workload. Its local kind test exercises rollback after a failed readiness probe.
+
 This implementation provides a foundational CI/CD pipeline architecture using Azure DevOps for .NET applications. It demonstrates best practices for continuous integration and continuous deployment, including automated builds, testing, infrastructure provisioning, and application deployment to Azure App Service.
 
 ## Source

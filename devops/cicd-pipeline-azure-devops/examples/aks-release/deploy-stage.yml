@@ -1,0 +1,39 @@
+parameters:
+  - {name: stage, type: string}
+  - {name: dependsOn, type: string}
+  - {name: connection, type: string}
+  - {name: environment, type: string}
+  - {name: registry, type: string}
+  - {name: cluster, type: string}
+  - {name: clusterGroup, type: string}
+  - {name: namespace, type: string}
+
+stages:
+  - stage: ${{ parameters.stage }}
+    dependsOn: ${{ parameters.dependsOn }}
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), ne(variables['Build.Reason'], 'PullRequest'))
+    lockBehavior: sequential
+    jobs:
+      - deployment: Release
+        environment: ${{ parameters.environment }}
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - download: current
+                  artifact: release
+                - task: AzureCLI@2
+                  displayName: Deploy and verify immutable release
+                  inputs:
+                    azureSubscription: ${{ parameters.connection }}
+                    scriptType: bash
+                    scriptLocation: scriptPath
+                    scriptPath: $(Build.SourcesDirectory)/devops/cicd-pipeline-azure-devops/examples/aks-release/deploy-stage.sh
+                  env:
+                    RELEASE_STAGE: ${{ parameters.stage }}
+                    STAGING_REGISTRY_ID: $(stagingRegistryId)
+                    TARGET_REGISTRY: ${{ parameters.registry }}
+                    CLUSTER: ${{ parameters.cluster }}
+                    CLUSTER_GROUP: ${{ parameters.clusterGroup }}
+                    NAMESPACE: ${{ parameters.namespace }}

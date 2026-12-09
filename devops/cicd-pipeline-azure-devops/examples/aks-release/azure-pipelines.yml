@@ -1,0 +1,80 @@
+trigger:
+  branches: {include: [main]}
+  paths: {include: [devops/cicd-pipeline-azure-devops/examples/aks-release/*]}
+
+pr:
+  branches: {include: [main]}
+
+parameters:
+  - name: buildConnection
+    type: string
+    default: acr-build
+  - name: stagingConnection
+    type: string
+    default: aks-staging
+  - name: productionConnection
+    type: string
+    default: aks-production
+
+variables:
+  - group: aks-release-targets
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  - stage: Build
+    jobs:
+      - job: Package
+        steps:
+          - checkout: self
+          - bash: |
+              set -euo pipefail
+              app="$BUILD_SOURCESDIRECTORY/devops/cicd-pipeline-azure-devops/examples/aks-release/app"
+              docker build --provenance=false --build-arg RELEASE="$BUILD_SOURCEVERSION" -t "release-app:$BUILD_BUILDID" "$app"
+              docker run --rm --entrypoint sh "release-app:$BUILD_BUILDID" -ec 'test -s /usr/share/nginx/html/ready && test "$(cat /usr/share/nginx/html/index.html)" = "$1"' sh "$BUILD_SOURCEVERSION"
+            displayName: Build once and check the packaged application
+          - task: AzureCLI@2
+            displayName: Push verified build and capture its registry digest
+            condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), ne(variables['Build.Reason'], 'PullRequest'))
+            inputs:
+              azureSubscription: ${{ parameters.buildConnection }}
+              scriptType: bash
+              scriptLocation: inlineScript
+              inlineScript: |
+                set -euo pipefail
+                az acr login --name "$STAGE_REGISTRY"
+                host=$(az acr show --name "$STAGE_REGISTRY" --query loginServer -o tsv)
+                docker tag "release-app:$BUILD_BUILDID" "$host/release-app:$BUILD_BUILDID"
+                docker push "$host/release-app:$BUILD_BUILDID"
+                mkdir -p "$BUILD_ARTIFACTSTAGINGDIRECTORY/release"
+                az acr repository show --name "$STAGE_REGISTRY" --image "release-app:$BUILD_BUILDID" --query digest -o tsv > "$BUILD_ARTIFACTSTAGINGDIRECTORY/release/digest"
+                grep -Eq '^sha256:[0-9a-f]{64}$' "$BUILD_ARTIFACTSTAGINGDIRECTORY/release/digest"
+                printf '%s\n' "$BUILD_SOURCEVERSION" > "$BUILD_ARTIFACTSTAGINGDIRECTORY/release/revision"
+            env:
+              STAGE_REGISTRY: $(stagingRegistry)
+          - publish: $(Build.ArtifactStagingDirectory)/release
+            artifact: release
+            condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), ne(variables['Build.Reason'], 'PullRequest'))
+
+  - template: deploy-stage.yml
+    parameters:
+      stage: Staging
+      dependsOn: Build
+      connection: ${{ parameters.stagingConnection }}
+      environment: aks-staging
+      registry: $(stagingRegistry)
+      cluster: $(stagingCluster)
+      clusterGroup: $(stagingClusterGroup)
+      namespace: $(stagingNamespace)
+
+  - template: deploy-stage.yml
+    parameters:
+      stage: Production
+      dependsOn: Staging
+      connection: ${{ parameters.productionConnection }}
+      environment: aks-production
+      registry: $(productionRegistry)
+      cluster: $(productionCluster)
+      clusterGroup: $(productionClusterGroup)
+      namespace: $(productionNamespace)
