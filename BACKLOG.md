@@ -1,10 +1,10 @@
 # Azure Architecture backlog
 
-Reviewed December 8, 2026. The six language gaps are implemented. All 269 catalogued starter folders now have Terraform and Bicep entry points. The [repository audit](catalog/repository-audit.md) records what passed locally and which plans still have limited coverage. [Completed backlog](_archive/BACKLOG_DONE.md)
+Reviewed December 9, 2026. All 269 catalogued starter folders have Terraform and Bicep entry points. The [repository audit](catalog/repository-audit.md) records what passed locally and which plans still have limited coverage. [Completed backlog](_archive/BACKLOG_DONE.md)
 
 ## Architecture implementation worklist
 
-The private inventory tracks 505 English Architecture Center pages. Of 208 concrete scenarios, 28 have a confirmed starter relationship in both languages. The remaining **180** have individual records. **123** have related code with an identified implementation gap, and **57** have no matching starter. The [list of articles with no matching starter](catalog/architecture-center-coverage.md#articles-with-no-matching-starter) names each article and the workflow the review could not find. These articles remain available for future implementation batches. [Article-by-article coverage](catalog/architecture-center-coverage.md) · [Scenario reviews](catalog/architecture-scenario-reviews.json)
+The private inventory tracks 505 English Architecture Center pages. Of 208 concrete scenarios, 29 have a confirmed starter relationship in both languages. **179 scenarios remain**. For **123**, the review identified related code and named the missing capability. For **56**, it found no starter implementing the article’s workflow. [Full list of articles with no matching starter](catalog/architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](catalog/architecture-center-coverage.md#implementation-comparisons)
 
 ## Decisions and dated rechecks
 

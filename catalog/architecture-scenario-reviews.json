@@ -1,7 +1,7 @@
 {
-  "reviewed": "2026-12-08",
+  "reviewed": "2026-12-09",
   "baseline_scenarios_reviewed": 187,
-  "method": "Compared the scope and workflow of each previously unmapped official article with the 269 active starter directories, including source citations, Terraform resources, Bicep templates and workload artifacts. Candidate folders identify related code. Positive findings list the language-specific files implementing the core topology. Partial implementation is independent of authorship or the starter's original source URL. Empty candidate lists record that this review located no matching starter.",
+  "method": "Compared the scope and workflow of each previously unmapped official article with the 269 active starter directories, including source citations, Terraform resources, Bicep templates and workload artifacts. Candidate folders identify related code. Positive findings list the language-specific files implementing the core topology. Partial implementation is independent of authorship or the starter's original source URL. Empty candidate lists record that this review located no matching starter. Subsequent implementation reviews replace the original disposition for that article and record tested files, commit and remaining scope.",
   "articles": {
     "aac-017ca009-3444-6aa3-b813-f93750771a92": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/ai-inferencing-on-azure-iaas",
@@ -361,9 +361,32 @@
     },
     "aac-a069cd67-5c51-7e71-a9ad-424e6e7b9410": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/measure-azure-app-sustainability-sci-score",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No deployment measuring a workload's Software Carbon Intensity score was located."
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "compute/functions-flex-consumption"
+      ],
+      "assessment": "A .NET 11 Function receives workload measurements, persists the raw input and Software Carbon Intensity score in ADLS Gen2, and can complete interrupted writes on replay. Source-system collection, Power BI reporting and carbon-aware demand shaping are outside this implementation.",
+      "verified_implementation": {
+        "catalog_id": "compute-functions-flex-consumption",
+        "terraform": [
+          "compute/functions-flex-consumption/sci-storage.tf",
+          "compute/functions-flex-consumption/functions.tf",
+          "compute/functions-flex-consumption/examples/carbon-intensity/app/ScoreFunction.cs"
+        ],
+        "bicep": [
+          "compute/functions-flex-consumption/bicep/sci-storage.bicep",
+          "compute/functions-flex-consumption/bicep/main.bicep",
+          "compute/functions-flex-consumption/examples/carbon-intensity/app/ScoreFunction.cs"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "464053914db8243071b09d90f88899ac1ee7a458",
+        "terraform_test": "compute/functions-flex-consumption/tests/monitoring-contract.tftest.hcl",
+        "bicep_test": "compute/functions-flex-consumption/bicep/tests/validate.py",
+        "local_checks": "Three native Terraform mock plans, Bicep compilation and compiled-template assertions, three xUnit tests, plus HTTP and blob read-back checks through Functions Core Tools and Azurite.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-e700b9a2-8b1d-5d55-95ec-1bb123d2586a": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/sap-production",
