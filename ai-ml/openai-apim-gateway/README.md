@@ -1,5 +1,7 @@
 # Monitor Azure OpenAI usage through API Management
 
+The `ai-ml` catalog entry records passing local Terraform and Bicep checks for the chat route, policy and telemetry configuration. Azure sandbox deployment and live log delivery are unverified.
+
 This starter publishes one subscription-protected Azure OpenAI chat operation. API Management records the calling APIM subscription; the model backend supplies the deployment, model and token counts. Two saved Kusto queries attribute metered usage and identify throttling. Prompts and completions are excluded by default.
 
 It implements the single-gateway, single-OpenAI-account usage and optional audit paths from Microsoft's advanced gateway monitoring guide. Private endpoints, multiple backends, cross-workspace aggregation, charge rates, invoice reconciliation and model evaluation pipelines are outside this starter. [Microsoft architecture guide](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/generative-ai-gateway-monitoring) · [Implementation details](ARCHITECTURE.md)

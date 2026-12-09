@@ -1,5 +1,7 @@
 # Private IPv6 hub-and-spoke foundation
 
+The `networking` catalog entry records passing local Terraform and Bicep checks for the peering, subnet rules, diagnostics and optional probe configuration. Azure sandbox deployment is unverified.
+
 Build one regional hub and one spoke that exchange IPv4 and IPv6 traffic over Azure VNet peering. The optional lab places a private Debian VM on each side. Each VM connects to the other VM’s SSH service over both address families and reports the result through managed boot diagnostics.
 
 This starter implements the peering, dual-stack address allocation, subnet security and monitoring portion of Microsoft’s IPv6 transition architecture. It creates fresh networks. The broader reference also covers four spokes, workload load balancers, Azure Virtual Network Manager, Azure Firewall for IPv4, IPv6 inspection appliances, internet egress, ExpressRoute and VPN coexistence. Those are separate deployment decisions. Peering provides direct, nontransitive connectivity. [Microsoft architecture guide](https://learn.microsoft.com/en-us/azure/architecture/networking/guide/ipv6-architecture)
