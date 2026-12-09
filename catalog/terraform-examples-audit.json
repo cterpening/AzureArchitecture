@@ -4,8 +4,8 @@
   "command": "terraform plan -input=false -lock=false -refresh=false -json -var-file=example.tfvars -out=example.tfplan",
   "conversion_check": "terraform show -json example.tfplan (in a temporary directory)",
   "scope": "Variable declarations and example values only. Resource/provider configuration and Azure deployment are excluded.",
-  "checked": 98,
-  "passed": 98,
+  "checked": 103,
+  "passed": 103,
   "roots": [
     {
       "root": "_template",
@@ -224,6 +224,19 @@
       "input_sha256": "373b923f7fe8eb9109070ad94213b206c4cdc30030f370e73cc32715a41c755c"
     },
     {
+      "root": "ai-ml/basic-foundry-chat",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "location",
+        "prefix"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "140e459f6df8b760f277d2e262d9bc36284d7c15aaa5b98ca3c5d366420d7719"
+    },
+    {
       "root": "ai-ml/cognitive-services",
       "status": "passed",
       "diagnostics": [],
@@ -281,7 +294,7 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "71fff1c8d535609759bc67519e31ca66b3f86df46188829cd0c31635eade7ed4"
+      "input_sha256": "12b5f54c3f84a77ad044568cecd72bdc329dd0d6e1df547217876901eb3da06c"
     },
     {
       "root": "ai-ml/openai-batch",
@@ -404,6 +417,19 @@
       "unknown": [],
       "missing": [],
       "input_sha256": "7126c33ccdaac3011e1936fb3772843e9541d81da31c328a29a226f5e4268e19"
+    },
+    {
+      "root": "compute/azure-container-apps-jobs",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "atlas_mirror",
+        "environment"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "35da4d6ea1fb6d62407f39668fb0855ea3d975b2758c7f55d8bdd59ed0bab0ea"
     },
     {
       "root": "compute/azure-virtual-desktop",
@@ -533,6 +559,23 @@
       "input_sha256": "d10401a69b588946ed8a2e3150dd10efe5b90cd07b76f7a5efd19e12de6380e7"
     },
     {
+      "root": "compute/quantum-classical-integration",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "enable_monitoring",
+        "location",
+        "project_name",
+        "provider_sku",
+        "storage_account_name",
+        "submitter_group_id"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "22cdf73b50364488d79fb46a27292927b1aca233f2ad9d79a40f0ee386054201"
+    },
+    {
       "root": "compute/service-fabric-managed",
       "status": "passed",
       "diagnostics": [],
@@ -655,6 +698,21 @@
       "input_sha256": "559d0926a91f5217fcef3e49e54aecac07b08871238fdb900fedc6777853ddb8"
     },
     {
+      "root": "data/microsoft-fabric-analytics",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "environment",
+        "federated_product",
+        "project_name",
+        "resource_suffix"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "7e1c14ac25406d6dc7e28417f6c622e36e1fd6d62d4dfb55084deae0361fda88"
+    },
+    {
       "root": "data/real-time-analytics-stream-analytics",
       "status": "passed",
       "diagnostics": [],
@@ -716,6 +774,22 @@
       "unknown": [],
       "missing": [],
       "input_sha256": "c9d04c3ba5dae7271259b88aef4726df9b1c6a896781cae466c533ddf739ab85"
+    },
+    {
+      "root": "database/cache-aside-redis-postgresql",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "api_audience",
+        "pg_admin_group_name",
+        "pg_admin_object_id",
+        "prefix",
+        "resource_group_name"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "c0c3916c560c4b23b7ecd53e8dfc0a7deb7865fce53c5974ee09691c4bc5b551"
     },
     {
       "root": "database/event-driven-redis-cosmos",
@@ -1950,7 +2024,7 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "595a37d4d6dd6735a12bda4091bde8fc95a36ea34e2ae16cfd67f4b947df1133"
+      "input_sha256": "d84a1531f4cef5e3dc7fe57c3e24d068297ab7934a8e6665c9c97dbfad0e8f0d"
     },
     {
       "root": "storage/storage-lifecycle-mgmt",
@@ -2160,7 +2234,7 @@
     }
   ],
   "credential_scan": {
-    "terraform_files": 1760,
+    "terraform_files": 1778,
     "findings": [],
     "scope": "Literal credential-shaped provider arguments and nonempty secret-shaped input defaults."
   }

@@ -1,19 +1,19 @@
 {
   "bicep": "Bicep CLI version 0.49.2 (b34271ac51)",
-  "checkoutCommit": "f77bb127bd4dd15ea8bf1e2104968fdf080c55f9",
-  "checkedUtc": "2026-12-09T11:05:40+00:00",
+  "checkoutCommit": "8a370f6492ac5dd894182f762da043598153b3b8",
+  "checkedUtc": "2026-12-09T11:46:37+00:00",
   "mode": "Local compilation (--no-restore), ARM structural and parameter checks, and starter suites. No Azure deployment.",
   "summary": {
-    "files": 331,
-    "active": 324,
+    "files": 345,
+    "active": 338,
     "activeCompileFailures": 0,
     "activeStructuralFailures": 0,
     "legacyFragments": 7,
     "legacyCompileFailures": 7,
     "checkedJsonSamples": 37,
     "legacyJsonSamples": 1,
-    "suitesPassed": 31,
-    "suites": 31,
+    "suitesPassed": 39,
+    "suites": 39,
     "compilerWarningsAcrossInvocations": 105,
     "warningsByCode": {
       "BCP037": 1,
@@ -44,6 +44,10 @@
       "status": "passed"
     },
     {
+      "path": "ai-ml/basic-foundry-chat/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
       "path": "ai-ml/document-intelligence-pipeline/bicep/tests/validate.py",
       "status": "passed"
     },
@@ -52,11 +56,31 @@
       "status": "passed"
     },
     {
+      "path": "compute/azure-container-apps-jobs/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "compute/azure-red-hat-openshift/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
       "path": "compute/batch-processing-azure-batch/bicep/tests/validate.py",
       "status": "passed"
     },
     {
       "path": "compute/functions-flex-consumption/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "compute/quantum-classical-integration/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "data/microsoft-fabric-analytics/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "database/cache-aside-redis-postgresql/bicep/tests/validate.py",
       "status": "passed"
     },
     {
@@ -104,6 +128,10 @@
       "status": "passed"
     },
     {
+      "path": "networking/nat-gateway-secure-egress/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
       "path": "networking/network-security-module/bicep/tests/validate.py",
       "status": "passed"
     },
@@ -129,6 +157,10 @@
     },
     {
       "path": "storage/azure-file-sync/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "storage/azure-netapp-files/bicep/tests/validate.py",
       "status": "passed"
     },
     {
@@ -358,6 +390,20 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "ai-ml/basic-foundry-chat/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/basic-foundry-chat/bicep/main.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "ai-ml/cognitive-services/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -538,6 +584,20 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "compute/azure-container-apps-jobs/bicep/atlas-example.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/azure-container-apps-jobs/bicep/atlas-mirror.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "compute/azure-container-apps-jobs/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -700,6 +760,20 @@
     },
     {
       "path": "compute/functions-premium-event-driven/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/quantum-classical-integration/bicep/example.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/quantum-classical-integration/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -933,6 +1007,20 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "data/microsoft-fabric-analytics/bicep/federated-example.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/microsoft-fabric-analytics/bicep/federated-product.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "data/microsoft-fabric-analytics/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -1011,6 +1099,20 @@
     {
       "path": "database/azure-sql-managed-instance-auto/bicep/main.bicep",
       "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "database/cache-aside-redis-postgresql/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "database/cache-aside-redis-postgresql/bicep/parameters.bicepparam",
+      "kind": "parameter-file",
       "compile": "passed",
       "warnings": {},
       "structuralChecks": "passed"
@@ -1323,6 +1425,13 @@
     },
     {
       "path": "disaster-recovery/aks-cross-region/bicep/registry-pull.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "disaster-recovery/aks-cross-region/bicep/release-dns.bicep",
       "kind": "module",
       "compile": "passed",
       "warnings": {},
@@ -2497,6 +2606,27 @@
     {
       "path": "storage/azure-netapp-files/bicep/main.bicep",
       "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/azure-netapp-files/bicep/object-bucket-example.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/azure-netapp-files/bicep/object-bucket.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/azure-netapp-files/bicep/producer-export-example.bicepparam",
+      "kind": "parameter-file",
       "compile": "passed",
       "warnings": {},
       "structuralChecks": "passed"

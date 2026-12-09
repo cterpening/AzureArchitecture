@@ -18,17 +18,17 @@
   },
   "counts": {
     "fmt": {
-      "passed": 274
+      "passed": 277
     },
     "init": {
-      "passed": 274
+      "passed": 277
     },
     "validate": {
-      "passed": 274
+      "passed": 277
     },
     "mock": {
       "no-suite": 1,
-      "passed": 267,
+      "passed": 270,
       "partial": 6
     }
   },
@@ -744,6 +744,27 @@
       }
     },
     {
+      "root": "ai-ml/basic-foundry-chat",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "c12472a038fad01c788351e0040f4edc2fde746f534b2a1c767bb045a7c11e4f",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "4.58.0"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 3,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
       "root": "ai-ml/cognitive-services",
       "init": "passed",
       "validate": "passed",
@@ -831,7 +852,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "aa88f099b8678006adc5d21acfead6754f6ac4fed42724aab56ff7f6bf2ce818",
+      "input_sha256": "eb301b5b1680a26d39df9142c70a0a7aa552d52f68e282a1fb3768e6e9381151",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -843,7 +864,7 @@
       "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 3,
+        "passed": 8,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -1492,16 +1513,17 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "d2694f44fb1f31a4bad3f52c0d893267cf16bbc220b1637d4485b9c98d5e835d",
+      "input_sha256": "b7b5a9eb97af70c1d55602a2ed1e5fb5d9a9c3c6661f2a9fcf89fb1461fc8b33",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "3.117.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 3,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -1612,7 +1634,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "39c1783b3c38dedbcdbb6df7b76bb2b292422a34b61fc3ef251a4601fc6b6d78",
+      "input_sha256": "d4e59284377d910a07351b359a1fac54c85cbc23292dfe129188eeeebe92bc55",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1622,7 +1644,7 @@
       "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 6,
+        "passed": 8,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -1873,6 +1895,28 @@
       "mock_runs": {
         "status": "pass",
         "passed": 2,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "compute/quantum-classical-integration",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "824cc25f4683a63428cfac158c115be396c03eb92dc46bae4fda0c93c374e3e8",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "azure/azapi": "1.15.0",
+        "hashicorp/azurerm": "4.58.0"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 3,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -2473,17 +2517,19 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "d2c2afb752720eaef84d69c85dab7eaf0567bb047030e7a59ab3eb843915aa98",
+      "input_sha256": "597e8734e34ff4b426712d03362f06bc3f6ca49a5dc3e91da06649c9fa4039ac",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
+        "azure/azapi": "1.15.0",
         "hashicorp/azurerm": "3.117.1",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 4,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -2742,6 +2788,28 @@
       "mock_runs": {
         "status": "pass",
         "passed": 2,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "database/cache-aside-redis-postgresql",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "10b9b74c1230b6a5111cb14220b8d9db5b8b76bf17562d7ef1e0668567caa1ad",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "azure/azapi": "1.15.0",
+        "hashicorp/azurerm": "4.58.0"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 3,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -3768,7 +3836,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "b91f6141e3a46bfdfbf29f2ee8e2481d156e43a683f550f3b3c4774a6bf9d181",
+      "input_sha256": "9fb4cdb6bf1a87da697169547fc2e2c917904a23ec8073e35697ab1bedd7d14a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -3779,7 +3847,7 @@
       "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 4,
+        "passed": 8,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -5981,7 +6049,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "b257dcc41a2e60b1cfdfdae5b972dfaf9404119ca6c1f56a497daa3945539099",
+      "input_sha256": "b5b1d9aef7f01023a632dc022224d6dba6b14a1055c1ff50062b6b0cbd21523b",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5992,7 +6060,7 @@
       "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 8,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -7064,16 +7132,18 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "78e0b2a99a9700a6aa07d024e0e9413e3fa69421fce8a08e81cd07c4961dad9b",
+      "input_sha256": "09a37bba9d1b5467faa03bf6dd4cb093cfd98ed358ed3ce6b8b59b889f503f9b",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
+        "azure/azapi": "1.15.0",
         "hashicorp/azurerm": "3.117.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 8,
         "failed": 0,
         "errored": 0,
         "skipped": 0
