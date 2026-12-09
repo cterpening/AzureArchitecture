@@ -1,0 +1,61 @@
+name: Workloads governance report
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: workloads-governance-report
+  cancel-in-progress: false
+
+jobs:
+  hierarchy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: governance-report
+    steps:
+      - name: Check private repository visibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)" = private
+
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Check out Azure Governance Visualizer 6.7.4
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: JulianHayward/Azure-MG-Sub-Governance-Reporting
+          ref: 7782ca4727b7b486d76ba42343e1e8596d287920
+          path: govviz-upstream
+          persist-credentials: false
+
+      - name: Sign in to Azure
+        uses: azure/login@eec3c95657c1536435858eda1f3ff5437fee8474 # v2.3.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+
+      - name: Generate hierarchy report
+        shell: pwsh
+        env:
+          GROUP_ID: ${{ vars.WORKLOADS_MANAGEMENT_GROUP_ID }}
+        run: |
+          ./governance/management-groups/examples/visualizer/New-HierarchyReport.ps1 -ManagementGroupId $env:GROUP_ID -VisualizerPath ./govviz-upstream -OutputPath (Join-Path $env:RUNNER_TEMP governance-report)
+
+      - name: Retain private report for seven days
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: workloads-hierarchy-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/governance-report/hierarchy.md
+            ${{ runner.temp }}/governance-report/hierarchy.html
+          if-no-files-found: error
+          retention-days: 7

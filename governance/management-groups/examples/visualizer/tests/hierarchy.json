@@ -1,0 +1,32 @@
+{
+  "id": "/providers/Microsoft.Management/managementGroups/mg-contoso-workloads",
+  "type": "Microsoft.Management/managementGroups",
+  "name": "mg-contoso-workloads",
+  "properties": {
+    "tenantId": "00000000-0000-0000-0000-000000000002",
+    "displayName": "Workloads",
+    "details": { "parent": { "name": "parent-outside-report" } },
+    "children": [
+      {
+        "id": "/providers/Microsoft.Management/managementGroups/mg-prod",
+        "type": "Microsoft.Management/managementGroups",
+        "name": "mg-prod",
+        "displayName": "Production",
+        "children": [
+          {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000001",
+            "type": "/subscriptions",
+            "name": "00000000-0000-0000-0000-000000000001",
+            "displayName": "Billing <test> | internal"
+          }
+        ]
+      },
+      {
+        "id": "/providers/Microsoft.Management/managementGroups/mg-empty",
+        "type": "Microsoft.Management/managementGroups",
+        "name": "mg-empty",
+        "displayName": "Empty group"
+      }
+    ]
+  }
+}

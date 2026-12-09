@@ -60,3 +60,53 @@ run "monitoring_opt_out" {
     error_message = "Opting out of monitoring must omit all diagnostic settings and the workspace."
   }
 }
+
+run "visualizer_opt_out" {
+  command = plan
+  assert {
+    condition = (
+      length(azurerm_user_assigned_identity.visualizer) == 0 &&
+      length(azurerm_federated_identity_credential.visualizer) == 0 &&
+      length(azurerm_role_assignment.visualizer) == 0
+    )
+    error_message = "Reporting must be opt-in."
+  }
+}
+
+run "visualizer_reader" {
+  command = plan
+  variables {
+    enable_monitoring = false
+    governance_visualizer = {
+      repository          = "example/private-governance"
+      resource_group_name = "rg-report-identity"
+    }
+  }
+  override_resource {
+    target          = azurerm_user_assigned_identity.visualizer
+    override_during = plan
+    values = {
+      id           = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-report-identity/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-mg-contoso-workloads-govviz"
+      principal_id = "00000000-0000-0000-0000-000000000002"
+    }
+  }
+  assert {
+    condition = (
+      azurerm_federated_identity_credential.visualizer[0].subject == "repo:example/private-governance:environment:governance-report" &&
+      azurerm_federated_identity_credential.visualizer[0].issuer == "https://token.actions.githubusercontent.com" &&
+      one(azurerm_federated_identity_credential.visualizer[0].audience) == "api://AzureADTokenExchange" &&
+      azurerm_role_assignment.visualizer[0].scope == "/providers/Microsoft.Management/managementGroups/mg-contoso-workloads" &&
+      azurerm_role_assignment.visualizer[0].role_definition_name == "Reader" &&
+      azurerm_role_assignment.visualizer[0].principal_id == azurerm_user_assigned_identity.visualizer[0].principal_id
+    )
+    error_message = "Bind the private repository environment to a Workloads-only Reader."
+  }
+}
+
+run "visualizer_invalid_repository" {
+  command = plan
+  variables {
+    governance_visualizer = { repository = "*", resource_group_name = "rg-report-identity" }
+  }
+  expect_failures = [var.governance_visualizer]
+}
