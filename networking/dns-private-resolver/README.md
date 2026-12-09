@@ -6,6 +6,8 @@ Deploys an **Azure DNS Private Resolver** with inbound and outbound endpoints en
 
 ## Architecture
 
+For a web app that serves internet and corporate clients under the same name, the optional split-DNS configuration creates a public Front Door alias and a private Application Gateway address. The example includes a wire-level check for both DNS views. [Configure split DNS](examples/split-dns/README.md)
+
 ```
 Resource Group
 ├── Virtual Network (10.0.0.0/16)

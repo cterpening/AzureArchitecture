@@ -28,6 +28,16 @@ param owner string = 'Network-Team'
 @description('Cost center tag value')
 param costCenter string = 'Infrastructure'
 
+@sealed()
+type SplitDns = {
+  publicZoneName: string
+  publicZoneResourceGroup: string
+  recordLabel: string
+  frontDoorHostname: string
+  gatewayPrivateIpv4: string
+}
+param splitDns SplitDns?
+
 var vnetName = 'vnet-${projectName}-${environment}-${resourceSuffix}'
 var resolverName = 'dnsresolver-${projectName}-${resourceSuffix}'
 var logAnalyticsName = 'log-${projectName}-${environment}-${resourceSuffix}'
@@ -121,7 +131,6 @@ resource inboundEndpoint 'Microsoft.Network/dnsResolvers/inboundEndpoints@2022-0
       }
     ]
   }
-  dependsOn: [vnet]
 }
 
 resource outboundEndpoint 'Microsoft.Network/dnsResolvers/outboundEndpoints@2022-07-01' = {
@@ -134,7 +143,6 @@ resource outboundEndpoint 'Microsoft.Network/dnsResolvers/outboundEndpoints@2022
       id: resourceId('Microsoft.Network/virtualNetworks/subnets', vnetName, 'snet-dns-outbound')
     }
   }
-  dependsOn: [vnet]
 }
 
 resource forwardingRuleset 'Microsoft.Network/dnsForwardingRulesets@2022-07-01' = {
@@ -177,3 +185,16 @@ output dnsResolverId string = dnsResolver.id
 output inboundEndpointId string = inboundEndpoint.id
 output forwardingRulesetId string = forwardingRuleset.id
 output logAnalyticsWorkspaceId string = logAnalytics.id
+
+module appDns './split-dns.bicep' = if (splitDns != null) {
+  name: 'app-dns-${uniqueString(resourceGroup().id, splitDns!.recordLabel, splitDns!.publicZoneName)}'
+  params: {
+    publicZoneName: splitDns!.publicZoneName
+    publicZoneResourceGroup: splitDns!.publicZoneResourceGroup
+    recordLabel: splitDns!.recordLabel
+    frontDoorHostname: splitDns!.frontDoorHostname
+    gatewayPrivateIpv4: splitDns!.gatewayPrivateIpv4
+    resolverVnetId: vnet.id
+    tags: commonTags
+  }
+}
