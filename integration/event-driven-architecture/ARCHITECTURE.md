@@ -163,7 +163,7 @@ Duplicate Detection: Enabled
 
 **Configuration**:
 ```hcl
-Runtime: .NET 8 Isolated
+Runtime: .NET 11 isolated
 Plan: one Linux FC1 plan per .NET 11 isolated worker
 Timeout: 5 minutes (Consumption) or 30 minutes (Premium)
 Max Instances: 200 (Consumption) or configured (Premium)

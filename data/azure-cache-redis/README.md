@@ -90,7 +90,7 @@ az deployment group create \
 
 - Private endpoint for Redis not configured — add `azurerm_private_endpoint` for VNet-connected scenarios
 - Redis Cluster mode (sharding) not configured — available in Premium C3+
-- Azure Managed Redis (preview) not covered — successor service
+- Azure Managed Redis is the generally available successor service. [Microsoft lifecycle and release notes](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-whats-new)
 
 ## Runtime upgrade
 

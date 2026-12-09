@@ -29,7 +29,7 @@ Users (web browser or AVD client)
 │  │  snet-sessionhosts  10.20.1.0/24                               │  │
 │  │                                                                │  │
 │  │  vm-avd-01  vm-avd-02  ...  vm-avd-N                          │  │
-│  │  Windows 11 23H2 AVD multi-session                             │  │
+│  │  Windows 11 25H2 AVD multi-session                             │  │
 │  │  Size: Standard_D4s_v4   Premium SSD OS disk                  │  │
 │  └────────────────────────────────────────────────────────────────┘  │
 │                                                                       │
@@ -79,7 +79,7 @@ Users (web browser or AVD client)
 cd compute/azure-virtual-desktop
 
 cp terraform.tfvars.example terraform.tfvars
-# Edit: set admin_password (use Key Vault reference in production)
+# Supply TF_VAR_admin_password from your secret store or an interactive Terraform prompt.
 
 terraform init
 terraform plan -out=tfplan
@@ -88,14 +88,15 @@ terraform apply tfplan
 
 ## Deployment — Bicep
 
+Set the vault resource ID and secret name in the example parameter file before running the command. ARM resolves the administrator password from that Key Vault reference.
+
 ```bash
 az group create --name rg-avdent-dev --location eastus
 
 az deployment group create \
   --resource-group rg-avdent-dev \
   --template-file bicep/main.bicep \
-  --parameters bicep/parameters.example.json \
-  --parameters adminPassword='YourSecurePassword123!'
+  --parameters bicep/parameters.example.json
 ```
 
 ## Assigning Users
@@ -142,3 +143,7 @@ az role assignment create \
 ## Terraform credentials
 
 Inject `TF_VAR_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.
+
+## Updating existing session hosts
+
+The session host image is `MicrosoftWindowsDesktop:windows-11:win11-25h2-avd:latest`. Microsoft ended Windows 11 Enterprise multi-session 23H2 servicing on November 10, 2026. Verify the 25H2 image in the deployment region and confirm your applications, policies and profile containers work on a pilot host. Changing the Terraform image reference can replace existing VMs. Add capacity, confirm host registration, use AVD drain mode and wait for sessions to end before retiring the old machines. [Windows servicing calendar](https://learn.microsoft.com/en-us/windows/release-health/supported-versions-windows-client) · [Microsoft image SKU list](https://learn.microsoft.com/en-us/azure/azure-local/manage/virtual-machine-image-azure-marketplace)

@@ -20,7 +20,8 @@ run "default_monitoring" {
 
   assert {
     condition = (
-      azurerm_linux_web_app.main.site_config[0].application_stack[0].node_version == "24-lts"
+      azurerm_linux_web_app.main.site_config[0].application_stack[0].node_version == "24-lts" &&
+      !contains(keys(azurerm_linux_web_app.main.app_settings), "WEBSITE_NODE_DEFAULT_VERSION")
     )
     error_message = "The hosted runtime or its required settings changed."
   }
@@ -37,7 +38,8 @@ run "monitoring_opt_out" {
 
   assert {
     condition = (
-      azurerm_linux_web_app.main.site_config[0].application_stack[0].node_version == "24-lts"
+      azurerm_linux_web_app.main.site_config[0].application_stack[0].node_version == "24-lts" &&
+      !contains(keys(azurerm_linux_web_app.main.app_settings), "WEBSITE_NODE_DEFAULT_VERSION")
     )
     error_message = "The hosted runtime or its required settings changed."
   }

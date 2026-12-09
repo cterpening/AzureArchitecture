@@ -89,7 +89,7 @@ resource redisCache 'Microsoft.Cache/redis@2023-08-01' = {
     }
     enableNonSslPort: false
     minimumTlsVersion: '1.2'
-    redisVersion: '7'
+    redisVersion: '6'
     publicNetworkAccess: 'Disabled'
     redisConfiguration: {
       'maxmemory-policy': 'allkeys-lru'

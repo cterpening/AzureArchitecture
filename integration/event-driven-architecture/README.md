@@ -62,7 +62,7 @@ This solution implements a comprehensive event-driven architecture with the foll
 - Azure CLI or PowerShell
 - Terraform >= 1.3 (for Terraform deployment)
 - Azure Bicep CLI (for Bicep deployment)
-- .NET 8 SDK (for Function app development)
+- .NET 11 SDK (for Function app development)
 
 ## Deployment
 

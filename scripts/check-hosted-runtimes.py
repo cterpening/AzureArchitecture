@@ -32,6 +32,18 @@ def check_stack(binary, starter):
         raise RuntimeError(result.stderr)
     template = json.loads(result.stdout)
     resources = template["resources"].values() if isinstance(template["resources"], dict) else template["resources"]
+    if starter == "compute/azure-virtual-desktop":
+        hosts = [item for item in resources if item["type"] == "Microsoft.Compute/virtualMachines"]
+        expected = {"publisher": "MicrosoftWindowsDesktop", "offer": "windows-11",
+                    "sku": "win11-25h2-avd", "version": "latest"}
+        if len(hosts) != 1 or hosts[0]["properties"]["storageProfile"]["imageReference"] != expected:
+            raise ValueError("Unexpected Windows multi-session image in the AVD host loop.")
+        return
+    if starter == "database/managed-redis":
+        caches = [item["properties"] for item in resources if item["type"] == "Microsoft.Cache/redis"]
+        if len(caches) != 1 or caches[0]["sku"]["name"] != "Premium" or caches[0]["redisVersion"] != "6":
+            raise ValueError("The existing classic Premium Redis estate must use the supported engine.")
+        return
     if starter in WORKFLOW_HOSTS:
         sites = [resource for resource in resources if resource["type"].lower() == "microsoft.web/sites"]
         if len(sites) != 1 or "workflowapp" not in sites[0]["kind"].lower():
@@ -52,8 +64,8 @@ if __name__ == "__main__":
     cli.add_argument("--bicep", default="bicep")
     args = cli.parse_args()
     with ThreadPoolExecutor(max_workers=3) as pool:
-        list(pool.map(lambda starter: check_stack(args.bicep, starter), [*STACKS, *WORKFLOW_HOSTS]))
+        list(pool.map(lambda starter: check_stack(args.bicep, starter), [*STACKS, *WORKFLOW_HOSTS, "compute/azure-virtual-desktop", "database/managed-redis"]))
     config = ROOT / "web/static-website/examples/staticwebapp.config.json"
     if json.loads(config.read_text(encoding="utf-8"))["platform"]["apiRuntime"] != "node:22":
         raise ValueError("Static Web Apps managed API must select Node 22.")
-    print(f"{len(STACKS)} compiled application stacks, two Windows workflow hosts and the Static Web Apps managed API sample passed.")
+    print(f"{len(STACKS)} compiled application stacks, two Windows workflow hosts, AVD, classic Redis and the Static Web Apps managed API sample passed.")

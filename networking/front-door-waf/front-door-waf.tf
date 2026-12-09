@@ -157,7 +157,6 @@ resource "azurerm_linux_web_app" "main" {
 
   app_settings = {
     APPLICATIONINSIGHTS_CONNECTION_STRING = one(azurerm_application_insights.main[*].connection_string)
-    WEBSITE_NODE_DEFAULT_VERSION          = "~18"
   }
 
   identity {

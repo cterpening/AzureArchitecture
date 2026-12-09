@@ -15,11 +15,11 @@ Remote work and hybrid work scenarios require a secure, managed virtual desktop 
 
 **Rationale**: BreadthFirst minimises the number of sessions per VM, improving responsiveness. DepthFirst fills one VM before moving to the next — appropriate for cost optimisation in environments with predictable usage patterns.
 
-### AD-002: Windows 11 23H2 AVD Multi-Session Image
+### AD-002: Windows 11 25H2 AVD Multi-Session Image
 
-**Decision**: Use `MicrosoftWindowsDesktop/windows-11/win11-23h2-avd` as the base image.
+**Decision**: Use `MicrosoftWindowsDesktop/windows-11/win11-25h2-avd` as the base image.
 
-**Rationale**: The AVD-optimised image includes FSLogix agent, Teams media optimisation, and performance tuning for multi-session scenarios. Windows 11 23H2 is the current recommended baseline.
+**Rationale**: The AVD-optimised image includes FSLogix agent, Teams media optimisation, and performance tuning for multi-session scenarios. Windows 11 Enterprise multi-session 25H2 receives updates through October 10, 2028. [Windows servicing calendar](https://learn.microsoft.com/en-us/windows/release-health/supported-versions-windows-client)
 
 ### AD-003: FSLogix on Azure Files with AAD Kerberos
 

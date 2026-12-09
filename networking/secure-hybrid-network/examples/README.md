@@ -263,7 +263,7 @@ az network route-table route create \
 az vm create \
   --resource-group rg-secure-hybrid-prod \
   --name vm-test \
-  --image UbuntuLTS \
+  --image Canonical:ubuntu-24_04-lts:server:latest \
   --subnet <internal-subnet-id> \
   --admin-username azureuser \
   --generate-ssh-keys

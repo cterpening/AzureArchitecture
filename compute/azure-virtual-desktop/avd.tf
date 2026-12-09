@@ -94,7 +94,7 @@ resource "azurerm_windows_virtual_machine" "session_hosts" {
   source_image_reference {
     publisher = "MicrosoftWindowsDesktop"
     offer     = "windows-11"
-    sku       = "win11-23h2-avd"
+    sku       = "win11-25h2-avd"
     version   = "latest"
   }
 }
