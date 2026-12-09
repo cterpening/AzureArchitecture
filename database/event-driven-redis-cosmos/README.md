@@ -2,6 +2,8 @@
 
 This starter implements the read and write paths in Microsoft's reference architecture. An authenticated Python API on App Service reads through Azure Managed Redis and commits writes to Cosmos DB. A separate Azure Function consumes the committed change feed and updates the cache. The API can return the previous version between a successful write and the asynchronous refresh. [Azure Architecture Center design](https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/event-driven-cache-updates-azure-managed-redis-cosmos-db) · [Cache, retry and recovery contracts](ARCHITECTURE.md)
 
+**Catalog ID** `database-event-driven-redis-cosmos` · **Category** Database · **Status** In progress. Terraform, Bicep and the Python workflow passed local checks. Azure deployment verification is pending.
+
 | Resource | Default in both templates |
 | --- | --- |
 | Source | Single-region Cosmos DB for NoSQL, strong consistency, 400 shared RU/s across the `items`, `leases` and `failures` containers |
@@ -22,7 +24,7 @@ Create a single-tenant Microsoft Entra API registration with v2 access tokens an
 ```sh
 terraform init
 terraform validate
-terraform plan
+terraform plan -out=cache.tfplan
 ```
 
 **Bicep.** Copy the [sample parameters](bicep/parameters.bicepparam) to `bicep/my.bicepparam`, replace its example values and run the following from this directory. Supply the selected resource group as `RG` in your shell. [Bicep entry point](bicep/main.bicep)
@@ -31,11 +33,21 @@ terraform plan
 az deployment group what-if --resource-group "$RG" --parameters bicep/my.bicepparam
 ```
 
-After reviewing the preview, deploy using one entry point. Terraform and Bicep use the same resource names for a given prefix, so choose a single owner for each deployment. The S1 plan, Managed Redis capacity, Cosmos RU/s and storage, private endpoints and monitoring incur charges. Cosmos data-plane diagnostic costs grow with request volume. Terraform's `enable_monitoring` and `enable_high_availability` correspond to Bicep's `enableMonitoring` and `enableHighAvailability`.
+After reviewing the preview, apply the Terraform plan with `terraform apply cache.tfplan` or create the Bicep deployment with `az deployment group create --resource-group "$RG" --parameters bicep/my.bicepparam`. Choose one owner for a given prefix because both entry points use the same resource names.
+
+## Customize the deployment
+
+| Setting | Terraform | Bicep | Effect |
+| --- | --- | --- | --- |
+| Region and ownership | `location`, `tags` | `location`, `tags` | The region defaults to `eastus2`. Override the sample owner, cost center and data classification for your workload. |
+| Redis availability | `enable_high_availability` | `enableHighAvailability` | Enabled by default. Turning it off reduces resilience during cache failures. |
+| Monitoring | `enable_monitoring` | `enableMonitoring` | Enabled by default. A fresh deployment with this option off omits the workspace, Application Insights and diagnostic exports. |
+
+The S1 plan, Managed Redis capacity, Cosmos RU/s and storage, private endpoints and monitoring incur charges. Cosmos data-plane diagnostic costs grow with request volume. When disabling monitoring in an existing deployment, review Terraform's planned removals or check the resources retained by incremental Bicep deployment. Preserve required telemetry before removal.
 
 ## Publish and exercise the application
 
-Infrastructure provisioning creates two hosts. Publish the [application files](app/) after identity grants and private DNS have propagated. The checkout includes a Python 3.12 web application and a Functions v4 Cosmos trigger. Both hosts use the shared [cache update code](app/cache.py). Set `API_APP` and `FUNCTION_APP` to the deployment's output names.
+Infrastructure provisioning creates two hosts. Publish the [application files](app/) after identity grants and private DNS have propagated. The checkout includes a Python 3.12 web application and a Functions v4 Cosmos trigger. Both hosts use the shared [cache update code](app/cache.py). Set `API_APP` and `FUNCTION_APP` from Terraform outputs `web_app_name` and `function_app_name`, or from Bicep outputs `webAppName` and `functionAppName`.
 
 ```sh
 cd app
@@ -48,7 +60,8 @@ az functionapp deployment source config-zip --resource-group "$RG" --name "$FUNC
 Obtain a v2 bearer access token for your registered API from a caller with the assigned role. Set `TOKEN` from that caller's sign-in session. In a shell with `curl`, write an item, read it, then soft-delete it.
 
 ```sh
-url="https://$API_APP.azurewebsites.net/items/example"
+api_host=$(az webapp show --resource-group "$RG" --name "$API_APP" --query defaultHostName -o tsv)
+url="https://$api_host/items/example"
 curl --fail-with-body -X PUT "$url" -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"value":{"name":"example"}}'
 curl --fail-with-body "$url" -H "Authorization: Bearer $TOKEN"
 curl --fail-with-body -X DELETE "$url" -H "Authorization: Bearer $TOKEN"
@@ -71,4 +84,4 @@ bicep build bicep/main.bicep --stdout
 python bicep/tests/validate.py --bicep bicep
 ```
 
-On December 9, 2026, 12 Python tests, two Terraform mock plans and two Bicep snapshots passed locally with Python 3.12.13, Terraform 1.13.5, AzureRM 4.58.0, AzAPI 1.15.0 and Bicep 0.49.2. The application and test dependencies passed compatibility checks. Verify real Entra tokens and refresh, private DNS, Redis script permissions, change-feed checkpointing, diagnostics, quota, recovery and alert delivery in the target environment. This validation used no Azure deployment.
+On December 9, 2026, 12 Python tests, two Terraform mock plans and two Bicep snapshots passed locally with Python 3.12.13, Terraform 1.13.5, AzureRM 4.58.0, AzAPI 1.15.0 and Bicep 0.49.2. The infrastructure checks cover revision `8fcd0ec9`. The Python checks include token failure handling added in `4d7ac04f`. The application and test dependencies passed compatibility checks. Verify real Entra tokens and refresh, private DNS, Redis script permissions, change-feed checkpointing, diagnostics, quota, recovery and alert delivery in the target environment. This validation used no Azure deployment.
