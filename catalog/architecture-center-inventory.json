@@ -2090,10 +2090,10 @@
         },
         "verification": {
           "date": "2026-12-09",
-          "evidence_commit": "b3313d8f94bf5de234d803d6ea1f1b0fba416573",
+          "evidence_commit": "dc43265bf5e6f1c348e97f8ff408f340bcdcd163",
           "terraform_test": "database/cache-aside-redis-postgresql/tests/infra.tftest.hcl",
           "bicep_test": "database/cache-aside-redis-postgresql/bicep/tests/validate.py",
-          "local_checks": "Three Terraform mock plans, three Bicep cases, four signed-token and API cases, and six integration cases using Redis 8.12.2 and PostgreSQL 17.12 covering concurrency, TTL, rollback, outages and replay.",
+          "local_checks": "Three Terraform and three Bicep cases, four API/unit cases and nine integration cases using PostgreSQL and Redis passed. The real Redis Entra credential wrapper exercised acquisition errors. Reads fell back to the database, writes committed and pending invalidations were replayed.",
           "sandbox_deployment": "not_verified"
         }
       },
@@ -3947,10 +3947,10 @@
         },
         "verification": {
           "date": "2026-12-09",
-          "evidence_commit": "685897d7d86e2eb56d309d278a6664a22e4aa3e3",
+          "evidence_commit": "c4bc9f9a499e53bf898d185a119e75d0238980ec",
           "terraform_test": "compute/quantum-classical-integration/tests/workspace.tftest.hcl",
           "bicep_test": "compute/quantum-classical-integration/bicep/tests/validate.py",
-          "local_checks": "Three Terraform mock plans, two Bicep snapshots and a shared-key negative test, plus seven offline QDK and real SDK transport tests including circuit simulation, job submission, replay and failure handling.",
+          "local_checks": "Three Terraform mock plans, two Bicep snapshots and a shared-key negative test, plus seven offline QDK/SDK tests. The transport tests checked the IonQ Base profile in the actual uploaded QIR for both parities.",
           "sandbox_deployment": "not_verified"
         }
       },
@@ -8174,10 +8174,10 @@
         },
         "verification": {
           "date": "2026-12-09",
-          "evidence_commit": "3003444c5f69a723e58ea301b0884d2ab030ede4",
+          "evidence_commit": "1e25050efe99ded409e0da8e7b174da14c4f1256",
           "terraform_test": "networking/nat-gateway-secure-egress/tests/private-vm.tftest.hcl",
           "bicep_test": "networking/nat-gateway-secure-egress/bicep/tests/validate.py",
-          "local_checks": "Seven native Terraform plans passed across the starter. Three Bicep tests covered four deployment scenarios for the default network, enabled VM and rejected credentials. No Azure VM was provisioned.",
+          "local_checks": "Eight native Terraform plans and a stateful watcher adoption test passed. Four Bicep tests covered five scenarios for the network, VM, monitoring and credentials. A resource-specific Bastion audit setting is enabled for the monitored VM. No Azure VM was provisioned.",
           "sandbox_deployment": "not_verified"
         }
       },
