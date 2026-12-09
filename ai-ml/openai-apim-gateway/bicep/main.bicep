@@ -244,6 +244,70 @@ resource chat 'Microsoft.ApiManagement/service/apis/operations@2024-05-01' = {
   dependsOn: [apiPolicy]
 }
 // ---------------------------------------------------------------------------
+@minLength(36)
+@maxLength(36)
+type applicationGuid = string
+
+@sealed()
+type externalEntraConfig = {
+  tenantId: applicationGuid
+  audience: applicationGuid
+  clientId: applicationGuid
+}
+
+@description('External tenant, API audience and permitted client application GUIDs. Null leaves /openai-entra disabled.')
+param externalEntra externalEntraConfig?
+
+var externalPolicyText = loadTextContent('../entra-policy.xml')
+var externalPolicyTenant = replace(externalPolicyText, '__TENANT_ID__', uriComponent(toLower(externalEntra.?tenantId ?? '')))
+var externalPolicyAudience = replace(externalPolicyTenant, '__AUDIENCE__', uriComponent(toLower(externalEntra.?audience ?? '')))
+var externalPolicyClient = replace(externalPolicyAudience, '__CLIENT_ID__', uriComponent(toLower(externalEntra.?clientId ?? '')))
+
+resource apimInferenceRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (externalEntra != null) {
+  scope: openAiAccount
+  name: guid(openAiAccount.id, apim.id, 'Cognitive Services OpenAI User')
+  properties: {
+    principalId: apim.identity.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd')
+  }
+}
+
+resource entraApi 'Microsoft.ApiManagement/service/apis@2024-05-01' = if (externalEntra != null) {
+  parent: apim
+  name: 'azure-openai-entra'
+  properties: {
+    displayName: 'Azure OpenAI with external Entra authentication'
+    path: 'openai-entra'
+    protocols: ['https']
+    subscriptionRequired: false
+    serviceUrl: uri(openAiAccount.properties.endpoint, '/openai')
+    apiType: 'http'
+  }
+}
+
+resource entraPolicy 'Microsoft.ApiManagement/service/apis/policies@2024-05-01' = if (externalEntra != null) {
+  parent: entraApi
+  name: 'policy'
+  properties: {
+    format: 'rawxml'
+    value: replace(externalPolicyClient, '__TOKEN_LIMIT__', string(tokenLimitPerMinute))
+  }
+  dependsOn: [apimInferenceRole]
+}
+
+resource entraChat 'Microsoft.ApiManagement/service/apis/operations@2024-05-01' = if (externalEntra != null) {
+  parent: entraApi
+  name: 'chatcompletions_create'
+  properties: {
+    displayName: 'Create a chat completion with an application token'
+    method: 'POST'
+    urlTemplate: '/deployments/gpt-4o/chat/completions'
+    request: { queryParameters: [{ name: 'api-version', type: 'string', required: true }] }
+  }
+  dependsOn: [entraPolicy]
+}
+
 // Diagnostic settings
 // ---------------------------------------------------------------------------
 

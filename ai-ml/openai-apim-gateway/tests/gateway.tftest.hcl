@@ -32,6 +32,7 @@ run "token_metadata_without_message_content" {
 
   assert {
     condition = (
+      length(azurerm_api_management_api.entra) == 0 && length(azurerm_role_assignment.apim_inference) == 0 &&
       azurerm_api_management_api.openai.path == "openai" && azurerm_api_management_api.openai.subscription_required &&
       azurerm_api_management_api.openai.service_url == "https://lab.openai.azure.com/openai" &&
       azurerm_api_management_api_operation.chat.url_template == "/deployments/{deployment-id}/chat/completions" &&
@@ -61,6 +62,45 @@ run "token_metadata_without_message_content" {
     )
     error_message = "Default logging must collect resource-specific gateway and usage records without content capture."
   }
+}
+
+run "external_tenant_uses_separate_credential_boundary" {
+  command = plan
+  variables {
+    external_entra = {
+      tenant_id = "00000000-0000-0000-0000-000000000011"
+      audience  = "00000000-0000-0000-0000-000000000022"
+      client_id = "00000000-0000-0000-0000-000000000033"
+    }
+    token_limit_per_minute = 1800
+  }
+  assert {
+    condition = (
+      azurerm_api_management_api.openai.subscription_required &&
+      !azurerm_api_management_api.entra[0].subscription_required &&
+      azurerm_api_management_api.entra[0].path == "openai-entra" &&
+      azurerm_api_management_api.entra[0].service_url == "https://lab.openai.azure.com/openai" &&
+      azurerm_api_management_api_operation.entra_chat[0].url_template == "/deployments/gpt-4o/chat/completions" &&
+      azurerm_role_assignment.apim_inference[0].role_definition_name == "Cognitive Services OpenAI User" &&
+      azurerm_role_assignment.apim_inference[0].scope == azurerm_cognitive_account.openai.id &&
+      azurerm_api_management_api_policy.entra[0].xml_content == replace(replace(replace(replace(
+        file("entra-policy.xml"), "__TENANT_ID__", var.external_entra.tenant_id), "__AUDIENCE__", var.external_entra.audience),
+      "__CLIENT_ID__", var.external_entra.client_id), "__TOKEN_LIMIT__", "1800")
+    )
+    error_message = "The external tenant route needs its own trust policy and an account-scoped inference identity."
+  }
+}
+
+run "reject_ambiguous_tenant" {
+  command = plan
+  variables {
+    external_entra = {
+      tenant_id = "common"
+      audience  = "00000000-0000-0000-0000-000000000022"
+      client_id = "00000000-0000-0000-0000-000000000033"
+    }
+  }
+  expect_failures = [var.external_entra]
 }
 
 run "approved_bounded_content_audit" {

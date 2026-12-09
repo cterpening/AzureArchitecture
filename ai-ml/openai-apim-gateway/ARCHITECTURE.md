@@ -14,6 +14,18 @@ flowchart LR
 
 The two limits measure different things. The request counter increments for successful responses. The token policy estimates prompt tokens for admission, uses backend usage when available and can return 429. Regional quota and backend throttling still apply. APIM rate limiting is distributed and is unsuitable as an exact accounting mechanism. [Token policy semantics](https://learn.microsoft.com/en-us/azure/api-management/llm-token-limit-policy)
 
+## External tenant authentication
+
+```mermaid
+flowchart LR
+    Client["Federated workload"] -->|Signed assertion| Tenant["Client tenant"]
+    Tenant -->|Gateway audience and application role| Client
+    Client -->|Bearer token| API["APIM external Entra API"]
+    API -->|APIM managed identity in resource tenant| OpenAI["Primary Azure OpenAI deployment"]
+```
+
+The external route binds the tenant, audience, client ID, app-only token type and application role before forwarding. The gateway replaces inbound credentials with an inference token for its own identity. Keep policy editing and the API's app role assignments restricted to their respective owners. [Setup, local checks and adoption](EXTERNAL_AUTH.md)
+
 ## Collection and attribution
 
 The APIM diagnostic export delivers resource-specific gateway request logs and language-model usage records to one Log Analytics workspace. The API-level Azure Monitor logger samples 100 percent of requests. General HTTP body capture is zero on the frontend and the backend. No general HTTP headers are selected. The query-string subscription key is masked and full client IP logging is disabled for this API diagnostic. The default LLM diagnostic activates token metadata and omits prompt/completion capture settings. In an existing tenant, inspect inherited policies and independently managed loggers for any additional collection.

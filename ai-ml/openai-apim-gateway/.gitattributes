@@ -1,2 +1,2 @@
-gateway-policy.xml text eol=lf
+*-policy.xml text eol=lf
 queries/*.kql text eol=lf

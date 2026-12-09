@@ -6,6 +6,8 @@ This starter publishes one subscription-protected Azure OpenAI chat operation. A
 
 It implements the single-gateway, single-OpenAI-account usage and optional audit paths from Microsoft's advanced gateway monitoring guide. Private endpoints, multiple backends, cross-workspace aggregation, charge rates, invoice reconciliation and model evaluation pipelines are outside this starter. [Microsoft architecture guide](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/generative-ai-gateway-monitoring) · [Implementation details](ARCHITECTURE.md)
 
+The opt-in [external Entra authentication variant](EXTERNAL_AUTH.md) adds a separate route for an application in a designated tenant. APIM validates its token and uses a managed identity for inference.
+
 ## Deployed behavior
 
 | Setting | Enabled behavior |

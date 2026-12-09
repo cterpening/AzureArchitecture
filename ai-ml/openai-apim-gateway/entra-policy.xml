@@ -1,0 +1,27 @@
+<policies>
+  <inbound>
+    <base />
+    <validate-azure-ad-token tenant-id="__TENANT_ID__" header-name="Authorization"
+      failed-validation-httpcode="401" failed-validation-error-message="A permitted application token is required.">
+      <client-application-ids><application-id>__CLIENT_ID__</application-id></client-application-ids>
+      <audiences><audience>__AUDIENCE__</audience></audiences>
+      <required-claims>
+        <claim name="ver" match="all"><value>2.0</value></claim>
+        <claim name="idtyp" match="all"><value>app</value></claim>
+        <claim name="roles" match="any"><value>Model.Invoke</value></claim>
+      </required-claims>
+    </validate-azure-ad-token>
+    <rate-limit-by-key calls="60" renewal-period="60" counter-key="entra:__TENANT_ID__:__CLIENT_ID__" />
+    <llm-token-limit counter-key="entra:__TENANT_ID__:__CLIENT_ID__" tokens-per-minute="__TOKEN_LIMIT__"
+      estimate-prompt-tokens="true" remaining-tokens-header-name="x-remaining-tokens" />
+    <set-header name="Authorization" exists-action="delete" />
+    <set-header name="api-key" exists-action="delete" />
+    <set-header name="Ocp-Apim-Subscription-Key" exists-action="delete" />
+    <set-query-parameter name="subscription-key" exists-action="delete" />
+    <set-query-parameter name="api-key" exists-action="delete" />
+    <authentication-managed-identity resource="https://cognitiveservices.azure.com" ignore-error="false" />
+  </inbound>
+  <backend><base /></backend>
+  <outbound><base /></outbound>
+  <on-error><base /></on-error>
+</policies>

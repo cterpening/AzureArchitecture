@@ -98,6 +98,38 @@ def check(resources, enabled, content, limit):
         assert saved["properties"]["query"] == (ROOT / "queries" / f"{name}.kql").read_text()
 
 
+def check_external(resources, tenant, audience, client):
+    def named(suffix):
+        result, = [r for r in resources if r["name"].endswith(suffix)]
+        return result
+
+    api = named("/azure-openai-entra")["properties"]
+    assert api["path"] == "openai-entra" and api["subscriptionRequired"] is False
+    operation = named("/azure-openai-entra/chatcompletions_create")["properties"]
+    assert operation["method"] == "POST" and operation["urlTemplate"] == "/deployments/gpt-4o/chat/completions"
+    role, = [r for r in resources if r["type"] == "Microsoft.Authorization/roleAssignments"
+             and r["properties"]["roleDefinitionId"].endswith("/5e0bd9bd-7b93-4f28-af87-19fc36ad61bd")]
+    assert "/providers/Microsoft.CognitiveServices/accounts/" in role["id"]
+    root = ET.fromstring(named("/azure-openai-entra/policy")["properties"]["value"])
+    inbound = root.find("inbound")
+    assert inbound[1].tag == "validate-azure-ad-token"
+    validation = inbound[1]
+    assert validation.attrib["tenant-id"] == tenant
+    assert validation.attrib["header-name"] == "Authorization" and validation.attrib["failed-validation-httpcode"] == "401"
+    assert validation.findtext("client-application-ids/application-id") == client
+    assert validation.findtext("audiences/audience") == audience
+    assert {c.get("name"): c.findtext("value") for c in validation.findall("required-claims/claim")} == {
+        "ver": "2.0", "idtyp": "app", "roles": "Model.Invoke"}
+    assert inbound.find("rate-limit-by-key").get("counter-key") == f"entra:{tenant}:{client}"
+    assert inbound.find("llm-token-limit").get("tokens-per-minute") == "1800"
+    assert {(h.get("name"), h.get("exists-action")) for h in inbound.findall("set-header")} == {
+        ("Authorization", "delete"), ("api-key", "delete"), ("Ocp-Apim-Subscription-Key", "delete")}
+    assert {q.get("name") for q in inbound.findall("set-query-parameter") if q.get("exists-action") == "delete"} == {
+        "api-key", "subscription-key"}
+    assert inbound[-1].tag == "authentication-managed-identity"
+    assert inbound[-1].attrib == {"resource": "https://cognitiveservices.azure.com", "ignore-error": "false"}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bicep", default="bicep")
@@ -106,21 +138,24 @@ def main():
         temp = Path(temp)
         directory = temp / "bicep"
         directory.mkdir()
-        for name in ["gateway-policy.xml", "http-log-settings.json"]:
+        for name in ["gateway-policy.xml", "entra-policy.xml", "http-log-settings.json"]:
             shutil.copyfile(ROOT / name, temp / name)
         shutil.copytree(ROOT / "queries", temp / "queries")
         shutil.copyfile(ROOT / "bicep/main.bicep", directory / "main.bicep")
         arm = directory / "main.json"
         cli(binary, "build", directory / "main.bicep", "--outfile", arm)
         decl = json.loads(arm.read_text())["resources"]
-        named, = [r for r in decl if r["type"].endswith("/namedValues") and r["properties"]["displayName"] == "openai-api-key"]
-        assert any("roleAssignments" in dep for dep in named["dependsOn"]) and any("/vaults/secrets" in dep for dep in named["dependsOn"])
-        api_policy, = [r for r in decl if r["type"].endswith("/apis/policies")]
-        assert any("/namedValues" in dep and "openai-api-key" in dep for dep in api_policy["dependsOn"])
+        assert {"apimKvRole", "backendSecret"} <= set(decl["namedValueKey"]["dependsOn"])
+        assert "namedValueKey" in decl["apiPolicy"]["dependsOn"]
+        assert "apimInferenceRole" in decl["entraPolicy"]["dependsOn"]
+        assert "entraPolicy" in decl["entraChat"]["dependsOn"]
         sample = {k:v["value"] for k, v in json.loads((ROOT / "bicep/parameters.example.json").read_text())["parameters"].items()}
         check(evaluate(binary, directory, "sample", sample), True, False, 10000)
         check(evaluate(binary, directory, "content", {**sample, "captureMessageContent": True, "tokenLimitPerMinute": 2500}), True, True, 2500)
         check(evaluate(binary, directory, "disabled", {**sample, "enableMonitoring": False, "captureMessageContent": True}), False, False, 10000)
+        config = {key: f"00000000-0000-0000-0000-0000000000{v}" for key, v in [("tenantId", 11), ("audience", 22), ("clientId", 33)]}
+        resources = evaluate(binary, directory, "external", {**sample, "externalEntra": config, "tokenLimitPerMinute": 1800})
+        check_external(resources, config["tenantId"], config["audience"], config["clientId"])
         xml = (ROOT / "gateway-policy.xml").read_text().replace("__TOKEN_LIMIT__", "10000")
         try:
             policy_contract(xml.replace("&amp;&amp;", "&&"), 10000)
@@ -128,7 +163,7 @@ def main():
             pass
         else:
             raise AssertionError("Invalid XML escaped the policy check")
-    print("Bicep compiled; three ARM snapshots, shared policy assertions and malformed XML negative control passed.")
+    print("Bicep compiled; four ARM snapshots, shared policy assertions and malformed XML negative control passed.")
 
 
 if __name__ == "__main__":
