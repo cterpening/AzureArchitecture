@@ -13,6 +13,13 @@ ROOT = Path(__file__).resolve().parents[1]
 EXCEPTIONS = Path(__file__).with_name("caf-diagnostic-exceptions.json")
 TAGS = ("Environment", "Workload", "ManagedBy", "Owner", "CostCenter", "DataClassification")
 SUPPORT = {"azurerm_resource_group", "azurerm_user_assigned_identity", "azurerm_log_analytics_workspace"}
+# These four network resources expose no workload identity. Review again if the module grows.
+IDENTITY_EXCEPTIONS = {
+    "networking/network-security-module": {
+        "azurerm_virtual_network", "azurerm_network_security_group",
+        "azurerm_monitor_diagnostic_setting", "azurerm_network_watcher_flow_log",
+    },
+}
 RESOURCE = re.compile(r'(?m)^\s*resource\s+"([^"]+)"\s+"[^"]+"\s*\{')
 ARM_TYPE = re.compile(r'(?im)^\s*"?type"?\s*[:=]\s*"(Microsoft\.[^"]+)"')
 AZAPI = re.compile(r'(?m)^[ \t]*resource\s+"azapi_resource"\s+"[^"]+"\s*\{')
@@ -53,7 +60,7 @@ def has_azapi_diagnostics(content):
     return False
 
 
-def starter_checks(directory, exception):
+def starter_checks(directory, exception, identity_exception=None):
     # Terraform evaluates the .tf files directly in a module. A child's identity
     # or diagnostic setting cannot establish that the parent declares one.
     content = "\n".join(f.read_text(encoding="utf-8-sig") for f in sorted(directory.glob("*.tf")))
@@ -63,6 +70,9 @@ def starter_checks(directory, exception):
     resources = set(RESOURCE.findall(content))
     arm_types = set(ARM_TYPE.findall(content))
     identity = "azurerm_user_assigned_identity" in resources or bool(IDENTITY.search(content))
+    identity_status = "Declared" if identity else "Missing"
+    if not identity and resources == identity_exception and not re.search(r'(?m)^\s*module\s+"', content):
+        identity_status = "Reviewed exception"
     # Management-group settings can be declared through the dedicated ARM API.
     diagnostic = "azurerm_monitor_diagnostic_setting" in resources or has_azapi_diagnostics(content)
     status = "Declared" if diagnostic else "Missing"
@@ -76,21 +86,23 @@ def starter_checks(directory, exception):
                 and ("requires" not in exception or re.search(exception["requires"], content))
                 and not re.search(r'(?m)^\s*module\s+"', content)):
             status = "Reviewed exception"
-    return missing, identity, status
+    return missing, identity_status, status
 
 
 def scan(root, report, fail_on_gap):
     exceptions = json.loads(EXCEPTIONS.read_text(encoding="utf-8"))
-    results = {path.as_posix(): starter_checks(root / path, exceptions.get(path.as_posix()))
+    results = {path.as_posix(): starter_checks(root / path, exceptions.get(path.as_posix()),
+                                               IDENTITY_EXCEPTIONS.get(path.as_posix()))
                for path in sorted(starter_roots(root))}
     total = len(results)
     gaps = [path for path, (missing, identity, status) in results.items()
-            if missing or not identity or status == "Missing"]
+            if missing or identity == "Missing" or status == "Missing"]
     passing = total - len(gaps)
     reviewed = [path for path in results if results[path][2] == "Reviewed exception"]
     declared = sum(status == "Declared" for _, _, status in results.values())
     tags = sum(not missing for missing, _, _ in results.values())
-    identities = sum(identity for _, identity, _ in results.values())
+    identities = sum(identity == "Declared" for _, identity, _ in results.values())
+    identity_exceptions = sum(identity == "Reviewed exception" for _, identity, _ in results.values())
     summary = f"{passing} / {total} starters passed the applicable source checks."
     lines = [
         "# CAF Compliance Scan Report", "", f"**Generated:** {datetime.date.today().isoformat()}", "",
@@ -100,14 +112,19 @@ def scan(root, report, fail_on_gap):
         "Resource-level tag coverage, target eligibility and operational telemetry require separate verification.",
         "", "| Check | Declared | Reviewed exceptions | Missing |", "|---|---:|---:|---:|",
         f"| All six CAF tag keys | {tags} | 0 | {total - tags} |",
-        f"| Managed identity | {identities} | 0 | {total - identities} |",
+        f"| Managed identity | {identities} | {identity_exceptions} | {total - identities - identity_exceptions} |",
         f"| Diagnostic setting | {declared} | {len(reviewed)} | {total - declared - len(reviewed)} |",
         "", "## Per-pattern results", "", "| Pattern | Tags | Managed identity | Diagnostic setting |",
         "|---|---|---|---|",
     ]
     for path, (missing, identity, status) in results.items():
         tag_status = "Missing " + ", ".join(missing) if missing else "Declared"
-        lines.append(f"| `{path}` | {tag_status} | {'Declared' if identity else 'Missing'} | {status} |")
+        lines.append(f"| `{path}` | {tag_status} | {identity} | {status} |")
+    if identity_exceptions:
+        lines.extend(["", "## Reviewed identity exception", "",
+                      "The network security module manages a VNet, security groups, diagnostic settings and "
+                      "optional existing flow logs. These resource types have no workload identity. "
+                      "Adding a resource type or child module reopens the check."])
     if reviewed:
         lines.extend(["", "## Reviewed diagnostic exceptions", "",
                       f"These decisions concern the primary workload in each starter. See Microsoft's "

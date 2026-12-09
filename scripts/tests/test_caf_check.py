@@ -61,6 +61,24 @@ class CafTests(unittest.TestCase):
     def test_empty_scan_fails(self):
         self.assertFalse(caf.scan(self.root, self.root / "scan.md", True))
 
+    def test_identity_exception_is_limited_to_reviewed_network_resources(self):
+        name = "networking/network-security-module"
+        resources = "\n".join(f'resource "{kind}" "example" {{}}'
+                              for kind in sorted(caf.IDENTITY_EXCEPTIONS[name]))
+        source = "locals {\n  tags = {\n" + TAGS + "\n  }\n}\n" + resources
+        file = self.put(f"{name}/main.tf", source)
+        report = self.root / "scan.md"
+        self.assertTrue(caf.scan(self.root, report, True))
+        self.assertIn(f"| `{name}` | Declared | Reviewed exception | Declared |",
+                      report.read_text(encoding="utf-8"))
+        for addition in ('resource "azurerm_linux_web_app" "added" {}', 'module "child" { source = "./child" }'):
+            with self.subTest(addition=addition):
+                file.write_text(source + "\n" + addition)
+                self.assertFalse(caf.scan(self.root, report, True))
+        file.write_text(source)
+        self.put("other/network/main.tf", source)
+        self.assertFalse(caf.scan(self.root, report, True))
+
     def test_reviewed_exception_requires_current_workload(self):
         name = "devops/azure-dashboard"
         file = self.put(f"{name}/main.tf", 'resource "azurerm_dashboard" "main" {}\n' + IDENTITY)
