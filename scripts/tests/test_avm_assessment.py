@@ -34,6 +34,22 @@ class AvmAssessmentTests(unittest.TestCase):
         self.assertEqual(result[0], "Manual")
         self.assertEqual(result[-1]["Microsoft.Fabric/capacities"]["match"], "declaration-unconfirmed")
 
+    def test_reports_real_pins_and_terraform_submodule_urls(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            entry = root / "main.tf"
+            entry.write_text('module "gateway" {\n  source = "Azure/avm-test/azurerm//modules/gateway"\n  version = "1.2.3"\n}\n')
+            pins = ASSESS["implementation_pins"](entry, {entry})
+            self.assertEqual(pins, [{"source": "Azure/avm-test/azurerm//modules/gateway", "version": "1.2.3"}])
+            self.assertEqual(ASSESS["pin_url"](**pins[0]),
+                             "https://registry.terraform.io/modules/Azure/avm-test/azurerm/1.2.3/submodules/gateway")
+            main = root / "main.bicep"
+            main.write_text("module child './child.bicep' = {}")
+            child = root / "child.bicep"
+            child.write_text("module example 'br/public:avm/res/example/service:0.5.0' = {}")
+            self.assertEqual(ASSESS["implementation_pins"](main, {main, child}),
+                             [{"source": "br/public:avm/res/example/service", "version": "0.5.0"}])
+
     def test_parent_is_only_partial_even_for_a_single_workload_type(self):
         arm = "Microsoft.Sql/servers/databases"
         scope = dict(starter="test/example", scope="resource", workload_arm_types=arm, bicep_pattern="")

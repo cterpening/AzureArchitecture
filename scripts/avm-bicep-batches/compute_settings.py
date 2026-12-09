@@ -1,7 +1,87 @@
-"""Canonical forms shared by the Container Apps and AKS snapshot comparisons."""
+"""Compare Compute, network and container resources in offline ARM snapshots."""
 
 from decimal import Decimal
 import json
+import re
+
+
+def expected_compute_network(starter, resource, kinds):
+    """Check the exact IP configuration names used by the fresh-deployment variants.
+
+    Azure's gateway AVM assigns the nested name from its slot. Its firewall
+    AVM uses the name of the attached public IP. These reviewed starters keep
+    the original subnet and IP associations and expose no configuration ID.
+    """
+    kind = resource["type"].lower()
+    if kind not in kinds:
+        return
+    properties = resource.get("properties", {})
+    if kind == "microsoft.network/virtualnetworkgateways" and properties.get("gatewayType") == "Vpn":
+        names = {
+            "vpn-gateway": ["vnetGatewayConfig"],
+            "secure-hybrid-network": ["vnetGatewayConfig"],
+            "expressroute-vpn-coexist": ["vpn-gw-ipconfig"],
+            "expressroute-vpn-failover": ["vpnGwIpConfig", "vpnGwIpConfigAA"],
+        }.get(starter)
+        if not names:
+            return
+        for setting in ("allowRemoteVnetTraffic", "allowVirtualWanTraffic", "disableIPSecReplayProtection",
+                        "enableBgpRouteTranslationForNat", "enableDnsForwarding", "enablePrivateIpAddress",
+                        "activeActive", "enableBgp"):
+            properties.setdefault(setting, False)
+        properties.setdefault("vpnGatewayGeneration", "None")
+        configurations = properties["ipConfigurations"]
+        if [item["name"] for item in configurations] != names:
+            raise ValueError(f"Unexpected original VPN IP configuration names for {starter}")
+        for index, item in enumerate(configurations, 1):
+            item["name"] = f"vNetGatewayConfig{index}"
+            item["properties"].setdefault("privateIPAllocationMethod", "Dynamic")
+        if properties.get("enableBgp"):
+            bgp = properties.setdefault("bgpSettings", {})
+            bgp.setdefault("asn", 65515)
+            bgp.setdefault("bgpPeeringAddresses", [
+                {"ipconfigurationId": f"{resource['id']}/ipConfigurations/{item['name']}"}
+                for item in configurations
+            ])
+    elif kind == "microsoft.network/azurefirewalls" and starter in {"secure-hybrid-network", "zero-trust-network-firewall"}:
+        expected = ["firewallConfig"] if starter == "secure-hybrid-network" else ["fw-ipconfig", "fw-mgmt-ipconfig"]
+        configurations = list(properties["ipConfigurations"])
+        if management := properties.get("managementIpConfiguration"):
+            configurations.append(management)
+        if [item["name"] for item in configurations] != expected:
+            raise ValueError(f"Unexpected original firewall IP configuration names for {starter}")
+        for item in configurations:
+            item["name"] = item["properties"]["publicIPAddress"]["id"].split("/")[-1]
+        properties.setdefault("threatIntelMode", "Alert")
+        properties.setdefault("autoscaleConfiguration", {})
+        for collections in ("applicationRuleCollections", "natRuleCollections", "networkRuleCollections"):
+            properties.setdefault(collections, [])
+
+
+def resolve_load_balancer_subnet(options):
+    """Resolve the published module's exact guard on a deployed VNet's subnet ID.
+
+    Bicep snapshot leaves reference(...).subnets[i].id symbolic in SAP.
+    Keep that reference (including the ID and index) for comparison.
+    """
+    subnet = options.get("subnet")
+    if not isinstance(subnet, str):
+        return
+    guarded = re.fullmatch(
+        r"\[if\(not\(empty\((reference\('[^']+/providers/Microsoft.Network/virtualNetworks/[^']+', "
+        r"'API'\)\.subnets\[\d+\]\.id)\)\), createObject\('id', tryGet\(parameters\('frontendIPConfigurations'\)"
+        r"\[(\d+)\], 'subnetResourceId'\)\), null\(\)\)\]", subnet,
+    )
+    if not guarded:
+        return
+    reference, index = guarded.groups()
+    allocation = (
+        f"[if(not(empty({reference})), if(contains(parameters('frontendIPConfigurations')[{index}], "
+        "'privateIPAddress'), 'Static', 'Dynamic'), null())]"
+    )
+    if options.get("privateIPAllocationMethod") == allocation:
+        options["privateIPAllocationMethod"] = "Static" if options.get("privateIPAddress") else "Dynamic"
+    options["subnet"] = {"id": f"[{reference}]"}
 
 
 def make_compute_snapshot_readable(compiled_path):
@@ -66,6 +146,7 @@ def expand_compute_children(resources):
                 child_id = resource["id"] + "/backendAddressPools/" + pool["name"]
                 if child_id in emitted:
                     raise ValueError(f"Duplicate load balancer pool {child_id}")
+                emitted.add(child_id)
                 # The Network API allows the parent to register a pool by
                 # name and a child deployment to set that pool's attributes.
                 if child_id in standalone:
@@ -73,7 +154,6 @@ def expand_compute_children(resources):
                     if any(fields.get(k) != v for k, v in pool.get("properties", {}).items()):
                         raise ValueError(f"Conflicting load balancer pool properties at {child_id}")
                     continue
-                emitted.add(child_id)
                 yield {
                     "apiVersion": resource["apiVersion"], "id": child_id,
                     "name": resource["name"] + "/" + pool["name"],
@@ -88,17 +168,24 @@ def normalize_compute(resource):
     kind = resource["type"].lower()
     if kind == "microsoft.compute/virtualmachinescalesets":
         profile = resource["properties"].get("virtualMachineProfile", {})
+        if profile.get("scheduledEventsProfile") == {}:
+            profile.pop("scheduledEventsProfile")
+        resource.setdefault("zones", [])
         if (profile.get("securityProfile") or {}).get("securityType") == "":
             del profile["securityProfile"]["securityType"]
             if not profile["securityProfile"]:
                 profile.pop("securityProfile")
         for nic in profile.get("networkProfile", {}).get("networkInterfaceConfigurations", []):
             nic.setdefault("properties", {}).setdefault("enableAcceleratedNetworking", False)
-        if os := profile.get("osProfile"):
+        os = profile.get("osProfile", {})
+        if os and "windowsConfiguration" not in os and (
+            "linuxConfiguration" in os or profile.get("storageProfile", {}).get("osDisk", {}).get("osType") == "Linux"
+            or profile.get("storageProfile", {}).get("imageReference", {}).get("publisher", "").lower() == "canonical"
+        ):
             linux = os.setdefault("linuxConfiguration", {})
             linux.setdefault("disablePasswordAuthentication", False)
             linux.setdefault("provisionVMAgent", True)
-            linux.setdefault("ssh", {"publicKeys": []})
+            linux.setdefault("ssh", {}).setdefault("publicKeys", [])
             if linux.get("disablePasswordAuthentication") and os.get("adminPassword") == "":
                 os.pop("adminPassword")
         return
@@ -127,6 +214,7 @@ def normalize_compute(resource):
         for frontend in properties.get("frontendIPConfigurations", []):
             frontend.setdefault("zones", [])
             options = frontend.setdefault("properties", {})
+            resolve_load_balancer_subnet(options)
             options.setdefault("privateIPAddressVersion", "IPv4")
             if options.get("subnet"):
                 options.setdefault("privateIPAllocationMethod", "Dynamic")

@@ -38,3 +38,7 @@ az connectedk8s connect \
 ## Terraform diagnostics
 
 The ARM deployment returns the intended cluster name and creates no connected cluster. Configure cluster diagnostics after registration against the actual connected cluster ID. The starter's original workspace is always created. Terraform omits the previously invalid resource-level diagnostic setting. If an earlier configuration already managed `azurerm_monitor_diagnostic_setting.main[0]`, inspect the plan before updating. Removing that resource from configuration plans deletion of its managed diagnostic setting. [Azure Monitor resource log index](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py hybrid/arc-kubernetes/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/kubernetes/connected-cluster 0.3.0](https://github.com/Azure/bicep-registry-modules/tree/avm/res/kubernetes/connected-cluster/0.3.0/avm/res/kubernetes/connected-cluster). The Arc connected-cluster module sets the subscription's tenant, enables automatic agent upgrades, and leaves OIDC and workload identity disabled.

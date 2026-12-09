@@ -247,12 +247,13 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   }
 }
 
-// Blob Services with versioning and soft delete
+// Blob Services with soft delete
 resource blobServices 'Microsoft.Storage/storageAccounts/blobServices@2023-01-01' = {
   parent: storageAccount
   name: 'default'
   properties: {
-    isVersioningEnabled: true
+    // Gen2 accounts use hierarchical namespaces, which support soft delete.
+    isVersioningEnabled: false
     deleteRetentionPolicy: {
       enabled: true
       days: 30

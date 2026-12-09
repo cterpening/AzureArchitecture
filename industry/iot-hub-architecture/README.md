@@ -155,3 +155,7 @@ terraform output dps_id_scope
 | **Estimated Total** | **~$190** | **~$190–1,450** |
 
 Costs scale with device count, message volume, and streaming units.
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py industry/iot-hub-architecture/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/devices/iot-hub 0.4.0](https://github.com/Azure/bicep-registry-modules/tree/avm/res/devices/iot-hub/0.4.0/avm/res/devices/iot-hub). The starter keeps SAS authentication for devices, modules and IoT Hub services. When omitted, the module selects TLS 1.2, the public endpoint and unrestricted outbound connectivity.

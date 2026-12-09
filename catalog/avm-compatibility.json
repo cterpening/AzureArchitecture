@@ -1,10 +1,21 @@
 {
+  "ai-ml/azure-bot-service": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.BotService/botServices."
+    }
+  },
   "ai-ml/azure-video-indexer": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.VideoIndexer/accounts."
+    },
     "terraform": {
       "gap": "The original deploys Microsoft.VideoIndexer/accounts. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload."
     }
   },
   "compute/aks-fleet-manager": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.ContainerService/fleets."
+    },
     "terraform": {
       "gap": "The original deploys Microsoft.ContainerService/fleets. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload. The published AKS cluster resource and single-cluster AKS patterns do not model a Fleet Manager or fleet membership."
     }
@@ -15,26 +26,46 @@
     }
   },
   "compute/azure-cyclecloud": {
+    "bicep": {
+      "gap": "The original Bicep entry point does not deploy Microsoft.Compute/virtualMachines."
+    },
     "terraform": {
       "gap": "The original deploys only the locker storage and networking. No CycleCloud scheduler VM is declared, so substituting a VM module would add a new workload."
     }
   },
   "compute/azure-hpc-cache": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.StorageCache/caches."
+    },
     "terraform": {
       "gap": "The original deploys Microsoft.StorageCache/caches. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload."
     }
   },
   "compute/azure-kubernetes-fleet": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.ContainerService/fleets."
+    },
     "terraform": {
       "gap": "The original deploys Microsoft.ContainerService/fleets. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload. The published AKS cluster resource and single-cluster AKS patterns do not model a Fleet Manager or fleet membership."
     }
   },
+  "compute/azure-red-hat-openshift": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.RedHatOpenShift/openShiftClusters."
+    }
+  },
   "compute/azure-spring-apps": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.AppPlatform/Spring."
+    },
     "terraform": {
       "gap": "The original deploys Microsoft.AppPlatform/Spring. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload."
     }
   },
   "compute/azure-spring-apps-v2": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.AppPlatform/Spring."
+    },
     "terraform": {
       "gap": "The original deploys Microsoft.AppPlatform/Spring. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload."
     }
@@ -45,11 +76,17 @@
     }
   },
   "compute/quantum-classical-integration": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.Quantum/workspaces."
+    },
     "terraform": {
       "gap": "The original deploys Microsoft.Quantum/workspaces. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload."
     }
   },
   "compute/service-fabric-managed": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.ServiceFabric/managedClusters."
+    },
     "terraform": {
       "gap": "The original deploys Microsoft.ServiceFabric/managedClusters. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload. Microsoft Fabric capacity is a separate Azure service."
     }
@@ -68,16 +105,25 @@
     }
   },
   "data/azure-hdinsight": {
+    "bicep": {
+      "gap": "The original Bicep entry point does not deploy Microsoft.HDInsight/clusters."
+    },
     "terraform": {
       "gap": "The original deploys Microsoft.HDInsight/clusters. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload."
     }
   },
   "data/stream-analytics": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.StreamAnalytics/streamingjobs."
+    },
     "terraform": {
       "gap": "The original deploys Microsoft.StreamAnalytics/streamingjobs. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload. The streaming job is the focal resource. No Event Hubs namespace is declared in this root to support a partial variant."
     }
   },
   "database/cosmos-db-postgresql": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.DBforPostgreSQL/serverGroupsv2."
+    },
     "terraform": {
       "gap": "The reviewed Terraform registry has no published workload module for Microsoft.DBforPostgreSQL/serverGroupsv2. PostgreSQL Flexible Server uses a different resource model from the original distributed cluster."
     }
@@ -91,6 +137,9 @@
     }
   },
   "database/mariadb": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.DBforMariaDB/servers."
+    },
     "terraform": {
       "gap": "The reviewed Terraform registry has no published workload module for Microsoft.DBforMariaDB/servers. The MySQL flexible server module would replace the database engine."
     }
@@ -105,7 +154,15 @@
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.LoadTestService/loadTests."
     }
   },
+  "devops/azure-managed-grafana": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.Dashboard/grafana, Microsoft.Monitor/accounts."
+    }
+  },
   "devops/chaos-studio": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.Chaos/experiments."
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Chaos/experiments."
     }
@@ -115,37 +172,75 @@
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.DevTestLab/labs."
     }
   },
+  "devops/grafana-prometheus": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.Dashboard/grafana, Microsoft.Monitor/accounts."
+    }
+  },
   "devops/lab-services": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.LabServices/labs."
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.LabServices/labs."
     }
   },
+  "devops/managed-grafana": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.Dashboard/grafana."
+    }
+  },
   "devops/monitor-workbooks": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.Insights/workbooks."
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Insights/workbooks."
     }
   },
   "governance/azure-blueprints": {
+    "bicep": {
+      "gap": "The original Bicep declares zero deployable resources. Its two outputs document the service lifecycle and tags. A resource or pattern module would create new infrastructure."
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Blueprint/blueprints. The native ARM deployment is an output-only placeholder and deploys no resource of the named workload type."
     }
   },
   "governance/azure-lighthouse": {
+    "bicep": {
+      "gap": "All three published Lighthouse releases use one registrationId for both subscription resources. The original derives separate registration and assignment GUIDs and exposes both IDs. The module cannot preserve both identities.",
+      "references": [
+        "https://github.com/Azure/bicep-registry-modules/blob/avm/res/managed-services/registration-definition/0.1.2/avm/res/managed-services/registration-definition/main.bicep"
+      ]
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.ManagedServices/registrationDefinitions."
     }
   },
   "governance/azure-policy-initiatives": {
+    "bicep": {
+      "gap": "This subscription deployment creates one policy definition and one policy-set definition. No matching definition or initiative Bicep AVM is published. Policy assignment would deploy a different resource, and ALZ patterns publish management-group scope policy."
+    },
     "terraform": {
       "gap": "The starter defines subscription policy artifacts without assigning them. The published assignment pattern requires a policy definition ID and creates a new assignment. The ALZ pattern creates its custom policy artifacts at management-group scope."
     }
   },
   "governance/azure-tags-governance": {
+    "bicep": {
+      "gap": "This subscription deployment authors a standalone policy definition for inherited tags. The published policy assignment modules deploy a different resource, and ALZ definition patterns target management groups."
+    },
     "terraform": {
       "gap": "The starter defines subscription policy artifacts without assigning them. The published assignment pattern requires a policy definition ID and creates a new assignment. The ALZ pattern creates its custom policy artifacts at management-group scope."
     }
   },
   "governance/cost-management": {
+    "bicep": {
+      "gap": "The resource-group budget separates an 80 percent Forecasted notification and a 100 percent Actual notification. The RG budget 0.1.0 has one thresholdType across every threshold. All earlier published root budgets (0.1.0 through 0.3.8) use Actual only or one shared thresholdType, and the root budget targets subscription scope.",
+      "references": [
+        "https://github.com/Azure/bicep-registry-modules/blob/avm/res/consumption/budget/rg-scope/0.1.0/avm/res/consumption/budget/rg-scope/main.bicep",
+        "https://github.com/Azure/bicep-registry-modules/blob/avm/res/consumption/budget/0.3.8/avm/res/consumption/budget/main.bicep"
+      ]
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Consumption/budgets."
     }
@@ -156,6 +251,9 @@
     }
   },
   "hybrid/arc-data-services": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.AzureArcData/dataControllers."
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.AzureArcData/dataControllers."
     }
@@ -166,6 +264,9 @@
     }
   },
   "hybrid/arc-enabled-sql": {
+    "bicep": {
+      "gap": "The original Bicep entry point does not deploy Microsoft.AzureArcData/sqlServerInstances, Microsoft.AzureArcData/sqlManagedInstances."
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.AzureArcData/sqlServerInstances, Microsoft.AzureArcData/sqlManagedInstances."
     }
@@ -176,11 +277,17 @@
     }
   },
   "hybrid/arc-sql-server": {
+    "bicep": {
+      "gap": "The original Bicep entry point does not deploy Microsoft.AzureArcData/sqlServerInstances."
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.AzureArcData/sqlServerInstances. The native ARM deployment is an output-only placeholder and deploys no resource of the named workload type."
     }
   },
   "hybrid/azure-migrate": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.Migrate/migrateProjects."
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Migrate/migrateProjects."
     }
@@ -188,6 +295,11 @@
   "hybrid/azure-stack-hci": {
     "terraform": {
       "gap": "The baseline registers an existing Azure Stack HCI cluster. The published AVM provisions a physical Azure Local system and requires servers, AD identity, OU and domain, networking, host and service credentials."
+    }
+  },
+  "hybrid/azure-vmware-solution": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.AVS/privateClouds."
     }
   },
   "industry/azure-arc": {
@@ -206,11 +318,17 @@
     }
   },
   "industry/azure-operator-nexus": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.NetworkCloud/clusters."
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.NetworkCloud/clusters."
     }
   },
   "industry/azure-orbital": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.Orbital/spacecrafts."
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Orbital/spacecrafts."
     }
@@ -226,6 +344,9 @@
     }
   },
   "industry/iot-central": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.IoTCentral/iotApps."
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.IoTCentral/iotApps."
     }
@@ -246,26 +367,41 @@
     }
   },
   "integration/azure-notification-hubs": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.NotificationHubs/namespaces."
+    },
     "terraform": {
       "gap": "The reviewed Terraform registry has no published workload module for Microsoft.NotificationHubs/namespaces. Service Bus cannot implement the original Notification Hubs registration model."
     }
   },
   "integration/data-share": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.DataShare/accounts."
+    },
     "terraform": {
       "gap": "The reviewed Terraform registry has no published workload module for Microsoft.DataShare/accounts. A storage account module covers the data source only."
     }
   },
   "integration/notification-hubs-mobile-push": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.NotificationHubs/namespaces."
+    },
     "terraform": {
       "gap": "The reviewed Terraform registry has no published workload module for Microsoft.NotificationHubs/namespaces. A messaging namespace module cannot implement the platform-specific push configurations."
     }
   },
   "security/azure-attestation": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.Attestation/attestationProviders."
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Attestation/attestationProviders."
     }
   },
   "security/azure-payment-hsm": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.HardwareSecurityModules/dedicatedHSMs."
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.HardwareSecurityModules/dedicatedHSMs."
     }
@@ -276,11 +412,17 @@
     }
   },
   "security/azure-sentinel-siem": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.SecurityInsights/onboardingStates."
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.SecurityInsights/onboardingStates."
     }
   },
   "security/defender-for-cloud": {
+    "bicep": {
+      "gap": "The original Bicep entry point does not deploy Microsoft.Security/pricings, Microsoft.Security/securityContacts."
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Security/pricings, Microsoft.Security/securityContacts."
     }
@@ -291,26 +433,46 @@
     }
   },
   "security/entra-external-id": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.AzureActiveDirectory/b2cDirectories."
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.AzureActiveDirectory/b2cDirectories."
     }
   },
   "security/entra-external-id-b2c": {
+    "bicep": {
+      "gap": "The original Bicep entry point does not deploy Microsoft.AzureActiveDirectory/b2cDirectories."
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.AzureActiveDirectory/b2cDirectories. The native starter hosts a sample relying-party application and consumes an externally supplied B2C tenant."
     }
   },
+  "security/key-vault-managed-hsm": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.KeyVault/managedHSMs."
+    }
+  },
   "security/microsoft-defender-for-cloud": {
+    "bicep": {
+      "gap": "The original Bicep entry point does not deploy Microsoft.Security/securityContacts, Microsoft.Security/pricings."
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Security/securityContacts, Microsoft.Security/pricings."
     }
   },
   "security/pim": {
+    "bicep": {
+      "gap": "The original Bicep entry point does not deploy Microsoft.Authorization/roleEligibilityScheduleRequests."
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Authorization/roleEligibilityScheduleRequests."
     }
   },
   "security/pim-conditional-access": {
+    "bicep": {
+      "gap": "The original Bicep entry point does not deploy Microsoft.Authorization/roleEligibilityScheduleRequests."
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Authorization/roleEligibilityScheduleRequests. Existing groups, role grants and a tag-policy assignment do not deploy the named PIM or Conditional Access capability."
     }
@@ -321,6 +483,9 @@
     }
   },
   "storage/azure-file-sync": {
+    "bicep": {
+      "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.StorageSync/storageSyncServices."
+    },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.StorageSync/storageSyncServices."
     }

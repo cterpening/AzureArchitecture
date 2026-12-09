@@ -18,7 +18,7 @@ module "storage_main" {
   public_network_access_enabled   = true
   network_rules                   = null
   blob_properties = {
-    versioning_enabled = true
+    versioning_enabled = false
     delete_retention_policy = {
       days    = 7
       enabled = true

@@ -15,13 +15,24 @@ def example_governance_storage(base):
 
 def governance_storage_resources(base, resources, inputs):
     """Check the storage SKU, and compare inline hub subnets as ARM children."""
+    if base.parent.name in {"acr-tasks", "acr-premium", "container-registry-geo-replication"}:
+        check_registry(base.parent.name, resources, inputs)
     if base.parent.name == "data-lake-with-azure-data-lake-storage":
         accounts = [resource for resource in resources
                     if resource["type"].lower() == "microsoft.storage/storageaccounts"]
         expected_sku = "Standard_" + inputs.get("storageReplicationType", "LRS")
         if len(accounts) != 1 or accounts[0]["sku"]["name"] != expected_sku:
             raise ValueError(f"The Data Lake storage account must deploy the SKU {expected_sku}")
-    if base.parent.name != "enterprise-scale-landing-zone":
+        if accounts[0]["properties"].get("isHnsEnabled") is not True:
+            raise ValueError("The Gen2 Data Lake requires hierarchical namespace")
+        blob_services = [resource for resource in resources
+                         if resource["type"].lower() == "microsoft.storage/storageaccounts/blobservices"]
+        if len(blob_services) != 1 or blob_services[0]["properties"].get("isVersioningEnabled"):
+            raise ValueError("The Gen2 Data Lake requires one blob service with versioning disabled")
+        for policy in ("deleteRetentionPolicy", "containerDeleteRetentionPolicy"):
+            if blob_services[0]["properties"].get(policy) != {"enabled": True, "days": 7}:
+                raise ValueError(f"The Data Lake requires seven-day {policy}")
+    if base.parent.name not in {"enterprise-scale-landing-zone", "ipv6-dual-stack"}:
         return resources
     expanded = []
     for resource in resources:
@@ -44,6 +55,38 @@ def governance_storage_resources(base, resources, inputs):
             resource["properties"].setdefault("serviceEndpoints", [])
             resource["properties"].setdefault("delegations", [])
     return expanded
+
+
+def check_registry(starter, resources, inputs):
+    registries = [r for r in resources if r["type"].lower() == "microsoft.containerregistry/registries"]
+    if len(registries) != 1:
+        raise ValueError("The deployment must create one registry")
+    registry = registries[0]
+    if starter == "acr-tasks":
+        tasks = [r for r in resources if r["type"].lower() == "microsoft.containerregistry/registries/tasks"]
+        if registry["sku"]["name"] != "Standard" or len(tasks) != 1:
+            raise ValueError("ACR Tasks requires a Standard registry and one build task")
+        props = tasks[0]["properties"]
+        if (props["step"]["dockerFilePath"] != "hello-world.dockerfile"
+                or props["step"]["contextPath"] != "https://github.com/Azure-Samples/acr-tasks.git"
+                or props["trigger"]["timerTriggers"][0]["schedule"] != "0 2 * * *"):
+            raise ValueError("The daily build must use the Dockerfile in the Azure Samples repository")
+        return
+    locations = [r["location"] for r in resources
+                 if r["type"].lower() == "microsoft.containerregistry/registries/replications"]
+    if starter == "acr-premium":
+        expected = inputs.get("geoReplicationLocations", ["westus2", "northeurope"])
+    else:
+        expected = inputs.get("replicationLocations", ["westus2", "westeurope"])
+        props = registry["properties"]
+        network = "Enabled" if inputs.get("publicNetworkAccessEnabled", True) else "Disabled"
+        if props["publicNetworkAccess"] != network or props["encryption"]["status"] != "enabled":
+            raise ValueError("The geo-replicated registry must preserve public access selection and key encryption")
+        if (props["policies"]["retentionPolicy"] != {"status": "enabled", "days": 7}
+                or props["policies"]["softDeletePolicy"]["status"] != "disabled"):
+            raise ValueError("Geo-replication requires seven-day manifest retention and soft delete disabled")
+    if registry["sku"]["name"] != "Premium" or sorted(locations) != sorted(expected):
+        raise ValueError("The Premium registry must deploy only the selected replica regions")
 
 
 def normalize_governance_storage(resource):
@@ -71,6 +114,23 @@ def normalize_governance_storage(resource):
             props.pop("scope")
     elif resource_type == "microsoft.kubernetesconfiguration/fluxconfigurations":
         props.setdefault("suspend", False)
+    elif resource_type == "microsoft.containerregistry/registries/tasks":
+        props.setdefault("status", "Enabled")
+        props.setdefault("timeout", 3600)
+    elif resource_type == "microsoft.containerregistry/registries":
+        props.setdefault("anonymousPullEnabled", False)
+        props.setdefault("dataEndpointEnabled", False)
+        props.setdefault("networkRuleBypassOptions", "AzureServices")
+        props.setdefault("networkRuleBypassAllowedForTasks", False)
+        policies = props.setdefault("policies", {})
+        policies.setdefault("azureADAuthenticationAsArmPolicy", {"status": "enabled"})
+        policies.setdefault("softDeletePolicy", {"status": "disabled", "retentionDays": 7})
+        if resource["sku"]["name"] == "Premium":
+            props.setdefault("zoneRedundancy", "Enabled")
+            policies.setdefault("exportPolicy", {"status": "enabled"})
+            policies.setdefault("quarantinePolicy", {"status": "disabled"})
+            policies.setdefault("trustPolicy", {"type": "Notary", "status": "disabled"})
+            policies.setdefault("retentionPolicy", {"status": "disabled", "days": 7})
     elif resource_type == "microsoft.storage/storageaccounts/blobservices/containers":
         props.setdefault("metadata", {})
     elif resource_type == "microsoft.storage/storageaccounts":
@@ -107,3 +167,10 @@ def vary_governance_storage(base, custom):
     elif base.parent.name == "enterprise-scale-landing-zone":
         custom.update(hubVnetCidr="10.45.0.0/16", gatewaySubnetCidr="10.45.0.0/27",
                       firewallSubnetCidr="10.45.1.0/26")
+    elif base.parent.name == "acr-premium":
+        custom.update(geoReplicationLocations=[])
+    elif base.parent.name == "acr-tasks":
+        custom.update(workload="daily-image", location="westus2")
+    elif base.parent.name == "container-registry-geo-replication":
+        custom.update(replicationLocations=["northeurope"], publicNetworkAccessEnabled=False,
+                      logRetentionDays=61)

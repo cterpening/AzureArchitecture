@@ -1,0 +1,11 @@
+{
+  "br/public:avm/res/db-for-my-sql/flexible-server:0.5.0": {
+    "arm": "Microsoft.DBforMySQL/flexibleServers",
+    "upstream": "https://github.com/Azure/bicep-registry-modules/blob/avm/res/db-for-my-sql/flexible-server/0.5.0/avm/res/db-for-my-sql/flexible-server/main.bicep",
+    "reason": "This release leaves Defender for Databases under the operator's control. Subsequent releases always write its configuration.",
+    "starters": [
+      "database/mysql-flexible-ha",
+      "database/mysql-flexible-server"
+    ]
+  }
+}

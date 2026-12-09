@@ -91,7 +91,8 @@ resource blobServices 'Microsoft.Storage/storageAccounts/blobServices@2023-01-01
   parent: storageAccount
   name: 'default'
   properties: {
-    isVersioningEnabled: true
+    // Gen2 accounts use hierarchical namespaces, which support soft delete.
+    isVersioningEnabled: false
     deleteRetentionPolicy: {
       enabled: true
       days: 7

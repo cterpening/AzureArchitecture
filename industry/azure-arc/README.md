@@ -194,3 +194,7 @@ A custom audit policy is also deployed to flag Arc servers without a monitoring 
 | Monitoring | Log Analytics with VM Insights, Change Tracking, Update Management |
 | Policy | Built-in Arc governance initiative + custom audit policies |
 | Secrets | Key Vault with RBAC authorization; no shared keys in code |
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py industry/azure-arc/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/kubernetes-configuration/flux-configuration 0.3.8](https://github.com/Azure/bicep-registry-modules/tree/avm/res/kubernetes-configuration/flux-configuration/0.3.8/avm/res/kubernetes-configuration/flux-configuration).

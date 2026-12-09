@@ -18,6 +18,13 @@ run "default_workload" {
   command = plan
   assert {
     condition = (
+      one(azurerm_container_registry_task.build.docker_step).dockerfile_path == "hello-world.dockerfile" &&
+      one(azurerm_container_registry_task.build.timer_trigger).schedule == "0 2 * * *"
+    )
+    error_message = "The daily build must use the sample repository's Dockerfile."
+  }
+  assert {
+    condition = (
       module.registry_main.name == "acr${replace(var.workload, "-", "")}${var.environment}" &&
       length(azurerm_log_analytics_workspace.main) == 1
     )

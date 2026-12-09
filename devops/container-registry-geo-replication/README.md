@@ -26,7 +26,7 @@ Enterprise-grade container image registry using **Azure Container Registry Premi
 │  • Zone redundancy                                           │
 │  • CMK encryption (Key Vault Premium)                        │
 │  • Admin disabled — RBAC only                                │
-│  • Retention + soft-delete policies                          │
+│  • Untagged-manifest retention                               │
 └──────────────────────┬──────────────────────────────────────┘
                        │ auto-replication
           ┌────────────┴──────────────┐
@@ -118,7 +118,8 @@ docker push <registry-name>.azurecr.io/myapp:latest
 - **Replication lag**: Image pushes replicate asynchronously. Regional replicas typically reach consistency within seconds for small layers and minutes for large base images.
 - **Regional endpoints**: `regional_endpoint_enabled = true` gives each replica a unique hostname (e.g., `acr.westus2.azurecr.io`) — AKS image pull config should target the nearest endpoint.
 - **CMK rotation**: Rotating the Key Vault key version requires updating the `encryption.keyVaultProperties.keyIdentifier` reference in the registry. Use key auto-rotation policy in Key Vault and set the registry to use the key _without_ version pinning for zero-downtime rotation.
-- **Soft-delete**: With `softDeletePolicy.status = enabled`, deleted tags and manifests are recoverable for 7 days.
+- The Bicep deployment purges untagged manifests after seven days. Azure supports registry soft delete only for single-region registries with untagged-manifest retention disabled. [ACR soft-delete limitations](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-soft-delete-policy)
+- Bicep grants the registry identity the Key Vault Crypto Service Encryption User role on the registry key. Registry creation waits for this assignment so the identity can wrap and unwrap the data encryption key.
 - **Quarantine / continuous vulnerability scanning**: Enable Microsoft Defender for Containers to scan images on push.
 
 ## Cost Considerations
@@ -150,6 +151,10 @@ docker push <registry-name>.azurecr.io/myapp:latest
 
 ## Terraform with Azure Verified Modules
 
-From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-containerregistry-registry 0.9.0](https://registry.terraform.io/modules/Azure/avm-res-containerregistry-registry/azurerm/0.9.0). Set `enable_avm_telemetry` to opt in to module usage telemetry.
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.17.3. The 2 mock plans run locally. The workload uses [avm-res-containerregistry-registry 0.9.0](https://registry.terraform.io/modules/Azure/avm-res-containerregistry-registry/azurerm/0.9.0). Set `enable_avm_telemetry` to opt in to module usage telemetry.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py devops/container-registry-geo-replication/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/container-registry/registry 0.13.3](https://github.com/Azure/bicep-registry-modules/tree/avm/res/container-registry/registry/0.13.3/avm/res/container-registry/registry). Bicep grants the registry identity key-scoped crypto service access before registration and preserves its versioned CMK. Both Bicep entry points disable incompatible registry soft delete while retaining seven-day untagged-manifest retention. The custom scenario disables public registry access, selects one replica and varies log retention.

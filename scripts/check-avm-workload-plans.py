@@ -18,6 +18,7 @@ CHECKED_ROOTS = {
     "compute/aks-workload-identity/AVM_Terraform",
     "compute/azure-digital-twins/AVM_Terraform",
     "compute/azure-red-hat-openshift/AVM_Terraform",
+    "data/data-lake-with-azure-data-lake-storage/AVM_Terraform",
     "data/event-hubs-capture/AVM_Terraform",
     "data/event-hubs-kafka/AVM_Terraform",
     "data/fabric-real-time-analytics/AVM_Terraform",
@@ -42,6 +43,14 @@ def check_workload(plan, scenario):
                 and resource["capacity"] >= 1
                 and resource["local_authentication_enabled"]
                 and resource["public_network_access_enabled"]
+            )
+        elif change["type"] == "azapi_update_resource" and resource_type == "microsoft.storage/storageaccounts/blobservices":
+            valid = (
+                properties.get("isVersioningEnabled") is False
+                and all(
+                    properties.get(policy, {}).get("enabled") is True and properties[policy].get("days") == 7
+                    for policy in ("deleteRetentionPolicy", "containerDeleteRetentionPolicy")
+                )
             )
         elif change["type"] == "azapi_resource" and resource_type == "microsoft.containerservice/managedclusters":
             system_pool = properties["agentPoolProfiles"][0]

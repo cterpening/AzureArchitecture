@@ -26,12 +26,12 @@ Each replica has:
 - `zone_redundancy_enabled = true` (survives single AZ failure in the replica region)
 - `regional_endpoint_enabled = true` (unique hostname per region for AKS pull config)
 
-### Retention and Soft-Delete Policies
+### Registry policies in Bicep
 
 | Policy | Setting | Purpose |
 |---|---|---|
 | Retention policy | 7 days | Auto-purge untagged manifests after 7 days |
-| Soft-delete | 7 days | Recover accidentally deleted tags/manifests |
+| Soft delete | Disabled | Geo-replication and untagged-manifest retention require this setting |
 | Export policy | Enabled | Allow image export (disable for air-gapped registries) |
 
 ### Network Access

@@ -7,11 +7,20 @@ import re
 import subprocess
 import tempfile
 
-from compute_settings import expand_compute_children, make_compute_snapshot_readable, normalize_compute
-from governance_storage_settings import example_governance_storage, normalize_governance_storage, vary_governance_storage
+from compute_settings import (
+    expand_compute_children, expected_compute_network, make_compute_snapshot_readable, normalize_compute,
+)
+from governance_storage_settings import (
+    example_governance_storage, governance_storage_resources, normalize_governance_storage, vary_governance_storage,
+)
+from redis_snapshot import resolve_cluster_sku
 
 
 FIXTURES = {
+    "sapSid": "DEV",
+    "onpremGatewayIp": "203.0.113.8", "vaultName": "kv-avm-local-test",
+    "privateEndpointSubnetId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-avm-test/providers/Microsoft.Network/virtualNetworks/wp-vnet/subnets/endpoints",
+    "aksOidcIssuerUrl": "https://issuer.example.test/",
     "sqlAdminGroupName": "sql-test-admin", "sqlAdminGroupId": "00000000-0000-0000-0000-000000000008",
     "owner": "test-team", "costCenter": "CC-100", "environment": "dev", "projectName": "avmtest",
     "prefix": "avmtest", "location": "eastus2", "apiAudience": "api://00000000-0000-0000-0000-000000000002",
@@ -223,6 +232,13 @@ def contract(resource):
         availability = props.get("highAvailability", {})
         if availability.get("mode") == "Disabled" and availability.get("standbyAvailabilityZone") == "":
             availability.pop("standbyAvailabilityZone")
+    elif kind == "microsoft.dbformysql/flexibleservers":
+        # Snapshot keeps the secure binding symbolic inside the AVM's nonempty-password guard.
+        guarded = re.fullmatch(r"\[if\(not\(empty\((parameters\('[^']+'\))\)\), "
+                               r"parameters\('administratorLoginPassword'\), null\(\)\)\]",
+                               props.get("administratorLoginPassword", ""))
+        if guarded:
+            props["administratorLoginPassword"] = f"[{guarded[1]}]"
     elif kind == "microsoft.documentdb/databaseaccounts":
         capabilities = props.setdefault("capabilities", [])
         if {"name": "EnableServerless"} in capabilities:
@@ -255,10 +271,19 @@ def contract(resource):
             props["definition"].setdefault("outputs", {})
     elif kind == "microsoft.web/hostingenvironments" and "kind" in result:
         result["kind"] = result["kind"].casefold()
+        subnet = props.get("virtualNetwork", {})
+        resource_id = subnet.get("id", "")
+        if resource_id.startswith("[") and resource_id.endswith("]"):
+            subnet.setdefault("subnet", f"[last(split({resource_id[1:-1]}, '/'))]")
+        elif resource_id:
+            subnet.setdefault("subnet", resource_id.rsplit("/", 1)[-1])
     elif kind == "microsoft.signalrservice/webpubsub" and result["sku"]["name"] in {"Standard_S1", "Free_F1"}:
         result["sku"].setdefault("tier", "Standard" if result["sku"]["name"] == "Standard_S1" else "Free")
     elif kind == "microsoft.sql/servers" and props.get("administrators"):
         props["administrators"].setdefault("administratorType", "ActiveDirectory")
+    elif kind == "microsoft.cache/redisenterprise/databases":
+        props.setdefault("modules", [])
+        props.setdefault("deferUpgrade", "NotDeferred")
     normalize_compute(result)
     normalize_governance_storage(result)
     return normalize(result)
@@ -316,6 +341,12 @@ def cases(template, base):
             custom[name] = value
     if base.parent.name == "azure-cache-redis":
         custom.update(redisSku="Premium", redisFamily="P", redisCapacity=2)
+    if base.parent.name == "sap-on-azure":
+        custom["enableHa"] = False
+    if base.parent.name == "secure-hybrid-network":
+        custom["enableBgp"] = True
+    if base.parent.name == "expressroute-vpn-coexist":
+        custom["enableExpressRoute"] = True
     if base.parent.name == "sql-managed-instance":
         custom.update(sqlmiSku="BC_Gen5", sqlmiVcores=8)
     if base.parent.name == "write-through-redis-sql":
@@ -342,6 +373,10 @@ def check(path, cli):
             raise ValueError("AVM telemetry switch is disconnected")
         registry = read(Path(__file__).resolve().parents[2] / "catalog/avm-source-snapshot.json")["modules"]
         entries = {f"{m['source']}:{m['release']}": m for m in registry if m["language"] == "Bicep" and m.get("release")}
+        starter = original.parent.relative_to(Path(__file__).resolve().parents[2]).as_posix()
+        for pin, release in read(Path(__file__).with_name("compatibility-releases.json")).items():
+            if starter in release["starters"]:
+                entries[pin] = release
         # Some originals already call older public AVM releases for supporting resources.
         # Both builds restored those exact versions. Verify new calls against the reviewed registry snapshot.
         original_pins = set(pinned_modules(original / "main.bicep", required=False))
@@ -357,16 +392,22 @@ def check(path, cli):
         reviewed = {k.casefold(): v for k, v in profiles.items() if k.casefold() in kinds}
         for options in reviewed.values():
             print(options["note"])
-        variant_snapshot = make_compute_snapshot_readable(variant_arm)
+        variant_snapshot = resolve_cluster_sku(make_compute_snapshot_readable(variant_arm))
         exercised = set()
         for label, values in cases(base, original):
             reference = snapshot(cli, base_arm, values, label)
             settings = dict(values, enableAvmTelemetry=True) if label == "custom" else values
             candidate = snapshot(cli, variant_snapshot, settings, label)
-            before = list(expand_compute_children(reference["predictedResources"]))
-            after = list(expand_compute_children(candidate["predictedResources"]))
+            before = list(expand_compute_children(governance_storage_resources(original, reference["predictedResources"], values)))
+            after = list(expand_compute_children(governance_storage_resources(original, candidate["predictedResources"], settings)))
             left = {r["id"]: expected_resource(r, reviewed) for r in before}
             right = {r["id"]: contract(r) for r in after}
+            for resource in left.values():
+                expected_compute_network(path.parent.name, resource, kinds)
+                if starter == "networking/azure-bastion" and resource["type"].casefold() == "microsoft.network/bastionhosts":
+                    for config in resource["properties"]["ipConfigurations"]:
+                        if config["name"] == "ipconfig":
+                            config["name"] = "IpConfAzureBastionSubnet"
             if len(left) != len(before) or len(right) != len(after):
                 raise ValueError(f"{label}: multiple deployments write the same resource ID")
             children = {"microsoft.sql/servers": ("connectionPolicies", {"connectionType": "Default"}),

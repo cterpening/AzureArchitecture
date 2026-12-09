@@ -113,8 +113,21 @@ resource cmkKey 'Microsoft.KeyVault/vaults/keys@2023-02-01' = {
 // Container Registry — Premium with Geo-Replication
 // ---------------------------------------------------------------------------
 
+var cryptoServiceRole = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'e147488a-f6f5-4113-8e2d-b22465e65bf6')
+
+resource keyAccess 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(cmkKey.id, registryIdentity.id, cryptoServiceRole)
+  scope: cmkKey
+  properties: {
+    principalId: registryIdentity.properties.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: cryptoServiceRole
+  }
+}
+
 resource registry 'Microsoft.ContainerRegistry/registries@2023-06-01-preview' = {
   name: registryName
+  dependsOn: [keyAccess]
   location: primaryLocation
   tags: commonTags
   sku: {
@@ -143,7 +156,7 @@ resource registry 'Microsoft.ContainerRegistry/registries@2023-06-01-preview' = 
         days: 7
       }
       softDeletePolicy: {
-        status: 'enabled'
+        status: 'disabled'
         retentionDays: 7
       }
       exportPolicy: {

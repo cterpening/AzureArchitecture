@@ -112,5 +112,42 @@
       "properties.virtualMachineProfile.osProfile.secrets": [],
       "properties.virtualMachineProfile.diagnosticsProfile.bootDiagnostics.enabled": false
     }
+  },
+  "Microsoft.Network/applicationGateways": {
+    "note": "Application Gateway 0.5.1 preserves the inline WAF mode and OWASP rules. The variant explicitly selects the original ARM API default TLS policy AppGwSslPolicy20220101 and retains request and response buffering.",
+    "settings": {
+      "zones": [],
+      "properties.rewriteRuleSets": [],
+      "properties.trustedRootCertificates": [],
+      "properties.listeners": [],
+      "properties.customErrorConfigurations": [],
+      "properties.sslCertificates": [],
+      "properties.trustedClientCertificates": [],
+      "properties.authenticationCertificates": [],
+      "properties.sslProfiles": [],
+      "properties.routingRules": [],
+      "properties.urlPathMaps": [],
+      "properties.redirectConfigurations": [],
+      "properties.loadDistributionPolicies": [],
+      "properties.privateLinkConfigurations": [],
+      "properties.backendSettingsCollection": [],
+      "properties.probes": [],
+      "properties.forceFirewallPolicyAssociation": false,
+      "properties.enableHttp2": false,
+      "properties.globalConfiguration.enableRequestBuffering": true,
+      "properties.globalConfiguration.enableResponseBuffering": true,
+      "properties.sslPolicy": {
+        "policyName": "AppGwSslPolicy20220101",
+        "policyType": "Predefined"
+      }
+    }
+  },
+  "Microsoft.Network/virtualNetworkGateways": {
+    "note": "For fresh deployments, the gateway module names its nested IP configurations vNetGatewayConfig1 and vNetGatewayConfig2 in slot order. Retain the original entry point for in-place adoption or dependencies on prior IP configuration IDs. Public IPs, subnets and gateway SKUs are compared independently.",
+    "settings": {}
+  },
+  "Microsoft.Network/azureFirewalls": {
+    "note": "For fresh deployments the firewall module names its nested IP configurations after their attached public IP resources. Retain the original entry point for in-place adoption or dependencies on prior IP configuration IDs. The module retains the original subnets, rule placement and public IPs.",
+    "settings": {}
   }
 }

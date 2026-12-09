@@ -45,6 +45,53 @@ def evidence(folder, tracked, language, imports):
     return found
 
 
+def implementation_pins(entry, tracked):
+    """Read exact AVM releases used by this entry and reachable local modules."""
+    pins, visited = set(), set()
+    pending = [entry]
+    while pending:
+        path = pending.pop()
+        if path in visited or path not in tracked:
+            continue
+        visited.add(path)
+        source = path.read_text(encoding="utf-8-sig")
+        if path.suffix == ".tf":
+            for body in re.findall(r'^\s*module\s+"[^"]+"\s*\{(.*?)^\}', source, re.M | re.S):
+                target = re.search(r'^\s*source\s*=\s*"([^"]+)"', body, re.M)
+                if not target:
+                    continue
+                identifier = target[1]
+                if identifier.startswith(("./", "../")):
+                    pending.extend((path.parent / identifier).resolve().glob("*.tf"))
+                elif identifier.lower().startswith("azure/avm-"):
+                    version = re.search(r'^\s*version\s*=\s*"=?\s*(\d+\.\d+\.\d+)"', body, re.M)
+                    if not version:
+                        raise ValueError(f"Expected an exact AVM version for {identifier} in {path}")
+                    pins.add((identifier, version[1]))
+        else:
+            for ref in re.findall(r"^\s*module\s+\w+\s+'([^']+)'", source, re.M):
+                if ref.endswith(".bicep"):
+                    pending.append((path.parent / ref).resolve())
+                elif ref.startswith("br/public:avm/"):
+                    name, version = ref.rsplit(":", 1)
+                    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+                        raise ValueError(f"Expected an exact AVM version in {path}: {ref}")
+                    pins.add((name, version))
+        if path == entry and entry.suffix == ".tf":
+            pending.extend(path.parent.glob("*.tf"))
+    if not pins:
+        raise ValueError(f"Verified variant has no pinned AVM call: {entry}")
+    return [dict(source=source, version=version) for source, version in sorted(pins)]
+
+
+def pin_url(source, version):
+    if source.startswith("br/public:"):
+        module = source.removeprefix("br/public:")
+        return f"https://github.com/Azure/bicep-registry-modules/tree/{module}/{version}/{module}"
+    module, _, child = source.partition("//modules/")
+    return f"https://registry.terraform.io/modules/{module}/{version}" + (f"/submodules/{child}" if child else "")
+
+
 def catalog_data():
     entries = yaml.safe_load((CATALOG / "azure-architecture-catalog.yaml").read_text(encoding="utf-8"))["entries"]
     folders = defaultdict(dict)
@@ -153,6 +200,12 @@ def report():
                 lines.append("Variant " + (status or "unverified"))
                 if status == "offline_passed":
                     shipped[language].append(path)
+                    pins = implementation_pins(entry, tracked)
+                    record[language.lower()]["module_pins"] = pins
+                    for pin in pins:
+                        source, version = pin["source"], pin["version"]
+                        name = source.removeprefix("br/public:") if language == "Bicep" else source.split("/")[1]
+                        lines.append(f"Tested [{name} {version}]({pin_url(source, version)})")
             review = reviews.get(path, {}).get(language.lower())
             if review:
                 field = "constraint" if entry in tracked else "gap"
@@ -160,7 +213,8 @@ def report():
                     raise ValueError(f"Expected a {field} for {path} ({language})")
                 record[language.lower()][field] = review[field]
                 lines.append(review[field].replace("|", "&#124;"))
-            lines.extend(module_link(m) for m in matches.values())
+            if matches:
+                lines.append("Registry candidates: " + ", ".join(module_link(m) for m in matches.values()))
             if pattern:
                 lines.append("Pattern to compare: " + module_link(pattern))
             def short(types):
@@ -184,16 +238,19 @@ def report():
              "| Result | Terraform | Bicep |", "| --- | ---: | ---: |"]
     for fit in ("Close", "Partial", "Manual"):
         lines.append(f"| {fit} | {counts['Terraform'][fit]} | {counts['Bicep'][fit]} |")
+    either = set(shipped["Terraform"]) | set(shipped["Bicep"])
+    both = set(shipped["Terraform"]) & set(shipped["Bicep"])
     lines.extend([f"| AVM variants verified locally (included above) | {len(shipped['Terraform'])} | {len(shipped['Bicep'])} |", "",
+                  f"{len(either)} starters have a locally verified variant. {len(both)} have both languages. {len(folders)-len(either)} retain native implementations in both languages.", "",
                   "**Close** means the starter focuses on a resource whose exact ARM type has a released module. Test the required SKU, API version, settings and default behavior before adopting the pin. **Partial** means a published module covers a workload component or parent, or a related pattern warrants comparison. The rest of a composed scenario, including data-plane configuration, application code and recovery behavior, still requires review. **Manual** means the original language has no confirmed workload declaration or this assessment found no registry-verified match for its declared workload. An unmatched type can have an alternative module or a configurable child resource.", "",
                   "## Using the variants", "",
                   "Open the starter README for the pinned module, run command and local test coverage. A scenario may use an AVM for one workload component and keep other resources in the original language. Terraform adoption requires a state import or move for existing resources. The Bicep comparisons exercise default and custom inputs. The checks run without an Azure deployment.", "",
                   "The table records service restrictions and the reason for retaining a native implementation where compatibility has been reviewed. Recheck those decisions after a module release or service change. [Reviewed compatibility decisions](avm-compatibility.json)", "",
                   "## Evidence and reproduction", "",
-                  f"The immutable AVM indexes identify available and orphaned modules, including separately listed Bicep child modules. Of {len(snapshot['modules'])} resource and pattern entries, {len(verified)} also had a stable semantic version in MCR or the Terraform Registry. This yielded {versions.count(('Terraform','resource'))} Terraform resource and {versions.count(('Terraform','pattern'))} pattern entries, and {versions.count(('Bicep','resource'))} Bicep resource and {versions.count(('Bicep','pattern'))} pattern entries. Entries lacking registry confirmation, proposals, deprecated modules and utilities do not establish workload matches. Orphaned matches carry a label. [Microsoft indexes at the reviewed revision]({upstream}) Â· [Registry releases and index checksums](avm-source-snapshot.json)", "",
+                  f"The immutable AVM indexes identify available and orphaned modules, including separately listed Bicep child modules. Of {len(snapshot['modules'])} resource and pattern entries, {len(verified)} also had a stable semantic version in MCR or the Terraform Registry. This yielded {versions.count(('Terraform','resource'))} Terraform resource and {versions.count(('Terraform','pattern'))} pattern entries, and {versions.count(('Bicep','resource'))} Bicep resource and {versions.count(('Bicep','pattern'))} pattern entries. Entries lacking registry confirmation, proposals, deprecated modules and utilities do not establish workload matches. Orphaned matches carry a label. [Microsoft indexes at the reviewed revision]({upstream}) Ã‚Â· [Registry releases and index checksums](avm-source-snapshot.json)", "",
                   "The reviewed scope for each folder names the workload resources. An incidental resource group, diagnostics setting or identity cannot earn a match. A vault or identity can be the workload when the starter explicitly focuses on that service. The comparison follows tracked local Bicep modules, excludes existing-resource declarations, and reads root Terraform AzureRM declarations and literal AzAPI or inline ARM resource types. AzureRM import IDs come from pinned provider documentation. Dynamic types, external data-plane configuration, optional examples, and child types with no independently resolved declaration require inspection. Pattern links are selected by purpose and require an input/output comparison. Shared ARM types such as `Microsoft.Web/sites` do not establish SKU or runtime support. [Reviewed workload scopes](avm-workload-scopes.csv)", "",
                   "Run `python -m pip install PyYAML` followed by `python scripts/assess-avm.py --check` to verify this report offline. To review a newer catalog, run `python scripts/refresh-avm-sources.py --index-commit <full-upstream-SHA>`, review the registry and type changes, and rerun `python scripts/assess-avm.py`. Registry refresh selects the newest stable three-part version reported at refresh time. The checked-in snapshot fixes the versions used below.", "",
-                  "The [machine-readable assessment](avm-assessment.json) records each workload type, module ID and independent implementation status. Join module IDs to the [source snapshot](avm-source-snapshot.json) for registry coordinates and versions.", "",
+                  "The [machine-readable assessment](avm-assessment.json) records each workload type, exact implementation pins, compatibility decisions and independent verification status. Join module IDs to the [source snapshot](avm-source-snapshot.json) for registry coordinates and versions.", "",
                   "## Starter lookup", *sections, ""])
     lines.extend(f"[{name}]: {url}" for name, url in sorted(links.items()))
     return "\n".join(lines) + "\n", "[\n" + ",\n".join("  " + json.dumps(row) for row in machine) + "\n]\n"

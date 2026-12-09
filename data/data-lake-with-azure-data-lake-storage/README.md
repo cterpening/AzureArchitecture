@@ -48,7 +48,7 @@ This solution models a foundational enterprise data lake using Azure Data Lake S
 
 ## Architecture Components
 ### Storage Layer
-Azure Data Lake Storage Gen2 is the central persistence layer. Hierarchical namespace is enabled to support directory semantics and analytics-friendly access patterns.
+Azure Data Lake Storage Gen2 is the central persistence layer. Hierarchical namespace is enabled to support directory semantics and analytics-friendly access patterns. Blob and container soft delete provide recovery for accidental deletion. Azure supports blob versioning only on flat-namespace accounts. [Azure Storage versioning support](https://learn.microsoft.com/en-us/azure/storage/blobs/versioning-overview#feature-support)
 
 ### Data Zones
 The implementation creates distinct logical zones:
@@ -118,10 +118,10 @@ Cost can be optimized by:
 
 ## Terraform with Azure Verified Modules
 
-From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-storage-storageaccount 0.11.0](https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.0). Set `enable_avm_telemetry` to opt in to module usage telemetry.
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-storage-storageaccount 0.11.0](https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.0). From the variant directory, run `terraform test -json -verbose | python ../../../scripts/check-avm-workload-plans.py` to inspect properties inside the published module. Set `enable_avm_telemetry` to opt in to module usage telemetry.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
 
 ## Bicep with Azure Verified Modules
 
-From the repository root, run `python scripts/avm-bicep-batches/check.py data/data-lake-with-azure-data-lake-storage/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/storage/storage-account/blob-service/container 0.3.5](https://github.com/Azure/bicep-registry-modules/tree/avm/res/storage/storage-account/blob-service/container/0.3.5/avm/res/storage/storage-account/blob-service/container).
+From the repository root, run `python scripts/avm-bicep-batches/check.py data/data-lake-with-azure-data-lake-storage/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/storage/storage-account/blob-service/container 0.3.5](https://github.com/Azure/bicep-registry-modules/tree/avm/res/storage/storage-account/blob-service/container/0.3.5/avm/res/storage/storage-account/blob-service/container). Both Bicep templates map the original replication option to a valid Standard SKU. The Gen2 hierarchical namespace uses seven-day blob and container soft delete with versioning disabled. The second scenario exercises Standard_GZRS, Cool tier, and custom containers.

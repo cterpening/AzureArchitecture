@@ -37,7 +37,7 @@
 
 ### ✅ Compliant
 - ADLS Gen2 (`is_hns_enabled = true`) — purpose-built for big-data analytics workloads
-- Blob versioning enabled (`versioning_enabled = true`) — supports point-in-time recovery
+- Blob and container soft delete retain deleted data for the configured recovery window. The hierarchical namespace supports directory recovery.
 - Soft delete on blobs (7 days) and containers (7 days) — protects against accidental deletion
 - Log Analytics workspace deployed unconditionally — central observability always present
 

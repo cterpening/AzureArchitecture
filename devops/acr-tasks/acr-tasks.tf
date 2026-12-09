@@ -31,7 +31,7 @@ resource "azurerm_container_registry_task" "build" {
   }
 
   docker_step {
-    dockerfile_path      = "Dockerfile"
+    dockerfile_path      = "hello-world.dockerfile"
     context_path         = "https://github.com/Azure-Samples/acr-tasks.git"
     context_access_token = var.context_access_token
     image_names          = ["myapp:{{.Run.ID}}"]

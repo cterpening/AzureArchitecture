@@ -18,7 +18,7 @@ Storage Layer:
 │  ├─ Curated layer (processed)
 │  ├─ Consumption layer (analytics)
 │  └─ Archive layer (retention)
-└─ Versioning + soft delete enabled
+└─ Blob and container soft delete enabled
 
 Metadata & Processing:
 ├─ Cosmos DB (NoSQL metadata store)
@@ -98,7 +98,7 @@ az deployment group create \
 
 ### Storage
 - ADLS Gen2 (GZRS): ~$23/TB/month
-- Versioning & soft delete: +5-10%
+- Soft delete: retained data incurs storage charges
 
 ### Cosmos DB
 - Autoscale (400-10000 RU/s): $60-400/month
@@ -138,7 +138,7 @@ az deployment group create \
   - Infrastructure as Code (Bicep)
   - Comprehensive logging & monitoring
   - Diagnostics to Log Analytics
-  - Versioning & soft delete enabled
+  - Blob and container soft delete enabled
 
 - [x] **Cost Optimization**
   - Autoscale Cosmos DB RU/s

@@ -290,5 +290,47 @@
       }
     },
     "note": "The service preserves the original authentication options. The module starts with an empty resource-log category list unless the starter specifies logging."
+  },
+  "Microsoft.DBforMySQL/flexibleServers": {
+    "note": "MySQL uses 32 GiB, the 360-IOPS baseline and storage autogrowth. AVM 0.5.0 leaves the existing Defender configuration under operator control.",
+    "settings": {
+      "properties.createMode": "Default",
+      "properties.replicationRole": "None",
+      "properties.restorePointInTime": "",
+      "properties.storage.storageSizeGB": 32,
+      "properties.storage.iops": 360,
+      "properties.storage.autoGrow": "Enabled",
+      "properties.storage.autoIoScaling": "Disabled"
+    }
+  },
+  "Microsoft.HealthcareApis/workspaces": {
+    "note": "The workspace retains its original public network access. Private endpoints and service-specific controls remain separately configured.",
+    "settings": {
+      "properties.publicNetworkAccess": "Enabled"
+    }
+  },
+  "Microsoft.Web/hostingEnvironments": {
+    "note": "ASE uses the platform frontend scale factor of 15 and default upgrade preference, with the starter's original single-zone setting.",
+    "settings": {
+      "properties.clusterSettings": [],
+      "properties.frontEndScaleFactor": 15,
+      "properties.upgradePreference": "None",
+      "properties.zoneRedundant": false
+    }
+  },
+  "Microsoft.AppConfiguration/configurationStores": {
+    "note": "Free stores have zero soft-delete retention. Standard stores use the original seven days.",
+    "settings": {
+      "properties.createMode": "Default",
+      "properties.enablePurgeProtection": false
+    }
+  },
+  "Microsoft.Network/bastionHosts": {
+    "note": "For fresh deployments, the published Bastion module names the internal IP configuration IpConfAzureBastionSubnet. The original public IP, subnet and output IDs are preserved.",
+    "settings": {
+      "zones": [],
+      "properties.scaleUnits": 2,
+      "properties.enableKerberos": false
+    }
   }
 }

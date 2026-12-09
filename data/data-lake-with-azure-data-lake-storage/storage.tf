@@ -20,7 +20,7 @@ resource "azurerm_storage_account" "main" {
       days = 7
     }
 
-    versioning_enabled = true
+    versioning_enabled = false
   }
 
   tags = local.common_tags

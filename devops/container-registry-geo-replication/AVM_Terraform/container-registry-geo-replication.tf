@@ -58,6 +58,8 @@ resource "azurerm_role_assignment" "registry_kv_crypto" {
 }
 
 module "registry_main" {
+  depends_on = [azurerm_role_assignment.registry_kv_crypto]
+
   source  = "Azure/avm-res-containerregistry-registry/azurerm"
   version = "0.9.0"
 

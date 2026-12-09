@@ -26,7 +26,7 @@ resource acrTask 'Microsoft.ContainerRegistry/registries/tasks@2019-06-01-previe
     platform: { os: 'Linux' }
     step: {
       type: 'Docker'
-      dockerFilePath: 'Dockerfile'
+      dockerFilePath: 'hello-world.dockerfile'
       contextPath: 'https://github.com/Azure-Samples/acr-tasks.git'
       imageNames: ['myapp:{{.Run.ID}}']
     }

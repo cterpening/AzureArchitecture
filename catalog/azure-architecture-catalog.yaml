@@ -89,6 +89,10 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 4 local mock plans
         test_path: integration/event-hubs-functions-performance/AVM_Terraform/tests/monitoring-contract.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: null
@@ -104,6 +108,7 @@ entries:
       terraform_path: integration/event-hubs-functions-performance/
       bicep_path: integration/event-hubs-functions-performance/bicep/
       avm_terraform_path: integration/event-hubs-functions-performance/AVM_Terraform/
+      avm_bicep_path: integration/event-hubs-functions-performance/AVM_Bicep/
     tags:
       - azure-functions
       - event-hubs
@@ -470,8 +475,8 @@ entries:
     verification:
       avm_terraform:
         status: offline_passed
-        checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans
-        test_path: data/data-lake-with-azure-data-lake-storage/AVM_Terraform/tests/workload.tftest.hcl
+        checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans including inner workload plan assertions
+        test_path: scripts/check-avm-workload-plans.py
       avm_bicep:
         status: offline_passed
         checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
@@ -860,6 +865,11 @@ entries:
     category: industry
     status: implemented
     path: industry/iot-hub-architecture/
+    verification:
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/iot
@@ -873,6 +883,7 @@ entries:
       readme_path: industry/iot-hub-architecture/README.md
       terraform_path: industry/iot-hub-architecture/
       bicep_path: industry/iot-hub-architecture/bicep/
+      avm_bicep_path: industry/iot-hub-architecture/AVM_Bicep/
     tags:
       - iot
       - iot-hub
@@ -896,7 +907,6 @@ entries:
       - Cosmos DB TTL: device state 30 days, device events 7 days
       - System-assigned managed identity for Function App with least-privilege RBAC
       - Four metric alerts covering device connectivity, ASA health, and Event Hubs throttling
-
 
   - id: industry-sap-on-azure
     title: SAP on Azure
@@ -947,6 +957,11 @@ entries:
     category: hybrid
     status: implemented
     path: industry/azure-arc/
+    verification:
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/hybrid/arc-hybrid-kubernetes
@@ -961,6 +976,7 @@ entries:
       architecture_path: industry/azure-arc/ARCHITECTURE.md
       terraform_path: industry/azure-arc/
       bicep_path: industry/azure-arc/bicep/
+      avm_bicep_path: industry/azure-arc/AVM_Bicep/
     tags:
       - azure-arc
       - hybrid
@@ -1766,6 +1782,7 @@ entries:
       has_terraform: true
       has_bicep: true
       avm_bicep_path: web/app-service-landing-zone/AVM_Bicep/
+      avm_terraform_path: web/app-service-landing-zone/AVM_Terraform/
     verification:
       terraform:
         status: offline_passed
@@ -1781,6 +1798,10 @@ entries:
         status: offline_passed
         checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
         test_path: scripts/avm-bicep-batches/check.py
+      avm_terraform:
+        status: offline_passed
+        checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans
+        test_path: web/app-service-landing-zone/AVM_Terraform/tests/landing-zone.tftest.hcl
     tags:
       - app-service
       - web-app
@@ -2383,9 +2404,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans
         test_path: database/sql-elastic-pools/AVM_Terraform/tests/monitoring-contract.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: database/sql-elastic-pools/README.md
       avm_terraform_path: database/sql-elastic-pools/AVM_Terraform/
+      avm_bicep_path: database/sql-elastic-pools/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview
     origin: custom
     description: >
@@ -2668,9 +2694,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.17.3 validated the configuration and passed 2 local mock plans including assertions on properties inside the published module
         test_path: scripts/avm_terraform_plans.py
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: governance/enterprise-scale-landing-zone/README.md
       avm_terraform_path: governance/enterprise-scale-landing-zone/AVM_Terraform/
+      avm_bicep_path: governance/enterprise-scale-landing-zone/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/enterprise-scale/architecture
     origin: custom
     description: >
@@ -2795,11 +2826,16 @@ entries:
     verification:
       avm_terraform:
         status: offline_passed
-        checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans
+        checks: Terraform 1.17.3 validated the configuration and passed 2 local mock plans
         test_path: devops/container-registry-geo-replication/AVM_Terraform/tests/workload.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: devops/container-registry-geo-replication/README.md
       avm_terraform_path: devops/container-registry-geo-replication/AVM_Terraform/
+      avm_bicep_path: devops/container-registry-geo-replication/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/container-registry/container-registry-geo-replication
     origin: custom
     description: >
@@ -3537,9 +3573,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans
         test_path: web/signalr-realtime/AVM_Terraform/tests/monitoring-contract.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: web/signalr-realtime/README.md
       avm_terraform_path: web/signalr-realtime/AVM_Terraform/
+      avm_bicep_path: web/signalr-realtime/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/azure-signalr/signalr-overview
     origin: custom
     description: >
@@ -3593,9 +3634,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans
         test_path: database/sql-hyperscale/AVM_Terraform/tests/monitoring-contract.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: database/sql-hyperscale/README.md
       avm_terraform_path: database/sql-hyperscale/AVM_Terraform/
+      avm_bicep_path: database/sql-hyperscale/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hyperscale
     origin: custom
     description: >
@@ -3621,9 +3667,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans
         test_path: database/mysql-flexible-server/AVM_Terraform/tests/monitoring-contract.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: database/mysql-flexible-server/README.md
       avm_terraform_path: database/mysql-flexible-server/AVM_Terraform/
+      avm_bicep_path: database/mysql-flexible-server/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/mysql/flexible-server/overview
     origin: custom
     description: >
@@ -3834,9 +3885,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.17.3 validated the configuration and passed 2 local mock plans
         test_path: hpc/cyclecloud-hpc/AVM_Terraform/tests/workload.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: hpc/cyclecloud-hpc/README.md
       avm_terraform_path: hpc/cyclecloud-hpc/AVM_Terraform/
+      avm_bicep_path: hpc/cyclecloud-hpc/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/cyclecloud/overview
     origin: custom
     description: >
@@ -4776,9 +4832,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans
         test_path: web/azure-web-pubsub/AVM_Terraform/tests/monitoring-contract.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: web/azure-web-pubsub/README.md
       avm_terraform_path: web/azure-web-pubsub/AVM_Terraform/
+      avm_bicep_path: web/azure-web-pubsub/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/azure-web-pubsub/overview
     origin: custom
     description: >
@@ -5077,9 +5138,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans
         test_path: devops/acr-premium/AVM_Terraform/tests/workload.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: devops/acr-premium/README.md
       avm_terraform_path: devops/acr-premium/AVM_Terraform/
+      avm_bicep_path: devops/acr-premium/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/container-registry/container-registry-geo-replication
     origin: custom
     description: >
@@ -5415,9 +5481,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans
         test_path: database/sql-ledger/AVM_Terraform/tests/monitoring-contract.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: database/sql-ledger/README.md
       avm_terraform_path: database/sql-ledger/AVM_Terraform/
+      avm_bicep_path: database/sql-ledger/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/azure-sql/database/ledger-overview
     origin: custom
     description: >
@@ -5631,9 +5702,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans including assertions on properties inside the published module
         test_path: scripts/avm_terraform_plans.py
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: networking/private-link-service/README.md
       avm_terraform_path: networking/private-link-service/AVM_Terraform/
+      avm_bicep_path: networking/private-link-service/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview
     origin: custom
     description: >
@@ -5922,6 +5998,14 @@ entries:
     name: Azure Arc-enabled Kubernetes
     category: hybrid
     path: hybrid/arc-kubernetes/
+    verification:
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
+    implementation:
+      readme_path: hybrid/arc-kubernetes/README.md
+      avm_bicep_path: hybrid/arc-kubernetes/AVM_Bicep/
     status: implemented
     description: Extend Azure management to on-premises and multi-cloud Kubernetes clusters via Arc
     source: https://learn.microsoft.com/en-us/azure/azure-arc/kubernetes/overview
@@ -5934,6 +6018,7 @@ entries:
       - terraform
       - bicep
       - caf
+
   - id: arc-sql-server
     name: Azure Arc-enabled SQL Server
     category: hybrid
@@ -6042,9 +6127,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans
         test_path: networking/load-balancer-internal/AVM_Terraform/tests/monitoring-contract.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: networking/load-balancer-internal/README.md
       avm_terraform_path: networking/load-balancer-internal/AVM_Terraform/
+      avm_bicep_path: networking/load-balancer-internal/AVM_Bicep/
     status: implemented
     description: Internal Standard Load Balancer for private backend tier traffic distribution
     source: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-internal-overview
@@ -6491,9 +6581,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans
         test_path: compute/azure-vmss-autoscale/AVM_Terraform/tests/workload.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: compute/azure-vmss-autoscale/README.md
       avm_terraform_path: compute/azure-vmss-autoscale/AVM_Terraform/
+      avm_bicep_path: compute/azure-vmss-autoscale/AVM_Bicep/
     status: implemented
     description: Virtual Machine Scale Sets with CPU-based autoscaling for elastic compute
     source: https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview
@@ -6557,9 +6652,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans
         test_path: networking/azure-virtual-network-manager/AVM_Terraform/tests/monitoring-contract.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: networking/azure-virtual-network-manager/README.md
       avm_terraform_path: networking/azure-virtual-network-manager/AVM_Terraform/
+      avm_bicep_path: networking/azure-virtual-network-manager/AVM_Bicep/
     status: implemented
     description: Centralized VNet governance with connectivity configurations and security admin rules
     source: https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview
@@ -7057,9 +7157,18 @@ entries:
     name: Azure Load Testing
     category: devops
     path: devops/azure-load-testing-new
+    verification:
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
+    implementation:
+      readme_path: devops/azure-load-testing-new/README.md
+      avm_bicep_path: devops/azure-load-testing-new/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/load-testing/overview-what-is-azure-load-testing
     description: Azure Load Testing service for performance and scalability validation.
     tags: [load-testing, performance, jmeter, devops, terraform, bicep, caf]
+
   - id: azure-policy-initiatives
     pattern: 223
     name: Azure Policy Initiatives
@@ -7172,9 +7281,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.17.3 validated the configuration and passed 2 local mock plans
         test_path: security/azure-confidential-computing/AVM_Terraform/tests/workload.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: security/azure-confidential-computing/README.md
       avm_terraform_path: security/azure-confidential-computing/AVM_Terraform/
+      avm_bicep_path: security/azure-confidential-computing/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/confidential-computing/overview
     description: Intel SGX DCsv3-series confidential VMs with hardware TEE, managed identity, and isolated subnet.
     tags: [confidential-computing, sgx, tee, dcv3, security, terraform, bicep, caf]
@@ -7381,9 +7495,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.17.3 validated the configuration and passed 2 local mock plans
         test_path: hpc/cyclecloud-slurm/AVM_Terraform/tests/workload.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: hpc/cyclecloud-slurm/README.md
       avm_terraform_path: hpc/cyclecloud-slurm/AVM_Terraform/
+      avm_bicep_path: hpc/cyclecloud-slurm/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/cyclecloud/overview
     description: CycleCloud scheduler VM with Premium FileStorage and Slurm-ready HPC VNet for autoscaling HPC clusters.
     tags: [cyclecloud, slurm, hpc, mpi, compute, terraform, bicep, caf]
@@ -7531,11 +7650,16 @@ entries:
     verification:
       avm_terraform:
         status: offline_passed
-        checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans
+        checks: Terraform 1.17.3 validated the configuration and passed 2 local mock plans
         test_path: devops/acr-tasks/AVM_Terraform/tests/workload.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: devops/acr-tasks/README.md
       avm_terraform_path: devops/acr-tasks/AVM_Terraform/
+      avm_bicep_path: devops/acr-tasks/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/container-registry/container-registry-tasks-overview
     description: ACR Standard with SystemAssigned MSI and a build task triggered daily by timer.
     tags: [acr, tasks, container-registry, devops, terraform, bicep, caf]
@@ -7823,9 +7947,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans
         test_path: database/mysql-flexible-ha/AVM_Terraform/tests/monitoring-contract.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: database/mysql-flexible-ha/README.md
       avm_terraform_path: database/mysql-flexible-ha/AVM_Terraform/
+      avm_bicep_path: database/mysql-flexible-ha/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-high-availability
     pattern: 257
 
@@ -7881,9 +8010,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.17.3 validated the configuration and passed 2 local mock plans
         test_path: disaster-recovery/sql-auto-failover/AVM_Terraform/tests/workload.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: disaster-recovery/sql-auto-failover/README.md
       avm_terraform_path: disaster-recovery/sql-auto-failover/AVM_Terraform/
+      avm_bicep_path: disaster-recovery/sql-auto-failover/AVM_Bicep/
     pattern: 266
     origin: azure-architecture-center
     source: https://learn.microsoft.com/en-us/azure/architecture/solutions/sql-failover-group
@@ -8216,6 +8350,7 @@ entries:
       terraform_path: database/cache-aside-redis-postgresql/main.tf
       bicep_path: database/cache-aside-redis-postgresql/bicep/main.bicep
       avm_terraform_path: database/cache-aside-redis-postgresql/AVM_Terraform/
+      avm_bicep_path: database/cache-aside-redis-postgresql/AVM_Bicep/
     verification:
       terraform:
         status: offline_passed
@@ -8230,6 +8365,10 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 3 local mock plans including assertions on properties inside the published module
         test_path: scripts/avm_terraform_plans.py
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
 
   - id: governance-azure-sandbox
     name: "Azure Sandbox"

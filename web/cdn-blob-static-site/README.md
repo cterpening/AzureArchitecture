@@ -1,5 +1,7 @@
 # Azure CDN + Blob Static Site — Global Static Content Delivery
 
+**Existing classic CDN profiles only.** New Microsoft classic CDN profiles and domains closed to onboarding on August 15, 2025. Use the original resource group, profile and endpoint names. The Terraform AVM instructions below cover importing an existing installation. [Microsoft CDN lifecycle](https://learn.microsoft.com/en-us/azure/frontdoor/front-door-cdn-comparison)
+
 ## New deployments use Azure Front Door Standard
 
 The new layout deploys a storage static website and caches the entire site at the edge. Both Terraform and Bicep are available in the [Front Door Standard starter](../azure-front-door-cdn/README.md).

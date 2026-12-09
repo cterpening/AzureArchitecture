@@ -1,5 +1,7 @@
 # Pattern #95 — Classic Azure Cache for Redis
 
+**Service availability.** This starter uses the retiring Azure Cache for Redis service. Creation of Basic, Standard and Premium caches is restricted to eligible existing customers. [Microsoft retirement timeline](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-whats-new)
+
 The cache resource in this starter uses classic Azure Cache for Redis. New customers lost access to Basic, Standard and Premium creation on April 1, 2026. Eligible existing customers can continue during the retirement period through September 30, 2028. For new workloads, evaluate Azure Managed Redis and verify client, cluster, authentication and region compatibility. [Microsoft Redis lifecycle update](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-whats-new)
 
 Both templates configure Redis 6 on classic Premium. Microsoft lists 6.0 as the available classic Premium version. For a migration to Azure Managed Redis, validate the target tier, DNS, client authentication and cutover separately. [Redis versions by tier](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-upgrade)

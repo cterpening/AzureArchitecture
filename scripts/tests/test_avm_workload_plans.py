@@ -9,6 +9,26 @@ checker = runpy.run_path(str(Path(__file__).resolve().parents[1] / "check-avm-wo
 
 
 class WorkloadPlanTests(unittest.TestCase):
+    def test_hns_blob_service_requires_soft_delete_without_versioning(self):
+        properties = {
+            "isVersioningEnabled": False, "deleteRetentionPolicy": {"enabled": True, "days": 7},
+            "containerDeleteRetentionPolicy": {"enabled": True, "days": 7},
+        }
+        change = {"address": "module.storage_main.module.blob_service.azapi_update_resource.this",
+                  "mode": "managed", "type": "azapi_update_resource", "change": {"after": {
+                      "type": "Microsoft.Storage/storageAccounts/blobServices@2025-06-01",
+                      "body": {"properties": properties},
+                  }}}
+        plan = {"resource_changes": [change]}
+        self.assertEqual(checker["check_workload"](plan, "default_workload"), 1)
+        for key, invalid in (("isVersioningEnabled", True), ("deleteRetentionPolicy", {"enabled": False}),
+                             ("containerDeleteRetentionPolicy", {"enabled": True, "days": 1})):
+            with self.subTest(key=key):
+                previous, properties[key] = properties[key], invalid
+                with self.assertRaisesRegex(ValueError, "configuration differs"):
+                    checker["check_workload"](plan, "default_workload")
+                properties[key] = previous
+
     def test_namespace_requires_original_authentication(self):
         resource = {
             "address": "module.namespace.azurerm_eventhub_namespace.this[0]",
