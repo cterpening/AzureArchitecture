@@ -9,13 +9,13 @@ param safetyName string
 resource search 'Microsoft.Search/searchServices@2023-11-01' existing = { name: searchName }
 resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' existing = { name: storageName }
 resource blobs 'Microsoft.Storage/storageAccounts/blobServices@2023-05-01' existing = { parent: storage, name: 'default' }
-resource generated 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' existing = if (!empty(exportContainerName)) {
+resource generated 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' existing = {
   parent: blobs
   name: exportContainerName
 }
 resource exportWriter 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (!empty(exportContainerName)) {
-  scope: generated!
-  name: guid(generated!.id, appPrincipal, 'document-export-writer')
+  scope: generated
+  name: guid(generated.id, appPrincipal, 'document-export-writer')
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'ba92f5b4-2d11-453d-a403-e96b0029c9fe')
     principalId: appPrincipal

@@ -123,6 +123,13 @@ class ChatInfrastructure(unittest.TestCase):
         self.assertEqual(len(self.resources_of("Microsoft.Network/privateDnsZones/virtualNetworkLinks")), 6)
 
     def test_grounded_word_export(self):
+        compiled = subprocess.run([self.cli, "build", str(self.work / "workload-access.bicep"), "--stdout"],
+                                  check=True, capture_output=True, text=True)
+        roles = json.loads(compiled.stdout)["resources"]
+        roles = roles.values() if isinstance(roles, dict) else roles
+        writer, = [role for role in roles if "document-export-writer" in role.get("name", "")]
+        self.assertIn("Microsoft.Storage/storageAccounts/blobServices/containers", writer["scope"])
+        self.assertIn("parameters('exportContainerName')", writer["scope"])
         audience = "00000000-0000-0000-0000-000000000030"
         self.snapshot({"projectName": "word", "environment": "dev", "deployWorkload": True, "documentExportAudience": audience})
         generated, = [r for r in self.resources_of("Microsoft.Storage/storageAccounts/blobServices/containers") if r["name"].endswith("/generated-documents")]

@@ -31,6 +31,10 @@ This variant uses the baseline's text Search index, Azure OpenAI JSON mode and p
 
 ## Offline evidence
 
+### Check an existing Bicep deployment
+
+The December 9 correction sets the Blob Data Contributor assignment explicitly on the `generated-documents` container in the emitted ARM template. Earlier templates could grant that role to the app identity across the resource group. Before upgrading an enabled deployment, list that identity's direct assignments at the resource-group scope and compare the assignment ID with the earlier export deployment record. Have the role owner coordinate removal of the confirmed overbroad assignment and apply the corrected template. An incremental ARM deployment can leave the old assignment in place. Verify that the app can write generated documents and has no unintended write access to sibling containers.
+
 On December 9, 2026, Python 3.11.15 tests exercised the real Search, OpenAI and Blob SDKs against loopback HTTP services using a locally signed token. The suite checked the Word package, its cited text, rejection of invented IDs and quotes, callers with missing roles, replay isolation, concurrent uploads and storage failures. A sample downloaded through the route opened in Microsoft Word and rendered on one US Letter page. Four Terraform 1.13.5 mock plans and four Bicep 0.49.2 contract tests covered default-off and enabled resources. AzureRM 3.117.1 reported existing deprecation warnings. No Azure resources were deployed. [Application tests](examples/tests/test_word_export.py) · [Terraform tests](tests/model-selection.tftest.hcl) · [Bicep tests](bicep/tests/validate.py)
 
 ```sh
