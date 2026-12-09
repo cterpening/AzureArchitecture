@@ -16,9 +16,8 @@ resource "azurerm_monitor_diagnostic_setting" "eventhub" {
     category = "AutoScaleLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -32,8 +31,7 @@ resource "azurerm_monitor_diagnostic_setting" "function" {
     category = "FunctionAppLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

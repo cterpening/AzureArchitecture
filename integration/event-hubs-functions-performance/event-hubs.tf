@@ -7,7 +7,6 @@ resource "azurerm_eventhub_namespace" "main" {
   capacity                 = var.eventhub_capacity
   auto_inflate_enabled     = var.enable_auto_inflate
   maximum_throughput_units = var.enable_auto_inflate ? var.maximum_throughput_units : null
-  zone_redundant           = var.eventhub_sku == "Premium" ? true : false
 
   tags = local.common_tags
 }

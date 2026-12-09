@@ -36,10 +36,10 @@
       "value": "EP1"
     },
     "functionAppRuntime": {
-      "value": "dotnet"
+      "value": "dotnet-isolated"
     },
     "functionAppRuntimeVersion": {
-      "value": "8"
+      "value": "10.0"
     },
     "functionAppWorkerCount": {
       "value": 1

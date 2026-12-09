@@ -99,10 +99,10 @@ The `parameters.json` file contains all configurable values. Key parameters incl
 - `maximumThroughputUnits`: Max throughput units (default: 10)
 
 ### Function App Configuration
-- `functionAppPlanType`: Plan type - Consumption, Premium, or Dedicated (default: "Premium")
+- `functionAppPlanType`: Plan type - Premium or Dedicated (default: "Premium")
 - `functionAppSku`: SKU name (default: "EP1")
-- `functionAppRuntime`: Runtime stack - dotnet, node, python, or java (default: "dotnet")
-- `functionAppRuntimeVersion`: Runtime version (default: "8")
+- `functionAppRuntime`: Runtime stack - dotnet-isolated, node, python, or java (default: "dotnet-isolated")
+- `functionAppRuntimeVersion`: Runtime version (default: "10.0" for .NET isolated)
 - `functionAppWorkerCount`: Number of workers (default: 1)
 - `maximumElasticWorkerCount`: Max elastic workers (default: 10)
 

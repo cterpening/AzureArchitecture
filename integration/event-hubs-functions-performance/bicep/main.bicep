@@ -38,18 +38,18 @@ param enableAutoInflate bool = false
 param maximumThroughputUnits int = 10
 
 @description('Function App plan type')
-@allowed(['Consumption', 'Premium', 'Dedicated'])
+@allowed(['Premium', 'Dedicated'])
 param functionAppPlanType string = 'Premium'
 
-@description('Function App SKU (EP1, EP2, EP3 for Premium; Y1 for Consumption)')
+@description('Function App SKU (EP1, EP2, EP3 for Premium, or an App Service SKU for Dedicated)')
 param functionAppSku string = 'EP1'
 
 @description('Function App runtime stack')
-@allowed(['dotnet', 'node', 'python', 'java'])
-param functionAppRuntime string = 'dotnet'
+@allowed(['dotnet-isolated', 'dotnet', 'node', 'python', 'java'])
+param functionAppRuntime string = 'dotnet-isolated'
 
 @description('Function App runtime version')
-param functionAppRuntimeVersion string = '8'
+param functionAppRuntimeVersion string = '10.0'
 
 @description('Number of workers for Premium plan')
 @minValue(1)
@@ -87,6 +87,8 @@ param tags object = {
 }
 
 // Generate unique suffix for resource names
+var workerRuntime = functionAppRuntime == 'dotnet' ? 'dotnet-isolated' : functionAppRuntime
+
 var uniqueSuffix = uniqueString(resourceGroup().id)
 var resourceSuffix = toLower(substring(uniqueSuffix, 0, 6))
 
@@ -191,19 +193,18 @@ resource checkpointsContainer 'Microsoft.Storage/storageAccounts/blobServices/co
 }
 
 // App Service Plan (for Premium or Dedicated plans)
-resource appServicePlan 'Microsoft.Web/serverfarms@2022-09-01' = if (functionAppPlanType != 'Consumption') {
+resource appServicePlan 'Microsoft.Web/serverfarms@2022-09-01' = {
   name: appServicePlanName
   location: location
   tags: commonTags
   sku: {
     name: functionAppSku
-    tier: functionAppPlanType
+    capacity: functionAppWorkerCount
   }
   kind: 'linux'
   properties: {
     reserved: true
-    targetWorkerCount: functionAppWorkerCount
-    maximumElasticWorkerCount: maximumElasticWorkerCount
+    maximumElasticWorkerCount: functionAppPlanType == 'Premium' ? maximumElasticWorkerCount : null
   }
 }
 
@@ -217,17 +218,17 @@ resource functionApp 'Microsoft.Web/sites@2022-09-01' = {
     type: 'SystemAssigned'
   } : null
   properties: {
-    serverFarmId: functionAppPlanType != 'Consumption' ? appServicePlan.id : null
+    serverFarmId: appServicePlan.id
     siteConfig: {
-      linuxFxVersion: functionAppRuntime == 'dotnet' ? 'DOTNET|${functionAppRuntimeVersion}' : functionAppRuntime == 'node' ? 'NODE|${functionAppRuntimeVersion}' : functionAppRuntime == 'python' ? 'PYTHON|${functionAppRuntimeVersion}' : 'JAVA|${functionAppRuntimeVersion}'
-      alwaysOn: functionAppPlanType != 'Consumption'
+      linuxFxVersion: workerRuntime == 'dotnet-isolated' ? 'DOTNET-ISOLATED|${functionAppRuntimeVersion}' : functionAppRuntime == 'node' ? 'NODE|${functionAppRuntimeVersion}' : functionAppRuntime == 'python' ? 'PYTHON|${functionAppRuntimeVersion}' : 'JAVA|${functionAppRuntimeVersion}'
+      alwaysOn: true
       use32BitWorkerProcess: false
       ftpsState: 'FtpsOnly'
       http20Enabled: true
       appSettings: [
         {
           name: 'FUNCTIONS_WORKER_RUNTIME'
-          value: functionAppRuntime
+          value: workerRuntime
         }
         {
           name: 'FUNCTIONS_EXTENSION_VERSION'
@@ -279,11 +280,11 @@ resource functionApp 'Microsoft.Web/sites@2022-09-01' = {
         }
         {
           name: 'APPINSIGHTS_INSTRUMENTATIONKEY'
-          value: enableApplicationInsights && appInsights != null ? appInsights.properties.InstrumentationKey : ''
+          value: enableApplicationInsights ? appInsights!.properties.InstrumentationKey : ''
         }
         {
           name: 'APPLICATIONINSIGHTS_CONNECTION_STRING'
-          value: enableApplicationInsights && appInsights != null ? appInsights.properties.ConnectionString : ''
+          value: enableApplicationInsights ? appInsights!.properties.ConnectionString : ''
         }
       ]
       cors: {
@@ -370,16 +371,16 @@ output storageAccountPrimaryConnectionString string = 'DefaultEndpointsProtocol=
 
 output applicationInsightsName string = enableApplicationInsights ? appInsights.name : ''
 @secure()
-output applicationInsightsInstrumentationKey string = enableApplicationInsights ? appInsights.properties.InstrumentationKey : ''
+output applicationInsightsInstrumentationKey string = enableApplicationInsights ? appInsights!.properties.InstrumentationKey : ''
 @secure()
-output applicationInsightsConnectionString string = enableApplicationInsights ? appInsights.properties.ConnectionString : ''
-output applicationInsightsAppId string = enableApplicationInsights ? appInsights.properties.AppId : ''
+output applicationInsightsConnectionString string = enableApplicationInsights ? appInsights!.properties.ConnectionString : ''
+output applicationInsightsAppId string = enableApplicationInsights ? appInsights!.properties.AppId : ''
 
 output logAnalyticsWorkspaceName string = enableApplicationInsights ? logAnalytics.name : ''
 output logAnalyticsWorkspaceId string = enableApplicationInsights ? logAnalytics.id : ''
 
-output servicePlanName string = functionAppPlanType != 'Consumption' ? appServicePlan.name : ''
-output servicePlanId string = functionAppPlanType != 'Consumption' ? appServicePlan.id : ''
+output servicePlanName string = appServicePlan.name
+output servicePlanId string = appServicePlan.id
 
 output deploymentInstructions string = '''
 To deploy your function code:

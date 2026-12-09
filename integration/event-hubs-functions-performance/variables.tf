@@ -69,31 +69,36 @@ variable "maximum_throughput_units" {
 
 # Function App Configuration
 variable "function_app_plan_type" {
-  description = "Function App plan type (Consumption, Premium, or Dedicated)"
+  description = "Function App plan type (Premium or Dedicated)"
   type        = string
   default     = "Premium"
   validation {
-    condition     = contains(["Consumption", "Premium", "Dedicated"], var.function_app_plan_type)
-    error_message = "Plan type must be Consumption, Premium, or Dedicated."
+    condition     = contains(["Premium", "Dedicated"], var.function_app_plan_type)
+    error_message = "Use Premium or Dedicated. Linux Consumption does not support current .NET workers."
   }
 }
 
 variable "function_app_sku" {
-  description = "Function App SKU (EP1, EP2, EP3 for Premium; Y1 for Consumption)"
+  description = "Function App SKU (EP1, EP2, EP3 for Premium, or an App Service SKU for Dedicated)"
   type        = string
   default     = "EP1"
 }
 
 variable "function_app_runtime" {
-  description = "Function App runtime stack (dotnet, node, python, java)"
+  description = "Function App runtime stack (dotnet-isolated, node, python, java); dotnet is a legacy alias for isolated"
   type        = string
-  default     = "dotnet"
+  default     = "dotnet-isolated"
+
+  validation {
+    condition     = contains(["dotnet-isolated", "dotnet", "node", "python", "java"], var.function_app_runtime)
+    error_message = "Select dotnet-isolated, node, python or java."
+  }
 }
 
 variable "function_app_runtime_version" {
   description = "Function App runtime version"
   type        = string
-  default     = "8"
+  default     = "10.0"
 }
 
 variable "function_app_worker_count" {

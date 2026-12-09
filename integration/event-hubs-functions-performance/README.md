@@ -22,7 +22,7 @@ This solution demonstrates:
 ## Prerequisites
 
 - Azure subscription
-- Terraform >= 1.0
+- Terraform >= 1.3
 - Azure CLI installed and authenticated
 
 ## Usage
@@ -61,7 +61,7 @@ Key variables you can customize:
 - Configurable retention period
 
 ### Azure Functions
-- Premium (EP1/EP2/EP3) or Consumption plan
+- Elastic Premium (EP1/EP2/EP3) or Dedicated App Service plan
 - Event Hubs trigger binding
 - Automatic scaling based on partition count
 - Application Insights integration
@@ -88,7 +88,7 @@ Application Insights provides:
 
 ## Cost Optimization
 
-- Use Consumption plan for variable workloads
+- Evaluate a separate Flex Consumption host for variable workloads
 - Use Premium plan for consistent high-throughput scenarios
 - Configure appropriate retention periods
 - Monitor and adjust partition count based on actual load
@@ -107,3 +107,9 @@ Application Insights provides:
 3. Set up monitoring alerts
 4. Test with sample events
 5. Optimize based on performance metrics
+
+## Worker upgrade
+
+The default EP1 host uses .NET 10 isolated. With AzureRM 4, set `ARM_SUBSCRIPTION_ID` for Terraform. An existing `dotnet` input now selects the isolated worker. Port any in-process code and bindings, publish the new worker to a separate host with a dedicated Event Hubs consumer group, then verify checkpointing and downstream effects before switching the production consumer. Keep the old worker available for rollback. Node, Python and Java callers must select a supported version of their own runtime. [Isolated worker migration](https://learn.microsoft.com/en-us/azure/azure-functions/migrate-dotnet-to-isolated-model)
+
+The previous Linux Consumption option supplied no hosting plan. Select Premium or Dedicated here, or use the [Flex Consumption starter](../../compute/functions-flex-consumption/README.md) as a separate deployment. Preserve the old consumer group and checkpoints until cutover.

@@ -115,12 +115,12 @@ output "log_analytics_workspace_id" {
 # Service Plan Outputs
 output "service_plan_name" {
   description = "Name of the App Service Plan"
-  value       = var.function_app_plan_type != "Consumption" ? azurerm_service_plan.main[0].name : null
+  value       = azurerm_service_plan.main.name
 }
 
 output "service_plan_id" {
   description = "ID of the App Service Plan"
-  value       = var.function_app_plan_type != "Consumption" ? azurerm_service_plan.main[0].id : null
+  value       = azurerm_service_plan.main.id
 }
 
 # Deployment Information

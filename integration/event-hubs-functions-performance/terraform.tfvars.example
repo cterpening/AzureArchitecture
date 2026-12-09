@@ -17,10 +17,10 @@ enable_auto_inflate         = true
 maximum_throughput_units    = 10
 
 # Function App Configuration
-function_app_plan_type      = "Premium"  # Options: Consumption, Premium, Dedicated
-function_app_sku            = "EP1"      # EP1, EP2, EP3 for Premium; Y1 for Consumption
-function_app_runtime        = "dotnet"   # Options: dotnet, node, python, java
-function_app_runtime_version = "8"       # Version depends on runtime
+function_app_plan_type      = "Premium"  # Options: Premium, Dedicated
+function_app_sku            = "EP1"      # EP1, EP2, EP3 for Premium
+function_app_runtime        = "dotnet-isolated"   # Options: dotnet-isolated, node, python, java
+function_app_runtime_version = "10.0"       # Version depends on runtime
 
 # Premium plan scaling
 function_app_worker_count         = 1

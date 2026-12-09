@@ -1,6 +1,6 @@
 # Azure Function Code Example
 
-This directory contains example function code for processing Event Hubs events.
+This buildable .NET 10 isolated project processes batches from the configured Event Hub on the starter’s Premium or Dedicated Linux plan. Install the .NET 10 SDK, set the EventHubName and EventHubConnection application settings, and publish from this directory.
 
 ## Files
 

@@ -217,7 +217,7 @@ This architecture implements a high-performance, scalable event processing solut
 - Optimize retention period
 
 ### Functions
-- Use Consumption plan for low/variable workloads
+- Evaluate a separate Flex Consumption host for low/variable workloads
 - Use Premium plan for consistent high throughput
 - Configure appropriate maximum instance count
 - Monitor and optimize function execution time
@@ -279,7 +279,7 @@ This architecture implements a high-performance, scalable event processing solut
 
 - Maximum 32 partitions per Event Hub
 - Maximum 200 function instances (Premium plan)
-- Function timeout: 10 minutes (Premium), 5 minutes (Consumption)
+- Function timeout: configure host.json for the selected Premium or Dedicated plan
 - Event size: Maximum 1 MB per event
 - Batch size: Maximum 100 events per batch (configurable)
 
