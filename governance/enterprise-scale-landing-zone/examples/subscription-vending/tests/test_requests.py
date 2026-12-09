@@ -11,6 +11,13 @@ import request
 
 
 class RequestTests(unittest.TestCase):
+    def test_repository_audit_uses_the_normalized_adoption_example(self):
+        rendered = subprocess.check_output([
+            sys.executable, str(ROOT / "request.py"), "--catalog", str(ROOT / "fixtures/approved"),
+            "--policy", str(ROOT / "platform-policy.json"), "--request", "app-test", "--format", "terraform",
+        ], text=True)
+        self.assertEqual(json.loads(rendered), request.read_json(ROOT / "terraform/tests/audit.tfvars.json"))
+
     def setUp(self):
         self.policy = request.read_json(ROOT / "platform-policy.json")
         self.fixtures = ROOT / "fixtures/approved"

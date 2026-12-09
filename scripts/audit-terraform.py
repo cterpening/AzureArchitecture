@@ -160,8 +160,22 @@ def mock_only(root):
         config = re.sub(r'"(?:\\.|[^"\\])*"|/\*.*?\*/|//[^\n]*|#[^\n]*',
                         lambda token: token[0] if token[0].startswith('"') else " ",
                         config, flags=re.S)
-        if re.search(r'\b(?:module\s+"|alias\s*=|data\s+"(?:terraform_remote_state|external)")', config):
+        if re.search(r'\b(?:module\s+"|data\s+"(?:terraform_remote_state|external)")', config):
             return False
+        if re.search(r'\balias\s*=(?!=)', config):
+            # A resource's alias is ordinary input. Only a provider alias can select
+            # a second, unmocked configuration. Decline ambiguous/unparseable HCL.
+            try:
+                import hcl2
+                from lark.exceptions import UnexpectedInput
+            except ImportError:
+                return False
+            try:
+                declarations = hcl2.loads(config).get("provider", [])
+                if any("alias" in body for item in declarations for body in item.values()):
+                    return False
+            except (UnexpectedInput, ValueError, TypeError, AttributeError):
+                return False
         providers.update(configuration_providers(config))
     for path in tests:
         source = path.read_text(encoding="utf-8-sig")
@@ -175,7 +189,7 @@ def mock_only(root):
         if (not runs or not providers.issubset(mocked)
                 or len(re.findall(r'^[ \t]*run\s+', source, re.M)) != len(runs)
                 or any(not re.search(r'^\s*command\s*=\s*plan\s*$', run, re.M) for run in runs)
-                or re.search(r'\b(?:alias|providers)\s*=', source)
+                or re.search(r'\b(?:alias|providers)\s*=(?!=)', source)
                 or re.search(r'\b(?:module|provider)\s+(?:"[^"]+"\s*)?\{', source)):
             return False
     return bool(tests)
@@ -296,7 +310,10 @@ def check(root, files, temp, cli, plugin_dir):
             result["mock"] = "manual-review" if original_suites or "suite" in result else "no-suite"
             return result
         def mock_plan():
-            tested = run(["test", "-json", "-no-color"])
+            args = ["test", "-json", "-no-color"]
+            if (work / "tests" / "audit.tfvars.json").is_file():
+                args.append("-var-file=tests/audit.tfvars.json")
+            tested = run(args)
             diagnostics, summary = [], {}
             for line in tested.stdout.splitlines():
                 event = json.loads(line)
