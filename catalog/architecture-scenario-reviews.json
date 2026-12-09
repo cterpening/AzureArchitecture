@@ -484,7 +484,7 @@
       "candidate_paths": [
         "compute/azure-container-apps-jobs"
       ],
-      "assessment": "A scheduled Container Apps worker copies an Atlas collection and consumes its change stream, producing ordered, keyed Parquet files for a Fabric open mirrored table. Durable checkpoints cover interrupted uploads and concurrent schedules. Fabric owns downstream Delta ingestion. The supplied workload handles one regular collection with ObjectId keys.",
+      "assessment": "A scheduled Container Apps worker copies an Atlas collection and consumes its change stream, producing ordered, keyed Parquet files for a Fabric open mirrored table. Durable checkpoints cover interrupted uploads and concurrent schedules. Fabric owns downstream Delta ingestion. The supplied workload handles one regular replica-set collection with ObjectId keys. The worker rejects unsupported topologies before accessing the checkpoint or writing to Fabric.",
       "verified_implementation": {
         "catalog_id": "azure-container-apps-jobs",
         "terraform": [
@@ -497,10 +497,10 @@
       },
       "verification": {
         "date": "2026-12-09",
-        "evidence_commit": "ba6d9ba8cbfb36694248a0294ec10717802c2ba8",
+        "evidence_commit": "3dc6ad5ab1d16d21d15ffa9e952d43d4c2452c23",
         "terraform_test": "compute/azure-container-apps-jobs/tests/atlas-mirror.tftest.hcl",
         "bicep_test": "compute/azure-container-apps-jobs/bicep/tests/validate.py",
-        "local_checks": "Three Terraform cases, three compiled Bicep checks and eight application tests passed. A local MongoDB replica set and Azurite exercised actual change streams, Blob SDK uploads, Parquet readback, restart recovery and conflicting-file rejection.",
+        "local_checks": "Three Terraform cases, three compiled Bicep checks and nine application tests passed. A local MongoDB replica set and Azurite exercised actual change streams, Blob SDK uploads, Parquet readback, restart recovery and conflicting-file rejection. A topology regression covers initial and resumed runs.",
         "sandbox_deployment": "not_verified"
       }
     },
@@ -518,7 +518,7 @@
       "candidate_paths": [
         "compute/azure-red-hat-openshift"
       ],
-      "assessment": "The starter provisions Azure Red Hat OpenShift and its control-plane and worker subnets. The Maximo design also needs workload-specific shared storage, a supported database and identity integration. Microsoft refers readers to IBM for application installation."
+      "assessment": "The ARO foundation has disjoint cluster and VNet networks, adjustable worker sizing and a tested preflight for OpenShift rollout and RWO/RWX storage claims. Installing the licensed MAS operators, chosen applications, database, SSO and recovery configuration remains open. See compute/azure-red-hat-openshift/MAXIMO.md."
     },
     "aac-ac160993-f333-03d1-ee24-394adedbb830": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/fully-managed-secure-apps",

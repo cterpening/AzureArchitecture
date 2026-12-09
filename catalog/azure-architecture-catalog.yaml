@@ -3339,9 +3339,9 @@ entries:
     source: https://learn.microsoft.com/en-us/azure/azure-netapp-files/
     origin: custom
     description: >
-      Enterprise-grade, high-performance NFS/SMB file storage via Azure NetApp Files (ANF).
-      Deploys a dedicated NetApp account, capacity pool (4 TiB Standard), and NFSv3 volume (100 GiB)
-      with subnet delegation, CAF tagging, and managed identity ready.
+      Azure NetApp Files account, Standard capacity pool and NFSv3 volume on a delegated subnet.
+      A populated directory can be published read-only via an S3-compatible endpoint and
+      a Fabric lakehouse shortcut on an existing private gateway.
     tags:
       - netapp
       - nfs
@@ -5350,6 +5350,7 @@ entries:
 
   - id: disaster-recovery-aks-cross-region
     name: "Cross-Region AKS Disaster Recovery"
+    description: Regional AKS clusters with public disaster recovery routing and an optional health-checked blue-green release through private DNS.
     category: disaster-recovery
     path: disaster-recovery/aks-cross-region
     pattern: 267
