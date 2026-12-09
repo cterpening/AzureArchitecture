@@ -29,7 +29,7 @@ Reviewed December 8, 2026. These are the outcomes of the lifecycle checks across
 
 ## Azure OpenAI model pins
 
-Eleven starters pin `gpt-4o` version `2024-11-20` in 19 Terraform or Bicep files. One of those files also defaults to `gpt-4o-mini` version `2024-07-18`. The Terraform deployment resources use regional `Standard`. Model version, deployment SKU, subscription history and region all affect availability. [Deployment availability by region and SKU](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability?pivots=standard)
+Eleven starters pin `gpt-4o` version `2024-11-20` in 20 Terraform or Bicep files. One of those files also defaults to `gpt-4o-mini` version `2024-07-18`. The Terraform deployment resources use regional `Standard`. Model version, deployment SKU, subscription history and region all affect availability. [Deployment availability by region and SKU](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability?pivots=standard)
 
 | Model version | Finding on 8 December 2026 |
 | --- | --- |
@@ -45,13 +45,13 @@ Eleven starters pin `gpt-4o` version `2024-11-20` in 19 Terraform or Bicep files
 | `ai-ml/azure-ai-foundry-agent-baseline` | [variables.tf](../ai-ml/azure-ai-foundry-agent-baseline/variables.tf) |
 | `ai-ml/azure-ai-foundry-rag` | [variables.tf](../ai-ml/azure-ai-foundry-rag/variables.tf) |
 | `ai-ml/azure-openai-chat-baseline` | [bicep/main.bicep](../ai-ml/azure-openai-chat-baseline/bicep/main.bicep), [variables.tf](../ai-ml/azure-openai-chat-baseline/variables.tf) |
-| `ai-ml/document-intelligence-pipeline` | [document-intelligence-pipeline.tf](../ai-ml/document-intelligence-pipeline/document-intelligence-pipeline.tf) |
+| `ai-ml/document-intelligence-pipeline` | [document-intelligence-pipeline.tf](../ai-ml/document-intelligence-pipeline/document-intelligence-pipeline.tf), [bicep/main.bicep](../ai-ml/document-intelligence-pipeline/bicep/main.bicep) |
 | `ai-ml/multimodal-vision-language` | [bicep/main.bicep](../ai-ml/multimodal-vision-language/bicep/main.bicep), [multimodal-vision-language.tf](../ai-ml/multimodal-vision-language/multimodal-vision-language.tf) |
 | `ai-ml/openai-apim-gateway` | [bicep/main.bicep](../ai-ml/openai-apim-gateway/bicep/main.bicep), [openai-apim-gateway.tf](../ai-ml/openai-apim-gateway/openai-apim-gateway.tf) |
 | `ai-ml/openai-assistants` | [bicep/main.bicep](../ai-ml/openai-assistants/bicep/main.bicep), [openai-assistants.tf](../ai-ml/openai-assistants/openai-assistants.tf) |
 | `industry/retail-personalization` | [bicep/main.bicep](../industry/retail-personalization/bicep/main.bicep), [retail-personalization.tf](../industry/retail-personalization/retail-personalization.tf) |
 
-The [Rev C inventory](../ai-ml/MODEL_INVENTORY.md) records replacement candidates, eligibility, processing geography and the next review date. These rows include parameters in scaffolds as well as active model deployments. In particular, the chat baseline's Bicep entry provisions only its resource group.
+The [Rev C inventory](../ai-ml/MODEL_INVENTORY.md) records replacement candidates, eligibility, processing geography and the next review date. The chat baseline Bicep workload parameters enable the regional model deployments; its original JSON resource-group sample retains its previous behavior. The Document Intelligence Bicep model is also opt-in.
 
 ## Python example dependency updates
 

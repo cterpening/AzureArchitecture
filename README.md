@@ -2,7 +2,7 @@
 
 > **Built with [IBM Bob](https://www.ibm.com/products/ibm-bob)** — the majority of the implementations, documentation, IaC validation, and tracking in this repository were generated and maintained by IBM Bob, an AI software engineering assistant. Bob scaffolded each pattern, wrote and validated Terraform and Bicep, authored README and ARCHITECTURE docs, and managed all Git commits end-to-end with minimal human intervention.
 
-This repository contains Azure infrastructure starters in Terraform and Bicep. Its private catalog registers all 269 starter folders under 277 IDs. The article inventory tracks 505 Microsoft Learn pages. Of 208 architecture scenarios, 28 have a confirmed starter relationship and 180 have an identified implementation gap.
+This repository contains Azure infrastructure starters in Terraform and Bicep. All 269 starter folders have both Terraform and Bicep entry points and are registered under 277 private catalog IDs. The article inventory tracks 505 Microsoft Learn pages. Of 208 architecture scenarios, 28 have a confirmed starter relationship and 180 have an identified implementation gap.
 
 The [Architecture Center coverage table](catalog/architecture-center-coverage.md) lists each concrete architecture, its Terraform and Bicep entry status, and remaining implementation gaps. The [full inventory](catalog/architecture-center-inventory.json) also includes the guidance pages from Microsoft Learn, source redirects, per-language implementation evidence, and unresolved historical sources.
 
@@ -345,12 +345,12 @@ The table includes all 269 registered starter folders. Some folders have multipl
 | Cross-Region AKS Disaster Recovery | disaster-recovery | ✅ implemented | `disaster-recovery/aks-cross-region/` | [Historical source under review](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) |
 | Zero Trust Network Access | security | ✅ implemented | `security/zero-trust-access/` | [Zero Trust security](https://learn.microsoft.com/en-us/azure/architecture/guide/security/security-start-here) |
 | Privileged Identity Management (PIM) | security | ✅ implemented | `security/pim/` | [PIM documentation](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-configure) |
-| Azure Backup for VMs (Policy-Driven) | disaster-recovery | Terraform | `disaster-recovery/backup-policy-vms/` | [Historical source under review](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) |
-| Azure SQL Database Security Module | database | Bicep | `database/sql-database-security-module/` | [Provenance record](catalog/starter-provenance-review.json) |
-| Document Intelligence Ingestion Pipeline | ai-ml | Terraform | `ai-ml/document-intelligence-pipeline/` | [Historical source under review](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) |
+| Azure Backup for VMs (Policy-Driven) | disaster-recovery | Terraform and Bicep | `disaster-recovery/backup-policy-vms/` | [Historical source under review](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) |
+| Azure SQL Database Security Module | database | Terraform and Bicep | `database/sql-database-security-module/` | [Azure SQL Database security](https://learn.microsoft.com/en-us/azure/azure-sql/database/security-overview) |
+| Document Intelligence Ingestion Pipeline | ai-ml | Terraform and Bicep | `ai-ml/document-intelligence-pipeline/` | [Historical source under review](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) |
 | ExpressRoute and VPN Coexistence | networking | Terraform and Bicep | `networking/expressroute-vpn-coexist/` | [Microsoft article](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/expressroute-vpn-failover) |
-| Health Endpoint Monitoring | reliability | Terraform | `reliability/health-endpoint-monitoring/` | [Microsoft article](https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring) |
-| Network Security Module | networking | Bicep | `networking/network-security-module/` | [Provenance record](catalog/starter-provenance-review.json) |
+| Health Endpoint Monitoring | reliability | Terraform and Bicep | `reliability/health-endpoint-monitoring/` | [Microsoft article](https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring) |
+| Network Security Module | networking | Terraform and Bicep | `networking/network-security-module/` | [Custom repository module](networking/network-security-module/assessment/CAF_ASSESSMENT.md) |
 | Azure Virtual WAN Hub-Spoke | networking | Terraform and Bicep | `networking/virtual-wan/` | [Microsoft article](https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke-virtual-wan-architecture) |
 
 ## Per-Solution Documentation Standard
