@@ -38,6 +38,8 @@ python -m pip install PyYAML requests markdown-it-py Pillow pytest python-hcl2==
 python scripts/audit_repository_files.py --output files-local.json
 python scripts/audit-terraform.py --terraform terraform --jobs 4 --output terraform-local.json
 python scripts/audit-terraform-examples.py --terraform terraform --output examples-local.json
+bicep restore governance/sovereign-landing-zone/bicep/main.bicep
+bicep restore governance/enterprise-scale-landing-zone/examples/subscription-vending/bicep/main.bicep
 python scripts/audit-bicep.py --bicep bicep --jobs 4 --report bicep-local.json
 python scripts/test-architecture-inventory.py
 python scripts/reconcile-architecture-inventory.py --report inventory-drift.json

@@ -1,8 +1,8 @@
 """Compile tracked Bicep files, check ARM contracts and samples, and run starter suites.
 
-The CLI must be on PATH or passed with --bicep. On a fresh machine, restore the
-sovereign landing zone's pinned public AVM module once with "bicep restore
-governance/sovereign-landing-zone/bicep/main.bicep". All checks use --no-restore.
+The CLI must be on PATH or passed with --bicep. Cache the pinned AVM modules
+for the sovereign landing zone and subscription vending before the audit.
+The repository audit guide lists both restore commands. Compilation uses --no-restore.
 Historical split files are compiled and reported separately from active failures.
 """
 import argparse
@@ -291,14 +291,19 @@ def main():
             files.append(record)
             if index % 50 == 0 or index == len(inputs):
                 print(f"Checked {index}/{len(inputs)} Bicep files", flush=True)
-    suites = []
-    for suite in tracked("*/bicep/tests/validate.py"):
-        print(f"Running {suite.as_posix()}", flush=True)
+    # Starter suites only compile or simulate in their own temporary directories.
+    def check_suite(suite):
         result = run(sys.executable, str(suite), "--bicep", args.bicep)
         item = {"path": suite.as_posix(), "status": "failed" if result.returncode else "passed"}
         if result.returncode:
             item["error"] = (result.stderr or result.stdout).strip().splitlines()[-1]
-        suites.append(item)
+        return item
+
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        suites = []
+        for result in pool.map(check_suite, tracked("*/bicep/tests/validate.py")):
+            suites.append(result)
+            print(f"{result['status']}: {result['path']}", flush=True)
     active = [f for f in files if f["kind"] != "legacy-fragment"]
     warnings = Counter()
     for item in files:
