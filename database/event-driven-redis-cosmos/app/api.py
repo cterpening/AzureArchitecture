@@ -11,9 +11,8 @@ from azure.core import MatchConditions
 from azure.cosmos.exceptions import (CosmosAccessConditionFailedError, CosmosHttpResponseError,
                                      CosmosResourceExistsError, CosmosResourceNotFoundError)
 from flask import Flask, abort, jsonify, request
-from redis.exceptions import RedisError
 
-from cache import MAX_VERSION, apply, keys
+from cache import CACHE_ERRORS, MAX_VERSION, apply, keys
 from services import cache, database
 
 app = Flask(__name__)
@@ -79,7 +78,7 @@ class CacheReader:
                 if raw is not None:
                     logging.info("cache_read=hit")
                     return json.loads(raw)
-            except RedisError:
+            except CACHE_ERRORS:
                 available = False
                 self.retry_after = self.clock() + 5
         logging.info("cache_read=%s", "miss" if available else "bypass")
@@ -87,7 +86,7 @@ class CacheReader:
         if available:
             try:
                 apply(cache_factory(), item, fill=True)
-            except RedisError:
+            except CACHE_ERRORS:
                 self.retry_after = self.clock() + 5
         return item
 

@@ -12,6 +12,7 @@ import jwt
 from azure.core import MatchConditions
 from azure.cosmos.exceptions import CosmosAccessConditionFailedError, CosmosResourceExistsError, CosmosResourceNotFoundError
 from cryptography.hazmat.primitives.asymmetric import rsa
+from redis.auth.err import RequestTokenErr
 from redis.exceptions import ConnectionError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "app"))
@@ -125,6 +126,17 @@ class CacheContract(unittest.TestCase):
         clock.return_value = 16
         reader.read(items, offline, "tenant-a", "sku1")
         self.assertEqual(offline.call_count, 2)
+
+    def test_cache_token_outage_bypasses_reads_and_records_feed_updates(self):
+        token_failure = Mock(side_effect=RequestTokenErr("Redis token unavailable"))
+        source = Mock()
+        source.read_item.return_value = item(4)
+        self.assertEqual(api.CacheReader().read(source, token_failure, "tenant-a", "sku1")["version"], 4)
+        token_failure.reset_mock()
+        repair = Mock()
+        refresh(token_failure, item(4), repair, Mock())
+        self.assertEqual(token_failure.call_count, 3)
+        self.assertEqual(repair.call_args.args[0]["error"], "RequestTokenErr")
 
     def test_compare_and_swap_reloads_after_a_competing_write(self):
         items = Mock()

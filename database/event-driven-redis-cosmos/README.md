@@ -71,4 +71,4 @@ bicep build bicep/main.bicep --stdout
 python bicep/tests/validate.py --bicep bicep
 ```
 
-On December 9, 2026, 11 Python tests, two Terraform mock plans and two Bicep snapshots passed locally with Python 3.12.13, Terraform 1.13.5, AzureRM 4.58.0, AzAPI 1.15.0 and Bicep 0.49.2. The application and test dependencies passed compatibility checks. Verify real Entra tokens and refresh, private DNS, Redis script permissions, change-feed checkpointing, diagnostics, quota, recovery and alert delivery in the target environment. This validation used no Azure deployment.
+On December 9, 2026, 12 Python tests, two Terraform mock plans and two Bicep snapshots passed locally with Python 3.12.13, Terraform 1.13.5, AzureRM 4.58.0, AzAPI 1.15.0 and Bicep 0.49.2. The application and test dependencies passed compatibility checks. Verify real Entra tokens and refresh, private DNS, Redis script permissions, change-feed checkpointing, diagnostics, quota, recovery and alert delivery in the target environment. This validation used no Azure deployment.

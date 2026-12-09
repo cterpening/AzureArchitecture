@@ -5,10 +5,12 @@ import logging
 import time
 from datetime import datetime, timezone
 
+from redis.auth.err import InvalidTokenSchemaErr, RequestTokenErr, TokenRenewalErr
 from redis.exceptions import ConnectionError, TimeoutError, RedisError
 
 TTL_SECONDS = 300
 MAX_VERSION = 2**53 - 1
+CACHE_ERRORS = (RedisError, RequestTokenErr, TokenRenewalErr, InvalidTokenSchemaErr)
 
 # Both keys share a Redis Cluster slot. The fence has no expiration.
 # Equal-version authoritative reads may refill a missing value after TTL/eviction.
@@ -59,8 +61,8 @@ def refresh(cache_factory, item, record_failure, sleep=time.sleep):
             logging.info("cache_feed_result=%s retry_count=%d lag_seconds=%s",
                          "updated" if updated else "duplicate_or_older", attempt - 1, lag)
             return updated
-        except RedisError as error:
-            if isinstance(error, (ConnectionError, TimeoutError)) and attempt < 3:
+        except CACHE_ERRORS as error:
+            if isinstance(error, (ConnectionError, TimeoutError, RequestTokenErr, TokenRenewalErr)) and attempt < 3:
                 sleep(0.1 * 2 ** (attempt - 1))
                 continue
             record_failure({
