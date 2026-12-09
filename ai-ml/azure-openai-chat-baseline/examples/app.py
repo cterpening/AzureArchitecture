@@ -24,6 +24,7 @@ app = Flask(__name__)
 # Configuration from environment variables
 AZURE_OPENAI_ENDPOINT = os.getenv('AZURE_OPENAI_ENDPOINT')
 AZURE_OPENAI_DEPLOYMENT_NAME = os.getenv('AZURE_OPENAI_DEPLOYMENT_NAME')
+AZURE_OPENAI_MODEL_NAME = os.getenv('AZURE_OPENAI_MODEL_NAME', 'gpt-4o')
 AZURE_OPENAI_API_VERSION = os.getenv('AZURE_OPENAI_API_VERSION', 'v1')
 AZURE_SEARCH_ENDPOINT = os.getenv('AZURE_SEARCH_ENDPOINT')
 AZURE_SEARCH_INDEX_NAME = os.getenv('AZURE_SEARCH_INDEX_NAME', 'documents')
@@ -114,11 +115,14 @@ def chat():
         messages = build_messages(user_message, context, history)
         
         # Get response from Azure OpenAI
+        # The Azure deployment alias can stay the same when its underlying model changes.
+        token_options = {"max_completion_tokens": 1000}
+        if AZURE_OPENAI_MODEL_NAME in {"gpt-4o", "gpt-4o-mini"}:
+            token_options = {"temperature": 0.7, "max_tokens": 1000}
         response = get_openai_client().chat.completions.create(
             model=AZURE_OPENAI_DEPLOYMENT_NAME,
             messages=messages,
-            temperature=0.7,
-            max_tokens=1000
+            **token_options,
         )
         
         assistant_message = response.choices[0].message.content

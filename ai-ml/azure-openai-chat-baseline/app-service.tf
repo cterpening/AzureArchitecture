@@ -44,6 +44,7 @@ resource "azurerm_linux_web_app" "main" {
     "AZURE_OPENAI_ENDPOINT"             = azurerm_cognitive_account.openai.endpoint
     "AZURE_OPENAI_API_VERSION"          = "v1"
     "AZURE_OPENAI_DEPLOYMENT_NAME"      = azurerm_cognitive_deployment.gpt4.name
+    "AZURE_OPENAI_MODEL_NAME"           = var.gpt_model_name
     "AZURE_OPENAI_EMBEDDING_DEPLOYMENT" = azurerm_cognitive_deployment.embedding.name
 
     # Azure Cognitive Search Configuration

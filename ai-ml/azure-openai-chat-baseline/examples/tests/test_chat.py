@@ -17,7 +17,7 @@ class ChatTests(unittest.TestCase):
         class Handler(BaseHTTPRequestHandler):
             def do_POST(self):
                 data = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-                received.append((self.path, self.headers["Authorization"], data["model"]))
+                received.append((self.path, self.headers["Authorization"], data))
                 answer = {"id": "local", "object": "chat.completion", "created": 1,
                           "model": data["model"], "choices": [{"index": 0, "finish_reason": "stop",
                           "message": {"role": "assistant", "content": "ok"}}]}
@@ -43,7 +43,39 @@ class ChatTests(unittest.TestCase):
                             result = client.chat.completions.create(model="example",
                                       messages=[{"role": "user", "content": "test"}])
                         self.assertEqual(result.choices[0].message.content, "ok")
-                        self.assertEqual(received[-1], (expected, "Bearer local-fixture", "example"))
+                        self.assertEqual(received[-1][:2], (expected, "Bearer local-fixture"))
+                        self.assertEqual(received[-1][2]["model"], "example")
+                # Exercise the real Flask route, retrieval prompt and Azure SDK without inference charges.
+                with patch.object(chat, "AZURE_OPENAI_ENDPOINT", f"http://127.0.0.1:{server.server_port}"), \
+                        patch.object(chat, "AZURE_OPENAI_API_VERSION", "v1"), \
+                        patch.object(chat, "get_bearer_token_provider", return_value=lambda: "local-fixture"), \
+                        patch.object(chat, "AZURE_OPENAI_DEPLOYMENT_NAME", "chat-canary"), \
+                        patch.object(chat, "get_search_client") as search, patch.object(chat, "get_database") as db:
+                    db.return_value.get_container_client.return_value.query_items.return_value = []
+                    search.return_value.search.return_value = [
+                        {"id": "policy", "title": "Returns", "content": "Returns are accepted for 30 days.",
+                         "url": "https://example.org/returns"}]
+                    chat.get_openai_client.cache_clear()
+                    try:
+                        for family in ("gpt-4o", "gpt-5.1"):
+                            with self.subTest(family=family), patch.object(chat, "AZURE_OPENAI_MODEL_NAME", family):
+                                result = chat.app.test_client().post("/api/chat", json={
+                                    "message": "How long do I have to return my order?", "session_id": "test"})
+                                self.assertEqual(result.status_code, 200)
+                                self.assertEqual(result.json["sources"][0]["title"], "Returns")
+                                path, auth, payload = received[-1]
+                                self.assertEqual((path, auth, payload["model"]),
+                                                 ("/openai/v1/chat/completions", "Bearer local-fixture", "chat-canary"))
+                                self.assertIn("30 days", payload["messages"][0]["content"])
+                                if family == "gpt-5.1":
+                                    self.assertEqual(payload["max_completion_tokens"], 1000)
+                                    self.assertNotIn("temperature", payload)
+                                    self.assertNotIn("max_tokens", payload)
+                                else:
+                                    self.assertEqual(payload["temperature"], 0.7)
+                                    self.assertEqual(payload["max_tokens"], 1000)
+                    finally:
+                        chat.get_openai_client().close()
             finally:
                 chat.get_openai_client.cache_clear()
                 server.shutdown()

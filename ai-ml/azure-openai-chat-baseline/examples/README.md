@@ -38,7 +38,8 @@ examples/
 2. **Set environment variables:**
    ```bash
    export AZURE_OPENAI_ENDPOINT="https://your-openai.openai.azure.com/"
-   export AZURE_OPENAI_DEPLOYMENT_NAME="gpt-4"
+   export AZURE_OPENAI_DEPLOYMENT_NAME="gpt-4o"
+   export AZURE_OPENAI_MODEL_NAME="gpt-4o"
    export AZURE_SEARCH_ENDPOINT="https://your-search.search.windows.net"
    export AZURE_SEARCH_INDEX_NAME="documents"
    export COSMOS_DB_ENDPOINT="https://your-cosmos.documents.azure.com:443/"
@@ -156,6 +157,7 @@ Send a chat message and receive a response.
 |----------|-------------|----------|
 | `AZURE_OPENAI_ENDPOINT` | Azure OpenAI endpoint URL | Yes |
 | `AZURE_OPENAI_DEPLOYMENT_NAME` | GPT model deployment name | Yes |
+| `AZURE_OPENAI_MODEL_NAME` | Underlying model ID. Defaults to `gpt-4o`. For a GPT-5.1 test deployment, use `gpt-5.1` and supply that deployment's alias separately. | No |
 | `AZURE_OPENAI_API_VERSION` | Defaults to the Azure v1 endpoint. An explicitly configured dated version selects the versioned Azure client for an existing deployment. | No |
 | `AZURE_SEARCH_ENDPOINT` | Cognitive Search endpoint | Yes |
 | `AZURE_SEARCH_INDEX_NAME` | Search index name | No (default: documents) |
