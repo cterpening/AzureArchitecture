@@ -4,6 +4,9 @@
 This implementation provides a baseline architecture for Azure Kubernetes Service (AKS) that follows Microsoft's recommended practices for production-ready Kubernetes clusters. It includes network isolation, security controls, monitoring, and scalability features suitable for enterprise workloads.
 
 ## Source
+
+The optional [Flux GitOps companion](examples/gitops/README.md) deploys separately to the baseline cluster. It includes namespace-scoped staging and production overlays, a Git promotion and rollback workflow, and a real Flux reconciliation test.
+
 - Browse Index: https://learn.microsoft.com/en-us/azure/architecture/browse/
 - Original Source Article: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks
 - Source Status: Implemented
