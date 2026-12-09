@@ -208,3 +208,13 @@ The private inventory pins implementation files from 17 Microsoft-linked upstrea
 ## 2026-12-09 | Health Data Services and Resource Graph | Refreshed
 
 Both shared-query entry points now target the published Resource Graph API. The health starter uses the documented workspace naming rule, builds the FHIR audience and output from the deployed names, and configures the bulk export account and account-scoped role. Both Terraform roots passed formatting, backend-disabled initialization, validation and two full mock plans apiece. Bicep 0.49.2 compiled both starters and evaluated short and long FHIR name fixtures. The explicit short-name Terraform plan exposed the previously invalid workspace separators. Verify client token acquisition, the capability statement and a synthetic export on an authorized target. No Azure deployment ran. The changes and this entry share a commit.
+
+## 2026-12-09 | Write-through cache and media observability | Refreshed
+
+The [SQL and Managed Redis starter](database/write-through-redis-sql/README.md) at `fb0da499` passed three Terraform plans, two Bicep snapshots and an invalid administrator fixture. Ten application tests covered cache publication and recovery, including six with Redis and a Babelfish TDS server. Microsoft ScriptDom parsed 12 batches. A native SQL Server engine and Azure identity grants remain to be verified.
+
+The [Fabric media starter](data/fabric-real-time-analytics/MEDIA_OBSERVABILITY.md) at `9bcff58b` passed two Terraform plans, two Bicep snapshots and four runtime tests. The Kusto emulator applied the update policy and evaluated the dashboard and alert queries. In the synthetic degraded cohort 40% of sessions experienced rebuffering, a duplicate counted once and the next window cleared the alert. The dashboard passed schema v74 validation. Workspace publication and alert delivery need a target. Both entries record local checks only.
+
+## 2026-12-09 | Azure Migrate | Refreshed
+
+The migration project now points to its utility storage account in both languages. The tag extension targets the project and retains supplied owner tags. Two Terraform mock plans passed with AzureRM 3.117.1. Bicep 0.49.2 compiled the project without warnings and verified the storage ID, tag scope and merged tags in an evaluated snapshot. Verify discovery with a registered appliance and real project before adoption. No migration or deployment ran.

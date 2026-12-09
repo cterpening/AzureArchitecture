@@ -1,10 +1,10 @@
 # Azure Architecture backlog
 
-Reviewed December 9, 2026. All 277 catalogued starter folders have Terraform and Bicep entry points. The [repository audit](catalog/repository-audit.md) records what passed locally and which plans still have limited coverage. [Completed backlog](_archive/BACKLOG_DONE.md)
+Reviewed December 9, 2026. All 278 catalogued starter folders have Terraform and Bicep entry points. The [repository audit](catalog/repository-audit.md) records what passed locally and which plans still have limited coverage. [Completed backlog](_archive/BACKLOG_DONE.md)
 
 ## Architecture implementation worklist
 
-The private inventory tracks 505 English Architecture Center pages. Of 206 concrete scenarios, 67 have a confirmed starter relationship in both languages. **139 scenarios remain**. For **102**, the review identified related code and named the missing capability. For **37**, it found no starter implementing the article’s workflow. [Full list of articles with no matching starter](catalog/architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](catalog/architecture-center-coverage.md#implementation-comparisons)
+The private inventory tracks 505 English Architecture Center pages. Of 206 concrete scenarios, 69 have a confirmed starter relationship in both languages. **137 scenarios remain**. For **101**, the review identified related code and named the missing capability. For **36**, it found no starter implementing the article’s workflow. [Full list of articles with no matching starter](catalog/architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](catalog/architecture-center-coverage.md#implementation-comparisons)
 
 The [Maximo readiness guide](compute/azure-red-hat-openshift/MAXIMO.md) covers OpenShift and storage preflight. Installation of the licensed IBM applications remains open. The [blue-green AKS starter](disaster-recovery/aks-cross-region/BLUE_GREEN.md) now includes a tested promotion and rollback workflow. Threat mapping is tracked as guidance, with a [worksheet for assessing an existing environment](security/threat-mapping.md).
 
@@ -14,6 +14,7 @@ Every open article now has a proposed implementation or acceptance check in its 
 
 | Workload | Inputs needed for live verification |
 | --- | --- |
+| SQL write-through and media playback | Use an authorized SQL and Managed Redis target to verify service identities, network isolation and recovery under load. For media alerts, supply a Fabric workspace, Event Hubs connection, notification recipient and representative latency targets. [Write-through caching](database/write-through-redis-sql/README.md) · [Media observability](data/fabric-real-time-analytics/MEDIA_OBSERVABILITY.md) |
 | Mainframe restore and conversion | A closed test generation, LRECL, code page, file layout, verified SFTP host key and a mainframe owner to confirm the restored bytes can be allocated and consumed correctly. Agree on retention before storing enterprise records. [SFTP archive and replication](storage/storage-lifecycle-mgmt/examples/mainframe/README.md) |
 | GitOps and Azure Pipelines on AKS | A permitted repository deploy key or workload identity, tenant-specific approvals, registry access and a test cluster for admission, drift repair and rollback. [Flux](compute/aks-baseline/examples/gitops/README.md) · [Release pipeline](devops/cicd-pipeline-azure-devops/examples/aks-release/README.md) |
 | Regional archive and custom model training | Two authorized regional Table accounts with an approved expiry interval, plus labeled and held-out documents for the target Document Intelligence service. [Change-feed archive](data/cosmos-db-serverless/ARCHIVE.md) · [Custom model](ai-ml/ai-document-intelligence/CUSTOM_MODELS.md) |

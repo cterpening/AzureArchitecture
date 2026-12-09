@@ -5601,3 +5601,26 @@ entries:
         test_path: governance/azure-sandbox/bicep/tests/validate.py
         evidence_commit: 8e13f070e0a789c290231561c0c419c34d74d2ab
       sandbox_deployment: not_verified
+
+  - id: database-write-through-redis-sql
+    name: "Write-through caching with Azure SQL Database and Azure Managed Redis"
+    category: database
+    path: database/write-through-redis-sql
+    origin: azure-architecture-center
+    source: https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/write-through-caching-azure-sql-managed-redis
+    status: in-progress
+    description: "App Service coordinates Azure SQL writes and versioned updates to Azure Managed Redis through a private worker. Durable intents support recovery after partial commits. Azure identity grants, private endpoints and service behavior need live verification."
+    implementation:
+      type: terraform,bicep
+      terraform_path: database/write-through-redis-sql/main.tf
+      bicep_path: database/write-through-redis-sql/bicep/main.bicep
+    verification:
+      terraform:
+        status: offline_passed
+        test_path: database/write-through-redis-sql/tests/infra.tftest.hcl
+        evidence_commit: fb0da4991e73ceed8d132c5412b10a55fa1bd891
+      bicep:
+        status: offline_passed
+        test_path: database/write-through-redis-sql/bicep/tests/validate.py
+        evidence_commit: fb0da4991e73ceed8d132c5412b10a55fa1bd891
+      sandbox_deployment: not_verified

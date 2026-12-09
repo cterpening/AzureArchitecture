@@ -13,11 +13,11 @@
     "toc_distinct_internal_urls": 505,
     "toc_distinct_external_urls": 6,
     "distinct_articles": 505,
-    "catalog_entries": 285,
-    "catalogued_folders": 277,
+    "catalog_entries": 286,
+    "catalogued_folders": 278,
     "uncatalogued_folders": 0,
-    "distinct_starter_folders": 277,
-    "active_folders_with_entry_points": 277,
+    "distinct_starter_folders": 278,
+    "active_folders_with_entry_points": 278,
     "by_kind": {
       "architecture": 206,
       "guidance": 297,
@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 67,
+      "catalog_mapped": 69,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 139
+      "planned": 137
     },
     "catalog_status": {
       "custom": 152,
@@ -40,7 +40,7 @@
       "reviewed_guidance_reference": 3,
       "reviewed_redirect_variant": 4,
       "scope_mismatch": 6,
-      "source_matched": 37,
+      "source_matched": 38,
       "source_not_found": 12
     }
   },
@@ -2407,21 +2407,44 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "database-write-through-redis-sql"
+      ],
       "id": "aac-033cd46a-896e-da89-78b7-9bdfd1a2cf57",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/write-through-caching-azure-sql-managed-redis",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
-          "database/managed-redis"
+          "database/write-through-redis-sql"
         ],
-        "assessment": "Provisioning a cache does not implement Azure SQL write-through behavior or provision the article's Managed Redis resource.",
-        "next_step": "Write through SQL to Azure Managed Redis. Test a failed cache update, concurrent writers and whether subsequent reads converge on the committed SQL value."
+        "assessment": "App Service coordinates Azure SQL writes and versioned updates to Azure Managed Redis through a private worker. Durable intents support recovery after partial commits. Azure identity grants, private endpoints and service behavior need live verification.",
+        "verified_implementation": {
+          "catalog_id": "database-write-through-redis-sql",
+          "terraform": [
+            "database/write-through-redis-sql/main.tf",
+            "database/write-through-redis-sql/apps.tf",
+            "database/write-through-redis-sql/network.tf"
+          ],
+          "bicep": [
+            "database/write-through-redis-sql/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "fb0da4991e73ceed8d132c5412b10a55fa1bd891",
+          "terraform_test": "database/write-through-redis-sql/tests/infra.tftest.hcl",
+          "bicep_test": "database/write-through-redis-sql/bicep/tests/validate.py",
+          "local_checks": "Three Terraform plans, two compiled Bicep snapshots and one rejected parameter. Ten application tests included six with Babelfish over TDS and a real Redis server. ScriptDom parsed twelve T-SQL batches. Native SQL Server and Azure service execution remain unverified.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [
+        "database-write-through-redis-sql"
+      ],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/databases/database-get-started",
@@ -4224,19 +4247,40 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "data-fabric-real-time-analytics"
+      ],
       "id": "aac-83c5411a-92eb-23a8-b8fc-5b90196d83d7",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/monitoring/monitoring-observable-systems-media",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No media-stream observability implementation with the article's processing and telemetry flow was located.",
-        "next_step": "Replay a synthetic player session with stalls and recovery. Verify event aggregation, the threshold alert and its association with the affected session."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "data/fabric-real-time-analytics"
+        ],
+        "assessment": "Player events feed Event Hubs and Fabric Eventhouse. A transactional update policy normalizes sessions, and dashboard and alert queries detect and clear degraded playback. Workspace publication, managed identity and alert delivery require Fabric. The optional Blob/Event Grid and Functions ingestion variants remain open.",
+        "verified_implementation": {
+          "catalog_id": "data-fabric-real-time-analytics",
+          "terraform": [
+            "data/fabric-real-time-analytics/media-qoe.tf"
+          ],
+          "bicep": [
+            "data/fabric-real-time-analytics/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "9bcff58b919ed71df9a306d9719c0ead47396967",
+          "terraform_test": "data/fabric-real-time-analytics/tests/media.tftest.hcl",
+          "bicep_test": "data/fabric-real-time-analytics/bicep/tests/validate.py",
+          "local_checks": "Two full Terraform plans, Bicep compilation and two snapshots. Four runtime tests included Microsoft Kusto Emulator, Event Hubs AMQP encoding, duplicate and malformed events, threshold crossing and recovery. The dashboard passed the published v74 schema.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/networking/split-brain-dns",
@@ -12108,6 +12152,18 @@
         "candidate_document_id": "64f8e2d2-c0c8-8aa6-bfbc-abad09537ac5"
       },
       "source_status": "source_not_found"
+    },
+    {
+      "catalog_id": "database-write-through-redis-sql",
+      "path": "database/write-through-redis-sql",
+      "origin": "azure-architecture-center",
+      "source": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/write-through-caching-azure-sql-managed-redis",
+      "entry_points": {
+        "terraform": "database/write-through-redis-sql/main.tf",
+        "bicep": "database/write-through-redis-sql/bicep/main.bicep"
+      },
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/write-through-caching-azure-sql-managed-redis",
+      "source_status": "source_matched"
     },
     {
       "catalog_id": "defender-for-containers",
