@@ -1,5 +1,13 @@
 # Azure Red Hat OpenShift (ARO)
 
+## Terraform diagnostic export
+
+The service documents OpenShift monitoring. The HCP cluster has a different ARM resource type. The Azure Monitor indexes do not confirm log or metric export for the exact ARM type `Microsoft.RedHatOpenShift/openShiftClusters`. The default keeps the workspace and skips the resource-level diagnostic setting. [Service monitoring documentation](https://learn.microsoft.com/azure/openshift/openshift-service-definitions) · [Azure resource log index](https://learn.microsoft.com/azure/azure-monitor/reference/logs-index) · [Azure metrics index](https://learn.microsoft.com/azure/azure-monitor/reference/metrics-index)
+
+For an existing classic Azure Red Hat OpenShift resource, use `az monitor diagnostic-settings categories list --resource <resource-id> -o json`. Review metric export eligibility as well as the returned category names and groups. To enable an export, supply `resource_diagnostic_categories` with the confirmed `log_categories` or `log_groups`, and any confirmed `metrics`. Terraform reads the categories for that exact resource and checks the selection before submitting it. An unavailable API, missing permission, or rejected category requires investigation. [Category discovery](https://learn.microsoft.com/cli/azure/monitor/diagnostic-settings/categories#az-monitor-diagnostic-settings-categories-list)
+
+**Existing Terraform state:** Before the first upgrade plan, inspect `azurerm_monitor_diagnostic_setting.main[0]` in state and the setting in Azure. Supply its current, supported categories to retain the same address. Leaving the new input null plans removal of a previously managed setting. Confirm continued collection before approving any removal. Setting `enable_monitoring=false` still disables all optional Terraform monitoring.
+
 Pattern #232 — Deploy a managed Red Hat OpenShift cluster on Azure with dedicated master/worker subnets, public API and ingress, and CAF-compliant tagging.
 
 The [Bicep template](bicep/main.bicep) requires the secure parameter `spClientSecret`. Supply it at deployment through a Key Vault parameter reference or your deployment pipeline's secret store.

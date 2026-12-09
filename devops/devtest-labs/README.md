@@ -1,5 +1,13 @@
 # Azure DevTest Labs
 
+## Terraform diagnostic export
+
+The service documents subscription Activity Log entries for lab operations. The Azure Monitor indexes do not confirm log or metric export for the exact ARM type `Microsoft.DevTestLab/labs`. The default keeps the workspace and skips the resource-level diagnostic setting. [Service monitoring documentation](https://learn.microsoft.com/azure/devtest-labs/activity-logs) · [Azure resource log index](https://learn.microsoft.com/azure/azure-monitor/reference/logs-index) · [Azure metrics index](https://learn.microsoft.com/azure/azure-monitor/reference/metrics-index)
+
+For an existing Azure DevTest Labs resource, use `az monitor diagnostic-settings categories list --resource <resource-id> -o json`. Review metric export eligibility as well as the returned category names and groups. To enable an export, supply `resource_diagnostic_categories` with the confirmed `log_categories` or `log_groups`, and any confirmed `metrics`. Terraform reads the categories for that exact resource and checks the selection before submitting it. An unavailable API, missing permission, or rejected category requires investigation. [Category discovery](https://learn.microsoft.com/cli/azure/monitor/diagnostic-settings/categories#az-monitor-diagnostic-settings-categories-list)
+
+**Existing Terraform state:** Before the first upgrade plan, inspect `azurerm_monitor_diagnostic_setting.main[0]` in state and the setting in Azure. Supply its current, supported categories to retain the same address. Leaving the new input null plans removal of a previously managed setting. Confirm continued collection before approving any removal. Setting `enable_monitoring=false` still disables all optional Terraform monitoring.
+
 Pattern #254 — Deploy Azure DevTest Labs with cost control policies: max 5 VMs per user and allowed VM sizes.
 
 ## Resources

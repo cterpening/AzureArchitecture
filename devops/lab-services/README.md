@@ -1,5 +1,13 @@
 # Azure Lab Services
 
+## Terraform diagnostic export
+
+The service documents per-user usage in the lab portal. The Azure Monitor indexes do not confirm log or metric export for the exact ARM type `Microsoft.LabServices/labs`. The default keeps the workspace and skips the resource-level diagnostic setting. [Service monitoring documentation](https://learn.microsoft.com/azure/lab-services/tutorial-track-usage) · [Azure resource log index](https://learn.microsoft.com/azure/azure-monitor/reference/logs-index) · [Azure metrics index](https://learn.microsoft.com/azure/azure-monitor/reference/metrics-index)
+
+For an existing Azure Lab Services resource, use `az monitor diagnostic-settings categories list --resource <resource-id> -o json`. Review metric export eligibility as well as the returned category names and groups. To enable an export, supply `resource_diagnostic_categories` with the confirmed `log_categories` or `log_groups`, and any confirmed `metrics`. Terraform reads the categories for that exact resource and checks the selection before submitting it. An unavailable API, missing permission, or rejected category requires investigation. [Category discovery](https://learn.microsoft.com/cli/azure/monitor/diagnostic-settings/categories#az-monitor-diagnostic-settings-categories-list)
+
+**Existing Terraform state:** Before the first upgrade plan, inspect `azurerm_monitor_diagnostic_setting.main[0]` in state and the setting in Azure. Supply its current, supported categories to retain the same address. Leaving the new input null plans removal of a previously managed setting. Confirm continued collection before approving any removal. Setting `enable_monitoring=false` still disables all optional Terraform monitoring.
+
 Azure Lab Services is restricted to eligible existing subscriptions and retires June 28, 2027. Confirm prior subscription usage before using this sample. Choose a replacement based on lab scheduling, student identity and VM isolation requirements. [Microsoft retirement guide](https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide)
 
 Pattern #167 — On-demand lab environments for training and education using Azure Lab Services.

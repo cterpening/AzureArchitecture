@@ -46,3 +46,21 @@ variable "admin_password" {
   nullable    = false
   sensitive   = true
 }
+
+variable "resource_diagnostic_categories" {
+  description = "Categories verified for this specific resource. Null keeps the workspace and skips the resource-level export."
+  type = object({
+    log_categories = optional(set(string), [])
+    log_groups     = optional(set(string), [])
+    metrics        = optional(set(string), [])
+  })
+  default = null
+
+  validation {
+    condition = var.resource_diagnostic_categories == null ? true : (
+      length(setunion(var.resource_diagnostic_categories.log_categories, var.resource_diagnostic_categories.log_groups, var.resource_diagnostic_categories.metrics)) > 0 &&
+      (length(var.resource_diagnostic_categories.log_categories) == 0 || length(var.resource_diagnostic_categories.log_groups) == 0)
+    )
+    error_message = "Supply at least one category, and choose either named logs or log groups."
+  }
+}

@@ -11,6 +11,9 @@ FIXTURES = Path(__file__).with_name("fixtures") / "diagnostic-categories"
 CASES = {
     "security/azure-attestation": "Microsoft.Attestation/attestationProviders",
     "storage/azure-elastic-san": "Microsoft.ElasticSan/elasticSans",
+    "compute/azure-red-hat-openshift": "Microsoft.RedHatOpenShift/openShiftClusters",
+    "devops/devtest-labs": "Microsoft.DevTestLab/labs",
+    "devops/lab-services": "Microsoft.LabServices/labs",
 }
 
 
@@ -27,6 +30,8 @@ def main():
                 shutil.copyfile(source, work / source.name)
             (work / "tests").mkdir()
             fixture = FIXTURES / (Path(starter).name + ".tftest.hcl")
+            if not fixture.exists() and (ROOT / starter / "tests/diagnostic-selection.tftest.hcl").is_file():
+                fixture = FIXTURES / "operator-selection.tftest.hcl"
             shutil.copyfile(fixture, work / "tests" / fixture.name)
             # Terraform defers data reads for a target being created, even if a mock supplies its ID.
             # Stand in for an already deployed resource for this lookup only. The diagnostic resource,
@@ -39,7 +44,13 @@ def main():
             subprocess.run([args.terraform, "init", "-input=false", "-backend=false", f"-plugin-dir={mirror}"],
                            cwd=work, check=True, stdout=subprocess.DEVNULL)
             print(starter, flush=True)
-            subprocess.run([args.terraform, "test", "-no-color"], cwd=work, check=True)
+            test_args = {
+                "compute/azure-red-hat-openshift": ["-var=openshift_version=4.20.1",
+                    "-var=service_principal_client_id=00000000-0000-0000-0000-000000000001",
+                    "-var=service_principal_client_secret=mock-only"],
+                "devops/lab-services": ["-var=admin_password=SyntheticOnly!1234"],
+            }
+            subprocess.run([args.terraform, "test", "-no-color", *test_args.get(starter, [])], cwd=work, check=True)
 
 
 if __name__ == "__main__":

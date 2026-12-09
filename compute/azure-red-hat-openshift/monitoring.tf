@@ -20,18 +20,47 @@ resource "azurerm_log_analytics_workspace" "main" {
   tags                = local.tags
 }
 
+locals {
+  export_resource_diagnostics = var.enable_monitoring && var.resource_diagnostic_categories != null
+}
+
+data "azurerm_monitor_diagnostic_categories" "workload" {
+  count       = local.export_resource_diagnostics ? 1 : 0
+  resource_id = azurerm_redhat_openshift_cluster.main.id
+}
+
 resource "azurerm_monitor_diagnostic_setting" "main" {
-  count                      = var.enable_monitoring ? 1 : 0
+  count                      = local.export_resource_diagnostics ? 1 : 0
   name                       = "diag-azure-red-hat-openshift"
   target_resource_id         = azurerm_redhat_openshift_cluster.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
-  enabled_log {
-    category_group = "allLogs"
+  dynamic "enabled_log" {
+    for_each = var.resource_diagnostic_categories.log_categories
+    content { category = enabled_log.value }
   }
 
-  metric {
-    category = "AllMetrics"
-    enabled  = true
+  dynamic "enabled_log" {
+    for_each = var.resource_diagnostic_categories.log_groups
+    content { category_group = enabled_log.value }
+  }
+
+  dynamic "metric" {
+    for_each = var.resource_diagnostic_categories.metrics
+    content {
+      category = metric.value
+      enabled  = true
+    }
+  }
+
+  lifecycle {
+    precondition {
+      condition = (
+        length(setsubtract(var.resource_diagnostic_categories.log_categories, data.azurerm_monitor_diagnostic_categories.workload[0].log_category_types)) == 0 &&
+        length(setsubtract(var.resource_diagnostic_categories.log_groups, data.azurerm_monitor_diagnostic_categories.workload[0].log_category_groups)) == 0 &&
+        length(setsubtract(var.resource_diagnostic_categories.metrics, data.azurerm_monitor_diagnostic_categories.workload[0].metrics)) == 0
+      )
+      error_message = "The resource did not advertise all requested categories. Inspect its diagnostic settings categories before enabling export."
+    }
   }
 }
