@@ -1,65 +1,21 @@
 # Event-Driven Architecture - Example Code
 
-This directory contains example code for implementing event processors using Azure Functions.
+This directory contains two deployable .NET 11 isolated worker projects.
 
-## Examples Included
+## Build and publish
 
-1. **EventGridProcessor.cs** - Event Grid trigger function
-2. **ServiceBusProcessor.cs** - Service Bus trigger function
-3. **EventPublisher.cs** - Helper for publishing events
-4. **host.json** - Function host configuration
-5. **Program.cs** - Function app startup configuration
+Install the .NET 11 SDK. Build each isolated worker separately so the Service Bus host and Event Grid host register only their own triggers.
 
-## Prerequisites
-
-- .NET 8 SDK
-- Azure Functions Core Tools v4
-- Visual Studio Code or Visual Studio 2022
-
-## Project Setup
-
-### 1. Create Function App Project
-
-```bash
-# Create new directory
-mkdir EventDrivenFunctions
-cd EventDrivenFunctions
-
-# Create Function App project
-func init --worker-runtime dotnet-isolated --target-framework net8.0
-
-# Add required packages
-dotnet add package Microsoft.Azure.Functions.Worker.Extensions.EventGrid
-dotnet add package Microsoft.Azure.Functions.Worker.Extensions.ServiceBus
-dotnet add package Azure.Messaging.EventGrid
-dotnet add package Azure.Messaging.ServiceBus
-dotnet add package Azure.Identity
+```sh
+dotnet publish EventGridWorker/EventGridWorker.csproj -c Release -o ./publish/event-grid
+dotnet publish ServiceBusWorker/ServiceBusWorker.csproj -c Release -o ./publish/service-bus
 ```
 
-### 2. Copy Example Files
+Create separate zip files containing each publish folder's **contents**, including hidden files and host.json at the root. Use [OneDeploy](https://learn.microsoft.com/en-us/azure/azure-functions/functions-deployment-technologies#one-deploy) to publish each archive to its matching Flex app. After the Event Grid host registers ArchiveEvent, enable the archive subscription in the starter. ArchiveEvent writes a CloudEvent to the private event-archive container using the host identity. Duplicate delivery overwrites the same source-and-ID blob. The second example EventGridProcessor is an optional processing handler without a default subscription.
 
-Copy the example files from this directory to your Function App project:
+The Service Bus worker reads OrderTopic, OrderSubscription, EventTopic, EventSubscription and ServiceBusConnection__fullyQualifiedNamespace from the host. The templates supply the entity names they create. The sample dead-letter handler logs and completes messages, so verify its handling and retention policy before connecting an existing production subscription.
 
-```bash
-cp examples/*.cs EventDrivenFunctions/
-cp examples/host.json EventDrivenFunctions/
-```
-
-### 3. Configure Local Settings
-
-Create `local.settings.json`:
-
-```json
-{
-  "IsEncrypted": false,
-  "Values": {
-    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
-    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
-    "EventGridTopicEndpoint": "https://your-topic.eastus-1.eventgrid.azure.net/api/events",
-    "ServiceBusConnection__fullyQualifiedNamespace": "your-namespace.servicebus.windows.net"
-  }
-}
-```
+For the Event Grid worker, set `ArchiveBlobEndpoint` to the storage account's blob service URI and grant the executing identity access to the private `event-archive` container. Infra supplies these values in Azure. For local execution, configure `AzureWebJobsStorage` and the selected worker's settings in an ignored local.settings.json file. The Event Grid input uses CloudEvents v1.0. [Identity-based connections](https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference#configure-an-identity-based-connection)
 
 ## Function Descriptions
 
@@ -77,14 +33,15 @@ Processes events from Event Grid with the following features:
 ```json
 {
   "id": "unique-id",
+  "specversion": "1.0",
   "source": "https://contoso.com/orders",
   "type": "OrderCreated",
   "subject": "orders/12345",
   "time": "2024-04-24T12:00:00Z",
   "data": {
-    "orderId": "12345",
-    "customerId": "customer-001",
-    "amount": 99.99
+    "OrderId": "12345",
+    "CustomerId": "customer-001",
+    "Amount": 99.99
   }
 }
 ```
@@ -94,27 +51,18 @@ Processes events from Event Grid with the following features:
 Processes messages from Service Bus topics with:
 - Message deserialization
 - Dead-letter handling
-- Batch processing support
-- Idempotent processing
+- Manual message settlement
 
 **Trigger**: Service Bus topic subscription
 
 **Example Message**:
 ```json
 {
-  "orderId": "12345",
+  "OrderId": "12345",
   "status": "processing",
   "timestamp": "2024-04-24T12:00:00Z"
 }
 ```
-
-### EventPublisher
-
-Helper class for publishing events to Event Grid:
-- Managed identity authentication
-- Batch event publishing
-- Correlation ID propagation
-- Retry logic
 
 ## Local Development
 
@@ -132,7 +80,7 @@ azurite
 ### 2. Run Functions Locally
 
 ```bash
-cd EventDrivenFunctions
+cd EventGridWorker  # or ServiceBusWorker for the broker triggers
 func start
 ```
 
@@ -144,6 +92,7 @@ curl -X POST http://localhost:7071/runtime/webhooks/EventGrid?functionName=Event
   -H "Content-Type: application/json" \
   -H "aeg-event-type: Notification" \
   -d '[{
+    "specversion": "1.0",
     "id": "test-1",
     "source": "https://contoso.com/test",
     "type": "TestEvent",
@@ -157,82 +106,6 @@ curl -X POST http://localhost:7071/runtime/webhooks/EventGrid?functionName=Event
 
 Use Azure Service Bus Explorer or Azure CLI to send test messages to your Service Bus topic.
 
-## Deployment
-
-### Deploy to Azure Function App
-
-```bash
-# Login to Azure
-az login
-
-# Get Function App name from Terraform/Bicep outputs
-FUNCTION_APP_NAME="func-eg-eventdriven-dev-abc123"
-
-# Publish
-func azure functionapp publish $FUNCTION_APP_NAME
-```
-
-### Deploy with CI/CD
-
-See the GitHub Actions workflow example in `.github/workflows/` (if available) or use Azure DevOps pipelines.
-
-## Testing
-
-### Unit Tests
-
-Create a test project:
-
-```bash
-dotnet new xunit -n EventDrivenFunctions.Tests
-cd EventDrivenFunctions.Tests
-dotnet add reference ../EventDrivenFunctions/EventDrivenFunctions.csproj
-dotnet add package Moq
-dotnet add package Microsoft.Azure.Functions.Worker.Extensions.EventGrid
-```
-
-Example test:
-
-```csharp
-[Fact]
-public async Task EventGridProcessor_ValidEvent_ProcessesSuccessfully()
-{
-    // Arrange
-    var logger = new Mock<ILogger<EventGridProcessor>>();
-    var processor = new EventGridProcessor(logger.Object);
-    
-    var cloudEvent = new CloudEvent(
-        source: "https://contoso.com/test",
-        type: "TestEvent",
-        jsonSerializableData: new { message = "test" }
-    );
-    
-    // Act
-    await processor.Run(cloudEvent);
-    
-    // Assert
-    logger.Verify(
-        x => x.Log(
-            LogLevel.Information,
-            It.IsAny<EventId>(),
-            It.Is<It.IsAnyType>((v, t) => v.ToString().Contains("Processing event")),
-            null,
-            It.IsAny<Func<It.IsAnyType, Exception, string>>()),
-        Times.Once);
-}
-```
-
-### Integration Tests
-
-Test against actual Azure resources:
-
-```bash
-# Set environment variables
-export EventGridTopicEndpoint="https://your-topic.eastus-1.eventgrid.azure.net/api/events"
-export ServiceBusConnection__fullyQualifiedNamespace="your-namespace.servicebus.windows.net"
-
-# Run integration tests
-dotnet test --filter Category=Integration
-```
 
 ## Monitoring
 

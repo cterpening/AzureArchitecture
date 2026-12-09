@@ -17,9 +17,10 @@ resource "azurerm_eventgrid_topic" "main" {
 
 # Event Grid Subscription - Archive to Storage
 resource "azurerm_eventgrid_event_subscription" "archive" {
-  count = var.enable_event_archive ? 1 : 0
-  name  = "archive-subscription"
-  scope = azurerm_eventgrid_topic.main.id
+  count                 = var.enable_event_archive && var.configure_archive_subscription ? 1 : 0
+  event_delivery_schema = "CloudEventSchemaV1_0"
+  name                  = "archive-subscription"
+  scope                 = azurerm_eventgrid_topic.main.id
 
   storage_blob_dead_letter_destination {
     storage_account_id          = azurerm_storage_account.main.id
@@ -27,7 +28,7 @@ resource "azurerm_eventgrid_event_subscription" "archive" {
   }
 
   azure_function_endpoint {
-    function_id                       = "${azurerm_linux_function_app.eventgrid_processor.id}/functions/ArchiveEvent"
+    function_id                       = "${azurerm_function_app_flex_consumption.eventgrid_processor.id}/functions/ArchiveEvent"
     max_events_per_batch              = 1
     preferred_batch_size_in_kilobytes = 64
   }

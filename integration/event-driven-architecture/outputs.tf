@@ -55,32 +55,32 @@ output "service_bus_events_topic_name" {
 # Function App Outputs
 output "eventgrid_function_app_name" {
   description = "Name of the Event Grid processor Function App"
-  value       = azurerm_linux_function_app.eventgrid_processor.name
+  value       = azurerm_function_app_flex_consumption.eventgrid_processor.name
 }
 
 output "eventgrid_function_app_id" {
   description = "ID of the Event Grid processor Function App"
-  value       = azurerm_linux_function_app.eventgrid_processor.id
+  value       = azurerm_function_app_flex_consumption.eventgrid_processor.id
 }
 
 output "eventgrid_function_app_default_hostname" {
   description = "Default hostname of the Event Grid processor Function App"
-  value       = azurerm_linux_function_app.eventgrid_processor.default_hostname
+  value       = azurerm_function_app_flex_consumption.eventgrid_processor.default_hostname
 }
 
 output "servicebus_function_app_name" {
   description = "Name of the Service Bus processor Function App"
-  value       = azurerm_linux_function_app.servicebus_processor.name
+  value       = azurerm_function_app_flex_consumption.servicebus_processor.name
 }
 
 output "servicebus_function_app_id" {
   description = "ID of the Service Bus processor Function App"
-  value       = azurerm_linux_function_app.servicebus_processor.id
+  value       = azurerm_function_app_flex_consumption.servicebus_processor.id
 }
 
 output "servicebus_function_app_default_hostname" {
   description = "Default hostname of the Service Bus processor Function App"
-  value       = azurerm_linux_function_app.servicebus_processor.default_hostname
+  value       = azurerm_function_app_flex_consumption.servicebus_processor.default_hostname
 }
 
 # Logic App Outputs
@@ -162,12 +162,12 @@ output "log_analytics_workspace_name" {
 # Managed Identity Outputs
 output "eventgrid_function_principal_id" {
   description = "Principal ID of the Event Grid Function App managed identity"
-  value       = azurerm_linux_function_app.eventgrid_processor.identity[0].principal_id
+  value       = azurerm_function_app_flex_consumption.eventgrid_processor.identity[0].principal_id
 }
 
 output "servicebus_function_principal_id" {
   description = "Principal ID of the Service Bus Function App managed identity"
-  value       = azurerm_linux_function_app.servicebus_processor.identity[0].principal_id
+  value       = azurerm_function_app_flex_consumption.servicebus_processor.identity[0].principal_id
 }
 
 output "logic_app_principal_id" {
@@ -183,8 +183,8 @@ output "deployment_instructions" {
     
     Next Steps:
     1. Deploy Function App code to:
-       - ${azurerm_linux_function_app.eventgrid_processor.name}
-       - ${azurerm_linux_function_app.servicebus_processor.name}
+       - ${azurerm_function_app_flex_consumption.eventgrid_processor.name}
+       - ${azurerm_function_app_flex_consumption.servicebus_processor.name}
     
     2. Configure Logic App workflow (if enabled)
     

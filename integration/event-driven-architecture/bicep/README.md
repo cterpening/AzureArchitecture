@@ -28,7 +28,7 @@ Edit `parameters.json` with your desired values:
 - `environment`: Environment (dev, staging, prod)
 - `location`: Azure region
 - `serviceBusSku`: Service Bus tier (Standard or Premium)
-- `functionPlanSku`: Function App plan (Y1 for Consumption, EP1/EP2/EP3 for Premium)
+- `functionPlanSku`: FC1 plan per Flex app
 - `enableLogicApps`: Whether to deploy Logic Apps
 - `tags`: Additional resource tags
 
@@ -199,7 +199,7 @@ For production workloads, consider Premium plan:
 ```json
 {
   "functionPlanSku": {
-    "value": "EP1"
+    "value": "FC1"
   }
 }
 ```

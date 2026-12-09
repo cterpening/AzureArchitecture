@@ -16,7 +16,7 @@ public class ServiceBusProcessor
 
     [Function("ServiceBusOrderProcessor")]
     public async Task ProcessOrder(
-        [ServiceBusTrigger("orders", "order-processor", Connection = "ServiceBusConnection", AutoCompleteMessages = false)]
+        [ServiceBusTrigger("%OrderTopic%", "%OrderSubscription%", Connection = "ServiceBusConnection", AutoCompleteMessages = false)]
         ServiceBusReceivedMessage message,
         ServiceBusMessageActions messageActions)
     {
@@ -103,7 +103,7 @@ public class ServiceBusProcessor
 
     [Function("ServiceBusEventProcessor")]
     public async Task ProcessEvent(
-        [ServiceBusTrigger("events", "event-processor", Connection = "ServiceBusConnection", AutoCompleteMessages = false)]
+        [ServiceBusTrigger("%EventTopic%", "%EventSubscription%", Connection = "ServiceBusConnection", AutoCompleteMessages = false)]
         ServiceBusReceivedMessage message,
         ServiceBusMessageActions messageActions)
     {
@@ -158,7 +158,7 @@ public class ServiceBusProcessor
 
     [Function("DeadLetterProcessor")]
     public async Task ProcessDeadLetter(
-        [ServiceBusTrigger("orders", "order-processor/$DeadLetterQueue", Connection = "ServiceBusConnection", AutoCompleteMessages = false)]
+        [ServiceBusTrigger("%OrderTopic%", "%OrderSubscription%/$DeadLetterQueue", Connection = "ServiceBusConnection", AutoCompleteMessages = false)]
         ServiceBusReceivedMessage message,
         ServiceBusMessageActions messageActions)
     {

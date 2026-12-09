@@ -21,7 +21,7 @@ resource "azurerm_servicebus_topic" "events" {
   name         = "events"
   namespace_id = azurerm_servicebus_namespace.main.id
 
-  enable_partitioning   = true
+  partitioning_enabled  = true
   max_size_in_megabytes = var.service_bus_sku == "Premium" ? 81920 : 5120
 }
 
@@ -37,7 +37,7 @@ resource "azurerm_servicebus_topic" "commands" {
   name         = "commands"
   namespace_id = azurerm_servicebus_namespace.main.id
 
-  enable_partitioning   = true
+  partitioning_enabled  = true
   max_size_in_megabytes = var.service_bus_sku == "Premium" ? 81920 : 5120
 }
 

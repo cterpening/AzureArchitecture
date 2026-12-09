@@ -60,7 +60,7 @@ This solution implements a comprehensive event-driven architecture with the foll
 
 - Azure subscription with appropriate permissions
 - Azure CLI or PowerShell
-- Terraform >= 1.0 (for Terraform deployment)
+- Terraform >= 1.3 (for Terraform deployment)
 - Azure Bicep CLI (for Bicep deployment)
 - .NET 8 SDK (for Function app development)
 
@@ -117,9 +117,9 @@ This solution implements a comprehensive event-driven architecture with the foll
 | `environment` | Environment name (dev, staging, prod) | `dev` |
 | `location` | Azure region | `eastus` |
 | `enable_logic_apps` | Deploy Logic Apps workflow | `true` |
-| `function_plan_sku` | Function App plan SKU | `Y1` (Consumption) |
+| `function_plan_sku` | Function App plan SKU | `FC1` (one Flex plan per worker) |
 | `service_bus_sku` | Service Bus SKU | `Standard` |
-| `enable_event_archive` | Enable event archival to storage | `true` |
+| `enable_event_archive` | Create the private archive container | `true` |
 
 ### Event Grid Configuration
 
@@ -370,3 +370,12 @@ See `examples/` directory for sample Function code with Event Grid and Service B
 ## License
 
 This implementation is provided as-is for reference and learning purposes.
+
+## Flex worker deployment and cutover
+
+The Event Grid and Service Bus workers each have a Linux FC1 plan, private package container and system-assigned identity with Storage Blob Data Owner on the storage account. Both run .NET 11 isolated. Terraform requires AzureRM 4 and `ARM_SUBSCRIPTION_ID`. Use unique resource names and an isolated state for an existing deployment. Applying this version to the old state may remove the shared plan and both existing hosts.
+
+1. Create a separate environment with `configure_archive_subscription = false` in Terraform or `configureArchiveSubscription=false` in Bicep. Keep the existing event routes and production consumers active. The deployment identity needs permission to create the configured role assignments and write the existing Key Vault secrets.
+2. Wait for storage and messaging grants to propagate, then publish the [two worker packages](examples/README.md) to their matching Flex apps with OneDeploy. Use isolated broker subscriptions for validation to avoid consuming production messages twice.
+3. Verify the registered functions, send test messages and confirm checkpointing and archived payloads. With the archive container enabled, set the archive-subscription flag to true to attach ArchiveEvent.
+4. Switch producers and consumers once, drain outstanding deliveries, check dead letters and retain the original hosts until the rollback window closes. Retire them explicitly. [Functions Flex migration](https://learn.microsoft.com/en-us/azure/azure-functions/migration/migrate-plan-consumption-to-flex)

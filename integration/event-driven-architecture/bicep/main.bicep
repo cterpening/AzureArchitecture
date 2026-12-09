@@ -50,13 +50,11 @@ param serviceBusSku string = 'Standard'
 param serviceBusCapacity int = 1
 
 @description('Function App service plan SKU')
-@allowed([
-  'Y1'
-  'EP1'
-  'EP2'
-  'EP3'
-])
-param functionPlanSku string = 'Y1'
+@allowed(['FC1'])
+param functionPlanSku string = 'FC1'
+
+@description('Subscribe the Event Grid archive endpoint after publishing ArchiveEvent.')
+param configureArchiveSubscription bool = false
 
 @description('Deploy Logic Apps workflow')
 param enableLogicApps bool = true
@@ -78,9 +76,9 @@ var commonTags = union(tags, {
 var storageAccountName = 'st${projectName}${environment}${resourceSuffix}'
 var eventGridTopicName = 'evgt-${projectName}-${environment}-${resourceSuffix}'
 var serviceBusNamespaceName = 'sb-${projectName}-${environment}-${resourceSuffix}'
-var functionAppPlanName = 'asp-${projectName}-${environment}-${resourceSuffix}'
-var eventGridFunctionName = 'func-eg-${projectName}-${environment}-${resourceSuffix}'
-var serviceBusFunctionName = 'func-sb-${projectName}-${environment}-${resourceSuffix}'
+var processorNames = ['eg', 'sb']
+var eventGridFunctionName = 'func-flex-eg-${projectName}-${environment}-${resourceSuffix}'
+var serviceBusFunctionName = 'func-flex-sb-${projectName}-${environment}-${resourceSuffix}'
 var logicAppName = 'logic-${projectName}-${environment}-${resourceSuffix}'
 var keyVaultName = 'kv-${projectName}-${environment}-${resourceSuffix}'
 var logAnalyticsName = 'log-${projectName}-${environment}-${resourceSuffix}'
@@ -249,22 +247,30 @@ resource keyVault 'Microsoft.KeyVault/vaults@2023-07-01' = {
   }
 }
 
-// App Service Plan
-resource appServicePlan 'Microsoft.Web/serverfarms@2023-01-01' = {
-  name: functionAppPlanName
+// Each Flex Consumption plan hosts one app and uses a separate package container.
+resource flexPlans 'Microsoft.Web/serverfarms@2024-04-01' = [for key in processorNames: {
+  name: 'asp-flex-${key}-${projectName}-${environment}-${resourceSuffix}'
   location: location
   tags: commonTags
   sku: {
     name: functionPlanSku
+    tier: 'FlexConsumption'
   }
-  kind: 'linux'
+  kind: 'functionapp'
   properties: {
     reserved: true
   }
-}
+}]
 
-// Function App - Event Grid Processor
-resource eventGridFunction 'Microsoft.Web/sites@2023-01-01' = {
+resource releases 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-01-01' = [for key in processorNames: {
+  parent: blobServices
+  name: 'function-releases-${key}'
+  properties: {
+    publicAccess: 'None'
+  }
+}]
+
+resource eventGridFunction 'Microsoft.Web/sites@2024-04-01' = {
   name: eventGridFunctionName
   location: location
   tags: commonTags
@@ -273,52 +279,40 @@ resource eventGridFunction 'Microsoft.Web/sites@2023-01-01' = {
     type: 'SystemAssigned'
   }
   properties: {
-    serverFarmId: appServicePlan.id
-    siteConfig: {
-      linuxFxVersion: 'DOTNET-ISOLATED|8.0'
-      appSettings: [
-        {
-          name: 'AzureWebJobsStorage'
-          value: 'DefaultEndpointsProtocol=https;AccountName=${storageAccount.name};AccountKey=${storageAccount.listKeys().keys[0].value};EndpointSuffix=${az.environment().suffixes.storage}'
-        }
-        {
-          name: 'WEBSITE_CONTENTAZUREFILECONNECTIONSTRING'
-          value: 'DefaultEndpointsProtocol=https;AccountName=${storageAccount.name};AccountKey=${storageAccount.listKeys().keys[0].value};EndpointSuffix=${az.environment().suffixes.storage}'
-        }
-        {
-          name: 'WEBSITE_CONTENTSHARE'
-          value: toLower(eventGridFunctionName)
-        }
-        {
-          name: 'FUNCTIONS_EXTENSION_VERSION'
-          value: '~4'
-        }
-        {
-          name: 'FUNCTIONS_WORKER_RUNTIME'
-          value: 'dotnet-isolated'
-        }
-        {
-          name: 'APPLICATIONINSIGHTS_CONNECTION_STRING'
-          value: appInsights.properties.ConnectionString
-        }
-        {
-          name: 'EventGridTopicEndpoint'
-          value: eventGridTopic.properties.endpoint
-        }
-        {
-          name: 'ServiceBusConnection__fullyQualifiedNamespace'
-          value: '${serviceBusNamespace.name}.servicebus.windows.net'
-        }
-      ]
-      ftpsState: 'Disabled'
-      minTlsVersion: '1.2'
-    }
+    serverFarmId: flexPlans[0].id
     httpsOnly: true
+    functionAppConfig: {
+      runtime: {
+        name: 'dotnet-isolated'
+        version: '11.0'
+      }
+      deployment: {
+        storage: {
+          type: 'blobContainer'
+          value: '${storageAccount.properties.primaryEndpoints.blob}${releases[0].name}'
+          authentication: {
+            type: 'SystemAssignedIdentity'
+          }
+        }
+      }
+      scaleAndConcurrency: {
+        maximumInstanceCount: 100
+        instanceMemoryMB: 2048
+      }
+    }
+    siteConfig: {
+      appSettings: [
+        { name: 'AzureWebJobsStorage__accountName', value: storageAccount.name }
+        { name: 'APPLICATIONINSIGHTS_CONNECTION_STRING', value: appInsights.properties.ConnectionString }
+        { name: 'ServiceBusConnection__fullyQualifiedNamespace', value: '${serviceBusNamespace.name}.servicebus.windows.net' }
+        { name: 'EventGridTopicEndpoint', value: eventGridTopic.properties.endpoint }
+        { name: 'ArchiveBlobEndpoint', value: storageAccount.properties.primaryEndpoints.blob }
+      ]
+    }
   }
 }
 
-// Function App - Service Bus Processor
-resource serviceBusFunction 'Microsoft.Web/sites@2023-01-01' = {
+resource serviceBusFunction 'Microsoft.Web/sites@2024-04-01' = {
   name: serviceBusFunctionName
   location: location
   tags: commonTags
@@ -327,43 +321,38 @@ resource serviceBusFunction 'Microsoft.Web/sites@2023-01-01' = {
     type: 'SystemAssigned'
   }
   properties: {
-    serverFarmId: appServicePlan.id
-    siteConfig: {
-      linuxFxVersion: 'DOTNET-ISOLATED|8.0'
-      appSettings: [
-        {
-          name: 'AzureWebJobsStorage'
-          value: 'DefaultEndpointsProtocol=https;AccountName=${storageAccount.name};AccountKey=${storageAccount.listKeys().keys[0].value};EndpointSuffix=${az.environment().suffixes.storage}'
-        }
-        {
-          name: 'WEBSITE_CONTENTAZUREFILECONNECTIONSTRING'
-          value: 'DefaultEndpointsProtocol=https;AccountName=${storageAccount.name};AccountKey=${storageAccount.listKeys().keys[0].value};EndpointSuffix=${az.environment().suffixes.storage}'
-        }
-        {
-          name: 'WEBSITE_CONTENTSHARE'
-          value: toLower(serviceBusFunctionName)
-        }
-        {
-          name: 'FUNCTIONS_EXTENSION_VERSION'
-          value: '~4'
-        }
-        {
-          name: 'FUNCTIONS_WORKER_RUNTIME'
-          value: 'dotnet-isolated'
-        }
-        {
-          name: 'APPLICATIONINSIGHTS_CONNECTION_STRING'
-          value: appInsights.properties.ConnectionString
-        }
-        {
-          name: 'ServiceBusConnection__fullyQualifiedNamespace'
-          value: '${serviceBusNamespace.name}.servicebus.windows.net'
-        }
-      ]
-      ftpsState: 'Disabled'
-      minTlsVersion: '1.2'
-    }
+    serverFarmId: flexPlans[1].id
     httpsOnly: true
+    functionAppConfig: {
+      runtime: {
+        name: 'dotnet-isolated'
+        version: '11.0'
+      }
+      deployment: {
+        storage: {
+          type: 'blobContainer'
+          value: '${storageAccount.properties.primaryEndpoints.blob}${releases[1].name}'
+          authentication: {
+            type: 'SystemAssignedIdentity'
+          }
+        }
+      }
+      scaleAndConcurrency: {
+        maximumInstanceCount: 100
+        instanceMemoryMB: 2048
+      }
+    }
+    siteConfig: {
+      appSettings: [
+        { name: 'AzureWebJobsStorage__accountName', value: storageAccount.name }
+        { name: 'APPLICATIONINSIGHTS_CONNECTION_STRING', value: appInsights.properties.ConnectionString }
+        { name: 'ServiceBusConnection__fullyQualifiedNamespace', value: '${serviceBusNamespace.name}.servicebus.windows.net' }
+        { name: 'OrderTopic', value: ordersTopicResource.name }
+        { name: 'OrderSubscription', value: orderProcessorSubscription.name }
+        { name: 'EventTopic', value: eventsTopicResource.name }
+        { name: 'EventSubscription', value: eventProcessorSubscription.name }
+      ]
+    }
   }
 }
 
@@ -445,14 +434,51 @@ resource serviceBusOwnerSbRole 'Microsoft.Authorization/roleAssignments@2022-04-
   }
 }
 
-// RBAC - Storage Blob Data Contributor for Event Grid Function
+// Host storage for the Event Grid worker
 resource storageBlobContributorRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(storageAccount.id, eventGridFunction.id, 'StorageBlobDataContributor')
+  name: guid(storageAccount.id, eventGridFunction.id, 'StorageBlobDataOwner')
   scope: storageAccount
   properties: {
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'ba92f5b4-2d11-453d-a403-e96b0029c9fe')
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'b7e6dc6d-f1e8-4753-8033-0f276bb0955b')
     principalId: eventGridFunction.identity.principalId
     principalType: 'ServicePrincipal'
+  }
+}
+
+resource serviceBusHostStorage 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(storageAccount.id, serviceBusFunction.id, 'StorageBlobDataOwner')
+  scope: storageAccount
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'b7e6dc6d-f1e8-4753-8033-0f276bb0955b')
+    principalId: serviceBusFunction.identity.principalId
+    principalType: 'ServicePrincipal'
+  }
+}
+
+resource archiveSubscription 'Microsoft.EventGrid/eventSubscriptions@2022-06-15' = if (enableEventArchive && configureArchiveSubscription) {
+  name: 'archive-subscription'
+  scope: eventGridTopic
+  properties: {
+    eventDeliverySchema: 'CloudEventSchemaV1_0'
+    destination: {
+      endpointType: 'AzureFunction'
+      properties: {
+        resourceId: '${eventGridFunction.id}/functions/ArchiveEvent'
+        maxEventsPerBatch: 1
+        preferredBatchSizeInKilobytes: 64
+      }
+    }
+    deadLetterDestination: {
+      endpointType: 'StorageBlob'
+      properties: {
+        resourceId: storageAccount.id
+        blobContainerName: deadletterContainer.name
+      }
+    }
+    retryPolicy: {
+      maxDeliveryAttempts: 30
+      eventTimeToLiveInMinutes: 1440
+    }
   }
 }
 
@@ -484,7 +510,7 @@ resource serviceBusOwnerLogicRole 'Microsoft.Authorization/roleAssignments@2022-
   scope: serviceBusNamespace
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '090c5cfd-751d-490a-894a-3ce6f1109419')
-    principalId: enableLogicApps ? logicApp.identity.principalId : ''
+    principalId: logicApp!.identity.principalId
     principalType: 'ServicePrincipal'
   }
 }

@@ -19,7 +19,8 @@ service_bus_sku      = "Standard"  # Use Premium for production with geo-DR
 service_bus_capacity = 1           # Only applies to Premium SKU (1, 2, 4, 8, or 16)
 
 # Function App Configuration
-function_plan_sku = "Y1"  # Y1 = Consumption, EP1/EP2/EP3 = Premium
+function_plan_sku = "FC1"
+configure_archive_subscription = false # Enable after publishing ArchiveEvent.
 
 # Logic Apps Configuration
 enable_logic_apps = true

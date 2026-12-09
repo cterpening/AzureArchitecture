@@ -81,14 +81,20 @@ variable "service_bus_capacity" {
 
 # Function App Configuration
 variable "function_plan_sku" {
-  description = "Function App service plan SKU (Y1 for Consumption, EP1/EP2/EP3 for Premium)"
+  description = "The dedicated Flex Consumption plan SKU for each worker."
   type        = string
-  default     = "Y1"
+  default     = "FC1"
 
   validation {
-    condition     = contains(["Y1", "EP1", "EP2", "EP3"], var.function_plan_sku)
-    error_message = "Function plan SKU must be Y1 (Consumption) or EP1/EP2/EP3 (Premium)."
+    condition     = var.function_plan_sku == "FC1"
+    error_message = "Each Flex app needs its own FC1 plan. Migrate older hosts side by side."
   }
+}
+
+variable "configure_archive_subscription" {
+  description = "Attach Event Grid after publishing and testing the ArchiveEvent function."
+  type        = bool
+  default     = false
 }
 
 # Logic Apps Configuration

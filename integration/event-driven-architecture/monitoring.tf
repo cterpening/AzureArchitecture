@@ -31,9 +31,8 @@ resource "azurerm_monitor_diagnostic_setting" "service_bus" {
     category = "OperationalLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -41,16 +40,15 @@ resource "azurerm_monitor_diagnostic_setting" "service_bus" {
 resource "azurerm_monitor_diagnostic_setting" "function_app" {
   count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-func-${var.project_name}-${var.environment}"
-  target_resource_id         = azurerm_linux_function_app.eventgrid_processor.id
+  target_resource_id         = azurerm_function_app_flex_consumption.eventgrid_processor.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
     category = "FunctionAppLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -69,8 +67,7 @@ resource "azurerm_monitor_diagnostic_setting" "event_grid" {
     category = "PublishFailures"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
