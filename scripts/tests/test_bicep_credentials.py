@@ -51,3 +51,17 @@ class CredentialSamples(unittest.TestCase):
         template["parameters"]["secret"].pop("defaultValue")
         template["resources"][0]["scope"] = "[resourceId('Microsoft.Storage/storageAccounts/blobServices', 'storage', 'default')]"
         self.assertEqual(audit.check_template(template, "module", path), [])
+
+class RegionalClusterTemplates(unittest.TestCase):
+    def test_existing_cluster_companions_do_not_select_a_kubernetes_version(self):
+        companion = Path("compute/aks-baseline/examples/gitops/bicep/main.bicep")
+        resources = [{"type": "Microsoft.KubernetesConfiguration/fluxConfigurations"}]
+        self.assertEqual(audit.kind(companion), "example")
+        self.assertEqual(audit.check_template({"resources": resources}, "example", companion), [])
+
+    def test_cluster_entry_and_game_module_still_require_the_regional_default(self):
+        for entry in (Path("compute/aks-baseline/bicep/main.bicep"),
+                      Path("industry/gaming-backend/bicep/modules/game-servers.bicep")):
+            with self.subTest(entry=entry):
+                errors = audit.check_template({"resources": []}, audit.kind(entry), entry)
+                self.assertTrue(any("kubernetesVersion must default" in error for error in errors))

@@ -79,7 +79,9 @@ def kind(path):
         return "parameter-file"
     if path.as_posix() == "governance/azure-blueprints/bicep/main.bicep":
         return "guidance-only"
-    return "starter" if path.name == "main.bicep" else "module"
+    if path.name == "main.bicep":
+        return "example" if "examples" in path.parts else "starter"
+    return "module"
 
 
 def parameter_schema(template, declaration):
@@ -164,10 +166,12 @@ def check_template(template, classification, path):
     errors = []
     parameters = {name: parameter_schema(template, spec) for name, spec in template.get("parameters", {}).items()}
     resources = template["resources"]
-    if classification == "starter" and not resources:
+    if classification in {"starter", "example"} and not resources:
         errors.append("starter contains no resource declarations")
     declarations = resources.values() if isinstance(resources, dict) else resources
-    if "/".join(path.parts[:2]) in REGIONAL_AKS_STARTERS and path.name in {"main.bicep", "game-servers.bicep"}:
+    region_default_entry = (path.name == "main.bicep" and path.parent.name == "bicep"
+                            and path.parents[1].as_posix() in REGIONAL_AKS_STARTERS)
+    if region_default_entry or path.as_posix() == "industry/gaming-backend/bicep/modules/game-servers.bicep":
         if template.get("parameters", {}).get("kubernetesVersion", {}).get("defaultValue") != "":
             errors.append("kubernetesVersion must default to the region's AKS version")
         for resource in declarations:
