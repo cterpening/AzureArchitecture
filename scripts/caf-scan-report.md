@@ -2,17 +2,17 @@
 
 **Generated:** 2026-12-08
 
-**Patterns scanned:** 267
+**Patterns scanned:** 269
 
-267 / 267 starters passed the applicable source checks.
+269 / 269 starters passed the applicable source checks.
 
 This scan checks each starter's root Terraform module for tag keys, a managed identity declaration and a diagnostic setting. Resource-level tag coverage, target eligibility and operational telemetry require separate verification.
 
 | Check | Declared | Reviewed exceptions | Missing |
 |---|---:|---:|---:|
-| All six CAF tag keys | 267 | 0 | 0 |
-| Managed identity | 267 | 0 | 0 |
-| Diagnostic setting | 233 | 34 | 0 |
+| All six CAF tag keys | 269 | 0 | 0 |
+| Managed identity | 268 | 1 | 0 |
+| Diagnostic setting | 235 | 34 | 0 |
 
 ## Per-pattern results
 
@@ -110,6 +110,7 @@ This scan checks each starter's root Terraform module for tag keys, a managed id
 | `database/mysql-flexible-ha` | Declared | Declared | Declared |
 | `database/mysql-flexible-server` | Declared | Declared | Declared |
 | `database/postgresql-flexible-server` | Declared | Declared | Declared |
+| `database/sql-database-security-module` | Declared | Declared | Declared |
 | `database/sql-elastic-pools` | Declared | Declared | Declared |
 | `database/sql-hyperscale` | Declared | Declared | Declared |
 | `database/sql-ledger` | Declared | Declared | Declared |
@@ -224,6 +225,7 @@ This scan checks each starter's root Terraform module for tag keys, a managed id
 | `networking/hub-spoke-topology` | Declared | Declared | Declared |
 | `networking/load-balancer-internal` | Declared | Declared | Declared |
 | `networking/nat-gateway-secure-egress` | Declared | Declared | Reviewed exception |
+| `networking/network-security-module` | Declared | Reviewed exception | Declared |
 | `networking/network-watcher` | Declared | Declared | Reviewed exception |
 | `networking/private-dns-zones` | Declared | Declared | Reviewed exception |
 | `networking/private-endpoint-hub` | Declared | Declared | Declared |
@@ -285,6 +287,10 @@ This scan checks each starter's root Terraform module for tag keys, a managed id
 | `web/static-web-apps-cdn` | Declared | Declared | Declared |
 | `web/static-web-apps-hybrid` | Declared | Declared | Declared |
 | `web/static-website` | Declared | Declared | Declared |
+
+## Reviewed identity exception
+
+The network security module manages a VNet, security groups, diagnostic settings and optional existing flow logs. These resource types have no workload identity. Adding a resource type or child module reopens the check.
 
 ## Reviewed diagnostic exceptions
 

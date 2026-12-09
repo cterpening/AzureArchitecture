@@ -4,8 +4,8 @@
   "command": "terraform plan -input=false -lock=false -refresh=false -json -var-file=example.tfvars -out=example.tfplan",
   "conversion_check": "terraform show -json example.tfplan (in a temporary directory)",
   "scope": "Variable declarations and example values only. Resource/provider configuration and Azure deployment are excluded.",
-  "checked": 91,
-  "passed": 91,
+  "checked": 93,
+  "passed": 93,
   "roots": [
     {
       "root": "_template",
@@ -723,6 +723,29 @@
       "input_sha256": "732b8feb6e534ae33b8cceff6784f9a635926efc4797e278e590a66c2145429c"
     },
     {
+      "root": "database/sql-database-security-module",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "environment",
+        "location",
+        "log_analytics_workspace_id",
+        "private_endpoint_subnet_id",
+        "resource_group_name",
+        "sql_aad_admin_login",
+        "sql_aad_admin_object_id",
+        "sql_admin_username",
+        "sql_server_name",
+        "vnet_id"
+      ],
+      "runtime_inputs": [
+        "sql_admin_password"
+      ],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "f5f59db8a4e15431632caedaaeebb333ea17432b6e0407df9b527335edd01669"
+    },
+    {
       "root": "database/sql-ledger",
       "status": "passed",
       "diagnostics": [],
@@ -895,7 +918,7 @@
       ],
       "unknown": [],
       "missing": [],
-      "input_sha256": "ebfa5cd7e754d5fce3d07c24cf38484fe24b34485b8c04bace2b6e344a34d32f"
+      "input_sha256": "a87c2904f53534ea13023568c5f169aff7db182680e1d7fa19c377fd9950a0d9"
     },
     {
       "root": "devops/monitor-alerts-action-groups",
@@ -1633,6 +1656,23 @@
       "input_sha256": "7207ededce7abe09d9f6e234c18aaf4730e0a22fe660d00326e568383f3cd22b"
     },
     {
+      "root": "networking/network-security-module",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "allow_internet_to_web",
+        "environment",
+        "location",
+        "resource_group_name",
+        "tags",
+        "vnet_name"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "216558d198ccb0213253b65d2aecae4f69aaa96025af7f1639341fcbe3716873"
+    },
+    {
       "root": "networking/network-watcher",
       "status": "passed",
       "diagnostics": [],
@@ -2031,7 +2071,7 @@
     }
   ],
   "credential_scan": {
-    "terraform_files": 1734,
+    "terraform_files": 1744,
     "findings": [],
     "scope": "Literal credential-shaped provider arguments and nonempty secret-shaped input defaults."
   }
