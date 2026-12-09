@@ -1,6 +1,12 @@
 # Architecture Decision Record — Azure CDN + Blob Static Site
 
-Existing classic CDN deployments only. The default Microsoft CDN profile closed to new profiles and domain onboarding on August 15, 2025. For new deployments use Azure Front Door Standard or Premium. Inventory origins, routing rules, TLS certificates and custom domains before staging a replacement and moving DNS. [Microsoft comparison and migration guidance](https://learn.microsoft.com/en-us/azure/frontdoor/front-door-cdn-comparison)
+## New deployments use Azure Front Door Standard
+
+The new layout deploys a storage static website and caches the entire site at the edge. Both Terraform and Bicep are available in the [Front Door Standard starter](../azure-front-door-cdn/README.md).
+
+## Existing Microsoft classic CDN deployments
+
+The Terraform and Bicep files in this directory manage existing Azure CDN Standard from Microsoft (classic) profiles. Microsoft closed new profile creation and domain onboarding on August 15, 2025 and retires this service September 30, 2027. Keep the deployed resource addresses and classic state during migration. [Microsoft migration procedure](https://learn.microsoft.com/en-us/azure/cdn/migrate-tier)
 
 ## Status
 Accepted
@@ -14,7 +20,7 @@ Use Azure Blob Storage static website hosting as the origin, fronted by Azure CD
 ## Key Design Decisions
 
 ### 1. Standard_Microsoft CDN SKU
-Standard_Microsoft provides HTTPS, custom domains, delivery rules, and geo-filtering without requiring Verizon/Akamai premium SKUs. It is the recommended starting point for most static sites.
+The deployed Microsoft classic SKU provides HTTPS, delivery rules and geo-filtering. Use the linked Front Door Standard layout for a new website.
 
 ### 2. HTTP-to-HTTPS Delivery Rule
 The `EnforceHTTPS` delivery rule (order 1) issues a `302 Found` redirect for all HTTP requests. This is enforced at the CDN edge before the request reaches the origin.
@@ -23,7 +29,7 @@ The `EnforceHTTPS` delivery rule (order 1) issues a `302 Found` redirect for all
 The CDN origin uses `primary_web_host` (the static website endpoint, e.g., `storageaccount.z13.web.core.windows.net`) rather than the blob service endpoint. This ensures `index.html` is served for root requests and custom 404 handling works.
 
 ### 4. allowBlobPublicAccess: true
-Static website hosting requires the storage account to allow public blob access for the `$web` container. The storage account itself is not open — only content explicitly uploaded to `$web` is served publicly.
+The classic starter allows anonymous blob access at the account level. The Azure Storage website endpoint serves public site content independently of that setting. [Microsoft static website hosting](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blob-static-website)
 
 ## Consequences
 - **Positive**: Near-zero infrastructure cost for static sites

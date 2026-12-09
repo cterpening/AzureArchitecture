@@ -1,6 +1,12 @@
 # Architecture Notes: Azure Static Web Apps with Blob + CDN
 
-Existing classic CDN deployments only. The default Microsoft CDN profile closed to new profiles and domain onboarding on August 15, 2025. For new deployments use Azure Front Door Standard or Premium. Inventory origins, routing rules, TLS certificates and custom domains before staging a replacement and moving DNS. [Microsoft comparison and migration guidance](https://learn.microsoft.com/en-us/azure/frontdoor/front-door-cdn-comparison)
+## New deployments use Azure Front Door Standard
+
+The new layout serves the application from Static Web Apps and its public `/media/*` files through Front Door. Both Terraform and Bicep are available in the [Front Door Standard starter](../azure-front-door-cdn/README.md).
+
+## Existing Microsoft classic CDN deployments
+
+The Terraform and Bicep files in this directory manage existing Azure CDN Standard from Microsoft (classic) profiles. Microsoft closed new profile creation and domain onboarding on August 15, 2025 and retires this service September 30, 2027. Keep the deployed resource addresses and classic state during migration. [Microsoft migration procedure](https://learn.microsoft.com/en-us/azure/cdn/migrate-tier)
 
 ## Design Decisions
 

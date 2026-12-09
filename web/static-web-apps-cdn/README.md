@@ -1,6 +1,28 @@
 # Azure Static Web Apps with Blob Storage + CDN
 
-Existing classic CDN deployments only. The default Microsoft CDN profile closed to new profiles and domain onboarding on August 15, 2025. For new deployments use Azure Front Door Standard or Premium. Inventory origins, routing rules, TLS certificates and custom domains before staging a replacement and moving DNS. [Microsoft comparison and migration guidance](https://learn.microsoft.com/en-us/azure/frontdoor/front-door-cdn-comparison)
+## New deployments use Azure Front Door Standard
+
+The new layout serves the application from Static Web Apps and its public `/media/*` files through Front Door. Both Terraform and Bicep are available in the [Front Door Standard starter](../azure-front-door-cdn/README.md).
+
+Preview a fresh deployment from the repository root. Use an unused Terraform state or the dedicated Bicep group.
+
+```bash
+cd web/azure-front-door-cdn
+terraform init
+terraform workspace new afd-static-web-app-media-dev
+terraform plan -var='environment=dev' -var='origin_kind=static-web-app-media'
+
+# Bicep alternative
+az group create --name rg-afd-static-web-app-media-dev --location eastus2
+az deployment group what-if --resource-group rg-afd-static-web-app-media-dev --template-file bicep/main.bicep \
+  --parameters environment=dev originKind=static-web-app-media
+```
+
+To stage the modern endpoint alongside an existing classic deployment, use a fresh state or a dedicated group, select `static-web-app-media`, and supply the assets account's blob service hostname (`primaryEndpoints.blob`). The original deployment retains ownership of its resources. [Deploy, publish and test content](../azure-front-door-cdn/README.md#publish-and-verify) · [Stage a classic origin and plan cutover](../azure-front-door-cdn/README.md#stage-an-existing-classic-origin)
+
+## Existing Microsoft classic CDN deployments
+
+The Terraform and Bicep files in this directory manage existing Azure CDN Standard from Microsoft (classic) profiles. Microsoft closed new profile creation and domain onboarding on August 15, 2025 and retires this service September 30, 2027. Keep the deployed resource addresses and classic state during migration. [Microsoft migration procedure](https://learn.microsoft.com/en-us/azure/cdn/migrate-tier)
 
 ## Overview
 
@@ -61,7 +83,7 @@ Global delivery of static web applications using **Azure Static Web Apps** (mana
 - Azure CLI with Bicep extension
 - GitHub/GitLab/Bitbucket repository for SWA CI/CD integration
 
-## Usage
+## Existing classic installation
 
 ### Terraform
 
@@ -112,27 +134,19 @@ Access via CDN: `https://<cdn-endpoint>.azureedge.net/media/image.jpg`
 | `location` | `eastus` | Storage + CDN resource region |
 | `static_web_app_location` | `eastus2` | SWA supported regions |
 | `swa_sku_tier` | `Standard` | `Free` or `Standard` |
-| `cdn_sku` | `Standard_Microsoft` | CDN provider SKU |
+| `cdn_sku` | `Standard_Microsoft` | Existing Microsoft classic profile only |
 
 ## Operational Considerations
 
 - **CI/CD**: Static Web Apps natively integrates with GitHub Actions. Every PR gets a preview environment (`https://<branch>.<swa-domain>.azurestaticapps.net`).
 - **SWA Functions API**: Attach an Azure Functions app to `/api` routes directly within the SWA — no CORS configuration needed.
 - **CDN cache purge**: After uploading new media, purge the CDN endpoint: `az cdn endpoint purge --content-paths "/*"`.
-- **Custom domains**: Add custom domains to both SWA and CDN endpoint; SWA provides free managed TLS certificate.
+- Existing classic CDN domains need a certificate and migration inventory. New CDN domains belong on the modern profile. Static Web Apps manages its app hostname separately.
 - **GRS storage**: Geo-redundant storage ensures media availability even if the primary region is unavailable.
 
-## Cost Considerations
+## Cost considerations
 
-| Component | Cost |
-|---|---|
-| SWA Free | $0 (100 GB bandwidth/month) |
-| SWA Standard | ~$9/month + bandwidth |
-| Storage GRS | ~$0.023/GB/month |
-| CDN Standard Microsoft | $0.0075–$0.081/GB depending on region |
-| Log Analytics | Minimal (access logs per request) |
-
-For high-traffic sites, CDN egress typically costs less than Storage direct egress.
+Include the existing classic CDN, GRS storage, Static Web Apps tier and log ingestion in the estimate. During parallel validation, budget for Front Door Standard's profile fee, requests and data transfer. [Front Door pricing](https://azure.microsoft.com/en-us/pricing/details/frontdoor/)
 
 ## Security Considerations
 
@@ -144,7 +158,7 @@ For high-traffic sites, CDN egress typically costs less than Storage direct egre
 
 ## Next Steps
 
-1. Add a custom domain to the SWA and CDN endpoint.
+1. Inventory the current app and CDN domains and certificates for migration.
 2. Wire the SWA API backend to Azure Functions for serverless APIs.
 3. Enable CDN compression (gzip/brotli) for text assets.
-4. Set up Azure Front Door Premium as a global WAF + CDN replacement for enterprise-scale scenarios.
+4. Validate the staged Front Door hostname before any custom-domain cutover.

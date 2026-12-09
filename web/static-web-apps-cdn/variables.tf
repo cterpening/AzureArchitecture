@@ -66,9 +66,14 @@ variable "swa_sku_size" {
 }
 
 variable "cdn_sku" {
-  description = "Standard_Microsoft | Standard_Akamai | Standard_Verizon | Premium_Verizon"
+  description = "SKU of the existing Microsoft classic CDN profile. New deployments use the separate Front Door Standard starter."
   type        = string
   default     = "Standard_Microsoft"
+
+  validation {
+    condition     = var.cdn_sku == "Standard_Microsoft"
+    error_message = "Only an existing Standard_Microsoft classic profile is supported."
+  }
 }
 variable "tags" {
   type    = map(string)

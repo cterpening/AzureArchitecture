@@ -21,8 +21,8 @@ param resourceSuffix string = uniqueString(resourceGroup().id)
 @allowed(['Free', 'Standard'])
 param swaSkuTier string = 'Standard'
 
-@description('CDN profile SKU')
-@allowed(['Standard_Microsoft', 'Standard_Akamai', 'Standard_Verizon'])
+@description('SKU of an existing Microsoft classic CDN profile.')
+@allowed(['Standard_Microsoft'])
 param cdnSku string = 'Standard_Microsoft'
 
 @description('Log retention in days')
