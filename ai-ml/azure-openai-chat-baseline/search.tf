@@ -5,6 +5,10 @@ resource "azurerm_search_service" "main" {
   location            = local.location
   sku                 = var.search_sku
 
+  # The sample queries with managed identity. Existing key-based callers may coexist.
+  local_authentication_enabled = true
+  authentication_failure_mode  = "http401WithBearerChallenge"
+
   # Enable semantic search for better relevance
   semantic_search_sku = var.enable_semantic_search ? "standard" : null
 

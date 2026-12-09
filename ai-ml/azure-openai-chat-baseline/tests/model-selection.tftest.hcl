@@ -22,9 +22,28 @@ run "existing_regional_models" {
       azurerm_cognitive_deployment.gpt4.model[0].version == "2024-11-20" &&
       azurerm_cognitive_deployment.gpt4.scale[0].type == "Standard" &&
       azurerm_cognitive_deployment.embedding.model[0].name == "text-embedding-3-large" &&
+      azurerm_search_service.main.authentication_failure_mode == "http401WithBearerChallenge" &&
+      azurerm_linux_web_app.main.public_network_access_enabled &&
       length(azurerm_log_analytics_workspace.main) == 1
     )
     error_message = "The existing regional model and monitoring defaults must remain usable."
+  }
+}
+
+run "private_application_and_search" {
+  command = plan
+  variables {
+    enable_private_endpoints = true
+  }
+  assert {
+    condition = (
+      !azurerm_linux_web_app.main.public_network_access_enabled &&
+      !azurerm_search_service.main.public_network_access_enabled &&
+      azurerm_search_service.main.authentication_failure_mode == "http401WithBearerChallenge" &&
+      length(azurerm_private_endpoint.app_service) == 1 &&
+      length(azurerm_private_endpoint.search) == 1
+    )
+    error_message = "Private mode must close both public endpoints and preserve managed identity access to Search."
   }
 }
 

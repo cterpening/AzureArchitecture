@@ -16,7 +16,8 @@ resource "azurerm_linux_web_app" "main" {
   location            = local.location
   service_plan_id     = azurerm_service_plan.main.id
 
-  https_only = true
+  https_only                    = true
+  public_network_access_enabled = !var.enable_private_endpoints
 
   site_config {
     always_on = var.app_service_sku != "F1" && var.app_service_sku != "D1"

@@ -25,3 +25,5 @@ Tracks every model revision in this pattern. Do not edit previous entries.
 ## Rev C — December 8, 2026
 
 The starter retains `gpt-4o` `2024-11-20` under its existing deployment contract. Microsoft lists the remaining applicable offerings for retirement on April 14, 2027. Evaluate its named successor against the required region and SKU before switching traffic. The embedding model remains `text-embedding-3-large` version `1`. Preserve vector dimensions or rebuild the search index before changing the embedding model. [Regional options and retirement evidence](../MODEL_INVENTORY.md)
+
+The early March review used the existing East US regional Standard configuration for a GPT-5.1 comparison. The mock plans verified the model and deployment alias, and a local SDK test exercised both request formats. Quota, representative model output and cost still require a live subscription. [December comparison](../MODEL_INVENTORY.md#early-review-of-the-march-2027-decision)
