@@ -2,7 +2,7 @@
 
 > **Built with [IBM Bob](https://www.ibm.com/products/ibm-bob)** — the majority of the implementations, documentation, IaC validation, and tracking in this repository were generated and maintained by IBM Bob, an AI software engineering assistant. Bob scaffolded each pattern, wrote and validated Terraform and Bicep, authored README and ARCHITECTURE docs, and managed all Git commits end-to-end with minimal human intervention.
 
-This repository contains Azure infrastructure starters in Terraform and Bicep. All 278 starter folders have both Terraform and Bicep entry points and are registered under 286 private catalog IDs. The article inventory tracks 505 Microsoft Learn pages. Of 206 architecture scenarios, 69 have a confirmed starter relationship and 137 have an identified implementation gap.
+This repository contains Azure infrastructure starters in Terraform and Bicep. All 279 starter folders have both Terraform and Bicep entry points and are registered under 287 private catalog IDs. The article inventory tracks 505 Microsoft Learn pages. Of 206 architecture scenarios, 70 have a confirmed starter relationship and 136 have an identified implementation gap.
 
 The [Architecture Center coverage table](catalog/architecture-center-coverage.md) lists each concrete architecture, its Terraform and Bicep entry status, and remaining implementation gaps. The [full inventory](catalog/architecture-center-inventory.json) also includes the guidance pages from Microsoft Learn, source redirects, per-language implementation evidence, and unresolved historical sources.
 
@@ -361,6 +361,7 @@ The table includes all 269 registered starter folders. Some folders have multipl
 | Cache-aside with Azure Managed Redis and PostgreSQL | database | Terraform and Bicep | `database/cache-aside-redis-postgresql/` | [Microsoft article](https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/cache-aside-azure-managed-redis-postgresql) |
 | Azure Sandbox | governance | Terraform and Bicep | `governance/azure-sandbox/` | [Microsoft article](https://learn.microsoft.com/en-us/azure/architecture/guide/azure-sandbox/azure-sandbox) |
 | Write-through caching with Azure SQL Database and Azure Managed Redis | database | Terraform and Bicep | `database/write-through-redis-sql/` | [Microsoft article](https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/write-through-caching-azure-sql-managed-redis) |
+| Moodle on Azure NetApp Files | web | Terraform and Bicep | `web/moodle-netapp-files/` | [Microsoft article](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/file-storage/moodle-azure-netapp-files) |
 
 ## Per-Solution Documentation Standard
 

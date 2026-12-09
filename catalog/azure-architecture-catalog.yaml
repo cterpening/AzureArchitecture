@@ -5624,3 +5624,26 @@ entries:
         test_path: database/write-through-redis-sql/bicep/tests/validate.py
         evidence_commit: fb0da4991e73ceed8d132c5412b10a55fa1bd891
       sandbox_deployment: not_verified
+
+  - id: web-moodle-netapp-files
+    name: "Moodle on Azure NetApp Files"
+    category: web
+    path: web/moodle-netapp-files
+    origin: azure-architecture-center
+    source: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/file-storage/moodle-azure-netapp-files
+    status: in-progress
+    description: "Two private web replicas share a Moodle site through Azure NetApp Files and private MySQL. The scale set uses an existing Application Gateway and gallery image. Verify the NFS mount and real gateway, identity and failover on Azure."
+    implementation:
+      type: terraform,bicep
+      terraform_path: web/moodle-netapp-files/main.tf
+      bicep_path: web/moodle-netapp-files/bicep/main.bicep
+    verification:
+      terraform:
+        status: offline_passed
+        test_path: web/moodle-netapp-files/tests/moodle.tftest.hcl
+        evidence_commit: 526d0ea90de0e5293c9af69a9e0357f4480465d6
+      bicep:
+        status: offline_passed
+        test_path: web/moodle-netapp-files/bicep/tests/validate.py
+        evidence_commit: 526d0ea90de0e5293c9af69a9e0357f4480465d6
+      sandbox_deployment: not_verified

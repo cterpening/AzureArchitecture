@@ -218,3 +218,9 @@ The [Fabric media starter](data/fabric-real-time-analytics/MEDIA_OBSERVABILITY.m
 ## 2026-12-09 | Azure Migrate | Refreshed
 
 The migration project now points to its utility storage account in both languages. The tag extension targets the project and retains supplied owner tags. Two Terraform mock plans passed with AzureRM 3.117.1. Bicep 0.49.2 compiled the project without warnings and verified the storage ID, tag scope and merged tags in an evaluated snapshot. Verify discovery with a registered appliance and real project before adoption. No migration or deployment ran.
+
+## 2026-12-09 | Shared Moodle, deployment safeguards and monitoring | Refreshed
+
+The [Moodle starter](web/moodle-netapp-files/README.md) at `526d0ea9` passed four Terraform plans and three Bicep snapshots. Two Moodle 5.3.2 nodes and MySQL 8.4 exercised a course upload and retrieval through different nodes on shared local storage. Azure NetApp Files mounts, VM identity and Application Gateway health still need a target deployment.
+
+The CI/CD change at `4827ad75` guards two conditional ARM references. The Dapr change at `b70e13b6` fixes an undersized registry and overlength vault name and preserves previously valid names in five Bicep snapshots. Azure Migrate at `fe93ce9e` adds opt-in read, write and delete logging on its utility Blob service. The two mock plans and evaluated ARM snapshot passed. Private DNS metric and query-log documentation was reviewed for the new split-DNS record types. [Migrate](hybrid/azure-migrate/README.md) · [Azure DNS monitoring](https://learn.microsoft.com/en-us/azure/dns/monitor-dns-reference)

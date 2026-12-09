@@ -944,14 +944,32 @@
     },
     "aac-48f1e98e-b6a3-3c44-37ae-7c84a068cb92": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/file-storage/moodle-azure-netapp-files",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No Moodle application or Moodle-specific NetApp Files integration was located.",
-      "next_step": "Install Moodle against MySQL and a shared moodledata directory. Run two web instances, upload a course file on one and retrieve it on the other before exercising the NetApp mount.",
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "web/moodle-netapp-files"
+      ],
+      "assessment": "Two private web replicas share a Moodle site through Azure NetApp Files and private MySQL. The scale set uses an existing Application Gateway and gallery image. Verify the NFS mount and real gateway, identity and failover on Azure.",
       "upstream_example": {
         "url": "https://github.com/Azure/Moodle/blob/4ebc7bc82fc9fc173580dacfca19d3fd439ca8b3/azuredeploy-large-ha.json",
         "scope": "High-availability Moodle hosting template. Review the storage and runtime choices against the current article.",
         "reviewed_on": "2026-12-09"
+      },
+      "verified_implementation": {
+        "catalog_id": "web-moodle-netapp-files",
+        "terraform": [
+          "web/moodle-netapp-files/main.tf"
+        ],
+        "bicep": [
+          "web/moodle-netapp-files/bicep/main.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "526d0ea90de0e5293c9af69a9e0357f4480465d6",
+        "terraform_test": "web/moodle-netapp-files/tests/moodle.tftest.hcl",
+        "bicep_test": "web/moodle-netapp-files/bicep/tests/validate.py",
+        "local_checks": "Four full Terraform mock plans and three Bicep snapshot cases. Two real Moodle 5.3.2 instances with PHP 8.4 and MySQL 8.4 exercised a course file across replicas with verified database TLS and a local shared volume.",
+        "sandbox_deployment": "not_verified"
       }
     },
     "aac-abe01137-1818-bf97-2ad1-cbb5e308f020": {

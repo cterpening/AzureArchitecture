@@ -6,6 +6,8 @@ website. The public slug is stable; do not recycle it when a source link moves.
 An article can reference more than one catalog ID if all variants use the same
 canonical Microsoft Learn URL.
 
+The [private coverage report](architecture-center-coverage.md) and [active backlog](../BACKLOG.md) contain the current counts. The dated implementation passes below preserve the counts at each review.
+
 ## Generate the public asset
 
 Run in the repository root with PowerShell 7:
@@ -88,7 +90,7 @@ Seven relationships were added. Six cover previously unmatched workflows. They i
 
 ### December 9, 2026 follow-up
 
-The inventory now maps **45 of the 207 architecture scenarios** to code in both languages. **162 remain open**, including **117** with related code and **45** with no matching starter. The 45 unmatched articles now each have a proposed implementation or acceptance check, linked from their Microsoft title. All 276 starter folders have registered entries under 284 stable IDs. [Unmatched articles and next checks](architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](architecture-center-coverage.md#implementation-comparisons)
+At the end of this pass the inventory mapped **45 of the 207 architecture scenarios** to code in both languages. **162 remained open**, including **117** with related code and **45** with no matching starter. The 45 unmatched articles now each have a proposed implementation or acceptance check, linked from their Microsoft title. All 276 starter folders have registered entries under 284 stable IDs. [Unmatched articles and next checks](architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](architecture-center-coverage.md#implementation-comparisons)
 
 Ten article mappings were added in this pass. Four cover the remaining December articles on Foundry chat, external gateway authentication, model routing and federated Fabric access. The others cover MongoDB Atlas mirroring, read-only NetApp data in Fabric, PostgreSQL cache-aside, direct Azure Quantum jobs, private blue-green AKS releases and a single private Windows VM. The Windows article uses Bastion and NAT and had been incorrectly assessed as a multitier design. Maximo has a tested OpenShift and storage readiness check and remains open for the licensed installation. These are private repository results. [Test evidence](../STARTER_REFRESH_LOG.md) · [December review](quarterly-architecture-center-review.md) · [Maximo readiness](../compute/azure-red-hat-openshift/MAXIMO.md)
 
