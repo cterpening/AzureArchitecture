@@ -115,10 +115,24 @@ def main():
                    g["properties"]["roleDefinitionId"].endswith('/acdd72a7-3385-48ef-bd42-f606fba81ae7') for g in grants)
         audits = [r for r in resources if r["type"].endswith("/diagnosticSettings")]
         assert {r['properties']['logs'][0]['category'] for r in audits} == {"VMProtectionAlerts", "BastionAuditLogs"}
+        assert not any(r["type"].endswith(("/natGateways", "/disks")) for r in resources)
+        workload = plan(cli, work, {"modules":{**full, "linuxWorkload":True}})
+        by_name = {r["name"]: r for r in workload}
+        egress, nat, disk = (by_name[n] for n in ("pip-sanddev-egress", "nat-sanddev", "disk-sanddev-data"))
+        subnet = by_name["vnet-sanddev-app"]["properties"]["subnets"][0]["properties"]
+        assert subnet["natGateway"]["id"] == nat["id"] and subnet["defaultOutboundAccess"] is False
+        assert nat["properties"]["publicIpAddresses"] == [{"id":egress["id"]}]
+        assert egress["properties"]["publicIPAllocationMethod"] == "Static" and egress["sku"]["name"] == "Standard"
+        nic_properties = by_name["nic-sanddev-linux"]["properties"]["ipConfigurations"][0]["properties"]
+        assert "publicIPAddress" not in nic_properties
+        attachment, = by_name["vm-sanddev-linux"]["properties"]["storageProfile"]["dataDisks"]
+        assert (attachment["managedDisk"]["id"], attachment["lun"], attachment["deleteOption"]) == (disk["id"], 0, "Detach")
+        assert disk["properties"]["diskSizeGB"] == 32 and disk["sku"]["name"] == "Premium_LRS"
         for invalid in ({"bastion":True}, {"linuxJumpbox":True, "sshPublicKey":key},
-                        {**management, "linuxJumpbox":True, "sshPublicKey":"password"}, {"operatorGroupId":SUB}):
+                        {**management, "linuxJumpbox":True, "sshPublicKey":"password"}, {"operatorGroupId":SUB},
+                        {"linuxWorkload":True}):
             plan(cli, work, {"modules":invalid}, failure=True)
-    print("Verified four sandbox configurations, four invalid module selections and the Bicep parameter sample.")
+    print("Verified five sandbox configurations, five invalid module selections and the Bicep parameter sample.")
 
 
 if __name__ == "__main__":

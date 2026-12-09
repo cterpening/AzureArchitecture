@@ -14,6 +14,7 @@ type SandboxModules = {
   applicationNetwork: bool?
   bastion: bool?
   linuxJumpbox: bool?
+  linuxWorkload: bool?
   sshPublicKey: string?
   operatorGroupId: string?
 }
@@ -22,12 +23,13 @@ param modules SandboxModules = {}
 var appEnabled = modules.?applicationNetwork ?? false
 var bastionEnabled = modules.?bastion ?? false
 var linuxEnabled = modules.?linuxJumpbox ?? false
+var workloadEnabled = modules.?linuxWorkload ?? false
 var sshKey = trim(modules.?sshPublicKey ?? '')
 var groupId = modules.?operatorGroupId ?? ''
 var grantAccess = !empty(groupId)
 var allowedPrefixChars = 'abcdefghijklmnopqrstuvwxyz0123456789'
 var nameOK = contains('abcdefghijklmnopqrstuvwxyz', substring(prefix, 0, 1)) && empty(filter(range(0, length(prefix)), i => !contains(allowedPrefixChars, substring(prefix, i, 1))))
-var modulesOK = (!bastionEnabled || appEnabled) && (!linuxEnabled || bastionEnabled)
+var modulesOK = (!bastionEnabled || appEnabled) && (!linuxEnabled || bastionEnabled) && (!workloadEnabled || linuxEnabled)
 var keyOK = linuxEnabled ? (startsWith(sshKey, 'ssh-rsa ') && length(split(sshKey, ' ')[1]) >= 300) : empty(sshKey)
 var idParts = split(groupId, '-')
 var idChars = replace(toLower(groupId), '-', '')
@@ -78,6 +80,27 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2024-05-01' = if (appEnabl
   tags: resourceTags
   properties: { securityRules: bastionEnabled ? [sshRule, denyRule] : [denyRule] }
 }
+resource egressIp 'Microsoft.Network/publicIPAddresses@2024-05-01' = if (workloadEnabled) {
+  name: 'pip-${label}-egress'
+  location: location
+  tags: resourceTags
+  sku: { name: 'Standard' }
+  properties: { publicIPAllocationMethod: 'Static', publicIPAddressVersion: 'IPv4' }
+}
+resource nat 'Microsoft.Network/natGateways@2024-05-01' = if (workloadEnabled) {
+  name: 'nat-${label}'
+  location: location
+  tags: resourceTags
+  sku: { name: 'Standard' }
+  properties: { publicIpAddresses: [{ id: egressIp!.id }] }
+}
+resource dataDisk 'Microsoft.Compute/disks@2024-03-02' = if (workloadEnabled) {
+  name: 'disk-${label}-data'
+  location: location
+  tags: resourceTags
+  sku: { name: 'Premium_LRS' }
+  properties: { creationData: { createOption: 'Empty' }, diskSizeGB: 32 }
+}
 resource app 'Microsoft.Network/virtualNetworks@2024-05-01' = if (appEnabled) {
   name: 'vnet-${label}-app'
   location: location
@@ -86,7 +109,12 @@ resource app 'Microsoft.Network/virtualNetworks@2024-05-01' = if (appEnabled) {
     addressSpace: { addressPrefixes: [appCidr] }
     subnets: [{
       name: 'snet-app'
-      properties: { addressPrefix: workloadCidr, defaultOutboundAccess: false, networkSecurityGroup: { id: nsg!.id } }
+      properties: {
+        addressPrefix: workloadCidr
+        defaultOutboundAccess: false
+        networkSecurityGroup: { id: nsg!.id }
+        ...(workloadEnabled ? { natGateway: { id: nat!.id } } : {})
+      }
     }]
   }
 }
@@ -154,6 +182,9 @@ resource jump 'Microsoft.Compute/virtualMachines@2024-11-01' = if (linuxEnabled)
     storageProfile: {
       imageReference: { publisher: 'Canonical', offer: 'ubuntu-24_04-lts', sku: 'server', version: 'latest' }
       osDisk: { createOption: 'FromImage', caching: 'ReadWrite', managedDisk: { storageAccountType: 'StandardSSD_LRS' }, deleteOption: 'Delete' }
+      ...(workloadEnabled ? {
+        dataDisks: [{ name: dataDisk!.name, lun: 0, caching: 'ReadOnly', createOption: 'Attach', deleteOption: 'Detach', managedDisk: { id: dataDisk!.id } }]
+      } : {})
     }
     osProfile: {
       computerName: 'jump-${label}'

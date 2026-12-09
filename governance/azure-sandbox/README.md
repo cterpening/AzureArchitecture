@@ -65,4 +65,10 @@ terraform test
 python bicep/tests/validate.py --bicep bicep
 ```
 
-The Terraform mock plans exercise shared-only, peered, management and full configurations and invalid selections. The Bicep suite compiles the template and parameter sample, evaluates the same four configurations and rejects invalid dependencies and credentials. It checks actual peering endpoints, the restricted ingress rule, private VM placement and the resource scope of each operator role. These tests run against local tooling with no Azure login.
+The Terraform plans and Bicep snapshots cover shared networking, peering, Bastion, private VM management, and the Linux workload option. They check peering endpoints, restricted ingress, role scopes, NAT and disk attachment. Negative cases reject invalid combinations.
+
+## Single Linux VM with outbound access
+
+For Microsoft's single Linux VM design, enable `application_network`, `bastion`, `linux_jumpbox` and `linux_workload` in the Terraform `modules` object and supply your SSH public key. In Bicep use `applicationNetwork`, `bastion`, `linuxJumpbox`, `linuxWorkload` and `sshPublicKey`. The last flag adds a Standard NAT gateway with a dedicated static public address on the workload subnet and a 32 GiB Premium SSD attached at LUN 0. The VM NIC remains private. Bastion reaches it across the peered network. NAT supplies outbound internet access to all hosts on the workload subnet and incurs hourly and data charges. [Microsoft Linux VM architecture](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/n-tier/linux-vm)
+
+After connecting through Bastion, identify the new disk by its Azure LUN and inspect its filesystem and existing data before mounting it. The starter leaves guest partitioning, formatting and backup policy to the workload owner. Check the observed outbound address against the NAT address using an approved endpoint. Verify recovery from a backup before keeping important data on this host. Disabling the Terraform feature plans deletion of the managed data disk. Preserve the disk's contents first. Review Bicep what-if and the independently managed disk before removing the feature from an existing deployment.

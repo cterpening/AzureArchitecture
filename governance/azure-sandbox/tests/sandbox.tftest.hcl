@@ -6,6 +6,7 @@ run "shared_only" {
       contains(azurerm_virtual_network.shared.address_space, "10.1.0.0/16") && azurerm_subnet.bastion.address_prefixes[0] == "10.1.0.0/26" &&
       length(azurerm_virtual_network.app) == 0 && length(azurerm_bastion_host.shared) == 0 &&
       length(azurerm_public_ip.bastion) == 0 && length(azurerm_linux_virtual_machine.jump) == 0 &&
+      length(azurerm_nat_gateway.workload) == 0 && length(azurerm_managed_disk.data) == 0 &&
       length(azurerm_monitor_diagnostic_setting.shared) == 1 && length(azurerm_role_assignment.operator) == 0
     )
     error_message = "The default should provision only shared networking and its monitoring."
@@ -94,5 +95,36 @@ run "staged_management" {
 run "reject_operator_without_vm" {
   command = plan
   variables { modules = { operator_group_id = "00000000-0000-0000-0000-000000000001" } }
+  expect_failures = [var.modules]
+}
+
+run "linux_workload" {
+  command = plan
+  variables {
+    modules = {
+      application_network = true
+      bastion             = true
+      linux_jumpbox       = true
+      linux_workload      = true
+      ssh_public_key      = file("tests/fixture.pub")
+    }
+  }
+  assert {
+    condition = (
+      azurerm_public_ip.egress[0].allocation_method == "Static" &&
+      azurerm_nat_gateway.workload[0].sku_name == "Standard" &&
+      length(azurerm_nat_gateway_public_ip_association.workload) == 1 && length(azurerm_subnet_nat_gateway_association.workload) == 1 &&
+      !azurerm_subnet.workload[0].default_outbound_access_enabled &&
+      azurerm_network_interface.linux[0].ip_configuration[0].public_ip_address_id == null &&
+      azurerm_managed_disk.data[0].storage_account_type == "Premium_LRS" && azurerm_managed_disk.data[0].disk_size_gb == 32 &&
+      azurerm_virtual_machine_data_disk_attachment.data[0].lun == 0
+    )
+    error_message = "The workload requires explicit NAT egress, a private NIC and a separate 32 GiB managed disk at LUN 0."
+  }
+}
+
+run "reject_workload_without_vm" {
+  command = plan
+  variables { modules = { linux_workload = true } }
   expect_failures = [var.modules]
 }

@@ -25,10 +25,15 @@ variable "modules" {
     application_network = optional(bool, false)
     bastion             = optional(bool, false)
     linux_jumpbox       = optional(bool, false)
+    linux_workload      = optional(bool, false)
     ssh_public_key      = optional(string, "")
     operator_group_id   = optional(string, "")
   })
   default = {}
+  validation {
+    condition     = !var.modules.linux_workload || var.modules.linux_jumpbox
+    error_message = "Enable the Linux VM before adding workload egress and its data disk."
+  }
   validation {
     condition     = (!var.modules.bastion || var.modules.application_network) && (!var.modules.linux_jumpbox || var.modules.bastion)
     error_message = "Enable the application network before Bastion and Bastion before the Linux jump box."
