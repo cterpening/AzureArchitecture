@@ -8,6 +8,13 @@ The private inventory tracks 505 English Architecture Center pages. Of 206 concr
 
 The [Maximo readiness guide](compute/azure-red-hat-openshift/MAXIMO.md) covers OpenShift and storage preflight. Installation of the licensed IBM applications remains open. The [blue-green AKS starter](disaster-recovery/aks-cross-region/BLUE_GREEN.md) now includes a tested promotion and rollback workflow. Threat mapping is tracked as guidance, with a [worksheet for assessing an existing environment](security/threat-mapping.md).
 
+## Azure Verified Modules (AVM) starter variants
+
+- [ ] Pilot this with Hub-spoke before expanding. Keep the original Terraform at the root of the architecture item and leave `bicep/` intact. Add `AVM_Bicep/` and `AVM_Terraform/` as sibling folders only where a suitable published module exists. Use runnable examples that reference pinned registry versions rather than copying upstream module source.
+- [ ] Keep one `README.md` at the root of each architecture item. List the available variants, where to run each one, and what was verified. Put variant-specific docs in a subfolder only when the setup or behavior differs.
+- [ ] Check each Hub-spoke AVM variant against the original starter's defaults and meaningful variations, including peering and the firewall and monitoring opt-outs. Document deliberate differences. Track Bicep and Terraform verification separately; local checks are not evidence of a live Azure deployment.
+- [ ] Show available variants and separate verification statuses in the catalog and on the starter site; use the root README as the starting point. Bicep and Terraform can ship independently. If either has no suitable AVM, note that without creating a placeholder folder or broken link. Revisit gaps during normal catalog reviews as new modules are published. Missing AVM coverage does not make the original starter incomplete.
+
 ## Terraform provider upgrades
 
 Azure Sandbox, Resource Graph and Stream Analytics now use AzureRM 5.16.0. The Entra group starter runs on AzureAD 3.10.0. Data Factory ETL, the basic web application and Stream Analytics have tested their diagnostic settings on AzureRM 4.58.0 and 5.16.0. The next local migration work is to update legacy diagnostic metric blocks, Key Vault authorization settings, storage parent IDs and AzAPI request bodies. Existing installations need a plan against their own state to identify replacements or access changes. [All-root provider comparison and reproduction steps](catalog/terraform-provider-review.md)
