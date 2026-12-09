@@ -4,7 +4,7 @@ Reviewed December 9, 2026. All 276 catalogued starter folders have Terraform and
 
 ## Architecture implementation worklist
 
-The private inventory tracks 505 English Architecture Center pages. Of 207 concrete scenarios, 45 have a confirmed starter relationship in both languages. **162 scenarios remain**. For **117**, the review identified related code and named the missing capability. For **45**, it found no starter implementing the article’s workflow. [Full list of articles with no matching starter](catalog/architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](catalog/architecture-center-coverage.md#implementation-comparisons)
+The private inventory tracks 505 English Architecture Center pages. Of 207 concrete scenarios, 50 have a confirmed starter relationship in both languages. **157 scenarios remain**. For **114**, the review identified related code and named the missing capability. For **43**, it found no starter implementing the article’s workflow. [Full list of articles with no matching starter](catalog/architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](catalog/architecture-center-coverage.md#implementation-comparisons)
 
 The [Maximo readiness guide](compute/azure-red-hat-openshift/MAXIMO.md) covers OpenShift and storage preflight. Installation of the licensed IBM applications remains open. The [blue-green AKS starter](disaster-recovery/aks-cross-region/BLUE_GREEN.md) now includes a tested promotion and rollback workflow. Threat mapping is tracked as guidance, with a [worksheet for assessing an existing environment](security/threat-mapping.md).
 
@@ -21,6 +21,7 @@ The [Maximo readiness guide](compute/azure-red-hat-openshift/MAXIMO.md) covers O
 | Quantum jobs | Identify the approved subscription, IonQ offering and cost limit for a live test submission. The direct client also runs against the local QDK simulator. [Quantum starter](compute/quantum-classical-integration/README.md) |
 | Cache-aside and blue-green AKS | Agree on allowed cache staleness and an outbox replay interval, and nominate the Entra API role and database admin group. For AKS, identify both private ingress addresses, trusted TLS certificate, DNS owner and application data rollback procedure. [Cache-aside](database/cache-aside-redis-postgresql/README.md) · [Blue-green AKS](disaster-recovery/aks-cross-region/BLUE_GREEN.md) |
 | IBM Maximo | Choose the MAS release and applications, installation path, supported database, shared storage, identity provider and recovery objectives. Record the entitlement owner and supply sanitized OpenShift and storage evidence for the preflight. [Maximo readiness and adoption](compute/azure-red-hat-openshift/MAXIMO.md) |
+| Document processing, APIOps and order forecasts | Choose a trained classifier and permitted mailbox and documents, test APIM identities and approvals, and an Azure ML workspace with permitted order history for a live comparison. [Classification](compute/functions-durable/examples/classification/README.md) · [PDF forms](ai-ml/document-intelligence-pipeline/PDF_MAIL.md) · [APIOps](devops/cicd-pipeline-azure-devops/examples/apiops/README.md) · [Forecasting](ai-ml/aml-batch-inference/examples/order-forecast/README.md) |
 
 ## Decisions and dated rechecks
 

@@ -20,19 +20,56 @@
     },
     "aac-42ea5718-f3a7-f0fc-f63c-3a05dcbcf928": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/automate-document-classification-durable-functions",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "compute/functions-durable"
       ],
-      "assessment": "The Functions host does not supply the durable document ingestion, classification and routing workflow."
+      "assessment": "A Durable Functions orchestration uses Service Bus, a private immutable-version input, a trained Document Intelligence classifier, and first-write Cosmos manifests with document types, page ranges and review routing. Downstream vector indexing and grounded chat remain open.",
+      "verified_implementation": {
+        "catalog_id": "catalog-compute-functions-durable",
+        "terraform": [
+          "compute/functions-durable/classification.tf",
+          "compute/functions-durable/functions.tf"
+        ],
+        "bicep": [
+          "compute/functions-durable/bicep/main.bicep",
+          "compute/functions-durable/bicep/classification.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "ca716951eab2fcec3b5f5ec516842d2489e8a9de",
+        "terraform_test": "compute/functions-durable/tests/classification.tftest.hcl",
+        "bicep_test": "compute/functions-durable/bicep/tests/validate.py",
+        "local_checks": "Three Terraform plans, three Bicep checks including two evaluated deployments, and seven application tests with actual Durable registration, Blob SDK and local Azurite, a classifier HTTP fixture, and Cosmos retry/duplicate contracts.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-905c2453-9ffd-19e6-8d14-01275ffaa9bf": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/automate-pdf-forms-processing",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "ai-ml/document-intelligence-pipeline"
       ],
-      "assessment": "The starter adds OpenAI and Search to document storage. The article processes emailed PDFs with Logic Apps, Functions and Cosmos DB."
+      "assessment": "A staged Outlook workflow admits PDFs from allowed senders into dedicated storage. A blob-triggered Function splits the packet, analyzes each page, preserves its result and indexes the document in Cosmos DB with recovery and conflict checks. Live mailbox authorization, recognition, permissions and downstream BI remain open.",
+      "verified_implementation": {
+        "catalog_id": "document-intelligence-pipeline",
+        "terraform": [
+          "ai-ml/document-intelligence-pipeline/mail-forms.tf"
+        ],
+        "bicep": [
+          "ai-ml/document-intelligence-pipeline/bicep/main.bicep",
+          "ai-ml/document-intelligence-pipeline/bicep/mail-forms.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "a0643633c568c01e1b6e755669836a156957c01d",
+        "terraform_test": "ai-ml/document-intelligence-pipeline/tests/mail.tftest.hcl",
+        "bicep_test": "ai-ml/document-intelligence-pipeline/bicep/tests/validate.py",
+        "local_checks": "Four Terraform plans and four Bicep snapshots passed. Eight application tests exercised the Azure Blob SDK with Azurite, the actual Document Intelligence SDK and polling at a local HTTP endpoint, and a Cosmos index fixture.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-ce24af64-f610-bbff-732d-cf7cea04053d": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-azure-machine-learning-inference",
@@ -243,10 +280,30 @@
     },
     "aac-7cdfbee6-00a3-2863-8c57-42eca6e754e8": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/many-models-machine-learning-azure-machine-learning",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No reusable many-model training, model-selection and per-entity scoring workflow was located.",
-      "next_step": "Train independent models for two synthetic entities. Register both versions, verify entity-to-model routing and define the fallback for a new entity."
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "ai-ml/aml-batch-inference"
+      ],
+      "assessment": "Train per-entity models in parallel on one compute node, register individual and routed family versions from completed job outputs, and score batches with SKU and population fallbacks. Verify multi-node scale, live role propagation, registry access and serving in a target Azure ML workspace.",
+      "verified_implementation": {
+        "catalog_id": "ai-ml-aml-batch-inference",
+        "terraform": [
+          "ai-ml/aml-batch-inference/order-forecast.tf",
+          "ai-ml/aml-batch-inference/aml-batch-inference.tf"
+        ],
+        "bicep": [
+          "ai-ml/aml-batch-inference/bicep/main.bicep",
+          "ai-ml/aml-batch-inference/bicep/forecast-stores.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "19a31c30e4f114e3b4b3522009cd69f80de4f9d4",
+        "terraform_test": "ai-ml/aml-batch-inference/tests/forecast.tftest.hcl",
+        "bicep_test": "ai-ml/aml-batch-inference/bicep/tests/validate.py",
+        "local_checks": "Three native Terraform plans, compiled Bicep gate and two evaluated container grants, and eight local application/SDK tests. The real Azure ML SDK loaded both jobs. Synthetic order data exercised chronological evaluation, parallel training, routing, registry replay and output conflicts.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-94301395-5747-6a38-235b-adacaf36ae53": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/multi-modal-content-processing",
@@ -266,10 +323,30 @@
     },
     "aac-5d6f3af1-e9e0-7f0d-f33f-042671310217": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/next-order-forecasting",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No next-order forecasting training and prediction application was located.",
-      "next_step": "Build a time-ordered customer/SKU fixture. Train on earlier orders and compare predicted quantities with a last-order baseline on held-out orders."
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "ai-ml/aml-batch-inference"
+      ],
+      "assessment": "Train and select one next-order quantity model per store/SKU and compare held-out orders to a last-order baseline. Two private datastores support managed-identity Azure ML training and batch scoring. Real order data, upstream ingestion, online serving and dashboards remain outside the tested batch.",
+      "verified_implementation": {
+        "catalog_id": "ai-ml-aml-batch-inference",
+        "terraform": [
+          "ai-ml/aml-batch-inference/order-forecast.tf",
+          "ai-ml/aml-batch-inference/aml-batch-inference.tf"
+        ],
+        "bicep": [
+          "ai-ml/aml-batch-inference/bicep/main.bicep",
+          "ai-ml/aml-batch-inference/bicep/forecast-stores.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "19a31c30e4f114e3b4b3522009cd69f80de4f9d4",
+        "terraform_test": "ai-ml/aml-batch-inference/tests/forecast.tftest.hcl",
+        "bicep_test": "ai-ml/aml-batch-inference/bicep/tests/validate.py",
+        "local_checks": "Three native Terraform plans, compiled Bicep gate and two evaluated container grants, and eight local application/SDK tests. The real Azure ML SDK loaded both jobs. Synthetic order data exercised chronological evaluation, parallel training, routing, registry replay and output conflicts.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-fd191850-4b7e-5d96-1989-dcc1871ca9c5": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/orchestrate-machine-learning-azure-databricks",
@@ -638,11 +715,29 @@
     },
     "aac-6fe11cd6-407f-3dd5-ba44-6a3a51e32943": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/devops/automated-api-deployments-apiops",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "devops/cicd-pipeline-azure-devops"
       ],
-      "assessment": "The application pipeline starter does not implement API Management artifact extraction, review and promotion."
+      "assessment": "Extract, review and promote one subscription-protected HTTP API across existing APIM instances using the Microsoft APIOps CLI, scoped target access, Git review, target previews and gateway checks. Live DevOps approvals, service connections, platform permissions and gateways require a target environment.",
+      "verified_implementation": {
+        "catalog_id": "devops-cicd-pipeline-azure-devops",
+        "terraform": [
+          "devops/cicd-pipeline-azure-devops/apiops.tf"
+        ],
+        "bicep": [
+          "devops/cicd-pipeline-azure-devops/bicep/main.bicep",
+          "devops/cicd-pipeline-azure-devops/bicep/apiops-access.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "afca298204f3116b40c88060105a3374823fb94f",
+        "terraform_test": "devops/cicd-pipeline-azure-devops/tests/apiops.tftest.hcl",
+        "bicep_test": "devops/cicd-pipeline-azure-devops/bicep/tests/validate.py",
+        "local_checks": "Six Terraform plans, a compiled default gate and two evaluated Bicep RBAC variations. Six Python integration tests exercised the real APIOps CLI 1.0.5 against an intercepted ARM transport, including import, target overrides, preview, promotion and readback.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-d5235541-bce4-2057-81c0-0557fe8a196a": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/devops/manage-microsoft-365-tenant-configuration-microsoft365dsc-devops",
