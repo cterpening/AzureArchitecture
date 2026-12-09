@@ -1,6 +1,6 @@
 # WordPress on Azure App Service
 
-Run WordPress on a private Linux App Service with Azure Database for MySQL Flexible Server. Both entry points target an existing resource group and use the same WordPress container settings. The private install is suitable for validation before publishing through Front Door. [Microsoft architecture](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-app-service) · [Terraform](main.tf) · [Bicep](bicep/main.bicep)
+Run WordPress on a private Linux App Service with Azure Database for MySQL Flexible Server. Both entry points target an existing resource group and use the same WordPress container settings. The private install is suitable for validation before publishing through Front Door. [Microsoft architecture](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-app-service) · [Terraform](main.tf) · [Bicep](bicep/main.bicep) · [Network and credential flow](ARCHITECTURE.md)
 
 | Capability | Default and options |
 | --- | --- |

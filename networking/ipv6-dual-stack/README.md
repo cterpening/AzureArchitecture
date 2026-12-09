@@ -15,6 +15,8 @@ This starter implements the peering, dual-stack address allocation, subnet secur
 
 Both implementations tag supported resources with `Environment`, `Workload`, `ManagedBy`, `Owner`, `CostCenter` and `DataClassification`. Override the example ownership and classification for your organization. The VNet and NSG diagnostics provide resource logs. Packet flows and end-to-end reachability require separate evidence. [Azure network diagnostics reference](https://learn.microsoft.com/en-us/azure/virtual-network/monitor-virtual-network-reference)
 
+For the traffic path and how to interpret packet-probe results, see the [architecture notes](ARCHITECTURE.md).
+
 ## Address plan
 
 Reserve a nonoverlapping IPv4 /16 and IPv6 /48. The templates derive the first two IPv4 /20 and IPv6 /56 networks, then the first /24 and /64 subnet within each. These example unique local IPv6 addresses are for private routing. Confirm your own allocations before peering other networks.
@@ -52,6 +54,7 @@ terraform plan
 
 ```sh
 python bicep/tests/validate.py --bicep bicep
+python -m unittest discover -s tests -p test_probe.py
 az deployment group what-if --resource-group "$RG" \
   --template-file bicep/main.bicep --parameters @bicep/parameters.example.json
 # To include probes, append: --parameters probeSshPublicKey="$(cat ~/.ssh/id_rsa.pub)"

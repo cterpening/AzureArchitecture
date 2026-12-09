@@ -8,7 +8,8 @@ import time
 def check(address):
     try:
         with closing(socket.create_connection((address, 22), timeout=3)) as connection:
-            return connection.recv(255).startswith(b"SSH-")
+            with connection.makefile("rb") as stream:
+                return stream.read(4) == b"SSH-"
     except OSError:
         return False
 
