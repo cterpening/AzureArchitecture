@@ -1507,11 +1507,11 @@ entries:
       article_url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start
       origin: azure-architecture-center
       article_title: Microsoft Fabric analytics
-      note: Fabric capacity (F2-F2048) via Bicep + ADLS Gen2 OneLake companion via Terraform; Fabric workspaces configured post-deployment
+      note: Both formats support Fabric capacity and a restricted ADLS product. The Fabric client publishes the workspace-identity shortcut.
     implementation:
       type: terraform,bicep
       has_architecture_doc: true
-      has_examples: false
+      has_examples: true
       readme_path: data/microsoft-fabric-analytics/README.md
       architecture_path: data/microsoft-fabric-analytics/ARCHITECTURE.md
       terraform_path: data/microsoft-fabric-analytics/
@@ -5014,7 +5014,7 @@ entries:
     category: compute
     path: compute/azure-container-apps-jobs
     source: https://learn.microsoft.com/en-us/azure/container-apps/jobs
-    description: Container Apps Jobs for scheduled or event-driven batch container workloads.
+    description: Manual Container Apps job with an optional scheduled MongoDB Atlas to Fabric open-mirroring publisher.
     tags: [container-apps, jobs, batch, keda, compute, terraform, bicep, caf]
   - id: azure-kubernetes-fleet
     pattern: 230

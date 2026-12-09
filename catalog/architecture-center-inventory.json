@@ -28,10 +28,10 @@
       "guidance": 17
     },
     "article_status": {
-      "catalog_mapped": 36,
+      "catalog_mapped": 39,
       "guidance_mapped": 7,
       "not_applicable": 291,
-      "planned": 171
+      "planned": 168
     },
     "catalog_status": {
       "custom": 152,
@@ -565,20 +565,42 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "ai-ml-openai-apim-gateway"
+      ],
       "id": "aac-01813993-067d-2590-c9ab-a28cd279c7a9",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/generative-ai-gateway-multiple-models",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "ai-ml/openai-apim-gateway"
         ],
-        "assessment": "The starter provisions one model backend. It does not implement gateway routing across multiple model deployments."
+        "assessment": "API Management stages a second regional deployment on the same account and routes an explicitly selected subscription to it behind one public chat URL. Direct requests to the candidate are rejected. Operators can reverse traffic selection independently of candidate deletion. Cross-region provider pools and automatic failover require other configurations.",
+        "verified_implementation": {
+          "catalog_id": "ai-ml-openai-apim-gateway",
+          "terraform": [
+            "ai-ml/openai-apim-gateway/model-routing.tf",
+            "ai-ml/openai-apim-gateway/model-routing-policy.xml"
+          ],
+          "bicep": [
+            "ai-ml/openai-apim-gateway/bicep/main.bicep",
+            "ai-ml/openai-apim-gateway/model-routing-policy.xml"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "71cf5487a2a55f02c3bbb1f99167aba103ab17ff",
+          "terraform_test": "ai-ml/openai-apim-gateway/tests/gateway.tftest.hcl",
+          "bicep_test": "ai-ml/openai-apim-gateway/bicep/tests/validate.py",
+          "local_checks": "Eight Terraform cases, six Bicep snapshots, three caller tests and six compiled policy-expression routing cases passed locally. No production model was selected.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2",
@@ -2423,18 +2445,41 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "azure-container-apps-jobs"
+      ],
       "id": "aac-80e8fb2e-77aa-76d2-baf3-40ecb4ce8c06",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/analytics/sync-mongodb-atlas-fabric-analytics",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No MongoDB Atlas change capture and Microsoft Fabric synchronization pipeline was located."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "compute/azure-container-apps-jobs"
+        ],
+        "assessment": "A scheduled Container Apps worker copies an Atlas collection and consumes its change stream, producing ordered, keyed Parquet files for a Fabric open mirrored table. Durable checkpoints cover interrupted uploads and concurrent schedules. Fabric owns downstream Delta ingestion. The supplied workload handles one regular collection with ObjectId keys.",
+        "verified_implementation": {
+          "catalog_id": "azure-container-apps-jobs",
+          "terraform": [
+            "compute/azure-container-apps-jobs/atlas-mirror.tf"
+          ],
+          "bicep": [
+            "compute/azure-container-apps-jobs/bicep/main.bicep",
+            "compute/azure-container-apps-jobs/bicep/atlas-mirror.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "ba6d9ba8cbfb36694248a0294ec10717802c2ba8",
+          "terraform_test": "compute/azure-container-apps-jobs/tests/atlas-mirror.tftest.hcl",
+          "bicep_test": "compute/azure-container-apps-jobs/bicep/tests/validate.py",
+          "local_checks": "Three Terraform cases, three compiled Bicep checks and eight application tests passed. A local MongoDB replica set and Azurite exercised actual change streams, Blob SDK uploads, Parquet readback, restart recovery and conflicting-file rejection.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/apim-api-scenario",
@@ -4412,20 +4457,42 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "data-microsoft-fabric-analytics"
+      ],
       "id": "aac-430deafe-37bc-8e9f-8f77-09f2c629dc6b",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/fabric/fabric-secure-federated-access",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "data/microsoft-fabric-analytics"
         ],
-        "assessment": "Fabric capacity alone does not establish the federated access model, workspace boundaries and controls in the article."
+        "assessment": "The producer stores a data product in firewall-restricted ADLS. A designated Fabric workspace reads it through trusted workspace access and a OneLake shortcut. The setup checks the workspace identity and connection and scopes producer and consumer grants. Fabric tenant policy, semantic models and consumer-specific authorization tests require the target environment.",
+        "verified_implementation": {
+          "catalog_id": "data-microsoft-fabric-analytics",
+          "terraform": [
+            "data/microsoft-fabric-analytics/main.tf",
+            "data/microsoft-fabric-analytics/federated-product.tf"
+          ],
+          "bicep": [
+            "data/microsoft-fabric-analytics/bicep/main.bicep",
+            "data/microsoft-fabric-analytics/bicep/federated-product.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "497c10d1e7f9e249159c59df6dbd2d3b83c9ee13",
+          "terraform_test": "data/microsoft-fabric-analytics/tests/federated.tftest.hcl",
+          "bicep_test": "data/microsoft-fabric-analytics/bicep/tests/validate.py",
+          "local_checks": "Four Terraform mock plans, compiled Bicep parameter sets and snapshots with a widened-firewall negative control, and six local Fabric HTTP contract tests passed.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/hadoop/apache-kafka-migration",

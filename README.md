@@ -2,7 +2,7 @@
 
 > **Built with [IBM Bob](https://www.ibm.com/products/ibm-bob)** — the majority of the implementations, documentation, IaC validation, and tracking in this repository were generated and maintained by IBM Bob, an AI software engineering assistant. Bob scaffolded each pattern, wrote and validated Terraform and Bicep, authored README and ARCHITECTURE docs, and managed all Git commits end-to-end with minimal human intervention.
 
-This repository contains Azure infrastructure starters in Terraform and Bicep. All 273 starter folders have both Terraform and Bicep entry points and are registered under 281 private catalog IDs. The article inventory tracks 505 Microsoft Learn pages. Of 207 architecture scenarios, 36 have a confirmed starter relationship and 171 have an identified implementation gap.
+This repository contains Azure infrastructure starters in Terraform and Bicep. All 273 starter folders have both Terraform and Bicep entry points and are registered under 281 private catalog IDs. The article inventory tracks 505 Microsoft Learn pages. Of 207 architecture scenarios, 39 have a confirmed starter relationship and 168 have an identified implementation gap.
 
 The [Architecture Center coverage table](catalog/architecture-center-coverage.md) lists each concrete architecture, its Terraform and Bicep entry status, and remaining implementation gaps. The [full inventory](catalog/architecture-center-inventory.json) also includes the guidance pages from Microsoft Learn, source redirects, per-language implementation evidence, and unresolved historical sources.
 
@@ -111,7 +111,7 @@ The table includes all 269 registered starter folders. Some folders have multipl
 | Azure Service Bus Messaging Patterns | integration | ✅ implemented | `integration/service-bus-messaging/` | [Enterprise messaging with Service Bus](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/enterprise-integration/queues-events) |
 | Azure App Service Landing Zone | web | ✅ implemented | `web/app-service-landing-zone/` | [App Service baseline architecture](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant) |
 | Azure SQL Managed Instance | database | ✅ implemented | `database/sql-managed-instance/` | [Historical source under review](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) |
-| Microsoft Fabric Analytics Platform | data | ✅ implemented | `data/microsoft-fabric-analytics/` | [Historical source under review](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) |
+| Microsoft Fabric Analytics Platform | data | ✅ implemented | `data/microsoft-fabric-analytics/` | [Historical source under review](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) · [Federated access implementation](data/microsoft-fabric-analytics/README.md) |
 | Azure Red Hat OpenShift | compute | ✅ implemented | `compute/azure-red-hat-openshift/` | [ARO reference architecture](https://learn.microsoft.com/en-us/azure/openshift/intro-openshift) |
 | Azure Spring Apps Enterprise ⚠️ (retiring 2028) | compute | ✅ implemented | `compute/azure-spring-apps/` | [Azure Spring Apps docs](https://learn.microsoft.com/en-us/azure/spring-apps/) |
 | Azure Kubernetes Fleet Manager | compute | ✅ implemented | `compute/aks-fleet-manager/` | [AKS Fleet Manager overview](https://learn.microsoft.com/en-us/azure/kubernetes-fleet/overview) |
@@ -304,7 +304,7 @@ The table includes all 269 registered starter folders. Some folders have multipl
 | Azure Data Explorer | data | ✅ implemented | `data/azure-data-explorer/` | [Azure Data Explorer](https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview) |
 | Azure Digital Twins | compute | ✅ implemented | `compute/azure-digital-twins/` | [Azure Digital Twins](https://learn.microsoft.com/en-us/azure/digital-twins/overview) |
 | Azure Spring Apps | compute | ✅ implemented | `compute/azure-spring-apps/` | [Azure Spring Apps](https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/overview) |
-| Azure Container Apps Jobs | compute | ✅ implemented | `compute/azure-container-apps-jobs/` | [Container Apps Jobs](https://learn.microsoft.com/en-us/azure/container-apps/jobs) |
+| Azure Container Apps Jobs | compute | ✅ implemented | `compute/azure-container-apps-jobs/` | [Container Apps Jobs](https://learn.microsoft.com/en-us/azure/container-apps/jobs) · [Atlas-to-Fabric mirroring](compute/azure-container-apps-jobs/examples/atlas-mirror/README.md) |
 | Azure Kubernetes Fleet Manager | compute | ✅ implemented | `compute/azure-kubernetes-fleet/` | [AKS Fleet Manager](https://learn.microsoft.com/en-us/azure/kubernetes-fleet/overview) |
 | Azure Confidential Computing (SGX VMs) | security | ✅ implemented | `security/azure-confidential-computing/` | [Confidential Computing](https://learn.microsoft.com/en-us/azure/confidential-computing/overview) |
 | Azure Red Hat OpenShift (ARO) | compute | ✅ implemented | `compute/azure-red-hat-openshift/` | [ARO](https://learn.microsoft.com/en-us/azure/openshift/intro-openshift) |
