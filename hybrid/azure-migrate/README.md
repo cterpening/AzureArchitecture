@@ -25,7 +25,6 @@ Azure Migrate provides a centralized hub to assess and migrate servers, database
 
 ### Terraform
 ```bash
-cp terraform.tfvars.example terraform.tfvars
 terraform init
 terraform plan
 terraform apply
@@ -42,3 +41,5 @@ az deployment group create \
 
 - [Azure Migrate overview](https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview)
 - [Migration journey](https://learn.microsoft.com/en-us/azure/migrate/concepts-migration-planning)
+
+Both entry points bind the project to its utility storage account and apply CAF tags at the project scope through the Azure tag resource. That resource owns the complete project tag set. Supply existing operator-managed tags in `additional_project_tags` or `additionalProjectTags` before applying to an adopted project. Use an Azure Migrate appliance on an approved network to verify discovery and storage access. [Migrate project schema](https://learn.microsoft.com/en-us/azure/templates/microsoft.migrate/2023-01-01/migrateprojects) · [Azure tag support](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-support#microsoftmigrate)

@@ -13,6 +13,9 @@ param owner string = 'migration-team@example.com'
 @description('Cost center tag')
 param costCenter string = 'CC-MIG-001'
 
+@description('Additional tags to retain on the migration project')
+param additionalProjectTags object = {}
+
 var migrateProjectName = 'migproject-${workload}-${environment}'
 var logWorkspaceName = 'log-${workload}-${environment}'
 var storageAccountName = 'stmig${environment}${take(uniqueString(workload), 6)}'
@@ -51,12 +54,20 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   }
 }
 
-resource migrateProject 'Microsoft.Migrate/MigrateProjects@2020-05-01' = {
+resource migrateProject 'Microsoft.Migrate/migrateProjects@2023-01-01' = {
   name: migrateProjectName
   location: location
-  tags: tags
   properties: {
+    utilityStorageAccountId: storageAccount.id
     publicNetworkAccess: 'Enabled'
+  }
+}
+
+resource projectTags 'Microsoft.Resources/tags@2021-04-01' = {
+  name: 'default'
+  scope: migrateProject
+  properties: {
+    tags: union(additionalProjectTags, tags)
   }
 }
 

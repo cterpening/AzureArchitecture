@@ -30,20 +30,28 @@ resource "azurerm_resource_group_template_deployment" "migrate_project" {
     contentVersion = "1.0.0.0"
     resources = [
       {
-        type       = "Microsoft.Migrate/MigrateProjects"
-        apiVersion = "2020-05-01"
+        type       = "Microsoft.Migrate/migrateProjects"
+        apiVersion = "2023-01-01"
         name       = local.migrate_project_name
         location   = local.location
         properties = {
-          publicNetworkAccess = "Enabled"
+          publicNetworkAccess     = "Enabled"
+          utilityStorageAccountId = azurerm_storage_account.this.id
         }
-        tags = local.tags
+      },
+      {
+        type       = "Microsoft.Resources/tags"
+        apiVersion = "2021-04-01"
+        name       = "default"
+        scope      = "[resourceId('Microsoft.Migrate/migrateProjects', '${local.migrate_project_name}')]"
+        dependsOn  = ["[resourceId('Microsoft.Migrate/migrateProjects', '${local.migrate_project_name}')]"]
+        properties = { tags = merge(var.additional_project_tags, local.tags) }
       }
     ]
     outputs = {
       migrateProjectId = {
         type  = "string"
-        value = "[resourceId('Microsoft.Migrate/MigrateProjects', '${local.migrate_project_name}')]"
+        value = "[resourceId('Microsoft.Migrate/migrateProjects', '${local.migrate_project_name}')]"
       }
     }
   })

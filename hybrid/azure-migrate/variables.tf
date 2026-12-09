@@ -39,3 +39,9 @@ variable "log_retention_days" {
   type        = number
   default     = 30
 }
+
+variable "additional_project_tags" {
+  description = "Additional tags to retain on the migration project. The starter owns its six CAF tags."
+  type        = map(string)
+  default     = {}
+}
