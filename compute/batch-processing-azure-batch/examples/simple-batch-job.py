@@ -18,14 +18,13 @@ import sys
 import time
 from typing import List
 
-from azure.batch import BatchServiceClient
-from azure.batch.batch_auth import SharedKeyCredentials
-from azure.batch import models
+from azure.batch import BatchClient, models
+from azure.core.credentials import AzureNamedKeyCredential
+from azure.core.exceptions import AzureError, ResourceExistsError
 from azure.storage.blob import (
     BlobSasPermissions, BlobServiceClient, ContainerSasPermissions,
     generate_blob_sas, generate_container_sas,
 )
-from msrest.exceptions import ClientException
 
 
 class BatchJobManager:
@@ -41,8 +40,8 @@ class BatchJobManager:
     ):
         """Initialize the Batch Job Manager."""
         # Create Batch client
-        credentials = SharedKeyCredentials(batch_account_name, batch_account_key)
-        self.batch_client = BatchServiceClient(credentials, batch_account_url)
+        credentials = AzureNamedKeyCredential(batch_account_name, batch_account_key)
+        self.batch_client = BatchClient(batch_account_url, credentials)
         
         self.blob_client = None
         if storage_account_name and storage_account_key:
@@ -56,19 +55,19 @@ class BatchJobManager:
             raise ValueError("Provide the Batch pool name (Terraform output batch_pool_name).")
         print(f"Creating job [{job_id}]...")
         
-        job = models.JobAddParameter(
+        job = models.BatchJobCreateOptions(
             id=job_id,
-            pool_info=models.PoolInformation(pool_id=pool_id),
-            on_all_tasks_complete=models.OnAllTasksComplete.no_action
+            pool_info=models.BatchPoolInfo(pool_id=pool_id),
+            all_tasks_complete_mode=models.BatchAllTasksCompleteMode.NO_ACTION
         )
         
         try:
-            self.batch_client.job.add(job)
+            self.batch_client.create_job(job)
             print(f"Job [{job_id}] created successfully")
-        except models.BatchErrorException as err:
-            if err.error.code == "JobExists":
-                existing = self.batch_client.job.get(job_id)
-                if (existing.state != models.JobState.active or not existing.pool_info
+        except ResourceExistsError as err:
+            if err.model and err.model.code == "JobExists":
+                existing = self.batch_client.get_job(job_id)
+                if (existing.state != models.BatchJobState.ACTIVE or not existing.pool_info
                         or (existing.pool_info.pool_id or "").lower() != pool_id.lower()):
                     raise ValueError(f"Job [{job_id}] is not active on pool [{pool_id}].") from err
                 print(f"Reusing active job [{job_id}] on pool [{pool_id}]")
@@ -94,29 +93,20 @@ class BatchJobManager:
             task_id = f"task-{i:04d}"
             command = command_template.format(task_id=task_id, task_number=i)
             
-            task = models.TaskAddParameter(
+            task = models.BatchTaskCreateOptions(
                 id=task_id,
                 command_line=command,
                 user_identity=models.UserIdentity(
                     auto_user=models.AutoUserSpecification(
-                        scope=models.AutoUserScope.task,
-                        elevation_level=models.ElevationLevel.non_admin
+                        scope=models.AutoUserScope.TASK,
+                        elevation_level=models.ElevationLevel.NON_ADMIN
                     )
                 )
             )
             tasks.append(task)
         
-        # Add tasks in batches
-        batch_size = 100
-        for i in range(0, len(tasks), batch_size):
-            batch = tasks[i:i + batch_size]
-            try:
-                self.batch_client.task.add_collection(job_id, batch)
-                print(f"Added tasks {i} to {min(i + batch_size, len(tasks))}")
-            except models.BatchErrorException as err:
-                print(f"Error adding tasks: {err}")
-                raise
-        
+        # The SDK splits requests into collections and reports per-task failures.
+        self.batch_client.create_tasks(job_id, tasks, max_concurrency=1)
         print(f"Successfully added {task_count} tasks")
     
     def add_task_with_resource_files(
@@ -152,13 +142,13 @@ class BatchJobManager:
             )
             resource_files.append(resource_file)
         
-        task = models.TaskAddParameter(
+        task = models.BatchTaskCreateOptions(
             id=task_id,
             command_line=command,
             resource_files=resource_files
         )
         
-        self.batch_client.task.add(job_id, task)
+        self.batch_client.create_task(job_id, task)
         print(f"Added task [{task_id}] with {len(resource_files)} resource files")
     
     def add_task_with_output_files(
@@ -187,18 +177,18 @@ class BatchJobManager:
                     path=f"{task_id}/stdout.txt"
                 )
             ),
-            upload_options=models.OutputFileUploadOptions(
-                upload_condition=models.OutputFileUploadCondition.task_completion
+            upload_options=models.OutputFileUploadConfiguration(
+                upload_condition=models.OutputFileUploadCondition.TASK_COMPLETION
             )
         )
         
-        task = models.TaskAddParameter(
+        task = models.BatchTaskCreateOptions(
             id=task_id,
             command_line=command,
             output_files=[output_file]
         )
         
-        self.batch_client.task.add(job_id, task)
+        self.batch_client.create_task(job_id, task)
         print(f"Added task [{task_id}] with output file configuration")
     
     def monitor_tasks(self, job_id: str, timeout_minutes: int = 30) -> bool:
@@ -208,11 +198,11 @@ class BatchJobManager:
         deadline = time.monotonic() + timeout_minutes * 60
         
         while True:
-            tasks = list(self.batch_client.task.list(job_id))
+            tasks = list(self.batch_client.list_tasks(job_id))
             
             incomplete_tasks = [
                 task for task in tasks
-                if task.state != models.TaskState.completed
+                if task.state != models.BatchTaskState.COMPLETED
             ]
             
             completed_count = len(tasks) - len(incomplete_tasks)
@@ -222,9 +212,9 @@ class BatchJobManager:
                 failed = []
                 for task in tasks:
                     info = task.execution_info
-                    if (not info or info.failure_info or info.result == models.TaskExecutionResult.failure
+                    if (not info or info.failure_info or info.result == models.BatchTaskExecutionResult.FAILURE
                             or info.exit_code not in (None, 0)
-                            or (info.result != models.TaskExecutionResult.success and info.exit_code is None)):
+                            or (info.result != models.BatchTaskExecutionResult.SUCCESS and info.exit_code is None)):
                         failed.append(task.id)
                 if failed:
                     print(f"Failed or unconfirmed tasks: {', '.join(failed)}", file=sys.stderr)
@@ -251,7 +241,7 @@ class BatchJobManager:
         print(f"\nTask Results for job [{job_id}]:")
         print("-" * 80)
         
-        tasks = list(self.batch_client.task.list(job_id))
+        tasks = list(self.batch_client.list_tasks(job_id))
         
         for task in tasks:
             print(f"\nTask: {task.id}")
@@ -261,22 +251,22 @@ class BatchJobManager:
             if task.execution_info and task.execution_info.failure_info:
                 print(f"  Failure: {task.execution_info.failure_info.message}")
             
-            if task.state != models.TaskState.completed:
+            if task.state != models.BatchTaskState.COMPLETED:
                 continue
             try:
-                chunks = self.batch_client.file.get_from_task(
+                chunks = self.batch_client.download_task_file(
                     job_id, task.id, "stdout.txt",
-                    models.FileGetFromTaskOptions(ocp_range="bytes=0-799"),
+                    ocp_range="bytes=0-799",
                 )
                 preview = b"".join(chunks).decode("utf-8", errors="replace")[:200]
                 print(f"  Output: {preview}")
-            except (ClientException, OSError) as err:
+            except (AzureError, OSError) as err:
                 print(f"  stdout.txt unavailable for {task.id}: {err}", file=sys.stderr)
     
     def cleanup_job(self, job_id: str) -> None:
         """Delete the job."""
         print(f"Deleting job [{job_id}]...")
-        self.batch_client.job.delete(job_id)
+        self.batch_client.begin_delete_job(job_id)
         print(f"Deletion requested for job [{job_id}]")
 
 
@@ -325,8 +315,8 @@ def main(argv=None):
         )
         
         # Batch treats an empty job as complete. Enable termination after submitting all tasks.
-        manager.batch_client.job.patch(
-            args.job_id, models.JobPatchParameter(on_all_tasks_complete=models.OnAllTasksComplete.terminate_job)
+        manager.batch_client.update_job(
+            args.job_id, models.BatchJobUpdateOptions(all_tasks_complete_mode=models.BatchAllTasksCompleteMode.TERMINATE_JOB)
         )
         if args.monitor or args.cleanup:
             success = manager.monitor_tasks(args.job_id, args.timeout_minutes)

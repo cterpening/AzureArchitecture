@@ -25,7 +25,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-The job example uses `BatchServiceClient` from Azure Batch 14.2.0. Microsoft changed the client API in version 15 and schedules retirement of the service API used by 14.2.0 for June 1, 2028. The tests exercise the installed SDK with local service responses. [SDK migration notes](https://learn.microsoft.com/en-us/python/api/overview/azure/batch-readme) · [Batch retirement schedule](https://github.com/Azure/Batch/issues/140)
+The job example uses `BatchClient` from Azure Batch 16.0.0 with shared-key authentication and the 2026-10-01 data-plane API. The tests exercise the installed SDK against local responses. [Microsoft SDK documentation](https://learn.microsoft.com/en-us/python/api/overview/azure/batch-readme), [SDK release](https://pypi.org/project/azure-batch/16.0.0/)
 
 ### Configure Environment Variables
 
@@ -277,11 +277,11 @@ az batch application set \
 ```python
 from azure.batch import models
 
-task = models.TaskAddParameter(
+task = models.BatchTaskCreateOptions(
     id='task-001',
     command_line='/bin/bash -c "$AZ_BATCH_APP_PACKAGE_myapp_1_0/run.sh"',
     application_package_references=[
-        models.ApplicationPackageReference(
+        models.BatchApplicationPackageReference(
             application_id='myapp',
             version='1.0'
         )
@@ -297,13 +297,13 @@ task = models.TaskAddParameter(
 from azure.batch import models
 
 # Container configuration
-container_settings = models.TaskContainerSettings(
+container_settings = models.BatchTaskContainerSettings(
     image_name='myregistry.azurecr.io/myapp:latest',
     container_run_options='--rm'
 )
 
 # Create task with container
-task = models.TaskAddParameter(
+task = models.BatchTaskCreateOptions(
     id='container-task-001',
     command_line='/app/process.sh',
     container_settings=container_settings
