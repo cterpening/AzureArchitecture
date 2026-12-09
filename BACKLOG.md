@@ -4,7 +4,7 @@ Reviewed December 8, 2026. The six language gaps are implemented. All 269 catalo
 
 ## Architecture implementation worklist
 
-The private inventory tracks 505 English Architecture Center pages. Of 208 concrete scenarios, 28 have a confirmed starter relationship in both languages. The remaining **180** have individual records. **123** have related code with an identified implementation gap, and **57** have no matching starter. These articles remain available for future implementation batches. [Article-by-article coverage](catalog/architecture-center-coverage.md) · [Scenario reviews](catalog/architecture-scenario-reviews.json)
+The private inventory tracks 505 English Architecture Center pages. Of 208 concrete scenarios, 28 have a confirmed starter relationship in both languages. The remaining **180** have individual records. **123** have related code with an identified implementation gap, and **57** have no matching starter. The [list of articles with no matching starter](catalog/architecture-center-coverage.md#articles-with-no-matching-starter) names each article and the workflow the review could not find. These articles remain available for future implementation batches. [Article-by-article coverage](catalog/architecture-center-coverage.md) · [Scenario reviews](catalog/architecture-scenario-reviews.json)
 
 ## Decisions and dated rechecks
 

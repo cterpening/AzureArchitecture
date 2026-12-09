@@ -367,6 +367,8 @@ def coverage_table(data):
         "The [private inventory](architecture-center-inventory.json) includes every article, its stable ID, "
         "both source indexes, guidance-only records, the catalog source resolution for every starter ID, "
         "and uncatalogued folders. [Reconciliation method and commands](site-coverage.md#private-architecture-center-inventory)", "",
+        "Jump to the [articles with no matching starter](#articles-with-no-matching-starter) "
+        "or the [review of existing starters](#implementation-comparisons).", "",
         "| Official architecture | Terraform | Bicep | Catalog starters |",
         "| --- | --- | --- | --- |"
     ]
@@ -376,9 +378,21 @@ def coverage_table(data):
         states = ["Entry present" if row[lang] == "entry_present" else "Planned" for lang in ("terraform", "bicep")]
         lines.append(f"| [{title}]({row['url']}) | {states[0]} | {states[1]} | {starters or '—'} |")
     assessed = [row for row in articles if "scenario_review" in row]
-    if assessed:
+    unmatched = sorted((r for r in assessed if r["implementation"] == "planned"
+                        and r["scenario_review"]["outcome"] == "no_matching_starter_found"),
+                       key=lambda r: r["title"].casefold())
+    lines.extend(["", "## Articles with no matching starter", "",
+                  f"For these **{len(unmatched)} articles**, the repository review found no starter implementing "
+                  "the workflow described by Microsoft. Each row identifies the capability to build."])
+    if unmatched:
+        lines.extend(["", "| Microsoft article | Missing workflow |", "| --- | --- |"])
+        for row in unmatched:
+            title = row["title"].split(" - Azure Architecture Center")[0].replace("|", "\\|")
+            lines.append(f"| [{title}]({row['url']}) | {row['scenario_review']['assessment']} |")
+    comparisons = [r for r in assessed if r["scenario_review"]["outcome"] != "no_matching_starter_found"]
+    if comparisons:
         lines.extend(["", "## Implementation comparisons", "",
-                      f"The 8 December 2026 review examined {len(assessed)} previously open scenarios. "
+                      "These articles have a candidate starter or a verified implementation. "
                       "An infrastructure subset identifies the features present in checked-in code. "
                       "It leaves the starter's historical source and origin intact. "
                       "[Machine-readable decisions](architecture-scenario-reviews.json), "
@@ -388,7 +402,7 @@ def coverage_table(data):
                       "| --- | --- | --- |"])
         labels = {"verified_infrastructure_subset": "Verified infrastructure subset",
                   "related_only": "Related code", "no_matching_starter_found": "No matching starter found"}
-        for row in assessed:
+        for row in comparisons:
             assessment = row["scenario_review"]
             candidates = ", ".join(f"[{path}](../{path}/)" for path in assessment["candidate_paths"])
             label = labels[assessment["outcome"]]
