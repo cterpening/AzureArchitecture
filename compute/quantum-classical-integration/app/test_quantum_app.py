@@ -115,9 +115,17 @@ class WorkflowTests(unittest.TestCase):
     def submit(self):
         return app.submit(self.workspace, self.job_id, self.metadata)
 
-    def test_local_qdk_parity_measurements(self):
+    def test_local_measurements_and_uploaded_base_profile_for_both_parities(self):
         for parity in ("even", "odd"):
-            self.assertEqual(app.simulate(parity, 40)["parity_probability"], 1)
+            with self.subTest(parity=parity):
+                self.assertEqual(app.simulate(parity, 40)["parity_probability"], 1)
+                job_id, metadata = app.submission(RID, REQUEST, parity, 2)
+                app.submit(self.workspace, job_id, metadata)
+                path = urlsplit(self.service.jobs[job_id]["inputDataUri"]).path
+                uploaded = self.service.inputs[path]
+                self.assertIn(b'"qir_profiles"="base_profile"', uploaded)
+                self.assertIn(b"ENTRYPOINT__main", uploaded)
+                self.assertEqual(b"call void @__quantum__qis__x__body(" in uploaded, parity == "odd")
         for count in (0, 1001):
             with self.assertRaises(ValueError):
                 app.simulate("even", count)
@@ -129,7 +137,6 @@ class WorkflowTests(unittest.TestCase):
                          ("qir.v1", "microsoft.quantum-results.v2", app.TARGET))
         self.assertEqual(job["inputParams"]["shots"], 2)
         self.assertNotIn("?", job["inputDataUri"])
-        self.assertIn(b"ENTRYPOINT__main", next(iter(self.service.inputs.values())))
         for state in app.ACTIVE:
             job["status"] = state
             self.assertEqual(app.read(self.workspace, self.job_id, "status", 0)["status"], state)

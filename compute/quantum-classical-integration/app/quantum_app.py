@@ -12,7 +12,7 @@ from uuid import UUID, uuid4, uuid5
 from azure.core.exceptions import AzureError, HttpResponseError, ResourceNotFoundError
 from azure.identity import DefaultAzureCredential
 from azure.quantum import Workspace
-from qdk import openqasm
+from qdk import TargetProfile, openqasm
 
 
 TARGET = "ionq.simulator"
@@ -112,7 +112,8 @@ def submit(workspace, job_id, metadata):
     try:
         # A previous upload may have succeeded before a job was created.
         # Each attempt stages a new input blob but addresses the same Azure job.
-        job = target.submit(openqasm.compile(circuit(metadata["parity"])), name=SCHEMA,
+        program = openqasm.compile(circuit(metadata["parity"]), target_profile=TargetProfile.Base)
+        job = target.submit(program, name=SCHEMA,
                             shots=int(metadata["shots"]), job_id=job_id, metadata=metadata,
                             blob_name=f"input-{uuid4()}")
     except AzureError as exc:

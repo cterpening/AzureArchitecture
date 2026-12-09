@@ -19,7 +19,7 @@ python app/quantum_app.py simulate --parity odd --shots 100
 python -m unittest discover -s app -v
 ```
 
-An ideal even circuit produces only `00` and `11`. The odd circuit produces only `01` and `10`. Each returns `parity_probability` of 1. Individual counts vary between runs. The local simulator runs the OpenQASM directly. The Azure path compiles that same source with the Microsoft QDK and sends QIR to the provider. The tests intercept the Azure SDK's HTTP transport and exercise provider discovery, blob upload, job creation, polling and the SDK's v2 result decoder with fixture responses. They use no Azure credentials or quota. [Microsoft QDK job submission](https://learn.microsoft.com/en-us/azure/quantum/how-to-submit-jobs-python)
+An ideal even circuit produces only `00` and `11`. The odd circuit produces only `01` and `10`. Each returns `parity_probability` of 1. Individual counts vary between runs. The local simulator runs the OpenQASM directly. The Azure path explicitly compiles the same source for the QIR Base profile required by the IonQ simulator. The tests check the profile in the uploaded bytes for both circuits. They intercept the Azure SDK's HTTP transport and exercise provider discovery, blob upload, job creation, polling and the SDK's v2 result decoder with fixture responses. They use no Azure credentials or quota. [IonQ target execution profile](https://learn.microsoft.com/en-us/azure/quantum/provider-ionq#quantum-simulator) · [Microsoft QDK job submission](https://learn.microsoft.com/en-us/azure/quantum/how-to-submit-jobs-python)
 
 ## Azure prerequisites and deployment
 
