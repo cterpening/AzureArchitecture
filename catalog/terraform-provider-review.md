@@ -1,5 +1,26 @@
 # Terraform provider compatibility review
 
+## Integrated comparison on December 9, 2026
+
+The final sweep tested all 283 roots at commit `c803dc3b44632c60a7b1b8cc64f055bc3db82f32`. **54 roots passed candidate validation, 47 passed their mock suites, and 229 failed validation.** Six roots passed validation and failed during a mock plan. The template passed validation and has no suite. The 47 successful suites ran 119 cases. [Per-root results](terraform-provider-compatibility.json)
+
+| AzureRM selected by the starter's own constraints | Roots | Candidate validation passed | Candidate validation failed |
+| --- | ---: | ---: | ---: |
+| 3.117.1 | 251 | 37 | 214 |
+| 4.58.0 | 30 | 15 | 15 |
+| 5.16.0 | 2 | 2 | 0 |
+
+Data Factory ETL now passes both Spark/monitoring cases after its diagnostic setting moved to `enabled_metric`. The legacy `metric` block still appears in native errors for 151 roots. Azure Sandbox and Resource Graph use AzureRM 5.16.0 in their own configurations. The Entra PIM starter uses AzureAD 3.10.0. All three also passed with the full candidate set. The integrated sweep included the Databricks sibling notebook, registration manifest and publisher script. Databricks Modern Analytics still reported the removed diagnostic `metric` block and the required Key Vault authorization setting.
+
+The JSON contains a row for each starter, companion and template, with the exact provider versions, native diagnostics, repository-relative filenames within the root and mock case counts where tests ran. For example, this PowerShell command retrieves a single starter's result.
+
+```powershell
+$review = Get-Content -Raw catalog/terraform-provider-compatibility.json | ConvertFrom-Json
+$review.roots | Where-Object root -eq 'data/databricks-modern-analytics' | ConvertTo-Json -Depth 8
+```
+
+## Initial comparison at `6cb40fec`
+
 On December 9, 2026, **53 of 283 tracked Terraform roots passed validation** with the current provider releases. **46 roots also passed their mock suites**, six validated but failed during a mock plan, and the starter template has no plan suite. The other 230 roots failed native provider validation. These counts describe commit `6cb40fec`, before subsequent starter migrations.
 
 | AzureRM constraint at review | Roots | Candidate validation passed | Candidate validation failed |
