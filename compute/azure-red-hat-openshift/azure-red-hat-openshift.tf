@@ -12,15 +12,16 @@ resource "azurerm_virtual_network" "main" {
   name                = "vnet-${var.workload}-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
-  address_space       = ["10.0.0.0/8"]
+  address_space       = ["10.0.0.0/16"]
   tags                = local.tags
 }
 
 resource "azurerm_subnet" "master" {
-  name                 = "snet-master"
-  resource_group_name  = azurerm_resource_group.main.name
-  virtual_network_name = azurerm_virtual_network.main.name
-  address_prefixes     = ["10.0.0.0/23"]
+  name                                          = "snet-master"
+  resource_group_name                           = azurerm_resource_group.main.name
+  virtual_network_name                          = azurerm_virtual_network.main.name
+  address_prefixes                              = ["10.0.0.0/23"]
+  private_link_service_network_policies_enabled = false
 
   service_endpoints = ["Microsoft.ContainerRegistry"]
 }
@@ -57,9 +58,9 @@ resource "azurerm_redhat_openshift_cluster" "main" {
   }
 
   worker_profile {
-    vm_size      = "Standard_D4s_v3"
+    vm_size      = var.worker_vm_size
     disk_size_gb = 128
-    node_count   = 3
+    node_count   = var.worker_count
     subnet_id    = azurerm_subnet.worker.id
   }
 

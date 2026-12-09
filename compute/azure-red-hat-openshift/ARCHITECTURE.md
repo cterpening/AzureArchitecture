@@ -11,7 +11,7 @@ Azure Red Hat OpenShift (ARO) is a jointly managed service by Microsoft and Red 
 │  Resource Group: rg-aro-dev                        │
 │                                                    │
 │  ┌──────────────────────────────────────────────┐  │
-│  │  VNet: 10.0.0.0/8                            │  │
+│  │  VNet: 10.0.0.0/16                            │  │
 │  │                                              │  │
 │  │  ┌─────────────────────┐                     │  │
 │  │  │  snet-master /23    │                     │  │
@@ -41,8 +41,8 @@ Azure Red Hat OpenShift (ARO) is a jointly managed service by Microsoft and Red 
 For a new cluster, select an installable release with `az aro get-versions --location <region> --output table` and pass it as the Bicep parameter `openShiftVersion`. Available releases vary by region. [Azure CLI version lookup](https://learn.microsoft.com/en-us/cli/azure/aro#az-aro-get-versions)
 
 - 3 master nodes on `Standard_D8s_v3` in dedicated subnet
-- 3 worker nodes on `Standard_D4s_v3` (128 GB disk)
-- Fully managed control plane (upgrades, patching by Microsoft/Red Hat)
+- Three initial workers on `Standard_D4s_v3` by default (128 GB disk). Set the initial worker count and VM size from the workload sizing plan.
+- Microsoft and Red Hat operate the control plane. Schedule supported OpenShift releases using the [ARO update procedure](https://learn.microsoft.com/en-us/azure/openshift/howto-upgrade).
 
 ### Networking
 - Pod CIDR: `10.128.0.0/14`
@@ -61,8 +61,8 @@ For a new cluster, select an installable release with `az aro get-versions --loc
 | Network isolation | Dedicated VNet + subnets |
 | Image access | ContainerRegistry service endpoint |
 | Identity | Service principal for cluster bootstrap |
-| Node OS | RHEL CoreOS (FCOS) — managed and patched by ARO |
-| Update channel | Stable channel — joint SLAs |
+| Node OS | Red Hat Enterprise Linux CoreOS (RHCOS) |
+| Update channel | Select a supported stable or EUS channel for the planned upgrade |
 
 ## References
 

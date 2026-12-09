@@ -12,12 +12,16 @@ Pattern #232 — Deploy a managed Red Hat OpenShift cluster on Azure with dedica
 
 The [Bicep template](bicep/main.bicep) requires the secure parameter `spClientSecret`. Supply it at deployment through a Key Vault parameter reference or your deployment pipeline's secret store.
 
+## IBM Maximo Application Suite
+
+The [MAS readiness and installation guide](MAXIMO.md) covers IBM compatibility and licensing, initial worker sizing, application storage and database selection, and checks on an existing OpenShift cluster.
+
 ## Resources
 
 | Resource | Purpose |
 |---|---|
 | `azurerm_resource_group` | Container for all resources |
-| `azurerm_virtual_network` | Isolated VNet (10.0.0.0/8) |
+| `azurerm_virtual_network` | Isolated VNet (10.0.0.0/16) |
 | `azurerm_subnet` (master) | Master node subnet |
 | `azurerm_subnet` (worker) | Worker node subnet |
 | `azurerm_redhat_openshift_cluster` | ARO managed cluster |
@@ -31,6 +35,10 @@ terraform init -backend=false
 terraform validate
 terraform plan
 ```
+
+## Existing network migration
+
+Earlier revisions used a VNet of `10.0.0.0/8`, which includes the ARO pod CIDR. The corrected VNet is `10.0.0.0/16`. Both node subnets keep their existing addresses. Before applying to an existing VNet, inventory all deployed subnets, peerings, routes and additional address spaces and review the proposed change with its owner. A /16 shrink can exclude other allocations outside that prefix. Preserve any additional non-overlapping ranges needed by the estate and reconcile peerings before rollout. For the cluster's VNet, confirm the application service principal and the ARO resource-provider identity have the permissions in Microsoft's provisioning guide. [ARO network constraints](https://learn.microsoft.com/en-us/azure/openshift/concepts-networking) · [ARO identity and VNet setup](https://learn.microsoft.com/en-us/azure/openshift/quickstart-openshift-arm-bicep-template)
 
 ## CAF Tags
 

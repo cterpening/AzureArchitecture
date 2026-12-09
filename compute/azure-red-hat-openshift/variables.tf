@@ -62,6 +62,28 @@ variable "openshift_version" {
   nullable    = false
 }
 
+variable "worker_count" {
+  description = "Initial number of ARO workers from the workload sizing plan."
+  type        = number
+  default     = 3
+  nullable    = false
+  validation {
+    condition     = floor(var.worker_count) == var.worker_count && var.worker_count >= 3 && var.worker_count <= 50
+    error_message = "ARO creation requires an integer worker count from 3 to 50."
+  }
+}
+
+variable "worker_vm_size" {
+  description = "Initial worker SKU supported by ARO in the target region."
+  type        = string
+  default     = "Standard_D4s_v3"
+  nullable    = false
+  validation {
+    condition     = length(trimspace(var.worker_vm_size)) > 0
+    error_message = "Supply an ARO-supported worker VM size."
+  }
+}
+
 variable "resource_diagnostic_categories" {
   description = "Categories verified for this specific resource. Null keeps the workspace and skips the resource-level export."
   type = object({

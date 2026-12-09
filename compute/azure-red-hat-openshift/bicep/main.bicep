@@ -23,6 +23,15 @@ param domain string = 'arodev'
 @description('OpenShift version returned by az aro get-versions for the deployment region')
 param openShiftVersion string
 
+@minValue(3)
+@maxValue(50)
+@description('Initial ARO worker count from the workload sizing plan.')
+param workerCount int = 3
+
+@minLength(1)
+@description('Initial worker VM SKU supported by ARO in this region.')
+param workerVmSize string = 'Standard_D4s_v3'
+
 @description('Service principal client ID for ARO')
 param spClientId string = '00000000-0000-0000-0000-000000000001'
 
@@ -49,7 +58,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2023-04-01' = {
   properties: {
     addressSpace: {
       addressPrefixes: [
-        '10.0.0.0/8'
+        '10.0.0.0/16'
       ]
     }
     subnets: [
@@ -101,9 +110,9 @@ resource aroCluster 'Microsoft.RedHatOpenShift/openShiftClusters@2023-09-04' = {
     workerProfiles: [
       {
         name: 'worker'
-        vmSize: 'Standard_D4s_v3'
+        vmSize: workerVmSize
         diskSizeGB: 128
-        count: 3
+        count: workerCount
         subnetId: '${vnet.id}/subnets/snet-worker'
       }
     ]
