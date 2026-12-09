@@ -71,6 +71,10 @@ ui = {
 4. Confirm Easy Auth and the Key Vault reference resolve. Open the site in a browser as an assigned user. Ask a seeded question, make a follow-up and check a second user's conversation separately. A new conversation discards the UI's previous handle. Each link to an earlier conversation expires locally when the single UI process restarts. Foundry retains its own records according to the service and tenant settings.
 5. Observe Foundry audit logs, App Service container startup, quota and model latency. The source's Bing web grounding, Application Insights integration, private networking, automated ingestion and production operations are documented scope extensions. The checked-in path performs text retrieval against your supplied corpus. [Hosted session handling](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/manage-hosted-sessions) · [Architecture and limits](ARCHITECTURE.md)
 
+## Optional conversation analytics
+
+Add a scheduled, managed-identity worker to analyze recordings and search time-cited transcript passages. Terraform and Bicep can stage the private containers and index prerequisites before releasing a pinned worker image. [Post-call analytics and conversation search](conversation/README.md)
+
 ## Local validation
 
 Use Terraform 1.13.5, Bicep CLI 0.49.2, Python 3.12 and a virtual environment. These checks use mock providers, Bicep snapshots, local HTTP and in-memory service fixtures.

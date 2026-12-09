@@ -14,7 +14,8 @@ CLI = "bicep"
 def snapshot(extra=""):
     with tempfile.TemporaryDirectory() as scratch:
         folder = Path(scratch)
-        shutil.copyfile(ROOT / "main.bicep", folder / "main.bicep")
+        for src in ROOT.glob("*.bicep"):
+            shutil.copyfile(src, folder / src.name)
         params = folder / "main.bicepparam"
         params.write_text((ROOT / params.name).read_text(encoding="utf-8") + "\n" + extra, encoding="utf-8")
         checked = subprocess.run([CLI, "snapshot", str(params), "--mode", "overwrite", "--location", "eastus2",
@@ -43,6 +44,36 @@ class Infrastructure(unittest.TestCase):
         self.assertTrue(by_type["Microsoft.Search/searchServices"]["properties"]["disableLocalAuth"])
         self.assertIn("Microsoft.Insights/diagnosticSettings", by_type)
         self.assertNotIn("Microsoft.Web/sites", by_type)
+
+    def test_conversation_staging_and_release(self):
+        self.assertFalse(any(r["type"] == "Microsoft.Storage/storageAccounts" for r in snapshot()))
+        staged = snapshot("param conversation = {}")
+        self.assertFalse(any(r["type"] == "Microsoft.App/jobs" for r in staged))
+        rows = snapshot("param conversation = { imageDigest: 'sha256:" + "a" * 64 + "', embeddingCapacity: 5 }")
+        by_type = {r["type"]: r for r in rows}
+        storage = by_type["Microsoft.Storage/storageAccounts"]["properties"]
+        self.assertFalse(storage["allowBlobPublicAccess"] or storage["allowSharedKeyAccess"])
+        containers = [r for r in rows if r["type"] == "Microsoft.Storage/storageAccounts/blobServices/containers"]
+        self.assertEqual({r["name"].split("/")[-1] for r in containers}, {"recordings", "insights"})
+        self.assertTrue(all(r["properties"]["publicAccess"] == "None" for r in containers))
+        embedding = next(r for r in rows if r["type"].endswith("/deployments") and r["name"].endswith("call-embeddings"))
+        self.assertEqual((embedding["sku"]["name"], embedding["sku"]["capacity"]), ("Standard", 5))
+        job = by_type["Microsoft.App/jobs"]["properties"]
+        self.assertEqual(job["configuration"]["scheduleTriggerConfig"]["cronExpression"], "0 2 * * *")
+        container = job["template"]["containers"][0]
+        self.assertTrue(container["image"].endswith("/conversation-worker@sha256:" + "a" * 64))
+        self.assertEqual({e["name"] for e in container["env"]},
+                         {"AZURE_CLIENT_ID", "SEARCH_ENDPOINT", "STORAGE_ENDPOINT", "OPENAI_ENDPOINT", "CONTENT_ENDPOINT",
+                          "CALL_COMPLETION_DEPLOYMENT"})
+        roles = {r["properties"]["roleDefinitionId"].split("/")[-1] for r in rows
+                 if r["type"] == "Microsoft.Authorization/roleAssignments"}
+        self.assertTrue({"a97b65f3-24c7-4388-baec-2e87135dc908", "5e0bd9bd-7b93-4f28-af87-19fc36ad61bd",
+                         "2a2b9908-6ea1-4ae2-8e65-a410df84e7d1", "ba92f5b4-2d11-453d-a403-e96b0029c9fe",
+                         "8ebe5a00-799e-43f5-93ac-243d3dce84a7", "7f951dda-4ed3-4680-a7ca-43fe172d538d"} <= roles)
+
+    def test_invalid_conversation_image(self):
+        with self.assertRaisesRegex(ValueError, "sha256"):
+            snapshot("param conversation = { imageDigest: 'latest' }")
 
     def test_release_requires_named_image(self):
         with self.assertRaisesRegex(ValueError, "release-specific"):

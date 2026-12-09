@@ -24,6 +24,29 @@ param agentPrincipalId string = ''
 param enableMonitoring bool = true
 param tags object = {}
 
+type CallWorkflow = {
+  @minLength(1)
+  @maxLength(64)
+  completionDeployment: string?
+  imageDigest: string?
+  @minValue(1)
+  embeddingCapacity: int?
+}
+param conversation CallWorkflow?
+
+module calls 'conversation.bicep' = if (conversation != null) {
+  name: 'conversation-mining'
+  params: {
+    prefix: prefix
+    location: location
+    tags: labels
+    imageDigest: conversation.?imageDigest ?? ''
+    embeddingCapacity: conversation.?embeddingCapacity ?? 10
+    completionDeployment: conversation.?completionDeployment ?? 'chat-model'
+  }
+  dependsOn: [model, registry, knowledge]
+}
+
 var imageTag = ui == null ? '' : (ui!.imageTag == 'latest' ? fail('Supply a release-specific UI tag.') : ui!.imageTag)
 var secretUri = parseUri(ui == null ? 'https://example.invalid/' : ui!.secretUri)
 // The release tooling and model/project endpoints target Azure public cloud.

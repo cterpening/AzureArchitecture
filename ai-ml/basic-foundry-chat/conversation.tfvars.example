@@ -1,0 +1,4 @@
+prefix = "democalls123"
+conversation = {
+  embedding_capacity = 10
+}
