@@ -63,3 +63,8 @@ subscription identifiers, or other nonpublic environment details.
 
 - Both Terraform Spark pools now explicitly select 3.5 with AzureRM 4.58. The optional dedicated SQL pool keeps its existing GRS storage default. The end-to-end Bicep template also selects 3.5. The ETL Bicep starter provisions the workspace without a pool. Both READMEs describe notebook and dependency validation before moving production workloads.
 - Terraform 1.13.5 passed formatting, backend-disabled initialization, schema validation and four provider-mocked plans across the two roots. Bicep CLI 0.49.2 compiled the end-to-end template and the compiled Spark resource declared 3.5. Live notebooks, libraries and persisted jobs require workload-specific tests.
+
+## 2026-12-08 | Node and .NET host upgrades
+
+- Updated eight Node.js 18 starters, the Static Web Apps sample, the Azure DevOps starter app and slot, and two App Service reliability Bicep templates. Node 22 is used on classic Linux Consumption and the managed Static Web Apps API. The newer App Service/Functions Premium Node targets use 24. App Service .NET targets use supported .NET 10 LTS.
+- Sixteen starter-specific Terraform mock plans covered defaults and variations. The hosted runtime checker compiled and checked ten Bicep templates and the managed API configuration. Inspected the merged Redis/B2C lifecycle notes. Azure-hosted application startup remains workload-specific.
