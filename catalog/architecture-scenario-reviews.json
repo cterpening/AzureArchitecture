@@ -120,17 +120,33 @@
     },
     "aac-8b6077cd-3ce3-6a05-a570-1abed8d9a1dd": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/build-deploy-custom-models",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "ai-ml/ai-document-intelligence"
       ],
-      "assessment": "The README cites this article and the code provisions storage and Document Intelligence. The ingestion orchestrator, custom training and model publishing workflow are absent.",
+      "assessment": "The Document Intelligence variant builds a custom template model from labeled fixtures, evaluates held-out documents and promotes a version used by a managed-identity worker. Alternative model families, live training, inference accuracy and timer execution in Azure require separate evidence.",
       "upstream_example": {
         "url": "https://github.com/Azure/azureml-examples/blob/082b64a04320c373075cd7c6a60fadae42564743/sdk/python/foundation-models/system/finetune/Llama-notebooks/text-classification/emotion-detection-llama.ipynb",
         "scope": "Azure ML notebook for fine-tuning a Llama text classifier.",
         "reviewed_on": "2026-12-09"
       },
-      "next_step": "Start a custom document-model training job against a labeled fixture. Poll it through failure and success, then test publishing a specific trained version and extracting fields from a held-out document."
+      "verified_implementation": {
+        "catalog_id": "ai-document-intelligence",
+        "terraform": [
+          "ai-ml/ai-document-intelligence/custom-model.tf"
+        ],
+        "bicep": [
+          "ai-ml/ai-document-intelligence/bicep/custom-model.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "065c186d7979ba2958e6b67a563c0e594743aaac",
+        "terraform_test": "ai-ml/ai-document-intelligence/tests/custom-model.tftest.hcl",
+        "bicep_test": "ai-ml/ai-document-intelligence/bicep/tests/validate.py",
+        "local_checks": "Three Terraform plans, three Bicep snapshots and five SDK tests with real Azurite. Failed polling, wrong predictions, low confidence, duplicate versions and replay were checked.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-940db469-6458-aabd-d1ae-07bdcafa3058": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/call-center-openai-analytics",
@@ -159,12 +175,28 @@
     },
     "aac-27e84411-8952-b723-928b-7643ffcc47b2": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/search-blob-metadata",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "ai-ml/ai-search-vector-rag"
       ],
-      "assessment": "The Search service and model accounts do not implement the article's blob metadata extraction and indexing.",
-      "next_step": "Ingest blobs with custom metadata into the Foundry IQ source. Retrieve and cite a permitted file, then change its metadata and verify that a subsequent index run reflects the change."
+      "assessment": "Managed Blob and Table indexers use the same encoded Blob URL to join file content and author with document type and business impact. Filtered queries return excerpts and source links. Live managed extraction, indexing and document-level authorization need a permitted environment.",
+      "verified_implementation": {
+        "catalog_id": "ai-ml-ai-search-vector-rag",
+        "terraform": [
+          "ai-ml/ai-search-vector-rag/metadata.tf"
+        ],
+        "bicep": [
+          "ai-ml/ai-search-vector-rag/bicep/metadata.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "3b4814a047d486e589844628f1b78e3b2f4a45b0",
+        "terraform_test": "ai-ml/ai-search-vector-rag/tests/images.tftest.hcl",
+        "bicep_test": "ai-ml/ai-search-vector-rag/bicep/tests/validate.py",
+        "local_checks": "Three Terraform plans, three Bicep snapshots and five SDK tests with actual Blob and Table endpoints on Azurite, including out-of-order indexing, replay, metadata updates and partial input.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-7e0ccfa2-3af7-3379-4d33-690c8cc2cf43": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/secure-compute-for-research",
@@ -611,12 +643,28 @@
     },
     "aac-0baf5435-35b3-cbbe-5bfb-781cdfefbaed": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/minimal-storage-change-feed-replicate-data",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
-        "storage/storage-lifecycle-mgmt"
+        "data/cosmos-db-serverless"
       ],
-      "assessment": "Lifecycle rules change blob tiers. They do not implement the change-feed replication path between distinct stores.",
-      "next_step": "Replay creates, overwrites and deletes into a separate store from a saved change-feed cursor. Verify the replica after restart and duplicate delivery."
+      "assessment": "The Cosmos DB change feed replicates hot records to two regional Azure Table stores. The expiry worker conditionally removes a source record only after both archived versions match. The article’s regional web, cache, queue and worker failover topology remain extensions.",
+      "verified_implementation": {
+        "catalog_id": "catalog-data-cosmos-db-serverless",
+        "terraform": [
+          "data/cosmos-db-serverless/archive.tf"
+        ],
+        "bicep": [
+          "data/cosmos-db-serverless/bicep/archive.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "9525a348c31b4e42c583e3e96981f8e851e3627a",
+        "terraform_test": "data/cosmos-db-serverless/tests/archive.tftest.hcl",
+        "bicep_test": "data/cosmos-db-serverless/bicep/tests/validate.py",
+        "local_checks": "Eleven Terraform plans, evaluated Bicep configurations, seven archive tests and nine outbox regression tests. Five archive tests exercised one actual Cosmos emulator and two independent Azurite Table services, including partial delivery and restart.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-53acea48-2ac3-0a1b-0c08-92671c1274b2": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/ai/extract-object-text",
@@ -925,12 +973,28 @@
     },
     "aac-76dd0196-b4d6-8533-0065-84eef60d3945": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gitops-aks/gitops-blueprint-aks",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
-        "hybrid/arc-kubernetes"
+        "compute/aks-baseline"
       ],
-      "assessment": "Flux is configured for Arc-connected Kubernetes. The article covers GitOps management of AKS with Flux or Argo CD and the Git repository delivery flow.",
-      "next_step": "Sync a versioned app from Git into two cluster namespaces with Flux. Verify reconciliation after drift and rollback to a prior release commit."
+      "assessment": "Two namespace-scoped Flux configurations reconcile a staged application from Git. The local cluster served two releases, repaired replica drift and rolled production back using a Git revert while staging kept the newer release. Azure extension deployment, private repository permissions and tenant identity remain live checks.",
+      "verified_implementation": {
+        "catalog_id": "compute-aks-baseline",
+        "terraform": [
+          "compute/aks-baseline/examples/gitops/terraform/main.tf"
+        ],
+        "bicep": [
+          "compute/aks-baseline/examples/gitops/bicep/main.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "f8234c32d085e16512dd6afb8f5f7bb2efb3b136",
+        "terraform_test": "compute/aks-baseline/examples/gitops/terraform/tests/delivery.tftest.hcl",
+        "bicep_test": "compute/aks-baseline/examples/gitops/tests/test_bicep.py",
+        "local_checks": "Native Terraform mock plan, evaluated Bicep snapshot and an isolated Kubernetes 1.35.8 cluster running Flux 2.10.1 against an SSH Git repository.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-e5f08254-cb46-df35-5f19-9566845d183e": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/aks-baseline",
@@ -1142,10 +1206,28 @@
     },
     "aac-c8f95200-9cef-a5a8-b488-2cfc412e01e4": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/move-archive-data-mainframes",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No mainframe archive offload, conversion and Azure access workflow was located.",
-      "next_step": "Move a synthetic archive with a manifest, check hashes and retention metadata, then retrieve and decode a named record through the documented restore path."
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "storage/storage-lifecycle-mgmt"
+      ],
+      "assessment": "A transfer host copies immutable fixed-length generations in binary over SFTP to dedicated Azure Blob storage. A verified manifest supports replay and a byte-identical, non-overwriting restore to the source-side staging path. MVS dataset allocation, legal retention and a restore on an actual mainframe require its owner.",
+      "verified_implementation": {
+        "catalog_id": "storage-lifecycle-management",
+        "terraform": [
+          "storage/storage-lifecycle-mgmt/mainframe.tf"
+        ],
+        "bicep": [
+          "storage/storage-lifecycle-mgmt/bicep/mainframe.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "dd86f9a65d12e019b808d8fd8f0bf3c32f343948",
+        "terraform_test": "storage/storage-lifecycle-mgmt/tests/mainframe.tftest.hcl",
+        "bicep_test": "storage/storage-lifecycle-mgmt/bicep/tests/validate.py",
+        "local_checks": "Three Terraform plans, three Bicep scenarios and seven Python tests exercised real OpenSSH, verified SFTP, Azure Blob SDK calls to Azurite, interrupted uploads, byte-identical returns and fixed-length record conversion.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-6cffd877-9931-84a4-349a-bef62ee795c6": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/process-batch-transactions",
@@ -1193,12 +1275,29 @@
     },
     "aac-9859b5a4-0abf-dff7-c547-c9c115e57950": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/networking/split-brain-dns",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "networking/dns-private-resolver"
       ],
-      "assessment": "Recursive private DNS resolution is present. Split-brain DNS additionally requires the internal and public views of the same namespace.",
-      "next_step": "Create internal and public views for the same hostname. Query each from an appropriate client, check the returned address and verify the private record stays internal."
+      "assessment": "The resolver publishes a CNAME to the existing Front Door endpoint and an exact-host private zone with the private Application Gateway address. The verifier checks answers through independent public and enterprise resolvers. Front Door, TLS, gateway listeners, hybrid connectivity and live ingress controls are separate prerequisites.",
+      "verified_implementation": {
+        "catalog_id": "azure-dns-private-resolver",
+        "terraform": [
+          "networking/dns-private-resolver/split-dns.tf"
+        ],
+        "bicep": [
+          "networking/dns-private-resolver/bicep/split-dns.bicep",
+          "networking/dns-private-resolver/bicep/public-app-record.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "ee5adc90e0cfbdb2e34b6df87118d7dc742b7093",
+        "terraform_test": "networking/dns-private-resolver/tests/split-dns.tftest.hcl",
+        "bicep_test": "networking/dns-private-resolver/bicep/tests/validate.py",
+        "local_checks": "Three Terraform plans, five evaluated Bicep scenarios and four DNS protocol tests with two independent loopback servers checked the public alias and private IPv4 path.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-e981daa8-1bbc-9619-ebef-819a1a26a9fe": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/quantum/quantum-computing-integration-with-classical-apps",
@@ -1260,12 +1359,29 @@
     },
     "aac-8f6e327d-b280-a35c-2588-87a19ac2a4ba": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/aks/aks-cicd-azure-pipelines",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "devops/cicd-pipeline-azure-devops"
       ],
-      "assessment": "The DevOps starter deploys App Service. The reference uses an AKS delivery pipeline with container artifacts and Kubernetes release stages.",
-      "next_step": "Build an image once, promote its digest through staged Kubernetes releases and test rollback after a failed readiness probe."
+      "assessment": "A three-stage Azure DevOps pipeline promotes the same OCI image digest from staging to production and rolls back failed readiness checks. Each cluster receives pull access to its own registry. Hosted Azure DevOps approvals, Azure Container Registry import and production AKS admission remain live checks.",
+      "verified_implementation": {
+        "catalog_id": "devops-cicd-pipeline-azure-devops",
+        "terraform": [
+          "devops/cicd-pipeline-azure-devops/examples/aks-release/terraform/main.tf"
+        ],
+        "bicep": [
+          "devops/cicd-pipeline-azure-devops/examples/aks-release/bicep/main.bicep",
+          "devops/cicd-pipeline-azure-devops/examples/aks-release/bicep/registry-access.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "6a17975dd62e42180ce7168dfd10e3928c04206d",
+        "terraform_test": "devops/cicd-pipeline-azure-devops/examples/aks-release/terraform/tests/access.tftest.hcl",
+        "bicep_test": "devops/cicd-pipeline-azure-devops/examples/aks-release/tests/test_bicep.py",
+        "local_checks": "A local kind cluster and two registries served two promoted releases. A third release failed readiness and rolled staging back while production remained healthy. Native Terraform, Bicep, YAML and shell checks passed.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-f827799e-95ef-85d6-31cc-05faa79209b4": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/aks/aks-firewall",
@@ -1453,17 +1569,33 @@
     },
     "aac-20b348b1-4c2f-bd67-4467-5e0e57975431": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/testing/load-testing/load-testing-with-custom-plugins",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "devops/azure-load-testing-new"
       ],
-      "assessment": "The load testing resource does not include a JMeter test plan and custom plug-in packaging.",
+      "assessment": "The packaged Java sampler, JMeter test plan and Azure Load Testing configuration send synthetic device events using the engine’s managed identity and Event Hubs Data Sender at the entity. The local test exercises success and failure responses. The optional IoT Hub variant and downstream processing remain extensions.",
       "upstream_example": {
         "url": "https://github.com/Azure-Samples/load-testing-jmeter-plugins/blob/8486ac78a006333799dad386f2a6b44ff15af34c/src/main/java/com/microsoft/eventhubplugin/EventHubPlugin.java",
         "scope": "Java source of the JMeter Event Hubs sampler.",
         "reviewed_on": "2026-12-09"
       },
-      "next_step": "Build the JMeter plugin and run a small synthetic device test. Verify message shape, failed-send reporting and the workload identity’s send-only access."
+      "verified_implementation": {
+        "catalog_id": "azure-load-testing",
+        "terraform": [
+          "devops/azure-load-testing-new/event-hub-sender.tf"
+        ],
+        "bicep": [
+          "devops/azure-load-testing-new/bicep/event-hub-sender.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "31719ed9ced94a6b1bbc115baa4bb1c5782c3daa",
+        "terraform_test": "devops/azure-load-testing-new/tests/event-hub-sender.tftest.hcl",
+        "bicep_test": "devops/azure-load-testing-new/examples/event-hubs/tests/test_bicep.py",
+        "local_checks": "Three Terraform plans and two Bicep snapshots. JMeter 5.6.3 ran the Java 17 plugin and the real Azure Identity credential against controlled local endpoints, validating two successful sends and one failed sample.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-363ebddf-0348-98e1-fd24-0eef444d383a": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/high-availability/traffic-manager-application-gateway",
@@ -2122,10 +2254,28 @@
     },
     "aac-8b2740bd-cd04-e1fc-b7ed-7c63ca7c38c3": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/mainframe-azure-file-replication",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No mainframe file replication into Azure with the required source-side transfer components was located.",
-      "next_step": "Use a sanitized fixed-width file and its record layout to test transfer, conversion, count reconciliation and restart after a partial copy."
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "storage/storage-lifecycle-mgmt"
+      ],
+      "assessment": "The SFTP and Blob workflow verifies fixed-length source generations, preserves the binary file and optionally publishes UTF-8 NDJSON using a supplied EBCDIC/packed-decimal layout. Replay and layout-specific outputs are tested. Variable-blocked files, source deletions and ongoing bidirectional synchronization remain extensions.",
+      "verified_implementation": {
+        "catalog_id": "storage-lifecycle-management",
+        "terraform": [
+          "storage/storage-lifecycle-mgmt/mainframe.tf"
+        ],
+        "bicep": [
+          "storage/storage-lifecycle-mgmt/bicep/mainframe.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "dd86f9a65d12e019b808d8fd8f0bf3c32f343948",
+        "terraform_test": "storage/storage-lifecycle-mgmt/tests/mainframe.tftest.hcl",
+        "bicep_test": "storage/storage-lifecycle-mgmt/bicep/tests/validate.py",
+        "local_checks": "Three Terraform plans, three Bicep scenarios and seven Python tests exercised real OpenSSH, verified SFTP, Azure Blob SDK calls to Azurite, interrupted uploads, byte-identical returns and fixed-length record conversion.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-9be1c4c1-531f-66f9-f45f-06c9190d8d7a": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/map-threats-it-environment",

@@ -1,5 +1,9 @@
 # Completed backlog work
 
+## December 9 governance, workload and runtime follow-up
+
+The private inventory records new paired Terraform and Bicep coverage for document classification and emailed PDF intake, two forecasting workflows, APIM promotion, sandbox and single-VM networking, governance reporting, subscription vending, conversation search and call analytics, image and metadata search, a Cosmos transactional outbox, split DNS, and JMeter telemetry. Local workflow-host tests also established which Node versions can run the sample inline action. The active worklist retains a concrete next check for every remaining architecture. [Code and local test evidence](../STARTER_REFRESH_LOG.md) · [Open work](../BACKLOG.md)
+
 ## December 9 follow-up on ten architectures
 
 Completed ten additional article mappings, including all four outstanding December architecture implementations. Coverage now includes both sides of the Fabric data access workflows, staged model routing, hosted chat, MongoDB mirroring, cache-aside recovery, direct quantum integration, private AKS release promotion and a single Windows VM behind Bastion. The 45 remaining unmatched workflows each have a proposed next test. Maximo's ARO readiness work is documented separately while the application installation stays in the backlog. [Implementation receipts](../STARTER_REFRESH_LOG.md) · [Open architecture work](../BACKLOG.md) · [Quarterly review](../catalog/quarterly-architecture-center-review.md)
