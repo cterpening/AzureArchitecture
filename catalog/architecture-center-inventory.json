@@ -34,15 +34,14 @@
       "planned": 180
     },
     "catalog_status": {
-      "custom": 151,
+      "custom": 152,
       "outside_current_inventory": 2,
-      "reviewed_external_reference": 11,
+      "reviewed_external_reference": 69,
       "reviewed_guidance_reference": 3,
       "reviewed_redirect_variant": 4,
-      "scope_mismatch": 5,
+      "scope_mismatch": 6,
       "source_matched": 29,
-      "source_not_found": 12,
-      "source_unrecorded": 60
+      "source_not_found": 12
     }
   },
   "articles": [
@@ -219,7 +218,7 @@
       "kind": "architecture",
       "implementation": "catalog_mapped",
       "terraform": "entry_present",
-      "bicep": "planned"
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-landing-zone",
@@ -8663,6 +8662,9 @@
       "catalog_ids": [
         "web-app-service-landing-zone"
       ],
+      "scope_mismatch_ids": [
+        "multi-region-active-active"
+      ],
       "id": "aac-3b40adb2-53a0-55ac-e18b-de8cb18cb8c8",
       "kind": "architecture",
       "implementation": "catalog_mapped",
@@ -8781,12 +8783,14 @@
       "catalog_id": "acr-tasks",
       "path": "devops/acr-tasks",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/container-registry/container-registry-tasks-overview",
       "entry_points": {
         "terraform": "devops/acr-tasks/main.tf",
         "bicep": "devops/acr-tasks/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/container-registry/container-registry-tasks-overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Container Registry Tasks.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "ai-content-safety",
@@ -8862,9 +8866,14 @@
         "candidate_kind": "Product guidance",
         "candidate_title": "Azure Machine Learning batch endpoints",
         "candidate_url": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints-batch",
-        "reason": "The current product guidance describes batch endpoints. It does not establish a successor to the legacy batch-scoring architecture URL.",
+        "reason": "The current product guidance describes batch endpoints. It does not establish a successor to the legacy batch-scoring architecture URL. A later starter index cites the Azure Machine Learning batch endpoints guide.",
         "reviewed_on": "2026-12-08",
-        "candidate_document_id": "9fc83726-9bd0-725c-8f4e-b87bd4feeb9c"
+        "candidate_document_id": "9fc83726-9bd0-725c-8f4e-b87bd4feeb9c",
+        "alternate_documented_source": {
+          "file": "README.md",
+          "commit": "6127aae27ebf8e2f75555ee37da2e74495e3114a",
+          "url": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints-batch"
+        }
       },
       "source_status": "source_not_found"
     },
@@ -8903,10 +8912,7 @@
         "bicep": "ai-ml/azure-openai-chat-baseline/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-chat",
-      "scope_note": "The Terraform starter provisions a chat app and Azure OpenAI infrastructure. The redirected article describes the successor Foundry chat baseline.",
-      "implementation_gaps": {
-        "bicep": "The subscription-scoped Bicep entry creates only the resource group. Its model, search and application parameters do not provision the workload."
-      },
+      "scope_note": "Both Terraform and the opt-in Bicep workload provision Azure OpenAI, Search, Cosmos DB and App Service for the chat sample. The redirected article describes a broader Microsoft Foundry design.",
       "source_status": "reviewed_redirect_variant"
     },
     {
@@ -9024,34 +9030,40 @@
       "catalog_id": "apim-event-grid-fanout",
       "path": "integration/apim-event-grid-fanout",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/event-grid/overview",
       "entry_points": {
         "terraform": "integration/apim-event-grid-fanout/main.tf",
         "bicep": "integration/apim-event-grid-fanout/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/event-grid/overview",
+      "scope_note": "The original API Management integration URL returns HTTP 404. The starter assessment separately cites the Event Grid overview for the messaging service.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "apim-internal-vnet",
       "path": "networking/apim-internal-vnet",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/api-management/api-management-using-with-internal-vnet",
       "entry_points": {
         "terraform": "networking/apim-internal-vnet/main.tf",
         "bicep": "networking/apim-internal-vnet/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/api-management/api-management-using-with-internal-vnet",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure API Management Internal VNet.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "arc-data-services",
       "path": "hybrid/arc-data-services",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/azure-arc/data/overview",
       "entry_points": {
         "terraform": "hybrid/arc-data-services/main.tf",
         "bicep": "hybrid/arc-data-services/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-arc/data/overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Arc-enabled Data Services.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "arc-kubernetes",
@@ -9079,12 +9091,14 @@
       "catalog_id": "availability-zones",
       "path": "reliability/availability-zones",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview",
       "entry_points": {
         "terraform": "reliability/availability-zones/main.tf",
         "bicep": "reliability/availability-zones/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Availability Zones Pattern.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-advisor",
@@ -9101,12 +9115,14 @@
       "catalog_id": "azure-ai-foundry",
       "path": "ai-ml/azure-ai-foundry",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/ai-studio/what-is-ai-studio",
       "entry_points": {
         "terraform": "ai-ml/azure-ai-foundry/main.tf",
         "bicep": "ai-ml/azure-ai-foundry/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure AI Foundry.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-ai-search",
@@ -9134,12 +9150,14 @@
       "catalog_id": "azure-app-service-environment",
       "path": "web/azure-app-service-environment",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/app-service/environment/intro",
       "entry_points": {
         "terraform": "web/azure-app-service-environment/main.tf",
         "bicep": "web/azure-app-service-environment/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/app-service/environment/overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure App Service Environment.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-application-gateway-v2",
@@ -9156,12 +9174,14 @@
       "catalog_id": "azure-applied-ai-services",
       "path": "ai-ml/azure-applied-ai-services",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/applied-ai-services",
       "entry_points": {
         "terraform": "ai-ml/azure-applied-ai-services/main.tf",
         "bicep": "ai-ml/azure-applied-ai-services/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Applied AI Services.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-arc-enabled-sql",
@@ -9178,23 +9198,27 @@
       "catalog_id": "azure-attestation",
       "path": "security/azure-attestation",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/attestation/overview",
       "entry_points": {
         "terraform": "security/azure-attestation/main.tf",
         "bicep": "security/azure-attestation/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/attestation/overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Attestation.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-backup-blobs",
       "path": "storage/azure-backup-blobs",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/backup/blob-backup-overview",
       "entry_points": {
         "terraform": "storage/azure-backup-blobs/main.tf",
         "bicep": "storage/azure-backup-blobs/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/backup/blob-backup-overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Backup for Blobs.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-backup-disaster-recovery",
@@ -9299,23 +9323,27 @@
       "catalog_id": "azure-confidential-computing--security-azure-confidential-computing",
       "path": "security/azure-confidential-computing",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/confidential-computing/overview",
       "entry_points": {
         "terraform": "security/azure-confidential-computing/main.tf",
         "bicep": "security/azure-confidential-computing/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/confidential-computing/overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Confidential Computing (SGX VMs).",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-container-apps-jobs",
       "path": "compute/azure-container-apps-jobs",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/container-apps/jobs",
       "entry_points": {
         "terraform": "compute/azure-container-apps-jobs/main.tf",
         "bicep": "compute/azure-container-apps-jobs/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/container-apps/jobs",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Container Apps Jobs.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-container-instances",
@@ -9332,23 +9360,27 @@
       "catalog_id": "azure-container-storage",
       "path": "storage/azure-container-storage",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/storage/container-storage/container-storage-introduction",
       "entry_points": {
         "terraform": "storage/azure-container-storage/main.tf",
         "bicep": "storage/azure-container-storage/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/storage/container-storage/container-storage-introduction",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Container Storage.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-cosmosdb-cassandra",
       "path": "database/azure-cosmosdb-cassandra",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/cosmos-db/cassandra/introduction",
       "entry_points": {
         "terraform": "database/azure-cosmosdb-cassandra/main.tf",
         "bicep": "database/azure-cosmosdb-cassandra/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/cosmos-db/cassandra/overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure CosmosDB Cassandra API.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-cyclecloud",
@@ -9365,23 +9397,27 @@
       "catalog_id": "azure-dashboard",
       "path": "devops/azure-dashboard",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-dashboards",
       "entry_points": {
         "terraform": "devops/azure-dashboard/main.tf",
         "bicep": "devops/azure-dashboard/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-dashboards",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Dashboard.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-data-explorer",
       "path": "data/azure-data-explorer",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview",
       "entry_points": {
         "terraform": "data/azure-data-explorer/main.tf",
         "bicep": "data/azure-data-explorer/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Data Explorer.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-data-factory",
@@ -9409,12 +9445,14 @@
       "catalog_id": "azure-ddos-ip-protection",
       "path": "security/azure-ddos-ip-protection",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview",
       "entry_points": {
         "terraform": "security/azure-ddos-ip-protection/main.tf",
         "bicep": "security/azure-ddos-ip-protection/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure DDoS IP Protection.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-deployment-environments",
@@ -9431,12 +9469,14 @@
       "catalog_id": "azure-digital-twins",
       "path": "compute/azure-digital-twins",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/digital-twins/overview",
       "entry_points": {
         "terraform": "compute/azure-digital-twins/main.tf",
         "bicep": "compute/azure-digital-twins/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/digital-twins/overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Digital Twins.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-digital-twins-iot",
@@ -9475,12 +9515,14 @@
       "catalog_id": "azure-elastic-san",
       "path": "storage/azure-elastic-san",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/storage/elastic-san/elastic-san-introduction",
       "entry_points": {
         "terraform": "storage/azure-elastic-san/main.tf",
         "bicep": "storage/azure-elastic-san/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/storage/elastic-san/elastic-san-introduction",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Elastic SAN.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-event-grid",
@@ -9508,34 +9550,40 @@
       "catalog_id": "azure-file-sync",
       "path": "storage/azure-file-sync",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-introduction",
       "entry_points": {
         "terraform": "storage/azure-file-sync/main.tf",
         "bicep": "storage/azure-file-sync/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-introduction",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure File Sync.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-firewall-manager",
       "path": "networking/azure-firewall-manager",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/firewall-manager/overview",
       "entry_points": {
         "terraform": "networking/azure-firewall-manager/main.tf",
         "bicep": "networking/azure-firewall-manager/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/firewall-manager/overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Firewall Manager.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-front-door-cdn",
       "path": "web/azure-front-door-cdn",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview",
       "entry_points": {
         "terraform": "web/azure-front-door-cdn/main.tf",
         "bicep": "web/azure-front-door-cdn/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Front Door CDN.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-hdinsight",
@@ -9574,12 +9622,14 @@
       "catalog_id": "azure-kubernetes-fleet",
       "path": "compute/azure-kubernetes-fleet",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/kubernetes-fleet/overview",
       "entry_points": {
         "terraform": "compute/azure-kubernetes-fleet/main.tf",
         "bicep": "compute/azure-kubernetes-fleet/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/kubernetes-fleet/overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Kubernetes Fleet Manager.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-lab-services",
@@ -9607,45 +9657,53 @@
       "catalog_id": "azure-load-testing",
       "path": "devops/azure-load-testing-new",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/load-testing/overview-what-is-azure-load-testing",
       "entry_points": {
         "terraform": "devops/azure-load-testing-new/main.tf",
         "bicep": "devops/azure-load-testing-new/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/app-testing/load-testing/overview-what-is-azure-load-testing",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Load Testing.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-logic-apps-consumption",
       "path": "integration/azure-logic-apps-consumption",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-pricing",
       "entry_points": {
         "terraform": "integration/azure-logic-apps-consumption/main.tf",
         "bicep": "integration/azure-logic-apps-consumption/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-pricing",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Logic Apps Consumption.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-machine-learning-studio",
       "path": "ai-ml/azure-machine-learning-studio",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/machine-learning/overview-what-is-azure-machine-learning",
       "entry_points": {
         "terraform": "ai-ml/azure-machine-learning-studio/main.tf",
         "bicep": "ai-ml/azure-machine-learning-studio/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/machine-learning/overview-what-is-azure-machine-learning",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Machine Learning Studio.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-managed-grafana",
       "path": "devops/azure-managed-grafana",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/managed-grafana/overview",
       "entry_points": {
         "terraform": "devops/azure-managed-grafana/main.tf",
         "bicep": "devops/azure-managed-grafana/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/managed-grafana/overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Managed Grafana.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-management-groups",
@@ -9673,56 +9731,66 @@
       "catalog_id": "azure-monitor-logs",
       "path": "devops/azure-monitor-logs",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-overview",
       "entry_points": {
         "terraform": "devops/azure-monitor-logs/main.tf",
         "bicep": "devops/azure-monitor-logs/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Monitor Logs.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-notification-hubs",
       "path": "integration/azure-notification-hubs",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/notification-hubs/notification-hubs-push-notification-overview",
       "entry_points": {
         "terraform": "integration/azure-notification-hubs/main.tf",
         "bicep": "integration/azure-notification-hubs/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/notification-hubs/notification-hubs-push-notification-overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Notification Hubs.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-openai-embeddings",
       "path": "ai-ml/azure-openai-embeddings",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/understand-embeddings",
       "entry_points": {
         "terraform": "ai-ml/azure-openai-embeddings/main.tf",
         "bicep": "ai-ml/azure-openai-embeddings/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/concepts/understand-embeddings",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure OpenAI Embeddings.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-operator-nexus",
       "path": "industry/azure-operator-nexus",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/operator-nexus/overview",
       "entry_points": {
         "terraform": "industry/azure-operator-nexus/main.tf",
         "bicep": "industry/azure-operator-nexus/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/operator-nexus/overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Operator Nexus.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-payment-hsm",
       "path": "security/azure-payment-hsm",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/payment-hsm/overview",
       "entry_points": {
         "terraform": "security/azure-payment-hsm/main.tf",
         "bicep": "security/azure-payment-hsm/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/payment-hsm/overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Payment HSM.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-policy-defender-cloud",
@@ -9750,23 +9818,27 @@
       "catalog_id": "azure-policy-initiatives",
       "path": "governance/azure-policy-initiatives",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/initiative-definition-structure",
       "entry_points": {
         "terraform": "governance/azure-policy-initiatives/main.tf",
         "bicep": "governance/azure-policy-initiatives/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/initiative-definition-structure",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Policy Initiatives.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-postgresql-geo-redundant",
       "path": "database/azure-postgresql-geo-redundant",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/overview",
       "entry_points": {
         "terraform": "database/azure-postgresql-geo-redundant/main.tf",
         "bicep": "database/azure-postgresql-geo-redundant/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/postgresql/overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure PostgreSQL Geo-Redundant.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-private-dns-resolver",
@@ -9794,12 +9866,14 @@
       "catalog_id": "azure-red-hat-openshift",
       "path": "compute/azure-red-hat-openshift",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/openshift/intro-openshift",
       "entry_points": {
         "terraform": "compute/azure-red-hat-openshift/main.tf",
         "bicep": "compute/azure-red-hat-openshift/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/openshift/intro-openshift",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Red Hat OpenShift (ARO).",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-resource-graph",
@@ -9827,12 +9901,14 @@
       "catalog_id": "azure-sentinel",
       "path": "security/azure-sentinel",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/sentinel/overview",
       "entry_points": {
         "terraform": "security/azure-sentinel/main.tf",
         "bicep": "security/azure-sentinel/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/sentinel/overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Monitor SIEM (Sentinel).",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-sentinel-siem",
@@ -9849,12 +9925,14 @@
       "catalog_id": "azure-service-bus-geo-dr",
       "path": "integration/azure-service-bus-geo-dr",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-geo-dr",
       "entry_points": {
         "terraform": "integration/azure-service-bus-geo-dr/main.tf",
         "bicep": "integration/azure-service-bus-geo-dr/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-geo-dr",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Service Bus Geo-DR.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-site-recovery",
@@ -9882,12 +9960,14 @@
       "catalog_id": "azure-spring-apps",
       "path": "compute/azure-spring-apps",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/overview",
       "entry_points": {
         "terraform": "compute/azure-spring-apps/main.tf",
         "bicep": "compute/azure-spring-apps/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Spring Apps.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-spring-apps-enterprise",
@@ -9915,34 +9995,40 @@
       "catalog_id": "azure-sql-managed-instance-auto",
       "path": "database/azure-sql-managed-instance-auto",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview",
       "entry_points": {
         "terraform": "database/azure-sql-managed-instance-auto/main.tf",
         "bicep": "database/azure-sql-managed-instance-auto/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure SQL Managed Instance Auto-failover.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-static-web-apps-api",
       "path": "web/azure-static-web-apps-api",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/static-web-apps/overview",
       "entry_points": {
         "terraform": "web/azure-static-web-apps-api/main.tf",
         "bicep": "web/azure-static-web-apps-api/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/static-web-apps/overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Static Web Apps + API.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-storage-account-secure",
       "path": "storage/azure-storage-account-secure",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/security-recommendations",
       "entry_points": {
         "terraform": "storage/azure-storage-account-secure/main.tf",
         "bicep": "storage/azure-storage-account-secure/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/storage/blobs/security-recommendations",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Storage Account Secure.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-stream-analytics",
@@ -9970,12 +10056,14 @@
       "catalog_id": "azure-tags-governance",
       "path": "governance/azure-tags-governance",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/resource-tagging",
       "entry_points": {
         "terraform": "governance/azure-tags-governance/main.tf",
         "bicep": "governance/azure-tags-governance/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/resource-tagging",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Tags Governance.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-video-indexer",
@@ -10014,12 +10102,14 @@
       "catalog_id": "azure-vmware-solution",
       "path": "hybrid/azure-vmware-solution",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/azure-vmware/introduction",
       "entry_points": {
         "terraform": "hybrid/azure-vmware-solution/main.tf",
         "bicep": "hybrid/azure-vmware-solution/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-vmware/introduction",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure VMware Solution (AVS).",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "azure-vpn-gateway",
@@ -10039,7 +10129,7 @@
       "source": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-backup-vms",
       "entry_points": {
         "terraform": "disaster-recovery/backup-policy-vms/main.tf",
-        "bicep": null
+        "bicep": "disaster-recovery/backup-policy-vms/bicep/main.bicep"
       },
       "http_status": 404,
       "source_review": {
@@ -10057,12 +10147,14 @@
       "catalog_id": "backup-vms",
       "path": "disaster-recovery/backup-vms",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-introduction",
       "entry_points": {
         "terraform": "disaster-recovery/backup-vms/main.tf",
         "bicep": "disaster-recovery/backup-vms/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-introduction",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Backup for VMs.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "catalog-ai-ml-ai-search-semantic",
@@ -10370,9 +10462,14 @@
         "candidate_kind": "Architecture variant",
         "candidate_title": "OpenShift for financial services",
         "candidate_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aro/azure-redhat-openshift-financial-services-workloads",
-        "reason": "The architecture addresses regulated financial workloads. The starter provisions a general-purpose cluster with public API and ingress endpoints.",
+        "reason": "The architecture addresses regulated financial workloads. The starter provisions a general-purpose cluster with public API and ingress endpoints. The original starter index also cites the Azure Red Hat OpenShift introduction.",
         "reviewed_on": "2026-12-08",
-        "candidate_document_id": "16c53f22-b733-94d7-c483-fa81979005c2"
+        "candidate_document_id": "16c53f22-b733-94d7-c483-fa81979005c2",
+        "alternate_documented_source": {
+          "file": "README.md",
+          "commit": "6d9a5460c97ab2184702a9d7051ed1a23a670d7b",
+          "url": "https://learn.microsoft.com/en-us/azure/openshift/intro-openshift"
+        }
       },
       "source_status": "source_not_found"
     },
@@ -10483,12 +10580,14 @@
       "catalog_id": "cyclecloud-slurm",
       "path": "hpc/cyclecloud-slurm",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/cyclecloud/overview",
       "entry_points": {
         "terraform": "hpc/cyclecloud-slurm/main.tf",
         "bicep": "hpc/cyclecloud-slurm/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/cyclecloud/overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure CycleCloud + Slurm.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "data-azure-cache-redis",
@@ -10722,12 +10821,14 @@
       "catalog_id": "data-synapse-link-cosmos",
       "path": "data/synapse-link-cosmos",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/cosmos-db/synapse-link",
       "entry_points": {
         "terraform": "data/synapse-link-cosmos/main.tf",
         "bicep": "data/synapse-link-cosmos/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/cosmos-db/synapse-link",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Synapse Link for Cosmos DB.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "database-cosmos-db-postgresql",
@@ -10744,12 +10845,14 @@
       "catalog_id": "database-cosmos-mongodb",
       "path": "database/cosmos-mongodb",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/introduction",
       "entry_points": {
         "terraform": "database/cosmos-mongodb/main.tf",
         "bicep": "database/cosmos-mongodb/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Cosmos DB for MongoDB.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "database-managed-redis",
@@ -10766,12 +10869,14 @@
       "catalog_id": "database-mysql-flexible-ha",
       "path": "database/mysql-flexible-ha",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-high-availability",
       "entry_points": {
         "terraform": "database/mysql-flexible-ha/main.tf",
         "bicep": "database/mysql-flexible-ha/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-high-availability",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Database for MySQL HA.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "database-mysql-flexible-server",
@@ -10799,12 +10904,14 @@
       "catalog_id": "database-sql-database-security-module",
       "path": "database/sql-database-security-module",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/azure-sql/database/security-overview",
       "entry_points": {
-        "terraform": null,
+        "terraform": "database/sql-database-security-module/main.tf",
         "bicep": "database/sql-database-security-module/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/security-overview",
+      "scope_note": "The module assessment cites the SQL Database security overview.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "database-sql-elastic-pools",
@@ -10864,12 +10971,14 @@
       "catalog_id": "defender-for-containers",
       "path": "security/defender-for-containers",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-containers-introduction",
       "entry_points": {
         "terraform": "security/defender-for-containers/main.tf",
         "bicep": "security/defender-for-containers/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-containers-introduction",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Defender for Containers.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "devops-acr-premium",
@@ -10998,12 +11107,14 @@
       "catalog_id": "devtest-labs",
       "path": "devops/devtest-labs",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/devtest-labs/devtest-lab-overview",
       "entry_points": {
         "terraform": "devops/devtest-labs/main.tf",
         "bicep": "devops/devtest-labs/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/devtest-labs/devtest-lab-overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure DevTest Labs.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "disaster-recovery-aks-cross-region",
@@ -11054,7 +11165,7 @@
       "source": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/doc-intelligence-ingestion",
       "entry_points": {
         "terraform": "ai-ml/document-intelligence-pipeline/main.tf",
-        "bicep": null
+        "bicep": "ai-ml/document-intelligence-pipeline/bicep/main.bicep"
       },
       "http_status": 404,
       "source_review": {
@@ -11072,12 +11183,14 @@
       "catalog_id": "entra-external-id",
       "path": "security/entra-external-id",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/active-directory-b2c/overview",
       "entry_points": {
         "terraform": "security/entra-external-id/main.tf",
         "bicep": "security/entra-external-id/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/active-directory-b2c/overview",
+      "scope_note": "The starter index cites this Microsoft product documentation for Microsoft Entra External ID (B2C).",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "expressroute-vpn-coexist",
@@ -11142,7 +11255,7 @@
       "source": "https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring",
       "entry_points": {
         "terraform": "reliability/health-endpoint-monitoring/main.tf",
-        "bicep": null
+        "bicep": "reliability/health-endpoint-monitoring/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring",
       "source_status": "source_matched"
@@ -11479,23 +11592,27 @@
       "catalog_id": "microsoft-defender-for-cloud",
       "path": "security/microsoft-defender-for-cloud",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction",
       "entry_points": {
         "terraform": "security/microsoft-defender-for-cloud/main.tf",
         "bicep": "security/microsoft-defender-for-cloud/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction",
+      "scope_note": "The starter index cites this Microsoft product documentation for Microsoft Defender for Cloud.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "multi-region-active-active",
       "path": "reliability/multi-region-active-active",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/multi-region",
       "entry_points": {
         "terraform": "reliability/multi-region-active-active/main.tf",
         "bicep": "reliability/multi-region-active-active/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant",
+      "scope_note": "The original reference redirects to a single-region, zone-redundant App Service baseline. This starter uses Front Door across two regions.",
+      "source_status": "scope_mismatch"
     },
     {
       "catalog_id": "networking-agic-aks",
@@ -11591,13 +11708,13 @@
     {
       "catalog_id": "networking-network-security-module",
       "path": "networking/network-security-module",
-      "origin": "unspecified",
+      "origin": "custom",
       "source": null,
       "entry_points": {
-        "terraform": null,
+        "terraform": "networking/network-security-module/main.tf",
         "bicep": "networking/network-security-module/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "source_status": "custom"
     },
     {
       "catalog_id": "networking-network-watcher",
@@ -11815,23 +11932,27 @@
       "catalog_id": "site-recovery-avs",
       "path": "disaster-recovery/site-recovery-avs",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/site-recovery/avs-tutorial-prepare-azure",
       "entry_points": {
         "terraform": "disaster-recovery/site-recovery-avs/main.tf",
         "bicep": "disaster-recovery/site-recovery-avs/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/site-recovery/avs-tutorial-prepare-azure",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Site Recovery for AVS.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "sovereign-landing-zone",
       "path": "governance/sovereign-landing-zone",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/industry/sovereignty/slz-overview",
       "entry_points": {
         "terraform": "governance/sovereign-landing-zone/main.tf",
         "bicep": "governance/sovereign-landing-zone/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds",
+      "scope_note": "The original landing-zone URL returns HTTP 404. The assessment separately cites a sovereignty overview that now redirects to the Azure sovereign clouds hub.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "storage-lifecycle-management",
@@ -11848,23 +11969,27 @@
       "catalog_id": "storage-managed-disks-zrs",
       "path": "storage/managed-disks-zrs",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-redundancy",
       "entry_points": {
         "terraform": "storage/managed-disks-zrs/main.tf",
         "bicep": "storage/managed-disks-zrs/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-redundancy",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure Managed Disks ZRS.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "storage-netapp-cross-region",
       "path": "storage/netapp-cross-region",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/azure-netapp-files/cross-region-replication-introduction",
       "entry_points": {
         "terraform": "storage/netapp-cross-region/main.tf",
         "bicep": "storage/netapp-cross-region/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-netapp-files/replication",
+      "scope_note": "The starter index cites this Microsoft product documentation for Azure NetApp Files Cross-Region.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "virtual-wan",
@@ -11883,12 +12008,14 @@
       "catalog_id": "waf-governance",
       "path": "governance/waf-governance",
       "origin": "unspecified",
-      "source": null,
+      "source": "https://learn.microsoft.com/en-us/azure/well-architected",
       "entry_points": {
         "terraform": "governance/waf-governance/main.tf",
         "bicep": "governance/waf-governance/bicep/main.bicep"
       },
-      "source_status": "source_unrecorded"
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/well-architected",
+      "scope_note": "The index cites the Well-Architected Framework landing page for general design guidance.",
+      "source_status": "reviewed_external_reference"
     },
     {
       "catalog_id": "web-api-center",

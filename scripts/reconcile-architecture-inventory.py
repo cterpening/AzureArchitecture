@@ -408,8 +408,11 @@ def coverage_table(data):
             if "candidate_alias" in review:
                 candidate += f" · [Similar historical URL]({review['candidate_alias']})"
             lines.append(f"| [{row['catalog_id']}]({row['source']}) | {candidate} | {review['reason']} |")
-    lines.extend(["", "## Starter folders without catalog IDs", "",
-                  "| Folder | Terraform | Bicep |", "| --- | --- | --- |"])
+    lines.extend(["", "## Starter folders without catalog IDs", ""])
+    if data["uncatalogued_starters"]:
+        lines.extend(["| Folder | Terraform | Bicep |", "| --- | --- | --- |"])
+    else:
+        lines.append("Every discovered starter folder has a catalog ID.")
     for row in data["uncatalogued_starters"]:
         links = [f"[Entry](../{path})" if path else "Missing" for path in row["entry_points"].values()]
         lines.append(f"| [{row['path']}](../{row['path']}/) | {links[0]} | {links[1]} |")
@@ -417,12 +420,14 @@ def coverage_table(data):
                   "| Folder | Catalog IDs |", "| --- | --- |"])
     for path, ids in data["shared_catalog_paths"].items():
         lines.append(f"| [{path}](../{path}/) | {', '.join(ids)} |")
-    lines.extend(["", "## Missing catalogued entry files", "",
-                  "| Catalog ID | Starter folder | Missing language |", "| --- | --- | --- |"])
-    for row in data["catalog"]:
-        for lang, path in row["entry_points"].items():
-            if not path:
-                lines.append(f"| {row['catalog_id']} | [{row['path']}](../{row['path']}/) | {lang} |")
+    lines.extend(["", "## Missing catalogued entry files", ""])
+    missing = [(row, lang) for row in data["catalog"] for lang, path in row["entry_points"].items() if not path]
+    if missing:
+        lines.extend(["| Catalog ID | Starter folder | Missing language |", "| --- | --- | --- |"])
+        for row, lang in missing:
+            lines.append(f"| {row['catalog_id']} | [{row['path']}](../{row['path']}/) | {lang} |")
+    else:
+        lines.append("Every catalogued starter folder has both a Terraform and a Bicep entry file.")
     return "\n".join(lines) + "\n"
 
 

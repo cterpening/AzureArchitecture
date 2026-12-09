@@ -76,7 +76,7 @@ The table includes all 269 registered starter folders. Some folders have multipl
 
 | Title | Category | Status | Path | Source |
 | --- | --- | --- | --- | --- |
-| Event Hubs and Azure Functions - Performance and Scale | integration | ✅ implemented | `integration/event-hubs-functions-performance/` | Source link pending confirmation |
+| Event Hubs and Azure Functions - Performance and Scale | integration | ✅ implemented | `integration/event-hubs-functions-performance/` | [Custom repository starter](catalog/starter-provenance-review.json) |
 | Basic Web Application on Azure | web | ✅ implemented | `web/basic-web-application/` | [Basic web application](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/basic-web-app) |
 | Serverless API with Azure Functions and API Management | integration | ✅ implemented | `integration/serverless-api/` | [Serverless web application](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/serverless/web-app) |
 | Static Website with Azure Static Web Apps | web | ✅ implemented | `web/static-website/` | [Historical source under review](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) |

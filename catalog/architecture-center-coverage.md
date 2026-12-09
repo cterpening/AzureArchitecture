@@ -46,7 +46,7 @@ The [private inventory](architecture-center-inventory.json) includes every artic
 | [Baseline Architecture for an AKS Cluster](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks) | Entry present | Entry present | [compute-aks-baseline](../compute/aks-baseline/) |
 | [Baseline Azure Machine Learning Inference Reference Architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-azure-machine-learning-inference) | Planned | Planned | — |
 | [Baseline Highly Available Zone-Redundant App Services Web Application](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant) | Entry present | Entry present | [web-app-service-landing-zone](../web/app-service-landing-zone/) |
-| [Baseline Microsoft Foundry Chat Reference Architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-chat) | Entry present | Planned | [ai-ml-azure-openai-chat-baseline](../ai-ml/azure-openai-chat-baseline/) |
+| [Baseline Microsoft Foundry Chat Reference Architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-chat) | Entry present | Entry present | [ai-ml-azure-openai-chat-baseline](../ai-ml/azure-openai-chat-baseline/) |
 | [Baseline Microsoft Foundry Chat Reference Architecture in an Azure Landing Zone](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-landing-zone) | Planned | Planned | — |
 | [Basic Enterprise Integration on Azure](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/enterprise-integration/basic-enterprise-integration) | Entry present | Entry present | [integration-logic-apps-enterprise](../integration/logic-apps-enterprise/) |
 | [Basic Microsoft Foundry Chat Reference Architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/basic-microsoft-foundry-chat) | Planned | Planned | — |
@@ -417,10 +417,10 @@ The original Microsoft URLs returned HTTP 404 or 410. The pages below cover rela
 
 | Catalog ID and historical source | Current Microsoft candidate | Scope comparison |
 | --- | --- | --- |
-| [ai-ml-aml-batch-inference](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/machine-learning-batch) | [Azure Machine Learning batch endpoints](https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints-batch) (Product guidance) | The current product guidance describes batch endpoints. It does not establish a successor to the legacy batch-scoring architecture URL. |
+| [ai-ml-aml-batch-inference](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/machine-learning-batch) | [Azure Machine Learning batch endpoints](https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints-batch) (Product guidance) | The current product guidance describes batch endpoints. It does not establish a successor to the legacy batch-scoring architecture URL. A later starter index cites the Azure Machine Learning batch endpoints guide. |
 | [ai-ml-openai-apim-gateway](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-architecture) | [Foundry model gateway](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/generative-ai-gateway) (Architecture variant) | Both use an AI gateway. The current design covers multiple model providers and gateway capabilities. The starter fronts Azure OpenAI with API Management. |
 | [backup-policy-vms](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-backup-vms) | [About Azure VM backup](https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-introduction) (Product guidance) | The service documentation explains how VM backup works. The starter creates a Recovery Services vault and VM backup policy and can register existing VM IDs for protection. |
-| [compute-azure-red-hat-openshift](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aro/aro) | [OpenShift for financial services](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aro/azure-redhat-openshift-financial-services-workloads) (Architecture variant) | The architecture addresses regulated financial workloads. The starter provisions a general-purpose cluster with public API and ingress endpoints. |
+| [compute-azure-red-hat-openshift](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aro/aro) | [OpenShift for financial services](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aro/azure-redhat-openshift-financial-services-workloads) (Architecture variant) | The architecture addresses regulated financial workloads. The starter provisions a general-purpose cluster with public API and ingress endpoints. The original starter index also cites the Azure Red Hat OpenShift introduction. |
 | [data-azure-data-explorer](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-data-explorer-interactive-analytics) | [Analytics architecture guide](https://learn.microsoft.com/en-us/azure/architecture/analytics/analytics-get-started) (Architecture Center landing page) · [Similar historical URL](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/interactive-azure-data-explorer) | The similarly named Interactive Azure Data Explorer article redirects here. The destination surveys analytics services. The starter provisions an Azure Data Explorer cluster and database. |
 | [data-fabric-real-time-analytics](https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start) | [Choose a Fabric deployment pattern](https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/fabric-deployment-patterns) (Design guidance) | The two Fabric starters share a missing historical URL. The current deployment-patterns guide does not describe the real-time Event Hubs ingestion starter. |
 | [data-microsoft-fabric-analytics](https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start) | [Choose a Fabric deployment pattern](https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/fabric-deployment-patterns) (Design guidance) | The guide compares organizational choices for capacities, workspaces and items. The starter provisions capacity in Bicep and supporting Azure resources. |
@@ -432,8 +432,7 @@ The original Microsoft URLs returned HTTP 404 or 410. The pages below cover rela
 
 ## Starter folders without catalog IDs
 
-| Folder | Terraform | Bicep |
-| --- | --- | --- |
+Every discovered starter folder has a catalog ID.
 
 ## Catalog IDs that share starter folders
 
@@ -450,10 +449,4 @@ The original Microsoft URLs returned HTTP 404 or 410. The pages below cover rela
 
 ## Missing catalogued entry files
 
-| Catalog ID | Starter folder | Missing language |
-| --- | --- | --- |
-| backup-policy-vms | [disaster-recovery/backup-policy-vms](../disaster-recovery/backup-policy-vms/) | bicep |
-| database-sql-database-security-module | [database/sql-database-security-module](../database/sql-database-security-module/) | terraform |
-| document-intelligence-pipeline | [ai-ml/document-intelligence-pipeline](../ai-ml/document-intelligence-pipeline/) | bicep |
-| health-endpoint-monitoring | [reliability/health-endpoint-monitoring](../reliability/health-endpoint-monitoring/) | bicep |
-| networking-network-security-module | [networking/network-security-module](../networking/network-security-module/) | terraform |
+Every catalogued starter folder has both a Terraform and a Bicep entry file.
