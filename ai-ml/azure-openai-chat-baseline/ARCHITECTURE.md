@@ -2,6 +2,8 @@
 
 ## Implementation scope
 
+The [document generation variant](DOCUMENT_GENERATION.md) adds an Entra-authorized export path, validates retrieved passages against model citations and stores Word output in a separate private container.
+
 The diagram and design options below describe the larger target architecture, including streaming, vector ingestion, caching, autoscaling and multi-region recovery. The checked-in Flask sample implements a synchronous chat request, text search, retrieved source links and Cosmos DB history. Its infrastructure and model selections are documented in the [starter guide](README.md), [Bicep guide](bicep/README.md) and [model inventory](../MODEL_INVENTORY.md). Historic model names in this diagram describe the original design.
 
 ## Architecture Diagram

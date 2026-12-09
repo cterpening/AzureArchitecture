@@ -204,3 +204,13 @@ variable "enable_monitoring" {
   type        = bool
   default     = true
 }
+
+variable "document_export_audience" {
+  description = "Optional client ID of a single-tenant Entra API with the Documents.Generate app role. Empty disables Word export."
+  type        = string
+  default     = ""
+  validation {
+    condition     = var.document_export_audience == "" || can(regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", var.document_export_audience))
+    error_message = "Supply a client ID (GUID), or leave the audience empty to disable export."
+  }
+}

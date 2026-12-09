@@ -74,6 +74,8 @@ class ChatInfrastructure(unittest.TestCase):
         self.assertTrue(app_props["virtualNetworkSubnetId"].endswith("/subnets/app-integration"))
         config = app_props["siteConfig"]
         self.assertEqual(config["healthCheckPath"], "/health")
+        self.assertNotIn("DOCUMENT_EXPORT_AUDIENCE", {s["name"] for s in config["appSettings"]})
+        self.assertFalse(any(r["name"].endswith("/generated-documents") for r in self.resources_of("Microsoft.Storage/storageAccounts/blobServices/containers")))
         settings = {item["name"]: item["value"] for item in config["appSettings"]}
         self.assertEqual(settings["AZURE_OPENAI_MODEL_NAME"], "gpt-4o")
         self.assertEqual(settings["AZURE_OPENAI_DEPLOYMENT_NAME"], "chat-regional")
@@ -119,6 +121,20 @@ class ChatInfrastructure(unittest.TestCase):
         self.assertEqual(len(zones), 6)
         self.assertEqual(len(self.resources_of("Microsoft.Network/privateEndpoints/privateDnsZoneGroups")), 6)
         self.assertEqual(len(self.resources_of("Microsoft.Network/privateDnsZones/virtualNetworkLinks")), 6)
+
+    def test_grounded_word_export(self):
+        audience = "00000000-0000-0000-0000-000000000030"
+        self.snapshot({"projectName": "word", "environment": "dev", "deployWorkload": True, "documentExportAudience": audience})
+        generated, = [r for r in self.resources_of("Microsoft.Storage/storageAccounts/blobServices/containers") if r["name"].endswith("/generated-documents")]
+        self.assertEqual(generated["properties"]["publicAccess"], "None")
+        app = self.one("Microsoft.Web/sites")
+        settings = {s["name"]: s["value"] for s in app["properties"]["siteConfig"]["appSettings"]}
+        self.assertEqual((settings["DOCUMENT_EXPORT_AUDIENCE"], settings["DOCUMENT_EXPORT_CONTAINER"]), (audience, "generated-documents"))
+        self.assertIn("DOCUMENT_EXPORT_BLOB_ENDPOINT", settings)
+        self.assertEqual(settings["DOCUMENT_EXPORT_MODEL_VERSION"], "2024-11-20")
+        writer, = [r for r in self.resources_of("Microsoft.Authorization/roleAssignments") if r["properties"]["roleDefinitionId"].endswith("ba92f5b4-2d11-453d-a403-e96b0029c9fe")]
+        self.assertIn(generated["id"], writer["id"])
+        self.assertIn(app["id"], writer["properties"]["principalId"])
 
     def test_public_ingress_and_optional_services(self):
         inputs = {"projectName": "test", "environment": "test", "deployWorkload": True,

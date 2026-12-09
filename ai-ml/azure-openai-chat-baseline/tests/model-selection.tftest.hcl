@@ -16,6 +16,10 @@ variables {
 run "existing_regional_models" {
   command = plan
   assert {
+    condition     = length(azurerm_storage_container.generated) == 0 && !contains(keys(azurerm_linux_web_app.main.app_settings), "DOCUMENT_EXPORT_AUDIENCE")
+    error_message = "Chat-only defaults must leave the export container and settings absent."
+  }
+  assert {
     condition = (
       azurerm_cognitive_account.openai.location == "eastus" &&
       azurerm_cognitive_deployment.gpt4.model[0].name == "gpt-4o" &&
@@ -27,6 +31,26 @@ run "existing_regional_models" {
       length(azurerm_log_analytics_workspace.main) == 1
     )
     error_message = "The existing regional model and monitoring defaults must remain usable."
+  }
+}
+
+run "private_document_export" {
+  command = plan
+  variables {
+    enable_private_endpoints = true
+    document_export_audience = "00000000-0000-0000-0000-000000000030"
+  }
+  assert {
+    condition = (
+      azurerm_storage_container.generated[0].container_access_type == "private" &&
+      azurerm_storage_container.generated[0].name == "generated-documents" &&
+      azurerm_linux_web_app.main.app_settings["DOCUMENT_EXPORT_CONTAINER"] == azurerm_storage_container.generated[0].name &&
+      azurerm_linux_web_app.main.app_settings["DOCUMENT_EXPORT_AUDIENCE"] == var.document_export_audience &&
+      azurerm_linux_web_app.main.app_settings["DOCUMENT_EXPORT_MODEL_VERSION"] == var.gpt_model_version &&
+      azurerm_role_assignment.app_service_to_storage.role_definition_name == "Storage Blob Data Contributor" &&
+      length(azurerm_private_endpoint.storage_blob) == 1
+    )
+    error_message = "Export needs private blob storage, write access, an authorized audience and model revision."
   }
 }
 

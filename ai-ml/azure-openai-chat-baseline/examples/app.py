@@ -81,6 +81,13 @@ def health():
     return jsonify({'status': 'healthy'}), 200
 
 
+@app.post('/api/documents')
+def export_document():
+    from word_export import export
+    return export(request, get_search_client, get_openai_client, credential,
+                  AZURE_OPENAI_DEPLOYMENT_NAME, AZURE_OPENAI_MODEL_NAME)
+
+
 @app.route('/api/chat', methods=['POST'])
 def chat():
     """

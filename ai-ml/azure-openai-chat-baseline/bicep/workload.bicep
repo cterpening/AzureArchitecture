@@ -7,6 +7,7 @@ type ModelDeployment = {
 param location string
 param tags object
 param openaiSkuName string
+param documentExportAudience string
 param chatModel ModelDeployment
 param embeddingModel ModelDeployment
 param searchSku string
@@ -156,6 +157,12 @@ resource blobContainers 'Microsoft.Storage/storageAccounts/blobServices/containe
   properties: { publicAccess: 'None' }
 }]
 
+resource generated 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' = if (!empty(documentExportAudience)) {
+  parent: blobs
+  name: 'generated-documents'
+  properties: { publicAccess: 'None' }
+}
+
 resource vault 'Microsoft.KeyVault/vaults@2023-07-01' = {
   name: 'kv-chat-${suffix}'
   location: location
@@ -247,7 +254,13 @@ resource app 'Microsoft.Web/sites@2023-12-01' = {
         { name: 'AZURE_STORAGE_CONTAINER_NAME', value: blobContainers[0].name }
         { name: 'SCM_DO_BUILD_DURING_DEPLOYMENT', value: 'true' }
         { name: 'ENABLE_ORYX_BUILD', value: 'true' }
-      ], enableContentSafety ? [
+      ], !empty(documentExportAudience) ? [
+        { name: 'DOCUMENT_EXPORT_AUDIENCE', value: documentExportAudience }
+        { name: 'DOCUMENT_EXPORT_TENANT_ID', value: tenant().tenantId }
+        { name: 'DOCUMENT_EXPORT_CONTAINER', value: generated!.name }
+        { name: 'DOCUMENT_EXPORT_BLOB_ENDPOINT', value: storage.properties.primaryEndpoints.blob }
+        { name: 'DOCUMENT_EXPORT_MODEL_VERSION', value: chatModel.version }
+      ] : [], enableContentSafety ? [
         { name: 'AZURE_CONTENT_SAFETY_ENDPOINT', value: safety!.properties.endpoint }
         { name: 'ENABLE_CONTENT_SAFETY', value: 'true' }
       ] : [], enableMonitoring ? [
@@ -263,6 +276,7 @@ module access './workload-access.bicep' = {
     appPrincipal: app.identity.principalId
     searchName: search.name
     storageName: storage.name
+    exportContainerName: !empty(documentExportAudience) ? generated!.name : ''
     openaiName: openai.name
     cosmosName: cosmos.name
     safetyName: enableContentSafety ? safety!.name : ''

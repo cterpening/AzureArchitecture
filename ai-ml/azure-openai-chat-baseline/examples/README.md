@@ -13,6 +13,8 @@ The application provides:
 
 ## Prerequisites
 
+The optional [Word export API and command-line client](../DOCUMENT_GENERATION.md) generate a cited document through the same Search and OpenAI clients used by chat.
+
 - Python 3.11 or later
 - Azure resources deployed (see parent README.md)
 - Managed identity configured with appropriate permissions

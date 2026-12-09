@@ -12,6 +12,8 @@ This starter hosts a Python chat application on App Service. For each message th
 
 The app uses Microsoft Entra credentials to call OpenAI, Search and Cosmos DB. Terraform also stores service keys in Key Vault for its key-based integration settings. Terraform enables both keys and role-based data access on Search. [Search authorization modes](https://learn.microsoft.com/en-us/azure/search/search-security-enable-roles)
 
+The optional [grounded Word export](DOCUMENT_GENERATION.md) uses the existing Search index and chat deployment. An authorized caller can download a cited Word brief and replay it from a private output container.
+
 ## Model selection
 
 The compatibility model is `gpt-4o` version `2024-11-20`. The local comparison uses `gpt-5.1` version `2025-11-13` in the same region and regional Standard deployment type. The app reads `AZURE_OPENAI_DEPLOYMENT_NAME` to route requests and `AZURE_OPENAI_MODEL_NAME` to select the supported request parameters. Terraform also declares `text-embedding-3-large` version `1`. The sample queries the Search index by text. Vector ingestion and retrieval require additional application configuration. [Regional model review and retirement dates](../MODEL_INVENTORY.md)

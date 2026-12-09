@@ -45,7 +45,14 @@ resource "azurerm_storage_account" "main" {
   tags = local.common_tags
 }
 
-# Storage Container for documents
+# Private outputs for optional grounded Word export
+resource "azurerm_storage_container" "generated" {
+  count                 = var.document_export_audience != "" ? 1 : 0
+  name                  = "generated-documents"
+  storage_account_name  = azurerm_storage_account.main.name
+  container_access_type = "private"
+}
+
 resource "azurerm_storage_container" "documents" {
   name                  = "documents"
   storage_account_name  = azurerm_storage_account.main.name

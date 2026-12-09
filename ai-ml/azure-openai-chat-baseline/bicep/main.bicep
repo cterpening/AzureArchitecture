@@ -6,6 +6,8 @@ param location string = 'eastus'
 param tags object = {}
 @description('Deploy the billable chat workload in addition to the existing resource group.')
 param deployWorkload bool = false
+@description('Optional single-tenant Entra API client ID with the Documents.Generate role. Empty disables Word export.')
+param documentExportAudience string = ''
 
 @allowed(['S0'])
 param openaiSkuName string = 'S0'
@@ -70,6 +72,7 @@ module workload './workload.bicep' = if (deployWorkload) {
       DataClassification: 'Confidential'
     }, commonTags)
     openaiSkuName: openaiSkuName
+    documentExportAudience: documentExportAudience
     chatModel: { name: gptModelName, version: gptModelVersion, alias: gptDeploymentName, capacity: gptDeploymentCapacity }
     embeddingModel: { name: embeddingModelName, version: embeddingModelVersion, alias: embeddingDeploymentName, capacity: embeddingDeploymentCapacity }
     searchSku: searchSku

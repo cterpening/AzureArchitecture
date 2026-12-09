@@ -40,7 +40,7 @@ resource "azurerm_linux_web_app" "main" {
     ftps_state = "FtpsOnly"
   }
 
-  app_settings = {
+  app_settings = merge({
     # Azure OpenAI Configuration
     "AZURE_OPENAI_ENDPOINT"             = azurerm_cognitive_account.openai.endpoint
     "AZURE_OPENAI_API_VERSION"          = "v1"
@@ -89,7 +89,13 @@ resource "azurerm_linux_web_app" "main" {
     # Python specific
     "SCM_DO_BUILD_DURING_DEPLOYMENT" = "true"
     "ENABLE_ORYX_BUILD"              = "true"
-  }
+    }, var.document_export_audience != "" ? {
+    DOCUMENT_EXPORT_AUDIENCE      = var.document_export_audience
+    DOCUMENT_EXPORT_TENANT_ID     = data.azurerm_client_config.current.tenant_id
+    DOCUMENT_EXPORT_CONTAINER     = azurerm_storage_container.generated[0].name
+    DOCUMENT_EXPORT_BLOB_ENDPOINT = azurerm_storage_account.main.primary_blob_endpoint
+    DOCUMENT_EXPORT_MODEL_VERSION = var.gpt_model_version
+  } : {})
 
   identity {
     type = "SystemAssigned"

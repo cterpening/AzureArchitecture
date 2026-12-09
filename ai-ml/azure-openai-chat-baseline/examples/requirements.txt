@@ -15,6 +15,10 @@ azure-monitor-opentelemetry==1.8.12
 # OpenAI
 openai==3.66.0
 
+# Grounded Word export
+python-docx>=1.2,<2
+PyJWT[crypto]>=2.10,<3
+
 # Utilities
 python-dotenv>=1.2.2
 requests>=2.33.0
