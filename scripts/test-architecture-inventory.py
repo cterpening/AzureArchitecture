@@ -190,6 +190,17 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(inventory.coverage_table(data), inventory.INDEX.with_name(
             "architecture-center-coverage.md").read_text(encoding="utf-8"))
 
+    def test_no_matching_starter_list_contains_only_current_unmatched_articles(self):
+        data = json.loads(inventory.INDEX.read_text(encoding="utf-8"))
+        expected = {r["url"] for r in data["articles"] if r["kind"] == "architecture"
+                    and r["implementation"] == "planned"
+                    and r.get("scenario_review", {}).get("outcome") == "no_matching_starter_found"}
+        section = inventory.coverage_table(data).split("## Articles with no matching starter\n", 1)[1]
+        table = section.split("\n## ", 1)[0]
+        links = [line.split("](", 1)[1].split(")", 1)[0] for line in table.splitlines() if line.startswith("| [")]
+        self.assertCountEqual(links, expected)
+        self.assertIn(f"**{len(expected)} articles**", table)
+
 
 if __name__ == "__main__":
     unittest.main()
