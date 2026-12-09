@@ -109,6 +109,12 @@ class InventoryTests(unittest.TestCase):
                 self.assertIn(verified["catalog_id"], row["catalog_ids"])
                 for lang in ("terraform", "bicep"):
                     self.assertTrue(all((inventory.ROOT / file).is_file() for file in verified[lang]))
+                    if proof := assessment.get("verification"):
+                        test = (inventory.ROOT / proof[f"{lang}_test"]).resolve()
+                        self.assertTrue(test.is_file() and any(test.is_relative_to((inventory.ROOT / p).resolve())
+                                                            for p in assessment["candidate_paths"]))
+                        self.assertRegex(proof["evidence_commit"], r"^[0-9a-f]{40}$")
+
     def test_verified_subset_requires_language_specific_evidence(self):
         url = inventory.CENTER + "example-scenario/test"
         old_url = inventory.CENTER + "old-source"

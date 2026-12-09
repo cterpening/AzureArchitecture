@@ -407,7 +407,14 @@ def coverage_table(data):
             candidates = ", ".join(f"[{path}](../{path}/)" for path in assessment["candidate_paths"])
             label = labels[assessment["outcome"]]
             title = row["title"].split(" - Azure Architecture Center")[0].replace("|", "\\|")
-            lines.append(f"| [{title}]({row['url']}) | {label} {candidates} | {assessment['assessment']} |")
+            comparison = assessment["assessment"]
+            verification = assessment.get("verification")
+            if verification:
+                comparison += (f" The {verification['date']} review exercised "
+                               f"[Terraform](../{verification['terraform_test']}) and "
+                               f"[Bicep](../{verification['bicep_test']}) "
+                               f"at `{verification['evidence_commit'][:8]}`.")
+            lines.append(f"| [{title}]({row['url']}) | {label} {candidates} | {comparison} |")
     reviewed = [row for row in data["catalog"] if "source_review" in row]
     if reviewed:
         lines.extend(["", "## Historical sources with no verified replacement", "",
