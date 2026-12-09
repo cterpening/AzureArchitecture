@@ -126,3 +126,27 @@ resource diagKv 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
 
 output databricksWorkspaceUrl string = databricks.properties.workspaceUrl
 output storageAccountId string = storage.id
+
+@description('Optional Databricks job registration, its managed identity and pipeline configuration.')
+param taxiJob {
+  identityId: string
+  cliVersion: string
+  name: string
+  clusterId: string
+  runAsApplicationId: string
+  brokerReceiverObjectId: string?
+  configuration: object
+}?
+
+module taxiRegistration '../../databricks-delta-lake/taxi-stream/registration.json' = if (taxiJob != null) {
+  name: 'register-taxi-stream'
+  params: {
+    location: location
+    workspaceHost: databricks.properties.workspaceUrl!
+    publisher: loadTextContent('../../databricks-delta-lake/taxi-stream/register.py')
+    notebook: loadTextContent('../../databricks-delta-lake/taxi-stream/pipeline.py')
+    settings: taxiJob!
+  }
+}
+
+output taxiJobId int? = taxiJob != null ? taxiRegistration!.outputs.jobId : null

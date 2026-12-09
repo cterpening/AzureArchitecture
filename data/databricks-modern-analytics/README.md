@@ -1,5 +1,7 @@
 # Modern Analytics with Azure Databricks
 
+The [taxi streaming and Delta ETL guide](../databricks-delta-lake/taxi-stream/README.md) covers the optional versioned job, two Event Hubs feeds, independent checkpoints, neighborhood serving tables, and the local Spark/Cosmos replay test.
+
 **Pattern #263** | Category: `data` | CAF-compliant
 
 ## Overview

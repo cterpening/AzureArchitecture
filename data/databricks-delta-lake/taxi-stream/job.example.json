@@ -1,0 +1,26 @@
+{
+  "identityId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/ops/providers/Microsoft.ManagedIdentity/userAssignedIdentities/dbx-publisher",
+  "cliVersion": "2.77.0",
+  "name": "taxi-stream-dev",
+  "clusterId": "0000-000000-example",
+  "runAsApplicationId": "00000000-0000-0000-0000-000000000002",
+  "brokerReceiverObjectId": "00000000-0000-0000-0000-000000000003",
+  "configuration": {
+    "mode": "eventhubs",
+    "namespace": "replace-with-unique-namespace",
+    "rides_hub": "rides",
+    "fares_hub": "fares",
+    "credential": "taxi-source",
+    "zones": "/Volumes/demo/taxi/landing/neighborhoods.csv",
+    "bronze": "/Volumes/demo/taxi/bronze/raw",
+    "silver": "/Volumes/demo/taxi/silver/curated",
+    "gold": "/Volumes/demo/taxi/gold/serving",
+    "checkpoints": "/Volumes/demo/taxi/bronze/checkpoints",
+    "cosmos": {
+      "endpoint": "https://replace-with-account.documents.azure.com:443/",
+      "database": "taxi",
+      "container": "trips",
+      "credential": "taxi-sink"
+    }
+  }
+}

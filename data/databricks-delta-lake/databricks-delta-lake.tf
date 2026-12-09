@@ -143,14 +143,26 @@ resource "azurerm_key_vault" "main" {
   tags                       = local.common_tags
 }
 
+moved {
+  from = azurerm_role_assignment.dbw_kv_reader
+  to   = azurerm_role_assignment.dbw_kv_reader[0]
+}
+
 resource "azurerm_role_assignment" "dbw_kv_reader" {
+  count                = var.data_principal_id == null ? 0 : 1
   scope                = azurerm_key_vault.main.id
   role_definition_name = "Key Vault Secrets User"
-  principal_id         = azurerm_databricks_workspace.main.storage_account_identity[0].principal_id
+  principal_id         = var.data_principal_id
+}
+
+moved {
+  from = azurerm_role_assignment.dbw_storage_contributor
+  to   = azurerm_role_assignment.dbw_storage_contributor[0]
 }
 
 resource "azurerm_role_assignment" "dbw_storage_contributor" {
+  count                = var.data_principal_id == null ? 0 : 1
   scope                = azurerm_storage_account.delta.id
   role_definition_name = "Storage Blob Data Contributor"
-  principal_id         = azurerm_databricks_workspace.main.storage_account_identity[0].principal_id
+  principal_id         = var.data_principal_id
 }

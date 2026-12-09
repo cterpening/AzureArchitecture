@@ -1,0 +1,128 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "type": "string"
+    },
+    "workspaceHost": {
+      "type": "string"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "notebook": {
+      "type": "string"
+    },
+    "settings": {
+      "type": "object"
+    }
+  },
+  "resources": [
+    {
+      "condition": "[variables('managedHubs')]",
+      "type": "Microsoft.EventHub/namespaces",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('namespace')]",
+      "location": "[parameters('location')]",
+      "sku": {
+        "name": "Standard",
+        "tier": "Standard",
+        "capacity": 1
+      },
+      "properties": {
+        "disableLocalAuth": true,
+        "minimumTlsVersion": "1.2"
+      }
+    },
+    {
+      "condition": "[variables('managedHubs')]",
+      "type": "Microsoft.EventHub/namespaces/eventhubs",
+      "apiVersion": "2024-01-01",
+      "copy": {
+        "name": "taxiHubs",
+        "count": 2
+      },
+      "name": "[format('{0}/{1}', variables('namespace'), variables('hubs')[copyIndex()])]",
+      "dependsOn": [
+        "[resourceId('Microsoft.EventHub/namespaces', variables('namespace'))]"
+      ],
+      "properties": {
+        "partitionCount": 2,
+        "retentionDescription": {
+          "cleanupPolicy": "Delete",
+          "retentionTimeInHours": 24
+        }
+      }
+    },
+    {
+      "condition": "[variables('managedHubs')]",
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "copy": {
+        "name": "taxiReaders",
+        "count": 2
+      },
+      "name": "[guid(resourceId('Microsoft.EventHub/namespaces/eventhubs', variables('namespace'), variables('hubs')[copyIndex()]), coalesce(tryGet(parameters('settings'), 'brokerReceiverObjectId'), ''), 'taxi-read')]",
+      "scope": "[format('Microsoft.EventHub/namespaces/{0}/eventhubs/{1}', variables('namespace'), variables('hubs')[copyIndex()])]",
+      "dependsOn": [
+        "[resourceId('Microsoft.EventHub/namespaces/eventhubs', variables('namespace'), variables('hubs')[copyIndex()])]"
+      ],
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'a638d3c7-ab3a-418d-83e6-5f17a39d4fde')]",
+        "principalId": "[tryGet(parameters('settings'), 'brokerReceiverObjectId')]",
+        "principalType": "ServicePrincipal"
+      }
+    },
+    {
+      "type": "Microsoft.Resources/deploymentScripts",
+      "apiVersion": "2023-08-01",
+      "name": "taxi-stream-registration",
+      "location": "[parameters('location')]",
+      "kind": "AzureCLI",
+      "identity": {
+        "type": "UserAssigned",
+        "userAssignedIdentities": {
+          "[parameters('settings').identityId]": {}
+        }
+      },
+      "properties": {
+        "azCliVersion": "[parameters('settings').cliVersion]",
+        "timeout": "PT15M",
+        "retentionInterval": "P1D",
+        "cleanupPreference": "Always",
+        "forceUpdateTag": "[guid(parameters('workspaceHost'), string(parameters('settings')), parameters('publisher'), parameters('notebook'))]",
+        "environmentVariables": [
+          {
+            "name": "WORKSPACE_HOST",
+            "value": "[parameters('workspaceHost')]"
+          },
+          {
+            "name": "JOB_SETTINGS",
+            "value": "[string(parameters('settings'))]"
+          },
+          {
+            "name": "NOTEBOOK_SOURCE",
+            "value": "[parameters('notebook')]"
+          },
+          {
+            "name": "REGISTER_SOURCE",
+            "value": "[parameters('publisher')]"
+          }
+        ],
+        "scriptContent": "set -eu\nprintf '%s' \"$REGISTER_SOURCE\" > /tmp/register-taxi-job.py\npython3 /tmp/register-taxi-job.py"
+      }
+    }
+  ],
+  "outputs": {
+    "jobId": {
+      "type": "int",
+      "value": "[reference(resourceId('Microsoft.Resources/deploymentScripts','taxi-stream-registration'),'2023-08-01').outputs.jobId]"
+    }
+  },
+  "variables": {
+    "managedHubs": "[and(equals(parameters('settings').configuration.mode, 'eventhubs'), not(empty(tryGet(parameters('settings'), 'brokerReceiverObjectId'))))]",
+    "namespace": "[coalesce(tryGet(parameters('settings').configuration, 'namespace'), 'unused-namespace')]",
+    "hubs": "[createArray(coalesce(tryGet(parameters('settings').configuration, 'rides_hub'), 'rides'), coalesce(tryGet(parameters('settings').configuration, 'fares_hub'), 'fares'))]"
+  }
+}

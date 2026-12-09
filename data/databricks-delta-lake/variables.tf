@@ -55,3 +55,9 @@ variable "tags" {
   type    = map(string)
   default = {}
 }
+
+variable "data_principal_id" {
+  description = "Optional workload principal object ID for the existing Key Vault secrets and data lake roles."
+  type        = string
+  default     = null
+}

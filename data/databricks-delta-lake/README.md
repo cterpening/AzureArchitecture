@@ -1,5 +1,7 @@
 # Azure Databricks Delta Lake
 
+The [taxi streaming and Delta ETL guide](taxi-stream/README.md) covers the optional versioned job, two Event Hubs feeds, independent checkpoints, neighborhood serving tables, and the local Spark/Cosmos replay test.
+
 ## Summary
 
 Implements the [Azure Databricks Delta Lake](https://learn.microsoft.com/en-us/azure/databricks/delta/) analytics pattern — Azure Databricks Premium workspace with VNet injection, ADLS Gen2 Delta Lake storage organized in bronze/silver/gold medallion architecture, Key Vault for secrets, and diagnostic logs to Log Analytics.
@@ -75,8 +77,7 @@ az deployment group create \
 ## Security Considerations
 
 - Workspace is VNet-injected — clusters are not publicly addressable
-- Key Vault RBAC mode; workspace storage identity assigned `Key Vault Secrets User`
-- ADLS Gen2 access via storage account identity RBAC (`Storage Blob Data Contributor`)
+- Key Vault uses RBAC. Terraform grants the workload identity Key Vault Secrets User and Storage Blob Data Contributor when you supply its object ID in `data_principal_id`.
 - TLS 1.2 minimum enforced on storage
 
 ## Cost Considerations

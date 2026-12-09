@@ -248,3 +248,27 @@ output deltaStorageAccountName string = deltaStorage.name
 output deltaStorageDfsEndpoint string = deltaStorage.properties.primaryEndpoints.dfs
 output keyVaultUri string = keyVault.properties.vaultUri
 output logAnalyticsWorkspaceId string = logAnalytics.id
+
+@description('Optional Databricks job registration, its managed identity and pipeline configuration.')
+param taxiJob {
+  identityId: string
+  cliVersion: string
+  name: string
+  clusterId: string
+  runAsApplicationId: string
+  brokerReceiverObjectId: string?
+  configuration: object
+}?
+
+module taxiRegistration '../taxi-stream/registration.json' = if (taxiJob != null) {
+  name: 'register-taxi-stream'
+  params: {
+    location: location
+    workspaceHost: databricksWorkspace.properties.workspaceUrl!
+    publisher: loadTextContent('../taxi-stream/register.py')
+    notebook: loadTextContent('../taxi-stream/pipeline.py')
+    settings: taxiJob!
+  }
+}
+
+output taxiJobId int? = taxiJob != null ? taxiRegistration!.outputs.jobId : null
