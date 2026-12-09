@@ -94,6 +94,47 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(json.loads(report.read_text())["status"], "incomplete")
             self.assertNotIn("absent_from_complete_indexes_review", json.loads(report.read_text()))
 
+    def test_scenario_review_language_and_origin_are_independent(self):
+        records = json.loads(inventory.REVIEWS.read_text(encoding="utf-8"))
+        self.assertEqual(len(records["articles"]), records["baseline_scenarios_reviewed"])
+        data = json.loads(inventory.INDEX.read_text(encoding="utf-8"))
+        reviewed = {row["id"]: row for row in data["articles"] if "scenario_review" in row}
+        current = {row["id"] for row in data["articles"] if row["kind"] == "architecture"}
+        self.assertEqual(set(reviewed), current.intersection(records["articles"]))
+        for key, row in reviewed.items():
+            assessment = records["articles"][key]
+            self.assertEqual(assessment, row["scenario_review"])
+            verified = assessment.get("verified_implementation")
+            if verified:
+                self.assertIn(verified["catalog_id"], row["catalog_ids"])
+                for lang in ("terraform", "bicep"):
+                    self.assertTrue(all((inventory.ROOT / file).is_file() for file in verified[lang]))
+    def test_verified_subset_requires_language_specific_evidence(self):
+        url = inventory.CENTER + "example-scenario/test"
+        old_url = inventory.CENTER + "old-source"
+        docs = {url: {"canonical": url, "document_id": "test", "topic": "example-scenario", "http_status": 200},
+                old_url: {"http_status": 404}}
+        catalog = {"case": {"catalog_id": "case", "path": "network/case", "origin": "unspecified",
+                            "source": old_url}}
+        proof = {"catalog_id": "case", "terraform": ["network/case/main.tf"], "bicep": []}
+        assessment = {"candidate_paths": ["network/case"], "verified_implementation": proof}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(inventory, "ROOT", Path(tmp)):
+            folder = Path(tmp) / "network/case"
+            folder.mkdir(parents=True)
+            (folder / "main.tf").write_text("", encoding="utf-8")
+            (folder / "main.bicep").write_text("", encoding="utf-8")
+            def run():
+                return inventory.manifest({url: "A"}, 1, {url: "A"}, {}, 1, catalog, docs, None,
+                                          {"scenario_reviews": {"aac-test": assessment}})
+            data = run()
+            row = data["articles"][0]
+            self.assertEqual((row["terraform"], row["bicep"]), ("entry_present", "planned"))
+            self.assertEqual(row["source_catalog_ids"], [])
+            self.assertEqual(data["catalog"][0]["source_status"], "source_not_found")
+            (folder / "main.tf").unlink()
+            with self.assertRaises(inventory.Incomplete):
+                run()
+
     def test_checked_in_coverage_is_consistent(self):
         data = json.loads(inventory.INDEX.read_text(encoding="utf-8"))
         ids = {r["id"] for r in data["articles"]}
@@ -105,7 +146,11 @@ class InventoryTests(unittest.TestCase):
             self.assertTrue(set(r["catalog_ids"]) <= catalog.keys())
             if r["kind"] == "architecture":
                 for lang in ("terraform", "bicep"):
-                    found = any(catalog[k]["entry_points"][lang] for k in r["catalog_ids"])
+                    source_ids = r.get("source_catalog_ids", r["catalog_ids"])
+                    found = any(catalog[k]["entry_points"][lang] for k in source_ids)
+                    subset = r.get("scenario_review", {}).get("verified_implementation", {})
+                    if subset.get(lang):
+                        found = bool(catalog[subset["catalog_id"]]["entry_points"][lang]) or found
                     self.assertEqual(r[lang], "entry_present" if found else "planned")
         self.assertEqual(inventory.coverage_table(data), inventory.INDEX.with_name(
             "architecture-center-coverage.md").read_text(encoding="utf-8"))

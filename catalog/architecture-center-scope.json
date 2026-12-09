@@ -91,16 +91,94 @@
       "relationship": "scope_mismatch",
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end",
       "reason": "The starter provisions Synapse resources. The current end-to-end Microsoft article describes Fabric workloads."
-    }
-  },
-  "related_starters": {
-    "ai-ml/guide/generative-ai-gateway": {
-      "ai-ml/openai-apim-gateway": "The existing API Management starter fronts Azure OpenAI, but its catalog source returns 404. Compare its gateway policies with the current Foundry design before assigning canonical coverage."
     },
-    "reference-architectures/containers/aks-multi-region/aks-multi-cluster": {
-      "disaster-recovery/aks-cross-region": "This uncatalogued starter provisions two AKS clusters, a replicated registry and priority DNS routing. Its README source returns 404. The current Microsoft baseline needs a distinct topology comparison."
+    "ai-ml-aks-azure-ai-foundry": {
+      "relationship": "scope_mismatch",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-landing-zone",
+      "reason": "The starter uses an AKS workload with Foundry models. The current article places the App Service chat and Foundry Agent Service workload in an Azure landing zone."
+    },
+    "ai-ml-azure-ai-foundry-agent-baseline": {
+      "relationship": "scope_mismatch",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-landing-zone",
+      "reason": "The starter provisions an AI workspace, inference and search. Its code does not establish the current article's App Service chat and platform/workload landing-zone boundary."
+    },
+    "compute-aks-secure-baseline-pci": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/aks/pci-intro",
+      "reason": "The redirect is an AKS product-series introduction for PCI DSS. It supports the subject of the starter but is outside the current Architecture Center index."
+    },
+    "compute-azure-virtual-desktop": {
+      "relationship": "related_guidance",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/landing-zones/azure-virtual-desktop/design-guide",
+      "reason": "A regional Azure Virtual Desktop host pool, session VMs and FSLogix storage implement only a portion of the destination's broad landing-zone design guide."
+    },
+    "data-cosmos-db-multi-region": {
+      "relationship": "related_guidance",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/database-get-started",
+      "reason": "The destination is a database architecture starting page. It does not establish a specific Cosmos DB regional topology."
+    },
+    "devops-cicd-pipeline-azure-devops": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/architectures/devops-pipelines-baseline-architecture",
+      "reason": "The Azure DevOps product's baseline pipeline architecture is relevant to the starter. The current destination is outside the Architecture Center."
+    },
+    "hybrid-azure-vmware-solution": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/azure-vmware-solution/strategy",
+      "reason": "The destination is a Cloud Adoption Framework strategy page. It does not establish the topology of the starter's AVS private cloud."
+    },
+    "industry-gaming-backend-services": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/gaming/azure",
+      "reason": "The gaming documentation landing page does not establish a replacement for the original multiplayer backend reference."
+    },
+    "industry-iot-hub-architecture": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/iot/iot-introduction",
+      "reason": "The IoT product introduction describes many services. It does not identify the original IoT Hub deployment architecture."
+    },
+    "industry-sap-on-azure": {
+      "relationship": "external_reference",
+      "canonical_url": "https://azure.microsoft.com/en-us/solutions/sap",
+      "reason": "The destination is the Azure commercial SAP solution overview. It cannot establish equivalence to an individual SAP workload design."
+    },
+    "integration-serverless-api": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-get-started",
+      "reason": "The current destination is a Functions getting-started guide. It does not describe the starter's API Management, Functions and Cosmos DB design."
+    },
+    "integration-service-bus-messaging": {
+      "relationship": "scope_mismatch",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/integration/queues-events",
+      "reason": "The starter provisions Service Bus queues, topics and subscribers. The current article integrates back-end systems with workflow orchestration, a gateway, a broker and events."
+    },
+    "reliability-mission-critical-baseline": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/well-architected/mission-critical/mission-critical-overview",
+      "reason": "The current Well-Architected mission-critical overview provides reliability guidance across workloads, rather than a specific Architecture Center implementation."
+    },
+    "ai-ml-ai-foundry-llm-fine-tuning": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/foundry-classic/concepts/fine-tuning-overview",
+      "reason": "The README's cited fine-tuning overview is now product documentation for Foundry (classic). It is not an Architecture Center implementation."
+    },
+    "reliability-mission-critical-web": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/well-architected/mission-critical/mission-critical-overview",
+      "reason": "The README points to an old AKS mission-critical page. The current Well-Architected overview is broader and the starter deploys a web tier."
+    },
+    "security-pim": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure",
+      "reason": "The cited Microsoft Entra product guide describes configuring PIM. The starter provisions supporting infrastructure and does not implement an Architecture Center design."
+    },
+    "security-zero-trust-access": {
+      "relationship": "related_guidance",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/security/security-get-started",
+      "reason": "The current destination is the security design starting page. It does not specify a discrete Zero Trust network topology."
     }
   },
+  "related_starters": {},
   "unresolved_sources": {
     "ai-ml-openai-apim-gateway": {
       "original_source": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-architecture",
@@ -174,6 +252,42 @@
       "reason": "The product guide covers hosting and API integration. The starter creates the Static Web Apps host and optionally its custom domain. It supplies no API backend.",
       "reviewed_on": "2026-12-08",
       "candidate_document_id": "67ef84a6-1076-d717-54da-4ed62b322c45"
+    },
+    "ai-ml-aml-batch-inference": {
+      "original_source": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/machine-learning-batch",
+      "candidate_kind": "Product guidance",
+      "candidate_title": "Azure Machine Learning batch endpoints",
+      "candidate_url": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints-batch",
+      "reason": "The current product guidance describes batch endpoints. It does not establish a successor to the legacy batch-scoring architecture URL.",
+      "reviewed_on": "2026-12-08",
+      "candidate_document_id": "9fc83726-9bd0-725c-8f4e-b87bd4feeb9c"
+    },
+    "disaster-recovery-aks-cross-region": {
+      "original_source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/aks-multi-region",
+      "candidate_kind": "Architecture variant",
+      "candidate_title": "AKS baseline for multiregion clusters",
+      "candidate_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-multi-region/aks-multi-cluster",
+      "reason": "Terraform implements the regional cluster subset. The recorded source has no redirect or document identity establishing that it was this article.",
+      "reviewed_on": "2026-12-08",
+      "candidate_document_id": "af2806b1-1264-2775-4cce-083303e75b49"
+    },
+    "disaster-recovery-sql-auto-failover": {
+      "original_source": "https://learn.microsoft.com/en-us/azure/architecture/solutions/sql-failover-group",
+      "candidate_kind": "Product guidance",
+      "candidate_title": "Azure SQL Database failover groups",
+      "candidate_url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/failover-group-sql-db",
+      "reason": "The starter and product guide cover failover groups. The guide provides no verified continuity with the original Architecture Center URL.",
+      "reviewed_on": "2026-12-08",
+      "candidate_document_id": "c562f617-b2b6-c5d1-9aff-c838c2dd350e"
+    },
+    "data-fabric-real-time-analytics": {
+      "original_source": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start",
+      "candidate_kind": "Design guidance",
+      "candidate_title": "Choose a Fabric deployment pattern",
+      "candidate_url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/fabric-deployment-patterns",
+      "reason": "The two Fabric starters share a missing historical URL. The current deployment-patterns guide does not describe the real-time Event Hubs ingestion starter.",
+      "reviewed_on": "2026-12-08",
+      "candidate_document_id": "89d7b8e7-5636-e7f9-a7e6-47f56abbc304"
     }
   }
 }

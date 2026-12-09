@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "catalog/architecture-center-inventory.json"
 DECISIONS = ROOT / "catalog/architecture-center-scope.json"
 CATALOG = ROOT / "catalog/azure-architecture-catalog.yaml"
+REVIEWS = ROOT / "catalog/architecture-scenario-reviews.json"
 BASE = "https://learn.microsoft.com"
 CENTER = BASE + "/en-us/azure/architecture/"
 TOC = CENTER + "toc.json"
@@ -238,15 +239,20 @@ def manifest(browse, pages, toc, external, occurrences, catalog, resolved, previ
             if result.get("http_status") != 200 or not canonical:
                 item["http_status"] = result.get("http_status")
                 status = "source_not_found" if result.get("http_status") in (404, 410) else "source_unavailable"
-            elif canonical in by_url and matches.get(row["catalog_id"], {}).get("canonical_url") == canonical:
+            elif matches.get(row["catalog_id"], {}).get("canonical_url") == canonical:
                 decision = matches[row["catalog_id"]]
                 item["scope_note"] = decision["reason"]
-                if decision["relationship"] == "partial_variant":
+                if decision["relationship"] == "external_reference":
+                    status = "reviewed_external_reference"
+                elif decision["relationship"] == "related_guidance":
+                    status = "reviewed_guidance_reference"
+                elif decision["relationship"] == "partial_variant" and canonical in by_url:
                     status = "reviewed_redirect_variant" if canonical != link else "source_matched"
                     by_url[canonical]["catalog_ids"].append(row["catalog_id"])
                 else:
                     status = "scope_mismatch"
-                    by_url[canonical].setdefault("scope_mismatch_ids", []).append(row["catalog_id"])
+                    if canonical in by_url:
+                        by_url[canonical].setdefault("scope_mismatch_ids", []).append(row["catalog_id"])
             elif canonical != link:
                 status = "redirect_review"
                 if canonical in by_url:
@@ -291,11 +297,31 @@ def manifest(browse, pages, toc, external, occurrences, catalog, resolved, previ
         row["kind"] = ("architecture" if topic in ARCHITECTURE_TOPICS or row["url"][len(CENTER):] in scoped else
                        "navigation" if topic in NAVIGATION_TOPICS else "guidance")
         if row["kind"] == "architecture":
+            source_ids = list(row["catalog_ids"])
+            reviewed_languages = {}
+            assessment = decisions.get("scenario_reviews", {}).get(row["id"])
+            if assessment:
+                row["scenario_review"] = assessment
+                verified = assessment.get("verified_implementation")
+                if verified:
+                    cid = verified["catalog_id"]
+                    if cid not in catalog or catalog[cid]["path"] not in assessment["candidate_paths"]:
+                        raise Incomplete(f"Unknown reviewed starter for {row['id']}: {cid}")
+                    for lang in ("terraform", "bicep"):
+                        evidence = verified[lang]
+                        for path in evidence:
+                            file = (ROOT / path).resolve()
+                            folder = (ROOT / catalog[cid]["path"]).resolve()
+                            if not file.is_relative_to(folder) or not file.is_file():
+                                raise Incomplete(f"Missing reviewed {lang} evidence for {cid}: {path}")
+                        reviewed_languages[lang] = bool(evidence and catalog_paths[cid][lang])
+                    if cid not in source_ids:
+                        row["catalog_ids"].append(cid)
+                    row["source_catalog_ids"] = source_ids
             row["implementation"] = "catalog_mapped" if row["catalog_ids"] else "planned"
             for language in ("terraform", "bicep"):
-                row[language] = "entry_present" if any(
-                    catalog_paths[cid][language] for cid in row["catalog_ids"]
-                ) else "planned"
+                present = any(catalog_paths[cid][language] for cid in source_ids) or reviewed_languages.get(language)
+                row[language] = "entry_present" if present else "planned"
         else:
             row["implementation"] = "guidance_mapped" if row["catalog_ids"] else "not_applicable"
     counts = {"browse_count": len(browse), "browse_pages": pages, "toc_href_occurrences": occurrences,
@@ -332,8 +358,9 @@ def coverage_table(data):
         f"The scope review identified **{len(articles)} architecture or implementation scenarios**. "
         f"Of these, **{counts['article_status'].get('catalog_mapped', 0)}** have an associated catalog starter and "
         f"**{counts['article_status'].get('planned', 0)}** need a confirmed implementation mapping. "
-        "A planned entry identifies a gap in source-linked coverage. Similar custom or uncatalogued code may exist. "
-        "Terraform and Bicep columns show checked-in entry files. Test and deployment evidence belongs to each starter.", "",
+        "Planned entries have no verified implementation for that language. Source-matched starters are shown "
+        "by entry file. Independently reviewed infrastructure subsets are credited only for languages with "
+        "supporting code. Test and deployment evidence belongs to each starter.", "",
         "The [private inventory](architecture-center-inventory.json) includes every article, its stable ID, "
         "both source indexes, guidance-only records, the catalog source resolution for every starter ID, "
         "and uncatalogued folders. [Reconciliation method and commands](site-coverage.md#private-architecture-center-inventory)", "",
@@ -345,10 +372,25 @@ def coverage_table(data):
         starters = ", ".join(f"[{key}](../{rows[key]['path']}/)" for key in row["catalog_ids"])
         states = ["Entry present" if row[lang] == "entry_present" else "Planned" for lang in ("terraform", "bicep")]
         lines.append(f"| [{title}]({row['url']}) | {states[0]} | {states[1]} | {starters or '—'} |")
-    lines.extend(["", "## Existing starters to compare before implementing a gap", ""])
-    for row in articles:
-        for path, reason in row.get("related_starters_for_review", {}).items():
-            lines.append(f"- [{path}](../{path}/) — {reason} [Microsoft article]({row['url']})")
+    assessed = [row for row in articles if "scenario_review" in row]
+    if assessed:
+        lines.extend(["", "## Implementation comparisons", "",
+                      f"The 8 December 2026 review examined {len(assessed)} previously open scenarios. "
+                      "An infrastructure subset identifies the features present in checked-in code. "
+                      "It leaves the starter's historical source and origin intact. "
+                      "[Machine-readable decisions](architecture-scenario-reviews.json), "
+                      "[starter provenance](starter-provenance-review.json), "
+                      "[quarterly changelog](quarterly-architecture-center-review.md)", "",
+                      "| Microsoft article | Existing starter assessment | Comparison |",
+                      "| --- | --- | --- |"])
+        labels = {"verified_infrastructure_subset": "Verified infrastructure subset",
+                  "related_only": "Related code", "no_matching_starter_found": "No matching starter found"}
+        for row in assessed:
+            assessment = row["scenario_review"]
+            candidates = ", ".join(f"[{path}](../{path}/)" for path in assessment["candidate_paths"])
+            label = labels[assessment["outcome"]]
+            title = row["title"].split(" - Azure Architecture Center")[0].replace("|", "\\|")
+            lines.append(f"| [{title}]({row['url']}) | {label} {candidates} | {assessment['assessment']} |")
     reviewed = [row for row in data["catalog"] if "source_review" in row]
     if reviewed:
         lines.extend(["", "## Historical sources with no verified replacement", "",
@@ -425,6 +467,7 @@ def main():
         with ThreadPoolExecutor(max_workers=10) as executor:
             resolved = dict(zip(urls, executor.map(resolve, urls)))
         decisions = json.loads(DECISIONS.read_text(encoding="utf-8"))
+        decisions["scenario_reviews"] = json.loads(REVIEWS.read_text(encoding="utf-8"))["articles"]
         data = manifest(browse, pages, toc, external, occurrences, catalog, resolved, old, decisions, extra)
         report = {"status": "complete", "counts": data["counts"], **(changes(old, data) if old else {})}
         if args.write:

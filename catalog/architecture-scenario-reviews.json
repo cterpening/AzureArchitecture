@@ -1,0 +1,1455 @@
+{
+  "reviewed": "2026-12-08",
+  "baseline_scenarios_reviewed": 187,
+  "method": "Compared the scope and workflow of each previously unmapped official article with the 269 active starter directories, including source citations, Terraform resources, Bicep templates and workload artifacts. Candidate folders identify related code. Positive findings list the language-specific files implementing the core topology. Partial implementation is independent of authorship or the starter's original source URL. Empty candidate lists record that this review located no matching starter.",
+  "articles": {
+    "aac-017ca009-3444-6aa3-b813-f93750771a92": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/ai-inferencing-on-azure-iaas",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No starter couples Silk virtual SAN storage with Azure GPU virtual machines for inference."
+    },
+    "aac-8baf9729-fadf-83d7-e449-50a1b98e8159": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/analyze-video-computer-vision-machine-learning",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "ai-ml/azure-video-indexer"
+      ],
+      "assessment": "Video Indexer provisions the service and storage. The scenario combines video computer vision with a separately trained Machine Learning model."
+    },
+    "aac-42ea5718-f3a7-f0fc-f63c-3a05dcbcf928": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/automate-document-classification-durable-functions",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "compute/functions-durable"
+      ],
+      "assessment": "The Functions host does not supply the durable document ingestion, classification and routing workflow."
+    },
+    "aac-905c2453-9ffd-19e6-8d14-01275ffaa9bf": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/automate-pdf-forms-processing",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "ai-ml/document-intelligence-pipeline"
+      ],
+      "assessment": "The starter adds OpenAI and Search to document storage. The article processes emailed PDFs with Logic Apps, Functions and Cosmos DB."
+    },
+    "aac-ce24af64-f610-bbff-732d-cf7cea04053d": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-azure-machine-learning-inference",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "ai-ml/aml-batch-inference"
+      ],
+      "assessment": "The batch endpoint starter does not establish the private AKS online inference plane and controlled model promotion."
+    },
+    "aac-31d79e7e-ab5d-94cd-642e-14625aac5066": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-landing-zone",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "ai-ml/azure-ai-foundry-agent-baseline",
+        "ai-ml/aks-azure-ai-foundry"
+      ],
+      "assessment": "The first provisions a workspace and models. The second uses AKS. Neither establishes the Foundry Agent Service and App Service chat workload across the landing-zone boundary."
+    },
+    "aac-1391e258-4196-73f1-4696-18054d301cce": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/basic-microsoft-foundry-chat",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "ai-ml/azure-openai-chat-baseline"
+      ],
+      "assessment": "The starter includes chat application code and OpenAI resources, but its production baseline and project model differ from the introductory Foundry design."
+    },
+    "aac-8b6077cd-3ce3-6a05-a570-1abed8d9a1dd": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/build-deploy-custom-models",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "ai-ml/ai-document-intelligence"
+      ],
+      "assessment": "The README cites this article and the code provisions storage and Document Intelligence. The ingestion orchestrator, custom training and model publishing workflow are absent."
+    },
+    "aac-940db469-6458-aabd-d1ae-07bdcafa3058": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/call-center-openai-analytics",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No contact-center audio transcription and analytics workflow with Azure OpenAI was located."
+    },
+    "aac-27e84411-8952-b723-928b-7643ffcc47b2": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/search-blob-metadata",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "ai-ml/ai-search-vector-rag"
+      ],
+      "assessment": "The Search service and model accounts do not implement the article's blob metadata extraction and indexing."
+    },
+    "aac-7e0ccfa2-3af7-3379-4d33-690c8cc2cf43": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/secure-compute-for-research",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "security/azure-confidential-computing"
+      ],
+      "assessment": "A confidential VM is one component. The controlled research environment, secure data ingress and governed researcher access are absent."
+    },
+    "aac-ab893449-4556-c03b-0b89-08fa558f0b7a": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/generative-ai-gateway",
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "ai-ml/openai-apim-gateway"
+      ],
+      "assessment": "API Management fronts an Azure OpenAI deployment with an API, backend URL and gateway policy. Coverage is the single-provider gateway infrastructure. The other Foundry providers and policy extensions require separate work.",
+      "verified_implementation": {
+        "catalog_id": "ai-ml-openai-apim-gateway",
+        "terraform": [
+          "ai-ml/openai-apim-gateway/openai-apim-gateway.tf"
+        ],
+        "bicep": [
+          "ai-ml/openai-apim-gateway/bicep/main.bicep"
+        ]
+      }
+    },
+    "aac-738fa5c8-ca9e-d07f-b1a1-73d1c6cc6143": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/generative-ai-gateway-custom-authentication",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "ai-ml/openai-apim-gateway"
+      ],
+      "assessment": "The gateway API and policy do not implement the article's alternative client authentication flows or brokered identity."
+    },
+    "aac-798f06c4-d043-f34c-d811-8bc1f3e8ec5b": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/generative-ai-gateway-monitoring",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "ai-ml/openai-apim-gateway"
+      ],
+      "assessment": "Diagnostic settings collect gateway telemetry. The chargeback and audit workflows in the advanced monitoring design are absent."
+    },
+    "aac-01813993-067d-2590-c9ab-a28cd279c7a9": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/generative-ai-gateway-multiple-models",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "ai-ml/openai-apim-gateway"
+      ],
+      "assessment": "The starter provisions one model backend. It does not implement gateway routing across multiple model deployments."
+    },
+    "aac-314199a8-09aa-7f96-f12d-726e9a51742c": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/generate-documents-from-your-data",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No grounded document-generation application with the article's data retrieval and generation workflow was located."
+    },
+    "aac-8866b26b-b0e7-494e-48cf-491db44b3aeb": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/intelligent-apps-image-processing",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "ai-ml/multimodal-vision-language"
+      ],
+      "assessment": "Image-capable model infrastructure does not deploy the image processing application and its orchestration."
+    },
+    "aac-7cdfbee6-00a3-2863-8c57-42eca6e754e8": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/many-models-machine-learning-azure-machine-learning",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No reusable many-model training, model-selection and per-entity scoring workflow was located."
+    },
+    "aac-94301395-5747-6a38-235b-adacaf36ae53": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/multi-modal-content-processing",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "ai-ml/multimodal-vision-language"
+      ],
+      "assessment": "This starter provisions model capacity and inference services. It does not supply the article's multimodal content processing pipeline."
+    },
+    "aac-0936d286-68c9-358d-7818-7efe79e44cb1": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/multiple-agent-workflow-automation",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "ai-ml/azure-ai-foundry-agent-baseline"
+      ],
+      "assessment": "The workspace and model deployments do not orchestrate multiple cooperating agents and their workflow."
+    },
+    "aac-5d6f3af1-e9e0-7f0d-f33f-042671310217": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/next-order-forecasting",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No next-order forecasting training and prediction application was located."
+    },
+    "aac-fd191850-4b7e-5d96-1989-dcc1871ca9c5": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/orchestrate-machine-learning-azure-databricks",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/databricks-delta-lake"
+      ],
+      "assessment": "The lakehouse configuration does not orchestrate the training, tracking and deployment of machine learning workloads."
+    },
+    "aac-224ebd0f-aadf-8285-f9e2-7c8130c0cbc5": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/unlock-insights-from-conversational-data",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No conversation ingestion, extraction and analytics workflow matching this design was located."
+    },
+    "aac-bb83b09d-45a0-06ca-2816-851910cce57a": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/disaster-recovery/dr-for-azure-data-platform-architecture",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/microsoft-fabric-analytics"
+      ],
+      "assessment": "A capacity and companion storage do not implement regional recovery of the data platform landing zone and workloads."
+    },
+    "aac-4df3e85f-1263-4613-a445-c5c9913fa378": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/azure-data-factory-enterprise-hardened",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/azure-data-factory"
+      ],
+      "assessment": "Factory provisioning does not supply the hardened network and self-hosted integration runtime topology."
+    },
+    "aac-ad4d6232-9dcb-22a4-a2e4-a828e4b1e5d1": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/azure-data-factory-mission-critical",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/data-factory-etl"
+      ],
+      "assessment": "The baseline pipeline resources do not supply the complete resilient, mission-critical Data Factory design."
+    },
+    "aac-3245a55f-b527-c69d-a2fd-694dd6206eb7": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/azure-data-factory-on-azure-landing-zones-baseline",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/etl-data-factory-synapse"
+      ],
+      "assessment": "The sample provisions Data Factory and Synapse rather than the article's self-hosted source ingestion and Databricks medallion processing."
+    },
+    "aac-d38f2399-214e-9762-a9f9-c8230afa7e68": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/azure-data-factory-on-azure-landing-zones-index",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/azure-data-factory"
+      ],
+      "assessment": "The article introduces a family of landing-zone designs. A standalone factory cannot cover the family."
+    },
+    "aac-09274030-e423-5b9f-7a6b-8be8974840b7": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/cache-aside-azure-managed-redis-postgresql",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "database/managed-redis"
+      ],
+      "assessment": "The starter creates classic Premium Redis. It supplies neither a PostgreSQL-backed cache-aside application nor the Azure Managed Redis service."
+    },
+    "aac-78da4041-7d2e-b142-6071-19890dd75164": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/dataops-mdw",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/microsoft-fabric-analytics"
+      ],
+      "assessment": "The capacity and storage are present. The Fabric medallion warehouse and its DataOps pipelines are absent."
+    },
+    "aac-a61907fa-f7a8-c8e2-f658-87e9976026ae": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/event-driven-cache-updates-azure-managed-redis-cosmos-db",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No Event Grid or change-feed application keeping Azure Managed Redis synchronized with Cosmos DB was located."
+    },
+    "aac-050a9e7f-2bca-b7e8-dbbd-e0b66009441b": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/mongodb-atlas-baseline",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "database/cosmos-mongodb"
+      ],
+      "assessment": "The starter provisions the Cosmos DB MongoDB API. The article uses MongoDB Atlas running on Azure."
+    },
+    "aac-033cd46a-896e-da89-78b7-9bdfd1a2cf57": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/write-through-caching-azure-sql-managed-redis",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "database/managed-redis"
+      ],
+      "assessment": "Provisioning a cache does not implement Azure SQL write-through behavior or provision the article's Managed Redis resource."
+    },
+    "aac-aee5446e-9377-e1fc-c5d7-2c8dee53aac5": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-out-box-cosmos",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/cosmos-db-serverless"
+      ],
+      "assessment": "A Cosmos DB account and containers do not provide the transactionally written outbox and its publishing worker."
+    },
+    "aac-c236b176-0122-3677-61bf-a9153bac769f": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/combine-relational-nosql",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "database/sql-managed-instance"
+      ],
+      "assessment": "An individual relational database starter does not implement the routed SQL and Cosmos DB application data paths."
+    },
+    "aac-e3b0cc81-5681-213d-8898-ca81b0007fc9": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/migrate-oracle-azure-iaas",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No Oracle database migration and target Oracle-on-Azure-VM deployment matching the article was located."
+    },
+    "aac-352c39a6-d61b-1ed9-27cb-ab0ea8c0fb7c": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/migrate-oracle-odaa-exadata",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No Exadata or Oracle Database@Azure migration implementation was located."
+    },
+    "aac-0baf5435-35b3-cbbe-5bfb-781cdfefbaed": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/minimal-storage-change-feed-replicate-data",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "storage/storage-lifecycle-mgmt"
+      ],
+      "assessment": "Lifecycle rules change blob tiers. They do not implement the change-feed replication path between distinct stores."
+    },
+    "aac-53acea48-2ac3-0a1b-0c08-92671c1274b2": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/ai/extract-object-text",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "ai-ml/ai-document-intelligence"
+      ],
+      "assessment": "The Document Intelligence resource does not deploy the AI Builder and Power Automate image text extraction flow."
+    },
+    "aac-869bcb5b-4828-adcd-98f8-fd4681d8110d": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/aks-agic/aks-agc",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "networking/agic-aks"
+      ],
+      "assessment": "The starter uses the Application Gateway ingress controller. The article requires Application Gateway for Containers and tenant-aware Gateway API routing."
+    },
+    "aac-88d71c9d-e6f9-99b0-dc7b-9b3e9b7b69c5": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/aks-front-door/aks-front-door",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "networking/front-door-private-link"
+      ],
+      "assessment": "Front Door private origins are present in isolation. No AKS Gateway API ingress with the illustrated end-to-end TLS path was located."
+    },
+    "aac-2581991e-753b-4512-b5cf-aab7bb5e28f5": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/analytics/enterprise-bi-microsoft-fabric",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/microsoft-fabric-analytics"
+      ],
+      "assessment": "The starter creates capacity and companion storage. It does not deploy the enterprise BI workloads and semantic models."
+    },
+    "aac-80e8fb2e-77aa-76d2-baf3-40ecb4ce8c06": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/analytics/sync-mongodb-atlas-fabric-analytics",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No MongoDB Atlas change capture and Microsoft Fabric synchronization pipeline was located."
+    },
+    "aac-c55f4eba-7057-a500-a770-2e20d0dda242": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/apim-api-scenario",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "web/api-management-developer-portal"
+      ],
+      "assessment": "An API gateway or developer portal alone does not deploy the travel company's legacy web application modernization flow."
+    },
+    "aac-ae921d2e-18ae-0073-1103-8ecdc81ebb0d": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/deploy-ibm-maximo-application-suite",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No IBM Maximo Application Suite deployment on OpenShift was located."
+    },
+    "aac-ac160993-f333-03d1-ee24-394adedbb830": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/fully-managed-secure-apps",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "web/azure-app-service-environment"
+      ],
+      "assessment": "An isolated environment is present. The candidate does not implement the article's full secured application and gateway ingress path."
+    },
+    "aac-a069cd67-5c51-7e71-a9ad-424e6e7b9410": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/measure-azure-app-sustainability-sci-score",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No deployment measuring a workload's Software Carbon Intensity score was located."
+    },
+    "aac-e700b9a2-8b1d-5d55-95ec-1bb123d2586a": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/sap-production",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "industry/sap-on-azure"
+      ],
+      "assessment": "The starter describes SAP hosting infrastructure. It does not deploy the article's production application, database and availability layout."
+    },
+    "aac-34ed51e6-265e-aae0-f552-0900a345b3be": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/scalable-apps-performance-modeling-site-reliability",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "devops/azure-load-testing"
+      ],
+      "assessment": "The load testing service starter does not implement the application performance model and iterative SRE workflow."
+    },
+    "aac-9cd2bfd0-c8dd-03e7-5379-a6cbcfc3f0e1": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/azure-virtual-desktop/azure-virtual-desktop-multi-region-bcdr",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "compute/azure-virtual-desktop"
+      ],
+      "assessment": "The starter deploys a regional host pool. The article requires regional disaster recovery for host pools, user profiles and application access."
+    },
+    "aac-24723e7c-725f-b1d0-559b-2c23cfc98c31": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/certificate-lifecycle",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "security/azure-key-vault-advanced"
+      ],
+      "assessment": "Vault infrastructure does not automate renewal with the article's nonintegrated certificate authority."
+    },
+    "aac-0e4f4c7c-f268-b75b-2486-5c4418e5b24e": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/data-warehouse",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/microsoft-fabric-analytics"
+      ],
+      "assessment": "The starter builds Azure platform resources, without the Fabric ingestion, warehouse and analytics workload in the article."
+    },
+    "aac-0323e95c-e1cd-78f4-d622-6790d2ecd257": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/esri-arcgis-azure-virtual-desktop",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No Esri ArcGIS desktop environment and its Azure Virtual Desktop integration was located."
+    },
+    "aac-3cc9fba0-414b-043b-55ad-7c8785777c01": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/greenfield-lakehouse-fabric",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/databricks-delta-lake"
+      ],
+      "assessment": "A Databricks Delta lake is a different platform from the article's greenfield Fabric lakehouse with Fabric-specific artifacts."
+    },
+    "aac-3699e353-3a93-fd94-3d88-884558f83635": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/real-time-lakehouse-data-processing",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/real-time-analytics-stream-analytics"
+      ],
+      "assessment": "The starter processes an event stream with Stream Analytics. It does not implement the described Synapse lakehouse processing path."
+    },
+    "aac-15bc531d-2f60-0d8d-986d-744cdafc3df6": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/small-medium-data-warehouse",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/etl-data-factory-synapse"
+      ],
+      "assessment": "An integration factory and Spark pool are present. The complete small-business warehouse, loading and consumption flow is absent."
+    },
+    "aac-5f10895e-4e1d-1cdd-2d57-32880e0cc45a": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/synapse-analytics-end-to-end"
+      ],
+      "assessment": "The historical source now describes end-to-end Fabric analytics. The existing implementation creates Synapse resources."
+    },
+    "aac-6fe11cd6-407f-3dd5-ba44-6a3a51e32943": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/devops/automated-api-deployments-apiops",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "devops/cicd-pipeline-azure-devops"
+      ],
+      "assessment": "The application pipeline starter does not implement API Management artifact extraction, review and promotion."
+    },
+    "aac-d5235541-bce4-2057-81c0-0557fe8a196a": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/devops/manage-microsoft-365-tenant-configuration-microsoft365dsc-devops",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No Microsoft365DSC tenant-configuration pipeline was located."
+    },
+    "aac-deacbdaf-559a-d1b3-3d50-d3e4d411a282": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/file-storage/enterprise-file-shares-disaster-recovery",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "storage/netapp-cross-region"
+      ],
+      "assessment": "The starter provisions Azure NetApp Files pools. Its topology does not implement the full file-share failover workflow, including the clients' regional cutover."
+    },
+    "aac-48f1e98e-b6a3-3c44-37ae-7c84a068cb92": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/file-storage/moodle-azure-netapp-files",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No Moodle application or Moodle-specific NetApp Files integration was located."
+    },
+    "aac-abe01137-1818-bf97-2ad1-cbb5e308f020": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/file-storage/oracle-azure-netapp-files",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "storage/azure-netapp-files"
+      ],
+      "assessment": "General NFS capacity does not deploy the Oracle database placement and storage design."
+    },
+    "aac-a20d261a-2d5e-3a35-42ef-f7438e3dc015": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/file-storage/sql-server-azure-netapp-files",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "storage/azure-netapp-files"
+      ],
+      "assessment": "The NetApp Files starter does not define SQL Server layout and integration for the article's workload."
+    },
+    "aac-e7b130b0-a3fd-3fd7-900f-7bc900e23ef2": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/forensics",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No evidence collection and chain-of-custody implementation matching the cloud forensics workflow was located."
+    },
+    "aac-bb4e04dc-fc84-e958-89a8-e144ed5564b0": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/firewall-application-gateway",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "networking/front-door-waf",
+        "networking/firewall-premium"
+      ],
+      "assessment": "One starter uses Front Door WAF and the other deploys Azure Firewall. Neither implements their placement with Application Gateway in the same traffic path."
+    },
+    "aac-76dd0196-b4d6-8533-0065-84eef60d3945": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gitops-aks/gitops-blueprint-aks",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "hybrid/arc-kubernetes"
+      ],
+      "assessment": "Flux is configured for Arc-connected Kubernetes. The article covers GitOps management of AKS with Flux or Argo CD and the Git repository delivery flow."
+    },
+    "aac-e5f08254-cb46-df35-5f19-9566845d183e": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/aks-baseline",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "compute/aks-baseline"
+      ],
+      "assessment": "The managed Azure AKS baseline differs from the hybrid AKS deployment and on-premises Azure Local platform."
+    },
+    "aac-98d7d9fa-e29d-7d46-f49a-740ee546a8d1": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/aks-hybrid-azure-local",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "hybrid/azure-stack-hci"
+      ],
+      "assessment": "The Azure Local foundation does not deploy hybrid AKS and the associated workload cluster."
+    },
+    "aac-d362bece-0c0e-0733-7964-55462abc4033": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/azure-files-on-premises-authentication",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "storage/azure-file-sync"
+      ],
+      "assessment": "The storage and sync service do not establish Active Directory Domain Services authentication for on-premises clients and the Azure share."
+    },
+    "aac-f1bd911e-7a2a-75d9-2cc0-1d94f14c3d80": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/secure-hybrid-messaging-client",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No hybrid messaging rich-client access and multifactor authentication integration was located."
+    },
+    "aac-58c417cd-4e44-0a38-c944-675cd702a47a": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/secure-hybrid-messaging-mobile",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No hybrid messaging mobile access and multifactor authentication integration was located."
+    },
+    "aac-8771e37c-9a59-cdc5-53ab-608c80c33683": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/secure-hybrid-messaging-web",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No hybrid messaging browser access and multifactor authentication integration was located."
+    },
+    "aac-c517c147-9591-b6d8-3451-35546330a9b3": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/identity/adds-extend-domain",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No on-premises Active Directory Domain Services extension into Azure with replica domain controllers was located."
+    },
+    "aac-2442849c-9e87-56b2-dffd-5c8089e8132c": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/multi-tier-app-disaster-recovery",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "reliability/availability-zones"
+      ],
+      "assessment": "Zone-distributed VM infrastructure does not supply regional recovery for a multitier application and its data."
+    },
+    "aac-5da2efc2-8882-6279-cc57-b6cff9b750b6": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-app-service",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No WordPress deployment on App Service with its database, content and cache configuration was located."
+    },
+    "aac-f9c2a29a-4559-d2ae-8aa0-773a6e511545": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-container",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No containerized WordPress deployment with shared content and database was located."
+    },
+    "aac-58f4706b-af61-c661-279d-05e9e9abb79a": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/integration/queues-events",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "integration/service-bus-messaging"
+      ],
+      "assessment": "Queues, topics and subscriptions are provisioned. The gateway and workflow integration with back-end systems and events are absent."
+    },
+    "aac-925b9484-871c-8571-70a1-07c166dd21aa": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/iot/iot-private-file-upload",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "industry/iot-hub-architecture"
+      ],
+      "assessment": "An IoT Hub and Functions environment does not implement the article's private-network file-upload path."
+    },
+    "aac-6cf87174-bde3-8399-28a1-124fbb2bb14b": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/general-mainframe-refactor",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No mainframe application refactoring and workload migration implementation was located."
+    },
+    "aac-5a5981a3-296d-f0cd-a651-ba93af56d35d": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/ibm-zos-online-transaction-processing-azure",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No IBM z/OS online transaction processing migration implementation was located."
+    },
+    "aac-600321a5-3245-b82b-1fe7-76f9406d83b2": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/integrate-ibm-message-queues-azure",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No IBM MQ bridge to the Azure messaging infrastructure was located."
+    },
+    "aac-636e321c-03c5-1916-e90b-fe3715fae4fb": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-data-replication-azure-data-platform",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No implementation replicating mainframe data to the Azure analytics platform was located."
+    },
+    "aac-1406b380-cc5b-7aab-e655-5a1d8f39cdc2": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-data-replication-azure-rdrs",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No mainframe replication path using the article's RDRS integration was located."
+    },
+    "aac-056c56a2-548b-4d39-c1f3-9b80c9877ba7": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-midrange-data-replication-azure-qlik",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No Qlik replication configuration for a mainframe or midrange source was located."
+    },
+    "aac-4fac5538-80c5-d8ff-adde-ca8f58ae83c3": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-replication-precisely-connect",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No Precisely Connect mainframe replication configuration was located."
+    },
+    "aac-147e8985-1830-a3ab-0e74-34eb3eccaa20": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/migrate-aix-workloads-to-azure-with-skytap",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No Skytap AIX target or AIX migration configuration was located."
+    },
+    "aac-69687474-c1aa-d3ce-62b8-2361e303cd77": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/migrate-ibm-i-series-to-azure-with-skytap",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No IBM i target and migration workflow on Skytap was located."
+    },
+    "aac-c507fc69-d557-40ef-a757-fb543c867a03": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/modernize-mainframe-data-to-azure",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No mainframe data modernization pipeline for the article's source systems was located."
+    },
+    "aac-c8f95200-9cef-a5a8-b488-2cfc412e01e4": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/move-archive-data-mainframes",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No mainframe archive offload, conversion and Azure access workflow was located."
+    },
+    "aac-6cffd877-9931-84a4-349a-bef62ee795c6": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/process-batch-transactions",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "compute/batch-processing-azure-batch"
+      ],
+      "assessment": "The starter uses Azure Batch pools. The article processes transactional batches with AKS and Service Bus."
+    },
+    "aac-b34aeac4-a5d6-4e30-9cc6-8294001eb9c4": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/reengineer-mainframe-batch-apps-azure",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No mainframe batch reengineering workflow with the article's application migration components was located."
+    },
+    "aac-93776990-59ed-d2e5-bfab-b6977f6ab87c": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/rehost-ims-raincode-imsql",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No IMS rehosting implementation with Raincode and IMSql was located."
+    },
+    "aac-63a9bea9-9e45-27cb-b7af-ec3e5c429eb0": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/manufacturing/teamcenter-baseline",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No Siemens Teamcenter deployment was located."
+    },
+    "aac-29a0e1ee-1e2a-9e03-db3f-904ce0b382de": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/manufacturing/teamcenter-plm-netapp-files",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No Teamcenter product lifecycle management platform with Azure NetApp Files was located."
+    },
+    "aac-83c5411a-92eb-23a8-b8fc-5b90196d83d7": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/monitoring/monitoring-observable-systems-media",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No media-stream observability implementation with the article's processing and telemetry flow was located."
+    },
+    "aac-9859b5a4-0abf-dff7-c547-c9c115e57950": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/networking/split-brain-dns",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "networking/dns-private-resolver"
+      ],
+      "assessment": "Recursive private DNS resolution is present. Split-brain DNS additionally requires the internal and public views of the same namespace."
+    },
+    "aac-e981daa8-1bbc-9619-ebef-819a1a26a9fe": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/quantum/quantum-computing-integration-with-classical-apps",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No Azure Quantum and classical compute integration workflow was located."
+    },
+    "aac-f21772ad-661a-7986-e55f-8da920a9fa37": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/security/virtual-machine-compliance",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "governance/azure-policy-initiatives"
+      ],
+      "assessment": "A policy initiative is present. The scenario requires the article's full VM compliance evaluation and remediation flow."
+    },
+    "aac-6244cf08-ed10-93fd-de01-56044cada33e": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/serverless/microservices-with-container-apps-dapr",
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "compute/container-apps-dapr"
+      ],
+      "assessment": "Both language paths deploy Dapr-enabled container apps, a Container Apps environment, Service Bus and Dapr bindings. They use sample containers; the article's application business logic is outside this infrastructure subset.",
+      "verified_implementation": {
+        "catalog_id": "aca-dapr",
+        "terraform": [
+          "compute/container-apps-dapr/container-apps-dapr.tf"
+        ],
+        "bicep": [
+          "compute/container-apps-dapr/bicep/main.bicep"
+        ]
+      }
+    },
+    "aac-f8e3a8f5-e94a-1bae-c854-47922adac8d5": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/unix-migration/migrate-aix-azure-linux",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No workload transfer and conversion from AIX to Linux on Azure was located."
+    },
+    "aac-8f6e327d-b280-a35c-2588-87a19ac2a4ba": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/aks/aks-cicd-azure-pipelines",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "devops/cicd-pipeline-azure-devops"
+      ],
+      "assessment": "The DevOps starter deploys App Service. The reference uses an AKS delivery pipeline with container artifacts and Kubernetes release stages."
+    },
+    "aac-f827799e-95ef-85d6-31cc-05faa79209b4": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/aks/aks-firewall",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "compute/aks-baseline"
+      ],
+      "assessment": "A secured cluster is present. A verified implementation of the article's application cluster firewall rules and outbound path was not identified."
+    },
+    "aac-75b93b83-916c-f871-a4a8-3bd9d637d586": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/aks/blue-green-deployment-for-aks",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No independently managed blue and green AKS clusters with controlled traffic switching was located."
+    },
+    "aac-85c75c06-7903-2f80-b5f5-11d12e258623": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/azure-sandbox/azure-sandbox",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No sandbox provisioning workflow with the article's isolation, access and lifecycle controls was located."
+    },
+    "aac-a7cf67b7-8d94-d7a2-97ef-1387e252109c": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/compute/high-performance-computing",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "hpc/cyclecloud-slurm"
+      ],
+      "assessment": "A Slurm host or cluster is one HPC deployment option. The broad article includes additional workload, scheduler, networking and storage choices."
+    },
+    "aac-e5c6120b-eed2-660a-9cef-6598957e24c8": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/devsecops/devsecops-on-aks",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "compute/aks-secure-baseline-pci"
+      ],
+      "assessment": "The hardened cluster does not provide the article's integrated DevSecOps build, image checks, policy and deployment workflow."
+    },
+    "aac-430deafe-37bc-8e9f-8f77-09f2c629dc6b": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/fabric/fabric-secure-federated-access",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/microsoft-fabric-analytics"
+      ],
+      "assessment": "Fabric capacity alone does not establish the federated access model, workspace boundaries and controls in the article."
+    },
+    "aac-e46dc6e9-8c88-e7af-6a67-9a3c0976f99a": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/iot/iot-industrial-solution-architecture",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "industry/connected-factory-iiot"
+      ],
+      "assessment": "Connected-factory Azure resources are related. The end-to-end industrial edge, connectivity and data architecture is broader than this starter."
+    },
+    "aac-a8c53316-134c-5d15-839a-7b65f61aef59": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/iot/machine-learning-inference-iot-edge",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No packaged inference model deployment and telemetry feedback loop on IoT Edge was located."
+    },
+    "aac-ab3eff74-b7b9-d89d-0534-2492c0ddab8d": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/networking/global-web-applications/mission-critical-content-delivery",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "networking/front-door-waf"
+      ],
+      "assessment": "The starter secures a web origin; the article's mission-critical content delivery and failure-handling design is broader."
+    },
+    "aac-12546588-d518-a5ce-83e5-b07c3c2e7c4d": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/networking/global-web-applications/mission-critical-global-http-ingress",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "networking/front-door-private-link"
+      ],
+      "assessment": "The private origin configuration does not deploy the complete mission-critical global HTTP ingress and redundant deployment stamps."
+    },
+    "aac-fdf95a78-b354-11c7-de36-2bc0787c930c": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/sap/sap-internet-inbound-outbound",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "industry/sap-on-azure"
+      ],
+      "assessment": "The SAP starter does not implement the article's internet ingress and egress design across SAP tiers."
+    },
+    "aac-9961de25-4a65-ef77-079e-cf0359ec5857": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/sap/sap-netweaver",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "industry/sap-on-azure"
+      ],
+      "assessment": "Generic SAP infrastructure does not establish the Windows NetWeaver application and database layout."
+    },
+    "aac-009774ee-d1e4-1d7b-e53f-ecbcc4d56e5d": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/sap/sap-s4hana",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "industry/sap-on-azure"
+      ],
+      "assessment": "Generic SAP infrastructure does not establish the prescribed S/4HANA application and database layout."
+    },
+    "aac-dd5f8e89-63df-c186-7477-29d9fcc64904": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/sap/sap-whole-landscape",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "industry/sap-on-azure"
+      ],
+      "assessment": "The starter does not deploy the article's complete SAP landscape and shared services."
+    },
+    "aac-1263da59-b247-1de4-1357-0a549c67d41e": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/sas/sas-overview",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No SAS analytics installation and its compute or storage layout was located."
+    },
+    "aac-20b348b1-4c2f-bd67-4467-5e0e57975431": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/testing/load-testing/load-testing-with-custom-plugins",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "devops/azure-load-testing-new"
+      ],
+      "assessment": "The load testing resource does not include a JMeter test plan and custom plug-in packaging."
+    },
+    "aac-363ebddf-0348-98e1-fd24-0eef444d383a": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/high-availability/traffic-manager-application-gateway",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "networking/traffic-manager",
+        "networking/application-gateway-v2"
+      ],
+      "assessment": "The individual traffic manager and application gateway starters do not assemble a cross-region gateway topology."
+    },
+    "aac-f73dea68-93e6-9a2b-bd9a-332f618f6174": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/arc-sql-managed-instance-disaster-recovery",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "hybrid/arc-data-services"
+      ],
+      "assessment": "The data controller foundation does not implement the paired Arc-enabled SQL managed instances and failover group."
+    },
+    "aac-4006d048-4a4f-9407-7527-4300c53cb493": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-arc-sql-server",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "hybrid/arc-sql-server"
+      ],
+      "assessment": "The scaffolding for Arc SQL Server does not demonstrate the article's full management path on registered on-premises SQL Server instances."
+    },
+    "aac-d20e646f-ab65-35af-4eb1-2d3e96070a81": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-file-share",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "storage/azure-file-sync"
+      ],
+      "assessment": "The Azure share and sync group do not implement AD DS identity-based authorization for the file share."
+    },
+    "aac-227aedba-d11a-8b7e-3454-bccc71afe451": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-files-private",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "storage/azure-file-sync"
+      ],
+      "assessment": "The starter covers the cloud sync endpoint. The enterprise private design also needs private endpoints, private DNS and the file-server access paths."
+    },
+    "aac-b4b964fc-b56a-f8a6-f619-ffc955204c55": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-local-switchless",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "hybrid/azure-stack-hci"
+      ],
+      "assessment": "The foundation does not configure three or four physical nodes, direct storage links and redundant top-of-rack switches."
+    },
+    "aac-0c80ab2c-83c0-e583-e514-baa17ce097c9": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-local-workload-virtual-desktop",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "compute/azure-virtual-desktop"
+      ],
+      "assessment": "The Azure-hosted session pool does not implement host pools on Azure Local."
+    },
+    "aac-b2d19d00-c368-c49f-0b21-50004f05f2ef": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/hybrid-dns-infra",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "networking/dns-private-resolver"
+      ],
+      "assessment": "Resolver endpoints overlap, but the complete on-premises DNS forwarding, domain and hybrid topology has no verified mapping."
+    },
+    "aac-a0c41223-d1f5-636c-3902-8d333543dd0e": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/hybrid-file-services",
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "storage/azure-file-sync"
+      ],
+      "assessment": "Terraform provisions Azure Files, Storage Sync Service, a sync group and cloud endpoint. Bicep stops at the group and share. Windows Server setup and registration are external.",
+      "verified_implementation": {
+        "catalog_id": "azure-file-sync",
+        "terraform": [
+          "storage/azure-file-sync/azure-file-sync.tf"
+        ],
+        "bicep": []
+      }
+    },
+    "aac-47dcc640-58a4-2c9c-9c17-1f60263b5276": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/hybrid-perf-monitoring",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "devops/azure-monitor-baseline"
+      ],
+      "assessment": "General Azure Monitor resources do not deploy the hybrid agents, collection rules and host performance monitoring topology."
+    },
+    "aac-10efe0cf-21bc-ab51-3d6f-f473a3bc7f56": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/landing-zones/azure-governance-visualizer-accelerator",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No Azure Governance Visualizer installation and scheduled tenant inventory workflow was located."
+    },
+    "aac-2da310dc-1543-c9c9-9863-4606afd20ba1": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/landing-zones/subscription-vending",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "governance/enterprise-scale-landing-zone"
+      ],
+      "assessment": "Landing-zone policies and management groups do not implement automatic subscription vending and workload handoff."
+    },
+    "aac-57f4d213-3eb1-5b4c-aa67-116e8fa36f7d": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/microservices/ci-cd-kubernetes",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "devops/cicd-pipeline-azure-devops"
+      ],
+      "assessment": "The App Service pipeline does not implement the containerized Kubernetes CI/CD delivery sequence."
+    },
+    "aac-6ce03940-eeb4-98b6-4624-1615715beec4": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/azure-dns-private-resolver",
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "networking/dns-private-resolver"
+      ],
+      "assessment": "Both paths provision the private DNS resolver, inbound and outbound endpoints, forwarding ruleset and VNet link for hybrid resolution. Configure on-premises DNS and customer network connectivity externally.",
+      "verified_implementation": {
+        "catalog_id": "azure-dns-private-resolver",
+        "terraform": [
+          "networking/dns-private-resolver/dns-private-resolver.tf"
+        ],
+        "bicep": [
+          "networking/dns-private-resolver/bicep/main.bicep"
+        ]
+      }
+    },
+    "aac-23553ec0-8e2f-f05f-8bfd-76e9acc8f3db": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/massive-scale-azure-architecture",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "networking/hub-spoke-topology"
+      ],
+      "assessment": "A small hub-and-spoke baseline does not implement the routing and scale-unit assumptions of the massive-scale architecture."
+    },
+    "aac-9e2b8ca3-9ed8-532a-6ce6-3550c04d6c88": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/performance-security-optimized-vwan",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "networking/virtual-wan"
+      ],
+      "assessment": "The starter provisions a virtual hub and connections. The integrated inspection and performance-optimized paths in the article are absent."
+    },
+    "aac-436fd1f1-044d-d8c4-59b4-d95590050ef4": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/trusted-internet-connections",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No implementation of the Trusted Internet Connections architecture and its specialized controls was located."
+    },
+    "aac-67d3ee06-3a31-f15d-050a-6dc615b3f54d": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/cross-tenant-secure-access-private-endpoints",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "networking/private-endpoint-hub"
+      ],
+      "assessment": "The private endpoint hub does not establish resource approval and DNS across two independent Entra tenants."
+    },
+    "aac-21cc40ac-63ed-b93b-4a10-ad1c75aaf2f9": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/ipv6-architecture",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No end-to-end dual-stack IPv4/IPv6 topology with the article's connectivity and management paths was located."
+    },
+    "aac-9bab6a90-43a3-3d83-d680-26683a3d833d": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/network-virtual-appliance-high-availability",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "networking/firewall-premium"
+      ],
+      "assessment": "A managed Azure Firewall is a different design from a highly available pair of third-party network virtual appliances."
+    },
+    "aac-a102a6ff-0b1b-e5f8-64c6-a40adca614d8": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-virtual-wan-dns-guide",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "networking/virtual-wan"
+      ],
+      "assessment": "A virtual hub alone does not integrate Private Link DNS resolution and forwarding as described."
+    },
+    "aac-f2d4f09f-8056-73b5-3fe3-a8600afc1a97": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-virtual-wan-dns-single-region-workload",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "networking/private-endpoint-hub"
+      ],
+      "assessment": "The starter does not create the article's single-region Virtual WAN workload and DNS resolution path."
+    },
+    "aac-dbabab95-7499-b4c7-0a23-1e24509a746d": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-virtual-wan-dns-virtual-hub-extension-pattern",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "networking/virtual-wan"
+      ],
+      "assessment": "The starter does not provide the Virtual WAN hub extension and private DNS integration."
+    },
+    "aac-7fe8f655-c305-688c-2536-da4aadc2eab1": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/sd-wan-integration-hub-spoke-network-topologies",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No SD-WAN edge appliance and route integration for the hub-and-spoke topology was located."
+    },
+    "aac-eaa3c9cf-b4ce-6f13-38c2-c46dbb89b32f": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/pattern-implementations/network-secure-ingress",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "networking/front-door-waf"
+      ],
+      "assessment": "Front Door and WAF provide edge protection. The article's tested health-based failover between independent origins is outside this starter."
+    },
+    "aac-ee474b78-4f66-bf85-33cc-59addf5e0c3d": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-modernization/raincode-reference-architecture",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No Raincode runtime deployment or mainframe application modernization implementation was located."
+    },
+    "aac-a6b08461-26fb-d148-a749-9b61217af0f8": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/aws/aws-azure-ad-security",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No federation and access control topology between AWS and Azure directory services was located."
+    },
+    "aac-c9d96e8f-7a82-4faa-639a-b1f6f0e0371f": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-gpu/gpu-aks",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "ai-ml/aks-azure-ai-foundry"
+      ],
+      "assessment": "A Kubernetes node pool is present. The dedicated GPU inference workload and drivers in the article have no confirmed implementation."
+    },
+    "aac-af2806b1-1264-2775-4cce-083303e75b49": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-multi-region/aks-multi-cluster",
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "disaster-recovery/aks-cross-region"
+      ],
+      "assessment": "Terraform provisions regional AKS clusters, a replicated registry and a priority Traffic Manager profile. The Bicep entry provisions registry and routing scaffolding without the clusters. Neither supplies the reference Front Door, regional hub security or deployed application endpoints.",
+      "verified_implementation": {
+        "catalog_id": "disaster-recovery-aks-cross-region",
+        "terraform": [
+          "disaster-recovery/aks-cross-region/aks-cross-region.tf"
+        ],
+        "bicep": []
+      }
+    },
+    "aac-16c53f22-b733-94d7-c483-fa81979005c2": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aro/azure-redhat-openshift-financial-services-workloads",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "compute/azure-red-hat-openshift"
+      ],
+      "assessment": "The starter creates a general public-ingress cluster. It does not implement the financial-services workload isolation and regulatory design."
+    },
+    "aac-42385d9e-bf16-c83f-4cc4-bc7819b7c72a": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/data/stream-processing-databricks",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/databricks-modern-analytics"
+      ],
+      "assessment": "The workspace and data lake are present. The candidate does not ship the streaming Databricks processing and serving path."
+    },
+    "aac-6266eb14-498a-9df5-15c9-6d5fc347833b": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/expressroute-private-peering-connectivity",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "networking/expressroute-vpn-coexist"
+      ],
+      "assessment": "The gateway coexistence starter omits a provisioned ExpressRoute circuit with private peering and a configured circuit connection."
+    },
+    "aac-c74dd3c3-5265-ffdf-c158-5009311198bb": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hybrid-vpn-connectivity",
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "networking/expressroute-vpn-coexist"
+      ],
+      "assessment": "Both paths deploy an Azure VPN gateway, local network gateway and IPsec connection for a site-to-site tunnel. The added ExpressRoute gateway is outside this article's VPN-only design. On-premises VPN device configuration is external.",
+      "verified_implementation": {
+        "catalog_id": "expressroute-vpn-coexist",
+        "terraform": [
+          "networking/expressroute-vpn-coexist/expressroute-vpn-coexist.tf"
+        ],
+        "bicep": [
+          "networking/expressroute-vpn-coexist/bicep/main.bicep"
+        ]
+      }
+    },
+    "aac-d966b626-5f83-829b-7cd4-0f3b7949ee10": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/virtual-network-peering",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "networking/hub-spoke-topology"
+      ],
+      "assessment": "The hub-and-spoke starter demonstrates peering. A verified implementation of the article's alternative spoke-to-spoke and VPN paths was not identified."
+    },
+    "aac-8672f126-59b7-d1ef-edfa-7eed987da455": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/migration/sync-mainframe-data-with-azure",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No mainframe dataset synchronization path with the article's source connectors was located."
+    },
+    "aac-8af3a0e6-6629-3044-4bdc-4f73a6f77861": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/n-tier/linux-vm",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "reliability/availability-zones"
+      ],
+      "assessment": "The Linux VM scale set does not deploy a complete N-tier Linux application and its separate data tier."
+    },
+    "aac-678f3299-1ff9-8a31-a434-be16f33f90ef": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/n-tier/windows-vm",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No complete N-tier application deployment with Windows VMs, load-balanced application tiers and the article's database topology was located."
+    },
+    "aac-90286914-6020-f118-a270-e33e36629c22": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/sap/run-sap-bw4hana-with-linux-virtual-machines",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "industry/sap-on-azure"
+      ],
+      "assessment": "The starter does not install and configure BW/4HANA on Linux with the article's application and database design."
+    },
+    "aac-1fff09dc-014d-d685-881e-dc7d1ef353ff": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/sap/run-sap-hana-for-linux-virtual-machines",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "industry/sap-on-azure"
+      ],
+      "assessment": "SAP infrastructure scaffolding does not install HANA on Linux or establish the prescribed database availability design."
+    },
+    "aac-fd921dbe-ae3f-f789-a89e-9f79a62dfacc": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/security/ransomware-resilient-backup-architecture",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "disaster-recovery/backup-policy-vms"
+      ],
+      "assessment": "A Recovery Services vault and VM policy do not implement immutable copies across subscriptions and regions or the recovery testing process."
+    },
+    "aac-0b1c2f73-7475-d085-4957-ddce2f1c6124": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/serverless/event-hubs-functions/event-hubs-functions",
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "integration/event-hubs-functions-performance"
+      ],
+      "assessment": "Both paths create Event Hubs, a Functions host and storage for checkpointing. The event-handler code and its partition checkpoint and retry behavior are outside this infrastructure subset.",
+      "verified_implementation": {
+        "catalog_id": "integration-event-hubs-functions-performance",
+        "terraform": [
+          "integration/event-hubs-functions-performance/event-hubs.tf",
+          "integration/event-hubs-functions-performance/function-app.tf"
+        ],
+        "bicep": [
+          "integration/event-hubs-functions-performance/bicep/main.bicep"
+        ]
+      }
+    },
+    "aac-2f84067d-d7d4-e715-e128-c707016a0b8b": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/adaptive-apps",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No application supporting the article's connected, disconnected, hybrid and sovereign execution paths was located."
+    },
+    "aac-ef4aa2da-d397-8e1d-f4f4-e7c9f2d95bc4": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/ai-agents-at-scale",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "ai-ml/azure-ai-foundry-agent-baseline"
+      ],
+      "assessment": "The model and agent platform starter does not supply dynamic selection and orchestration from a pool of agents."
+    },
+    "aac-fa51dd26-a100-8712-2fcc-166e92784dce": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/ai-search-skillsets",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "ai-ml/ai-search-vector-rag"
+      ],
+      "assessment": "Provisioning Azure AI Search does not supply the article's image and text processing skillset, indexer and source pipeline."
+    },
+    "aac-f69c29d8-4dd1-a073-e99e-8f514215ff87": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/analytics-netapp-object-api",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "storage/azure-netapp-files"
+      ],
+      "assessment": "The starter provisions file capacity. It does not implement the NetApp Object REST API analytics integration."
+    },
+    "aac-b311fd7a-d21c-959a-885a-903d9bbea286": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/analytics-service-bus",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/fabric-real-time-analytics"
+      ],
+      "assessment": "The Fabric starter uses Event Hubs. It does not deploy the Service Bus-to-Fabric production flow in this article."
+    },
+    "aac-9f109dd4-32f9-ca47-f475-6c9d762503c8": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-security-build-first-layer-defense",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "security/defender-for-cloud"
+      ],
+      "assessment": "The Defender starter provides platform configuration. The article's benchmark-driven first-layer protection across the IT estate requires additional controls."
+    },
+    "aac-31e15f1b-74fe-f944-2cef-2202c7771e72": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/data-streaming-scenario",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/real-time-analytics-stream-analytics"
+      ],
+      "assessment": "The starter uses a managed Stream Analytics job. The article processes the sensor stream with a Kubernetes-based workload."
+    },
+    "aac-ec08d2e9-d218-915a-1883-38a983433225": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/devsecops-infrastructure-as-code",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "devops/cicd-pipeline-azure-devops"
+      ],
+      "assessment": "The application CI/CD starter does not implement the safe IaC promotion and security validation process across environments."
+    },
+    "aac-bcb38d19-d412-9878-c8c6-06404c3f722f": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/highly-available-sharepoint-farm",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No SharePoint farm application or associated farm availability deployment was located."
+    },
+    "aac-3bc2d027-a2ca-cacf-0a0e-baacb39971ba": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/ingest-etl-stream-with-adb",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/databricks-delta-lake"
+      ],
+      "assessment": "The lake storage and Databricks workspace are present. A verified streaming ingest-to-transform ETL workload was not located."
+    },
+    "aac-c0643c49-94fa-953e-0c0b-19b3d476f08c": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/iot-azure-data-explorer",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/azure-data-explorer",
+        "industry/iot-hub-architecture"
+      ],
+      "assessment": "Standalone Data Explorer and IoT Hub starters do not connect an IoT Hub source to Data Explorer tables and ingestion mappings."
+    },
+    "aac-8b2740bd-cd04-e1fc-b7ed-7c63ca7c38c3": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/mainframe-azure-file-replication",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No mainframe file replication into Azure with the required source-side transfer components was located."
+    },
+    "aac-9be1c4c1-531f-66f9-f45f-06c9190d8d7a": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/map-threats-it-environment",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No workload that inventories the IT estate and constructs the article's defensive threat map was located."
+    },
+    "aac-62175cce-cea0-9002-1315-85554cacd44a": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/microsoft-365-defender-security-integrate-azure",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "security/microsoft-defender-for-cloud"
+      ],
+      "assessment": "The Azure posture-management starter does not deploy the Defender XDR integration across Microsoft 365 and Azure."
+    },
+    "aac-85226990-21e1-5ac0-de3d-344c70afe371": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/microsoft-defender-xdr-build-second-layer-defense",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "security/azure-sentinel"
+      ],
+      "assessment": "Sentinel workspace onboarding does not implement the article's Defender XDR cross-product detection and second-layer defense."
+    },
+    "aac-9ed9cfd8-5117-569c-1764-b5afb38cb168": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/microsoft-sentinel-automated-response",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "security/azure-sentinel-siem"
+      ],
+      "assessment": "Sentinel onboarding and analytics do not establish the article's incident-triggered response playbook and action workflow."
+    },
+    "aac-b1a4ae0a-9296-ba9b-8e5e-f695bbb6aeac": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/migrate-cloud-workloads-across-security-tenants",
+      "outcome": "no_matching_starter_found",
+      "candidate_paths": [],
+      "assessment": "No implementation migrates the workload's identity and access boundary between Microsoft Entra tenants."
+    },
+    "aac-540f7a8b-c5b6-4620-d274-2e0dc166c9de": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/multilayered-protection-azure-vm",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "security/azure-confidential-computing"
+      ],
+      "assessment": "A confidential VM protects data in use. It does not implement the reference architecture's layered identity, network and operational access controls."
+    },
+    "aac-fde89e6f-2684-269c-fa80-8d87a072504e": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/sap-workload-automation-suse",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "industry/sap-on-azure"
+      ],
+      "assessment": "The starter does not configure SUSE automation for the article's SAP deployment and operations workflow."
+    },
+    "aac-b459d9d4-9094-d703-5954-e374f09b3a3c": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/secure-sql-managed-instance-managed-hardware-security-module",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "database/sql-managed-instance",
+        "security/azure-payment-hsm"
+      ],
+      "assessment": "The two starters target different services. Neither configures a SQL managed instance to use Managed HSM as its protection mechanism."
+    },
+    "aac-96b59760-8d32-f185-6573-8f5b4f46951d": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/small-medium-modern-data-platform",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/microsoft-fabric-analytics",
+        "data/databricks-modern-analytics"
+      ],
+      "assessment": "The separate candidates do not implement the integrated Fabric and Databricks data platform for small and medium businesses."
+    },
+    "aac-4e4ef771-18cb-0e06-5574-d4c4a3cb9fb1": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/virtual-desktop/windows-365-azure-network-connection",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "compute/azure-virtual-desktop"
+      ],
+      "assessment": "An Azure Virtual Desktop host pool does not provision Windows 365 Cloud PCs, Azure network connections or provisioning policies."
+    },
+    "aac-7b872f2a-2a2b-318d-f4af-ecc1e55f8c54": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/virtual-machines/baseline",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "reliability/availability-zones"
+      ],
+      "assessment": "The scale set demonstrates zone placement. The rest of the VM workload baseline, including ingress, network segmentation and workload data, is absent."
+    },
+    "aac-79f4e45c-485a-8195-fdf2-42670b410b04": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/virtual-machines/baseline-landing-zone",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "governance/enterprise-scale-landing-zone"
+      ],
+      "assessment": "The landing-zone starter does not deploy the article's baseline virtual machine application into a workload subscription."
+    },
+    "aac-d61c0c47-bb1e-5bd4-55ed-92058c3c1e2b": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/api-management/architectures/protect-apis",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "networking/apim-internal-vnet"
+      ],
+      "assessment": "The internal API gateway supplies part of the network path. The complete API protection topology and its ingress controls are outside this starter."
+    },
+    "aac-dd8ae5cf-3461-6229-e832-bde110ad8b17": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service-environment/architectures/app-service-environment-high-availability-deployment",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "web/azure-app-service-environment"
+      ],
+      "assessment": "The environment starter does not establish the complete zonal enterprise application, dependencies and ingress in the availability design."
+    },
+    "aac-193f9252-0874-a145-9588-f50e755c41f7": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service-environment/architectures/app-service-environment-standard-deployment",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "web/azure-app-service-environment"
+      ],
+      "assessment": "The starter provisions ASE v3. The article also deploys the enterprise application tier, network ingress and dependent data services."
+    },
+    "aac-5253ae20-9f16-817d-1a24-f4adae76abf4": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/guides/networking/access-multitenant-web-app-from-on-premises",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "web/basic-web-application"
+      ],
+      "assessment": "Regional App Service and SQL infrastructure do not configure on-premises private ingress and its DNS resolution path."
+    },
+    "aac-deb63a89-d36a-73a5-65d3-4da5b8032cf9": {
+      "article_url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/guides/security/secure-single-page-application-authorization",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "integration/serverless-api"
+      ],
+      "assessment": "The API gateway and CORS policy do not implement the SPA authorization flow, token handling and backend-for-frontend behavior."
+    }
+  }
+}
