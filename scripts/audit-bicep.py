@@ -40,7 +40,7 @@ WORKLOAD_TYPES = {
     "database/mysql-flexible-server": {"Microsoft.DBforMySQL/flexibleServers/databases"},
     "devops/monitor-alerts-action-groups": {"Microsoft.Insights/actionGroups", "Microsoft.Insights/metricAlerts"},
     "disaster-recovery/backup-vault": {"Microsoft.DataProtection/backupVaults"},
-    "disaster-recovery/aks-cross-region": {"Microsoft.ContainerRegistry/registries/replications"},
+    "disaster-recovery/aks-cross-region": {"Microsoft.ContainerRegistry/registries/replications", "Microsoft.ContainerService/managedClusters"},
     "devops/backup-recovery-vault": {"Microsoft.RecoveryServices/vaults/backupstorageconfig"},
     "governance/sovereign-landing-zone": {"Microsoft.Authorization/policyAssignments", "Microsoft.Resources/resourceGroups"},
     "hpc/cyclecloud-hpc": {"Microsoft.Compute/virtualMachines", "Microsoft.Storage/storageAccounts"},
@@ -82,13 +82,34 @@ def kind(path):
     return "starter" if path.name == "main.bicep" else "module"
 
 
+def parameter_schema(template, declaration):
+    schema = dict(declaration)
+    seen = set()
+    while "$ref" in schema:
+        reference = schema.pop("$ref")
+        if reference in seen or not reference.startswith("#/definitions/"):
+            raise ValueError(f"invalid local type reference {reference}")
+        seen.add(reference)
+        key = reference.removeprefix("#/definitions/").replace("~1", "/").replace("~0", "~")
+        definition = template.get("definitions", {}).get(key)
+        if not isinstance(definition, dict):
+            raise ValueError(f"missing type definition {reference}")
+        schema = {**definition, **schema}
+    return schema
+
+
 def validate_sample(template, sample):
     supplied = sample["parameters"]
     declared = template.get("parameters", {})
     errors = [f"undeclared parameter: {name}" for name in sorted(supplied.keys() - declared.keys())]
-    for name, spec in declared.items():
+    for name, declaration in declared.items():
+        try:
+            spec = parameter_schema(template, declaration)
+        except ValueError as error:
+            errors.append(f"invalid parameter schema for {name}: {error}")
+            continue
         if name not in supplied:
-            if "defaultValue" not in spec:
+            if "defaultValue" not in spec and not spec.get("nullable"):
                 errors.append(f"missing required parameter: {name}")
             continue
         parameter = supplied[name]
@@ -105,6 +126,8 @@ def validate_sample(template, sample):
             errors.append(f"missing parameter value: {name}")
             continue
         value = parameter["value"]
+        if value is None and spec.get("nullable"):
+            continue
         if spec["type"].lower() in {"securestring", "secureobject"} and value:
             errors.append(f"secure parameter has a literal sample value: {name}")
             continue
@@ -139,6 +162,7 @@ def credential_issues(obj, parameters):
 
 def check_template(template, classification, path):
     errors = []
+    parameters = {name: parameter_schema(template, spec) for name, spec in template.get("parameters", {}).items()}
     resources = template["resources"]
     if classification == "starter" and not resources:
         errors.append("starter contains no resource declarations")
@@ -159,7 +183,7 @@ def check_template(template, classification, path):
         expected = WORKLOAD_TYPES.get(path.parents[1].as_posix(), set())
         actual = {resource["type"].lower() for resource in declarations}
         errors.extend(f"missing workload resource: {name}" for name in sorted(expected) if name.lower() not in actual)
-    for name, spec in template.get("parameters", {}).items():
+    for name, spec in parameters.items():
         value = spec.get("defaultValue")
         if (spec.get("type", "").lower() in {"securestring", "secureobject"} and value
                 and (not isinstance(value, str) or not value.startswith("[") or value.startswith("[["))):
@@ -169,7 +193,7 @@ def check_template(template, classification, path):
         props = resource.get("properties", {})
         if not isinstance(props, dict):
             continue
-        for issue in sorted(set(credential_issues(props, template.get("parameters", {})))):
+        for issue in sorted(set(credential_issues(props, parameters))):
             errors.append(f"{resource_type} {issue}")
         if (resource_type == "microsoft.insights/diagnosticsettings" and props.get("logs")
                 and re.search(r"resourceId\('Microsoft\.Storage/storageAccounts'\s*,", str(resource.get("scope", "")), re.I)):

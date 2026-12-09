@@ -9,6 +9,23 @@ audit = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(audit)
 
 
+class ParameterSamples(unittest.TestCase):
+    def test_nullable_user_defined_type(self):
+        template = {
+            "definitions": {"Ingress": {"type": "object"}},
+            "parameters": {"targets": {"$ref": "#/definitions/Ingress", "nullable": True}},
+        }
+        for supplied in ({}, {"targets": {"value": None}}, {"targets": {"value": {"primary": "test.invalid"}}}):
+            with self.subTest(supplied=supplied):
+                self.assertEqual(audit.validate_sample(template, {"parameters": supplied}), [])
+        self.assertEqual(audit.validate_sample(template, {"parameters": {"targets": {"value": "bad"}}}),
+                         ["wrong parameter type: targets"])
+        del template["parameters"]["targets"]["nullable"]
+        self.assertEqual(audit.validate_sample(template, {"parameters": {}}), ["missing required parameter: targets"])
+        template["definitions"]["Ingress"] = {"$ref": "#/definitions/Ingress"}
+        self.assertIn("invalid local type reference", audit.validate_sample(template, {"parameters": {}})[0])
+
+
 class CredentialSamples(unittest.TestCase):
     def test_sample_requires_a_usable_vault_reference(self):
         template = {"parameters": {"secret": {"type": "secureString"}}}
