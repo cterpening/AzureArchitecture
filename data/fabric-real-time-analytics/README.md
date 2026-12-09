@@ -4,18 +4,20 @@
 
 ## Overview
 
-Real-time analytics pipeline using Microsoft Fabric, Azure Event Hubs for streaming ingestion, and ADLS Gen2 as the OneLake landing zone. Microsoft Fabric unifies analytics workloads — Real-Time Intelligence, Data Engineering, and Data Science — under a single SaaS platform backed by OneLake.
+Real-time analytics pipeline using Microsoft Fabric, Azure Event Hubs for streaming ingestion, and a separate ADLS Gen2 landing account. Microsoft Fabric unifies analytics workloads — Real-Time Intelligence, Data Engineering, and Data Science — under a single SaaS platform backed by OneLake.
+
+For playback instrumentation, Eventstream routing, Eventhouse KQL, dashboard tiles and alerting, see the [media observability guide](MEDIA_OBSERVABILITY.md).
 
 ## Architecture
 
 ```
 Event Producers → Event Hubs (Standard, 4 partitions)
                        ↓
-              Fabric Real-Time Intelligence
+              Fabric Eventstream
                        ↓
-              OneLake (ADLS Gen2)
+              Eventhouse KQL database
                        ↓
-          Fabric Data Engineering / Power BI
+          Real-Time Dashboard and Activator
 ```
 
 ## Source
@@ -26,13 +28,13 @@ Event Producers → Event Hubs (Standard, 4 partitions)
 
 | Resource | Name Pattern | Notes |
 |----------|-------------|-------|
-| Resource Group | `rg-fabric-rta-dev` | |
-| Event Hubs Namespace | `evhns-fabric-rta-dev` | Standard, 2 CU, SystemAssigned MSI |
+| Resource Group | `rg-fabric-real-time-analytics-dev` | |
+| Event Hubs Namespace | `evhns-fabric-rta-dev` | Standard, 2 throughput units, SystemAssigned MSI |
 | Event Hub | `evh-realtime` | 4 partitions, 1-day retention |
 | ADLS Gen2 Storage | `stfabricdev` | HNS enabled, SystemAssigned MSI |
-| Data Lake Gen2 FS | `onelake` | |
+| Data Lake Gen2 FS | `onelake` | Terraform creates this filesystem in the Azure storage account |
 | Log Analytics Workspace | `law-fabric-rta-dev` | PerGB2018, 30-day retention |
-| Fabric Capacity | `fabric-fabric-rta-dev` | F2 SKU via ARM template |
+| Fabric Capacity | `fabricfabricrtadev` | F2 SKU via ARM template |
 
 ## CAF Compliance
 
@@ -53,14 +55,14 @@ terraform apply
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `location` | `eastus` | Azure region |
+| `location` | `eastus2` | Azure region |
 | `environment` | `dev` | Environment tag |
 | `workload` | `fabric-rta` | Workload name |
-| `owner` | `platform-team` | Owner tag |
-| `cost_center` | `CC-001` | Cost center tag |
+| `owner` | `platform-team@example.com` | Owner tag |
+| `cost_center` | `CC-000` | Cost center tag |
 
 ## Notes
 
 - `Microsoft.Fabric/capacities` is not yet in the azurerm 3.x provider; deployed via `azurerm_resource_group_template_deployment` with ARM JSON
-- F2 is the minimum Fabric capacity SKU; production workloads should use F64+
+- The template uses F2. Size capacity against measured event volume, query concurrency and required licensing.
 - Microsoft Fabric capacity requires a Fabric-enabled subscription

@@ -1,0 +1,6 @@
+// One latest closed five-minute window per observed regional CDN cohort.
+let closed = bin(now(), 5m);
+MediaQoE(closed - 10m, closed)
+| summarize arg_max(Window, *) by Region, Cdn
+| extend Cohort=strcat(Region, "/", Cdn)
+| project Cohort, Window, Sessions, Failures, RebufferPct, Breached, AlertValue=iff(Breached, 1, 0)

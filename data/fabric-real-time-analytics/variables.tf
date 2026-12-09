@@ -37,3 +37,9 @@ variable "workload" {
   type    = string
   default = "fabric-rta"
 }
+
+variable "capacity_administrators" {
+  description = "Administrator user identities for the Fabric capacity."
+  type        = list(string)
+  default     = []
+}

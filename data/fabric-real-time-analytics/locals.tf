@@ -1,4 +1,5 @@
 locals {
+  fabric_name        = replace(lower("fabric${var.workload}${var.environment}"), "-", "")
   log_retention_days = var.log_retention_days
   location           = var.location
   # ---------------------------------------------------------------------------

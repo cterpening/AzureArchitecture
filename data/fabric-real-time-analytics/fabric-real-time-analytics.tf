@@ -63,7 +63,7 @@ resource "azurerm_resource_group_template_deployment" "fabric_capacity" {
       {
         type       = "Microsoft.Fabric/capacities"
         apiVersion = "2023-11-01"
-        name       = "fabric-${var.workload}-${var.environment}"
+        name       = local.fabric_name
         location   = local.location
         sku = {
           name = "F2"
@@ -71,7 +71,7 @@ resource "azurerm_resource_group_template_deployment" "fabric_capacity" {
         }
         properties = {
           administration = {
-            members = []
+            members = var.capacity_administrators
           }
         }
         tags = local.tags
@@ -80,7 +80,7 @@ resource "azurerm_resource_group_template_deployment" "fabric_capacity" {
     outputs = {
       fabricCapacityId = {
         type  = "string"
-        value = "[resourceId('Microsoft.Fabric/capacities', 'fabric-${var.workload}-${var.environment}')]"
+        value = "[resourceId('Microsoft.Fabric/capacities', '${local.fabric_name}')]"
       }
     }
   })

@@ -1,0 +1,29 @@
+.create-merge table MediaRaw (Envelope:dynamic)
+
+.create-merge table MediaSessions (SessionId:string, EndedAt:datetime, Region:string, Cdn:string, Device:string, ContentId:string, StartupMs:long, PlayedMs:long, StalledMs:long, Outcome:string)
+
+.create-or-alter function MediaNormalize() {
+    MediaRaw
+    | where toint(Envelope.schema) == 1
+    | project SessionId=tostring(Envelope.sessionId), EndedAt=todatetime(Envelope.endedAt),
+        Region=tostring(Envelope.region), Cdn=tostring(Envelope.cdn), Device=tostring(Envelope.device),
+        ContentId=tostring(Envelope.contentId), StartupMs=tolong(Envelope.startupMs),
+        PlayedMs=tolong(Envelope.playedMs), StalledMs=tolong(Envelope.stalledMs), Outcome=tostring(Envelope.outcome)
+    | where isnotempty(SessionId) and isnotnull(EndedAt) and isnotempty(Region) and isnotempty(Cdn)
+        and isnotempty(Device) and isnotempty(ContentId) and PlayedMs >= 0 and StalledMs >= 0
+        and (isnull(StartupMs) or StartupMs >= 0) and Outcome in ("ended", "error")
+        and (isnotnull(StartupMs) or (Outcome == "error" and PlayedMs == 0 and StalledMs == 0))
+}
+
+.alter table MediaSessions policy update @'[{"IsEnabled":true,"Source":"MediaRaw","Query":"MediaNormalize()","IsTransactional":true,"PropagateIngestionProperties":false}]'
+
+.create-or-alter function MediaQoE(beginTime:datetime, endTime:datetime) {
+    MediaSessions
+    | where EndedAt >= beginTime and EndedAt < endTime
+    | summarize arg_max(EndedAt, *) by SessionId
+    | summarize Sessions=count(), Failures=countif(Outcome == "error"), MeanStartupMs=avg(StartupMs),
+        PlayTime=sum(PlayedMs), StallTime=sum(StalledMs) by Window=bin(EndedAt, 5m), Region, Cdn
+    | extend RebufferPct=round(100.0 * StallTime / (PlayTime + StallTime), 2)
+    | extend Breached=Sessions >= 2 and (RebufferPct >= 10.0 or Failures * 1.0 / Sessions >= 0.5)
+    | project Window, Region, Cdn, Sessions, Failures, MeanStartupMs, RebufferPct, Breached
+}
