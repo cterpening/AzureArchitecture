@@ -12,6 +12,14 @@ PRINCIPAL = "00000000-0000-4000-8000-000000000009"
 
 def main(bicep):
     root = json.loads(subprocess.check_output([bicep, "build", str(ROOT / "main.bicep"), "--stdout"]))
+    # ARM can evaluate runtime references on conditional resources before the resource PUT.
+    compiled = root["resources"]
+    secret = compiled["appInsightsKeySecret"]
+    slot_grant = compiled["slotKvSecretsUser"]
+    assert secret["properties"]["value"] == "[if(parameters('enableMonitoring'), reference('appInsights').InstrumentationKey, '')]"
+    assert slot_grant["properties"]["principalId"] == (
+        "[if(parameters('enableDeploymentSlots'), reference('deploymentSlot', '2023-01-01', 'full').identity.principalId, '')]")
+    assert "resourceId('Microsoft.KeyVault/vaults'" in slot_grant["scope"]
     resources = root["resources"]
     if isinstance(resources, dict):
         resources = resources.values()
