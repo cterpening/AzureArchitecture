@@ -58,3 +58,16 @@ The per-starter Terraform audit validates configuration and runs mocked default 
 Run `python -m unittest discover -s scripts/tests -p test_diagnostic_bicep.py` with `BICEP_CLI` set to the compiler to check the five affected compiled ARM settings.
 
 See the [scope changes and migration guidance](../scripts/diagnostic-setting-scopes.md) before updating existing deployments.
+
+## Recover the selected categories from a saved setting
+
+For classic Azure Red Hat OpenShift, DevTest Labs or Lab Services, use the target's category response and the **single existing setting** that Terraform manages. The [offline converter](../scripts/diagnostic_category_inputs.py) accepts Azure CLI JSON or the ARM response with nested properties. It checks the resource IDs match and that every enabled category appears in that resource’s supported categories. It prints only the Terraform category input. Keep exports in your local working directory.
+
+```powershell
+az monitor diagnostic-settings categories list --resource $resourceId -o json | Set-Content -Encoding utf8 categories.local.json
+az monitor diagnostic-settings show --resource $resourceId --name $settingName -o json | Set-Content -Encoding utf8 setting.local.json
+$selection = python scripts/diagnostic_category_inputs.py categories.local.json setting.local.json
+if ($LASTEXITCODE -eq 0) { $selection | Set-Content -Encoding utf8 categories.local.tfvars.json }
+```
+
+Review the generated list alongside the existing setting's name, destination workspace, destination table mode, retention and other sinks. The three Terraform roots manage a workspace export. The converter extracts category choices only. An existing setting with further destinations or retention needs an adoption plan for those properties. Use the selected starter’s `terraform plan -var-file=categories.local.tfvars.json` and review the actual resource changes. The CLI returns an error for mixed groups and explicit logs, incomplete pages, unsupported categories or a setting with no enabled entries. Five local fixtures exercise these paths; resource-level eligibility and actual ingestion await exported evidence. [Azure CLI diagnostic settings](https://learn.microsoft.com/en-us/cli/azure/monitor/diagnostic-settings)
