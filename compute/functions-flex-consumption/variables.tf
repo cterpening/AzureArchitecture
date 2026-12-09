@@ -39,3 +39,9 @@ variable "log_retention_days" {
   type        = number
   default     = 30
 }
+
+variable "dotnet_version" {
+  description = "Supported .NET isolated worker version for the Flex host."
+  type        = string
+  default     = "11.0"
+}

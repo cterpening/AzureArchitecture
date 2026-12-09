@@ -19,7 +19,7 @@ A Flex Consumption Function App is provisioned on a Linux FC1 plan. Application 
 | Resource | Description |
 |---|---|
 | `azurerm_service_plan` (FC1) | Flex Consumption plan |
-| `azurerm_linux_function_app` | Linux Function App |
+| `azurerm_function_app_flex_consumption` | Linux Function App |
 | `azurerm_application_insights` | Workspace-based telemetry |
 | `azurerm_storage_account` | Function deployment/trigger storage |
 | `azurerm_log_analytics_workspace` | Log Analytics backend |
@@ -38,3 +38,9 @@ terraform init && terraform validate && terraform plan
 - Add VNet integration for private outbound access
 - Deploy function code via CI/CD pipeline using the zip deploy endpoint
 - Add private endpoints on Storage for network isolation
+
+## Runtime and migration
+
+Both implementations provision a Linux FC1 host for .NET 11 isolated, a private deployment container and a system-assigned identity with Storage Blob Data Owner on the host storage account. The 2,048 MB workers scale from zero to 100 instances. Additional bindings may need additional data-plane permissions. Set `enable_monitoring = false` in Terraform or `enableMonitoring=false` in Bicep to omit telemetry. Publish a compatible Linux package with OneDeploy after the role propagates.
+
+AzureRM 4 requires a subscription ID such as `ARM_SUBSCRIPTION_ID`. If the previous conventional Function resource already exists, create the replacement in separate Terraform state with different workload/environment names, or use a separate resource group and unique names with Bicep. Keep the previous host running until its triggers, identities, configuration and published package have been verified on Flex. Switch clients or triggers once, monitor processing and retire the original host explicitly. A normal apply against the old state can delete the existing app. [Flex migration guide](https://learn.microsoft.com/en-us/azure/azure-functions/migration/migrate-plan-consumption-to-flex)

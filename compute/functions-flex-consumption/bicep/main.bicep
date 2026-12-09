@@ -19,6 +19,16 @@ param costCenter string = 'CC-000'
 @description('Data classification tag.')
 param dataClassification string = 'Internal'
 
+@description('Supported .NET isolated worker version for the Flex host.')
+param dotnetVersion string = '11.0'
+
+@description('Create Application Insights, Log Analytics and diagnostic settings.')
+param enableMonitoring bool = true
+
+@minValue(30)
+@maxValue(730)
+param logRetentionDays int = 30
+
 var planName = 'asp-flex-${workload}-${environment}'
 var funcName = 'func-${workload}-${environment}'
 var storageName = toLower(take(replace('stflex${workload}${environment}', '-', ''), 24))
@@ -34,7 +44,7 @@ var tags = {
   DataClassification: dataClassification
 }
 
-resource logWorkspace 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
+resource logWorkspace 'Microsoft.OperationalInsights/workspaces@2022-10-01' = if (enableMonitoring) {
   name: workspaceName
   location: location
   tags: tags
@@ -42,18 +52,18 @@ resource logWorkspace 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
     sku: {
       name: 'PerGB2018'
     }
-    retentionInDays: 30
+    retentionInDays: logRetentionDays
   }
 }
 
-resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
+resource appInsights 'Microsoft.Insights/components@2020-02-02' = if (enableMonitoring) {
   name: appiName
   location: location
   tags: tags
   kind: 'web'
   properties: {
     Application_Type: 'web'
-    WorkspaceResourceId: logWorkspace.id
+    WorkspaceResourceId: logWorkspace!.id
   }
 }
 
@@ -85,7 +95,20 @@ resource plan 'Microsoft.Web/serverfarms@2022-09-01' = {
   }
 }
 
-resource funcApp 'Microsoft.Web/sites@2022-09-01' = {
+resource blobs 'Microsoft.Storage/storageAccounts/blobServices@2023-01-01' existing = {
+  parent: storage
+  name: 'default'
+}
+
+resource releases 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-01-01' = {
+  parent: blobs
+  name: 'function-releases'
+  properties: {
+    publicAccess: 'None'
+  }
+}
+
+resource funcApp 'Microsoft.Web/sites@2024-04-01' = {
   name: funcName
   location: location
   tags: tags
@@ -96,26 +119,54 @@ resource funcApp 'Microsoft.Web/sites@2022-09-01' = {
   properties: {
     serverFarmId: plan.id
     httpsOnly: true
-    siteConfig: {
-      appSettings: [
-        {
-          name: 'APPINSIGHTS_INSTRUMENTATIONKEY'
-          value: appInsights.properties.InstrumentationKey
+    functionAppConfig: {
+      runtime: {
+        name: 'dotnet-isolated'
+        version: dotnetVersion
+      }
+      deployment: {
+        storage: {
+          type: 'blobContainer'
+          value: '${storage.properties.primaryEndpoints.blob}${releases.name}'
+          authentication: {
+            type: 'SystemAssignedIdentity'
+          }
         }
-        {
-          name: 'APPLICATIONINSIGHTS_CONNECTION_STRING'
-          value: appInsights.properties.ConnectionString
-        }
-        {
-          name: 'AzureWebJobsStorage'
-          value: 'DefaultEndpointsProtocol=https;AccountName=${storage.name};EndpointSuffix=${az.environment().suffixes.storage};AccountKey=${storage.listKeys().keys[0].value}'
-        }
-        {
-          name: 'FUNCTIONS_EXTENSION_VERSION'
-          value: '~4'
-        }
-      ]
+      }
+      scaleAndConcurrency: {
+        maximumInstanceCount: 100
+        instanceMemoryMB: 2048
+      }
     }
+    siteConfig: {
+      appSettings: concat([
+        { name: 'AzureWebJobsStorage__accountName', value: storage.name }
+      ], enableMonitoring ? [
+        { name: 'APPLICATIONINSIGHTS_CONNECTION_STRING', value: appInsights!.properties.ConnectionString }
+      ] : [])
+    }
+  }
+}
+
+var blobOwnerRole = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'b7e6dc6d-f1e8-4753-8033-0f276bb0955b')
+
+resource storageGrant 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(storage.id, funcApp.id, blobOwnerRole)
+  scope: storage
+  properties: {
+    roleDefinitionId: blobOwnerRole
+    principalId: funcApp.identity.principalId
+    principalType: 'ServicePrincipal'
+  }
+}
+
+resource funcDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = if (enableMonitoring) {
+  name: 'diag-functions-flex-consumption'
+  scope: funcApp
+  properties: {
+    workspaceId: logWorkspace!.id
+    logs: [{ categoryGroup: 'allLogs', enabled: true }]
+    metrics: [{ category: 'AllMetrics', enabled: true }]
   }
 }
 
