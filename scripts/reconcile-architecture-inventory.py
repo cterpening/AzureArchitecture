@@ -299,10 +299,13 @@ def manifest(browse, pages, toc, external, occurrences, catalog, resolved, previ
         topic = row["microsoft_topic"]
         row["kind"] = ("architecture" if topic in ARCHITECTURE_TOPICS or row["url"][len(CENTER):] in scoped else
                        "navigation" if topic in NAVIGATION_TOPICS else "guidance")
+        assessment = decisions.get("scenario_reviews", {}).get(row["id"], {})
+        if assessment.get("outcome") == "assessment_guidance":
+            row["kind"] = "guidance"
+            row["scope_note"] = assessment["assessment"]
         if row["kind"] == "architecture":
             source_ids = list(row["catalog_ids"])
             reviewed_languages = {}
-            assessment = decisions.get("scenario_reviews", {}).get(row["id"])
             if assessment:
                 row["scenario_review"] = assessment
                 verified = assessment.get("verified_implementation")

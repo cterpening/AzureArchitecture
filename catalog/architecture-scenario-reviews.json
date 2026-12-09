@@ -1,7 +1,7 @@
 {
   "reviewed": "2026-12-09",
   "baseline_scenarios_reviewed": 187,
-  "method": "Compared the scope and workflow of each previously unmapped official article with the 269 active starter directories, including source citations, Terraform resources, Bicep templates and workload artifacts. Candidate folders identify related code. Positive findings list the language-specific files implementing the core topology. Partial implementation is independent of authorship or the starter's original source URL. Empty candidate lists record that this review located no matching starter. Subsequent implementation reviews replace the original disposition for that article and record tested files, commit and remaining scope.",
+  "method": "Compared the scope and workflow of each previously unmapped official article with the 269 active starter directories, including source citations, Terraform resources, Bicep templates and workload artifacts. Candidate folders identify related code. Positive findings list the language-specific files implementing the core topology. Partial implementation is independent of authorship or the starter's original source URL. The no_matching_starter_found outcome records that this review located no matching starter. Content reviews can separately identify non-deployable assessment guidance. Subsequent implementation reviews replace the original disposition for that article and record tested files, commit and remaining scope.",
   "articles": {
     "aac-017ca009-3444-6aa3-b813-f93750771a92": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/ai-inferencing-on-azure-iaas",
@@ -410,9 +410,11 @@
     },
     "aac-ae921d2e-18ae-0073-1103-8ecdc81ebb0d": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/deploy-ibm-maximo-application-suite",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No IBM Maximo Application Suite deployment on OpenShift was located."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "compute/azure-red-hat-openshift"
+      ],
+      "assessment": "The starter provisions Azure Red Hat OpenShift and its control-plane and worker subnets. The Maximo design also needs workload-specific shared storage, a supported database and identity integration. Microsoft refers readers to IBM for application installation."
     },
     "aac-ac160993-f333-03d1-ee24-394adedbb830": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/fully-managed-secure-apps",
@@ -891,9 +893,11 @@
     },
     "aac-75b93b83-916c-f871-a4a8-3bd9d637d586": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/aks/blue-green-deployment-for-aks",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No independently managed blue and green AKS clusters with controlled traffic switching was located."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "disaster-recovery/aks-cross-region"
+      ],
+      "assessment": "The starter provisions two AKS clusters and can route to supplied ingress hosts. The upgrade workflow still needs state synchronization, workload validation, controlled traffic promotion and rollback."
     },
     "aac-85c75c06-7903-2f80-b5f5-11d12e258623": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/azure-sandbox/azure-sandbox",
@@ -1476,9 +1480,9 @@
     },
     "aac-9be1c4c1-531f-66f9-f45f-06c9190d8d7a": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/map-threats-it-environment",
-      "outcome": "no_matching_starter_found",
+      "outcome": "assessment_guidance",
       "candidate_paths": [],
-      "assessment": "No workload that inventories the IT estate and constructs the article's defensive threat map was located."
+      "assessment": "Microsoft describes a manual exercise to diagram an existing estate and review defensive controls across trust boundaries. The repository provides an assessment worksheet. No Terraform or Bicep deployment is required."
     },
     "aac-62175cce-cea0-9002-1315-85554cacd44a": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/microsoft-365-defender-security-integrate-azure",

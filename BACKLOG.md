@@ -4,7 +4,9 @@ Reviewed December 9, 2026. All 273 catalogued starter folders have Terraform and
 
 ## Architecture implementation worklist
 
-The private inventory tracks 505 English Architecture Center pages. Of 208 concrete scenarios, 35 have a confirmed starter relationship in both languages. **173 scenarios remain**. For **122**, the review identified related code and named the missing capability. For **51**, it found no starter implementing the article’s workflow. [Full list of articles with no matching starter](catalog/architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](catalog/architecture-center-coverage.md#implementation-comparisons)
+The private inventory tracks 505 English Architecture Center pages. Of 207 concrete scenarios, 35 have a confirmed starter relationship in both languages. **172 scenarios remain**. For **124**, the review identified related code and named the missing capability. For **48**, it found no starter implementing the article’s workflow. [Full list of articles with no matching starter](catalog/architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](catalog/architecture-center-coverage.md#implementation-comparisons)
+
+The December 9 review also identified existing platform code for Maximo and blue-green AKS deployments. Threat mapping is tracked as guidance, with a [worksheet for assessing an existing environment](security/threat-mapping.md).
 
 ## Azure checks saved for a target environment
 

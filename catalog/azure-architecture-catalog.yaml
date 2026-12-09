@@ -1944,7 +1944,8 @@ entries:
     description: >
       Azure API Management gateway for Azure OpenAI with per-subscription token throttling
       (10K TPM), call rate limiting (60/min), API key injection from Key Vault, remaining
-      token header, and GatewayLogs + audit logs to Log Analytics.
+      token header and resource-specific gateway and LLM logs. Saved queries report token use by
+      APIM subscription and model, throttling and latency. Message content capture is opt-in.
     tags:
       - azure-openai
       - apim

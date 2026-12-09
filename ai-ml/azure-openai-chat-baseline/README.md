@@ -2,6 +2,8 @@
 
 This starter hosts a Python chat application on App Service. For each message the sample queries Azure AI Search, adds retrieved text and conversation history to the prompt, calls Azure OpenAI and stores the exchange in Cosmos DB. The sample returns the titles and links of retrieved documents with its answer. The original Architecture Center article now redirects to the Microsoft Foundry chat baseline. The repository implements an Azure OpenAI variant. [Original article](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-openai-e2e-chat) · [Current Foundry architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-chat)
 
+**Category** `ai-ml`. Chat and Word export have passed local application and infrastructure tests. Live model quality, private networking and deployment permissions require a target environment.
+
 ## Choose an infrastructure entry point
 
 | Entry point | What to configure |

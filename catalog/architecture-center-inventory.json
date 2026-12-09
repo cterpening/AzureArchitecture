@@ -19,19 +19,19 @@
     "distinct_starter_folders": 273,
     "active_folders_with_entry_points": 273,
     "by_kind": {
-      "architecture": 208,
-      "guidance": 295,
+      "architecture": 207,
+      "guidance": 296,
       "navigation": 2
     },
     "browse_by_kind": {
-      "architecture": 166,
-      "guidance": 16
+      "architecture": 165,
+      "guidance": 17
     },
     "article_status": {
       "catalog_mapped": 35,
       "guidance_mapped": 7,
-      "not_applicable": 290,
-      "planned": 173
+      "not_applicable": 291,
+      "planned": 172
     },
     "catalog_status": {
       "custom": 152,
@@ -2452,9 +2452,11 @@
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/deploy-ibm-maximo-application-suite",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No IBM Maximo Application Suite deployment on OpenShift was located."
+        "outcome": "related_only",
+        "candidate_paths": [
+          "compute/azure-red-hat-openshift"
+        ],
+        "assessment": "The starter provisions Azure Red Hat OpenShift and its control-plane and worker subnets. The Maximo design also needs workload-specific shared storage, a supported database and identity integration. Microsoft refers readers to IBM for application installation."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -4000,9 +4002,11 @@
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/aks/blue-green-deployment-for-aks",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No independently managed blue and green AKS clusters with controlled traffic switching was located."
+        "outcome": "related_only",
+        "candidate_paths": [
+          "disaster-recovery/aks-cross-region"
+        ],
+        "assessment": "The starter provisions two AKS clusters and can route to supplied ingress hosts. The upgrade workflow still needs state synchronization, workload validation, controlled traffic promotion and rollback."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8445,16 +8449,9 @@
       ],
       "catalog_ids": [],
       "id": "aac-9be1c4c1-531f-66f9-f45f-06c9190d8d7a",
-      "kind": "architecture",
-      "scenario_review": {
-        "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/map-threats-it-environment",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No workload that inventories the IT estate and constructs the article's defensive threat map was located."
-      },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "kind": "guidance",
+      "scope_note": "Microsoft describes a manual exercise to diagram an existing estate and review defensive controls across trust boundaries. The repository provides an assessment worksheet. No Terraform or Bicep deployment is required.",
+      "implementation": "not_applicable"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/microsoft-365-defender-security-integrate-azure",

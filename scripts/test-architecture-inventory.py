@@ -57,6 +57,21 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(rows[guide]["implementation"], "not_applicable")
         self.assertEqual(data["counts"]["catalog_status"], {"custom": 1, "redirect_review": 1})
 
+    def test_assessment_guidance_keeps_official_topic_and_stable_id(self):
+        url = inventory.CENTER + "solution-ideas/articles/assessment"
+        docs = {url: {"canonical": url, "document_id": "test", "topic": "solution-idea", "http_status": 200}}
+        assessment = {"outcome": "assessment_guidance", "assessment": "Diagram existing systems."}
+        reviewed = {"scenario_reviews": {"aac-test": assessment}}
+        before = inventory.manifest({url: "A"}, 1, {url: "A"}, {}, 1, {}, docs, None)
+        data = inventory.manifest({url: "A"}, 1, {url: "A"}, {}, 1, {}, docs, before, reviewed)
+        row, = data["articles"]
+        self.assertEqual(before["articles"][0]["kind"], "architecture")
+        self.assertEqual((row["id"], row["microsoft_topic"], row["kind"], row["implementation"]),
+                         ("aac-test", "solution-idea", "guidance", "not_applicable"))
+        self.assertEqual(row["scope_note"], assessment["assessment"])
+        self.assertNotIn("terraform", row)
+        self.assertNotIn("bicep", row)
+
     def test_missing_source_candidate_does_not_map_an_article(self):
         current = inventory.CENTER + "example-scenario/current"
         missing = inventory.CENTER + "example-scenario/old"
