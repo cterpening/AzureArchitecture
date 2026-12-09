@@ -84,3 +84,7 @@ az deployment group create \
 - Logic App workflow definitions (JSON) not included — deploy via VS Code Logic Apps extension
 - EDI schemas and maps not uploaded to Integration Account
 - ISE (Integration Service Environment) not included — Standard plan replaces ISE
+
+## Windows workflow runtime
+
+The deployed Standard workflow host uses `FUNCTIONS_WORKER_RUNTIME=dotnet`, as required by Microsoft. The Windows Node major is a separate site setting. Terraform retains `WEBSITE_NODE_DEFAULT_VERSION=~18`, the example in the workflow-specific settings reference. A newer major for this workflow host and its inline JavaScript actions has not been verified. Test representative workflows on a separate Standard app before changing that setting in an existing estate. [Standard workflow settings](https://learn.microsoft.com/en-us/azure/logic-apps/edit-app-settings-host-settings) · [Inline JavaScript action](https://learn.microsoft.com/en-us/azure/logic-apps/add-run-javascript)

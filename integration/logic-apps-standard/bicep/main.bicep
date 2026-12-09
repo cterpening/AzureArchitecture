@@ -140,8 +140,12 @@ resource logicApp 'Microsoft.Web/sites@2023-01-01' = {
           value: '~4'
         }
         {
+          name: 'APP_KIND'
+          value: 'workflowApp'
+        }
+        {
           name: 'FUNCTIONS_WORKER_RUNTIME'
-          value: 'node'
+          value: 'dotnet'
         }
         {
           name: 'APPINSIGHTS_INSTRUMENTATIONKEY'

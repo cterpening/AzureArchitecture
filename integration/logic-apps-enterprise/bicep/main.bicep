@@ -175,7 +175,7 @@ resource logicApp 'Microsoft.Web/sites@2022-09-01' = {
         }
         {
           name: 'FUNCTIONS_WORKER_RUNTIME'
-          value: 'node'
+          value: 'dotnet'
         }
         {
           name: 'APPINSIGHTS_INSTRUMENTATIONKEY'

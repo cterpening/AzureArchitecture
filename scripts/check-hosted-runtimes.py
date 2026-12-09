@@ -21,6 +21,9 @@ STACKS = {
 }
 
 
+WORKFLOW_HOSTS = ("integration/logic-apps-enterprise", "integration/logic-apps-standard")
+
+
 def check_stack(binary, starter):
     path = ROOT / starter / "bicep/main.bicep"
     result = subprocess.run([binary, "build", str(path), "--no-restore", "--stdout"],
@@ -28,8 +31,17 @@ def check_stack(binary, starter):
     if result.returncode:
         raise RuntimeError(result.stderr)
     template = json.loads(result.stdout)
+    resources = template["resources"].values() if isinstance(template["resources"], dict) else template["resources"]
+    if starter in WORKFLOW_HOSTS:
+        sites = [resource for resource in resources if resource["type"].lower() == "microsoft.web/sites"]
+        if len(sites) != 1 or "workflowapp" not in sites[0]["kind"].lower():
+            raise ValueError(f"{starter} must compile a Standard workflow host.")
+        settings = {item["name"]: item["value"] for item in sites[0]["properties"]["siteConfig"]["appSettings"]}
+        if settings.get("FUNCTIONS_WORKER_RUNTIME") != "dotnet" or settings.get("APP_KIND") != "workflowApp":
+            raise ValueError(f"{starter} omitted its required workflow host settings.")
+        return
     stacks = [resource["properties"]["siteConfig"]["linuxFxVersion"]
-              for resource in template["resources"]
+              for resource in resources
               if resource["type"].lower() in {"microsoft.web/sites", "microsoft.web/sites/slots"}]
     if sorted(stacks) != sorted(STACKS[starter]):
         raise ValueError(f"{starter} compiled stacks {stacks}, expected {STACKS[starter]}")
@@ -40,8 +52,8 @@ if __name__ == "__main__":
     cli.add_argument("--bicep", default="bicep")
     args = cli.parse_args()
     with ThreadPoolExecutor(max_workers=3) as pool:
-        list(pool.map(lambda starter: check_stack(args.bicep, starter), STACKS))
+        list(pool.map(lambda starter: check_stack(args.bicep, starter), [*STACKS, *WORKFLOW_HOSTS]))
     config = ROOT / "web/static-website/examples/staticwebapp.config.json"
     if json.loads(config.read_text(encoding="utf-8"))["platform"]["apiRuntime"] != "node:22":
         raise ValueError("Static Web Apps managed API must select Node 22.")
-    print(f"{len(STACKS)} compiled Bicep stacks and the Static Web Apps managed API sample passed.")
+    print(f"{len(STACKS)} compiled application stacks, two Windows workflow hosts and the Static Web Apps managed API sample passed.")

@@ -81,7 +81,7 @@ resource "azurerm_logic_app_standard" "main" {
   }
 
   app_settings = {
-    "FUNCTIONS_WORKER_RUNTIME"              = "node"
+    "FUNCTIONS_WORKER_RUNTIME"              = "dotnet"
     "WEBSITE_NODE_DEFAULT_VERSION"          = "~18"
     "APPINSIGHTS_INSTRUMENTATIONKEY"        = azurerm_application_insights.main.instrumentation_key
     "APPLICATIONINSIGHTS_CONNECTION_STRING" = azurerm_application_insights.main.connection_string
