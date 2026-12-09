@@ -5415,3 +5415,72 @@ entries:
     path: storage/netapp-cross-region
     source: https://learn.microsoft.com/en-us/azure/azure-netapp-files/cross-region-replication-introduction
     pattern: 256
+
+  - id: networking-ipv6-dual-stack
+    name: "IPv6 Hub-Spoke Network Topology"
+    category: networking
+    path: networking/ipv6-dual-stack
+    origin: azure-architecture-center
+    source: https://learn.microsoft.com/en-us/azure/architecture/networking/guide/ipv6-architecture
+    status: in-progress
+    description: "Private dual-stack hub and spoke VNets implement direct peering, separate IPv4 and IPv6 subnet ranges, per-subnet security groups and optional Debian probes. Hybrid transit, public egress and centralized inspection are outside this topology."
+    implementation:
+      type: terraform,bicep
+      terraform_path: networking/ipv6-dual-stack/main.tf
+      bicep_path: networking/ipv6-dual-stack/bicep/main.bicep
+    verification:
+      terraform:
+        status: offline_passed
+        test_path: networking/ipv6-dual-stack/tests/topology.tftest.hcl
+        evidence_commit: d10a372d5a242c7ec41e182fd861e46bcc745c4b
+      bicep:
+        status: offline_passed
+        test_path: networking/ipv6-dual-stack/bicep/tests/validate.py
+        evidence_commit: d10a372d5a242c7ec41e182fd861e46bcc745c4b
+      sandbox_deployment: not_verified
+
+  - id: web-wordpress-app-service
+    name: "WordPress on App Service"
+    category: web
+    path: web/wordpress-app-service
+    origin: azure-architecture-center
+    source: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-app-service
+    status: in-progress
+    description: "WordPress runs on App Service with private MySQL, DNS and Key Vault references. Front Door Premium with WAF, same-zone database standby and diagnostic export are optional. The starter uses App Service persistent files for media. Live database bootstrap, image startup and edge approval need a target environment."
+    implementation:
+      type: terraform,bicep
+      terraform_path: web/wordpress-app-service/main.tf
+      bicep_path: web/wordpress-app-service/bicep/main.bicep
+    verification:
+      terraform:
+        status: offline_passed
+        test_path: web/wordpress-app-service/tests/wordpress.tftest.hcl
+        evidence_commit: 9355667892f3bed47109bd7235121d70a9fd3d07
+      bicep:
+        status: offline_passed
+        test_path: web/wordpress-app-service/bicep/tests/validate.py
+        evidence_commit: 9355667892f3bed47109bd7235121d70a9fd3d07
+      sandbox_deployment: not_verified
+
+  - id: database-event-driven-redis-cosmos
+    name: "Event-driven Redis cache updates from Cosmos DB"
+    category: database
+    path: database/event-driven-redis-cosmos
+    origin: azure-architecture-center
+    source: https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/event-driven-cache-updates-azure-managed-redis-cosmos-db
+    status: in-progress
+    description: "A Functions consumer reads the Cosmos DB change feed and updates Azure Managed Redis. Version checks protect cached values from out-of-order events and expiry. The sample API, durable failure records and replay tool support soft deletes and recovery. Caller registration, production release and replay scheduling are environment-specific."
+    implementation:
+      type: terraform,bicep
+      terraform_path: database/event-driven-redis-cosmos/main.tf
+      bicep_path: database/event-driven-redis-cosmos/bicep/main.bicep
+    verification:
+      terraform:
+        status: offline_passed
+        test_path: database/event-driven-redis-cosmos/tests/infra.tftest.hcl
+        evidence_commit: 8fcd0ec95f2f3b9ca68160d61b55992df7102a6a
+      bicep:
+        status: offline_passed
+        test_path: database/event-driven-redis-cosmos/bicep/tests/validate.py
+        evidence_commit: 8fcd0ec95f2f3b9ca68160d61b55992df7102a6a
+      sandbox_deployment: not_verified

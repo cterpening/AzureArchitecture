@@ -13,11 +13,11 @@
     "toc_distinct_internal_urls": 505,
     "toc_distinct_external_urls": 6,
     "distinct_articles": 505,
-    "catalog_entries": 277,
-    "catalogued_folders": 269,
+    "catalog_entries": 280,
+    "catalogued_folders": 272,
     "uncatalogued_folders": 0,
-    "distinct_starter_folders": 269,
-    "active_folders_with_entry_points": 269,
+    "distinct_starter_folders": 272,
+    "active_folders_with_entry_points": 272,
     "by_kind": {
       "architecture": 208,
       "guidance": 295,
@@ -28,10 +28,10 @@
       "guidance": 16
     },
     "article_status": {
-      "catalog_mapped": 29,
+      "catalog_mapped": 32,
       "guidance_mapped": 7,
       "not_applicable": 290,
-      "planned": 179
+      "planned": 176
     },
     "catalog_status": {
       "custom": 152,
@@ -40,7 +40,7 @@
       "reviewed_guidance_reference": 3,
       "reviewed_redirect_variant": 4,
       "scope_mismatch": 6,
-      "source_matched": 29,
+      "source_matched": 32,
       "source_not_found": 12
     }
   },
@@ -1994,18 +1994,47 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "database-event-driven-redis-cosmos"
+      ],
       "id": "aac-a61907fa-f7a8-c8e2-f658-87e9976026ae",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/event-driven-cache-updates-azure-managed-redis-cosmos-db",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No Event Grid or change-feed application keeping Azure Managed Redis synchronized with Cosmos DB was located."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "database/event-driven-redis-cosmos"
+        ],
+        "assessment": "A Functions consumer reads the Cosmos DB change feed and updates Azure Managed Redis. Version checks protect cached values from out-of-order events and expiry. The sample API, durable failure records and replay tool support soft deletes and recovery. Caller registration, production release and replay scheduling are environment-specific.",
+        "verified_implementation": {
+          "catalog_id": "database-event-driven-redis-cosmos",
+          "terraform": [
+            "database/event-driven-redis-cosmos/main.tf",
+            "database/event-driven-redis-cosmos/apps.tf",
+            "database/event-driven-redis-cosmos/app/function_app.py",
+            "database/event-driven-redis-cosmos/app/cache.py"
+          ],
+          "bicep": [
+            "database/event-driven-redis-cosmos/bicep/main.bicep",
+            "database/event-driven-redis-cosmos/app/function_app.py",
+            "database/event-driven-redis-cosmos/app/cache.py"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "8fcd0ec95f2f3b9ca68160d61b55992df7102a6a",
+          "terraform_test": "database/event-driven-redis-cosmos/tests/infra.tftest.hcl",
+          "bicep_test": "database/event-driven-redis-cosmos/bicep/tests/validate.py",
+          "local_checks": "Two full Terraform plans, two compiled Bicep snapshots and eleven application tests covering the change-feed binding, signed requests, cache script and replay.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [
+        "database-event-driven-redis-cosmos"
+      ],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/mongodb-atlas-baseline",
@@ -3121,18 +3150,46 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "web-wordpress-app-service"
+      ],
       "id": "aac-5da2efc2-8882-6279-cc57-b6cff9b750b6",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-app-service",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No WordPress deployment on App Service with its database, content and cache configuration was located."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "web/wordpress-app-service"
+        ],
+        "assessment": "WordPress runs on App Service with private MySQL, DNS and Key Vault references. Front Door Premium with WAF, same-zone database standby and diagnostic export are optional. The starter uses App Service persistent files for media. Live database bootstrap, image startup and edge approval need a target environment.",
+        "verified_implementation": {
+          "catalog_id": "web-wordpress-app-service",
+          "terraform": [
+            "web/wordpress-app-service/main.tf",
+            "web/wordpress-app-service/front-door.tf",
+            "web/wordpress-app-service/scripts/bootstrap_database.py"
+          ],
+          "bicep": [
+            "web/wordpress-app-service/bicep/main.bicep",
+            "web/wordpress-app-service/bicep/edge.bicep",
+            "web/wordpress-app-service/scripts/bootstrap_database.py"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "9355667892f3bed47109bd7235121d70a9fd3d07",
+          "terraform_test": "web/wordpress-app-service/tests/wordpress.tftest.hcl",
+          "bicep_test": "web/wordpress-app-service/bicep/tests/validate.py",
+          "local_checks": "Three native Terraform plans and four Bicep/bootstrap tests. Verified the pinned image manifest and platform against the Microsoft Container Registry.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [
+        "web-wordpress-app-service"
+      ],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-container",
@@ -6395,18 +6452,44 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "networking-ipv6-dual-stack"
+      ],
       "id": "aac-21cc40ac-63ed-b93b-4a10-ad1c75aaf2f9",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/ipv6-architecture",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No end-to-end dual-stack IPv4/IPv6 topology with the article's connectivity and management paths was located."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "networking/ipv6-dual-stack"
+        ],
+        "assessment": "Private dual-stack hub and spoke VNets implement direct peering, separate IPv4 and IPv6 subnet ranges, per-subnet security groups and optional Debian probes. Hybrid transit, public egress and centralized inspection are outside this topology.",
+        "verified_implementation": {
+          "catalog_id": "networking-ipv6-dual-stack",
+          "terraform": [
+            "networking/ipv6-dual-stack/main.tf",
+            "networking/ipv6-dual-stack/probes.tf",
+            "networking/ipv6-dual-stack/monitoring.tf"
+          ],
+          "bicep": [
+            "networking/ipv6-dual-stack/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "d10a372d5a242c7ec41e182fd861e46bcc745c4b",
+          "terraform_test": "networking/ipv6-dual-stack/tests/topology.tftest.hcl",
+          "bicep_test": "networking/ipv6-dual-stack/bicep/tests/validate.py",
+          "local_checks": "Three native Terraform plans, Bicep compilation and three evaluated snapshots including an invalid self-peering mutation.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [
+        "networking-ipv6-dual-stack"
+      ],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/ipv6-ip-planning",
@@ -10881,6 +10964,18 @@
       "source_status": "reviewed_external_reference"
     },
     {
+      "catalog_id": "database-event-driven-redis-cosmos",
+      "path": "database/event-driven-redis-cosmos",
+      "origin": "azure-architecture-center",
+      "source": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/event-driven-cache-updates-azure-managed-redis-cosmos-db",
+      "entry_points": {
+        "terraform": "database/event-driven-redis-cosmos/main.tf",
+        "bicep": "database/event-driven-redis-cosmos/bicep/main.bicep"
+      },
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/event-driven-cache-updates-azure-managed-redis-cosmos-db",
+      "source_status": "source_matched"
+    },
+    {
       "catalog_id": "database-managed-redis",
       "path": "database/managed-redis",
       "origin": "custom",
@@ -11721,6 +11816,18 @@
       "source_status": "source_matched"
     },
     {
+      "catalog_id": "networking-ipv6-dual-stack",
+      "path": "networking/ipv6-dual-stack",
+      "origin": "azure-architecture-center",
+      "source": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/ipv6-architecture",
+      "entry_points": {
+        "terraform": "networking/ipv6-dual-stack/main.tf",
+        "bicep": "networking/ipv6-dual-stack/bicep/main.bicep"
+      },
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/ipv6-architecture",
+      "source_status": "source_matched"
+    },
+    {
       "catalog_id": "networking-nat-gateway-secure-egress",
       "path": "networking/nat-gateway-secure-egress",
       "origin": "custom",
@@ -12166,6 +12273,18 @@
         "candidate_document_id": "67ef84a6-1076-d717-54da-4ed62b322c45"
       },
       "source_status": "source_not_found"
+    },
+    {
+      "catalog_id": "web-wordpress-app-service",
+      "path": "web/wordpress-app-service",
+      "origin": "azure-architecture-center",
+      "source": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-app-service",
+      "entry_points": {
+        "terraform": "web/wordpress-app-service/main.tf",
+        "bicep": "web/wordpress-app-service/bicep/main.bicep"
+      },
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-app-service",
+      "source_status": "source_matched"
     }
   ],
   "shared_catalog_paths": {
