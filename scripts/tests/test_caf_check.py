@@ -128,8 +128,25 @@ module "disk" {
   }
 }
 '''
-        self.assertFalse(caf.reviewed_modules(source, expected))
-        self.assertFalse(caf.reviewed_modules(source, {}))
+        modules, found_identity = caf.module_declarations(source)
+        self.assertNotIn(modules, (expected, {}))
+        self.assertFalse(found_identity)
+
+    def test_module_identity_requires_reviewed_source_pin_and_own_input(self):
+        content = '''
+module "vault" {
+  source = "Azure/avm-res-recoveryservices-vault/azurerm"
+  version = "1.4.0"
+  managed_identities = { system_assigned = true }
+}
+'''
+        self.assertTrue(caf.module_declarations(content)[1])
+        for changed in (
+            content.replace("true", "false"), content.replace("1.4.0", "~> 1.4"),
+            content.replace("Azure/avm-res-", "Example/avm-res-"),
+            content.replace("  managed_identities", "  tags = {\n    managed_identities").replace("true }", "true }\n  }"),
+        ):
+            self.assertFalse(caf.module_declarations(changed)[1])
 
     def test_private_windows_workload_declares_bastion_diagnostics(self):
         name = "networking/nat-gateway-secure-egress"

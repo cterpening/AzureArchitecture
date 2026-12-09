@@ -38,3 +38,9 @@ terraform init && terraform validate && terraform plan
 - Add or remove `geo_replication_locations` to control replica count
 - Set `admin_enabled = true` for legacy tooling (not recommended)
 - Add private endpoint resources for network isolation
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-containerregistry-registry 0.9.0](https://registry.terraform.io/modules/Azure/avm-res-containerregistry-registry/azurerm/0.9.0). Set `enable_avm_telemetry` to opt in to module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

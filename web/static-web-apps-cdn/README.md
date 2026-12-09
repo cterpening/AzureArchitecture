@@ -162,3 +162,9 @@ Include the existing classic CDN, GRS storage, Static Web Apps tier and log inge
 2. Wire the SWA API backend to Azure Functions for serverless APIs.
 3. Enable CDN compression (gzip/brotli) for text assets.
 4. Validate the staged Front Door hostname before any custom-domain cutover.
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-web-staticsite 0.7.0](https://registry.terraform.io/modules/Azure/avm-res-web-staticsite/azurerm/0.7.0). The variant disables module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

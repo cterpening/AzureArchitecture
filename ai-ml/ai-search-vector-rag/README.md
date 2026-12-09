@@ -71,3 +71,7 @@ Search capacity depends on service tier, replicas, partitions and semantic usage
 
 - The baseline leaves the application index to the caller. The optional image workflow installs a Blob knowledge source that generates the data source, skillset, indexer and index. [Document image serving](image-serving/README.md)
 - Private endpoint for Search and OpenAI not included
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py ai-ml/ai-search-vector-rag/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/search/search-service 0.13.1](https://github.com/Azure/bicep-registry-modules/tree/avm/res/search/search-service/0.13.1/avm/res/search/search-service), [avm/res/cognitive-services/account 0.19.3](https://github.com/Azure/bicep-registry-modules/tree/avm/res/cognitive-services/account/0.19.3/avm/res/cognitive-services/account).

@@ -107,3 +107,9 @@ az deployment group create \
 - Configure snapshot policies for hourly/daily recovery points
 - Enable cross-region replication for disaster recovery
 - Integrate ANF metrics into Azure Monitor alerts
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 10 mock plans run locally. The workload uses [avm-res-netapp-netappaccount 0.4.0](https://registry.terraform.io/modules/Azure/avm-res-netapp-netappaccount/azurerm/0.4.0). Set `enable_avm_telemetry` to opt in to module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

@@ -14,6 +14,13 @@
     "resources": "azurerm_dashboard",
     "reason": "The Portal dashboard is Microsoft.Portal/dashboards. The resource-log index lists Microsoft.Dashboard/dashboards under a different provider."
   },
+  "devops/azure-dashboard/AVM_Terraform": {
+    "resources": "",
+    "modules": {
+      "dashboard_main": {"source": "Azure/avm-res-portal-dashboard/azurerm", "version": "0.3.0"}
+    },
+    "reason": "The published module creates a Microsoft.Portal/dashboards dashboard. The resource-log index lists Microsoft.Dashboard/dashboards under a different provider."
+  },
   "devops/image-builder": {
     "resources": "azurerm_resource_group_template_deployment azurerm_role_assignment azurerm_shared_image azurerm_shared_image_gallery",
     "arm_types": "Microsoft.VirtualMachineImages/imageTemplates",
@@ -141,6 +148,14 @@
   "security/managed-identity-federation": {
     "resources": "azurerm_federated_identity_credential azurerm_role_assignment",
     "reason": "Managed identity sign-ins are available in Microsoft Entra sign-in logs. The user-assigned identity has no listed resource-log category or exportable metric.",
+    "source": "https://learn.microsoft.com/entra/identity/monitoring-health/concept-managed-identity-sign-ins"
+  },
+  "security/managed-identity-federation/AVM_Terraform": {
+    "resources": "azurerm_federated_identity_credential azurerm_role_assignment",
+    "modules": {
+      "identity_main": {"source": "Azure/avm-res-managedidentity-userassignedidentity/azurerm", "version": "0.6.0"}
+    },
+    "reason": "The pinned workload module creates the user-assigned identity. Its sign-ins are available through Microsoft Entra logs.",
     "source": "https://learn.microsoft.com/entra/identity/monitoring-health/concept-managed-identity-sign-ins"
   },
   "security/microsoft-defender-for-cloud": {

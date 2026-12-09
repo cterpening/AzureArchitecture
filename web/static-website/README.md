@@ -37,3 +37,9 @@ python bicep/tests/validate.py
 Terraform tests require Terraform 1.7+ for mock providers and use plans only. The Bicep test requires a standalone Bicep CLI (or pass `--bicep <path>`). These checks verify the host shape, monitoring options and Bicep output contract. They do not deploy to Azure or verify DNS, content deployment, API routing, billing, or service availability in a given cloud.
 
 See [architecture notes](ARCHITECTURE.md), the [Terraform settings example](terraform.tfvars.example), and the [Bicep entry point](bicep/README.md).
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 3 mock plans run locally. The workload uses [avm-res-web-staticsite 0.7.0](https://registry.terraform.io/modules/Azure/avm-res-web-staticsite/azurerm/0.7.0). The variant disables module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

@@ -145,3 +145,7 @@ print(response.choices[0].message.content)
 2. Switch APIM SKU to `Standard` for production SLA.
 3. Enable private endpoints on all cognitive services for network isolation.
 4. Integrate Azure AI Document Intelligence for structured document extraction.
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py ai-ml/multimodal-vision-language/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/cognitive-services/account 0.19.3](https://github.com/Azure/bicep-registry-modules/tree/avm/res/cognitive-services/account/0.19.3/avm/res/cognitive-services/account).

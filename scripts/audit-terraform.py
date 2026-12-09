@@ -2,8 +2,8 @@
 
 Run from a checkout with all provider packages available through an unpacked filesystem
 mirror, or omit --plugin-dir to use Terraform's configured provider installers.
-The Hub-spoke AVM variant also downloads pinned registry modules during init.
-Install python-hcl2 7.x to verify its module and mock-provider declarations. Example:
+AVM variants also download pinned registry modules during init.
+Install python-hcl2 7.x to verify their module and mock-provider declarations. Example:
 
     python scripts/audit-terraform.py --plugin-dir /path/to/mirror --jobs 4 --output audit.json
 
@@ -225,11 +225,13 @@ def starter_suites(root):
             for path in folder.glob(pattern)]
 
 
-REVIEWED_AVM_PROVIDERS = {
-    ("Azure/avm-res-compute-disk/azurerm", "0.5.0"): {"azurerm", "azapi", "random"},
-    ("Azure/avm-res-network-privatednszone/azurerm", "0.6.0"): {"azapi", "random", "time"},
-    ("Azure/avm-res-network-virtualnetwork/azurerm", "0.23.0"): {"azapi", "random"},
-}
+# Transitive providers from the installed module trees, reviewed per exact release.
+with Path(__file__).with_name("avm-module-providers.json").open(encoding="utf-8") as pins:
+    REVIEWED_AVM_PROVIDERS = {
+        (source, version): set(names)
+        for source, versions in json.load(pins).items()
+        for version, names in versions.items()
+    }
 
 
 def mock_only(root):

@@ -1,0 +1,15 @@
+producer_export = { client_cidr = "10.10.2.15/32" }
+# Use only after the directory, DNS, certificates and vault permissions are ready.
+object_bucket = {
+  name = "published-files"
+  path = "/published"
+  fqdn = "objects.example.test"
+  uid = 1500
+  gid = 1501
+  certificate_vault_uri = "https://cert-example.vault.azure.net"
+  certificate_name = "netapp-server"
+  credentials_vault_uri = "https://s3-example.vault.azure.net"
+  credentials_secret = "published-bucket"
+  fabric_workspace_id = "00000000-0000-0000-0000-000000000003"
+  fabric_gateway_id = "00000000-0000-0000-0000-000000000004"
+}

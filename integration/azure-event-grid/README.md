@@ -18,3 +18,9 @@ Azure Event Grid is a fully managed event routing service. This pattern deploys 
 ## References
 
 - [Azure Event Grid overview](https://learn.microsoft.com/en-us/azure/event-grid/overview)
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-eventgrid-topic 0.2.0](https://registry.terraform.io/modules/Azure/avm-res-eventgrid-topic/azurerm/0.2.0). The variant disables module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

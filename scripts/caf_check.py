@@ -29,7 +29,23 @@ IDENTITY = re.compile(r'\bidentity\s*\{[^}]*\btype\s*=\s*"(?:SystemAssigned|User
 COMMENTS = re.compile(r'"(?:\\.|[^"\\])*"|/\*[\s\S]*?\*/|//[^\n]*|\#[^\n]*')
 MODULE_START = re.compile(r'(?m)^[ \t]*module\s+(?:"([^"]+)"|[\w-]+)\s*\{')
 MODULE_TOKENS = re.compile(
-    r'(?m)^[ \t]*(source|version)\s*=\s*"([^"\n]+)"[ \t]*$|"(?:\\.|[^"\\])*"|[{}]')
+    r'(?m)^[ \t]*(source|version)\s*=\s*"([^"\n]+)"[ \t]*$'
+    r'|^[ \t]*(managed_identities)\s*=\s*\{\s*system_assigned\s*=\s*true\s*\}'
+    r'|^[ \t]*(dev_center_identity)\s*=\s*\{\s*type\s*=\s*"SystemAssigned"\s*\}'
+    r'|"(?:\\.|[^"\\])*"|[{}]')
+# Each pin's workload declares the identity from the indicated input, or
+# creates the identity as its primary resource. A changed pin requires review.
+AVM_IDENTITIES = {
+    ("cognitiveservices-account", "0.14.0"): "managed_identities",
+    ("containerregistry-registry", "0.9.0"): "managed_identities",
+    ("datafactory-factory", "0.3.0"): "managed_identities",
+    ("dataprotection-backupvault", "1.2.0"): "managed_identities",
+    ("devcenter-devcenter", "0.2.0"): "dev_center_identity",
+    ("managedidentity-userassignedidentity", "0.6.0"): "primary",
+    ("recoveryservices-vault", "1.4.0"): "managed_identities",
+    ("search-searchservice", "0.4.0"): "managed_identities",
+    ("servicebus-namespace", "0.5.0"): "managed_identities",
+}
 LOGS = "https://learn.microsoft.com/azure/azure-monitor/reference/logs-index"
 METRICS = "https://learn.microsoft.com/azure/azure-monitor/reference/metrics-index"
 
@@ -63,19 +79,18 @@ def has_azapi_diagnostics(content):
     return False
 
 
-def reviewed_modules(content, expected):
-    """Match literal source/version pairs on the reviewed module calls themselves."""
-    modules = list(MODULE_START.finditer(content))
-    if not expected:
-        return not modules
+def module_declarations(content):
+    """Read literal pins and simple identity inputs from each module's own scope."""
     # A heredoc can contain arbitrary module-looking lines and braces. Leave
     # such roots for review rather than treating heredoc text as configuration.
-    if "<<" in content or len(modules) != len(expected):
-        return False
-    actual = {}
-    for module in modules:
+    pins = {}
+    has_identity = False
+    for module in MODULE_START.finditer(content):
+        if "<<" in content or not module[1] or module[1] in pins:
+            return None, False
         depth = 1
         attributes = {}
+        identity_input = None
         for token in MODULE_TOKENS.finditer(content, module.end()):
             if token[0] == "{":
                 depth += 1
@@ -85,8 +100,14 @@ def reviewed_modules(content, expected):
                     break
             elif depth == 1 and token[1]:
                 attributes[token[1]] = token[2]
-        actual[module[1]] = attributes
-    return actual == expected
+            elif depth == 1 and (token[3] or token[4]):
+                identity_input = token[3] or token[4]
+        pins[module[1]] = attributes
+        source = re.fullmatch(r"Azure/avm-res-([\w-]+)/azurerm", attributes.get("source", ""))
+        if source:
+            reviewed = AVM_IDENTITIES.get((source[1], attributes.get("version")))
+            has_identity |= bool(reviewed and reviewed in (identity_input, "primary"))
+    return pins, has_identity
 
 
 def starter_checks(directory, exception, identity_exception=None):
@@ -98,7 +119,10 @@ def starter_checks(directory, exception, identity_exception=None):
         rf'(?:^|[{{,])\s*(?:"{tag}"|{tag})\s*=', content, re.M | re.I)]
     resources = set(RESOURCE.findall(content))
     arm_types = set(ARM_TYPE.findall(content))
-    identity = "azurerm_user_assigned_identity" in resources or bool(IDENTITY.search(content))
+    modules, module_identity = module_declarations(content)
+    has_json = any(directory.glob("*.tf.json"))
+    identity = ("azurerm_user_assigned_identity" in resources or bool(IDENTITY.search(content))
+                or (module_identity and not has_json))
     identity_status = "Declared" if identity else "Missing"
     if not identity and resources == identity_exception and not re.search(r'(?m)^\s*module\s+"', content):
         identity_status = "Reviewed exception"
@@ -113,8 +137,7 @@ def starter_checks(directory, exception, identity_exception=None):
         if (same_template and resources - SUPPORT == set(exception["resources"].split())
                 and arm_types == set(exception.get("arm_types", "").split())
                 and ("requires" not in exception or re.search(exception["requires"], content))
-                and not any(directory.glob("*.tf.json"))
-                and reviewed_modules(content, exception.get("modules", {}))):
+                and not has_json and modules == exception.get("modules", {})):
             status = "Reviewed exception"
     return missing, identity_status, status
 
