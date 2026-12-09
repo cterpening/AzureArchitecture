@@ -12,7 +12,7 @@ resource "azurerm_resource_group_template_deployment" "resource_graph_query" {
     resources = [
       {
         type       = "Microsoft.ResourceGraph/queries"
-        apiVersion = "2020-04-01-preview"
+        apiVersion = "2024-04-01"
         name       = local.shared_query_name
         location   = local.location
         tags       = local.tags

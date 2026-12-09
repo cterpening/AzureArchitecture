@@ -17,23 +17,24 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_healthcare_workspace" "main" {
-  name                = "hdws-${var.project_name}-${var.environment}-${local.resource_suffix}"
+  name                = local.resource_names["workspace"]
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   tags                = local.common_tags
 }
 
 resource "azurerm_healthcare_fhir_service" "main" {
-  name                = "fhir-${var.project_name}-${var.environment}-${local.resource_suffix}"
-  resource_group_name = azurerm_resource_group.main.name
-  location            = azurerm_resource_group.main.location
-  workspace_id        = azurerm_healthcare_workspace.main.id
-  kind                = "fhir-R4"
-  tags                = local.common_tags
+  name                                      = local.resource_names["fhir"]
+  resource_group_name                       = azurerm_resource_group.main.name
+  location                                  = azurerm_resource_group.main.location
+  workspace_id                              = azurerm_healthcare_workspace.main.id
+  configuration_export_storage_account_name = azurerm_storage_account.fhir_export.name
+  kind                                      = "fhir-R4"
+  tags                                      = local.common_tags
 
   authentication {
     authority = "https://login.microsoftonline.com/${data.azurerm_client_config.current.tenant_id}"
-    audience  = "https://${var.project_name}-fhir.azurehealthcareapis.com"
+    audience  = local.fhir_url
   }
 
   identity {
@@ -42,7 +43,7 @@ resource "azurerm_healthcare_fhir_service" "main" {
 }
 
 resource "azurerm_healthcare_dicom_service" "main" {
-  name         = "dicom-${var.project_name}-${local.resource_suffix}"
+  name         = local.resource_names["dicom"]
   workspace_id = azurerm_healthcare_workspace.main.id
   location     = azurerm_resource_group.main.location
   tags         = local.common_tags
@@ -53,7 +54,7 @@ resource "azurerm_healthcare_dicom_service" "main" {
 }
 
 resource "azurerm_storage_account" "fhir_export" {
-  name                     = "stfhir${var.project_name}${local.resource_suffix}"
+  name                     = local.resource_names["storage"]
   resource_group_name      = azurerm_resource_group.main.name
   location                 = azurerm_resource_group.main.location
   account_tier             = "Standard"
@@ -75,7 +76,7 @@ resource "azurerm_role_assignment" "fhir_storage_contributor" {
 }
 
 resource "azurerm_key_vault" "main" {
-  name                      = "kv-${var.project_name}-${local.resource_suffix}"
+  name                      = local.resource_names["vault"]
   resource_group_name       = azurerm_resource_group.main.name
   location                  = azurerm_resource_group.main.location
   tenant_id                 = data.azurerm_client_config.current.tenant_id

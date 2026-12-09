@@ -24,7 +24,7 @@ var tags = {
   DataClassification: 'internal'
 }
 
-resource sharedQuery 'Microsoft.ResourceGraph/queries@2020-04-01-preview' = {
+resource sharedQuery 'Microsoft.ResourceGraph/queries@2024-04-01' = {
   name: sharedQueryName
   location: location
   tags: tags

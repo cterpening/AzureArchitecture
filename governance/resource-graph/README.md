@@ -55,3 +55,5 @@ az deployment group create \
 ## Terraform diagnostics
 
 The shared Resource Graph query has no resource-scoped log category in the Azure Monitor index. The optional workspace and identity are available for integration. Terraform omits the previously invalid resource-level diagnostic setting. If an earlier configuration already managed `azurerm_monitor_diagnostic_setting.main[0]`, inspect the plan before updating. Removing that resource from configuration plans deletion of its managed diagnostic setting. [Azure Monitor resource log index](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)
+
+Terraform and Bicep use the documented `2024-04-01` shared-query API. The query still inventories virtual machines across the scopes visible to its reader. [Shared-query resource reference](https://learn.microsoft.com/en-us/azure/templates/microsoft.resourcegraph/2024-04-01/queries)

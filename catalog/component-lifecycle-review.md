@@ -27,6 +27,10 @@ Reviewed December 8, 2026. These are the outcomes of the lifecycle checks across
 | Synapse Link for Cosmos DB, Cosmos DB for PostgreSQL, Dev Box | Both Synapse Link starters document existing-project use and the Fabric mirroring alternative. PostgreSQL elastic clusters are the current guidance for new projects. Dev Box eligibility is subscription-specific and retirement is September 18, 2028. [Synapse Link](../data/cosmos-db-synapse-link/README.md) · [Cosmos DB for PostgreSQL](../database/cosmos-db-postgresql/README.md) · [Dev Box](../devops/azure-dev-box/README.md) |
 | Azure Maps and Blueprints | Both Maps entry points accept Gen2 only. Blueprints provides governance scaffolding and documents the phased retirement ending January 31, 2027. [Azure Maps](../industry/azure-maps/README.md) · [Blueprints](../governance/azure-blueprints/README.md) |
 
+## ARM schema changes
+
+Resource Graph shared queries use the published `2024-04-01` API in both languages. The Health Data Services workspace, FHIR and DICOM Bicep declarations use `2024-03-31`. Local regression tests check valid resource names, the FHIR audience, export destination and storage grant. [Shared queries](https://learn.microsoft.com/en-us/azure/templates/microsoft.resourcegraph/2024-04-01/queries) · [Health starter](../industry/healthcare-apis-fhir/README.md)
+
 ## Azure OpenAI model pins
 
 Eleven starters pin `gpt-4o` version `2024-11-20` in 20 Terraform or Bicep files. One of those files also defaults to `gpt-4o-mini` version `2024-07-18`. The Terraform deployment resources use regional `Standard`. Model version, deployment SKU, subscription history and region all affect availability. [Deployment availability by region and SKU](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability?pivots=standard)

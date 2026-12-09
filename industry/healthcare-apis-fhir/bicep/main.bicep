@@ -22,6 +22,8 @@ param owner string = 'Clinical-Team'
 @description('Cost center tag value')
 param costCenter string = 'Healthcare'
 
+func namePart(value string) string => length(value) > 0 && empty(filter(range(0, length(value)), i => !contains('abcdefghijklmnopqrstuvwxyz0123456789', substring(value, i, 1)))) ? value : fail('Use lowercase letters and digits for projectName and resourceSuffix.')
+
 var commonTags = {
   Environment: environment
   Workload: projectName
@@ -32,11 +34,17 @@ var commonTags = {
 }
 
 var logAnalyticsName = 'log-${projectName}-${environment}-${resourceSuffix}'
-var workspaceName = 'hdws-${projectName}-${environment}-${resourceSuffix}'
-var fhirServiceName = 'fhir-${projectName}-${environment}-${resourceSuffix}'
-var dicomServiceName = 'dicom-${projectName}-${resourceSuffix}'
-var storageAccountName = 'stfhir${projectName}${resourceSuffix}'
-var keyVaultName = 'kv-${projectName}-${resourceSuffix}'
+var workspaceNameCandidate = 'hdws${namePart(projectName)}${environment}${namePart(resourceSuffix)}'
+var workspaceName = length(workspaceNameCandidate) <= 24 ? workspaceNameCandidate : '${take(workspaceNameCandidate, 11)}${uniqueString(workspaceNameCandidate)}'
+var fhirServiceNameCandidate = 'fhir-${projectName}-${environment}-${resourceSuffix}'
+var fhirServiceName = length(fhirServiceNameCandidate) <= 24 ? fhirServiceNameCandidate : '${take(fhirServiceNameCandidate, 11)}${uniqueString(fhirServiceNameCandidate)}'
+var dicomServiceNameCandidate = 'dicom-${projectName}-${resourceSuffix}'
+var dicomServiceName = length(dicomServiceNameCandidate) <= 24 ? dicomServiceNameCandidate : '${take(dicomServiceNameCandidate, 11)}${uniqueString(dicomServiceNameCandidate)}'
+var fhirUrl = 'https://${workspaceName}-${fhirServiceName}.fhir.azurehealthcareapis.com'
+var storageAccountNameCandidate = 'stfhir${projectName}${resourceSuffix}'
+var storageAccountName = length(storageAccountNameCandidate) <= 24 ? storageAccountNameCandidate : '${take(storageAccountNameCandidate, 11)}${uniqueString(storageAccountNameCandidate)}'
+var keyVaultNameCandidate = 'kv-${projectName}-${resourceSuffix}'
+var keyVaultName = length(keyVaultNameCandidate) <= 24 ? keyVaultNameCandidate : '${take(keyVaultNameCandidate, 11)}${uniqueString(keyVaultNameCandidate)}'
 
 resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
   name: logAnalyticsName
@@ -51,7 +59,7 @@ resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
 }
 
 // Azure Health Data Services Workspace
-resource healthWorkspace 'Microsoft.HealthcareApis/workspaces@2023-06-01' = {
+resource healthWorkspace 'Microsoft.HealthcareApis/workspaces@2024-03-31' = {
   name: workspaceName
   location: location
   tags: commonTags
@@ -59,7 +67,7 @@ resource healthWorkspace 'Microsoft.HealthcareApis/workspaces@2023-06-01' = {
 }
 
 // FHIR Service R4
-resource fhirService 'Microsoft.HealthcareApis/workspaces/fhirservices@2023-06-01' = {
+resource fhirService 'Microsoft.HealthcareApis/workspaces/fhirservices@2024-03-31' = {
   name: fhirServiceName
   parent: healthWorkspace
   location: location
@@ -69,16 +77,19 @@ resource fhirService 'Microsoft.HealthcareApis/workspaces/fhirservices@2023-06-0
     type: 'SystemAssigned'
   }
   properties: {
+    exportConfiguration: {
+      storageAccountName: fhirStorage.name
+    }
     authenticationConfiguration: {
-      authority: 'https://login.microsoftonline.com/${subscription().tenantId}'
-      audience: 'https://${workspaceName}-${fhirServiceName}.fhir.azurehealthcareapis.com'
+      authority: '${az.environment().authentication.loginEndpoint}${subscription().tenantId}'
+      audience: fhirUrl
       smartProxyEnabled: false
     }
   }
 }
 
 // DICOM Service
-resource dicomService 'Microsoft.HealthcareApis/workspaces/dicomservices@2023-06-01' = {
+resource dicomService 'Microsoft.HealthcareApis/workspaces/dicomservices@2024-03-31' = {
   name: dicomServiceName
   parent: healthWorkspace
   location: location
@@ -109,6 +120,16 @@ resource exportContainer 'Microsoft.Storage/storageAccounts/blobServices/contain
   dependsOn: [fhirStorage]
   properties: {
     publicAccess: 'None'
+  }
+}
+
+resource fhirExporter 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(fhirStorage.id, fhirService.id, 'Storage Blob Data Contributor')
+  scope: fhirStorage
+  properties: {
+    principalId: fhirService.identity.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'ba92f5b4-2d11-453d-a403-e96b0029c9fe')
   }
 }
 
@@ -150,7 +171,7 @@ resource fhirDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
   }
 }
 
-output fhirServiceUrl string = 'https://${workspaceName}-${fhirServiceName}.fhir.azurehealthcareapis.com'
+output fhirServiceUrl string = fhirUrl
 output dicomServiceId string = dicomService.id
 output storageAccountName string = fhirStorage.name
 output keyVaultUri string = keyVault.properties.vaultUri

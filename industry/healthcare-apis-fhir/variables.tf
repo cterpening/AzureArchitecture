@@ -8,6 +8,10 @@ variable "environment" {
   description = "Deployment environment (dev, staging, prod)."
   type        = string
   default     = "dev"
+  validation {
+    condition     = can(regex("^[a-z0-9]+$", var.environment))
+    error_message = "Use lowercase letters and digits for the environment name."
+  }
 }
 
 variable "owner" {
@@ -45,6 +49,10 @@ variable "project_name" {
 variable "resource_suffix" {
   type    = string
   default = ""
+  validation {
+    condition     = can(regex("^[a-z0-9]*$", var.resource_suffix))
+    error_message = "Use lowercase letters and digits or leave the suffix empty for a generated value."
+  }
 }
 variable "tags" {
   type    = map(string)

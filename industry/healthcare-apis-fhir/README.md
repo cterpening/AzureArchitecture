@@ -2,7 +2,7 @@
 
 ## Summary
 
-Implements the [Azure Health Data Services](https://learn.microsoft.com/en-us/azure/healthcare-apis/healthcare-apis-overview) FHIR pattern — a Health Data Services workspace with FHIR R4 service and DICOM service, bulk-export storage, Key Vault Premium for PHI data encryption, and audit logs for HIPAA compliance.
+Deploys an Azure Health Data Services workspace, an R4 FHIR service, a DICOM service, bulk-export storage, a Premium Key Vault and FHIR audit logging. [Azure Health Data Services](https://learn.microsoft.com/en-us/azure/healthcare-apis/healthcare-apis-overview)
 
 ## Source
 
@@ -32,7 +32,7 @@ Implements the [Azure Health Data Services](https://learn.microsoft.com/en-us/az
 | Resource | CAF Name Pattern | Notes |
 |---|---|---|
 | Resource Group | `rg-<project>-<env>-<suffix>` | |
-| HDS Workspace | `hdws-<project>-<env>-<suffix>` | Container resource |
+| HDS Workspace | `hdws<project><env><suffix>` | Container resource |
 | FHIR Service | `fhir-<project>-<env>-<suffix>` | R4, AAD auth |
 | DICOM Service | `dicom-<project>-<suffix>` | DICOMweb |
 | Storage Account | `stfhir<project><suffix>` | Bulk export |
@@ -57,7 +57,7 @@ terraform apply -var="project_name=myfhir" -var="environment=dev"
 
 - FHIR service uses AAD OAuth2 — no API keys
 - All data tagged `DataClassification: PHI`
-- FHIR AuditLogs enable HIPAA audit trail
+- FHIR AuditLogs capture access events for review
 - Key Vault Premium SKU for HSM-backed CMK readiness
 - FHIR service MI has `Storage Blob Data Contributor` for bulk export
 
@@ -73,3 +73,11 @@ terraform apply -var="project_name=myfhir" -var="environment=dev"
 - SMART on FHIR proxy not configured
 - Private endpoint for FHIR service not included
 - CMK (customer-managed key) not wired to FHIR workspace
+
+## Endpoint, names and export verification
+
+The FHIR endpoint uses both the workspace and service names. The Terraform output and authentication audience now agree. Update clients or app registrations that used the earlier address before changing a running service. The workspace requires lowercase alphanumeric characters, so the starter removes the three invalid separators. Other valid short names retain their existing spelling. Longer candidates receive a deterministic hash suffix. Review any replacement shown by an existing stack's plan. [Workspace naming rules](https://learn.microsoft.com/en-us/azure/healthcare-apis/healthcare-apis-quickstart)
+
+Both entry points configure the export account and grant the FHIR managed identity Storage Blob Data Contributor on that account. The caller also needs the FHIR Data Exporter application role. On an approved instance, retrieve the capability statement from the output URL's `/metadata` endpoint, then export synthetic data and verify the resulting blobs. [Microsoft export configuration](https://learn.microsoft.com/en-us/azure/healthcare-apis/fhir/configure-export-data)
+
+The Terraform suite exercises a short existing name and an overlength configuration. Two Bicep snapshots check the endpoint, export account and role scope. Run `terraform test` after backend-disabled initialization and `python bicep/tests/validate.py --bicep bicep` from this starter.

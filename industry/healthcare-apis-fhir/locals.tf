@@ -10,6 +10,18 @@ locals {
 
   resource_suffix = var.resource_suffix != "" ? var.resource_suffix : random_string.suffix.result
 
+  name_candidates = {
+    workspace = "hdws${var.project_name}${var.environment}${local.resource_suffix}"
+    fhir      = "fhir-${var.project_name}-${var.environment}-${local.resource_suffix}"
+    dicom     = "dicom-${var.project_name}-${local.resource_suffix}"
+    storage   = "stfhir${var.project_name}${local.resource_suffix}"
+    vault     = "kv-${var.project_name}-${local.resource_suffix}"
+  }
+  resource_names = {
+    for key, name in local.name_candidates : key => length(name) <= 24 ? name : "${substr(name, 0, 11)}${substr(sha256(name), 0, 13)}"
+  }
+  fhir_url = "https://${local.resource_names["workspace"]}-${local.resource_names["fhir"]}.fhir.azurehealthcareapis.com"
+
   common_tags = merge({
     Environment        = var.environment
     Workload           = var.project_name

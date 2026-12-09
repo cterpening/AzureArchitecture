@@ -3,7 +3,7 @@ output "resource_group_name" {
 }
 
 output "fhir_service_url" {
-  value = "https://${azurerm_healthcare_fhir_service.main.name}.fhir.azurehealthcareapis.com"
+  value = local.fhir_url
 }
 
 output "dicom_service_id" {
