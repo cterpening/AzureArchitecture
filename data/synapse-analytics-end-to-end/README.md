@@ -101,3 +101,7 @@ Inject `TF_VAR_synapse_admin_password` from your secret store before planning. F
 ## Terraform monitoring upgrade
 
 Terraform consolidates workspace logs into one Synapse diagnostic setting. An upgrade can remove the former duplicate setting. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)
+
+## Spark runtime upgrade
+
+Terraform uses AzureRM 4.58 and explicitly selects Synapse Spark 3.5. Set `ARM_SUBSCRIPTION_ID` to the intended subscription when authenticating with Azure CLI. Run `terraform init -upgrade` and review the state-backed plan. Test notebooks, libraries, serialized data and scheduled jobs on a separate 3.5 pool before moving an existing workload. Keep the former deployment until the cutover is verified. [Microsoft Synapse runtime support](https://learn.microsoft.com/en-us/azure/synapse-analytics/spark/apache-spark-version-support)

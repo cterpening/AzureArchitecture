@@ -58,3 +58,8 @@ subscription identifiers, or other nonpublic environment details.
 ## 2026-12-08 | Virtual WAN and ExpressRoute/VPN coexistence | Bicep coverage
 
 - Implemented both missing Bicep entry points, documented the billable topology and external branch/circuit prerequisites, and added compiled-template contract tests for the optional ExpressRoute paths, monitoring opt-out, gateway dependencies and the secure VPN key. Both tests passed under Bicep 0.49.2. Terraform 1.13.5 verified formatting, backend-disabled initialization, schema validation and local mock plans in both existing Terraform roots. Azure routing, service provisioning and cutover were not exercised.
+
+## 2026-12-08 | Synapse Spark 3.5
+
+- Both Terraform Spark pools now explicitly select 3.5 with AzureRM 4.58. The optional dedicated SQL pool keeps its existing GRS storage default. The end-to-end Bicep template also selects 3.5. The ETL Bicep starter provisions the workspace without a pool. Both READMEs describe notebook and dependency validation before moving production workloads.
+- Terraform 1.13.5 passed formatting, backend-disabled initialization, schema validation and four provider-mocked plans across the two roots. Bicep CLI 0.49.2 compiled the end-to-end template and the compiled Spark resource declared 3.5. Live notebooks, libraries and persisted jobs require workload-specific tests.

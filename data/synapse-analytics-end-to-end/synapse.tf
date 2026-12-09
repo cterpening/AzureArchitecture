@@ -140,6 +140,7 @@ resource "azurerm_synapse_sql_pool" "dedicated" {
   name                 = "sqldedicated"
   synapse_workspace_id = azurerm_synapse_workspace.main.id
   sku_name             = var.dedicated_sql_pool_sku
+  storage_account_type = "GRS" # Matches AzureRM 3.x for existing pools.
   create_mode          = "Default"
   tags                 = local.common_tags
 }
@@ -149,6 +150,7 @@ resource "azurerm_synapse_sql_pool" "dedicated" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_synapse_spark_pool" "main" {
+  spark_version        = "3.5"
   name                 = "sparkpool"
   synapse_workspace_id = azurerm_synapse_workspace.main.id
   node_size_family     = "MemoryOptimized"

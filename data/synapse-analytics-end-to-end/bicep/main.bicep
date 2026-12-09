@@ -215,7 +215,7 @@ resource synapseSparkPool 'Microsoft.Synapse/workspaces/bigDataPools@2021-06-01'
       enabled: true
       delayInMinutes: 15
     }
-    sparkVersion: '3.4'
+    sparkVersion: '3.5'
   }
 }
 

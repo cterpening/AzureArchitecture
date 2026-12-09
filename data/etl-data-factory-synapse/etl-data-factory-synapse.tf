@@ -59,6 +59,7 @@ resource "azurerm_synapse_workspace" "main" {
 }
 
 resource "azurerm_synapse_spark_pool" "main" {
+  spark_version        = "3.5"
   name                 = "sparkpool"
   synapse_workspace_id = azurerm_synapse_workspace.main.id
   node_size_family     = "MemoryOptimized"
