@@ -1,5 +1,7 @@
 # Azure IoT Hub Device Provisioning Service
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Bicep](AVM_Bicep/).
+
 ## Summary
 Azure IoT Hub S1 with Device Provisioning Service (DPS) linked for zero-touch device provisioning. DPS uses hashed allocation to distribute devices across linked hubs.
 
@@ -27,7 +29,7 @@ An IoT Hub (S1) serves as the target hub. A DPS instance is configured with hash
 
 ## Usage
 ```bash
-cd industry/iot-hub-dps
+cd industry/iot-hub-dps/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```

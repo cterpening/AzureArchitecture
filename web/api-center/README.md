@@ -1,5 +1,7 @@
 # Azure API Center — API Governance Catalog
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Bicep](AVM_Bicep/).
+
 ## Summary
 
 API governance and discovery catalog using Azure API Center to inventory all APIs across the organization, paired with Azure API Management as the runtime gateway. API Center provides a centralized, searchable registry of APIs regardless of their implementation or hosting platform.
@@ -41,7 +43,7 @@ The native starter deploys API Center through `azurerm_resource_group_template_d
 ## Usage
 
 ```bash
-cd web/api-center
+cd web/api-center/terraform
 terraform init
 terraform apply -var="project_name=myproj" -var="apim_publisher_email=ops@mycompany.com"
 ```

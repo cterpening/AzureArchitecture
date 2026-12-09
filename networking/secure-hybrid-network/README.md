@@ -1,5 +1,7 @@
 # Secure Hybrid Network
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 This solution implements a secure hybrid network architecture that connects an on-premises datacenter to Azure using a site-to-site VPN connection with a DMZ (demilitarized zone) for enhanced security. The architecture provides network segmentation, centralized security controls, and secure connectivity between on-premises and cloud resources.
@@ -13,7 +15,7 @@ This solution implements a secure hybrid network architecture that connects an o
 
 Fresh deployments use VpnGw1AZ with zone-redundant Standard static public IPs in a region supporting zones 1, 2 and 3. The AVM Bicep entry point uses `vNetGatewayConfig1` for the VPN IP configuration. The native Bicep entry point uses `vnetGatewayConfig`. Check any external references to those nested IDs before switching entry points.
 
-For an existing gateway, use the Azure guided migration first and validate tunnel connectivity, routes and public IPs before committing the migration. Changing a SKU or public IP zones in place can propose replacement and disrupt connections. Reconcile or import the resulting resource IDs in Terraform state, then review `terraform plan` or the Bicep what-if before applying the example. [VPN SKU migration](https://learn.microsoft.com/en-us/azure/vpn-gateway/gateway-sku-consolidation).
+For an existing gateway, use the Azure guided migration first and validate tunnel connectivity, routes and public IPs before committing the migration. Changing a SKU or public IP zones in place can propose replacement and disrupt connections. Reconcile or import the resulting resource IDs in Terraform state, then review `terraform -chdir=terraform plan` or the Bicep what-if before applying the example. [VPN SKU migration](https://learn.microsoft.com/en-us/azure/vpn-gateway/gateway-sku-consolidation).
 
 ## Architecture
 
@@ -53,16 +55,16 @@ This implementation creates:
 cd networking/secure-hybrid-network
 
 # Initialize Terraform
-terraform init
+terraform -chdir=terraform init
 
 # Review the planned changes
-terraform plan
+terraform -chdir=terraform plan
 
 # Deploy the infrastructure
-terraform apply
+terraform -chdir=terraform apply
 
 # View outputs
-terraform output
+terraform -chdir=terraform output
 ```
 
 ### Bicep Deployment
@@ -87,7 +89,7 @@ az deployment sub show \
 
 ### Required Variables
 
-Create a `terraform.tfvars` file based on `terraform.tfvars.example`:
+Create a `terraform/terraform.tfvars` file based on `terraform/terraform.tfvars.example`:
 
 ```hcl
 # Basic Configuration

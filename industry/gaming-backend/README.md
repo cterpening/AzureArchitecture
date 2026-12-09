@@ -1,5 +1,7 @@
 # Gaming Backend Services on Azure
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 The cache resource in this starter uses classic Azure Cache for Redis. New customers lost access to Basic, Standard and Premium creation on April 1, 2026. Eligible existing customers can continue during the retirement period through September 30, 2028. For new workloads, evaluate Azure Managed Redis and verify client, cluster, authentication and region compatibility. [Microsoft Redis lifecycle update](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-whats-new)
 
 A production-ready reference architecture for cloud-native gaming workloads. Provides scalable infrastructure for game server hosting, real-time communication, player data, and global asset delivery.
@@ -72,28 +74,28 @@ A production-ready reference architecture for cloud-native gaming workloads. Pro
 
 ### Terraform
 
-The original starter uses AzureRM 5.16.0. AKS uses manual node provisioning for the system and game-server pools. The vault uses Azure RBAC. The three blob containers use the asset storage account ID, and the three Event Hubs use the namespace ID. Set `ARM_SUBSCRIPTION_ID` to the target Azure subscription before planning. Run `terraform test` after initialization for the local mock plans that check these contracts and diagnostic metric categories.
+The original starter uses AzureRM 5.16.0. AKS uses manual node provisioning for the system and game-server pools. The vault uses Azure RBAC. The three blob containers use the asset storage account ID, and the three Event Hubs use the namespace ID. Set `ARM_SUBSCRIPTION_ID` to the target Azure subscription before planning. Run `terraform -chdir=terraform test` after initialization for the local mock plans that check these contracts and diagnostic metric categories.
 
-Before deploying game assets, resolve the existing access conflict in [storage.tf](storage.tf). The asset account disables anonymous blob access, but `game_assets` requests anonymous blob reads. Azure can reject that container setting. To keep the account private, set the container access type to `private` and configure an authenticated path for clients or the CDN origin in [front-door.tf](front-door.tf). The player-save and telemetry containers are already private.
+Before deploying game assets, resolve the existing access conflict in [storage.tf](terraform/storage.tf). The asset account disables anonymous blob access, but `game_assets` requests anonymous blob reads. Azure can reject that container setting. To keep the account private, set the container access type to `private` and configure an authenticated path for clients or the CDN origin in [front-door.tf](terraform/front-door.tf). The player-save and telemetry containers are already private.
 
 ```bash
 cd industry/gaming-backend
 
-cp terraform.tfvars.example terraform.tfvars
-# Edit terraform.tfvars with your values
+cp terraform/terraform.tfvars.example terraform/terraform.tfvars
+# Edit terraform/terraform.tfvars with your values
 
-terraform init
-terraform fmt
-terraform validate
-terraform plan -out=gaming.tfplan
-terraform apply gaming.tfplan
+terraform -chdir=terraform init
+terraform -chdir=terraform fmt
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan -out=gaming.tfplan
+terraform -chdir=terraform apply gaming.tfplan
 ```
 
 ### Access the AKS cluster
 
 ```bash
-CLUSTER=$(terraform output -raw aks_cluster_name)
-RG=$(terraform output -raw resource_group_name)
+CLUSTER=$(terraform -chdir=terraform output -raw aks_cluster_name)
+RG=$(terraform -chdir=terraform output -raw resource_group_name)
 
 az aks get-credentials --resource-group "$RG" --name "$CLUSTER"
 kubectl get nodes
@@ -102,7 +104,7 @@ kubectl get nodes
 ### Retrieve secrets from Key Vault
 
 ```bash
-KV_URI=$(terraform output -raw key_vault_uri)
+KV_URI=$(terraform -chdir=terraform output -raw key_vault_uri)
 
 az keyvault secret show --vault-name "${KV_URI##*/}" \
   --name redis-connection-string --query value -o tsv

@@ -1,5 +1,7 @@
 # Azure Logic Apps Standard (VNet Integrated)
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Azure Logic Apps Standard (WS1 plan) with VNet integration, enabling workflow access to private resources without public IP exposure. Includes storage account, App Insights with workspace-based logging, and system-assigned identity for credential-less Azure service connections.
@@ -67,13 +69,15 @@ Azure Logic Apps Standard (WS1 plan) with VNet integration, enabling workflow ac
 ### Terraform
 
 ```bash
-cd integration/logic-apps-standard
+cd integration/logic-apps-standard/terraform
 terraform init
 terraform plan -var-file=terraform.tfvars.example
 terraform apply -var-file=terraform.tfvars.example
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az deployment group create \

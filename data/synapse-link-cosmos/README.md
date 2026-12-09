@@ -1,5 +1,7 @@
 # Azure Synapse Link for Cosmos DB
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Existing Synapse Link projects only. Microsoft directs new Cosmos DB analytical workloads to Fabric mirroring. A migration requires a Fabric capacity, database eligibility review and validation of the downstream queries before retiring the analytical store. [Microsoft Synapse Link guidance](https://learn.microsoft.com/en-us/azure/cosmos-db/synapse-link)
 
 Apply the configuration only to the state of an existing Synapse Link project. A plan that creates a new analytics-enabled Cosmos account needs a new-project design using [Fabric mirroring for Cosmos DB](https://learn.microsoft.com/en-us/fabric/mirroring/azure-cosmos-db).

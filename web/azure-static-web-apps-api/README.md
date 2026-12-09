@@ -1,5 +1,7 @@
 # Azure Static Web Apps + API
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #211 — Azure Static Web Apps (Standard SKU) with Application Insights for full-stack JAMstack apps.
 
 ## Resources Deployed
@@ -12,9 +14,9 @@ Pattern #211 — Azure Static Web Apps (Standard SKU) with Application Insights 
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## Terraform with Azure Verified Modules

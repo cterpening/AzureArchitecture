@@ -1,8 +1,10 @@
 # WordPress on Azure Kubernetes Service
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/).
+
 **Category:** Web. **Implementation status:** WordPress workload and private MySQL dependencies for an existing AKS platform. Both Terraform and Bicep are locally validated.
 
-Deploy a private WordPress workload onto an existing Linux AKS cluster. Terraform or Bicep provisions a MySQL Flexible Server, its database and private endpoint, a workload identity and secret-level access to Key Vault. A shared renderer produces the Kubernetes resources for either implementation. [Topology and ownership](ARCHITECTURE.md) · [Microsoft architecture](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-container) · [Terraform](main.tf) · [Bicep](bicep/main.bicep) · [Kubernetes definitions](kubernetes/workload.yaml)
+Deploy a private WordPress workload onto an existing Linux AKS cluster. Terraform or Bicep provisions a MySQL Flexible Server, its database and private endpoint, a workload identity and secret-level access to Key Vault. A shared renderer produces the Kubernetes resources for either implementation. [Topology and ownership](ARCHITECTURE.md) · [Microsoft architecture](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-container) · [Terraform](terraform/main.tf) · [Bicep](bicep/main.bicep) · [Kubernetes definitions](kubernetes/workload.yaml)
 
 | Component | Provisioned behavior |
 | --- | --- |
@@ -24,16 +26,16 @@ Deploy a private WordPress workload onto an existing Linux AKS cluster. Terrafor
 
 Choose a dedicated workload group and a globally unique 3–15 character lowercase alphanumeric prefix starting with a letter. Both implementations use the same output fields. Use a different prefix or group if the App Service WordPress starter already uses one.
 
-**Terraform** requires version 1.11 or later for its ephemeral MySQL password and write-only AzureRM field. Copy and edit the sample before running the following commands in PowerShell 7. After reviewing the plan, run `terraform apply`. Increment `mysql_admin_password_version` for a credential rotation. [Sample inputs](terraform.tfvars.example)
+**Terraform** requires version 1.11 or later for its ephemeral MySQL password and write-only AzureRM field. Copy and edit the sample before running the following commands in PowerShell 7. After reviewing the plan, run `terraform -chdir=terraform apply`. Increment `mysql_admin_password_version` for a credential rotation. [Sample inputs](terraform/terraform.tfvars.example)
 
 ```powershell
-Copy-Item terraform.tfvars.example terraform.tfvars
+Copy-Item terraform/terraform.tfvars.example terraform/terraform.tfvars
 $env:ARM_SUBSCRIPTION_ID = az account show --query id -o tsv
 $env:TF_VAR_mysql_admin_password = Read-Host 'MySQL bootstrap password' -MaskInput
-terraform init
-terraform plan
+terraform -chdir=terraform init
+terraform -chdir=terraform plan
 # After the reviewed apply
-terraform output -json workload | Set-Content outputs.json -Encoding utf8
+terraform -chdir=terraform output -json workload | Set-Content outputs.json -Encoding utf8
 ```
 
 **Bicep** uses an ARM Key Vault reference for `mysqlAdminPassword`. Replace the example subscription, vault, group, subnet and issuer with the actual values. Enable Key Vault template deployment and grant the deployer `Microsoft.KeyVault/vaults/deploy/action` for this reference. Preview the deployment before creating it. [Sample parameters](bicep/main.bicepparam)
@@ -84,10 +86,10 @@ MySQL, backup retention, an optional standby and metrics export, private network
 ## Local verification
 
 ```powershell
-terraform fmt -recursive -check
-terraform init -backend=false
-terraform validate
-terraform test
+terraform -chdir=terraform fmt -recursive -check
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 bicep build bicep/main.bicep --stdout | Out-Null
 bicep build-params bicep/main.bicepparam --stdout | Out-Null
 python bicep/tests/validate.py --bicep bicep -v

@@ -1,5 +1,7 @@
 # Azure Stack HCI
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 ## Summary
 
 Implements the [Azure Stack HCI](https://learn.microsoft.com/en-us/azure-stack/hci/overview) hybrid infrastructure pattern — a hyperconverged infrastructure (HCI) solution that runs on-premises while being managed and billed through Azure. The IaC provisions the Azure-side cluster object and supporting resources (Key Vault, Log Analytics).
@@ -36,7 +38,7 @@ Implements the [Azure Stack HCI](https://learn.microsoft.com/en-us/azure-stack/h
 ## Usage — Terraform
 
 ```bash
-cd hybrid/azure-stack-hci
+cd hybrid/azure-stack-hci/terraform
 terraform init
 terraform plan -var="project_name=myhci" -var="environment=prod"
 terraform apply -var="project_name=myhci" -var="environment=prod"

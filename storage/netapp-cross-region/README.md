@@ -1,5 +1,7 @@
 # Azure NetApp Files Cross-Region Replication
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #256 — Deploy ANF accounts and Premium capacity pools in two regions for cross-region replication (CRR) of NFS volumes.
 
 ## Resources

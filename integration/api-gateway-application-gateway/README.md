@@ -1,5 +1,7 @@
 # API Gateway with Azure Application Gateway
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 This pattern provides a secure, scalable API gateway using Azure Application Gateway (WAF v2) as the public entry point combined with Azure API Management for full API lifecycle management. It solves the common microservices problem of exposing multiple backend services through a single, protected endpoint with SSL termination, Layer 7 routing, WAF inspection, and centralized API policy enforcement.
@@ -67,7 +69,7 @@ Inbound HTTPS traffic hits a Standard-IP public endpoint, passes through the App
 ### Using Terraform
 
 ```bash
-cd integration/api-gateway-application-gateway
+cd integration/api-gateway-application-gateway/terraform
 
 cp terraform.tfvars.example terraform.tfvars
 # Edit terraform.tfvars — at minimum set resource_group_name and apim_publisher_email
@@ -127,13 +129,13 @@ az deployment group create \
 
 ### Common Customizations
 
-**Enable HTTPS listener**: Add an `ssl_certificate` block to `app-gateway.tf`, upload the PFX to Key Vault, then add an `https-listener` and routing rule. Full example in `examples/README.md`.
+**Enable HTTPS listener**: Add an `ssl_certificate` block to `terraform/app-gateway.tf`, upload the PFX to Key Vault, then add an `https-listener` and routing rule. Full example in `examples/README.md`.
 
-**Switch APIM SKU for production**: Change `apim_sku_name = "Standard"` in `terraform.tfvars`. Use `"Premium"` for multi-region or zone-redundant deployments.
+**Switch APIM SKU for production**: Change `apim_sku_name = "Standard"` in `terraform/terraform.tfvars`. Use `"Premium"` for multi-region or zone-redundant deployments.
 
 **Switch WAF to Detection mode for initial tuning**: `waf_mode = "Detection"` — review logs, add exclusions for false positives, then switch back to `"Prevention"`.
 
-**Adjust auto-scaling**: WAF v2 supports auto-scale when `capacity` is omitted; set `autoscale_configuration` block in `app-gateway.tf` instead.
+**Adjust auto-scaling**: WAF v2 supports auto-scale when `capacity` is omitted; set `autoscale_configuration` block in `terraform/app-gateway.tf` instead.
 
 ---
 

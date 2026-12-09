@@ -1,5 +1,7 @@
 # Azure API Management with Developer Portal
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 > **Source**: [Azure Architecture Center — API Management landing zone accelerator](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/integration/app-gateway-internal-api-management-function)
 > **Category**: Integration
 > **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
@@ -76,7 +78,7 @@ This pattern deploys **Azure API Management** with the Developer Portal, App Ins
 ## Deployment — Terraform
 
 ```bash
-cd integration/apim-developer-portal
+cd integration/apim-developer-portal/terraform
 
 cp terraform.tfvars.example terraform.tfvars
 # Edit: set publisher_name, publisher_email
@@ -88,6 +90,8 @@ terraform apply tfplan
 ```
 
 ## Deployment — Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az group create --name rg-apimdev-dev --location eastus

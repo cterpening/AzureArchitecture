@@ -1,5 +1,7 @@
 # Azure Private DNS Resolver
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #200 — Conditional DNS forwarding between on-premises and Azure private DNS zones.
 
 ## Overview

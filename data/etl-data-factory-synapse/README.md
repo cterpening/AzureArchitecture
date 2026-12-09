@@ -1,5 +1,7 @@
 # ETL/ELT with Azure Data Factory + Synapse Analytics
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 **Pattern #262** | Category: `data` | CAF-compliant
 
 The [Bicep template](bicep/main.bicep) requires the secure parameter `sqlAdministratorLoginPassword`. Supply it at deployment through a Key Vault parameter reference or your deployment pipeline's secret store.
@@ -49,9 +51,9 @@ Source Systems → ADF Pipelines (Extract)
 ## Usage
 
 ```bash
-terraform init
-terraform plan -var="environment=prod" -var="owner=data-engineering"
-terraform apply
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var="environment=prod" -var="owner=data-engineering"
+terraform -chdir=terraform apply
 ```
 
 ## Variables
@@ -76,7 +78,7 @@ Inject `TF_VAR_sql_admin_password` from your secret store before planning. For a
 
 ## Spark runtime upgrade
 
-Terraform uses AzureRM 4.58 and explicitly selects Synapse Spark 3.5. Set `ARM_SUBSCRIPTION_ID` to the intended subscription when authenticating with Azure CLI. Run `terraform init -upgrade` and review the state-backed plan. Test notebooks, libraries, serialized data and scheduled jobs on a separate 3.5 pool before moving an existing workload. Keep the former deployment until the cutover is verified. [Microsoft Synapse runtime support](https://learn.microsoft.com/en-us/azure/synapse-analytics/spark/apache-spark-version-support)
+Terraform uses AzureRM 4.58 and explicitly selects Synapse Spark 3.5. Set `ARM_SUBSCRIPTION_ID` to the intended subscription when authenticating with Azure CLI. Run `terraform -chdir=terraform init -upgrade` and review the state-backed plan. Test notebooks, libraries, serialized data and scheduled jobs on a separate 3.5 pool before moving an existing workload. Keep the former deployment until the cutover is verified. [Microsoft Synapse runtime support](https://learn.microsoft.com/en-us/azure/synapse-analytics/spark/apache-spark-version-support)
 
 ## Terraform with Azure Verified Modules
 

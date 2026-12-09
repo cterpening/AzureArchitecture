@@ -1,5 +1,7 @@
 # Azure VMware Solution (AVS)
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/).
+
 Pattern #233 — Deploy an Azure VMware Solution private cloud with 3-node AV36 management cluster, a /22 management network block, and CAF-compliant tagging.
 
 ## Resources
@@ -12,9 +14,9 @@ Pattern #233 — Deploy an Azure VMware Solution private cloud with 3-node AV36 
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## CAF Tags

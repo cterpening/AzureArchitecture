@@ -1,5 +1,7 @@
 # Private Endpoint Hub — Landing Zone Connectivity
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 > **Source**: [Azure Architecture Center — Private Link and DNS integration at scale](https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network)
 > **Category**: Networking
 > **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
@@ -23,7 +25,7 @@ VNet links alone do not register private endpoint records. Before enabling manag
 
 An outbound endpoint alone does not configure external DNS forwarding. Neither starter supplies a forwarding ruleset, ruleset links, forwarding rules, or target DNS servers; configure those separately if required. The additional outbound endpoint can incur charges. Do not use the commercial DNS zone names unchanged in Azure Government or Azure China.
 
-Run `python3 bicep/tests/validate.py` from this starter with Bicep CLI on the path. The test checks opt-in defaults, distinct Blob/Vault group targets, dependencies and resolver gating. The existing commercial-suffix lint warnings are expected. Terraform validation and both mock plans also pass with Terraform 1.13.5 and AzureRM 5.16.0. Run `terraform init -backend=false`, `terraform validate`, and `terraform test` from this starter. Tests cover the default resolver, distinct Blob and Key Vault zone groups, and turning off resolver and monitoring resources. No Azure deployment, runtime DNS lookup, or forwarding test was performed.
+Run `python3 bicep/tests/validate.py` from this starter with Bicep CLI on the path. The test checks opt-in defaults, distinct Blob/Vault group targets, dependencies and resolver gating. The existing commercial-suffix lint warnings are expected. Terraform validation and both mock plans also pass with Terraform 1.13.5 and AzureRM 5.16.0. Run `terraform -chdir=terraform init -backend=false`, `terraform -chdir=terraform validate`, and `terraform -chdir=terraform test` from this starter. Tests cover the default resolver, distinct Blob and Key Vault zone groups, and turning off resolver and monitoring resources. No Azure deployment, runtime DNS lookup, or forwarding test was performed.
 
 ## Architecture
 
@@ -120,12 +122,12 @@ Run `python3 bicep/tests/validate.py` from this starter with Bicep CLI on the pa
 ```bash
 cd networking/private-endpoint-hub
 
-cp terraform.tfvars.example terraform.tfvars
+cp terraform/terraform.tfvars.example terraform/terraform.tfvars
 # Edit as needed
 
-terraform init
-terraform plan -out=tfplan
-terraform apply tfplan
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -out=tfplan
+terraform -chdir=terraform apply tfplan
 ```
 
 ## Deployment — Bicep

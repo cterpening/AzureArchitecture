@@ -1,5 +1,7 @@
 # Microservices with Dapr on AKS
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Implements the [Microservices with Dapr on AKS](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-microservices/aks-microservices-advanced) pattern — Azure Kubernetes Service with the Dapr extension, Service Bus pub/sub, Cosmos DB state store, Key Vault Secrets Provider, and Container Registry, all wired via managed identity RBAC.
@@ -48,7 +50,7 @@ Implements the [Microservices with Dapr on AKS](https://learn.microsoft.com/en-u
 ## Usage — Terraform
 
 ```bash
-cd compute/aks-dapr-microservices
+cd compute/aks-dapr-microservices/terraform
 terraform init
 terraform plan -var="project_name=mydapr" -var="environment=dev"
 terraform apply -var="project_name=mydapr" -var="environment=dev"

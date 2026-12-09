@@ -1,5 +1,7 @@
 # Azure Container Registry Premium (Geo-Replication)
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 Azure Container Registry (ACR) Premium SKU with geo-replication across multiple Azure regions. Includes system-assigned managed identity, disabled admin user, and diagnostic settings forwarded to Log Analytics.
 
@@ -29,7 +31,7 @@ A single ACR Premium registry is deployed in the primary region. Replication rec
 
 ## Usage
 ```bash
-cd devops/acr-premium
+cd devops/acr-premium/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```

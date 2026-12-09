@@ -1,5 +1,7 @@
 # Monitor Azure OpenAI usage through API Management
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 The `ai-ml` catalog entry records passing local Terraform and Bicep checks for the chat route, policy and telemetry configuration. Azure sandbox deployment and live log delivery are unverified.
 
 This starter publishes one subscription-protected Azure OpenAI chat operation. API Management records the calling APIM subscription; the model backend supplies the deployment, model and token counts. Two saved Kusto queries attribute metered usage and identify throttling. Prompts and completions are excluded by default.
@@ -29,10 +31,10 @@ The native test suite requires Terraform 1.11 or later. Offline checks used Terr
 From this directory:
 
 ```sh
-terraform fmt -check -recursive
-terraform init -backend=false
-terraform validate
-terraform test
+terraform -chdir=terraform fmt -check -recursive
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 python bicep/tests/validate.py --bicep bicep
 ```
 
@@ -41,15 +43,15 @@ For an authenticated preview, use an Azure subscription with model access and re
 Use one IaC implementation for a given gateway. Terraform creates `rg-openai-apim-gateway-<environment>` and Bicep targets the resource group you supply. Use a dedicated group for the lab. Review `resource_suffix` / `resourceSuffix` for globally unique resource names, override sample contact information and confirm the APIM tier supports the rate-limit policy. APIM Developer capacity is billable while idle. Model tokens, telemetry ingestion, retention and secret operations can also incur charges.
 
 ```sh
-cp terraform.tfvars.example terraform.tfvars
-terraform plan
+cp terraform/terraform.tfvars.example terraform/terraform.tfvars
+terraform -chdir=terraform plan
 
 # Bicep alternative, against an existing dedicated resource group
 az deployment group what-if --resource-group "$RG" \
   --template-file bicep/main.bicep --parameters @bicep/parameters.example.json
 ```
 
-Terraform files are [main.tf](main.tf), [gateway resources](openai-apim-gateway.tf), [gateway monitoring](gateway-monitoring.tf) and [sample inputs](terraform.tfvars.example). Bicep files are [main.bicep](bicep/main.bicep) and [sample parameters](bicep/parameters.example.json).
+Terraform files are [main.tf](terraform/main.tf), [gateway resources](terraform/openai-apim-gateway.tf), [gateway monitoring](terraform/gateway-monitoring.tf) and [sample inputs](terraform/terraform.tfvars.example). Bicep files are [main.bicep](bicep/main.bicep) and [sample parameters](bicep/parameters.example.json).
 
 ## Exercise the route after an authorized deployment
 
@@ -78,7 +80,7 @@ Before applying against an existing APIM, inventory its operations, named values
 
 APIM's diagnostic table destination changes from the legacy `AzureDiagnostics` table to resource-specific tables. Older records remain in their original table. Review dependent dashboards and queries at cutover. Account key rotation still requires updating the Key Vault secret and allowing APIM's named-value cache to refresh.
 
-Terraform plans removal of its monitoring resources when monitoring is disabled, including the workspace that holds the history. Export or retain required evidence before approving that change. In Bicep incremental mode, a false resource condition omits future deployment and leaves existing resources in place. To turn off an existing audit, first redeploy with monitoring enabled and `captureMessageContent=false`, then verify the API diagnostic's `largeLanguageModel` settings. To stop this starter’s exports, remove its API diagnostic and service diagnostic settings explicitly, preserving any required history and shared loggers. For complete teardown, review `terraform plan -destroy` before `terraform destroy`, or delete a dedicated Bicep resource group after verifying its contents.
+Terraform plans removal of its monitoring resources when monitoring is disabled, including the workspace that holds the history. Export or retain required evidence before approving that change. In Bicep incremental mode, a false resource condition omits future deployment and leaves existing resources in place. To turn off an existing audit, first redeploy with monitoring enabled and `captureMessageContent=false`, then verify the API diagnostic's `largeLanguageModel` settings. To stop this starter’s exports, remove its API diagnostic and service diagnostic settings explicitly, preserving any required history and shared loggers. For complete teardown, review `terraform -chdir=terraform plan -destroy` before `terraform -chdir=terraform destroy`, or delete a dedicated Bicep resource group after verifying its contents.
 
 ## Terraform with Azure Verified Modules
 

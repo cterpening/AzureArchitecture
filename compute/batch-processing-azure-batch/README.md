@@ -1,5 +1,7 @@
 # Batch Processing with Azure Batch
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 This solution implements a scalable batch processing architecture using Azure Batch for running large-scale parallel and high-performance computing (HPC) workloads efficiently in the cloud. The architecture provides automatic scaling, job scheduling, and resource management for compute-intensive batch jobs.
@@ -44,7 +46,7 @@ This implementation creates:
 
 ```bash
 # Navigate to the solution directory
-cd compute/batch-processing-azure-batch
+cd compute/batch-processing-azure-batch/terraform
 
 # Initialize Terraform
 terraform init
@@ -85,7 +87,7 @@ az deployment group show \
 
 ### Required Variables
 
-Create a `terraform.tfvars` file based on `terraform.tfvars.example`:
+Create a `terraform/terraform.tfvars` file based on `terraform/terraform.tfvars.example`:
 
 ```hcl
 # Basic Configuration

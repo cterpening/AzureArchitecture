@@ -1,5 +1,7 @@
 # Privileged access foundations and resource-group tag policy
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 This starter prepares Azure resources for an identity-governance rollout. Both implementations define an Environment-tag policy at subscription scope and assign it **only to the starter resource group**. The Indexed rule denies creation or updates of resources that support tags and location when the Environment tag is absent. PIM eligibility, activation settings and Conditional Access policies are tenant rollout tasks. [Azure Policy modes](https://learn.microsoft.com/en-us/azure/governance/policy/concepts/definition-structure-basics#resource-manager-modes)
 
 | Capability | Terraform | Bicep |
@@ -19,7 +21,7 @@ Earlier Bicep versions assigned the Deny policy at **subscription scope**. The s
 /subscriptions/<sub>/resourceGroups/<rg>/providers/Microsoft.Authorization/policyAssignments/require-env-tag-<suffix>
 ```
 
-Use `az policy assignment show --name <assignment-name> --scope <subscription-or-rg-id>` to inspect each scope, then preview with `az deployment sub what-if` or `terraform plan`. Verify the group assignment and the inherited effective policies on a second group. The owner must separately approve retiring or retaining an older subscription assignment. This starter performs no automatic deletion. For an existing Terraform deployment, review the Indexed definition change and preserve the existing group assignment address, both Entra group object IDs and the read-only group's Reader grant. [Azure Policy assignment scope](https://learn.microsoft.com/en-us/azure/governance/policy/concepts/scope)
+Use `az policy assignment show --name <assignment-name> --scope <subscription-or-rg-id>` to inspect each scope, then preview with `az deployment sub what-if` or `terraform -chdir=terraform plan`. Verify the group assignment and the inherited effective policies on a second group. The owner must separately approve retiring or retaining an older subscription assignment. This starter performs no automatic deletion. For an existing Terraform deployment, review the Indexed definition change and preserve the existing group assignment address, both Entra group object IDs and the read-only group's Reader grant. [Azure Policy assignment scope](https://learn.microsoft.com/en-us/azure/governance/policy/concepts/scope)
 
 ## Tenant prerequisites
 
@@ -34,9 +36,9 @@ Conditional Access generally requires Microsoft Entra ID P1 or a license that in
 Run from this directory. The native Terraform suite uses Terraform 1.13.5, AzureRM 3.x, AzureAD 3.10.x and Random 3.x. When upgrading from AzureAD 2.x, retain existing state and inspect both group IDs and the Reader grant in the upgrade plan.
 
 ```sh
-terraform init -backend=false
-terraform validate
-terraform test
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 python bicep/tests/validate.py
 ```
 

@@ -1,5 +1,7 @@
 # Azure Monitor Alerts + Action Groups
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Azure Monitor alerting infrastructure with Log Analytics workspace, Action Group (email notifications), metric alert for CPU > 85%, activity log alert for resource deletion, and a log query alert for error-level diagnostics. Provides a reusable foundation for observability and incident response.
@@ -56,13 +58,15 @@ Azure Monitor alerting infrastructure with Log Analytics workspace, Action Group
 ### Terraform
 
 ```bash
-cd devops/monitor-alerts-action-groups
+cd devops/monitor-alerts-action-groups/terraform
 terraform init
 terraform plan -var-file=terraform.tfvars.example
 terraform apply -var-file=terraform.tfvars.example
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az deployment group create \

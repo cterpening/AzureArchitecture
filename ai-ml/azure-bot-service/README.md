@@ -1,5 +1,7 @@
 # Azure Bot Service
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/).
+
 ## Summary
 
 Azure Bot Service (Bot Channels Registration, F0 SKU) for connecting a conversational bot to channels (Teams, Webchat, Slack, etc.). Includes App Insights with workspace-based telemetry for bot conversation logging. Requires a pre-created Azure AD app registration (`microsoft_app_id`).
@@ -69,7 +71,7 @@ az ad app create --display-name "MyBot" --sign-in-audience AzureADMyOrg
 ### Terraform
 
 ```bash
-cd ai-ml/azure-bot-service
+cd ai-ml/azure-bot-service/terraform
 terraform init
 terraform plan -var-file=terraform.tfvars.example -var="microsoft_app_id=<your-app-id>"
 terraform apply -var-file=terraform.tfvars.example -var="microsoft_app_id=<your-app-id>"

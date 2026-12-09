@@ -1,5 +1,7 @@
 # Azure AI Search (Semantic)
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Azure AI Search service (Standard SKU) with semantic ranker enabled, system-assigned managed identity, blob storage indexer source, and RBAC-based credential-less access. The semantic ranker re-ranks results using language understanding to improve relevance for natural-language queries.
@@ -53,13 +55,15 @@ Azure AI Search service (Standard SKU) with semantic ranker enabled, system-assi
 ### Terraform
 
 ```bash
-cd ai-ml/ai-search-semantic
+cd ai-ml/ai-search-semantic/terraform
 terraform init
 terraform plan -var-file=terraform.tfvars.example
 terraform apply -var-file=terraform.tfvars.example
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az deployment group create \

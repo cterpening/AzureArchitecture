@@ -4,15 +4,15 @@ This variant exposes a populated subdirectory of the starter’s NFS volume as a
 
 ## Provision in two stages
 
-1. Prepare a dedicated producer host or a network-aligned IPv4 subnet with private routing to the NFS volume. Review the volume plan and the existing NFS clients. The producer setting replaces the entire export policy with **one NFSv3 read/write rule**. Azure's default NFS policy grants read/write and root access to all reachable clients. Apply the first-stage [Terraform inputs](producer-export.tfvars.example) or [Bicep parameters](bicep/producer-export-example.bicepparam) using your approved host address. Leave the object bucket disabled. On a new volume, temporary root access from a single `/32` host lets an administrator create `/published` and grant the producer Unix identity write access and the bucket identity read and directory traversal access. Leave bootstrap root disabled when the directory already has the necessary permissions. Mount as the producer and write a small approved Parquet file before creating a bucket. [NetApp NFS export permissions](https://learn.microsoft.com/en-us/azure/azure-netapp-files/network-attached-storage-permissions#default-policy-rule-in-azure-netapp-files)
+1. Prepare a dedicated producer host or a network-aligned IPv4 subnet with private routing to the NFS volume. Review the volume plan and the existing NFS clients. The producer setting replaces the entire export policy with **one NFSv3 read/write rule**. Azure's default NFS policy grants read/write and root access to all reachable clients. Apply the first-stage [Terraform inputs](terraform/producer-export.tfvars.example) or [Bicep parameters](bicep/producer-export-example.bicepparam) using your approved host address. Leave the object bucket disabled. On a new volume, temporary root access from a single `/32` host lets an administrator create `/published` and grant the producer Unix identity write access and the bucket identity read and directory traversal access. Leave bootstrap root disabled when the directory already has the necessary permissions. Mount as the producer and write a small approved Parquet file before creating a bucket. [NetApp NFS export permissions](https://learn.microsoft.com/en-us/azure/azure-netapp-files/network-attached-storage-permissions#default-policy-rule-in-azure-netapp-files)
 2. Arrange private DNS and routing between the object endpoint and a supported Windows **standard-mode** data gateway in your network. Use the endpoint FQDN as the TLS certificate name and SAN and ensure the gateway trusts its issuing CA. Prepare a Key Vault certificate, a second secret name for the generated bucket credentials, and the service permissions and vault connectivity required by Microsoft. The NetApp resource provider retrieves the certificate and deposits the S3 credential pair in the approved vault. The templates contain vault URIs and names. Give the gateway administrator access to the credentials through your secret-handling process. [Certificate, vault access and bucket setup](https://learn.microsoft.com/en-us/azure/azure-netapp-files/object-rest-api-access-configure)
-3. For the second stage, edit the [Terraform](object-bucket.tfvars.example) or [Bicep](bicep/object-bucket-example.bicepparam) publication inputs. Keep the approved producer CIDR and disable bootstrap root access. The publishing templates require the scoped producer export and refuse to publish with root enabled. Supply the workspace and gateway GUIDs, endpoint, populated directory, non-root UID/GID and both vault references. Deploy the reviewed plan with the same ownership as the volume. The bucket grants read-only access and fails on certificate conflict. [Bucket ARM API](https://learn.microsoft.com/en-us/rest/api/netapp/buckets/create-or-update?view=rest-netapp-2026-08-01)
+3. For the second stage, edit the [Terraform](terraform/object-bucket.tfvars.example) or [Bicep](bicep/object-bucket-example.bicepparam) publication inputs. Keep the approved producer CIDR and disable bootstrap root access. The publishing templates require the scoped producer export and refuse to publish with root enabled. Supply the workspace and gateway GUIDs, endpoint, populated directory, non-root UID/GID and both vault references. Deploy the reviewed plan with the same ownership as the volume. The bucket grants read-only access and fails on certificate conflict. [Bucket ARM API](https://learn.microsoft.com/en-us/rest/api/netapp/buckets/create-or-update?view=rest-netapp-2026-08-01)
 
 From the starter root, each of the following pairs previews one infrastructure path and exports its Fabric contract **after deployment**. The Bicep command uses the name of the group deployment that created the bucket.
 
 ```powershell
-terraform plan -var-file=object-bucket.local.tfvars
-terraform output -json object_shortcut_contract | Set-Content -Encoding utf8 shortcut.json
+terraform -chdir=terraform plan -var-file=../object-bucket.local.tfvars
+terraform -chdir=terraform output -json object_shortcut_contract | Set-Content -Encoding utf8 shortcut.json
 
 az deployment group what-if --resource-group <group> --parameters bicep/object-bucket.local.bicepparam
 az deployment group show -g <group> -n <deployment> --query properties.outputs.objectShortcutContract.value -o json | Set-Content -Encoding utf8 shortcut.json
@@ -37,9 +37,9 @@ Budget for the NetApp capacity pool, gateway VM, network transfer and Fabric cap
 Offline checks cover eight Terraform plans, Bicep snapshots of the file-only volume, producer bootstrap and bucket publication, and negative checks for unrestricted exports and retained root access. The Fabric client separately exercises preview, create, replay, mismatched gateway and conflict behavior against a loopback endpoint. The resource provider’s access to Key Vault, gateway connectivity, TLS, actual NetApp file permissions and Fabric reads need a target environment.
 
 ```powershell
-terraform init -backend=false
-terraform validate
-terraform test
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 python bicep/tests/validate.py --bicep bicep
 python -m unittest discover -s ../../data/microsoft-fabric-analytics/tests -v
 ```

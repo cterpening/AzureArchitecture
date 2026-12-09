@@ -1,5 +1,7 @@
 # Azure Service Fabric Stateful Microservices
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Bicep](AVM_Bicep/).
+
 ## Overview
 
 **Azure Service Fabric** managed cluster for stateful microservices and actor-model workloads where service state must survive process restarts. Service Fabric's Reliable Services and Reliable Actors provide built-in state replication across cluster nodes — no external state store required for many workloads.

@@ -1,5 +1,7 @@
 # Azure Policy + Defender for Cloud — Security Posture Management
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 ## Overview
 Microsoft Defender for Cloud (formerly Azure Security Center) combined with Azure Policy provides continuous security posture management, workload protection, and policy compliance enforcement across Azure subscriptions.
 
@@ -47,7 +49,7 @@ Azure Subscription
 
 ### Terraform (subscription-level resources)
 ```bash
-cd security/defender-for-cloud
+cd security/defender-for-cloud/terraform
 terraform init
 terraform fmt
 terraform validate
@@ -56,6 +58,8 @@ terraform apply tfplan
 ```
 
 ### Bicep (subscription-scope)
+
+Run this example from the starter folder containing this README.
 ```bash
 az deployment sub create \
   --location eastus2 \

@@ -1,5 +1,7 @@
 # Azure Defender for IoT
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Bicep](AVM_Bicep/).
+
 ## Summary
 Azure Defender for IoT (Microsoft Defender for IoT) security solution enabled on an IoT Hub, with all security recommendations active and raw events exported to Log Analytics.
 
@@ -27,7 +29,7 @@ An IoT Security Solution is attached to an IoT Hub S1. Defender continuously mon
 
 ## Usage
 ```bash
-cd security/defender-for-iot
+cd security/defender-for-iot/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```

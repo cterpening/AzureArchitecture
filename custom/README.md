@@ -18,7 +18,8 @@ This folder contains IaC patterns that were authored independently for this repo
 custom/
   <category>/
     <pattern-slug>/
-      main.tf
+      terraform/
+        main.tf
       bicep/
         main.bicep
         main.json

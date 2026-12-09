@@ -1,5 +1,7 @@
 # AKS with Azure AI Foundry — GenAI Workloads on Kubernetes
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 Deploys an AKS cluster integrated with **Azure AI Foundry** (Azure OpenAI + Azure AI Services) for running GenAI inference workloads on Kubernetes. The pattern supports CPU-based inference pods (calling Azure OpenAI endpoints via Workload Identity) and an optional GPU node pool for self-hosted model inference.

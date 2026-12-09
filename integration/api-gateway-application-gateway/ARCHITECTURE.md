@@ -401,17 +401,17 @@ Resource Group
 
 | File | Contents |
 |------|----------|
-| `main.tf` | Terraform and provider configuration |
-| `locals.tf` | Local variables and naming conventions |
-| `variables.tf` | Input variables with validations |
-| `resource-group.tf` | Resource group |
-| `networking.tf` | VNet, subnets, NSGs, Public IP, Private DNS Zone |
-| `app-gateway.tf` | Application Gateway (WAF v2) |
-| `api-management.tf` | APIM instance, product, logger, diagnostics |
-| `key-vault.tf` | Key Vault, access policies, sample secret |
-| `monitoring.tf` | Log Analytics, Application Insights, diagnostic settings |
-| `rbac.tf` | Role assignments for managed identities |
-| `outputs.tf` | Output values |
+| `terraform/main.tf` | Terraform and provider configuration |
+| `terraform/locals.tf` | Local variables and naming conventions |
+| `terraform/variables.tf` | Input variables with validations |
+| `terraform/resource-group.tf` | Resource group |
+| `terraform/networking.tf` | VNet, subnets, NSGs, Public IP, Private DNS Zone |
+| `terraform/app-gateway.tf` | Application Gateway (WAF v2) |
+| `terraform/api-management.tf` | APIM instance, product, logger, diagnostics |
+| `terraform/key-vault.tf` | Key Vault, access policies, sample secret |
+| `terraform/monitoring.tf` | Log Analytics, Application Insights, diagnostic settings |
+| `terraform/rbac.tf` | Role assignments for managed identities |
+| `terraform/outputs.tf` | Output values |
 
 ## References
 

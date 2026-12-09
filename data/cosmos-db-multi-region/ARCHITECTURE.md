@@ -25,7 +25,7 @@ Global applications require low-latency reads and writes from multiple regions. 
 
 **Decision**: The `databases` variable is a nested map that drives `for_each` iteration.
 
-**Rationale**: Teams can define all database structures in `terraform.tfvars` without modifying HCL. New databases or containers are added by extending the map.
+**Rationale**: Teams can define all database structures in `terraform/terraform.tfvars` without modifying HCL. New databases or containers are added by extending the map.
 
 ### AD-004: RBAC via Cosmos DB SQL Role Assignments
 

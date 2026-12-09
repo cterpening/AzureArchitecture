@@ -1,5 +1,7 @@
 # Pattern #103 — Azure Managed Grafana
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/).
+
 ## Overview
 
 Deploys an **Azure Managed Grafana** workspace (Standard SKU, Grafana v10) with system-assigned managed identity, integrated monitoring permissions, and a Log Analytics workspace for backend data sourcing.
@@ -25,7 +27,7 @@ Deploys an **Azure Managed Grafana** workspace (Standard SKU, Grafana v10) with 
 
 ```hcl
 module "grafana" {
-  source       = "./devops/managed-grafana"
+  source       = "./devops/managed-grafana/terraform"
   project_name = "myproject"
   environment  = "dev"
   owner        = "platform-team"

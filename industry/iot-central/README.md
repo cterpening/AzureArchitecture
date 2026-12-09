@@ -1,5 +1,7 @@
 # Azure IoT Central Application
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Existing applications only. Azure closed new IoT Central application creation on September 23, 2026. Existing applications can run through September 20, 2029. For a new solution, plan for IoT Hub device connectivity and provisioning, and select analytics and visualization separately. [Microsoft transition guide](https://learn.microsoft.com/en-us/azure/iot-central/core/iot-central-evolution)
 
 ## Summary
@@ -58,7 +60,7 @@ Use the backend and resource addresses that already own the application and its 
 ### Terraform
 
 ```bash
-cd industry/iot-central
+cd industry/iot-central/terraform
 terraform init
 terraform plan -var-file=terraform.tfvars.example
 ```

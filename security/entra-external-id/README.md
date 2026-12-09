@@ -1,5 +1,7 @@
 # Microsoft Entra External ID (B2C)
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Pattern #235 — Deploy an Azure AD B2C (Entra External ID) tenant with PremiumP1 SKU for customer identity and access management (CIAM).
 
 ## Resources
@@ -12,9 +14,9 @@ Pattern #235 — Deploy an Azure AD B2C (Entra External ID) tenant with PremiumP
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## CAF Tags

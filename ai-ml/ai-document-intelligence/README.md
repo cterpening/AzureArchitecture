@@ -1,5 +1,7 @@
 # Azure AI Document Intelligence
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 > **Source**: [Azure Architecture Center — AI Document Intelligence](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/build-deploy-custom-models)
 > **Category**: AI & Machine Learning
 > **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
@@ -66,7 +68,7 @@ Train a two-field transfer form, evaluate it on held-out documents, then run a t
 ## Deployment — Terraform
 
 ```bash
-cd ai-ml/ai-document-intelligence
+cd ai-ml/ai-document-intelligence/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init
 terraform plan -out=tfplan
@@ -74,6 +76,8 @@ terraform apply tfplan
 ```
 
 ## Deployment — Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az group create --name rg-docintel-dev --location eastus

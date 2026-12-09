@@ -1,5 +1,7 @@
 # Azure Landing Zone (Enterprise Scale)
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Implements the [Azure Landing Zone (Enterprise Scale)](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/enterprise-scale/architecture) governance pattern — management group hierarchy (Landing Zone → Platform + Workloads), hub-and-spoke connectivity with Azure Firewall, centralized Log Analytics, and Azure Policy enforcement.
@@ -51,7 +53,7 @@ An optional [subscription vending companion](examples/subscription-vending/READM
 ## Usage — Terraform
 
 ```bash
-cd governance/enterprise-scale-landing-zone
+cd governance/enterprise-scale-landing-zone/terraform
 terraform init
 terraform plan -var="project_name=myalz" -var="environment=prod"
 terraform apply -var="project_name=myalz" -var="environment=prod"

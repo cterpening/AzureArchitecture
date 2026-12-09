@@ -1,5 +1,7 @@
 # Azure Digital Twins
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #227 — Azure Digital Twins instance for IoT/environment modeling with Event Hubs telemetry routing.
 
 ## Resources Deployed
@@ -13,9 +15,9 @@ Pattern #227 — Azure Digital Twins instance for IoT/environment modeling with 
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## Bicep with Azure Verified Modules

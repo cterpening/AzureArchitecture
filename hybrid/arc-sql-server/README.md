@@ -1,5 +1,7 @@
 # Azure Arc-enabled SQL Server
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Pattern #174 — Extend Azure SQL management capabilities to on-premises SQL Server instances.
 
 ## Overview

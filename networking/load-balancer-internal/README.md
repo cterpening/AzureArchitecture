@@ -1,5 +1,7 @@
 # Azure Load Balancer Internal
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #178 — Internal (private) Standard Load Balancer for backend tier traffic distribution.
 
 ## Overview

@@ -1,5 +1,7 @@
 # Azure Static Web Apps with Blob Storage + CDN
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## New deployments use Azure Front Door Standard
 
 The new layout serves the application from Static Web Apps and its public `/media/*` files through Front Door. Both Terraform and Bicep are available in the [Front Door Standard starter](../azure-front-door-cdn/README.md).
@@ -8,9 +10,9 @@ Preview a fresh deployment from the repository root. Use an unused Terraform sta
 
 ```bash
 cd web/azure-front-door-cdn
-terraform init
-terraform workspace new afd-static-web-app-media-dev
-terraform plan -var='environment=dev' -var='origin_kind=static-web-app-media'
+terraform -chdir=terraform init
+terraform -chdir=terraform workspace new afd-static-web-app-media-dev
+terraform -chdir=terraform plan -var='environment=dev' -var='origin_kind=static-web-app-media'
 
 # Bicep alternative
 az group create --name rg-afd-static-web-app-media-dev --location eastus2
@@ -89,14 +91,14 @@ Global delivery of static web applications using **Azure Static Web Apps** (mana
 
 ```bash
 cd web/static-web-apps-cdn
-terraform init
-terraform apply -var project_name=mysite -var environment=prod
+terraform -chdir=terraform init
+terraform -chdir=terraform apply -var project_name=mysite -var environment=prod
 ```
 
 ### Get the SWA deployment token (for CI/CD)
 
 ```bash
-terraform output -raw static_web_app_api_key
+terraform -chdir=terraform output -raw static_web_app_api_key
 ```
 
 Set this as `AZURE_STATIC_WEB_APPS_API_TOKEN` in your GitHub Actions secrets.
@@ -178,5 +180,5 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py web/sta
 The native Terraform starter now manages the index and error documents in `azurerm_storage_account_static_website.assets`. For a website previously configured inline in the storage account, import the existing settings with the account’s ARM ID, then review the plan before applying. [AzureRM static website import](https://registry.terraform.io/providers/hashicorp/azurerm/5.16.0/docs/resources/storage_account_static_website#import)
 
 ```shell
-terraform import 'azurerm_storage_account_static_website.assets' "/subscriptions/<subscription-id>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<account-name>"
+terraform -chdir=terraform import 'azurerm_storage_account_static_website.assets' "/subscriptions/<subscription-id>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<account-name>"
 ```

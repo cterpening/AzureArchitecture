@@ -1,5 +1,7 @@
 # Azure Defender for Containers
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #252 — Enable Microsoft Defender for Containers at subscription scope with an AKS cluster configured with the Defender (OMS agent) add-on.
 
 ## Resources

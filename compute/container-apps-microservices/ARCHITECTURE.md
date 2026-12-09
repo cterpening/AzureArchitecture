@@ -51,7 +51,7 @@ Internet
 
 **Decision**: Use a `container_apps` map variable to define all services, generating one `azurerm_container_app` resource per entry.
 
-**Rationale**: Infrastructure-as-code should model the system, not hardcode each service. A map variable lets teams add/remove services by editing `terraform.tfvars` without modifying HCL. Terraform's `for_each` iterates the map deterministically.
+**Rationale**: Infrastructure-as-code should model the system, not hardcode each service. A map variable lets teams add/remove services by editing `terraform/terraform.tfvars` without modifying HCL. Terraform's `for_each` iterates the map deterministically.
 
 **Consequences**: All services share identical ingress/scaling structure; custom per-service properties (health probes, secrets injection) require either a more complex object type or separate resources.
 

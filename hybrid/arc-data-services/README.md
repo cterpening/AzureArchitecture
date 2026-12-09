@@ -1,5 +1,7 @@
 # Azure Arc data controller
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Deploy a directly connected Azure Arc data controller to a prepared Arc-enabled Kubernetes cluster. Terraform and Bicep use the stable `Microsoft.AzureArcData/dataControllers@2026-01-01` API and the Kubernetes profile for your cluster. Azure Arc-enabled SQL Managed Instance can use the controller in a subsequent deployment. Azure Arc-enabled PostgreSQL retired on July 14, 2025. Indirect connectivity for Arc-enabled SQL Managed Instance retired in September 2025. [Controller API](https://learn.microsoft.com/en-us/azure/templates/microsoft.azurearcdata/2026-01-01/datacontrollers) · [Release notes](https://learn.microsoft.com/en-us/azure/azure-arc/data/release-notes)
 
 ## Prepare the cluster inputs
@@ -28,9 +30,9 @@ Run one implementation against the existing custom location's resource group. Bo
 
 ```powershell
 python prepare_inputs.py @inputArgs --format terraform | Set-Content -Encoding utf8 "$inputsDir/arc.tfvars.json"
-terraform init
-terraform plan "-var-file=$inputsDir/arc.tfvars.json" "-out=$inputsDir/arc.tfplan"
-terraform apply "$inputsDir/arc.tfplan"
+terraform -chdir=terraform init
+terraform -chdir=terraform plan "-var-file=$inputsDir/arc.tfvars.json" "-out=$inputsDir/arc.tfplan"
+terraform -chdir=terraform apply "$inputsDir/arc.tfplan"
 ```
 
 **Bicep** accepts the same artifacts through an ARM parameters file.
@@ -46,10 +48,10 @@ Check the ARM provisioning state with `az arcdata dc list -g $rg -o table`. Conf
 ## Local validation
 
 ```powershell
-terraform init -backend=false
-terraform fmt -check -recursive
-terraform validate
-terraform test
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform fmt -check -recursive
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 python -m unittest discover -s tests
 python bicep/tests/validate.py --bicep bicep
 ```

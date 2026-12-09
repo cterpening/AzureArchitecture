@@ -1,5 +1,7 @@
 # Azure Container Registry with Geo-Replication
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 Enterprise-grade container image registry using **Azure Container Registry Premium** with multi-region geo-replication, customer-managed key (CMK) encryption, zone redundancy, and managed-identity-based pull access. Geo-replication pushes image layers to all configured replicas so that AKS clusters in any region pull from a local endpoint — improving pull latency and eliminating cross-region egress charges.
@@ -74,13 +76,15 @@ replication_locations = ["westus2", "westeurope"]
 ```
 
 ```bash
-cd devops/container-registry-geo-replication
+cd devops/container-registry-geo-replication/terraform
 terraform init
 terraform plan -var-file=terraform.tfvars.example
 terraform apply -var-file=terraform.tfvars.example
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az group create --name rg-myregistry-prod --location eastus

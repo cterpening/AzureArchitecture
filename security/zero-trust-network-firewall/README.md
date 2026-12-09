@@ -1,5 +1,7 @@
 # Zero Trust Network Architecture with Azure Firewall Premium
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 This pattern deploys a Zero Trust network hub in Azure built around **Azure Firewall Premium** with Intrusion Detection and Prevention System (IDPS), DNS proxy, and optional TLS inspection. It enforces the Zero Trust principle of "never trust, always verify" at the network layer: all east-west and north-south traffic is inspected and explicitly permitted by firewall policy rules. No implicit trust is extended based on network location alone.
@@ -120,7 +122,7 @@ The hub enforces zero trust at the network layer:
 
 ```bash
 # 1. Navigate to the solution folder
-cd security/zero-trust-network-firewall
+cd security/zero-trust-network-firewall/terraform
 
 # 2. Copy and edit the variables file
 cp terraform.tfvars.example terraform.tfvars

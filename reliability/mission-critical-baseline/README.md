@@ -1,5 +1,7 @@
 # Azure Mission-Critical Baseline
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Implements the [Azure Mission-Critical Baseline](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro) reference architecture — a highly available, globally distributed workload pattern using multi-region AKS stamps, Azure Front Door with WAF, Cosmos DB with zone-redundant failover, Event Hubs for health signaling, and Key Vault for secrets management.
@@ -55,9 +57,9 @@ The pattern provides a foundation for workloads with extreme reliability require
 
 ```bash
 cd reliability/mission-critical-baseline
-terraform init
-terraform plan -var="project_name=mymission" -var="environment=prod"
-terraform apply -var="project_name=mymission" -var="environment=prod"
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var="project_name=mymission" -var="environment=prod"
+terraform -chdir=terraform apply -var="project_name=mymission" -var="environment=prod"
 ```
 
 ## Usage — Bicep
@@ -99,9 +101,9 @@ az deployment group create \
 Run these commands from this starter directory. Both test cases use mock providers and plan only.
 
 ```sh
-terraform init -backend=false -input=false
-terraform validate
-terraform test -verbose
+terraform -chdir=terraform init -backend=false -input=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test -verbose
 ```
 
 The tests check the workspace, both AKS monitoring agents and three diagnostic settings with monitoring enabled and disabled. The plans use Terraform 1.13.5 and AzureRM 5.16.0. Both clusters explicitly select manual node provisioning, and the vault keeps access policy authorization for the primary AKS identity. Both plans exclude `azurerm_key_vault_access_policy.aks_primary` because the mock returns an empty kubelet identity list for a system-assigned AKS cluster. The production policy reads the primary cluster’s kubelet object ID. Whole-configuration validation includes the policy. Confirm its effective permissions in an authorized Azure deployment.

@@ -1,5 +1,7 @@
 # Serverless API with Azure Functions and API Management
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 This starter exposes six HTTP operations through Azure API Management (APIM). The sample C# worker demonstrates request handling and validation. It returns sample items and does not persist writes. [Example and local tests](examples/README.md) · [Architecture](ARCHITECTURE.md)
 
 ## Hosting and runtime support
@@ -12,7 +14,7 @@ Updated December 8, 2026. The application and its tests target **.NET 11**, usin
 - API Management with a subscription-key option, a Functions backend, CORS, rate limiting and the six routes from the sample.
 - A Key Vault. Application Insights and its Log Analytics workspace are enabled by default. The optional Cosmos DB resources support extending the example.
 
-The Terraform entry point and its example inputs are in this directory. Bicep deploys at resource-group scope. Both require an APIM publisher name and email. Check Flex availability in the target region and review the plan or Bicep what-if before deploying. The two implementations are alternative owners for a stack. [Terraform configuration](main.tf) · [Terraform input example](terraform.tfvars.example) · [Bicep instructions](bicep/README.md)
+The Terraform entry point and its example inputs are in this directory. Bicep deploys at resource-group scope. Both require an APIM publisher name and email. Check Flex availability in the target region and review the plan or Bicep what-if before deploying. The two implementations are alternative owners for a stack. [Terraform configuration](terraform/main.tf) · [Terraform input example](terraform/terraform.tfvars.example) · [Bicep instructions](bicep/README.md)
 
 AzureRM 4.58 requires an explicit subscription ID for a real plan or apply. With Azure CLI authentication, select the intended subscription, then set `$env:ARM_SUBSCRIPTION_ID = (az account show --query id -o tsv)` in PowerShell or `export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)` in Bash. The credential-free mock tests run separately. [AzureRM v4 upgrade guide](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/guides/4.0-upgrade-guide)
 

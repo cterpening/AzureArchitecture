@@ -13,7 +13,7 @@ if ($spec.schema -ne 1 -or $spec.mappings -isnot [array] -or $spec.mappings.Coun
 $keys = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
 $urls = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
 $entryFiles = [ordered]@{
-    terraform = 'main.tf'; bicep = 'bicep/main.bicep'
+    terraform = 'terraform/main.tf'; bicep = 'bicep/main.bicep'
     avm_terraform = 'AVM_Terraform/main.tf'; avm_bicep = 'AVM_Bicep/main.bicep'
 }
 $records = foreach ($m in $spec.mappings | Sort-Object id) {

@@ -3,6 +3,17 @@
 ## Summary
 This implementation provides a reusable hub-spoke network topology for Azure based on Microsoft Azure Architecture Center guidance. It establishes a centralized hub virtual network for shared services and one or more spoke virtual networks for application workloads, with peering, route control, optional Azure Firewall deployment, and operational outputs for extending the topology in enterprise environments.
 
+## Choose a starter
+
+Choose one row below for your deployment. Start with the native Terraform or Bicep folder if you want to read the resource declarations directly. The Azure Verified Modules (AVM) folders build the same topology with reusable modules. The two Terraform configurations manage their own resource group and use different state addresses for the virtual networks and subnets. For a side-by-side trial, give the AVM variant its own state and a dedicated resource group.
+
+| Implementation | Run from | Local verification |
+|---|---|---|
+| Native Terraform | [terraform/](terraform/) | Mock plans for the default topology, firewall off and monitoring off |
+| Terraform with Azure Verified Modules (AVM) | [AVM_Terraform](AVM_Terraform/) | Mock plans for the default topology, independent firewall and monitoring opt-outs, and a custom spoke |
+| Native Bicep | [bicep/](bicep/) | Compiled template, two-spoke peering, conditional firewall and two parameter round trips |
+| Bicep with Azure Verified Modules (AVM) | [AVM_Bicep](AVM_Bicep/) | Compiled modules and local deployment snapshots compared with the original Bicep for defaults, the shipped sample and a custom spoke with the firewall off |
+
 ## Source
 - Browse Index: https://learn.microsoft.com/en-us/azure/architecture/browse/
 - Original Source Article: https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke
@@ -12,17 +23,6 @@ This implementation provides a reusable hub-spoke network topology for Azure bas
 - Category: networking
 - Implementation Status: implemented
 - Solution Slug: `hub-spoke-topology`
-
-## Choose a starter
-
-Run one implementation per deployment. The two Terraform configurations manage their own resource group and use different state addresses for the virtual networks and subnets. For a side-by-side trial, give the AVM variant its own state and a dedicated resource group.
-
-| Implementation | Run from | Local verification |
-|---|---|---|
-| Original Terraform | [Starter root](main.tf) | Mock plans for the default topology, firewall off and monitoring off |
-| Terraform with Azure Verified Modules (AVM) | [AVM_Terraform](AVM_Terraform/) | Mock plans for the default topology, independent firewall and monitoring opt-outs, and a custom spoke |
-| Original Bicep | [bicep](bicep/) | Compiled template, two-spoke peering, conditional firewall and two parameter round trips |
-| Bicep with Azure Verified Modules (AVM) | [AVM_Bicep](AVM_Bicep/) | Compiled modules and local deployment snapshots compared with the original Bicep for defaults, the shipped sample and a custom spoke with the firewall off |
 
 ## What the starters provision
 
@@ -49,8 +49,8 @@ disabling the firewall can remove the firewall, its IP, or spoke routes.
 Use isolated resources; do not delete an existing shared resource group as
 cleanup. This starter is not a full copy of the Microsoft reference deployment.
 
-**Local checks:** Initialize Terraform with `terraform init -backend=false`,
-run `terraform validate`, and run `terraform test` with Terraform 1.7 or
+**Local checks:** From the starter directory, initialize Terraform with `terraform -chdir=terraform init -backend=false`,
+run `terraform -chdir=terraform validate`, and run `terraform -chdir=terraform test` with Terraform 1.7 or
 newer for the mock-provider tests. Run the offline Bicep regression checks with
 `python bicep/tests/validate.py`. These checks do not deploy anything or prove
 reachability, subscription quota, policy, or regional SKU/zone availability.
@@ -133,7 +133,7 @@ This supports:
 ## Configuration Options
 
 ### Terraform Variables
-Key parameters in `variables.tf`:
+Key parameters in `terraform/variables.tf`:
 
 ```hcl
 resource_group_name
@@ -159,9 +159,11 @@ Use the checked-in [ARM parameters example](bicep/parameters.example.json). The 
 
 ### Using Terraform
 
+These commands start in the repository root. For a previously deployed network, reconnect its existing state first. [Existing Terraform deployments](../../README.md#existing-terraform-deployments)
+
 1. **Initialize Terraform**:
    ```bash
-   cd networking/hub-spoke-topology
+   cd networking/hub-spoke-topology/terraform
    terraform init
    ```
 
@@ -216,11 +218,11 @@ terraform validate
 python tests/check_plans.py
 ```
 
-For a live plan, configure the variant's own state, authenticate to Azure and set `ARM_SUBSCRIPTION_ID`. Copy the [Terraform example](terraform.tfvars.example) to `terraform.tfvars` **inside `AVM_Terraform/`**, edit its resource group and network settings, then run `terraform init` and `terraform plan` from that directory. The default firewall and workspace incur charges if applied. For a network-only lab, set both `enable_firewall` and `enable_monitoring` to `false`. The same directory and state are needed for the destroy preview.
+For a live plan, configure the variant's own state, authenticate to Azure and set `ARM_SUBSCRIPTION_ID`. Copy the [Terraform example](terraform/terraform.tfvars.example) to `terraform.tfvars` **inside `AVM_Terraform/`**, edit its resource group and network settings, then run `terraform init` and `terraform plan` from that directory. The default firewall and workspace incur charges if applied. For a network-only lab, set both `enable_firewall` and `enable_monitoring` to `false`. The same directory and state are needed for the destroy preview.
 
 ## Teardown
 
-For a Terraform lab, run `terraform plan -destroy` using the original state and
+For a Terraform lab, run `terraform plan -destroy` from the same implementation folder using the original state and
 inputs. Review what the preview would remove, and only then run
 `terraform destroy` if all affected resources belong to the lab. Terraform
 manages the resource group in this starter; do not put unrelated resources in it.

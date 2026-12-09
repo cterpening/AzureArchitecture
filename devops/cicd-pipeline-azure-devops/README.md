@@ -1,5 +1,7 @@
 # CI/CD Pipeline with Azure DevOps
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 The [AKS release pipeline](examples/aks-release/README.md) pushes a digest-pinned image through staging and production registries and verifies the running workload. Its local kind test exercises rollback after a failed readiness probe.

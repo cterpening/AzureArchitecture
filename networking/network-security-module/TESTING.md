@@ -6,9 +6,9 @@ Run from this directory. The Bicep test compiles the template and checks NSG ass
 
 ```sh
 python bicep/tests/validate.py --bicep bicep
-terraform init -backend=false
-terraform validate
-terraform test
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 python tests/check_rule_parity.py --terraform terraform --bicep bicep --plugin-dir <provider-mirror>
 ```
 

@@ -1,5 +1,7 @@
 # Azure Red Hat OpenShift (ARO)
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/).
+
 ## Terraform diagnostic export
 
 The service documents OpenShift monitoring. The HCP cluster has a different ARM resource type. The Azure Monitor indexes do not confirm log or metric export for the exact ARM type `Microsoft.RedHatOpenShift/openShiftClusters`. The default keeps the workspace and skips the resource-level diagnostic setting. [Service monitoring documentation](https://learn.microsoft.com/azure/openshift/openshift-service-definitions) · [Azure resource log index](https://learn.microsoft.com/azure/azure-monitor/reference/logs-index) · [Azure metrics index](https://learn.microsoft.com/azure/azure-monitor/reference/metrics-index)
@@ -31,9 +33,9 @@ The [MAS readiness and installation guide](MAXIMO.md) covers IBM compatibility a
 Choose a version offered by `az aro get-versions --location <region>` and set `TF_VAR_openshift_version`. For an existing cluster, keep its current version in this input while reviewing the plan. Changing the version in this AzureRM configuration replaces the cluster. Follow the service upgrade procedure for an in-place upgrade. [ARO support lifecycle](https://learn.microsoft.com/en-us/azure/openshift/support-lifecycle) and [ARO cluster upgrades](https://learn.microsoft.com/en-us/azure/openshift/howto-upgrade)
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## Existing network migration

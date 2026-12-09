@@ -66,7 +66,7 @@ class CafTests(unittest.TestCase):
         resources = "\n".join(f'resource "{kind}" "example" {{}}'
                               for kind in sorted(caf.IDENTITY_EXCEPTIONS[name]["resources"]))
         source = "locals {\n  tags = {\n" + TAGS + "\n  }\n}\n" + resources
-        file = self.put(f"{name}/main.tf", source)
+        file = self.put(f"{name}/terraform/main.tf", source)
         report = self.root / "scan.md"
         self.assertTrue(caf.scan(self.root, report, True))
         self.assertIn(f"| `{name}` | Declared | Reviewed exception | Declared |",
@@ -194,7 +194,7 @@ module "vault" {
     def test_private_windows_workload_declares_bastion_diagnostics(self):
         name = "networking/nat-gateway-secure-egress"
         self.assertNotIn(name, json.loads(caf.EXCEPTIONS.read_text()))
-        for source in (caf.ROOT / name).glob("*.tf"):
+        for source in (caf.ROOT / name / "terraform").glob("*.tf"):
             self.put(Path(name) / source.name, source.read_text(encoding="utf-8-sig"))
         starter = self.root / name
         self.assertEqual(caf.starter_checks(starter, None)[2], "Declared")

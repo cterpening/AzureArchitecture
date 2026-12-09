@@ -1,5 +1,7 @@
 # Azure Event Hubs Capture to ADLS Gen2
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 Azure Event Hubs Standard namespace with Capture enabled, streaming ingested events to Azure Data Lake Storage Gen2 in Avro format. Supports configurable capture interval and size limits.
 
@@ -30,7 +32,7 @@ An Event Hubs namespace (Standard, 2 TUs) hosts an event hub with Capture enable
 
 ## Usage
 ```bash
-cd data/event-hubs-capture
+cd data/event-hubs-capture/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```

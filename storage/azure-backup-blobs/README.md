@@ -1,5 +1,7 @@
 # Azure Backup for Blobs
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #210 — Azure Backup Vault with operational backup policy for Azure Blob Storage.
 
 ## Resources Deployed
@@ -13,9 +15,9 @@ Pattern #210 — Azure Backup Vault with operational backup policy for Azure Blo
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## Terraform monitoring upgrade

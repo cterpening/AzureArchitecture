@@ -15,25 +15,32 @@ class ValidationTests(unittest.TestCase):
             repo = Path(folder)
             subprocess.run(["git", "init", "-q", folder], check=True)
             for name in ["custom/a/one/main.tf", "reliability/two/bicep/main.bicep",
+                         "web/paired/terraform/main.tf", "web/paired/bicep/main.bicep",
+                         "web/paired/AVM_Terraform/main.tf", "web/only/terraform/main.tf",
                          "_template/main.tf", "_archive/old/main.tf"]:
                 file = repo / name
                 file.parent.mkdir(parents=True)
                 file.touch()
             subprocess.run(["git", "add", "."], cwd=repo, check=True)
             self.assertEqual(validate_pattern.starter_dirs(repo),
-                             sorted([repo / "custom/a/one", repo / "reliability/two"]))
+                             sorted([repo / "custom/a/one", repo / "reliability/two", repo / "web/paired",
+                                     repo / "web/paired/AVM_Terraform", repo / "web/only"]))
 
     def test_failed_validation_preserves_state_lock_and_template_inputs(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / "bicep").mkdir()
-            files = ["main.tf", "bicep/main.bicep", "bicep/input.json", "terraform.tfstate",
-                     ".terraform.lock.hcl", "terraform.tfstate.backup", ".terraform.tfstate.lock.info"]
+            module = root / "terraform"
+            module.mkdir()
+            files = ["terraform/main.tf", "bicep/main.bicep", "bicep/input.json", "terraform/terraform.tfstate",
+                     "terraform/.terraform.lock.hcl", "terraform/terraform.tfstate.backup",
+                     "terraform/.terraform.tfstate.lock.info"]
             for name in files:
                 (root / name).write_text("original")
             calls = []
             def run(command, directory, env):
                 calls.append(command)
+                self.assertEqual(directory, module if command[0] == "terraform" else root)
                 self.assertFalse(Path(env["TF_DATA_DIR"]).is_relative_to(root))
                 if "--outfile" in command:
                     dest = Path(command[command.index("--outfile") + 1])

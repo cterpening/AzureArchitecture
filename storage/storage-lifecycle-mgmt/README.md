@@ -1,5 +1,7 @@
 # Azure Storage Lifecycle Management
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 An optional separate archive account supports verified binary mainframe offload, restore over SFTP, and conversion of fixed-length EBCDIC and packed-decimal records. [Archive and replicate mainframe files](examples/mainframe/README.md)
 
 ## Summary
@@ -28,7 +30,7 @@ A GRS StorageV2 account has blob versioning and change feed enabled. A managemen
 
 ## Usage
 ```bash
-cd storage/storage-lifecycle-mgmt
+cd storage/storage-lifecycle-mgmt/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```

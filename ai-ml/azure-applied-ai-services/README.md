@@ -1,5 +1,7 @@
 # Azure Applied AI Services
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #217 — Azure Applied AI Services: Language + Computer Vision with system-assigned identity.
 
 ## Resources Deployed
@@ -12,9 +14,9 @@ Pattern #217 — Azure Applied AI Services: Language + Computer Vision with syst
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## Terraform with Azure Verified Modules

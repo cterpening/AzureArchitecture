@@ -151,7 +151,7 @@ Key Vault is provisioned with `enable_rbac_authorization = true`. Role assignmen
 - They support Conditional Access and PIM
 - Granting access to new workloads does not require the deploying identity to have Key Vault Administrator; only the resource-level RBAC
 
-The deployer receives Key Vault Administrator during `terraform apply` to store initial secrets. In production, this role should be removed or scoped to a break-glass identity after initial provisioning.
+The deployer receives Key Vault Administrator during `terraform -chdir=terraform apply` to store initial secrets. In production, this role should be removed or scoped to a break-glass identity after initial provisioning.
 
 ### 8. API Management Rate Limit Scope
 
@@ -223,8 +223,8 @@ Add regions to `cosmos_additional_regions` to enable Cosmos DB multi-region writ
 ### Check AKS Node Pool Status
 
 ```bash
-RG=$(terraform output -raw resource_group_name)
-CLUSTER=$(terraform output -raw aks_cluster_name)
+RG=$(terraform -chdir=terraform output -raw resource_group_name)
+CLUSTER=$(terraform -chdir=terraform output -raw aks_cluster_name)
 az aks nodepool list --resource-group "$RG" --cluster-name "$CLUSTER" \
   --query "[].{name:name, count:count, state:provisioningState}" -o table
 ```
@@ -232,7 +232,7 @@ az aks nodepool list --resource-group "$RG" --cluster-name "$CLUSTER" \
 ### View Cosmos DB Request Unit Consumption
 
 ```bash
-COSMOS=$(terraform output -raw cosmos_account_name)
+COSMOS=$(terraform -chdir=terraform output -raw cosmos_account_name)
 az monitor metrics list \
   --resource "/subscriptions/<SUB>/resourceGroups/<RG>/providers/Microsoft.DocumentDB/databaseAccounts/$COSMOS" \
   --metric "NormalizedRUConsumption" \

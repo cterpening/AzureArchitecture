@@ -1,5 +1,7 @@
 # Azure Advisor + Recommendations
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #169 — Proactive governance using Azure Advisor recommendation alerts.
 
 ## Overview
@@ -25,10 +27,10 @@ Azure Advisor analyzes your configurations and usage telemetry to offer personal
 
 ### Terraform
 ```bash
-cp terraform.tfvars.example terraform.tfvars
-terraform init
-terraform plan
-terraform apply
+cp terraform/terraform.tfvars.example terraform/terraform.tfvars
+terraform -chdir=terraform init
+terraform -chdir=terraform plan
+terraform -chdir=terraform apply
 ```
 
 ### Bicep

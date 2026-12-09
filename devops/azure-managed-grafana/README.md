@@ -1,5 +1,7 @@
 # Azure Managed Grafana
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/).
+
 Pattern #225 — Azure Managed Grafana (Standard SKU) with Azure Monitor Workspace integration.
 
 ## Resources Deployed
@@ -12,9 +14,9 @@ Pattern #225 — Azure Managed Grafana (Standard SKU) with Azure Monitor Workspa
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## Terraform with Azure Verified Modules

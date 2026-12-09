@@ -1,5 +1,7 @@
 # Azure Container Instances — Simple Container Workloads
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/).
+
 ## Overview
 
 Serverless container hosting with **Azure Container Instances (ACI)** — run containers on demand without managing VMs or orchestrators. This pattern covers VNet-injected private containers (for workloads requiring network isolation), ACR integration with user-assigned MSI (no admin credentials), and Log Analytics diagnostics. Includes an init/job container pattern for one-shot tasks.
@@ -53,14 +55,14 @@ Log Analytics ← ACI diagnostic logs
 
 ```bash
 cd compute/container-instances
-terraform init
-terraform apply -var project_name=myaci -var environment=dev
+terraform -chdir=terraform init
+terraform -chdir=terraform apply -var project_name=myaci -var environment=dev
 ```
 
 Push an image and update the deployment:
 ```bash
 az acr build --registry <acr-name> --image myapp:latest .
-terraform apply -var container_image=myapp:latest
+terraform -chdir=terraform apply -var container_image=myapp:latest
 ```
 
 ## Customization

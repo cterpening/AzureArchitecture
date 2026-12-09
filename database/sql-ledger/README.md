@@ -1,5 +1,7 @@
 # Azure SQL Ledger
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 Azure SQL Database with Ledger enabled — providing cryptographic proof of data tamper-evidence. Database-level ledger captures all write operations in an append-only, verifiable history.
 
@@ -29,7 +31,7 @@ An Azure SQL Database (General Purpose, Gen5, 2 vCores) has `ledger_enabled = tr
 
 ## Usage
 ```bash
-cd database/sql-ledger
+cd database/sql-ledger/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```

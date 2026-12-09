@@ -1,5 +1,7 @@
 # Azure DDoS Protection Standard
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Enterprise DDoS protection for Azure-hosted workloads using Azure DDoS Protection Standard plan. Protects all public IPs in the VNet, with flow log diagnostics, mitigation reports, and metric-based alerts sent to an action group.
@@ -43,7 +45,7 @@ Enterprise DDoS protection for Azure-hosted workloads using Azure DDoS Protectio
 ## Usage
 
 ```bash
-cd networking/ddos-protection
+cd networking/ddos-protection/terraform
 terraform init
 terraform apply -var="project_name=myproj" -var="alert_email=ops@mycompany.com"
 ```

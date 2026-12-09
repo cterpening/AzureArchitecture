@@ -1,5 +1,7 @@
 # Azure Quantum integration with a classical application
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 A Python client prepares a two-qubit Bell circuit, submits it to the IonQ simulator through Azure Quantum, polls the job and calculates the probability of the expected measurement parity. The caller chooses even or odd parity and the shot count. The two infrastructure entry points provision the workspace, its dedicated job storage and permissions. The same circuit also runs entirely on a developer machine.
 
 This starter implements the **direct integration** model. The article's alternative workflow-orchestrated model, including HPC or GPU pipeline stages and a workflow scheduler, remains outside its scope. The client runs locally. The starter provisions neither a hosted application nor a physical quantum computer. [Microsoft Architecture Center scenario](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/quantum/quantum-computing-integration-with-classical-apps)
@@ -40,14 +42,14 @@ az quantum offerings list --location eastus --output table
 
 Azure Quantum requires a reachable public endpoint on custom storage. Workspace data access extends to job data associated with the linked account. Keep unrelated data in separate accounts and use distinct workspaces for groups with separate confidentiality requirements. The workspace identity receives the two roles used by Microsoft's deployment template. Group members use Microsoft Entra authentication and workspace-scoped job permissions. Microsoft specifies January 11, 2027 for the new data-role requirements. [Workspace setup and data roles](https://learn.microsoft.com/en-us/azure/quantum/how-to-create-workspace) · [Storage access boundaries](https://learn.microsoft.com/en-us/azure/quantum/security-workspace-storage-boundaries) · [Microsoft deployment template](https://github.com/Azure/azure-cli-extensions/blob/main/src/quantum/azext_quantum/operations/templates/create-workspace-and-assign-role.json) · [Quantum ARM schema](https://learn.microsoft.com/en-us/azure/templates/microsoft.quantum/workspaces)
 
-**Terraform.** Copy the [example inputs](terraform.tfvars.example) to `terraform.tfvars` and replace the sample values, including `submitter_group_id`. Provide `ARM_SUBSCRIPTION_ID` and use a signed-in Azure CLI session or an authorized Terraform identity. Preview the [configuration](main.tf), review the saved plan and apply it to the dedicated sandbox.
+**Terraform.** Copy the [example inputs](terraform/terraform.tfvars.example) to `terraform/terraform.tfvars` and replace the sample values, including `submitter_group_id`. Provide `ARM_SUBSCRIPTION_ID` and use a signed-in Azure CLI session or an authorized Terraform identity. Preview the [configuration](terraform/main.tf), review the saved plan and apply it to the dedicated sandbox.
 
 ```console
-terraform init
-terraform plan -out=quantum.tfplan
-terraform apply quantum.tfplan
-terraform output -raw workspace_id
-terraform output -raw workspace_location
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -out=quantum.tfplan
+terraform -chdir=terraform apply quantum.tfplan
+terraform -chdir=terraform output -raw workspace_id
+terraform -chdir=terraform output -raw workspace_location
 ```
 
 **Bicep.** Copy [example.bicepparam](bicep/example.bicepparam) to `bicep/sandbox.bicepparam`. Replace the sample values, including the submitter group. Use a dedicated resource group you may delete. The last command prints the workspace ID and location. [Bicep entry point](bicep/main.bicep)
@@ -72,16 +74,16 @@ python app/quantum_app.py result --workspace-id <workspace-id> --location <regio
 
 The client prints the job ID before its first service call. Reuse the original request UUID **and all original inputs** after an interruption. The circuit, shot count, workspace and request UUID determine one job ID. A retry returns the matching existing job or submits under that same ID. Each attempt stages a fresh input blob to recover if an earlier upload completed before job creation. Extra input blobs use space until cleanup. Changing an input or the request UUID represents a new run. A polling timeout leaves the job available by ID. Failed and cancelled jobs return an error. The client accepts 1 to 1,000 shots and fixes the Azure target to `ionq.simulator`.
 
-**Cost and cleanup.** Microsoft lists the IonQ idealized simulator as free. Azure Storage capacity, operations and Log Analytics ingestion or retention can incur charges. Other offers and hardware have separate terms. Review the subscription's current prices before applying the templates. Remove the Terraform deployment with `terraform plan -destroy` and `terraform destroy`. For the Bicep sandbox, delete the dedicated resource group with `az group delete -n rg-quantum-demo` after preserving any needed results. Removing the storage account removes job payloads and results. [IonQ target and pricing](https://learn.microsoft.com/en-us/azure/quantum/provider-ionq)
+**Cost and cleanup.** Microsoft lists the IonQ idealized simulator as free. Azure Storage capacity, operations and Log Analytics ingestion or retention can incur charges. Other offers and hardware have separate terms. Review the subscription's current prices before applying the templates. Remove the Terraform deployment with `terraform -chdir=terraform plan -destroy` and `terraform -chdir=terraform destroy`. For the Bicep sandbox, delete the dedicated resource group with `az group delete -n rg-quantum-demo` after preserving any needed results. Removing the storage account removes job payloads and results. [IonQ target and pricing](https://learn.microsoft.com/en-us/azure/quantum/provider-ionq)
 
 ## Verification
 
 The December 9, 2026 local checks used Terraform 1.13.5 with AzureRM 4.58.0 and AzAPI 1.15.0, Bicep 0.49.2, Python 3.12, QDK 1.34.0 and Azure Quantum SDK 3.14.0. The Bicep checks evaluate both monitoring configurations, scoped grants and a negative control for shared keys. The Terraform suite runs mock plans for the default layout, a submitter group with monitoring disabled and a rejected empty offering. The application suite runs both local circuits, inspects uploaded QIR, recovers interrupted job submissions, verifies result decoding and checks permission errors and terminal failures.
 
 ```console
-terraform init -backend=false
-terraform validate
-terraform test
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 python bicep/tests/validate.py
 python -m unittest discover -s app -v
 ```

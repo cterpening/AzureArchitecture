@@ -1,5 +1,7 @@
 # Azure Cognitive Services Multi-Service
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Azure Cognitive Services multi-service account (kind: `CognitiveServices`) providing access to all Azure AI services — Vision, Language, Speech, Decision, and OpenAI — via a single endpoint and subscription key. Includes system-assigned identity, custom subdomain, and diagnostic settings.
@@ -53,7 +55,7 @@ Azure Cognitive Services multi-service account (kind: `CognitiveServices`) provi
 ### Terraform
 
 ```bash
-cd ai-ml/cognitive-services
+cd ai-ml/cognitive-services/terraform
 terraform init
 terraform plan -var-file=terraform.tfvars.example
 terraform apply -var-file=terraform.tfvars.example

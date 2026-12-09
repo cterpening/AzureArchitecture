@@ -1,5 +1,7 @@
 # Azure Container Storage
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #237 — Deploy an AKS cluster with Azure Container Storage extension (NVMe/SCSI-based persistent volumes for stateful workloads).
 
 ## Resources
@@ -13,9 +15,9 @@ Pattern #237 — Deploy an AKS cluster with Azure Container Storage extension (N
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## CAF Tags

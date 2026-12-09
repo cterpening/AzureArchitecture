@@ -15,7 +15,9 @@ data/access sheet. The HTML contains searchable configuration, a complete declar
 ledger, defaults, findings and original Microsoft reference links. Draw.io symbols,
 labels, boundaries, badges and connectors are editable.
 
-`cases.json` records sources, reference links and differences. `recipes.py` contains
+`cases.json` records starter folders, reference links and differences. The reader opens
+each starter's `terraform/` directory and verifies the file hashes recorded at review.
+`recipes.py` contains
 curated layouts and explicit connector proofs. `source-baseline.json` pins the source
 files; `icons.json` records reviewed mappings, including user-approved policy group,
 AKS pool and private DNS icon reuse. `compose.py` renders without reading old outputs.

@@ -1,5 +1,7 @@
 # IoT Solution with IoT Hub
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Bicep](AVM_Bicep/).
+
 A production-ready Terraform implementation of the [Azure IoT Hub reference architecture](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/iot). Implements the full hot/warm/cold data path for device telemetry ingestion, real-time processing, and long-term archival.
 
 ## Architecture
@@ -64,18 +66,18 @@ IoT Hub ────────────────────────
 
 ```bash
 # 1. Copy example vars
-cp terraform.tfvars.example terraform.tfvars
+cp terraform/terraform.tfvars.example terraform/terraform.tfvars
 
 # 2. Edit terraform.tfvars with your project name, environment, and region
 
 # 3. Initialize
-terraform init
+terraform -chdir=terraform init
 
 # 4. Review plan
-terraform plan
+terraform -chdir=terraform plan
 
 # 5. Apply
-terraform apply
+terraform -chdir=terraform apply
 ```
 
 ## Post-Deployment
@@ -101,7 +103,7 @@ func azure functionapp publish <func-app-name>
 Use the DPS ID scope from Terraform output to configure device firmware:
 
 ```bash
-terraform output dps_id_scope
+terraform -chdir=terraform output dps_id_scope
 ```
 
 ## Variables

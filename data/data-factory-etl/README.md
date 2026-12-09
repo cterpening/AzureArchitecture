@@ -1,5 +1,7 @@
 # Azure Data Factory ETL Pipeline
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Implements the [Azure Data Factory ETL pattern](https://learn.microsoft.com/en-us/azure/data-factory/introduction) — a managed ETL/ELT service with ADLS Gen2 landing and curated zones, Azure SQL Database destination, Key Vault for credential management, and managed identity throughout. Covers the Copy Activity + data flow model for batch and incremental ingestion.
@@ -49,7 +51,7 @@ Implements the [Azure Data Factory ETL pattern](https://learn.microsoft.com/en-u
 ## Usage — Terraform
 
 ```bash
-cd data/data-factory-etl
+cd data/data-factory-etl/terraform
 terraform init
 terraform plan \
   -var="project_name=myetl" \
@@ -62,6 +64,8 @@ terraform apply \
 ```
 
 ## Usage — Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az group create --name rg-myetl-dev --location eastus

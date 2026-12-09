@@ -36,11 +36,16 @@ def boot(toolkit):
     import architecture_views as architecture
 
 def catalog(root, case):
-    facts, manifest = reader.extract(root,case['source'],'terraform')
+    starter = Path(case['source'])
+    directory = starter / 'terraform' if (root / starter / 'terraform').is_dir() else starter
+    facts, manifest = reader.extract(root,directory.as_posix(),'terraform')
     baseline=json.loads((HERE/'source-baseline.json').read_text())[case['id']]
+    # Older baselines pin the same source files directly under the starter.
+    baseline = {(directory / Path(path).name).as_posix() if Path(path).parent == starter else path: sha
+                for path, sha in baseline.items()}
     if {p['path']:p['sha256'] for p in manifest['files']}!=baseline:
         raise ValueError('Source changed: review curated labels, selections and references before updating the baseline and publishing a new version')
-    _, payloads = reader.select_sources(root,case['source'],'terraform')
+    _, payloads = reader.select_sources(root,manifest['sourceDirectory'],'terraform')
     parsed=[]
     for path,text in payloads:
         blocks,_=reader.parse_hcl(text,path)

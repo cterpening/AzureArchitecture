@@ -1,6 +1,8 @@
 # Network security module
 
-Create a four-tier VNet in an existing resource group with a dedicated NSG on every subnet. Both [Terraform](main.tf) and [Bicep](bicep/main.bicep) create web, application, data and management subnets. Each tier has its own ingress, egress and service-endpoint rules. Azure's built-in default NSG rules still apply at lower priority. [Rule definitions](rules.tf) · [Bicep testing guide](TESTING.md)
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
+Create a four-tier VNet in an existing resource group with a dedicated NSG on every subnet. Both [Terraform](terraform/main.tf) and [Bicep](bicep/main.bicep) create web, application, data and management subnets. Each tier has its own ingress, egress and service-endpoint rules. Azure's built-in default NSG rules still apply at lower priority. [Rule definitions](terraform/rules.tf) · [Bicep testing guide](TESTING.md)
 
 ## Terraform
 
@@ -13,7 +15,7 @@ provider "azurerm" {
 }
 
 module "network_security" {
-  source                = "./networking/network-security-module"
+  source                = "./networking/network-security-module/terraform"
   resource_group_name   = var.resource_group_name
   location              = "eastus"
   vnet_name             = "vnet-app-dev-eastus"
@@ -22,7 +24,7 @@ module "network_security" {
 }
 ```
 
-Run `terraform init` and `terraform plan` in that root. For a standalone root, configure the AzureRM provider locally and supply the [example variables](terraform.tfvars.example). The module attaches NSGs during VNet creation. The default permits HTTP and HTTPS from the internet to the web subnet, and disables management RDP unless a trusted address or CIDR is supplied. Specify non-overlapping subnet prefixes inside the chosen VNet address space. Use `log_analytics_workspace_id` to export NSG events and rule counters. Log ingestion and an existing DDoS plan can incur charges. Workloads, public IPs, gateways and a workspace are external to this module.
+Run `terraform init` and `terraform plan` in that root. For a standalone root, configure the AzureRM provider locally and supply the [example variables](terraform/terraform.tfvars.example). The module attaches NSGs during VNet creation. The default permits HTTP and HTTPS from the internet to the web subnet, and disables management RDP unless a trusted address or CIDR is supplied. Specify non-overlapping subnet prefixes inside the chosen VNet address space. Use `log_analytics_workspace_id` to export NSG events and rule counters. Log ingestion and an existing DDoS plan can incur charges. Workloads, public IPs, gateways and a workspace are external to this module.
 
 ## Adopting existing infrastructure
 
@@ -32,7 +34,7 @@ Azure stopped creating new NSG flow logs in June 2025. Use `legacy_nsg_flow_logs
 
 ## Local validation
 
-From this directory run `terraform init -backend=false`, `terraform validate` and `terraform test`. The mock plans exercise all four subnet bindings, restricted web ingress, RDP source selection, optional service endpoints, DDoS and diagnostic exports. To compare all 22 rules across Terraform and Bicep in both public-web and restricted modes, run `python tests/check_rule_parity.py --terraform terraform --bicep bicep --plugin-dir <provider-mirror>` with Bicep CLI 0.49.2 and Terraform 1.13.5. Actual traffic, DNS and Azure resource adoption require verification in the destination environment.
+From this directory run `terraform -chdir=terraform init -backend=false`, `terraform -chdir=terraform validate` and `terraform -chdir=terraform test`. The mock plans exercise all four subnet bindings, restricted web ingress, RDP source selection, optional service endpoints, DDoS and diagnostic exports. To compare all 22 rules across Terraform and Bicep in both public-web and restricted modes, run `python tests/check_rule_parity.py --terraform terraform --bicep bicep --plugin-dir <provider-mirror>` with Bicep CLI 0.49.2 and Terraform 1.13.5. Actual traffic, DNS and Azure resource adoption require verification in the destination environment.
 
 ## Terraform with Azure Verified Modules
 

@@ -16,7 +16,7 @@ User-Assigned Identity
          └── CMK Key (RSA-2048) ← registry uses for envelope encryption
 ```
 
-A deployer role assignment (`Key Vault Crypto Officer`) is also created so that `azurerm_key_vault_key` can be provisioned during `terraform apply` without requiring a separate manual step.
+A deployer role assignment (`Key Vault Crypto Officer`) is also created so that `azurerm_key_vault_key` can be provisioned during `terraform -chdir=terraform apply` without requiring a separate manual step.
 
 ### Geo-Replication
 
@@ -64,7 +64,7 @@ Recommended rotation approach:
 2. Reference the key **without** version in the `keyIdentifier` (omit version component)
 3. Registry re-wraps the data encryption key automatically on next use
 
-Manual rotation: update `key_vault_key_id` in the Terraform resource to the new key version URI and run `terraform apply`.
+Manual rotation: update `key_vault_key_id` in the Terraform resource to the new key version URI and run `terraform -chdir=terraform apply`.
 
 ## Security Hardening Checklist
 

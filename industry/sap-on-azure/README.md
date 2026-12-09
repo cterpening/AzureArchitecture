@@ -1,5 +1,7 @@
 # SAP on Azure
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 The original Terraform starter uses AzureRM 4.81.0 to retain the VM deletion settings, including `graceful_shutdown = false`. AzureRM 5 removed this switch. The vault explicitly uses its existing RBAC authorization model and diagnostic settings use `enabled_metric`.
 
 **Category:** Industry  
@@ -75,17 +77,17 @@ A production-ready SAP on Azure reference architecture deploying SAP ASCS/ERS (C
 
 ```bash
 # 1. Copy and fill in the example vars
-cp terraform.tfvars.example terraform.tfvars
-# Edit terraform.tfvars with your SAP SID, SSH key, etc.
+cp terraform/terraform.tfvars.example terraform/terraform.tfvars
+# Edit terraform/terraform.tfvars with your SAP SID, SSH key, etc.
 
 # 2. Initialize
-terraform init
+terraform -chdir=terraform init
 
 # 3. Review
-terraform plan
+terraform -chdir=terraform plan
 
 # 4. Apply
-terraform apply
+terraform -chdir=terraform apply
 ```
 
 ### Bicep deployment

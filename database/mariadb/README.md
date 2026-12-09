@@ -1,5 +1,7 @@
 # Azure Database for MariaDB
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 ## Summary
 
 This historical configuration describes an Azure Database for MariaDB server (Basic B_Gen5_1) with SSL enforcement, TLS 1.2, disabled public network access, automatic storage growth, and 7-day backup retention.
@@ -18,7 +20,7 @@ This historical configuration describes an Azure Database for MariaDB server (Ba
 
 ## ⚠️ Retirement Notice
 
-The native Terraform root keeps AzureRM 3.x. Version 3.117.1 represents the MariaDB server and database and exports `AllMetrics` with the legacy `metric` block. AzureRM 4 and 5 removed both MariaDB resources. Run `terraform init -backend=false`, `terraform validate`, and `terraform test` in this directory to check the historical configuration with mock providers.
+The native Terraform root keeps AzureRM 3.x. Version 3.117.1 represents the MariaDB server and database and exports `AllMetrics` with the legacy `metric` block. AzureRM 4 and 5 removed both MariaDB resources. Run `terraform -chdir=terraform init -backend=false`, `terraform -chdir=terraform validate`, and `terraform -chdir=terraform test` in this directory to check the historical configuration with mock providers.
 
 Microsoft retired Azure Database for MariaDB on September 19, 2025. Use the linked migration guidance to evaluate Azure Database for MySQL Flexible Server. [Microsoft lifecycle announcement and migration guidance](https://learn.microsoft.com/lifecycle/announcements/azure-products-retirement-september-2025)
 
@@ -58,9 +60,9 @@ Microsoft retired Azure Database for MariaDB on September 19, 2025. Use the link
 
 ```bash
 cd database/mariadb
-terraform init
-terraform plan -var-file=terraform.tfvars.example -var="admin_password=<secure-pw>"
-terraform apply -var-file=terraform.tfvars.example -var="admin_password=<secure-pw>"
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var-file=terraform.tfvars.example -var="admin_password=<secure-pw>"
+terraform -chdir=terraform apply -var-file=terraform.tfvars.example -var="admin_password=<secure-pw>"
 ```
 
 ## Cost Considerations

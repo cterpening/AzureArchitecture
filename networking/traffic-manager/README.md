@@ -1,5 +1,7 @@
 # Azure Traffic Manager
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Azure Traffic Manager with Priority routing across two App Service instances in different regions (East US 2 primary, West US 2 secondary). Provides DNS-based global load balancing with health probing, automatic failover, and support for Priority, Weighted, Performance, and Geographic routing methods.
@@ -58,13 +60,15 @@ Azure Traffic Manager with Priority routing across two App Service instances in 
 ### Terraform
 
 ```bash
-cd networking/traffic-manager
+cd networking/traffic-manager/terraform
 terraform init
 terraform plan -var-file=terraform.tfvars.example
 terraform apply -var-file=terraform.tfvars.example
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az deployment group create \

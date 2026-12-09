@@ -1,5 +1,7 @@
 # Azure Policy Initiatives
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Pattern #223 — Custom Azure Policy Initiative (Policy Set) for CAF baseline governance.
 
 ## Resources Deployed
@@ -12,9 +14,9 @@ Pattern #223 — Custom Azure Policy Initiative (Policy Set) for CAF baseline go
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## Terraform monitoring upgrade

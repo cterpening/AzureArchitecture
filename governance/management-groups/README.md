@@ -1,5 +1,7 @@
 # Azure Management Groups
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Bicep](AVM_Bicep/).
+
 Pattern #172 — CAF enterprise-scale management group hierarchy.
 
 ## Overview
@@ -39,10 +41,10 @@ Terraform creates a diagnostic setting on each of the four management groups in 
 
 ### Terraform
 ```bash
-cp terraform.tfvars.example terraform.tfvars
-terraform init
-terraform plan
-terraform apply
+cp terraform/terraform.tfvars.example terraform/terraform.tfvars
+terraform -chdir=terraform init
+terraform -chdir=terraform plan
+terraform -chdir=terraform apply
 ```
 
 ### Bicep (tenant scope)

@@ -1,5 +1,7 @@
 # Azure App Configuration with Feature Flags
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 Centralised runtime configuration management using **Azure App Configuration** with Key Vault secret references, label-based environment separation, and **feature flags** for controlled feature rollout. Applications read configuration and feature state at runtime without redeployment — enabling dynamic configuration, A/B testing, and gradual rollout via SDK polling.
@@ -83,13 +85,15 @@ sku          = "standard"
 ```
 
 ```bash
-cd devops/app-configuration-feature-flags
+cd devops/app-configuration-feature-flags/terraform
 terraform init
 terraform plan -var-file=terraform.tfvars.example
 terraform apply -var-file=terraform.tfvars.example
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az group create --name rg-myapp-dev --location eastus

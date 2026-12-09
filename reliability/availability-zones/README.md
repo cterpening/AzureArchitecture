@@ -1,5 +1,7 @@
 # Availability Zones Pattern
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 The cache resource in this starter uses classic Azure Cache for Redis. New customers lost access to Basic, Standard and Premium creation on April 1, 2026. Eligible existing customers can continue during the retirement period through September 30, 2028. For new workloads, evaluate Azure Managed Redis and verify client, cluster, authentication and region compatibility. [Microsoft Redis lifecycle update](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-whats-new)
 
 Pattern #243 — Deploy zone-redundant resources across Availability Zones 1, 2, and 3: Standard Load Balancer with zone-redundant public IP, zone-balanced VMSS, and Premium Redis Cache.
@@ -21,9 +23,9 @@ The [Bicep template](bicep/main.bicep) requires the secure parameter `adminPassw
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## CAF Tags

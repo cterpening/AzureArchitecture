@@ -26,11 +26,12 @@ def main():
     for starter, resource_type in CASES.items():
         with tempfile.TemporaryDirectory() as temp:
             work = Path(temp)
-            for source in (ROOT / starter).glob("*.tf"):
+            module = ROOT / starter / "terraform"
+            for source in module.glob("*.tf"):
                 shutil.copyfile(source, work / source.name)
             (work / "tests").mkdir()
             fixture = FIXTURES / (Path(starter).name + ".tftest.hcl")
-            if not fixture.exists() and (ROOT / starter / "tests/diagnostic-selection.tftest.hcl").is_file():
+            if not fixture.exists() and (module / "tests/diagnostic-selection.tftest.hcl").is_file():
                 fixture = FIXTURES / "operator-selection.tftest.hcl"
             shutil.copyfile(fixture, work / "tests" / fixture.name)
             # Terraform defers data reads for a target being created, even if a mock supplies its ID.

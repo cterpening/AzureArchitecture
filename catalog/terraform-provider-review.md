@@ -23,7 +23,7 @@ Among the next three AzureRM families, seven roots still report missing private 
 
 ## Upgrading an existing installation
 
-Check the AzureRM version in the starter’s native Terraform root. The AVM subdirectory is a separate configuration with its own module and provider requirements. For an existing installation, save a recoverable state snapshot and the current dependency lock file. Follow the upgrade guides for each major version crossed. Set `ARM_SUBSCRIPTION_ID` to the intended subscription for a live plan and check registration of the resource providers used by the workload. AzureRM 5 defaults to registering none. [AzureRM 4 upgrade guide](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/guides/4.0-upgrade-guide.html.markdown) · [AzureRM 5 upgrade guide](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/guides/5.0-upgrade-guide.html.markdown)
+Check the AzureRM version in the starter’s `terraform/` folder. The AVM subdirectory is a separate configuration with its own module and provider requirements. For an existing installation, save a recoverable state snapshot and the current dependency lock file. Follow the upgrade guides for each major version crossed. Set `ARM_SUBSCRIPTION_ID` to the intended subscription for a live plan and check registration of the resource providers used by the workload. AzureRM 5 defaults to registering none. [AzureRM 4 upgrade guide](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/guides/4.0-upgrade-guide.html.markdown) · [AzureRM 5 upgrade guide](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/guides/5.0-upgrade-guide.html.markdown)
 
 | Migration | What to check in the plan |
 | --- | --- |
@@ -33,7 +33,7 @@ Check the AzureRM version in the starter’s native Terraform root. The AVM subd
 | Event Hubs | Check the namespace ID, hub name, partitions, retention, consumer groups and authorization rules. Moving a hub to a different namespace changes its identity. |
 | AKS | Check the node provisioning mode, system pool, autoscaling limits and OIDC issuer. The starters with operator-managed pools use `Manual`. Match the issuer setting to the deployed cluster before upgrading. Review any proposed pool rotation or cluster replacement. |
 
-In a disposable checkout, run `terraform init -backend=false` and `terraform validate` from the starter. Run `terraform test` where a starter includes a suite. Use the repository audit for the shared monitoring tests in other roots. For a deployed installation, initialize against its existing backend, run `terraform init -upgrade` with the intended provider constraints, review the lock-file changes, and inspect a saved plan before applying. The local mock suites exercise configuration and provider schemas. State upgrades, effective Azure permissions and workload traffic need the target environment.
+In a disposable checkout, run `terraform init -backend=false` and `terraform validate` from the starter’s `terraform/` folder. Run `terraform test` where a starter includes a suite. Use the repository audit for the shared monitoring tests in other roots. For a deployed installation, initialize against its existing backend, run `terraform init -upgrade` with the intended provider constraints, review the lock-file changes, and inspect a saved plan before applying. The local mock suites exercise configuration and provider schemas. State upgrades, effective Azure permissions and workload traffic need the target environment.
 
 ## Earlier integrated comparison on December 9, 2026
 
@@ -53,7 +53,7 @@ The JSON contains a row for each starter, companion and template, with the exact
 
 ```powershell
 $review = Get-Content -Raw catalog/terraform-provider-compatibility.json | ConvertFrom-Json
-$review.roots | Where-Object root -eq 'data/databricks-modern-analytics' | ConvertTo-Json -Depth 8
+$review.roots | Where-Object root -eq 'data/databricks-modern-analytics/terraform' | ConvertTo-Json -Depth 8
 ```
 
 The pinned-provider audit and the candidate audit ran in different Windows checkouts. Across 2,350 distinct tracked input files, 57 files in 16 roots had different line endings. Recomputing fingerprints after normalizing CRLF to LF matched for all 283 roots. Both reports retain the hashes of the bytes each run actually tested.
@@ -119,7 +119,7 @@ python -m pip install "python-hcl2>=7,<8"
 python scripts/compare-provider-versions.py --native-only --output provider-candidate.json
 ```
 
-Use `--root governance/resource-graph` to repeat one root, or `--plugin-dir <mirror>` for a filesystem mirror. For a supporting-provider comparison, include the four candidate versions plus the starter versions of AzureRM (3.117.1, 4.58.0 and 4.81.0) in the mirror, then run the command below. The checker selects roots that declare or use the requested providers.
+Use `--root governance/resource-graph/terraform` to repeat one root, or `--plugin-dir <mirror>` for a filesystem mirror. For a supporting-provider comparison, include the four candidate versions plus the starter versions of AzureRM (3.117.1, 4.58.0 and 4.81.0) in the mirror, then run the command below. The checker selects roots that declare or use the requested providers.
 
 ```powershell
 python scripts/compare-provider-versions.py --native-only --plugin-dir <mirror> --candidate azure/azapi=2.14.0 --candidate hashicorp/azuread=3.10.0 --output supporting-providers.json

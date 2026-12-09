@@ -16,7 +16,7 @@ flowchart LR
 | Owner | Responsibility |
 | --- | --- |
 | Cloud platform | Supplies the gateway backend pool, certificate, three subnets, their delegations, linked MySQL DNS zone, gallery image version, identity and secret read grant. Limits HTTP and NFS reachability. |
-| Workload deployer | Creates the two instances, private database and NetApp account, pool and volume. Both languages use the same [node bootstrap](bootstrap.sh). The [Terraform inputs](variables.tf) and [Bicep entry](bicep/main.bicep) define the defaults. |
+| Workload deployer | Creates the two instances, private database and NetApp account, pool and volume. Both languages use the same [node bootstrap](bootstrap.sh). The [Terraform inputs](terraform/variables.tf) and [Bicep entry](bicep/main.bicep) define the defaults. |
 | Moodle operator | Creates the database login, initializes the volume, installs the site once, runs upgrades, monitors both backends, and tests a coordinated database-and-file restore. |
 
 The Docker fixture verifies course and file continuity while one node is down. Production acceptance additionally checks the real mount from both web instances, private TLS and identity paths, gateway draining, cron and restore. See [setup, cost and acceptance steps](README.md) and the [CAF assessment](assessment/CAF_ASSESSMENT.md).

@@ -1,5 +1,7 @@
 # Azure Dev Box
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Microsoft Dev Box retires September 18, 2028. This starter creates Dev Center and project scaffolding. Check subscription eligibility before provisioning a Dev Box pool and use Microsoft's Windows 365 migration guidance for existing developer workstations. [Microsoft retirement guide](https://learn.microsoft.com/en-us/azure/dev-box/dev-box-windows-365-announcement)
 
 ## Summary
@@ -29,7 +31,7 @@ A Dev Center is the management hub for Dev Box. Projects map to development team
 
 ## Usage
 ```bash
-cd devops/azure-dev-box
+cd devops/azure-dev-box/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```

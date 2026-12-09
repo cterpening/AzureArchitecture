@@ -1,5 +1,7 @@
 # Multi-Region Web Application on Azure
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 This implementation provides a multi-region web application architecture on Azure based on Microsoft guidance for resilient App Service deployments. It deploys active-passive regional web application stacks with Traffic Manager-based failover, regional App Service plans and web apps, regional SQL databases, centralized monitoring, and deployment guidance for improving availability, failover readiness, and operational resilience.
 
@@ -88,7 +90,7 @@ Each region contains a SQL logical server and SQL database:
 ## Configuration Options
 
 ### Terraform Variables
-Key parameters in `variables.tf`:
+Key parameters in `terraform/variables.tf`:
 
 ```hcl
 resource_prefix
@@ -119,32 +121,32 @@ Equivalent parameters in `bicep/parameters.example.json`:
 
 ## Deployment Instructions
 
-The [Terraform root](main.tf) and [regional app and slot definitions](app-service.tf) use the [example variables](terraform.tfvars.example). The [Bicep entry point](bicep/main.bicep) targets an existing resource group and uses the [example parameters](bicep/parameters.example.json). Replace the example identity, password and naming values before an authenticated preview. Check the Linux runtime list for the target cloud (`az webapp list-runtimes --os linux`) and App Service SKU availability and quota in both regions.
+The [Terraform root](terraform/main.tf) and [regional app and slot definitions](terraform/app-service.tf) use the [example variables](terraform/terraform.tfvars.example). The [Bicep entry point](bicep/main.bicep) targets an existing resource group and uses the [example parameters](bicep/parameters.example.json). Replace the example identity, password and naming values before an authenticated preview. Check the Linux runtime list for the target cloud (`az webapp list-runtimes --os linux`) and App Service SKU availability and quota in both regions.
 
-When upgrading an existing Terraform deployment from AzureRM 3.x, back up the state, select the same backend and workspace, and run `terraform init -upgrade`. Review `terraform plan` using the deployment's existing inputs. Explicit runtime inputs take precedence over the new default. Check the application and its dependencies for .NET 10 compatibility before changing the runtime. [AzureRM Linux app and slot runtime support](https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v4.54.0)
+When upgrading an existing Terraform deployment from AzureRM 3.x, back up the state, select the same backend and workspace, and run `terraform -chdir=terraform init -upgrade`. Review `terraform -chdir=terraform plan` using the deployment's existing inputs. Explicit runtime inputs take precedence over the new default. Check the application and its dependencies for .NET 10 compatibility before changing the runtime. [AzureRM Linux app and slot runtime support](https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v4.54.0)
 
 ### Using Terraform
 
 1. **Initialize Terraform**:
    ```bash
    cd web/multi-region-web-app
-   terraform init
+   terraform -chdir=terraform init
    ```
 
 2. **Configure Variables**:
    ```bash
-   copy terraform.tfvars.example terraform.tfvars
+   copy terraform/terraform.tfvars.example terraform/terraform.tfvars
    # Edit terraform.tfvars with your values
    ```
 
 3. **Plan Deployment**:
    ```bash
-   terraform plan -out=tfplan
+   terraform -chdir=terraform plan -out=tfplan
    ```
 
 4. **Apply Configuration**:
    ```bash
-   terraform apply tfplan
+   terraform -chdir=terraform apply tfplan
    ```
 
 ### Using Bicep
@@ -195,10 +197,10 @@ az sql server list --resource-group <rg-name> --output table
 
 ## Offline verification
 
-From the starter directory, run `terraform init -backend=false`, `terraform validate`, and `terraform test`. The mock plans check the default runtime on both apps and slots, routing, and monitoring and staging opt-outs. Run `python bicep/tests/validate.py` with Bicep CLI on PATH, or pass `--bicep <executable>`. It checks the group-scoped template and sample, including the runtime on both regional loops and the staging condition. Bicep always provisions its workspace and Application Insights. Only Terraform configures App Service diagnostic settings. The other Bicep fragments in this directory are outside the supported entry point.
+From the starter directory, run `terraform -chdir=terraform init -backend=false`, `terraform -chdir=terraform validate`, and `terraform -chdir=terraform test`. The mock plans check the default runtime on both apps and slots, routing, and monitoring and staging opt-outs. Run `python bicep/tests/validate.py` with Bicep CLI on PATH, or pass `--bicep <executable>`. It checks the group-scoped template and sample, including the runtime on both regional loops and the staging condition. Bicep always provisions its workspace and Application Insights. Only Terraform configures App Service diagnostic settings. The other Bicep fragments in this directory are outside the supported entry point.
 
 ## Cost Considerations
-- The defaults provision two S1 App Service plans, two S0 SQL databases, Traffic Manager and monitoring. For Terraform lab cleanup, review `terraform plan -destroy` in the same backend and workspace with the original inputs before destroying dedicated test resources. Bicep cleanup is described in the [deployment guide](bicep/README.md).
+- The defaults provision two S1 App Service plans, two S0 SQL databases, Traffic Manager and monitoring. For Terraform lab cleanup, review `terraform -chdir=terraform plan -destroy` in the same backend and workspace with the original inputs before destroying dedicated test resources. Bicep cleanup is described in the [deployment guide](bicep/README.md).
 - Cost is approximately doubled versus a single-region deployment because app and data tiers exist in both regions
 - Traffic Manager adds low overhead compared to regional application resources
 - Log Analytics and Application Insights ingestion costs scale with usage
@@ -228,8 +230,8 @@ For existing deployments, back up state and identify the actual vault ARM ID and
 Use the matching vault ID for each region.
 
 ```text
-terraform import 'azurerm_key_vault_access_policy.deployer["primary"]' "<primary-vault-id>/objectId/<deployer-object-id>"
-terraform import 'azurerm_key_vault_access_policy.deployer["secondary"]' "<secondary-vault-id>/objectId/<deployer-object-id>"
+terraform -chdir=terraform import 'azurerm_key_vault_access_policy.deployer["primary"]' "<primary-vault-id>/objectId/<deployer-object-id>"
+terraform -chdir=terraform import 'azurerm_key_vault_access_policy.deployer["secondary"]' "<secondary-vault-id>/objectId/<deployer-object-id>"
 ```
 
 Review the plan for unexpected changes to existing principals or permissions before applying. [AzureRM Key Vault access policy import](https://registry.terraform.io/providers/hashicorp/azurerm/4.58.0/docs/resources/key_vault_access_policy#import)

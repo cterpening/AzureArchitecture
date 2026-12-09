@@ -82,13 +82,13 @@ if ($ListRegionGroups) {
     }
     Write-Host "Usage Examples:" -ForegroundColor Cyan
     Write-Host "  # Check all USA regions" -ForegroundColor Gray
-    Write-Host "  .\check-regional-availability.ps1 -TerraformPath '.\web\basic-web-application' -RegionGroup 'USA' -CompareRegions" -ForegroundColor Gray
+    Write-Host "  .\scripts\check-regional-availability.ps1 -TerraformPath '.\web\basic-web-application\terraform' -RegionGroup 'USA' -CompareRegions" -ForegroundColor Gray
     Write-Host ""
     Write-Host "  # Find best region in Europe" -ForegroundColor Gray
-    Write-Host "  .\check-regional-availability.ps1 -TerraformPath '.\web\basic-web-application' -RegionGroup 'Europe' -ShowBestRegion" -ForegroundColor Gray
+    Write-Host "  .\scripts\check-regional-availability.ps1 -TerraformPath '.\web\basic-web-application\terraform' -RegionGroup 'Europe' -ShowBestRegion" -ForegroundColor Gray
     Write-Host ""
     Write-Host "  # Compare primary regions globally" -ForegroundColor Gray
-    Write-Host "  .\check-regional-availability.ps1 -TerraformPath '.\web\basic-web-application' -RegionGroup 'Global' -CompareRegions" -ForegroundColor Gray
+    Write-Host "  .\scripts\check-regional-availability.ps1 -TerraformPath '.\web\basic-web-application\terraform' -RegionGroup 'Global' -CompareRegions" -ForegroundColor Gray
     exit 0
 }
 
@@ -131,7 +131,11 @@ Write-Host ""
 
 # Parse Terraform files to find resource types
 Write-Host "Scanning Terraform files for resource types..." -ForegroundColor Cyan
-$tfFiles = Get-ChildItem -Path $TerraformPath -Filter "*.tf" -Recurse
+$nativeDirectory = Join-Path $TerraformPath 'terraform'
+if (Test-Path -LiteralPath (Join-Path $nativeDirectory 'main.tf') -PathType Leaf) {
+    $TerraformPath = $nativeDirectory
+}
+$tfFiles = Get-ChildItem -LiteralPath $TerraformPath -Filter "*.tf" -Recurse
 
 $resourceTypes = @{}
 foreach ($file in $tfFiles) {

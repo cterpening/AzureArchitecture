@@ -1,5 +1,7 @@
 # Azure DNS Private Resolver
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 Deploys an **Azure DNS Private Resolver** with inbound and outbound endpoints enabling hybrid DNS resolution between Azure and on-premises networks without deploying custom DNS VMs. Includes a DNS Forwarding Ruleset with conditional forwarding rules for on-premises domains.
@@ -36,11 +38,11 @@ Resource Group
 ### Terraform
 
 ```hcl
-terraform init
-terraform plan -var="project_name=mydns" \
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var="project_name=mydns" \
   -var='on_premises_dns_servers=["192.168.1.10"]' \
   -var="forwarding_domain=corp.contoso.com."
-terraform apply -var="project_name=mydns"
+terraform -chdir=terraform apply -var="project_name=mydns"
 ```
 
 ### Bicep

@@ -1,5 +1,7 @@
 # Virtual WAN Hub-and-Spoke at Scale
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Enterprise-scale hub-and-spoke network topology using Azure Virtual WAN Standard tier. Provides any-to-any connectivity between spoke VNets and branches without manual route management, with optional Azure Firewall for inter-spoke traffic inspection.
@@ -44,14 +46,14 @@ Enterprise-scale hub-and-spoke network topology using Azure Virtual WAN Standard
 
 ```bash
 cd networking/virtual-wan-hub-spoke
-terraform init
-terraform apply -var="project_name=myproj" -var="environment=dev"
+terraform -chdir=terraform init
+terraform -chdir=terraform apply -var="project_name=myproj" -var="environment=dev"
 ```
 
 With firewall:
 
 ```bash
-terraform apply -var="project_name=myproj" -var="deploy_firewall=true"
+terraform -chdir=terraform apply -var="project_name=myproj" -var="deploy_firewall=true"
 ```
 
 ## Network Design

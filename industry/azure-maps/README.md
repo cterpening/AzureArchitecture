@@ -1,5 +1,7 @@
 # Azure Maps
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Azure Maps (G2 SKU) providing geospatial REST APIs for mapping, routing, geocoding, traffic, and weather. System-assigned managed identity enables RBAC-based API access without subscription keys.
@@ -52,7 +54,7 @@ Both templates accept G2. Microsoft retired Gen1 S0 and S1 on September 15, 2026
 ### Terraform
 
 ```bash
-cd industry/azure-maps
+cd industry/azure-maps/terraform
 terraform init
 terraform plan -var-file=terraform.tfvars.example
 terraform apply -var-file=terraform.tfvars.example

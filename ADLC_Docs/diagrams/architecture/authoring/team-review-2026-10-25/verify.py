@@ -15,7 +15,8 @@ def verify(case,pack):
         checks+=1
         if not value:failures.append(label)
     files,pages,facts,blocks=build.package(case,pack)
-    count=sum(len(re.findall(r'^resource\s+"[^"\n]+"\s+"[^"\n]+"',p.read_text(encoding='utf-8-sig'),re.M)) for p in (source.ROOT/case['source']).glob('*.tf'))
+    directory=facts['sourceDirectory']
+    count=sum(len(re.findall(r'^resource\s+"[^"\n]+"\s+"[^"\n]+"',p.read_text(encoding='utf-8-sig'),re.M)) for p in (source.ROOT/directory).glob('*.tf'))
     check(count==len(facts['coverage']),'independent declaration count')
     check(files==build.package(case,pack)[0],'deterministic generation')
     check(not source.compose.engine.lint_model(json.loads(files['model.json'])),'canonical graph contract')
@@ -58,7 +59,7 @@ def verify(case,pack):
         check(value('network_security_rule.data_deny_internet_inbound','priority')==4096,'NSG rule priority')
         check(value('kubernetes_cluster.main','node_count')==2,'system-pool declared nodes')
     if case['id']=='synapse-platform':check(any(i.get('icon')=='azurerm_synapse_spark_pool' for p in pages for i in p['items']),'approved Spark icon displayed')
-    original,manifest=source.reader.extract(source.ROOT,case['source'],'terraform');stale=copy.deepcopy(manifest);stale['files'][0]['sha256']='0'*64
+    original,manifest=source.reader.extract(source.ROOT,directory,'terraform');stale=copy.deepcopy(manifest);stale['files'][0]['sha256']='0'*64
     with patch.object(source.reader,'extract',return_value=(original,stale)):
         try:source.read(case);check(False,'stale source rejection')
         except ValueError:check(True,'stale source rejection')

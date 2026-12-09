@@ -1,5 +1,7 @@
 # Event Hubs Kafka Endpoint — Kafka-Compatible Streaming
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Azure Event Hubs with Kafka endpoint enabled, providing a Kafka-compatible streaming platform without running Kafka clusters. Includes capture to Azure Storage (Avro), schema registry, consumer groups, and Log Analytics diagnostics.
@@ -44,7 +46,7 @@ Azure Event Hubs with Kafka endpoint enabled, providing a Kafka-compatible strea
 ## Usage
 
 ```bash
-cd data/event-hubs-kafka
+cd data/event-hubs-kafka/terraform
 terraform init
 terraform apply -var="project_name=myproj" -var="environment=dev"
 ```

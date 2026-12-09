@@ -177,9 +177,10 @@ def starter_checks(directory, exception, identity_exception=None):
 
 def scan(root, report, fail_on_gap):
     exceptions = json.loads(EXCEPTIONS.read_text(encoding="utf-8"))
-    results = {path.as_posix(): starter_checks(root / path, exceptions.get(path.as_posix()),
-                                               IDENTITY_EXCEPTIONS.get(path.as_posix()))
-               for path in sorted(starter_roots(root))}
+    results = {}
+    for path in sorted(starter_roots(root)):
+        starter = (path.parent if path.name == "terraform" else path).as_posix()
+        results[starter] = starter_checks(root / path, exceptions.get(starter), IDENTITY_EXCEPTIONS.get(starter))
     total = len(results)
     gaps = [path for path, (missing, identity, status) in results.items()
             if missing or identity == "Missing" or status == "Missing"]

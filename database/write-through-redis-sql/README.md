@@ -1,5 +1,7 @@
 # Write-through caching with Azure SQL Database and Azure Managed Redis
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 A public App Service handles authenticated reads and forwards mutations to a private Azure Function. The Function commits the Azure SQL item and a durable cache intent, updates Azure Managed Redis synchronously, then acknowledges completion. A timer retries pending intents. [Microsoft architecture](https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/write-through-caching-azure-sql-managed-redis) · [Consistency, replay and caller isolation](ARCHITECTURE.md)
 
 | Both infrastructure entries | Default |
@@ -11,9 +13,9 @@ A public App Service handles authenticated reads and forwards mutations to a pri
 
 ## Preview and deploy
 
-Use one implementation in a dedicated, existing resource group. Select an available region, a globally unique lowercase prefix, an existing Entra group to administer SQL and a single-tenant v2 API app registration. Define and assign its `Cache.Items.ReadWrite` role to callers. The deployment identity needs resource creation and role-assignment permission. Replace the example identifiers. [Terraform](main.tf) · [Terraform inputs](terraform.tfvars.example) · [Bicep](bicep/main.bicep) · [Bicep inputs](bicep/parameters.bicepparam)
+Use one implementation in a dedicated, existing resource group. Select an available region, a globally unique lowercase prefix, an existing Entra group to administer SQL and a single-tenant v2 API app registration. Define and assign its `Cache.Items.ReadWrite` role to callers. The deployment identity needs resource creation and role-assignment permission. Replace the example identifiers. [Terraform](terraform/main.tf) · [Terraform inputs](terraform/terraform.tfvars.example) · [Bicep](bicep/main.bicep) · [Bicep inputs](bicep/parameters.bicepparam)
 
-1. With Terraform, set `ARM_SUBSCRIPTION_ID`, copy the example to `terraform.tfvars`, run `terraform init`, then `terraform plan`. With Bicep, copy the parameters to a sibling file and run `az deployment group what-if -g "$RESOURCE_GROUP" --parameters bicep/local.bicepparam`. Apply the selected implementation after reviewing the preview.
+1. With Terraform, set `ARM_SUBSCRIPTION_ID`, copy the example to `terraform/terraform.tfvars`, run `terraform -chdir=terraform init`, then `terraform -chdir=terraform plan`. With Bicep, copy the parameters to a sibling file and run `az deployment group what-if -g "$RESOURCE_GROUP" --parameters bicep/local.bicepparam`. Apply the selected implementation after reviewing the preview.
 2. Read the `service_names` and `principal_ids` Terraform outputs or `serviceNames` and `principalIds` Bicep outputs. Set `SQL_HOST`, `API_APP`, `WORKER_APP`, `API_OBJECT_ID` and `WORKER_OBJECT_ID`. From a network that can resolve and reach the private endpoints, sign in as a member of the configured SQL administrator group. Resolve the service principals’ client IDs and execute the bootstrap with an Entra-capable `sqlcmd`. Use your client’s supported Entra login mode for `-G`. The operator needs permission to look up these two service principals.
 3. Deploy the web package and the shared worker source. Core Tools must be able to reach the coordinator’s private SCM endpoint. Wait for Redis and host Storage role propagation. Run the following in Bash from the starter directory.
 
@@ -36,14 +38,14 @@ curl --fail-with-body -X PUT -H "Authorization: Bearer $TOKEN" -H "Idempotency-K
 curl --fail-with-body -H "Authorization: Bearer $TOKEN" "$item?minimumRevision=1"
 ```
 
-The SQL database, managed Redis, S1 plan and private endpoints incur charges while provisioned. Storage, monitoring and network usage can add costs. The default templates select East US 2. Confirm regional SKU availability, Redis capacity and your data residency before deployment. After draining pending intents and saving any required SQL data, use `terraform plan -destroy` with the original inputs or remove the dedicated Bicep resource group. [Azure SQL pricing](https://azure.microsoft.com/pricing/details/azure-sql-database/single/) · [Managed Redis pricing](https://azure.microsoft.com/pricing/details/managed-redis/) · [App Service pricing](https://azure.microsoft.com/pricing/details/app-service/linux/)
+The SQL database, managed Redis, S1 plan and private endpoints incur charges while provisioned. Storage, monitoring and network usage can add costs. The default templates select East US 2. Confirm regional SKU availability, Redis capacity and your data residency before deployment. After draining pending intents and saving any required SQL data, use `terraform -chdir=terraform plan -destroy` with the original inputs or remove the dedicated Bicep resource group. [Azure SQL pricing](https://azure.microsoft.com/pricing/details/azure-sql-database/single/) · [Managed Redis pricing](https://azure.microsoft.com/pricing/details/managed-redis/) · [App Service pricing](https://azure.microsoft.com/pricing/details/app-service/linux/)
 
 ## Local verification
 
 Run from the starter directory with Terraform 1.7+, a Bicep CLI supporting snapshots, Python and Docker Compose. The fixture uses a pinned Babelfish TDS/T-SQL compatibility image and real Redis, both exposed only on loopback. It creates and drops a unique test database. The same integration tests can target an existing local SQL Server by setting the TDS port and disposable SQL credentials with permission to create a test database. [Fixture](tests/compose.yaml) · [Tests](tests/test_workflow.py)
 
 ```bash
-terraform init -backend=false && terraform validate && terraform test
+terraform -chdir=terraform init -backend=false && terraform -chdir=terraform validate && terraform -chdir=terraform test
 python bicep/tests/validate.py
 python -m venv .venv
 source .venv/bin/activate

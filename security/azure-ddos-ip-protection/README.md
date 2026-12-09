@@ -1,5 +1,7 @@
 # Azure DDoS IP Protection
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #202 — Azure DDoS Protection Plan attached to a VNet to defend against volumetric and protocol attacks.
 
 ## Resources Deployed
@@ -13,9 +15,9 @@ Pattern #202 — Azure DDoS Protection Plan attached to a VNet to defend against
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## Terraform with Azure Verified Modules

@@ -1,5 +1,7 @@
 # Azure Arc Hybrid Management
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Bicep](AVM_Bicep/).
+
 Reference implementation of Azure Arc hybrid management, enabling unified governance, monitoring, and operations across on-premises servers and Kubernetes clusters from the Azure control plane.
 
 ## Architecture Overview
@@ -60,7 +62,7 @@ az connectedmachine onboard \
   --location eastus2
 
 # After onboarding, import the machine into Terraform state:
-terraform import \
+terraform -chdir=terraform import \
   'azurerm_arc_machine.servers["srv-web-01"]' \
   /subscriptions/<sub>/resourceGroups/<rg>/providers/Microsoft.HybridCompute/machines/srv-web-01
 ```
@@ -95,7 +97,7 @@ az connectedk8s connect \
   --resource-group rg-<project>-<env>
 
 # Import into Terraform state
-terraform import \
+terraform -chdir=terraform import \
   'azurerm_arc_kubernetes_cluster.clusters["k8s-onprem-01"]' \
   /subscriptions/<sub>/resourceGroups/<rg>/providers/Microsoft.Kubernetes/connectedClusters/k8s-onprem-01
 ```
@@ -106,14 +108,14 @@ terraform import \
 
 ```bash
 cd industry/azure-arc
-cp terraform.tfvars.example terraform.tfvars
-# Edit terraform.tfvars with your values
+cp terraform/terraform.tfvars.example terraform/terraform.tfvars
+# Edit terraform/terraform.tfvars with your values
 
-terraform init
-terraform fmt
-terraform validate
-terraform plan -out=arc.tfplan
-terraform apply arc.tfplan
+terraform -chdir=terraform init
+terraform -chdir=terraform fmt
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan -out=arc.tfplan
+terraform -chdir=terraform apply arc.tfplan
 ```
 
 ### Bicep

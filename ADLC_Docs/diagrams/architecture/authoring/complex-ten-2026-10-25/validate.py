@@ -26,7 +26,8 @@ def validate(root,toolkit,icons,case):
     if missing:return {'case':case['id'],'checks':0,'failures':['Pending icon approval: '+', '.join(missing)],'iconApprovalPending':True}
     files=run.compose.build(root,toolkit,case,icons);second=run.compose.build(root,toolkit,case,icons)
     check(files==second,'deterministic rebuild')
-    count=sum(len(re.findall(r'^resource\s+"[^"\n]+"\s+"[^"\n]+"',p.read_text(encoding='utf-8-sig'),re.M)) for p in (root/case['source']).glob('*.tf'))
+    directory=m['sourceDirectory']
+    count=sum(len(re.findall(r'^resource\s+"[^"\n]+"\s+"[^"\n]+"',p.read_text(encoding='utf-8-sig'),re.M)) for p in (root/directory).glob('*.tf'))
     check(len(f['coverage'])==count==EXPECTED[case['id']],'independent declaration count')
     check(not run.compose.engine.lint_model(json.loads(files['model.json'])),'canonical graph contract')
     check(all(row['address'] not in rows for row in f['coverage'] if row['status']=='conflicting'),'no conflicting resource winner')
@@ -82,7 +83,7 @@ def validate(root,toolkit,icons,case):
     if case['id']=='postgresql-platform':
         check(rows['azurerm_postgresql_flexible_server_configuration.ssl_min_version']['values']['value']['value']=='TLSv1.2','exact TLS tuning value')
         check(not any(k.startswith('azurerm_postgresql_flexible_server_active_directory_administrator.') for k in rows),'no invented Entra administrator')
-    original,manifest=run.compose.reader.extract(root,case['source'],'terraform');stale=copy.deepcopy(manifest);stale['files'][0]['sha256']='0'*64
+    original,manifest=run.compose.reader.extract(root,directory,'terraform');stale=copy.deepcopy(manifest);stale['files'][0]['sha256']='0'*64
     with patch.object(run.compose.reader,'extract',return_value=(original,stale)):
         try:run.catalog(root,case);check(False,'stale source rejected')
         except ValueError:check(True,'stale source rejected')

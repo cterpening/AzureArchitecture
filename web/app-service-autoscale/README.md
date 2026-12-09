@@ -1,5 +1,7 @@
 # Azure App Service Autoscale
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 Azure App Service (PremiumV3 Linux) with Monitor Autoscale — scales out on CPU > 70% and scales in on CPU < 30%. System-assigned managed identity and HTTPS-only enforced.
 
@@ -28,7 +30,7 @@ A PremiumV3 Linux App Service plan hosts a web app. Azure Monitor Autoscale moni
 
 ## Usage
 ```bash
-cd web/app-service-autoscale
+cd web/app-service-autoscale/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```

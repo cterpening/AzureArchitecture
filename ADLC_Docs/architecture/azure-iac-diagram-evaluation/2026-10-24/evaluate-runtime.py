@@ -26,8 +26,16 @@ evaluation = root / 'ADLC_Docs/architecture/azure-iac-diagram-evaluation/2026-10
 expected = json.loads((evaluation / 'expected-results.json').read_text(encoding='utf-8'))
 snapshot = json.loads((evaluation / 'source-snapshot.json').read_text(encoding='utf-8'))
 failures, results = [], []
+
+def terraform_directory(starter):
+    native = Path(starter) / 'terraform'
+    return native.as_posix() if (root / native).is_dir() else starter
+
 for item in snapshot['files']:
-    if hashlib.sha256((root / item['path']).read_bytes()).hexdigest() != item['sha256']:
+    path = Path(item['path'])
+    if path.suffix == '.tf':
+        path = Path(terraform_directory(path.parent.as_posix())) / path.name
+    if not (root / path).is_file() or hashlib.sha256((root / path).read_bytes()).hexdigest() != item['sha256']:
         failures.append('Snapshot changed: ' + item['path'])
 
 def base(address):
@@ -47,7 +55,8 @@ for case in expected['cases']:
         check(value is not None and value.get('state') == 'literal' and value.get('value') == wanted, label)
     def expression(value, wanted, label):
         check(value is not None and value.get('state') == 'expression' and normalize(value['display']) == normalize(wanted), label)
-    facts, manifest = reader.extract(root, case['root'], 'terraform')
+    directory = terraform_directory(case['root'])
+    facts, manifest = reader.extract(root, directory, 'terraform')
     resources = {r['address']: r for r in facts['resources']}
     check(set(resources) == {r['address'] for r in case['resources']}, 'supported resource addresses')
     check(len(facts['coverage']) == case['inventory']['totalResourceDeclarations'], 'all declarations accounted for')
@@ -154,7 +163,7 @@ for case in expected['cases']:
         check(any(d['subject'] == diagnostic['subject'] and d['severity'] == 'error' for d in facts['diagnostics']), 'diagnostic ' + diagnostic['subject'])
     if case['id'] == 'secure-hybrid':
         check(not any(e['kind'] == 'firewall-policy-attachment' for e in facts['relationships']), 'no invented attachment')
-    options = {'sourceDirectory': case['root'], 'engine': 'terraform', 'title': case['id'],
+    options = {'sourceDirectory': directory, 'engine': 'terraform', 'title': case['id'],
                'generatedAtUtc': '2026-10-24T12:00:00Z', 'referenceUrl': case['reference']['url'], 'allowDiagnosticDraft': True}
     files = renderer.build(root, options, icons=icons)
     replay = renderer.build(root, options, saved_composition=json.loads(files['composition.json']), saved_manifest=json.loads(files['source-manifest.json']), icons=icons)
@@ -169,7 +178,8 @@ for case in expected['cases']:
 
 held_back = []
 for source, total, supported in [('networking/firewall-premium', 13, 8), ('networking/vpn-gateway', 8, 4)]:
-    facts, manifest = reader.extract(root, source, 'terraform')
+    directory = terraform_directory(source)
+    facts, manifest = reader.extract(root, directory, 'terraform')
     checks = {'declarationCount': len(facts['coverage']) == total, 'supportedCount': len(facts['resources']) == supported}
     if source.endswith('firewall-premium'):
         policy = next(r for r in facts['resources'] if r['resourceType'] == 'azurerm_firewall_policy')
@@ -180,7 +190,7 @@ for source, total, supported in [('networking/firewall-premium', 13, 8), ('netwo
         checks['gatewayExplicitlyUnsupported'] = any(r['resourceType'] == 'azurerm_virtual_network_gateway' and r['status'] == 'unsupported' for r in facts['coverage'])
         subnet = next(r for r in facts['resources'] if r['resourceType'] == 'azurerm_subnet')
         checks['gatewaySubnetPrefix'] = subnet['values']['address_prefixes']['value'] == ['10.0.255.0/27']
-    options = {'sourceDirectory': source, 'engine': 'terraform', 'title': source.rsplit('/',1)[-1],
+    options = {'sourceDirectory': directory, 'engine': 'terraform', 'title': source.rsplit('/',1)[-1],
                'generatedAtUtc': '2026-10-24T12:00:00Z', 'referenceUrl': None, 'allowDiagnosticDraft': True}
     files = renderer.build(root, options, icons=icons)
     replay = renderer.build(root, options, saved_composition=json.loads(files['composition.json']), saved_manifest=json.loads(files['source-manifest.json']), icons=icons)
@@ -188,7 +198,7 @@ for source, total, supported in [('networking/firewall-premium', 13, 8), ('netwo
     for key, passed in checks.items():
         if not passed:
             failures.append(source + ': held-back ' + key)
-    held_back.append({'sourceDirectory': source, 'expectedBasis': 'Direct source review before running the adapter on these cases',
+    held_back.append({'sourceDirectory': directory, 'expectedBasis': 'Direct source review before running the adapter on these cases',
                       'checks': checks, 'sourceFiles': manifest['files'], 'status': facts['status'],
                       'coverageLimit': 'Network subset only; these are additional automated checks, not complete design or article acceptance.'})
 

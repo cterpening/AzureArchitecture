@@ -1,5 +1,7 @@
 # Azure Backup for VMs
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #240 — Deploy a Recovery Services Vault with a daily VM backup policy (30-day daily, 12-week weekly, 12-month monthly retention) and soft delete enabled.
 
 ## Resources
@@ -13,9 +15,9 @@ Pattern #240 — Deploy a Recovery Services Vault with a daily VM backup policy 
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## CAF Tags

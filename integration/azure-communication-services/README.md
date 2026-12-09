@@ -1,5 +1,7 @@
 # Azure Communication Services
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Bicep](AVM_Bicep/).
+
 Pattern #194 — Multi-channel communications (SMS, email, voice, chat) with Azure Communication Services.
 
 ## Overview

@@ -1,5 +1,7 @@
 # Azure Digital Twins IoT Analytics
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Bicep](AVM_Bicep/).
+
 ## Overview
 
 Deploys an **Azure Digital Twins** instance connected to IoT Hub for device telemetry ingestion and Event Hubs for event routing and downstream analytics. Digital Twins provides a spatial intelligence graph modelling real-world environments (buildings, factories, cities).
@@ -30,9 +32,9 @@ Resource Group
 ### Terraform
 
 ```hcl
-terraform init
-terraform plan -var="project_name=myiot"
-terraform apply -var="project_name=myiot"
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var="project_name=myiot"
+terraform -chdir=terraform apply -var="project_name=myiot"
 ```
 
 ### Bicep

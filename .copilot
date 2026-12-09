@@ -11,10 +11,11 @@ This repository tracks and implements Azure Architecture Center solutions as reu
   <solution-slug>/
     README.md           # Required: Complete solution documentation
     ARCHITECTURE.md     # Optional: Detailed architecture notes
-    main.tf            # Optional: Terraform main configuration (root level)
-    variables.tf       # Optional: Terraform variables
-    outputs.tf         # Optional: Terraform outputs
-    terraform.tfvars.example  # Optional: Example variable values
+    terraform/         # Native Terraform implementation
+      main.tf          # Terraform main configuration
+      variables.tf     # Terraform variables
+      outputs.tf       # Terraform outputs
+      terraform.tfvars.example  # Example variable values
     bicep/             # Optional: Bicep implementation folder
       main.bicep       # Bicep main file
       parameters.json  # Bicep parameters
@@ -28,8 +29,8 @@ README.md              # Required: Root index and overview
 ### Dual IaC Implementation Pattern
 Solutions should ideally provide both Terraform and Bicep implementations:
 
-**Terraform (Root Level):**
-- Place Terraform files at the solution root
+**Native Terraform:**
+- Place Terraform configuration, input examples, and Terraform tests in the solution’s `terraform/` folder
 - Standard files: `main.tf`, `variables.tf`, `outputs.tf`
 - Include `terraform.tfvars.example` with sample values
 - Add `.terraform.lock.hcl` to version control
@@ -161,7 +162,7 @@ Future improvements and enhancements.
 **Modular File Structure (Recommended for Complex Solutions):**
 For solutions with multiple services or complex architectures, use a modular structure:
 
-1. Create at solution root level:
+1. Create inside the solution’s `terraform/` folder:
    - `main.tf` - Provider configuration and documentation comments only
    - `locals.tf` - Local values, computed variables, and data transformations
    - `variables.tf` - Input variables with descriptions and defaults
@@ -174,7 +175,7 @@ For solutions with multiple services or complex architectures, use a modular str
 
 2. Example modular structure:
    ```
-   solution/
+   solution/terraform/
      main.tf                    # Provider config only
      locals.tf                  # Local values and transformations
      variables.tf               # Input variables
@@ -196,7 +197,7 @@ For solutions with multiple services or complex architectures, use a modular str
    - **Scalability** - Easy to add new services without affecting others
 
 **Simple File Structure (For Basic Solutions):**
-For simple solutions with few resources, use traditional structure:
+For simple solutions with few resources, use these files in `terraform/`:
    - `main.tf` - All resource definitions
    - `variables.tf` - Input variables
    - `outputs.tf` - Output values
@@ -211,7 +212,7 @@ For simple solutions with few resources, use traditional structure:
    - Group related resources in the same file
    - Keep main.tf focused on provider configuration in modular structures
 
-5. Validate Terraform configuration:
+5. Validate the Terraform configuration from the solution’s `terraform/` folder:
    ```bash
    # Initialize Terraform
    terraform init
@@ -567,7 +568,8 @@ For every implementation or material repository update, complete these tasks bef
 - Root index: `README.md` (Current Index section)
 - Solution docs: `<category>/<solution-slug>/README.md`
 - Architecture details: `<category>/<solution-slug>/ARCHITECTURE.md`
-- IaC code: `<category>/<solution-slug>/*.tf` or `*.bicep`
+- Terraform code: `<category>/<solution-slug>/terraform/*.tf`
+- Bicep code: `<category>/<solution-slug>/bicep/*.bicep`
 - Examples: `<category>/<solution-slug>/examples/`
 
 ## Implementation Commit History

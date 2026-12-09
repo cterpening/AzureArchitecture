@@ -1,5 +1,7 @@
 # Azure Responsible AI Governance Dashboard
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 Infrastructure for the **Azure Machine Learning Responsible AI (RAI) Dashboard** — a model-agnostic toolset that generates fairness analysis, error analysis, interpretability (SHAP/LIME), causal analysis, and counterfactual explanations for any ML model trained in Azure Machine Learning. The RAI dashboard surfaces inside AML Studio and can be exported as a PDF governance report.
@@ -73,7 +75,7 @@ Log Analytics   ← Workspace audit logs
 ### Terraform
 
 ```bash
-cd ai-ml/responsible-ai-dashboard
+cd ai-ml/responsible-ai-dashboard/terraform
 terraform init
 terraform apply -var project_name=raidemo -var environment=dev
 ```

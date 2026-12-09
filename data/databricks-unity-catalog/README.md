@@ -1,5 +1,7 @@
 # Azure Databricks Unity Catalog
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Azure Databricks workspace (Premium SKU) with VNet injection, ADLS Gen2 storage for Unity Catalog metastore, and secure-cluster connectivity. Unity Catalog provides a unified governance layer for all data assets — tables, files, models, and functions — across multiple workspaces.
@@ -59,13 +61,15 @@ Azure Databricks workspace (Premium SKU) with VNet injection, ADLS Gen2 storage 
 ### Terraform
 
 ```bash
-cd data/databricks-unity-catalog
+cd data/databricks-unity-catalog/terraform
 terraform init
 terraform plan -var-file=terraform.tfvars.example
 terraform apply -var-file=terraform.tfvars.example
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az deployment group create \

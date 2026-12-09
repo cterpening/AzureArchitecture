@@ -1,5 +1,7 @@
 # Azure SignalR Service — Real-Time Web
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 This pattern deploys a fully managed real-time messaging architecture using Azure SignalR Service in Default mode, paired with a Linux Web App (Node.js 24 LTS) on a Basic B1 plan. It provides bi-directional, push-based communication over WebSockets, Server-Sent Events, or Long Polling, integrated with Application Insights and Log Analytics for full observability.
@@ -46,7 +48,7 @@ This pattern deploys a fully managed real-time messaging architecture using Azur
 ### Terraform
 
 ```bash
-cd web/signalr-realtime
+cd web/signalr-realtime/terraform
 terraform init
 terraform plan -var="project_name=myrealtime" -var="environment=dev"
 terraform apply -var="project_name=myrealtime" -var="environment=dev"

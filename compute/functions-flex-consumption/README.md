@@ -1,5 +1,7 @@
 # Azure Functions Flex Consumption Plan
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 Azure Functions on the Flex Consumption plan (FC1) — the next-generation serverless plan that combines consumption-model billing with VNet integration, fast cold starts, and predictable scaling behaviour.
 
@@ -32,12 +34,12 @@ The [Software Carbon Intensity example](examples/carbon-intensity/README.md) add
 
 ## Usage
 ```bash
-cd compute/functions-flex-consumption
+cd compute/functions-flex-consumption/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```
 
-The [Terraform entry](main.tf) accepts the [example inputs](terraform.tfvars.example). The [Bicep entry](bicep/main.bicep) targets an existing resource group. The optional [measurement parameters](bicep/sci-example.bicepparam) enable a separate ADLS account. [Architecture diagram](ARCHITECTURE.md)
+The [Terraform entry](terraform/main.tf) accepts the [example inputs](terraform/terraform.tfvars.example). The [Bicep entry](bicep/main.bicep) targets an existing resource group. The optional [measurement parameters](bicep/sci-example.bicepparam) enable a separate ADLS account. [Architecture diagram](ARCHITECTURE.md)
 
 ## Customisation
 - Add VNet integration for private outbound access

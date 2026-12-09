@@ -1,5 +1,7 @@
 # Application Gateway WAF v2
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 This pattern provisions an enterprise-grade Layer 7 Application Gateway with Web Application Firewall (WAF_v2) running OWASP 3.2 Core Rule Set in Prevention mode. It includes a dedicated virtual network and subnet, Standard public IP, User-Assigned Managed Identity for Key Vault SSL offloading, and full diagnostic logging streaming to Log Analytics.
@@ -54,7 +56,7 @@ For an existing gateway, use Azure’s WAF policy upgrade workflow to carry over
 ### Terraform
 
 ```bash
-cd web/app-gateway-waf-v2
+cd web/app-gateway-waf-v2/terraform
 terraform init
 terraform plan -var="project_name=mywafgw" -var="environment=dev"
 terraform apply -var="project_name=mywafgw" -var="environment=dev"

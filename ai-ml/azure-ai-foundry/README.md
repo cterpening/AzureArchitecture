@@ -1,5 +1,7 @@
 # Azure AI Foundry
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #236 — Deploy an Azure AI Foundry Hub and Project workspace with supporting Storage, Key Vault, and Application Insights for enterprise AI development.
 
 ## Resources
@@ -15,9 +17,9 @@ Pattern #236 — Deploy an Azure AI Foundry Hub and Project workspace with suppo
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## CAF Tags

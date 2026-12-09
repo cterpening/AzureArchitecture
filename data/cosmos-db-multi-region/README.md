@@ -1,5 +1,7 @@
 # Azure Cosmos DB Multi-Region Write
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 > **Source**: [Azure Architecture Center — Globally distributed applications using Cosmos DB](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/globally-distributed-mission-critical-applications-using-cosmos-db)
 > **Category**: Data
 > **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
@@ -71,7 +73,7 @@ This pattern deploys **Azure Cosmos DB** configured for multi-region writes — 
 ## Deployment
 
 ```bash
-cd data/cosmos-db-multi-region
+cd data/cosmos-db-multi-region/terraform
 
 cp terraform.tfvars.example terraform.tfvars
 terraform init

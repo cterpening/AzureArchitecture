@@ -23,10 +23,10 @@ azurite --blobHost 127.0.0.1 --queueHost 127.0.0.1 --tableHost 127.0.0.1 --locat
 python -m pip install -r metadata/requirements.txt
 METADATA_TEST_STORAGE='UseDevelopmentStorage=true' python -m unittest discover -s metadata/tests -v
 python -m pip check
-terraform init -backend=false
-terraform fmt -check -recursive
-terraform validate
-terraform test
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform fmt -check -recursive
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 python bicep/tests/validate.py --bicep bicep
 bicep build-params bicep/metadata-example.bicepparam --stdout
 ```
@@ -35,13 +35,13 @@ The test writes two real blobs and table entities to Azurite, reads their conten
 
 ## Provision and run
 
-Use one infrastructure format. In Terraform, set `enable_metadata_search = true` with the starter's required `project_name`. For Bicep, set `enableMetadataSearch = true` and provide a unique name and suffix in a copy of the example parameter file. The optional resources include a private input container and a table in the same storage account. The Search service uses managed identity for reads and enables Entra authorization for operator and query clients. The baseline provisions its own billable OpenAI deployments even though keyword and metadata retrieval requires no model calls. [Terraform](../metadata.tf) · [Bicep inputs](../bicep/metadata-example.bicepparam) · [Starter foundation](../README.md)
+Use one infrastructure format. In Terraform, set `enable_metadata_search = true` with the starter's required `project_name`. For Bicep, set `enableMetadataSearch = true` and provide a unique name and suffix in a copy of the example parameter file. The optional resources include a private input container and a table in the same storage account. The Search service uses managed identity for reads and enables Entra authorization for operator and query clients. The baseline provisions its own billable OpenAI deployments even though keyword and metadata retrieval requires no model calls. [Terraform](../terraform/metadata.tf) · [Bicep inputs](../bicep/metadata-example.bicepparam) · [Starter foundation](../README.md)
 
 After reviewing and applying the chosen foundation, export the workload settings. The Bicep example assumes the deployment name is supplied in `DEPLOYMENT` and the existing group in `GROUP`.
 
 ```bash
 # Terraform
-terraform output -json metadata_settings > metadata-settings.json
+terraform -chdir=terraform output -json metadata_settings > metadata-settings.json
 
 # Bicep
 az deployment group show -g "$GROUP" -n "$DEPLOYMENT" --query properties.outputs.metadataSettings.value -o json > metadata-settings.json

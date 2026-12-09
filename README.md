@@ -31,13 +31,13 @@ Follow the [starter refresh runbook and validation checklist](STARTER_VALIDATION
 
 ```text
 <category>/<slug>/         # azure-architecture-center patterns (site-sourced)
-  main.tf
+  terraform/main.tf
   bicep/main.bicep
   README.md
   ARCHITECTURE.md
 
 custom/<category>/<slug>/  # custom patterns (not from an Architecture Center article)
-  main.tf
+  terraform/main.tf
   bicep/main.bicep
   README.md
   ARCHITECTURE.md
@@ -46,9 +46,17 @@ catalog/
   azure-architecture-catalog.yaml
 ```
 
+Open the starter README to choose an implementation. For native Terraform, enter the starter’s `terraform/` directory before running `terraform init` and `terraform plan`. If a command uses `terraform -chdir=terraform`, run it from the starter folder containing the README. Bicep lives in `bicep/`. Starters with Azure Verified Modules also have `AVM_Terraform/`, `AVM_Bicep/`, or both. The [Hub-spoke starter](networking/hub-spoke-topology/README.md#choose-a-starter) shows all four choices.
+
 **New patterns** that implement a specific Azure Architecture Center article go in `<category>/<slug>/` with `origin: azure-architecture-center`.
 **New patterns** that are not sourced from a specific article go in `custom/<category>/<slug>/` with `origin: custom`.
 Existing custom entries in the standard category folders are grandfathered in place.
+
+### Existing Terraform deployments
+
+The native Terraform working directory moved from each starter’s top level to `terraform/`. For an existing deployment, back up your state and retain the workspace, backend settings and dependency lock file. Update pipeline working directories, custom variable-file paths and any module `source` paths that previously pointed at the starter directory.
+
+For a remote backend, initialize the new directory against the same backend and state key, then select the original workspace. For local state, make the existing state available from the new working directory. With the default local backend, move `terraform.tfstate`, its backup and any named-workspace `terraform.tfstate.d/` directory together. Bring your local `.terraform.lock.hcl` and variable files into `terraform/` as well. For a custom local backend, verify where its configured path resolves from the new directory. Run `terraform state list` and review `terraform plan` against that state before applying.
 
 ## Categories
 

@@ -1,5 +1,7 @@
 # Deployment Stamps Pattern
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 **Pattern #265** | Category: `reliability` | CAF-compliant
 
 ## Overview
@@ -45,12 +47,12 @@ Users → Traffic Manager (Weighted routing, HTTPS health probes)
 ## Usage
 
 ```bash
-terraform init
+terraform -chdir=terraform init
 # Deploy 2 stamps (default)
-terraform plan -var="environment=prod" -var="stamp_count=2"
+terraform -chdir=terraform plan -var="environment=prod" -var="stamp_count=2"
 # Scale to 4 stamps
-terraform plan -var="stamp_count=4"
-terraform apply
+terraform -chdir=terraform plan -var="stamp_count=4"
+terraform -chdir=terraform apply
 ```
 
 ## Variables

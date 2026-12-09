@@ -1,5 +1,7 @@
 # Microsoft Purview
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #187 — Unified data governance and cataloging with Microsoft Purview.
 
 ## Overview

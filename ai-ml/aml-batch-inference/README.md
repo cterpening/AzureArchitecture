@@ -1,5 +1,7 @@
 # Azure Machine Learning Batch Inference Pipeline
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 > **Source**: [Azure Architecture Center — Batch scoring with Azure Machine Learning](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/machine-learning-batch)
 > **Category**: AI & Machine Learning
 > **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
@@ -69,7 +71,7 @@ The [order forecasting example](examples/order-forecast/README.md) trains indepe
 ## Deployment — Terraform
 
 ```bash
-cd ai-ml/aml-batch-inference
+cd ai-ml/aml-batch-inference/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init
 terraform plan -out=tfplan
@@ -77,6 +79,8 @@ terraform apply tfplan
 ```
 
 ## Deployment — Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az group create --name rg-amlbatch-dev --location eastus2

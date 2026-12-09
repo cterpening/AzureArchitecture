@@ -1,5 +1,7 @@
 # Azure Load Testing
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Bicep](AVM_Bicep/).
+
 Pattern #222 — Azure Load Testing service for performance and scalability validation.
 
 ## Resources Deployed
@@ -13,9 +15,9 @@ The optional [Event Hubs JMeter sampler](examples/event-hubs/README.md) sends de
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## Bicep with Azure Verified Modules

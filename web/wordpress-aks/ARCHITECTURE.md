@@ -17,7 +17,7 @@ flowchart LR
 | Owner | Resources and checks |
 | --- | --- |
 | Platform team | Operates AKS, the OIDC issuer and workload identity webhook, network policy enforcement, CSI drivers, ANF backend and capacity, private connectivity to Key Vault, and the internal ingress controller. Supplies a private endpoint subnet, DNS routing and an existing DNS zone when the VNet already uses one. |
-| Azure workload deployer | Deploys the private MySQL server, database and endpoint. Links a new DNS zone or registers the endpoint in the supplied zone. Creates the site identity, federated credential and two vault-secret read grants. Selects backup retention, standby and monitoring settings. [Terraform](main.tf) · [Bicep](bicep/main.bicep) |
+| Azure workload deployer | Deploys the private MySQL server, database and endpoint. Links a new DNS zone or registers the endpoint in the supplied zone. Creates the site identity, federated credential and two vault-secret read grants. Selects backup retention, standby and monitoring settings. [Terraform](terraform/main.tf) · [Bicep](bicep/main.bicep) |
 | Site operator | Seeds the database login, renders the Kubernetes objects from the Azure outputs, installs the owner account over Kubernetes exec, then enables TLS ingress. Manages the image, WordPress updates, media backups, DNS hostname and TLS certificate. [Setup and recovery](README.md) |
 
 The initial deployment admits no pod ingress under an enforcing network policy. Publishing adds a host rule for an existing TLS ingress and permits its controller namespace to reach WordPress. Azure Front Door Premium, WAF, the Private Link service for an external edge, and Redis belong to the wider reference architecture and require separate platform configuration.

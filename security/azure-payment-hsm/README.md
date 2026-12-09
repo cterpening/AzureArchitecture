@@ -1,5 +1,7 @@
 # Azure Payment HSM
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Pattern #239 — Deploy an Azure Payment HSM (payShield 10K) in a dedicated delegated subnet for PCI-DSS-compliant payment key management.
 
 ## Resources
@@ -14,9 +16,9 @@ Pattern #239 — Deploy an Azure Payment HSM (payShield 10K) in a dedicated dele
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## CAF Tags

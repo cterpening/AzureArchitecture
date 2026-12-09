@@ -1,5 +1,7 @@
 # Azure Arc-Enabled SQL Server — Hybrid Data Pattern
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 ## Overview
 Azure Arc-enabled SQL Server extends Azure management capabilities to on-premises and multi-cloud SQL Server instances. This pattern deploys the Azure-side control plane: Log Analytics for SQL assessment, Key Vault for secrets, storage for assessment export, and policy assignment for SQL best practices.
 
@@ -48,7 +50,7 @@ On-Premises / Multi-Cloud                Azure (Control Plane)
 
 ### Terraform
 ```bash
-cd hybrid/arc-enabled-sql
+cd hybrid/arc-enabled-sql/terraform
 terraform init
 terraform fmt
 terraform validate
@@ -57,6 +59,8 @@ terraform apply tfplan
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 ```bash
 az deployment group create \
   --resource-group rg-arc-sql-prod \

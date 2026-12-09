@@ -1,5 +1,7 @@
 # Azure Data Factory
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #186 — Serverless data integration and ETL/ELT pipelines with Azure Data Factory.
 
 ## Overview

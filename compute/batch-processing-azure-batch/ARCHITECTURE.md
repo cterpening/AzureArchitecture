@@ -760,20 +760,21 @@ AzureCostManagement
 
 ```
 compute/batch-processing-azure-batch/
-├── main.tf                    # Provider and main configuration
-├── variables.tf               # Input variables
-├── locals.tf                  # Local values
-├── resource-group.tf          # Resource group
-├── batch-account.tf           # Batch account
-├── batch-pools.tf             # Batch pools
-├── storage.tf                 # Storage account
-├── key-vault.tf               # Key Vault
-├── networking.tf              # VNet and subnets
-├── container-registry.tf      # Container Registry (optional)
-├── monitoring.tf              # Application Insights and Log Analytics
-├── rbac.tf                    # Role assignments
-├── outputs.tf                 # Output values
-├── terraform.tfvars.example   # Example variables
+├── terraform/
+│   ├── main.tf                    # Provider and main configuration
+│   ├── variables.tf               # Input variables
+│   ├── locals.tf                  # Local values
+│   ├── resource-group.tf          # Resource group
+│   ├── batch-account.tf           # Batch account
+│   ├── batch-pools.tf             # Batch pools
+│   ├── storage.tf                 # Storage account
+│   ├── key-vault.tf               # Key Vault
+│   ├── networking.tf              # VNet and subnets
+│   ├── container-registry.tf      # Container Registry (optional)
+│   ├── monitoring.tf              # Application Insights and Log Analytics
+│   ├── rbac.tf                    # Role assignments
+│   ├── outputs.tf                 # Output values
+│   └── terraform.tfvars.example   # Example variables
 ├── .gitignore                 # Git ignore file
 ├── autoscale-formula.txt      # Auto-scale formula
 ├── bicep/                     # Bicep implementation

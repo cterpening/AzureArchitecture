@@ -1,5 +1,7 @@
 # Azure AI Foundry RAG with Azure AI Search
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 > **Source**: [Azure Architecture Center — Design and develop a RAG solution](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide)
 > **Category**: AI & Machine Learning
 > **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
@@ -90,7 +92,7 @@ Query:
 ## Deployment — Terraform
 
 ```bash
-cd ai-ml/azure-ai-foundry-rag
+cd ai-ml/azure-ai-foundry-rag/terraform
 
 cp terraform.tfvars.example terraform.tfvars
 # Edit terraform.tfvars
@@ -101,6 +103,8 @@ terraform apply tfplan
 ```
 
 ## Deployment — Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az group create --name rg-airag-dev --location eastus

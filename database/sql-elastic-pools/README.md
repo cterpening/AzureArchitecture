@@ -1,5 +1,7 @@
 # Azure SQL Database Elastic Pools
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Implements the [Azure SQL Database Elastic Pools](https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview) multi-tenant database pattern — a shared DTU resource pool across multiple tenant databases to optimise cost and manage resource bursts, with AAD authentication, managed identity, and Log Analytics diagnostics.
@@ -45,7 +47,7 @@ Implements the [Azure SQL Database Elastic Pools](https://learn.microsoft.com/en
 ## Usage — Terraform
 
 ```bash
-cd database/sql-elastic-pools
+cd database/sql-elastic-pools/terraform
 terraform init
 terraform plan \
   -var="project_name=mypool" \
@@ -58,6 +60,8 @@ terraform apply \
 ```
 
 ## Usage — Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az group create --name rg-mypool-dev --location eastus

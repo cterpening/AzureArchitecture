@@ -1,5 +1,7 @@
 # Azure Service Bus Dead Letter Queue Processing
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 Azure Service Bus Standard namespace with an `orders` queue and a `dlq-processor` queue. Messages that exceed the max delivery count or TTL are automatically routed to the built-in DLQ, and a separate processor queue handles re-drive logic.
 
@@ -29,7 +31,7 @@ An `orders` queue accepts incoming messages with a 14-day TTL and DLQ on expirat
 
 ## Usage
 ```bash
-cd integration/service-bus-dlq
+cd integration/service-bus-dlq/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```

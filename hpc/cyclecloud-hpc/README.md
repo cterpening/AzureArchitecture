@@ -1,5 +1,7 @@
 # Pattern #101 — Azure CycleCloud HPC on Azure
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 Deploys **Azure CycleCloud** — Microsoft's HPC cluster management platform — on a Linux VM with a dedicated VNet, dual subnets (CycleCloud server + HPC compute nodes), a storage account for the CycleCloud locker (software repository), and a Contributor role assignment enabling the CycleCloud VM to provision and manage HPC node VMs autonomously.
@@ -40,7 +42,7 @@ az vm image terms accept \
 
 ```hcl
 module "cyclecloud_hpc" {
-  source                 = "./hpc/cyclecloud-hpc"
+  source                 = "./hpc/cyclecloud-hpc/terraform"
   project_name           = "hpccluster"
   environment            = "prod"
   location               = "eastus"
@@ -52,13 +54,13 @@ module "cyclecloud_hpc" {
 ```
 
 ```bash
-terraform init
-terraform plan \
+terraform -chdir=terraform init
+terraform -chdir=terraform plan \
   -var="project_name=hpccluster" \
   -var="ssh_public_key=$(cat ~/.ssh/id_rsa.pub)" \
   -var="owner=hpc-team" \
   -var="cost_center=CC-6001"
-terraform apply
+terraform -chdir=terraform apply
 ```
 
 ## Usage — Bicep

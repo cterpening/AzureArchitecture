@@ -1,5 +1,7 @@
 # Azure Event Grid
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #192 — Event-driven architecture using Azure Event Grid topics and subscriptions.
 
 ## Overview

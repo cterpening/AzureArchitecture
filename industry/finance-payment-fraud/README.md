@@ -1,5 +1,7 @@
 # Pattern #99 — Finance Payment Fraud Detection
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 Deploys a **real-time payment fraud detection pipeline** using Azure Event Hubs for payment transaction ingestion, Azure Stream Analytics for velocity-based anomaly detection, and Azure Storage for fraud alert archival. Key Vault provides secure secret management for this confidential financial workload.
@@ -28,7 +30,7 @@ Deploys a **real-time payment fraud detection pipeline** using Azure Event Hubs 
 
 ```hcl
 module "fraud_detection" {
-  source          = "./industry/finance-payment-fraud"
+  source          = "./industry/finance-payment-fraud/terraform"
   project_name    = "frauddetect"
   environment     = "prod"
   location        = "eastus"
@@ -39,9 +41,9 @@ module "fraud_detection" {
 ```
 
 ```bash
-terraform init
-terraform plan -var="project_name=frauddetect" -var="owner=fintech-team" -var="cost_center=CC-4001"
-terraform apply
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var="project_name=frauddetect" -var="owner=fintech-team" -var="cost_center=CC-4001"
+terraform -chdir=terraform apply
 ```
 
 ## Usage — Bicep
@@ -83,7 +85,7 @@ The default query detects high-velocity transactions using a 5-minute tumbling w
 - **Count threshold**: >5 transactions from the same `AccountId`
 - **Amount threshold**: >$10,000 total in the window
 
-Customise the query by modifying `transformation_query` in `main.tf` or the `query` property in the Bicep template. Stream Analytics supports SAQL (Stream Analytics Query Language) with temporal windowing functions.
+Customise the query by modifying `transformation_query` in `terraform/main.tf` or the `query` property in the Bicep template. Stream Analytics supports SAQL (Stream Analytics Query Language) with temporal windowing functions.
 
 ## Security Notes
 

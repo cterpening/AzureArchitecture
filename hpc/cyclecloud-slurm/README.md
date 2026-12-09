@@ -1,5 +1,7 @@
 # Azure CycleCloud + Slurm
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #245 — Deploy HPC infrastructure: a CycleCloud scheduler VM, Premium FileStorage share for Slurm workload exchange, and isolated HPC subnet.
 
 The [Bicep template](bicep/main.bicep) requires the secure parameter `adminPassword`. Supply it at deployment through a Key Vault parameter reference or your deployment pipeline's secret store.
@@ -18,9 +20,9 @@ The [Bicep template](bicep/main.bicep) requires the secure parameter `adminPassw
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## CAF Tags

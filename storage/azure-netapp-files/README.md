@@ -1,5 +1,7 @@
 # Azure NetApp Files
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Enterprise-grade, high-performance NFS/SMB file storage hosted on dedicated NetApp hardware via Azure NetApp Files (ANF). Provides sub-millisecond latency at Standard, Premium, or Ultra service levels with protocol support for NFSv3, NFSv4.1, and SMB/CIFS.
@@ -56,13 +58,15 @@ An optional [read-only Object REST API and Fabric shortcut](OBJECT_ACCESS.md) ma
 ### Terraform
 
 ```bash
-cd storage/azure-netapp-files
+cd storage/azure-netapp-files/terraform
 terraform init
 terraform plan -var-file=terraform.tfvars.example
 terraform apply -var-file=terraform.tfvars.example
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az deployment group create \

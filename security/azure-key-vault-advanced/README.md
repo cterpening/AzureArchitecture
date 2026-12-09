@@ -1,5 +1,7 @@
 # Azure Key Vault Advanced (Premium + Private Endpoint)
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #183 — Production-grade Key Vault with Premium SKU, private access, and RBAC authorization.
 
 ## Overview

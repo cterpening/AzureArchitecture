@@ -137,12 +137,12 @@ class InventoryTests(unittest.TestCase):
                 old_url: {"http_status": 404}}
         catalog = {"case": {"catalog_id": "case", "path": "network/case", "origin": "unspecified",
                             "source": old_url}}
-        proof = {"catalog_id": "case", "terraform": ["network/case/main.tf"], "bicep": []}
+        proof = {"catalog_id": "case", "terraform": ["network/case/terraform/main.tf"], "bicep": []}
         assessment = {"candidate_paths": ["network/case"], "verified_implementation": proof}
         with tempfile.TemporaryDirectory() as tmp, patch.object(inventory, "ROOT", Path(tmp)):
             folder = Path(tmp) / "network/case"
-            folder.mkdir(parents=True)
-            (folder / "main.tf").write_text("", encoding="utf-8")
+            (folder / "terraform").mkdir(parents=True)
+            (folder / "terraform/main.tf").write_text("", encoding="utf-8")
             (folder / "main.bicep").write_text("", encoding="utf-8")
             def run():
                 return inventory.manifest({url: "A"}, 1, {url: "A"}, {}, 1, catalog, docs, None,
@@ -152,7 +152,7 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual((row["terraform"], row["bicep"]), ("entry_present", "planned"))
             self.assertEqual(row["source_catalog_ids"], [])
             self.assertEqual(data["catalog"][0]["source_status"], "source_not_found")
-            (folder / "main.tf").unlink()
+            (folder / "terraform/main.tf").unlink()
             with self.assertRaises(inventory.Incomplete):
                 run()
 
@@ -197,6 +197,8 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(len(data["articles"]), len(ids))
         self.assertEqual(len(data["catalog"]), data["counts"]["catalog_entries"])
         catalog = {r["catalog_id"]: r for r in data["catalog"]}
+        for row in catalog.values():
+            self.assertEqual(row["entry_points"], inventory.entry_points(row["path"]), row["catalog_id"])
         for r in data["articles"]:
             self.assertTrue(set(r["catalog_ids"]) <= catalog.keys())
             if r["kind"] == "architecture":

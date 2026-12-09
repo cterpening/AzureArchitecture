@@ -1,5 +1,7 @@
 # Azure Spring Apps Standard (v2) — Java Microservices Platform
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Azure Spring Apps is in retirement. Basic and Standard closed to new customers on March 17, 2025. Existing estates should plan migration before March 31, 2028. For a new application, evaluate Azure Container Apps or AKS and review Spring-specific dependencies. [Microsoft retirement and migration guidance](https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/retirement-announcement)
 
 ## Overview
@@ -49,7 +51,7 @@ Key Vault (kv-spring-<env>)          Log Analytics (law-spring-<env>)
 
 ### Terraform
 ```bash
-cd compute/azure-spring-apps-v2
+cd compute/azure-spring-apps-v2/terraform
 terraform init
 terraform fmt
 terraform validate
@@ -58,6 +60,8 @@ terraform apply tfplan
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 ```bash
 az deployment group create \
   --resource-group rg-spring-prod \

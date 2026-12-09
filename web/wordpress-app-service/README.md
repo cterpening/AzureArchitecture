@@ -1,8 +1,10 @@
 # WordPress on Azure App Service
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 **Category:** Web. **Implementation status:** Private App Service and MySQL origin with optional protected Front Door ingress. Both Terraform and Bicep are locally validated.
 
-Run WordPress on a private Linux App Service with Azure Database for MySQL Flexible Server. Both entry points target an existing resource group and use the same WordPress container settings. The private install is suitable for validation before publishing through Front Door. [Microsoft architecture](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-app-service) · [Terraform](main.tf) · [Bicep](bicep/main.bicep) · [Network and credential flow](ARCHITECTURE.md)
+Run WordPress on a private Linux App Service with Azure Database for MySQL Flexible Server. Both entry points target an existing resource group and use the same WordPress container settings. The private install is suitable for validation before publishing through Front Door. [Microsoft architecture](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-app-service) · [Terraform](terraform/main.tf) · [Bicep](bicep/main.bicep) · [Network and credential flow](ARCHITECTURE.md)
 
 | Capability | Default and options |
 | --- | --- |
@@ -30,17 +32,17 @@ Plan for private operator access to the VNet over peering, VPN or a connected ho
 
 Pick one entry point per environment. The following PowerShell 7 commands assume an authenticated deployment identity. Supplying passwords through the environment keeps them out of configuration files. Use a fresh terminal or clear the variables after the operation.
 
-**Terraform.** Copy and edit the sample, set the subscription ID and supply the bootstrap password. Terraform 1.11 or newer passes it through an ephemeral variable to AzureRM's write-only field. Increment `mysql_admin_password_version` when rotating it. [Sample inputs](terraform.tfvars.example)
+**Terraform.** Copy and edit the sample, set the subscription ID and supply the bootstrap password. Terraform 1.11 or newer passes it through an ephemeral variable to AzureRM's write-only field. Increment `mysql_admin_password_version` when rotating it. [Sample inputs](terraform/terraform.tfvars.example)
 
 ```powershell
-Copy-Item terraform.tfvars.example terraform.tfvars
+Copy-Item terraform/terraform.tfvars.example terraform/terraform.tfvars
 $env:ARM_SUBSCRIPTION_ID = az account show --query id -o tsv
 $env:TF_VAR_mysql_admin_password = Read-Host 'MySQL bootstrap password' -MaskInput
-terraform init
-terraform plan
+terraform -chdir=terraform init
+terraform -chdir=terraform plan
 ```
 
-After reviewing the plan, use `terraform apply` to provision the resources.
+After reviewing the plan, use `terraform -chdir=terraform apply` to provision the resources.
 
 **Bicep.** Edit the sample's subscription ID, resource group and vault name. Its secure parameter references a separate Key Vault secret named `mysql-bootstrap-admin-password`. ARM resolves that reference during deployment. Enable the vault for template deployments and grant the deployment identity `Microsoft.KeyVault/vaults/deploy/action`. The web app's two runtime grants exclude this administrator secret. The template also accepts the secure parameter directly when you use another deployment pipeline. [Sample parameters](bicep/main.bicepparam) · [Key Vault deployment references](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/key-vault-parameter)
 
@@ -65,17 +67,17 @@ After review, use `az deployment group create` with the same group and parameter
 
 Both entry points use `mcr.microsoft.com/appsvc/wordpress-debian-php:8.4_20261119.5.tuxprod`. On December 9, 2026, the recommended PHP 8.4 Debian family was published under this dated build tag. Its Linux/amd64 manifest resolved to `sha256:5217f625eb8d3a4543c5583fd5945e8a01b76d9c22fb2668bf23d437f4258809` and exposed port 80. The floating `8.4` tag returned HTTP 404. Before changing `image_tag` / `imageTag`, check the registry manifest, back up files and database, and test themes and plugins against the new build. [Maintainer's image table](https://github.com/Azure/wordpress-linux-appservice) · [Published registry tags](https://mcr.microsoft.com/v2/appsvc/wordpress-debian-php/tags/list)
 
-The article's Blob Storage media offload and static caching are extensions. This starter serves uploaded files from persistent App Service storage. Customer domains, zone-redundant or cross-region failover, restore automation, application telemetry instrumentation, Redis, deployment slots, NSG rules and custom scaling policies also require separate configuration. The site, plan, MySQL, backups, private endpoints and DNS incur charges even during bootstrap. A standby, additional workers, diagnostic ingestion or a Premium Front Door profile add charges. For cleanup, use `terraform destroy` for Terraform resources or remove the dedicated Bicep resources after checking ownership. Preserve the bootstrap vault, its secrets and recovery copies if another service uses them.
+The article's Blob Storage media offload and static caching are extensions. This starter serves uploaded files from persistent App Service storage. Customer domains, zone-redundant or cross-region failover, restore automation, application telemetry instrumentation, Redis, deployment slots, NSG rules and custom scaling policies also require separate configuration. The site, plan, MySQL, backups, private endpoints and DNS incur charges even during bootstrap. A standby, additional workers, diagnostic ingestion or a Premium Front Door profile add charges. For cleanup, use `terraform -chdir=terraform destroy` for Terraform resources or remove the dedicated Bicep resources after checking ownership. Preserve the bootstrap vault, its secrets and recovery copies if another service uses them.
 
 ## Local verification
 
 From this starter directory, run the following with Terraform and the Bicep CLI on PATH. Native tests use a mocked AzureRM provider, a synthetic subscription and disposable credentials.
 
 ```powershell
-terraform fmt -recursive -check
-terraform init -backend=false
-terraform validate
-terraform test
+terraform -chdir=terraform fmt -recursive -check
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 bicep build bicep/main.bicep --stdout | Out-Null
 python bicep/tests/validate.py --bicep bicep -v
 ```

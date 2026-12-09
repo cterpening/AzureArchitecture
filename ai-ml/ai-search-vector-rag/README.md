@@ -1,5 +1,7 @@
 # Azure AI Search Semantic + Vector RAG
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Implements the [Azure AI Search Semantic + Vector RAG](https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview) pattern — Azure AI Search with semantic ranking and vector search capabilities, paired with Azure OpenAI embeddings (text-embedding-3-large) and GPT-4o completion for Retrieval-Augmented Generation (RAG).
@@ -50,7 +52,7 @@ The optional metadata workflow joins file content and author from Blob Storage w
 ## Usage — Terraform
 
 ```bash
-cd ai-ml/ai-search-vector-rag
+cd ai-ml/ai-search-vector-rag/terraform
 terraform init
 terraform plan -var="project_name=myrag" -var="environment=dev"
 terraform apply -var="project_name=myrag" -var="environment=dev"

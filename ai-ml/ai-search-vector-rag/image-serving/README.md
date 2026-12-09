@@ -15,10 +15,10 @@ azurite-blob --blobHost 127.0.0.1 --location /tmp/image-demo-azurite --skipApiVe
 python -m pip install -r image-serving/tests/requirements.txt
 IMAGE_TEST_STORAGE='UseDevelopmentStorage=true' python -m unittest discover -s image-serving/tests -v
 python -m pip check
-terraform fmt -check -recursive
-terraform init -backend=false
-terraform validate
-terraform test
+terraform -chdir=terraform fmt -check -recursive
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 python bicep/tests/validate.py --bicep bicep
 bicep build-params bicep/images-example.bicepparam --stdout
 ```
@@ -35,11 +35,11 @@ Use your own unique names in a copy of the example. Choose one infrastructure fo
 
 ```bash
 # Terraform
-cp images.tfvars.example local-images.tfvars
+cp terraform/images.tfvars.example local-images.tfvars
 # Edit local-images.tfvars, including the actual principal and Foundry resource.
-terraform plan -var-file=local-images.tfvars -out=image.plan
-terraform apply image.plan
-terraform output -json image_settings > image-settings.json
+terraform -chdir=terraform plan -var-file=../local-images.tfvars -out=image.plan
+terraform -chdir=terraform apply image.plan
+terraform -chdir=terraform output -json image_settings > image-settings.json
 ```
 
 ```bash

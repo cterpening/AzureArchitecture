@@ -1,5 +1,7 @@
 # SWIFT Connectivity on Azure
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 This custom starter draws on [SWIFT Alliance Connect Virtual on Azure](https://learn.microsoft.com/en-us/industry/financial-services/architecture/swift-on-azure-vsrx-content) and provides an isolated network topology for SWIFT Alliance Connect Virtual messaging with dedicated HSM for key management, Key Vault Premium, Service Bus Premium for message queuing, and NSG-enforced network segmentation.

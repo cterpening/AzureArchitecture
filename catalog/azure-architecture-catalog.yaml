@@ -105,7 +105,7 @@ entries:
       has_examples: true
       readme_path: integration/event-hubs-functions-performance/README.md
       architecture_path: integration/event-hubs-functions-performance/ARCHITECTURE.md
-      terraform_path: integration/event-hubs-functions-performance/
+      terraform_path: integration/event-hubs-functions-performance/terraform/
       bicep_path: integration/event-hubs-functions-performance/bicep/
       avm_terraform_path: integration/event-hubs-functions-performance/AVM_Terraform/
       avm_bicep_path: integration/event-hubs-functions-performance/AVM_Bicep/
@@ -149,7 +149,7 @@ entries:
       has_examples: true
       readme_path: web/basic-web-application/README.md
       architecture_path: web/basic-web-application/ARCHITECTURE.md
-      terraform_path: web/basic-web-application/
+      terraform_path: web/basic-web-application/terraform/
       bicep_path: web/basic-web-application/bicep/
       avm_terraform_path: web/basic-web-application/AVM_Terraform/
       avm_bicep_path: web/basic-web-application/AVM_Bicep/
@@ -191,7 +191,7 @@ entries:
       has_examples: true
       readme_path: integration/serverless-api/README.md
       architecture_path: integration/serverless-api/ARCHITECTURE.md
-      terraform_path: integration/serverless-api/
+      terraform_path: integration/serverless-api/terraform/
       bicep_path: integration/serverless-api/bicep/
       avm_terraform_path: integration/serverless-api/AVM_Terraform/
       avm_bicep_path: integration/serverless-api/AVM_Bicep/
@@ -234,7 +234,7 @@ entries:
       has_examples: true
       readme_path: web/static-website/README.md
       architecture_path: web/static-website/ARCHITECTURE.md
-      terraform_path: web/static-website/
+      terraform_path: web/static-website/terraform/
       bicep_path: web/static-website/bicep/
       avm_terraform_path: web/static-website/AVM_Terraform/
       avm_bicep_path: web/static-website/AVM_Bicep/
@@ -277,7 +277,7 @@ entries:
       has_examples: true
       readme_path: compute/aks-baseline/README.md
       architecture_path: compute/aks-baseline/ARCHITECTURE.md
-      terraform_path: compute/aks-baseline/
+      terraform_path: compute/aks-baseline/terraform/
       bicep_path: compute/aks-baseline/bicep/
       avm_terraform_path: compute/aks-baseline/AVM_Terraform/
       avm_bicep_path: compute/aks-baseline/AVM_Bicep/
@@ -317,7 +317,7 @@ entries:
       has_examples: true
       readme_path: networking/hub-spoke-topology/README.md
       architecture_path: networking/hub-spoke-topology/ARCHITECTURE.md
-      terraform_path: networking/hub-spoke-topology/
+      terraform_path: networking/hub-spoke-topology/terraform/
       bicep_path: networking/hub-spoke-topology/bicep/
       avm_terraform_path: networking/hub-spoke-topology/AVM_Terraform/
       avm_bicep_path: networking/hub-spoke-topology/AVM_Bicep/
@@ -325,7 +325,7 @@ entries:
       terraform:
         status: offline_passed
         checks: terraform validate and three mock plans
-        test_path: networking/hub-spoke-topology/tests/topology.tftest.hcl
+        test_path: networking/hub-spoke-topology/terraform/tests/topology.tftest.hcl
         evidence_commit: 1715cacadfacfd78b9d29451adf89d8ac6e358d4
       bicep:
         status: offline_passed
@@ -376,7 +376,7 @@ entries:
       has_examples: true
       readme_path: web/multi-region-web-app/README.md
       architecture_path: web/multi-region-web-app/ARCHITECTURE.md
-      terraform_path: web/multi-region-web-app/
+      terraform_path: web/multi-region-web-app/terraform/
       bicep_path: web/multi-region-web-app/bicep/
       avm_terraform_path: web/multi-region-web-app/AVM_Terraform/
       avm_bicep_path: web/multi-region-web-app/AVM_Bicep/
@@ -384,7 +384,7 @@ entries:
       terraform:
         status: offline_passed
         checks: Terraform validate and five mock plans with AzureRM 4.58.0
-        test_path: web/multi-region-web-app/tests/routing.tftest.hcl
+        test_path: web/multi-region-web-app/terraform/tests/routing.tftest.hcl
       bicep:
         status: offline_passed
         checks: Template compilation and sample, runtime, routing and slot assertions
@@ -442,7 +442,7 @@ entries:
       has_examples: true
       readme_path: integration/event-driven-architecture/README.md
       architecture_path: integration/event-driven-architecture/ARCHITECTURE.md
-      terraform_path: integration/event-driven-architecture/
+      terraform_path: integration/event-driven-architecture/terraform/
       bicep_path: integration/event-driven-architecture/bicep/
       avm_terraform_path: integration/event-driven-architecture/AVM_Terraform/
       avm_bicep_path: integration/event-driven-architecture/AVM_Bicep/
@@ -493,7 +493,7 @@ entries:
       has_examples: true
       readme_path: data/data-lake-with-azure-data-lake-storage/README.md
       architecture_path: null
-      terraform_path: data/data-lake-with-azure-data-lake-storage/
+      terraform_path: data/data-lake-with-azure-data-lake-storage/terraform/
       bicep_path: data/data-lake-with-azure-data-lake-storage/bicep/
       avm_terraform_path: data/data-lake-with-azure-data-lake-storage/AVM_Terraform/
       avm_bicep_path: data/data-lake-with-azure-data-lake-storage/AVM_Bicep/
@@ -537,7 +537,7 @@ entries:
       has_examples: true
       readme_path: devops/cicd-pipeline-azure-devops/README.md
       architecture_path: devops/cicd-pipeline-azure-devops/ARCHITECTURE.md
-      terraform_path: devops/cicd-pipeline-azure-devops/
+      terraform_path: devops/cicd-pipeline-azure-devops/terraform/
       bicep_path: devops/cicd-pipeline-azure-devops/bicep/
       avm_terraform_path: devops/cicd-pipeline-azure-devops/AVM_Terraform/
       avm_bicep_path: devops/cicd-pipeline-azure-devops/AVM_Bicep/
@@ -583,7 +583,7 @@ entries:
       has_examples: true
       readme_path: ai-ml/azure-openai-chat-baseline/README.md
       architecture_path: ai-ml/azure-openai-chat-baseline/ARCHITECTURE.md
-      terraform_path: ai-ml/azure-openai-chat-baseline/
+      terraform_path: ai-ml/azure-openai-chat-baseline/terraform/
       bicep_path: ai-ml/azure-openai-chat-baseline/bicep/
       avm_terraform_path: ai-ml/azure-openai-chat-baseline/AVM_Terraform/
       avm_bicep_path: ai-ml/azure-openai-chat-baseline/AVM_Bicep/
@@ -634,7 +634,7 @@ entries:
       has_examples: true
       readme_path: ai-ml/mlops-v2/README.md
       architecture_path: ai-ml/mlops-v2/ARCHITECTURE.md
-      terraform_path: ai-ml/mlops-v2/
+      terraform_path: ai-ml/mlops-v2/terraform/
       bicep_path: ai-ml/mlops-v2/bicep/
       avm_terraform_path: ai-ml/mlops-v2/AVM_Terraform/
       avm_bicep_path: ai-ml/mlops-v2/AVM_Bicep/
@@ -685,7 +685,7 @@ entries:
       has_examples: true
       readme_path: data/real-time-analytics-stream-analytics/README.md
       architecture_path: data/real-time-analytics-stream-analytics/ARCHITECTURE.md
-      terraform_path: data/real-time-analytics-stream-analytics/
+      terraform_path: data/real-time-analytics-stream-analytics/terraform/
       bicep_path: data/real-time-analytics-stream-analytics/bicep/
       avm_terraform_path: data/real-time-analytics-stream-analytics/AVM_Terraform/
       avm_bicep_path: data/real-time-analytics-stream-analytics/AVM_Bicep/
@@ -734,7 +734,7 @@ entries:
       has_examples: true
       readme_path: networking/secure-hybrid-network/README.md
       architecture_path: networking/secure-hybrid-network/ARCHITECTURE.md
-      terraform_path: networking/secure-hybrid-network/
+      terraform_path: networking/secure-hybrid-network/terraform/
       bicep_path: networking/secure-hybrid-network/bicep/
       avm_terraform_path: networking/secure-hybrid-network/AVM_Terraform/
       avm_bicep_path: networking/secure-hybrid-network/AVM_Bicep/
@@ -786,7 +786,7 @@ entries:
       has_examples: true
       readme_path: compute/batch-processing-azure-batch/README.md
       architecture_path: compute/batch-processing-azure-batch/ARCHITECTURE.md
-      terraform_path: compute/batch-processing-azure-batch/
+      terraform_path: compute/batch-processing-azure-batch/terraform/
       bicep_path: compute/batch-processing-azure-batch/bicep/
       avm_terraform_path: compute/batch-processing-azure-batch/AVM_Terraform/
       avm_bicep_path: compute/batch-processing-azure-batch/AVM_Bicep/
@@ -840,7 +840,7 @@ entries:
       has_examples: true
       readme_path: integration/api-gateway-application-gateway/README.md
       architecture_path: integration/api-gateway-application-gateway/ARCHITECTURE.md
-      terraform_path: integration/api-gateway-application-gateway/
+      terraform_path: integration/api-gateway-application-gateway/terraform/
       bicep_path: integration/api-gateway-application-gateway/bicep/
       avm_terraform_path: integration/api-gateway-application-gateway/AVM_Terraform/
       avm_bicep_path: integration/api-gateway-application-gateway/AVM_Bicep/
@@ -886,7 +886,7 @@ entries:
       has_architecture_doc: false
       has_examples: false
       readme_path: industry/iot-hub-architecture/README.md
-      terraform_path: industry/iot-hub-architecture/
+      terraform_path: industry/iot-hub-architecture/terraform/
       bicep_path: industry/iot-hub-architecture/bicep/
       avm_bicep_path: industry/iot-hub-architecture/AVM_Bicep/
     tags:
@@ -934,7 +934,7 @@ entries:
       has_architecture_doc: true
       has_examples: false
       readme_path: industry/sap-on-azure/README.md
-      terraform_path: industry/sap-on-azure/
+      terraform_path: industry/sap-on-azure/terraform/
       bicep_path: industry/sap-on-azure/bicep/
       avm_terraform_path: industry/sap-on-azure/AVM_Terraform/
       avm_bicep_path: industry/sap-on-azure/AVM_Bicep/
@@ -984,7 +984,7 @@ entries:
       has_examples: false
       readme_path: industry/azure-arc/README.md
       architecture_path: industry/azure-arc/ARCHITECTURE.md
-      terraform_path: industry/azure-arc/
+      terraform_path: industry/azure-arc/terraform/
       bicep_path: industry/azure-arc/bicep/
       avm_bicep_path: industry/azure-arc/AVM_Bicep/
     tags:
@@ -1037,7 +1037,7 @@ entries:
       has_examples: false
       readme_path: industry/gaming-backend/README.md
       architecture_path: industry/gaming-backend/ARCHITECTURE.md
-      terraform_path: industry/gaming-backend/
+      terraform_path: industry/gaming-backend/terraform/
       bicep_path: industry/gaming-backend/bicep/
       avm_terraform_path: industry/gaming-backend/AVM_Terraform/
       avm_bicep_path: industry/gaming-backend/AVM_Bicep/
@@ -1095,7 +1095,7 @@ entries:
       has_examples: false
       readme_path: security/zero-trust-network-firewall/README.md
       architecture_path: security/zero-trust-network-firewall/ARCHITECTURE.md
-      terraform_path: security/zero-trust-network-firewall/
+      terraform_path: security/zero-trust-network-firewall/terraform/
       bicep_path: security/zero-trust-network-firewall/bicep/
       has_terraform: true
       has_bicep: true
@@ -1159,7 +1159,7 @@ entries:
       has_examples: false
       readme_path: compute/aks-microservices-service-mesh/README.md
       architecture_path: compute/aks-microservices-service-mesh/ARCHITECTURE.md
-      terraform_path: compute/aks-microservices-service-mesh/
+      terraform_path: compute/aks-microservices-service-mesh/terraform/
       bicep_path: compute/aks-microservices-service-mesh/bicep/
       has_terraform: true
       has_bicep: true
@@ -1213,7 +1213,7 @@ entries:
       has_examples: false
       readme_path: compute/aks-secure-baseline-pci/README.md
       architecture_path: compute/aks-secure-baseline-pci/ARCHITECTURE.md
-      terraform_path: compute/aks-secure-baseline-pci/
+      terraform_path: compute/aks-secure-baseline-pci/terraform/
       bicep_path: compute/aks-secure-baseline-pci/bicep/
       has_terraform: true
       has_bicep: true
@@ -1270,7 +1270,7 @@ entries:
       has_examples: false
       readme_path: ai-ml/aks-azure-ai-foundry/README.md
       architecture_path: ai-ml/aks-azure-ai-foundry/ARCHITECTURE.md
-      terraform_path: ai-ml/aks-azure-ai-foundry/
+      terraform_path: ai-ml/aks-azure-ai-foundry/terraform/
       bicep_path: ai-ml/aks-azure-ai-foundry/bicep/
       has_terraform: true
       has_bicep: true
@@ -1326,7 +1326,7 @@ entries:
       has_examples: false
       readme_path: ai-ml/azure-ai-foundry-agent-baseline/README.md
       architecture_path: ai-ml/azure-ai-foundry-agent-baseline/ARCHITECTURE.md
-      terraform_path: ai-ml/azure-ai-foundry-agent-baseline/
+      terraform_path: ai-ml/azure-ai-foundry-agent-baseline/terraform/
       bicep_path: ai-ml/azure-ai-foundry-agent-baseline/bicep/
       has_terraform: true
       has_bicep: true
@@ -1381,7 +1381,7 @@ entries:
       has_examples: false
       readme_path: ai-ml/azure-ai-foundry-rag/README.md
       architecture_path: ai-ml/azure-ai-foundry-rag/ARCHITECTURE.md
-      terraform_path: ai-ml/azure-ai-foundry-rag/
+      terraform_path: ai-ml/azure-ai-foundry-rag/terraform/
       bicep_path: ai-ml/azure-ai-foundry-rag/bicep/
       has_terraform: true
       has_bicep: true
@@ -1436,7 +1436,7 @@ entries:
       has_examples: false
       readme_path: networking/private-endpoint-hub/README.md
       architecture_path: networking/private-endpoint-hub/ARCHITECTURE.md
-      terraform_path: networking/private-endpoint-hub/
+      terraform_path: networking/private-endpoint-hub/terraform/
       bicep_path: networking/private-endpoint-hub/bicep/
       has_terraform: true
       has_bicep: true
@@ -1491,7 +1491,7 @@ entries:
       has_examples: false
       readme_path: compute/container-apps-microservices/README.md
       architecture_path: compute/container-apps-microservices/ARCHITECTURE.md
-      terraform_path: compute/container-apps-microservices/
+      terraform_path: compute/container-apps-microservices/terraform/
       bicep_path: compute/container-apps-microservices/bicep/
       has_terraform: true
       has_bicep: true
@@ -1546,7 +1546,7 @@ entries:
       has_examples: false
       readme_path: integration/apim-developer-portal/README.md
       architecture_path: integration/apim-developer-portal/ARCHITECTURE.md
-      terraform_path: integration/apim-developer-portal/
+      terraform_path: integration/apim-developer-portal/terraform/
       bicep_path: integration/apim-developer-portal/bicep/
       has_terraform: true
       has_bicep: true
@@ -1598,7 +1598,7 @@ entries:
       has_examples: false
       readme_path: compute/azure-virtual-desktop/README.md
       architecture_path: compute/azure-virtual-desktop/ARCHITECTURE.md
-      terraform_path: compute/azure-virtual-desktop/
+      terraform_path: compute/azure-virtual-desktop/terraform/
       bicep_path: compute/azure-virtual-desktop/bicep/
       has_terraform: true
       has_bicep: true
@@ -1651,7 +1651,7 @@ entries:
       has_examples: false
       readme_path: data/cosmos-db-multi-region/README.md
       architecture_path: data/cosmos-db-multi-region/ARCHITECTURE.md
-      terraform_path: data/cosmos-db-multi-region/
+      terraform_path: data/cosmos-db-multi-region/terraform/
       bicep_path: data/cosmos-db-multi-region/bicep/
       has_terraform: true
       has_bicep: true
@@ -1704,7 +1704,7 @@ entries:
       has_examples: false
       readme_path: data/synapse-analytics-end-to-end/README.md
       architecture_path: data/synapse-analytics-end-to-end/ARCHITECTURE.md
-      terraform_path: data/synapse-analytics-end-to-end/
+      terraform_path: data/synapse-analytics-end-to-end/terraform/
       bicep_path: data/synapse-analytics-end-to-end/bicep/
       has_terraform: true
       has_bicep: true
@@ -1757,7 +1757,7 @@ entries:
       has_examples: false
       readme_path: integration/service-bus-messaging/README.md
       architecture_path: integration/service-bus-messaging/ARCHITECTURE.md
-      terraform_path: integration/service-bus-messaging/
+      terraform_path: integration/service-bus-messaging/terraform/
       bicep_path: integration/service-bus-messaging/bicep/
       has_terraform: true
       has_bicep: true
@@ -1792,7 +1792,7 @@ entries:
       has_examples: true
       readme_path: web/app-service-landing-zone/README.md
       architecture_path: web/app-service-landing-zone/ARCHITECTURE.md
-      terraform_path: web/app-service-landing-zone/
+      terraform_path: web/app-service-landing-zone/terraform/
       bicep_path: web/app-service-landing-zone/bicep/
       has_terraform: true
       has_bicep: true
@@ -1802,7 +1802,7 @@ entries:
       terraform:
         status: offline_passed
         checks: Terraform validate and two mock plans with AzureRM 4.58.0
-        test_path: web/app-service-landing-zone/tests/landing-zone.tftest.hcl
+        test_path: web/app-service-landing-zone/terraform/tests/landing-zone.tftest.hcl
       bicep:
         status: offline_passed
         checks: Template and sample parameter compilation plus runtime and resource assertions
@@ -1854,7 +1854,7 @@ entries:
       has_examples: false
       readme_path: database/sql-managed-instance/README.md
       architecture_path: database/sql-managed-instance/ARCHITECTURE.md
-      terraform_path: database/sql-managed-instance/
+      terraform_path: database/sql-managed-instance/terraform/
       bicep_path: database/sql-managed-instance/bicep/
       has_terraform: true
       has_bicep: true
@@ -1897,7 +1897,7 @@ entries:
       has_examples: true
       readme_path: data/microsoft-fabric-analytics/README.md
       architecture_path: data/microsoft-fabric-analytics/ARCHITECTURE.md
-      terraform_path: data/microsoft-fabric-analytics/
+      terraform_path: data/microsoft-fabric-analytics/terraform/
       bicep_path: data/microsoft-fabric-analytics/bicep/
       has_terraform: true
       has_bicep: true
@@ -1935,7 +1935,7 @@ entries:
       has_examples: false
       readme_path: compute/azure-red-hat-openshift/README.md
       architecture_path: compute/azure-red-hat-openshift/ARCHITECTURE.md
-      terraform_path: compute/azure-red-hat-openshift/
+      terraform_path: compute/azure-red-hat-openshift/terraform/
       bicep_path: compute/azure-red-hat-openshift/bicep/
       has_terraform: true
       has_bicep: true
@@ -8261,14 +8261,14 @@ entries:
     implementation:
       readme_path: networking/ipv6-dual-stack/README.md
       type: terraform,bicep
-      terraform_path: networking/ipv6-dual-stack/main.tf
+      terraform_path: networking/ipv6-dual-stack/terraform/main.tf
       bicep_path: networking/ipv6-dual-stack/bicep/main.bicep
       avm_terraform_path: networking/ipv6-dual-stack/AVM_Terraform/
       avm_bicep_path: networking/ipv6-dual-stack/AVM_Bicep/
     verification:
       terraform:
         status: offline_passed
-        test_path: networking/ipv6-dual-stack/tests/topology.tftest.hcl
+        test_path: networking/ipv6-dual-stack/terraform/tests/topology.tftest.hcl
         evidence_commit: d10a372d5a242c7ec41e182fd861e46bcc745c4b
       bicep:
         status: offline_passed
@@ -8295,14 +8295,14 @@ entries:
     implementation:
       readme_path: web/wordpress-app-service/README.md
       type: terraform,bicep
-      terraform_path: web/wordpress-app-service/main.tf
+      terraform_path: web/wordpress-app-service/terraform/main.tf
       bicep_path: web/wordpress-app-service/bicep/main.bicep
       avm_bicep_path: web/wordpress-app-service/AVM_Bicep/
       avm_terraform_path: web/wordpress-app-service/AVM_Terraform/
     verification:
       terraform:
         status: offline_passed
-        test_path: web/wordpress-app-service/tests/wordpress.tftest.hcl
+        test_path: web/wordpress-app-service/terraform/tests/wordpress.tftest.hcl
         evidence_commit: e8058a232c3c2c2a2a9908334e7708fbd9ca2fbe
       bicep:
         status: offline_passed
@@ -8329,14 +8329,14 @@ entries:
     implementation:
       readme_path: database/event-driven-redis-cosmos/README.md
       type: terraform,bicep
-      terraform_path: database/event-driven-redis-cosmos/main.tf
+      terraform_path: database/event-driven-redis-cosmos/terraform/main.tf
       bicep_path: database/event-driven-redis-cosmos/bicep/main.bicep
       avm_bicep_path: database/event-driven-redis-cosmos/AVM_Bicep/
       avm_terraform_path: database/event-driven-redis-cosmos/AVM_Terraform/
     verification:
       terraform:
         status: offline_passed
-        test_path: database/event-driven-redis-cosmos/tests/infra.tftest.hcl
+        test_path: database/event-driven-redis-cosmos/terraform/tests/infra.tftest.hcl
         evidence_commit: 8fcd0ec95f2f3b9ca68160d61b55992df7102a6a
       bicep:
         status: offline_passed
@@ -8363,13 +8363,13 @@ entries:
     implementation:
       readme_path: web/wordpress-aks/README.md
       type: terraform,bicep
-      terraform_path: web/wordpress-aks/main.tf
+      terraform_path: web/wordpress-aks/terraform/main.tf
       bicep_path: web/wordpress-aks/bicep/main.bicep
       avm_terraform_path: web/wordpress-aks/AVM_Terraform/
     verification:
       terraform:
         status: offline_passed
-        test_path: web/wordpress-aks/tests/wordpress.tftest.hcl
+        test_path: web/wordpress-aks/terraform/tests/wordpress.tftest.hcl
         evidence_commit: e8058a232c3c2c2a2a9908334e7708fbd9ca2fbe
       bicep:
         status: offline_passed
@@ -8392,14 +8392,14 @@ entries:
     implementation:
       readme_path: ai-ml/basic-foundry-chat/README.md
       type: terraform,bicep
-      terraform_path: ai-ml/basic-foundry-chat/main.tf
+      terraform_path: ai-ml/basic-foundry-chat/terraform/main.tf
       bicep_path: ai-ml/basic-foundry-chat/bicep/main.bicep
       avm_bicep_path: ai-ml/basic-foundry-chat/AVM_Bicep/
       avm_terraform_path: ai-ml/basic-foundry-chat/AVM_Terraform/
     verification:
       terraform:
         status: offline_passed
-        test_path: ai-ml/basic-foundry-chat/tests/chat.tftest.hcl
+        test_path: ai-ml/basic-foundry-chat/terraform/tests/chat.tftest.hcl
         evidence_commit: 06af8710d70ab426dcca307c145b701f9a5b8cec
       bicep:
         status: offline_passed
@@ -8425,12 +8425,12 @@ entries:
     description: "A classical application compiles a parity circuit to QIR and submits, resumes and retrieves Azure Quantum jobs. The starter provisions a workspace with IonQ and dedicated identity-scoped storage. Separate HPC/GPU orchestration and hardware evaluation remain open."
     implementation:
       type: terraform,bicep
-      terraform_path: compute/quantum-classical-integration/main.tf
+      terraform_path: compute/quantum-classical-integration/terraform/main.tf
       bicep_path: compute/quantum-classical-integration/bicep/main.bicep
     verification:
       terraform:
         status: offline_passed
-        test_path: compute/quantum-classical-integration/tests/workspace.tftest.hcl
+        test_path: compute/quantum-classical-integration/terraform/tests/workspace.tftest.hcl
         evidence_commit: 685897d7d86e2eb56d309d278a6664a22e4aa3e3
       bicep:
         status: offline_passed
@@ -8449,14 +8449,14 @@ entries:
     implementation:
       readme_path: database/cache-aside-redis-postgresql/README.md
       type: terraform,bicep
-      terraform_path: database/cache-aside-redis-postgresql/main.tf
+      terraform_path: database/cache-aside-redis-postgresql/terraform/main.tf
       bicep_path: database/cache-aside-redis-postgresql/bicep/main.bicep
       avm_terraform_path: database/cache-aside-redis-postgresql/AVM_Terraform/
       avm_bicep_path: database/cache-aside-redis-postgresql/AVM_Bicep/
     verification:
       terraform:
         status: offline_passed
-        test_path: database/cache-aside-redis-postgresql/tests/infra.tftest.hcl
+        test_path: database/cache-aside-redis-postgresql/terraform/tests/infra.tftest.hcl
         evidence_commit: b3313d8f94bf5de234d803d6ea1f1b0fba416573
       bicep:
         status: offline_passed
@@ -8483,14 +8483,14 @@ entries:
     implementation:
       readme_path: governance/azure-sandbox/README.md
       type: terraform,bicep
-      terraform_path: governance/azure-sandbox/main.tf
+      terraform_path: governance/azure-sandbox/terraform/main.tf
       bicep_path: governance/azure-sandbox/bicep/main.bicep
       avm_terraform_path: governance/azure-sandbox/AVM_Terraform/
       avm_bicep_path: governance/azure-sandbox/AVM_Bicep/
     verification:
       terraform:
         status: offline_passed
-        test_path: governance/azure-sandbox/tests/sandbox.tftest.hcl
+        test_path: governance/azure-sandbox/terraform/tests/sandbox.tftest.hcl
         evidence_commit: 8e13f070e0a789c290231561c0c419c34d74d2ab
       bicep:
         status: offline_passed
@@ -8517,14 +8517,14 @@ entries:
     implementation:
       readme_path: database/write-through-redis-sql/README.md
       type: terraform,bicep
-      terraform_path: database/write-through-redis-sql/main.tf
+      terraform_path: database/write-through-redis-sql/terraform/main.tf
       bicep_path: database/write-through-redis-sql/bicep/main.bicep
       avm_terraform_path: database/write-through-redis-sql/AVM_Terraform/
       avm_bicep_path: database/write-through-redis-sql/AVM_Bicep/
     verification:
       terraform:
         status: offline_passed
-        test_path: database/write-through-redis-sql/tests/infra.tftest.hcl
+        test_path: database/write-through-redis-sql/terraform/tests/infra.tftest.hcl
         evidence_commit: fb0da4991e73ceed8d132c5412b10a55fa1bd891
       bicep:
         status: offline_passed
@@ -8551,14 +8551,14 @@ entries:
     implementation:
       readme_path: web/moodle-netapp-files/README.md
       type: terraform,bicep
-      terraform_path: web/moodle-netapp-files/main.tf
+      terraform_path: web/moodle-netapp-files/terraform/main.tf
       bicep_path: web/moodle-netapp-files/bicep/main.bicep
       avm_terraform_path: web/moodle-netapp-files/AVM_Terraform/
       avm_bicep_path: web/moodle-netapp-files/AVM_Bicep/
     verification:
       terraform:
         status: offline_passed
-        test_path: web/moodle-netapp-files/tests/moodle.tftest.hcl
+        test_path: web/moodle-netapp-files/terraform/tests/moodle.tftest.hcl
         evidence_commit: dd5f1b667ee3671582dee66d7895c5274eeacd2a
       bicep:
         status: offline_passed

@@ -1,5 +1,7 @@
 # Cross-Region AKS Disaster Recovery
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 **Pattern #267** | Category: `disaster-recovery` | CAF-compliant
 
 ## Overview
@@ -51,9 +53,9 @@ The optional private blue-green variant adds independent cluster versions and a 
 ## Usage
 
 ```bash
-terraform init
-terraform plan -var="environment=prod" -var="owner=sre-team"
-terraform apply
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var="environment=prod" -var="owner=sre-team"
+terraform -chdir=terraform apply
 ```
 
 ## Variables
@@ -86,9 +88,9 @@ Deploy the application and its HTTPS `/health` endpoint in each cluster first. T
 
 Earlier versions of this starter assigned both regional resource groups the same subscription-wide name. The primary name and Terraform addresses are preserved. The default secondary name is now `rg-aks-cross-region-secondary-<environment>`. Set `secondary_resource_group_name` when an existing estate already uses a distinct secondary group name, and import that group at `azurerm_resource_group.secondary` if needed.
 
-Before upgrading a partially applied stack, back up the state and compare the Azure IDs reported by `terraform state show azurerm_resource_group.primary` and `terraform state show azurerm_resource_group.secondary`. If both addresses track the same Azure group, keep the primary address and detach the duplicate secondary state entry using `terraform state rm azurerm_resource_group.secondary`. This state operation leaves the Azure group intact. Review the next plan for creation of the distinct secondary group. Moving a cluster out of the original group through Terraform can require replacement. Migrate its application and data before that replacement and verify the primary group is retained.
+Before upgrading a partially applied stack, back up the state and compare the Azure IDs reported by `terraform -chdir=terraform state show azurerm_resource_group.primary` and `terraform -chdir=terraform state show azurerm_resource_group.secondary`. If both addresses track the same Azure group, keep the primary address and detach the duplicate secondary state entry using `terraform -chdir=terraform state rm azurerm_resource_group.secondary`. This state operation leaves the Azure group intact. Review the next plan for creation of the distinct secondary group. Moving a cluster out of the original group through Terraform can require replacement. Migrate its application and data before that replacement and verify the primary group is retained.
 
-The normal Terraform suite tests both region names, explicit overrides, opt-out and Traffic Manager priorities. `python tests/check_registry_access.py --terraform <executable> --plugin-dir <offline-provider-mirror>` checks both registry authorization modes and both kubelet principals against synthetic ARM responses.
+The normal Terraform suite tests both region names, explicit overrides, opt-out and Traffic Manager priorities. `python terraform/tests/check_registry_access.py --terraform <executable> --plugin-dir <offline-provider-mirror>` checks both registry authorization modes and both kubelet principals against synthetic ARM responses.
 
 ## Terraform with Azure Verified Modules
 

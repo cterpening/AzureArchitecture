@@ -1,5 +1,7 @@
 # Pattern #110 — Azure Monitor Baseline
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Azure Monitor baseline with Log Analytics workspace, Application Insights, action group,
@@ -18,7 +20,7 @@ DevOps / Observability
 
 ## Implementation Status
 
-| Layer        | Terraform (`main.tf`) | Bicep (`bicep/main.bicep`) |
+| Layer        | Terraform (`terraform/main.tf`) | Bicep (`bicep/main.bicep`) |
 |--------------|:---------------------:|:--------------------------:|
 | IaC          | ✅                    | ✅                         |
 | README       | ✅                    | ✅                         |

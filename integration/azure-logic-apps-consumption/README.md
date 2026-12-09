@@ -1,5 +1,7 @@
 # Azure Logic Apps Consumption
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #214 — Azure Logic Apps Consumption plan workflow with system-assigned identity and Log Analytics.
 
 ## Resources Deployed
@@ -12,9 +14,9 @@ Pattern #214 — Azure Logic Apps Consumption plan workflow with system-assigned
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## Terraform with Azure Verified Modules

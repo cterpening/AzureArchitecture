@@ -19,11 +19,14 @@ Thank you for contributing. This document covers everything needed to add a patt
 
 ```
 <category>/<pattern-slug>/
-  main.tf                  # Required — triggers pattern discovery by caf-scan.ps1
-  variables.tf             # Input variables with sane defaults
-  locals.tf                # Computed names, tag map
-  outputs.tf               # Useful resource IDs / endpoints
-  monitoring.tf            # Log Analytics + diagnostic settings (if split out)
+  terraform/
+    main.tf                # Entry point for the native Terraform configuration
+    variables.tf           # Input variables with sane defaults
+    locals.tf              # Computed names, tag map
+    outputs.tf             # Useful resource IDs / endpoints
+    monitoring.tf          # Log Analytics + diagnostic settings (if split out)
+    terraform.tfvars.example
+    tests/                 # Terraform mock-plan suites
   README.md                # What the pattern does, when to use it
   ARCHITECTURE.md          # Diagram + design decisions
   assessment/
@@ -68,11 +71,11 @@ Use lowercase kebab-case matching the Azure service or scenario name. Keep it sh
 $cat  = "compute"          # category
 $slug = "my-new-pattern"   # slug
 
-New-Item -ItemType Directory "$cat/$slug/assessment"
+New-Item -ItemType Directory "$cat/$slug/terraform", "$cat/$slug/assessment"
 Copy-Item "_template/assessment/CAF_ASSESSMENT.md" "$cat/$slug/assessment/"
 ```
 
-### 3. Write `main.tf`
+### 3. Write `terraform/main.tf`
 
 A minimal compliant `main.tf` must contain at minimum:
 

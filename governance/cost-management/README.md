@@ -1,5 +1,7 @@
 # Azure Cost Management + Budgets
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 ## Summary
 Azure Cost Management budget scoped to a resource group with 80% Forecasted and 100% Actual threshold alerts via email notification.
 
@@ -26,7 +28,7 @@ A monthly budget is created at resource group scope. Two notifications are confi
 
 ## Usage
 ```bash
-cd governance/cost-management
+cd governance/cost-management/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```

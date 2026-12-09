@@ -1,5 +1,7 @@
 # Azure Deployment Environments
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #165 — Self-service cloud environments for development teams using Azure Deployment Environments.
 
 ## Overview
@@ -25,10 +27,10 @@ Azure Deployment Environments enables development teams to quickly create app in
 
 ### Terraform
 ```bash
-cp terraform.tfvars.example terraform.tfvars
-terraform init
-terraform plan
-terraform apply
+cp terraform/terraform.tfvars.example terraform/terraform.tfvars
+terraform -chdir=terraform init
+terraform -chdir=terraform plan
+terraform -chdir=terraform apply
 ```
 
 ### Bicep

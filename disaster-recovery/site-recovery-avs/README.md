@@ -1,5 +1,7 @@
 # Azure Site Recovery for AVS
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #241 — Deploy Azure Site Recovery infrastructure (RSV, replication policy, fabrics, protection containers, and container mapping) for disaster recovery of AVS VMware workloads to a secondary region.
 
 ## Resources
@@ -17,9 +19,9 @@ Pattern #241 — Deploy Azure Site Recovery infrastructure (RSV, replication pol
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## CAF Tags

@@ -1,5 +1,7 @@
 # Privileged Identity Management (PIM)
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 **Pattern #269** | Category: `security` | CAF-compliant
 
 ## Overview
@@ -57,9 +59,9 @@ Supporting Infrastructure:
 ## Usage
 
 ```bash
-terraform init
-terraform plan -var="environment=prod" -var="owner=security-team"
-terraform apply
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var="environment=prod" -var="owner=security-team"
+terraform -chdir=terraform apply
 ```
 
 After deploying infrastructure, configure PIM in the Azure portal:

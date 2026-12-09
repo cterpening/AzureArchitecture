@@ -247,7 +247,7 @@ Terraform CLI 1.17.3 was verified against HashiCorp’s published Windows checks
 
 ## 2026-12-09 | Final local repository audit and policy scope
 
-In the Entra starter, both infrastructure formats now assign the tag Deny only to the starter resource group. Two compiled Bicep snapshots verified the full assignment and definition IDs. Two Terraform mock plans passed on the baseline and on the current candidate providers. An earlier subscription assignment requires separate review before adoption. The SQL Basic metric in the basic web application passed three Terraform plans with AzureRM 4.58.0 and 5.16.0. [Policy and adoption guide](security/pim-conditional-access/README.md) · [SQL monitoring test](web/basic-web-application/tests/basic-web.tftest.hcl)
+In the Entra starter, both infrastructure formats now assign the tag Deny only to the starter resource group. Two compiled Bicep snapshots verified the full assignment and definition IDs. Two Terraform mock plans passed on the baseline and on the current candidate providers. An earlier subscription assignment requires separate review before adoption. The SQL Basic metric in the basic web application passed three Terraform plans with AzureRM 4.58.0 and 5.16.0. [Policy and adoption guide](security/pim-conditional-access/README.md) · [SQL monitoring test](web/basic-web-application/terraform/tests/basic-web.tftest.hcl)
 
 All 283 checked-in Terraform roots passed formatting, initialization and schema validation. The audit counted 676 passing mock-plan cases and verified all input fingerprints. Six AKS roots have partial coverage. Bicep compiled 377 active files and passed 59 starter suites. The 106 Terraform example inputs and all 279 CAF scans passed. The combined Python suite passed 59 tests and 45 subtests. The file checker examined 6,040 tracked files with zero parse errors or unresolved local links. [Full audit and local commands](catalog/repository-audit.md)
 
@@ -257,7 +257,7 @@ The Terraform audit and provider comparison now handle long Windows paths during
 
 ## 2026-12-09 | Stream Analytics diagnostic metrics
 
-The Stream Analytics starter pins AzureRM 5.16.0 and uses `enabled_metric` to export `AllMetrics`. Its two mock plans check the default log and metric categories and the monitoring opt-out. The README covers upgrades from deployed 3.x configurations. [Starter and upgrade notes](data/stream-analytics/README.md) · [Monitoring tests](data/stream-analytics/tests/monitoring.tftest.hcl)
+The Stream Analytics starter pins AzureRM 5.16.0 and uses `enabled_metric` to export `AllMetrics`. Its two mock plans check the default log and metric categories and the monitoring opt-out. The README covers upgrades from deployed 3.x configurations. [Starter and upgrade notes](data/stream-analytics/README.md) · [Monitoring tests](data/stream-analytics/terraform/tests/monitoring.tftest.hcl)
 
 With Terraform 1.13.5, the single-root `scripts/audit-terraform.py` run passed formatting, backend-disabled initialization, validation and both mock plans. Running `scripts/compare-provider-versions.py --root data/stream-analytics --candidate hashicorp/azurerm=4.58.0` also passed validation and both plans. Changing the metric category in a disposable copy failed the default assertion on 5.16.0, and the opt-out case still passed.
 

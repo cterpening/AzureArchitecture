@@ -1,5 +1,7 @@
 # Azure Virtual WAN — Hub-Spoke with vWAN
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 This pattern deploys an Azure Virtual WAN with a Standard-tier hub, VPN Gateway, optional ExpressRoute Gateway, and two spoke virtual networks connected to the hub. It implements the Microsoft Azure Architecture Center hub-spoke-vWAN reference architecture, providing fully managed transit routing between spokes and into on-premises networks.
 
@@ -63,7 +65,7 @@ Virtual WAN simplifies hub-spoke networking by offloading transit routing to the
 ## Deployment
 
 ```bash
-cd networking/virtual-wan
+cd networking/virtual-wan/terraform
 terraform init
 terraform plan -out=tfplan
 terraform apply tfplan
@@ -95,6 +97,8 @@ terraform apply tfplan
 Terraform now sends VPN gateway telemetry to the monitoring workspace. Retargeting an existing hub setting can plan replacement. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)
 
 ## Bicep deployment
+
+Run this example from the starter folder containing this README.
 
 Use the [Bicep entry point](bicep/main.bicep) in a dedicated resource group. The Standard WAN, regional hub, VPN gateway and two VNet connections deploy by default. `enableExpressRouteGateway` adds a billable hub ExpressRoute gateway. `enableMonitoring=false` omits its workspace, monitoring identity and VPN diagnostics. Connect a branch site or an existing circuit separately. Preview with `az deployment group what-if --resource-group <group> --template-file bicep/main.bicep`. For the local contract run `python bicep/tests/validate.py --bicep <cli>` from this folder.
 

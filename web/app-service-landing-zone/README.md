@@ -1,5 +1,7 @@
 # Azure App Service Landing Zone
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 > **Source**: [Azure Architecture Center — App Service baseline architecture](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant)
 > **Category**: Web
 > **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
@@ -34,18 +36,18 @@ Both entry points select Node.js 24 LTS on one Linux app. Terraform sets `node_v
 
 | | Entry point | Sample inputs | Check from this directory |
 | --- | --- | --- | --- |
-| Terraform | [Root module](main.tf) and [Linux app](app-service-landing-zone.tf) | [Example variables](terraform.tfvars.example) | `terraform init -backend=false`, `terraform validate`, then `terraform test` |
+| Terraform | [Root module](terraform/main.tf) and [Linux app](terraform/app-service-landing-zone.tf) | [Example variables](terraform/terraform.tfvars.example) | `terraform -chdir=terraform init -backend=false`, `terraform -chdir=terraform validate`, then `terraform -chdir=terraform test` |
 | Bicep | [Group-scoped template](bicep/main.bicep) | [Example parameters](bicep/main.bicepparam) | `python bicep/tests/validate.py` with Bicep CLI on PATH, or pass `--bicep <executable>` |
 
 Terraform's configuration declares CLI 1.3.0 or newer. Mock providers require 1.7+, and this suite's plan-time subnet ID override requires 1.11+. The mock plans cover the default and monitoring-disabled app. The Bicep checks compile the template and example parameters and inspect the Linux runtime, plan SKU, HTTPS, identity and subnet dependencies. Cloud-specific policies, runtime availability and application startup require separate verification.
 
 ## Preview and cleanup
 
-Terraform creates a resource group in East US 2 by default. Bicep uses an existing group and defaults to its location. For a real preview, authenticate to the intended subscription. Terraform needs permission to read the target resources and may need subscription-level provider registration rights. Set `ARM_SUBSCRIPTION_ID` for AzureRM 4.x. Where providers are centrally registered, have the administrator register the required namespaces and use `ARM_RESOURCE_PROVIDER_REGISTRATIONS=none`. Before upgrading existing state from 3.x, back it up, run `terraform init -upgrade` with the same backend and workspace, then review `terraform plan` with the deployment's existing variable values. The existing identity state move is preserved. For a new isolated preview, customize the example and use `terraform plan -var-file=terraform.tfvars.example`. [AzureRM 4 upgrade guide](https://registry.terraform.io/providers/hashicorp/azurerm/4.58.0/docs/guides/4.0-upgrade-guide)
+Terraform creates a resource group in East US 2 by default. Bicep uses an existing group and defaults to its location. For a real preview, authenticate to the intended subscription. Terraform needs permission to read the target resources and may need subscription-level provider registration rights. Set `ARM_SUBSCRIPTION_ID` for AzureRM 4.x. Where providers are centrally registered, have the administrator register the required namespaces and use `ARM_RESOURCE_PROVIDER_REGISTRATIONS=none`. Before upgrading existing state from 3.x, back it up, run `terraform -chdir=terraform init -upgrade` with the same backend and workspace, then review `terraform -chdir=terraform plan` with the deployment's existing variable values. The existing identity state move is preserved. For a new isolated preview, customize the example and use `terraform -chdir=terraform plan -var-file=terraform.tfvars.example`. [AzureRM 4 upgrade guide](https://registry.terraform.io/providers/hashicorp/azurerm/4.58.0/docs/guides/4.0-upgrade-guide)
 
 For Bicep, run `az deployment group what-if --resource-group <dedicated-test-group> --parameters bicep/main.bicepparam`. Both formats default to a billable P1v3 plan and monitoring. The Bicep example selects the larger P2v3 SKU to exercise the override.
 
-After a separately authorized test deployment, review `terraform plan -destroy` using the same backend, workspace and variable values as that deployment before destroying Terraform resources. For Bicep, check the dedicated test group's contents before deleting that group. Both templates enable Key Vault purge protection with 90-day retention, which can prevent immediate name reuse.
+After a separately authorized test deployment, review `terraform -chdir=terraform plan -destroy` using the same backend, workspace and variable values as that deployment before destroying Terraform resources. For Bicep, check the dedicated test group's contents before deleting that group. Both templates enable Key Vault purge protection with 90-day retention, which can prevent immediate name reuse.
 
 ## References
 

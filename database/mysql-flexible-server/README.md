@@ -1,5 +1,7 @@
 # Azure Database for MySQL Flexible Server
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 This pattern provisions a production-ready Azure Database for MySQL Flexible Server instance. It includes granular database engine configuration (`require_secure_transport = ON` and optimized `innodb_buffer_pool_size`), configurable SameZone High Availability, automated 7-day backups, a dedicated utf8mb4 database, and diagnostic logging (Slow Query Logs and Audit Logs) streaming to Log Analytics.
@@ -46,7 +48,7 @@ This pattern provisions a production-ready Azure Database for MySQL Flexible Ser
 ### Terraform
 
 ```bash
-cd database/mysql-flexible-server
+cd database/mysql-flexible-server/terraform
 terraform init
 terraform plan -var="project_name=mymysql" -var="environment=dev" -var="admin_password=YourSecurePassword123!"
 terraform apply -var="project_name=mymysql" -var="environment=dev" -var="admin_password=YourSecurePassword123!"

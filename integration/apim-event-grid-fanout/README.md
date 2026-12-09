@@ -1,5 +1,7 @@
 # API Management and Event Grid webhook fanout
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 This single-region starter provisions a Developer-tier API Management gateway and a custom Event Grid topic. A fresh deployment creates zero webhook subscriptions. Supply one or two HTTPS handlers to receive events published to the topic. Terraform optionally creates a Log Analytics workspace and gateway diagnostic setting.
 
 ## Webhook inputs
@@ -39,9 +41,9 @@ The gateway and topic are independently provisioned. To publish from an APIM ope
 From this directory, run the Terraform mock plans and Bicep contract tests. The Bicep tests use synthetic destinations and evaluate the compiled subscription conditions and URL expressions. Actual Event Grid validation requires your deployed handler.
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform test
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 python bicep/tests/validate.py --bicep bicep
 ```
 

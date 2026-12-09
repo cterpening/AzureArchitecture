@@ -1,5 +1,7 @@
 # Azure CDN + Blob Static Site — Global Static Content Delivery
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 **Existing classic CDN profiles only.** New Microsoft classic CDN profiles and domains closed to onboarding on August 15, 2025. Use the original resource group, profile and endpoint names. The Terraform AVM instructions below cover importing an existing installation. [Microsoft CDN lifecycle](https://learn.microsoft.com/en-us/azure/frontdoor/front-door-cdn-comparison)
 
 ## New deployments use Azure Front Door Standard
@@ -10,9 +12,9 @@ Preview a fresh deployment from the repository root. Use an unused Terraform sta
 
 ```bash
 cd web/azure-front-door-cdn
-terraform init
-terraform workspace new afd-blob-website-dev
-terraform plan -var='environment=dev' -var='origin_kind=blob-website'
+terraform -chdir=terraform init
+terraform -chdir=terraform workspace new afd-blob-website-dev
+terraform -chdir=terraform plan -var='environment=dev' -var='origin_kind=blob-website'
 
 # Bicep alternative
 az group create --name rg-afd-blob-website-dev --location eastus2
@@ -72,11 +74,11 @@ Log Analytics Workspace
 ### Terraform
 ```bash
 cd web/cdn-blob-static-site
-terraform init
-terraform fmt
-terraform validate
-terraform plan -out=tfplan
-terraform apply tfplan
+terraform -chdir=terraform init
+terraform -chdir=terraform fmt
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan -out=tfplan
+terraform -chdir=terraform apply tfplan
 ```
 
 ### Bicep
@@ -127,5 +129,5 @@ Use this variant only with an existing Microsoft classic CDN profile and its exi
 The native Terraform starter now manages the index and error documents in `azurerm_storage_account_static_website.static`. For a website previously configured inline in the storage account, import the existing settings with the account’s ARM ID, then review the plan before applying. [AzureRM static website import](https://registry.terraform.io/providers/hashicorp/azurerm/5.16.0/docs/resources/storage_account_static_website#import)
 
 ```shell
-terraform import 'azurerm_storage_account_static_website.static' "/subscriptions/<subscription-id>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<account-name>"
+terraform -chdir=terraform import 'azurerm_storage_account_static_website.static' "/subscriptions/<subscription-id>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<account-name>"
 ```

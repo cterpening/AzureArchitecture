@@ -1,5 +1,7 @@
 # Azure Cosmos DB for PostgreSQL (Citus)
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Azure Cosmos DB for PostgreSQL is on a retirement path. Microsoft recommends Azure Database for PostgreSQL elastic clusters for new projects. This sample describes existing clusters. Validate Citus features, extensions, shard topology and recovery requirements when planning a migration. [Microsoft product guidance](https://learn.microsoft.com/en-us/azure/cosmos-db/postgresql/introduction)
 
 ## Summary
@@ -44,7 +46,7 @@ Implements the [Azure Cosmos DB for PostgreSQL (Citus)](https://learn.microsoft.
 ## Usage — Terraform
 
 ```bash
-cd database/cosmos-db-postgresql
+cd database/cosmos-db-postgresql/terraform
 terraform init
 terraform plan -var="project_name=mycitus" -var="environment=dev" -var="admin_password=<password>"
 terraform apply -var="project_name=mycitus" -var="environment=dev" -var="admin_password=<password>"

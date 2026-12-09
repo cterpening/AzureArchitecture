@@ -1,5 +1,7 @@
 # Azure Sovereign Landing Zone
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #247 — Deploy sovereign landing zone guardrails: resource group, Log Analytics (365-day retention), Premium Key Vault with purge protection, and an Azure Policy assignment restricting allowed regions.
 
 ## Resources
@@ -14,9 +16,9 @@ Pattern #247 — Deploy sovereign landing zone guardrails: resource group, Log A
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## CAF Tags
@@ -42,7 +44,7 @@ terraform plan
 
 With monitoring enabled, Terraform sends the landing zone vault's AuditEvent logs and platform metrics to its workspace. The scope of this diagnostic setting is the vault. The root currently contains placeholder tenant and subscription IDs; substitute the intended values before any live deployment. If an earlier configuration already managed `azurerm_monitor_diagnostic_setting.main[0]`, inspect the plan before updating. Changing the target resource ID can replace the managed diagnostic setting. [Azure Monitor resource log index](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)
 
-Run `terraform init -backend=false`, `terraform validate` and `terraform test` locally. The diagnostic mock plans use Terraform CLI 1.11 or newer for plan-time ID overrides.
+Run `terraform -chdir=terraform init -backend=false`, `terraform -chdir=terraform validate` and `terraform -chdir=terraform test` locally. The diagnostic mock plans use Terraform CLI 1.11 or newer for plan-time ID overrides.
 
 ## Terraform with Azure Verified Modules
 

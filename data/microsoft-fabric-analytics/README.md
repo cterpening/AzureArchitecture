@@ -1,15 +1,17 @@
 # Microsoft Fabric analytics and federated data access
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 **Category** `data`. **Local status** Terraform, Bicep and the Fabric REST client have offline test coverage. The starter supports a producer-owned ADLS Gen2 data product read through a consuming domain’s Fabric lakehouse. The producer controls the data, network exceptions and Azure roles. The consuming domain controls the workspace, connection, shortcut and downstream readers. [Microsoft’s federated access architecture](https://learn.microsoft.com/en-us/azure/architecture/guide/fabric/fabric-secure-federated-access) · [Topology and ownership](ARCHITECTURE.md)
 
 | Setting | Terraform | Bicep |
 | --- | --- | --- |
 | Original resources | Resource group, ADLS companion with `raw` and `curated` filesystems, user-assigned identity with companion storage access, optional Log Analytics and storage diagnostics. | Existing group, ADLS companion account, Key Vault, user-assigned identity and Log Analytics. |
 | Fabric capacity | Reuse an existing F capacity by default. Set `fabric_capacity` (name, SKU, administrator UPN) to create a paid capacity. | Creates F2 by default. Supply a real `fabricAdminEmail` or set `deployFabricCapacity=false` to reuse a paid F capacity. |
-| Governed product | `federated_product` in the [Terraform example](terraform.tfvars.example) | `federatedProduct` in the [Bicep example](bicep/federated-example.bicepparam) |
+| Governed product | `federated_product` in the [Terraform example](terraform/terraform.tfvars.example) | `federatedProduct` in the [Bicep example](bicep/federated-example.bicepparam) |
 | With the product enabled | Both formats add a separate firewall-restricted account, its private `published` container, the approved workspace resource-instance rule, one publisher subnet rule and three scoped Azure RBAC grants. | The product's read/write/delete logs go to Log Analytics. Terraform can omit monitoring with `enable_monitoring=false`. |
 
-Choose **one** infrastructure entry point for each deployment. The original companion account serves different clients and keeps its own network configuration. Upload data approved for sharing to the separately provisioned product account. [Terraform resources](federated-product.tf) · [Bicep entry](bicep/main.bicep) · [Bicep product module](bicep/federated-product.bicep)
+Choose **one** infrastructure entry point for each deployment. The original companion account serves different clients and keeps its own network configuration. Upload data approved for sharing to the separately provisioned product account. [Terraform resources](terraform/federated-product.tf) · [Bicep entry](bicep/main.bicep) · [Bicep product module](bicep/federated-product.bicep)
 
 ## Prepare the participating teams
 
@@ -22,10 +24,10 @@ Choose **one** infrastructure entry point for each deployment. The original comp
 Use lower-case alphanumeric project and suffix values. Replace every example GUID, subnet and storage name. Select the correct tenant and subscription. The examples below assume PowerShell 7 started in this folder. With Terraform, copy the editable sample outside source control and keep the same state and variable file for subsequent changes.
 
 ```powershell
-terraform init
-terraform plan -var-file=<your-product.tfvars> -out=product.tfplan
-terraform apply product.tfplan
-terraform output -json shortcut_contract | Set-Content -Encoding utf8 contract.json
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var-file=<your-product.tfvars> -out=product.tfplan
+terraform -chdir=terraform apply product.tfplan
+terraform -chdir=terraform output -json shortcut_contract | Set-Content -Encoding utf8 contract.json
 ```
 
 For Bicep, copy the sample beside the template, edit it, and target a dedicated resource group. Bicep's default capacity name now uses lowercase letters and digits, as required by the capacity API. If an earlier customized deployment created a capacity, set `capacityNameOverride` to its actual name before previewing to avoid provisioning another. Existing workspaces must be assigned to the intended capacity in Fabric. [ARM capacity naming and SKUs](https://learn.microsoft.com/en-us/rest/api/microsoftfabric/fabric-capacities/create-or-update?view=rest-microsoftfabric-2023-11-01)
@@ -58,15 +60,15 @@ Use an approved consumer identity to open the fixture through `Files/published_p
 Run these from this folder, using Terraform 1.13.5, Bicep CLI 0.49.2 and Python 3.10 or later. The client and its loopback tests use the Python standard library. The tests run without Fabric credentials.
 
 ```powershell
-terraform init -backend=false
-terraform fmt -check -recursive
-terraform validate
-terraform test
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform fmt -check -recursive
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 python bicep/tests/validate.py --bicep bicep
 python -m unittest discover -s tests -p test_shortcut.py -v
 ```
 
-Four Terraform mock plans cover the baseline, governed product, existing/new capacity, diagnostics and invalid capacity names. Two Bicep parameter builds and snapshots cover the baseline and the governed product. A negative control detects a widened storage firewall exception. Six HTTP client tests cover preview, publish/replay, concurrent creation, target drift, permission denial and identity/connection checks. Actual Azure RBAC, endpoint propagation, paid capacity and Fabric authorization require a tenant. [Terraform tests](tests/federated.tftest.hcl) · [Bicep tests](bicep/tests/validate.py) · [HTTP tests](tests/test_shortcut.py)
+Four Terraform mock plans cover the baseline, governed product, existing/new capacity, diagnostics and invalid capacity names. Two Bicep parameter builds and snapshots cover the baseline and the governed product. A negative control detects a widened storage firewall exception. Six HTTP client tests cover preview, publish/replay, concurrent creation, target drift, permission denial and identity/connection checks. Actual Azure RBAC, endpoint propagation, paid capacity and Fabric authorization require a tenant. [Terraform tests](terraform/tests/federated.tftest.hcl) · [Bicep tests](bicep/tests/validate.py) · [HTTP tests](tests/test_shortcut.py)
 
 ## Cost, adoption and cleanup
 

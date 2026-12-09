@@ -1,5 +1,7 @@
 # Azure Tags Governance
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Pattern #224 — Azure Policy to auto-inherit Resource Group tags onto child resources.
 
 ## Resources Deployed
@@ -11,9 +13,9 @@ Pattern #224 — Azure Policy to auto-inherit Resource Group tags onto child res
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## Terraform diagnostics

@@ -1,5 +1,7 @@
 # Azure API Management (Consumption SKU)
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Azure API Management (Consumption SKU) providing serverless API gateway with per-execution billing, system-assigned managed identity, and an Echo API with rate limiting policy. The Consumption tier is ideal for dev/test and low-volume APIs — no infrastructure to manage, scales to zero when idle.
@@ -62,13 +64,15 @@ Azure API Management (Consumption SKU) providing serverless API gateway with per
 ### Terraform
 
 ```bash
-cd integration/apim-consumption
+cd integration/apim-consumption/terraform
 terraform init
 terraform plan -var-file=terraform.tfvars.example
 terraform apply -var-file=terraform.tfvars.example
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az deployment group create \

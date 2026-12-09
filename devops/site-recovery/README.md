@@ -1,5 +1,7 @@
 # Azure Site Recovery (ASR) — Disaster Recovery Pattern
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 Azure Site Recovery provides orchestrated replication, failover, and failback for Azure VMs across regions, enabling business continuity with RPOs as low as 30 seconds.
 
@@ -46,7 +48,7 @@ Primary Region (eastus2)          Secondary Region (westus2)
 
 ### Terraform
 ```bash
-cd devops/site-recovery
+cd devops/site-recovery/terraform
 terraform init
 terraform fmt
 terraform validate
@@ -55,6 +57,8 @@ terraform apply tfplan
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 ```bash
 az deployment group create \
   --resource-group rg-asr-prod-secondary \

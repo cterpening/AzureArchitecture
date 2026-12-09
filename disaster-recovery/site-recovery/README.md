@@ -1,5 +1,7 @@
 # Azure Site Recovery
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #175 — VM replication and failover across Azure regions using Azure Site Recovery.
 
 ## Overview
@@ -18,7 +20,7 @@ Azure Site Recovery orchestrates replication, failover, and recovery of workload
 ## Usage
 
 ```bash
-terraform init && terraform apply
+terraform -chdir=terraform init && terraform -chdir=terraform apply
 ```
 
 ## References

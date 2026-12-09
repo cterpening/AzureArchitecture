@@ -1,5 +1,7 @@
 # Static website host with Azure Static Web Apps
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 This starter provisions the Azure Static Web Apps **host**, not a deployed website or an integrated API. Both Terraform and Bicep can create the host with Free or Standard SKU and optionally register a custom domain. Site files, an API backend, authentication rules, DNS records, and a deployment workflow are separate work.
 
 ## Architecture Center scope
@@ -28,15 +30,15 @@ Protect Terraform state as a secret. Do not print the deployment token in logs. 
 From this directory:
 
 ```sh
-terraform init -backend=false
-terraform validate
-terraform test
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 python bicep/tests/validate.py
 ```
 
 Terraform tests require Terraform 1.7+ for mock providers and use plans only. The Bicep test requires a standalone Bicep CLI (or pass `--bicep <path>`). These checks verify the host shape, monitoring options and Bicep output contract. They do not deploy to Azure or verify DNS, content deployment, API routing, billing, or service availability in a given cloud.
 
-See [architecture notes](ARCHITECTURE.md), the [Terraform settings example](terraform.tfvars.example), and the [Bicep entry point](bicep/README.md).
+See [architecture notes](ARCHITECTURE.md), the [Terraform settings example](terraform/terraform.tfvars.example), and the [Bicep entry point](bicep/README.md).
 
 ## Terraform with Azure Verified Modules
 

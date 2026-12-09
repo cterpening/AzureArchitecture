@@ -1,5 +1,7 @@
 # Azure Service Fabric Managed Cluster
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 ## Summary
 Azure Service Fabric Managed Cluster (Basic SKU) with a single primary node type (3× Standard_D2s_v3). Managed cluster simplifies the Service Fabric experience by managing the underlying VMs, network, and storage.
 
@@ -27,7 +29,7 @@ A Service Fabric Managed Cluster is provisioned with a primary node type. The Ba
 
 ## Usage
 ```bash
-cd compute/service-fabric-managed
+cd compute/service-fabric-managed/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```

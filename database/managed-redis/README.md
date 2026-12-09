@@ -1,5 +1,7 @@
 # Pattern #95 — Classic Azure Cache for Redis
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 **Service availability.** This starter uses the retiring Azure Cache for Redis service. Creation of Basic, Standard and Premium caches is restricted to eligible existing customers. [Microsoft retirement timeline](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-whats-new)
 
 The cache resource in this starter uses classic Azure Cache for Redis. New customers lost access to Basic, Standard and Premium creation on April 1, 2026. Eligible existing customers can continue during the retirement period through September 30, 2028. For new workloads, evaluate Azure Managed Redis and verify client, cluster, authentication and region compatibility. [Microsoft Redis lifecycle update](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-whats-new)
@@ -34,7 +36,7 @@ Deploys a **Premium Azure Cache for Redis** with private network access, system-
 
 ```hcl
 module "managed_redis" {
-  source       = "./database/managed-redis"
+  source       = "./database/managed-redis/terraform"
   project_name = "myapp"
   environment  = "prod"
   location     = "eastus"
@@ -45,9 +47,9 @@ module "managed_redis" {
 ```
 
 ```bash
-terraform init
-terraform plan -var="project_name=myapp" -var="owner=platform-team" -var="cost_center=CC-1234"
-terraform apply
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var="project_name=myapp" -var="owner=platform-team" -var="cost_center=CC-1234"
+terraform -chdir=terraform apply
 ```
 
 ## Usage — Bicep

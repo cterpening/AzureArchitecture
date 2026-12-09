@@ -1,5 +1,7 @@
 # Azure Virtual Network Manager
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #199 — Centralized VNet governance and connectivity with Azure Virtual Network Manager.
 
 ## Overview

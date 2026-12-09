@@ -1,5 +1,7 @@
 # Azure Resource Graph
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #170 — Centralized resource inventory and querying using Azure Resource Graph KQL.
 
 ## Overview
@@ -38,13 +40,13 @@ Resources | where tags['Environment'] == '' or isnull(tags['Environment'])
 This starter pins AzureRM 5.16.0. Authenticate with your normal Azure identity and set `ARM_SUBSCRIPTION_ID` to the approved subscription before planning. A plan or apply requires a subscription. The provider can also resolve one from an explicit provider setting or Azure CLI's default account. A bare validate or mocked test works offline. [AzureRM 5.16.0 configuration](https://registry.terraform.io/providers/hashicorp/azurerm/5.16.0/docs)
 
 ```bash
-cp terraform.tfvars.example terraform.tfvars
+cp terraform/terraform.tfvars.example terraform/terraform.tfvars
 export ARM_SUBSCRIPTION_ID='<approved-subscription-id>'
-terraform init -upgrade
-terraform plan -out=reviewed.tfplan
+terraform -chdir=terraform init -upgrade
+terraform -chdir=terraform plan -out=reviewed.tfplan
 ```
 
-After reviewing the saved plan for the approved target, use `terraform apply reviewed.tfplan`.
+After reviewing the saved plan for the approved target, use `terraform -chdir=terraform apply reviewed.tfplan`.
 
 AzureRM 5 defaults to no automatic Azure resource-provider registration. Confirm `Microsoft.ResourceGraph` is registered on the subscription, along with `Microsoft.ManagedIdentity` and `Microsoft.OperationalInsights` when monitoring is enabled. The platform owner can register any missing namespaces or configure a specific registration list. The starter relies on the provider default and needs no general subscription registration permission once these prerequisites are met. [AzureRM v5 registration changes](https://registry.terraform.io/providers/hashicorp/azurerm/5.16.0/docs/guides/5.0-upgrade-guide#resource-provider-registration-changes)
 
@@ -62,7 +64,7 @@ For a first-time adoption, compare the actual resource IDs with these addresses 
 
 The v5 provider renamed workspace authentication and network settings. This starter leaves those settings at their original effective defaults, which permit local authentication, internet ingestion and internet queries. Review existing private access requirements against the real plan. [Workspace schema and defaults](https://registry.terraform.io/providers/hashicorp/azurerm/5.16.0/docs/resources/log_analytics_workspace)
 
-For a credential-free check with Terraform 1.7 or later, run `terraform init -backend=false`, `terraform fmt -check`, `terraform validate` and `terraform test`. The [two mock plans](tests/shared_query.tftest.hcl) cover the complete VM inventory query, default resource names and locations, and an alternative workload and environment with monitoring disabled. A real state migration and live query execution require the target subscription.
+For a credential-free check with Terraform 1.7 or later, run `terraform -chdir=terraform init -backend=false`, `terraform -chdir=terraform fmt -check`, `terraform -chdir=terraform validate` and `terraform -chdir=terraform test`. The [two mock plans](terraform/tests/shared_query.tftest.hcl) cover the complete VM inventory query, default resource names and locations, and an alternative workload and environment with monitoring disabled. A real state migration and live query execution require the target subscription.
 
 ### Bicep
 ```bash

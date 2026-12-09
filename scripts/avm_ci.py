@@ -80,7 +80,7 @@ def matrices(changes):
     everything = changes is None or any(p in SHARED or p.startswith("scripts/avm-bicep-batches/") for p in changes)
     touched = set() if everything else {ancestor for p in changes for ancestor in Path(p).parents}
     result = {}
-    for language, entry, original in (("terraform", "AVM_Terraform/main.tf", HUB),
+    for language, entry, original in (("terraform", "AVM_Terraform/main.tf", HUB / "terraform"),
                                        ("bicep", "AVM_Bicep/main.bicep", HUB / "bicep")):
         listed = subprocess.check_output(
             ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--", "*/" + entry], cwd=ROOT)

@@ -1,5 +1,7 @@
 # Pattern #111 — Azure Backup + Recovery Services Vault
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Azure Backup with Recovery Services Vault (GeoRedundant, cross-region restore), VM
@@ -17,7 +19,7 @@ DevOps / Business Continuity
 
 ## Implementation Status
 
-| Layer        | Terraform (`main.tf`) | Bicep (`bicep/main.bicep`) |
+| Layer        | Terraform (`terraform/main.tf`) | Bicep (`bicep/main.bicep`) |
 |--------------|:---------------------:|:--------------------------:|
 | IaC          | ✅                    | ✅                         |
 | README       | ✅                    | ✅                         |

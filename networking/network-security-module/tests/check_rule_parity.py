@@ -45,10 +45,10 @@ def main():
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as temp:
         work = Path(temp)
-        for file in MODULE.glob("*.tf"):
+        for file in (MODULE / "terraform").glob("*.tf"):
             shutil.copyfile(file, work / file.name)
         (work / "tests").mkdir()
-        shutil.copyfile(MODULE / "tests/network.tftest.hcl", work / "tests/network.tftest.hcl")
+        shutil.copyfile(MODULE / "terraform/tests/network.tftest.hcl", work / "tests/network.tftest.hcl")
         shutil.copyfile(MODULE / "bicep/main.bicep", work / "main.bicep")
         subprocess.run([args.terraform, "init", "-input=false", "-backend=false",
                         f"-plugin-dir={args.plugin_dir.resolve(strict=True)}"], cwd=work, check=True, stdout=subprocess.DEVNULL)

@@ -1,5 +1,7 @@
 # Azure Functions Durable (Fan-out/Fan-in)
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Azure Durable Functions hosting infrastructure — Linux Consumption plan, Function App (Python 3.11), App Insights with workspace-based logging, and storage account. Durable Functions enables stateful orchestration patterns including fan-out/fan-in, chaining, async HTTP polling, and monitoring without managing state yourself.
@@ -55,13 +57,15 @@ Azure Durable Functions hosting infrastructure — Linux Consumption plan, Funct
 ### Terraform
 
 ```bash
-cd compute/functions-durable
+cd compute/functions-durable/terraform
 terraform init
 terraform plan -var-file=terraform.tfvars.example
 terraform apply -var-file=terraform.tfvars.example
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az deployment group create \

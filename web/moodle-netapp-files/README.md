@@ -1,10 +1,12 @@
 # Moodle on Azure NetApp Files
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Two private Linux VM scale set instances serve one Moodle site behind an existing HTTPS Application Gateway. Each runs the same Moodle image, uses one private MySQL Flexible Server and mounts one NFSv4.1 Azure NetApp Files export. Moodle stores uploaded files in the shared volume and sessions in MySQL. Each node keeps its own disposable local cache. This implements the shared-storage web tier in Microsoft's [Moodle on Azure NetApp Files architecture](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/file-storage/moodle-azure-netapp-files).
 
 | Entry | Resources or behavior |
 | --- | --- |
-| [Terraform](main.tf) · [example inputs](terraform.tfvars.example) | Existing resource group, new NetApp account with 4 TiB Standard pool and 100 GiB volume, private 32 GiB general-purpose MySQL 8.4 with seven-day backup retention, Moodle database and two Standard_D2s_v5 web instances. |
+| [Terraform](terraform/main.tf) · [example inputs](terraform/terraform.tfvars.example) | Existing resource group, new NetApp account with 4 TiB Standard pool and 100 GiB volume, private 32 GiB general-purpose MySQL 8.4 with seven-day backup retention, Moodle database and two Standard_D2s_v5 web instances. |
 | [Bicep](bicep/main.bicep) · [example inputs](bicep/example.bicepparam) | Same resources and defaults at resource group scope. The sample references a Key Vault secret for the MySQL bootstrap administrator. |
 | [Application image](app/Dockerfile) · [node bootstrap](bootstrap.sh) | PHP Apache serves Moodle from its public document root. Systemd starts the container after the NFS mount, reads the database credential via managed identity, and runs Moodle cron every minute. |
 
@@ -15,9 +17,9 @@ Use Docker with Linux containers, Python 3.9+, Terraform 1.11+ and Bicep CLI wit
 ```sh
 docker build -t moodle-anf:5.3.2 app
 python tests/verify_moodle.py
-terraform init -backend=false
-terraform validate
-terraform test
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 python bicep/tests/validate.py
 ```
 
@@ -36,7 +38,7 @@ MySQL workspace export is off by default. To route exportable platform metrics, 
 3. Configure an existing Application Gateway HTTPS listener, host name, certificate and backend pool. Preserve the public Host header when forwarding to port 80 and use a custom probe with that host. Point public DNS at the gateway. Keep the listener in maintenance during installation. Restrict direct access to web nodes because Moodle trusts TLS termination at the gateway.
 4. Build a **generalized Linux Compute Gallery image version** with cloud-init, systemd, Docker Engine, nfs-common, curl, jq, util-linux and an up-to-date system CA bundle. Build the included application for the gallery host architecture. Transfer it with `docker save` / `docker load` if using a separate image builder. Run `docker image inspect --format '{{.Id}}' moodle-anf:5.3.2` inside the gallery build VM and pass that immutable ID along with the specific gallery version's ARM ID. The startup command uses `--pull=never`.
 5. Prepare a user-assigned managed identity and grant it **Key Vault Secrets User** on the single application password secret. Enable private or permitted network access to that vault for the nodes. Supply its resource ID and client ID, and the **versionless** Azure public-cloud secret URI. Use two separate strong generated credentials for the MySQL bootstrap administrator and database account `moodle`. Keep both in your approved secret store. Terraform takes the admin password as an ephemeral input and passes it to the provider's write-only field. For Bicep, authorize the deployer and vault for ARM template secret retrieval.
-6. Replace all sample IDs, SSH public key, placeholder digest and host name. Set the bootstrap host CIDR to the VNet maintenance machine's single private IPv4 `/32` **only for volume preparation**. For Terraform, copy the example to a private `.tfvars` file, supply `TF_VAR_mysql_admin_password` from your secret manager and run `terraform plan -var-file=<your-file>`. For Bicep, adapt the sample and run `az deployment group what-if --resource-group <group> --parameters <your-file>.bicepparam`. Review cost and proposed changes before any deployment.
+6. Replace all sample IDs, SSH public key, placeholder digest and host name. Set the bootstrap host CIDR to the VNet maintenance machine's single private IPv4 `/32` **only for volume preparation**. For Terraform, copy the example to a private `.tfvars` file, supply `TF_VAR_mysql_admin_password` from your secret manager and run `terraform -chdir=terraform plan -var-file=<your-file>`. For Bicep, adapt the sample and run `az deployment group what-if --resource-group <group> --parameters <your-file>.bicepparam`. Review cost and proposed changes before any deployment.
 
 ## Initialize a dedicated deployment
 

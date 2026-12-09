@@ -101,8 +101,10 @@ def main():
             if not rows or not all(r.get("ModuleStatus") and r.get("ModuleName") for r in rows):
                 raise ValueError(f"Incomplete index {file}")
             modules.extend((language, kind.lower(), row) for row in rows if row["ModuleStatus"] in {"Available", "Orphaned"})
-    paths = subprocess.check_output(["git", "ls-files", "-z", "--", "*/*.tf"], cwd=ROOT).decode().split("\0")
-    resources = {resource for file in paths if file and len(Path(file).parts) == 3
+    with (ROOT / "catalog/avm-workload-scopes.csv").open(encoding="utf-8", newline="") as scopes:
+        native_roots = {Path(row["starter"]) / "terraform" for row in csv.DictReader(scopes)}
+    paths = subprocess.check_output(["git", "ls-files", "-z", "--", "*/terraform/*.tf"], cwd=ROOT).decode().split("\0")
+    resources = {resource for file in paths if file and Path(file).parent in native_roots
                  for resource in re.findall(r'^\s*resource\s+"(azurerm_[\w]+)"', (ROOT / file).read_text(encoding="utf-8-sig"), re.M)}
     with ThreadPoolExecutor(max_workers=12) as pool:
         records = list(pool.map(registry_record, modules))

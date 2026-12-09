@@ -1,5 +1,7 @@
 # Azure Communication Services — Unified Communications Pattern
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 Azure Communication Services (ACS) provides SMS, email, voice/video calling, and chat capabilities through a single platform-as-a-service offering. This pattern deploys the full ACS stack with email domain management, storage for call recordings, and Event Grid integration for event-driven workflows.
 
@@ -48,7 +50,7 @@ Azure Communication Services (ACS) provides SMS, email, voice/video calling, and
 
 ### Terraform
 ```bash
-cd integration/communication-services
+cd integration/communication-services/terraform
 terraform init
 terraform fmt
 terraform validate
@@ -57,6 +59,8 @@ terraform apply tfplan
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 ```bash
 az deployment group create \
   --resource-group rg-acs-prod \

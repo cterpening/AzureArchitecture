@@ -1,5 +1,7 @@
 # Azure Well-Architected Governance
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #246 — Deploy WAF governance infrastructure: Log Analytics workspace (90-day retention), Monitor Action Group, and diagnostic settings for ongoing assessment telemetry.
 
 ## Resources
@@ -14,9 +16,9 @@ Pattern #246 — Deploy WAF governance infrastructure: Log Analytics workspace (
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## CAF Tags

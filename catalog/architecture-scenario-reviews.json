@@ -29,8 +29,8 @@
       "verified_implementation": {
         "catalog_id": "catalog-compute-functions-durable",
         "terraform": [
-          "compute/functions-durable/classification.tf",
-          "compute/functions-durable/functions.tf"
+          "compute/functions-durable/terraform/classification.tf",
+          "compute/functions-durable/terraform/functions.tf"
         ],
         "bicep": [
           "compute/functions-durable/bicep/main.bicep",
@@ -40,7 +40,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "ca716951eab2fcec3b5f5ec516842d2489e8a9de",
-        "terraform_test": "compute/functions-durable/tests/classification.tftest.hcl",
+        "terraform_test": "compute/functions-durable/terraform/tests/classification.tftest.hcl",
         "bicep_test": "compute/functions-durable/bicep/tests/validate.py",
         "local_checks": "Three Terraform plans, three Bicep checks including two evaluated deployments, and seven application tests with actual Durable registration, Blob SDK and local Azurite, a classifier HTTP fixture, and Cosmos retry/duplicate contracts.",
         "sandbox_deployment": "not_verified"
@@ -56,7 +56,7 @@
       "verified_implementation": {
         "catalog_id": "document-intelligence-pipeline",
         "terraform": [
-          "ai-ml/document-intelligence-pipeline/mail-forms.tf"
+          "ai-ml/document-intelligence-pipeline/terraform/mail-forms.tf"
         ],
         "bicep": [
           "ai-ml/document-intelligence-pipeline/bicep/main.bicep",
@@ -66,7 +66,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "a0643633c568c01e1b6e755669836a156957c01d",
-        "terraform_test": "ai-ml/document-intelligence-pipeline/tests/mail.tftest.hcl",
+        "terraform_test": "ai-ml/document-intelligence-pipeline/terraform/tests/mail.tftest.hcl",
         "bicep_test": "ai-ml/document-intelligence-pipeline/bicep/tests/validate.py",
         "local_checks": "Four Terraform plans and four Bicep snapshots passed. Eight application tests exercised the Azure Blob SDK with Azurite, the actual Document Intelligence SDK and polling at a local HTTP endpoint, and a Cosmos index fixture.",
         "sandbox_deployment": "not_verified"
@@ -101,9 +101,9 @@
       "verified_implementation": {
         "catalog_id": "ai-ml-basic-foundry-chat",
         "terraform": [
-          "ai-ml/basic-foundry-chat/main.tf",
-          "ai-ml/basic-foundry-chat/resources.tf",
-          "ai-ml/basic-foundry-chat/ui.tf"
+          "ai-ml/basic-foundry-chat/terraform/main.tf",
+          "ai-ml/basic-foundry-chat/terraform/resources.tf",
+          "ai-ml/basic-foundry-chat/terraform/ui.tf"
         ],
         "bicep": [
           "ai-ml/basic-foundry-chat/bicep/main.bicep"
@@ -112,7 +112,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "06af8710d70ab426dcca307c145b701f9a5b8cec",
-        "terraform_test": "ai-ml/basic-foundry-chat/tests/chat.tftest.hcl",
+        "terraform_test": "ai-ml/basic-foundry-chat/terraform/tests/chat.tftest.hcl",
         "bicep_test": "ai-ml/basic-foundry-chat/bicep/tests/validate.py",
         "local_checks": "Three Terraform cases, three Bicep checks and seven Python application tests passed. Both Linux images built and served local requests; the hosted Responses server and actual SDKs were exercised without cloud credentials.",
         "sandbox_deployment": "not_verified"
@@ -133,7 +133,7 @@
       "verified_implementation": {
         "catalog_id": "ai-document-intelligence",
         "terraform": [
-          "ai-ml/ai-document-intelligence/custom-model.tf"
+          "ai-ml/ai-document-intelligence/terraform/custom-model.tf"
         ],
         "bicep": [
           "ai-ml/ai-document-intelligence/bicep/custom-model.bicep"
@@ -142,7 +142,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "065c186d7979ba2958e6b67a563c0e594743aaac",
-        "terraform_test": "ai-ml/ai-document-intelligence/tests/custom-model.tftest.hcl",
+        "terraform_test": "ai-ml/ai-document-intelligence/terraform/tests/custom-model.tftest.hcl",
         "bicep_test": "ai-ml/ai-document-intelligence/bicep/tests/validate.py",
         "local_checks": "Three Terraform plans, three Bicep snapshots and five SDK tests with real Azurite. Failed polling, wrong predictions, low confidence, duplicate versions and replay were checked.",
         "sandbox_deployment": "not_verified"
@@ -158,7 +158,7 @@
       "verified_implementation": {
         "catalog_id": "ai-ml-basic-foundry-chat",
         "terraform": [
-          "ai-ml/basic-foundry-chat/conversation.tf"
+          "ai-ml/basic-foundry-chat/terraform/conversation.tf"
         ],
         "bicep": [
           "ai-ml/basic-foundry-chat/bicep/conversation.bicep"
@@ -167,7 +167,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "df5a9ee77ba498f69d77c31e5326544e7de4e5f1",
-        "terraform_test": "ai-ml/basic-foundry-chat/tests/conversation.tftest.hcl",
+        "terraform_test": "ai-ml/basic-foundry-chat/terraform/tests/conversation.tftest.hcl",
         "bicep_test": "ai-ml/basic-foundry-chat/bicep/tests/validate.py",
         "local_checks": "Seven Terraform plans, five Bicep tests and five SDK/worker tests, including Azurite recovery. The Linux image ran the CLI and four offline SDK tests.",
         "sandbox_deployment": "not_verified"
@@ -183,7 +183,7 @@
       "verified_implementation": {
         "catalog_id": "ai-ml-ai-search-vector-rag",
         "terraform": [
-          "ai-ml/ai-search-vector-rag/metadata.tf"
+          "ai-ml/ai-search-vector-rag/terraform/metadata.tf"
         ],
         "bicep": [
           "ai-ml/ai-search-vector-rag/bicep/metadata.bicep"
@@ -192,7 +192,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "3b4814a047d486e589844628f1b78e3b2f4a45b0",
-        "terraform_test": "ai-ml/ai-search-vector-rag/tests/images.tftest.hcl",
+        "terraform_test": "ai-ml/ai-search-vector-rag/terraform/tests/images.tftest.hcl",
         "bicep_test": "ai-ml/ai-search-vector-rag/bicep/tests/validate.py",
         "local_checks": "Three Terraform plans, three Bicep snapshots and five SDK tests with actual Blob and Table endpoints on Azurite, including out-of-order indexing, replay, metadata updates and partial input.",
         "sandbox_deployment": "not_verified"
@@ -217,7 +217,7 @@
       "verified_implementation": {
         "catalog_id": "ai-ml-openai-apim-gateway",
         "terraform": [
-          "ai-ml/openai-apim-gateway/openai-apim-gateway.tf"
+          "ai-ml/openai-apim-gateway/terraform/openai-apim-gateway.tf"
         ],
         "bicep": [
           "ai-ml/openai-apim-gateway/bicep/main.bicep"
@@ -234,7 +234,7 @@
       "verified_implementation": {
         "catalog_id": "ai-ml-openai-apim-gateway",
         "terraform": [
-          "ai-ml/openai-apim-gateway/external-auth.tf",
+          "ai-ml/openai-apim-gateway/terraform/external-auth.tf",
           "ai-ml/openai-apim-gateway/entra-policy.xml"
         ],
         "bicep": [
@@ -245,7 +245,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "1240ec1b68f521ad8ce84b3e22ab96b39c241fac",
-        "terraform_test": "ai-ml/openai-apim-gateway/tests/gateway.tftest.hcl",
+        "terraform_test": "ai-ml/openai-apim-gateway/terraform/tests/gateway.tftest.hcl",
         "bicep_test": "ai-ml/openai-apim-gateway/bicep/tests/validate.py",
         "local_checks": "Five Terraform cases, four Bicep snapshots, a negative policy check and three caller tests passed locally. Live cross-tenant token issuance and role propagation require tenant evidence.",
         "sandbox_deployment": "not_verified"
@@ -261,8 +261,8 @@
       "verified_implementation": {
         "catalog_id": "ai-ml-openai-apim-gateway",
         "terraform": [
-          "ai-ml/openai-apim-gateway/gateway-monitoring.tf",
-          "ai-ml/openai-apim-gateway/openai-apim-gateway.tf"
+          "ai-ml/openai-apim-gateway/terraform/gateway-monitoring.tf",
+          "ai-ml/openai-apim-gateway/terraform/openai-apim-gateway.tf"
         ],
         "bicep": [
           "ai-ml/openai-apim-gateway/bicep/main.bicep"
@@ -271,7 +271,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "5da56e36fe6c31f315d0949a286bdcc130cfc16f",
-        "terraform_test": "ai-ml/openai-apim-gateway/tests/gateway.tftest.hcl",
+        "terraform_test": "ai-ml/openai-apim-gateway/terraform/tests/gateway.tftest.hcl",
         "bicep_test": "ai-ml/openai-apim-gateway/bicep/tests/validate.py",
         "local_checks": "Three Terraform mock plans, three Bicep snapshots and a negative XML policy test passed. Both saved queries passed local Kusto parse and semantic checks against the published table columns.",
         "sandbox_deployment": "not_verified"
@@ -287,7 +287,7 @@
       "verified_implementation": {
         "catalog_id": "ai-ml-openai-apim-gateway",
         "terraform": [
-          "ai-ml/openai-apim-gateway/model-routing.tf",
+          "ai-ml/openai-apim-gateway/terraform/model-routing.tf",
           "ai-ml/openai-apim-gateway/model-routing-policy.xml"
         ],
         "bicep": [
@@ -298,7 +298,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "71cf5487a2a55f02c3bbb1f99167aba103ab17ff",
-        "terraform_test": "ai-ml/openai-apim-gateway/tests/gateway.tftest.hcl",
+        "terraform_test": "ai-ml/openai-apim-gateway/terraform/tests/gateway.tftest.hcl",
         "bicep_test": "ai-ml/openai-apim-gateway/bicep/tests/validate.py",
         "local_checks": "Eight Terraform cases, six Bicep snapshots, three caller tests and six compiled policy-expression routing cases passed locally. No production model was selected.",
         "sandbox_deployment": "not_verified"
@@ -314,8 +314,8 @@
       "verified_implementation": {
         "catalog_id": "ai-ml-azure-openai-chat-baseline",
         "terraform": [
-          "ai-ml/azure-openai-chat-baseline/app-service.tf",
-          "ai-ml/azure-openai-chat-baseline/storage.tf"
+          "ai-ml/azure-openai-chat-baseline/terraform/app-service.tf",
+          "ai-ml/azure-openai-chat-baseline/terraform/storage.tf"
         ],
         "bicep": [
           "ai-ml/azure-openai-chat-baseline/bicep/workload.bicep",
@@ -325,7 +325,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "da2e66597f841692a48337bb46c021762b41e271",
-        "terraform_test": "ai-ml/azure-openai-chat-baseline/tests/model-selection.tftest.hcl",
+        "terraform_test": "ai-ml/azure-openai-chat-baseline/terraform/tests/model-selection.tftest.hcl",
         "bicep_test": "ai-ml/azure-openai-chat-baseline/bicep/tests/validate.py",
         "local_checks": "Four Terraform mock plans, four Bicep cases and nine Python application tests passed, including real Search, OpenAI and Blob SDK calls against local HTTP services. A generated document opened and rendered in Word.",
         "sandbox_deployment": "not_verified"
@@ -350,8 +350,8 @@
       "verified_implementation": {
         "catalog_id": "ai-ml-aml-batch-inference",
         "terraform": [
-          "ai-ml/aml-batch-inference/order-forecast.tf",
-          "ai-ml/aml-batch-inference/aml-batch-inference.tf"
+          "ai-ml/aml-batch-inference/terraform/order-forecast.tf",
+          "ai-ml/aml-batch-inference/terraform/aml-batch-inference.tf"
         ],
         "bicep": [
           "ai-ml/aml-batch-inference/bicep/main.bicep",
@@ -361,7 +361,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "19a31c30e4f114e3b4b3522009cd69f80de4f9d4",
-        "terraform_test": "ai-ml/aml-batch-inference/tests/forecast.tftest.hcl",
+        "terraform_test": "ai-ml/aml-batch-inference/terraform/tests/forecast.tftest.hcl",
         "bicep_test": "ai-ml/aml-batch-inference/bicep/tests/validate.py",
         "local_checks": "Three native Terraform plans, compiled Bicep gate and two evaluated container grants, and eight local application/SDK tests. The real Azure ML SDK loaded both jobs. Synthetic order data exercised chronological evaluation, parallel training, routing, registry replay and output conflicts.",
         "sandbox_deployment": "not_verified"
@@ -405,8 +405,8 @@
       "verified_implementation": {
         "catalog_id": "ai-ml-aml-batch-inference",
         "terraform": [
-          "ai-ml/aml-batch-inference/order-forecast.tf",
-          "ai-ml/aml-batch-inference/aml-batch-inference.tf"
+          "ai-ml/aml-batch-inference/terraform/order-forecast.tf",
+          "ai-ml/aml-batch-inference/terraform/aml-batch-inference.tf"
         ],
         "bicep": [
           "ai-ml/aml-batch-inference/bicep/main.bicep",
@@ -416,7 +416,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "19a31c30e4f114e3b4b3522009cd69f80de4f9d4",
-        "terraform_test": "ai-ml/aml-batch-inference/tests/forecast.tftest.hcl",
+        "terraform_test": "ai-ml/aml-batch-inference/terraform/tests/forecast.tftest.hcl",
         "bicep_test": "ai-ml/aml-batch-inference/bicep/tests/validate.py",
         "local_checks": "Three native Terraform plans, compiled Bicep gate and two evaluated container grants, and eight local application/SDK tests. The real Azure ML SDK loaded both jobs. Synthetic order data exercised chronological evaluation, parallel training, routing, registry replay and output conflicts.",
         "sandbox_deployment": "not_verified"
@@ -441,7 +441,7 @@
       "verified_implementation": {
         "catalog_id": "ai-ml-basic-foundry-chat",
         "terraform": [
-          "ai-ml/basic-foundry-chat/conversation.tf"
+          "ai-ml/basic-foundry-chat/terraform/conversation.tf"
         ],
         "bicep": [
           "ai-ml/basic-foundry-chat/bicep/conversation.bicep"
@@ -450,7 +450,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "df5a9ee77ba498f69d77c31e5326544e7de4e5f1",
-        "terraform_test": "ai-ml/basic-foundry-chat/tests/conversation.tftest.hcl",
+        "terraform_test": "ai-ml/basic-foundry-chat/terraform/tests/conversation.tftest.hcl",
         "bicep_test": "ai-ml/basic-foundry-chat/bicep/tests/validate.py",
         "local_checks": "Seven Terraform plans, five Bicep tests and five SDK/worker tests, including Azurite recovery. The Linux image ran the CLI and four offline SDK tests.",
         "sandbox_deployment": "not_verified"
@@ -508,10 +508,10 @@
       "verified_implementation": {
         "catalog_id": "database-cache-aside-redis-postgresql",
         "terraform": [
-          "database/cache-aside-redis-postgresql/main.tf",
-          "database/cache-aside-redis-postgresql/network.tf",
-          "database/cache-aside-redis-postgresql/postgres.tf",
-          "database/cache-aside-redis-postgresql/app.tf"
+          "database/cache-aside-redis-postgresql/terraform/main.tf",
+          "database/cache-aside-redis-postgresql/terraform/network.tf",
+          "database/cache-aside-redis-postgresql/terraform/postgres.tf",
+          "database/cache-aside-redis-postgresql/terraform/app.tf"
         ],
         "bicep": [
           "database/cache-aside-redis-postgresql/bicep/main.bicep"
@@ -520,7 +520,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "dc43265bf5e6f1c348e97f8ff408f340bcdcd163",
-        "terraform_test": "database/cache-aside-redis-postgresql/tests/infra.tftest.hcl",
+        "terraform_test": "database/cache-aside-redis-postgresql/terraform/tests/infra.tftest.hcl",
         "bicep_test": "database/cache-aside-redis-postgresql/bicep/tests/validate.py",
         "local_checks": "Three Terraform and three Bicep cases, four API/unit cases and nine integration cases using PostgreSQL and Redis passed. The real Redis Entra credential wrapper exercised acquisition errors. Reads fell back to the database, writes committed and pending invalidations were replayed.",
         "sandbox_deployment": "not_verified"
@@ -545,8 +545,8 @@
       "verified_implementation": {
         "catalog_id": "database-event-driven-redis-cosmos",
         "terraform": [
-          "database/event-driven-redis-cosmos/main.tf",
-          "database/event-driven-redis-cosmos/apps.tf",
+          "database/event-driven-redis-cosmos/terraform/main.tf",
+          "database/event-driven-redis-cosmos/terraform/apps.tf",
           "database/event-driven-redis-cosmos/app/function_app.py",
           "database/event-driven-redis-cosmos/app/cache.py"
         ],
@@ -559,7 +559,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "4d7ac04f7201bf9f9d4a2ae73bca7cda8701e061",
-        "terraform_test": "database/event-driven-redis-cosmos/tests/infra.tftest.hcl",
+        "terraform_test": "database/event-driven-redis-cosmos/terraform/tests/infra.tftest.hcl",
         "bicep_test": "database/event-driven-redis-cosmos/bicep/tests/validate.py",
         "local_checks": "Two full Terraform plans, two Bicep snapshots and twelve application tests covered the change-feed binding, signed requests, cache script, token acquisition outages and durable replay.",
         "sandbox_deployment": "not_verified"
@@ -589,9 +589,9 @@
       "verified_implementation": {
         "catalog_id": "database-write-through-redis-sql",
         "terraform": [
-          "database/write-through-redis-sql/main.tf",
-          "database/write-through-redis-sql/apps.tf",
-          "database/write-through-redis-sql/network.tf"
+          "database/write-through-redis-sql/terraform/main.tf",
+          "database/write-through-redis-sql/terraform/apps.tf",
+          "database/write-through-redis-sql/terraform/network.tf"
         ],
         "bicep": [
           "database/write-through-redis-sql/bicep/main.bicep"
@@ -600,7 +600,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "fb0da4991e73ceed8d132c5412b10a55fa1bd891",
-        "terraform_test": "database/write-through-redis-sql/tests/infra.tftest.hcl",
+        "terraform_test": "database/write-through-redis-sql/terraform/tests/infra.tftest.hcl",
         "bicep_test": "database/write-through-redis-sql/bicep/tests/validate.py",
         "local_checks": "Three Terraform plans, two compiled Bicep snapshots and one rejected parameter. Ten application tests included six with Babelfish over TDS and a real Redis server. ScriptDom parsed twelve T-SQL batches. Native SQL Server and Azure service execution remain unverified.",
         "sandbox_deployment": "not_verified"
@@ -621,7 +621,7 @@
       "verified_implementation": {
         "catalog_id": "catalog-data-cosmos-db-serverless",
         "terraform": [
-          "data/cosmos-db-serverless/outbox.tf"
+          "data/cosmos-db-serverless/terraform/outbox.tf"
         ],
         "bicep": [
           "data/cosmos-db-serverless/bicep/outbox.bicep"
@@ -630,7 +630,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "2190729657e7a63a0c82a8898dac60e095dd7f0a",
-        "terraform_test": "data/cosmos-db-serverless/tests/outbox.tftest.hcl",
+        "terraform_test": "data/cosmos-db-serverless/terraform/tests/outbox.tftest.hcl",
         "bicep_test": "data/cosmos-db-serverless/bicep/tests/validate.py",
         "local_checks": "Six Terraform plans, four Bicep scenarios and nine application tests. Five used the Cosmos DB emulator with SDK 4.17.1. Tests used actual Service Bus SDK AMQP messages and simulated loss of a send acknowledgement.",
         "sandbox_deployment": "not_verified"
@@ -669,7 +669,7 @@
       "verified_implementation": {
         "catalog_id": "catalog-data-cosmos-db-serverless",
         "terraform": [
-          "data/cosmos-db-serverless/archive.tf"
+          "data/cosmos-db-serverless/terraform/archive.tf"
         ],
         "bicep": [
           "data/cosmos-db-serverless/bicep/archive.bicep"
@@ -678,7 +678,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "9525a348c31b4e42c583e3e96981f8e851e3627a",
-        "terraform_test": "data/cosmos-db-serverless/tests/archive.tftest.hcl",
+        "terraform_test": "data/cosmos-db-serverless/terraform/tests/archive.tftest.hcl",
         "bicep_test": "data/cosmos-db-serverless/bicep/tests/validate.py",
         "local_checks": "Eleven Terraform plans, evaluated Bicep configurations, seven archive tests and nine outbox regression tests. Five archive tests exercised one actual Cosmos emulator and two independent Azurite Table services, including partial delivery and restart.",
         "sandbox_deployment": "not_verified"
@@ -730,7 +730,7 @@
       "verified_implementation": {
         "catalog_id": "azure-container-apps-jobs",
         "terraform": [
-          "compute/azure-container-apps-jobs/atlas-mirror.tf"
+          "compute/azure-container-apps-jobs/terraform/atlas-mirror.tf"
         ],
         "bicep": [
           "compute/azure-container-apps-jobs/bicep/main.bicep",
@@ -740,7 +740,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "3dc6ad5ab1d16d21d15ffa9e952d43d4c2452c23",
-        "terraform_test": "compute/azure-container-apps-jobs/tests/atlas-mirror.tftest.hcl",
+        "terraform_test": "compute/azure-container-apps-jobs/terraform/tests/atlas-mirror.tftest.hcl",
         "bicep_test": "compute/azure-container-apps-jobs/bicep/tests/validate.py",
         "local_checks": "Three Terraform cases, three compiled Bicep checks and nine application tests passed. A local MongoDB replica set and Azurite exercised actual change streams, Blob SDK uploads, Parquet readback, restart recovery and conflicting-file rejection. A topology regression covers initial and resumed runs.",
         "sandbox_deployment": "not_verified"
@@ -783,8 +783,8 @@
       "verified_implementation": {
         "catalog_id": "compute-functions-flex-consumption",
         "terraform": [
-          "compute/functions-flex-consumption/sci-storage.tf",
-          "compute/functions-flex-consumption/functions.tf",
+          "compute/functions-flex-consumption/terraform/sci-storage.tf",
+          "compute/functions-flex-consumption/terraform/functions.tf",
           "compute/functions-flex-consumption/examples/carbon-intensity/app/ScoreFunction.cs"
         ],
         "bicep": [
@@ -796,7 +796,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "464053914db8243071b09d90f88899ac1ee7a458",
-        "terraform_test": "compute/functions-flex-consumption/tests/monitoring-contract.tftest.hcl",
+        "terraform_test": "compute/functions-flex-consumption/terraform/tests/monitoring-contract.tftest.hcl",
         "bicep_test": "compute/functions-flex-consumption/bicep/tests/validate.py",
         "local_checks": "Three native Terraform mock plans, Bicep compilation and compiled-template assertions, three xUnit tests, plus HTTP and blob read-back checks through Functions Core Tools and Azurite.",
         "sandbox_deployment": "not_verified"
@@ -910,7 +910,7 @@
       "verified_implementation": {
         "catalog_id": "devops-cicd-pipeline-azure-devops",
         "terraform": [
-          "devops/cicd-pipeline-azure-devops/apiops.tf"
+          "devops/cicd-pipeline-azure-devops/terraform/apiops.tf"
         ],
         "bicep": [
           "devops/cicd-pipeline-azure-devops/bicep/main.bicep",
@@ -920,7 +920,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "afca298204f3116b40c88060105a3374823fb94f",
-        "terraform_test": "devops/cicd-pipeline-azure-devops/tests/apiops.tftest.hcl",
+        "terraform_test": "devops/cicd-pipeline-azure-devops/terraform/tests/apiops.tftest.hcl",
         "bicep_test": "devops/cicd-pipeline-azure-devops/bicep/tests/validate.py",
         "local_checks": "Six Terraform plans, a compiled default gate and two evaluated Bicep RBAC variations. Six Python integration tests exercised the real APIOps CLI 1.0.5 against an intercepted ARM transport, including import, target overrides, preview, promotion and readback.",
         "sandbox_deployment": "not_verified"
@@ -957,7 +957,7 @@
       "verified_implementation": {
         "catalog_id": "web-moodle-netapp-files",
         "terraform": [
-          "web/moodle-netapp-files/main.tf"
+          "web/moodle-netapp-files/terraform/main.tf"
         ],
         "bicep": [
           "web/moodle-netapp-files/bicep/main.bicep"
@@ -966,7 +966,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "dd5f1b667ee3671582dee66d7895c5274eeacd2a",
-        "terraform_test": "web/moodle-netapp-files/tests/moodle.tftest.hcl",
+        "terraform_test": "web/moodle-netapp-files/terraform/tests/moodle.tftest.hcl",
         "bicep_test": "web/moodle-netapp-files/bicep/tests/validate.py",
         "local_checks": "Five Terraform plans and four Bicep cases verified default tags, overrides and opt-in metrics scoped to the MySQL server. Two Moodle 5.3.2 nodes with PHP 8.4 and MySQL 8.4 retrieved identical course-file bytes after the upload node stopped. The TLS hostname and missing NFS mount negative controls passed.",
         "sandbox_deployment": "not_verified"
@@ -1106,8 +1106,8 @@
       "verified_implementation": {
         "catalog_id": "web-wordpress-app-service",
         "terraform": [
-          "web/wordpress-app-service/main.tf",
-          "web/wordpress-app-service/front-door.tf",
+          "web/wordpress-app-service/terraform/main.tf",
+          "web/wordpress-app-service/terraform/front-door.tf",
           "web/wordpress-app-service/scripts/bootstrap_database.py"
         ],
         "bicep": [
@@ -1119,7 +1119,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "e8058a232c3c2c2a2a9908334e7708fbd9ca2fbe",
-        "terraform_test": "web/wordpress-app-service/tests/wordpress.tftest.hcl",
+        "terraform_test": "web/wordpress-app-service/terraform/tests/wordpress.tftest.hcl",
         "bicep_test": "web/wordpress-app-service/bicep/tests/validate.py",
         "local_checks": "Three Terraform plans, four Bicep and database-bootstrap checks, and a local first-boot and restart test passed. The pinned image connected to MySQL 8.4 over TLS, verified the owner password and retained a post.",
         "sandbox_deployment": "not_verified"
@@ -1135,8 +1135,8 @@
       "verified_implementation": {
         "catalog_id": "web-wordpress-aks",
         "terraform": [
-          "web/wordpress-aks/main.tf",
-          "web/wordpress-aks/variables.tf"
+          "web/wordpress-aks/terraform/main.tf",
+          "web/wordpress-aks/terraform/variables.tf"
         ],
         "bicep": [
           "web/wordpress-aks/bicep/main.bicep",
@@ -1146,7 +1146,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "e8058a232c3c2c2a2a9908334e7708fbd9ca2fbe",
-        "terraform_test": "web/wordpress-aks/tests/wordpress.tftest.hcl",
+        "terraform_test": "web/wordpress-aks/terraform/tests/wordpress.tftest.hcl",
         "bicep_test": "web/wordpress-aks/bicep/tests/validate.py",
         "local_checks": "Three Terraform plans, two Bicep snapshots, five Kubernetes workload tests and two PHP syntax checks passed. A local first boot verified database TLS, owner authentication, repeatable installation and post persistence after restart.",
         "sandbox_deployment": "not_verified"
@@ -1250,7 +1250,7 @@
       "verified_implementation": {
         "catalog_id": "storage-lifecycle-management",
         "terraform": [
-          "storage/storage-lifecycle-mgmt/mainframe.tf"
+          "storage/storage-lifecycle-mgmt/terraform/mainframe.tf"
         ],
         "bicep": [
           "storage/storage-lifecycle-mgmt/bicep/mainframe.bicep"
@@ -1259,7 +1259,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "dd86f9a65d12e019b808d8fd8f0bf3c32f343948",
-        "terraform_test": "storage/storage-lifecycle-mgmt/tests/mainframe.tftest.hcl",
+        "terraform_test": "storage/storage-lifecycle-mgmt/terraform/tests/mainframe.tftest.hcl",
         "bicep_test": "storage/storage-lifecycle-mgmt/bicep/tests/validate.py",
         "local_checks": "Three Terraform plans, three Bicep scenarios and seven Python tests exercised real OpenSSH, verified SFTP, Azure Blob SDK calls to Azurite, interrupted uploads, byte-identical returns and fixed-length record conversion.",
         "sandbox_deployment": "not_verified"
@@ -1312,7 +1312,7 @@
       "verified_implementation": {
         "catalog_id": "data-fabric-real-time-analytics",
         "terraform": [
-          "data/fabric-real-time-analytics/media-qoe.tf"
+          "data/fabric-real-time-analytics/terraform/media-qoe.tf"
         ],
         "bicep": [
           "data/fabric-real-time-analytics/bicep/main.bicep"
@@ -1321,7 +1321,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "9bcff58b919ed71df9a306d9719c0ead47396967",
-        "terraform_test": "data/fabric-real-time-analytics/tests/media.tftest.hcl",
+        "terraform_test": "data/fabric-real-time-analytics/terraform/tests/media.tftest.hcl",
         "bicep_test": "data/fabric-real-time-analytics/bicep/tests/validate.py",
         "local_checks": "Two full Terraform plans, Bicep compilation and two snapshots. Four runtime tests included Microsoft Kusto Emulator, Event Hubs AMQP encoding, duplicate and malformed events, threshold crossing and recovery. The dashboard passed the published v74 schema.",
         "sandbox_deployment": "not_verified"
@@ -1337,7 +1337,7 @@
       "verified_implementation": {
         "catalog_id": "azure-dns-private-resolver",
         "terraform": [
-          "networking/dns-private-resolver/split-dns.tf"
+          "networking/dns-private-resolver/terraform/split-dns.tf"
         ],
         "bicep": [
           "networking/dns-private-resolver/bicep/split-dns.bicep",
@@ -1347,7 +1347,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "ee5adc90e0cfbdb2e34b6df87118d7dc742b7093",
-        "terraform_test": "networking/dns-private-resolver/tests/split-dns.tftest.hcl",
+        "terraform_test": "networking/dns-private-resolver/terraform/tests/split-dns.tftest.hcl",
         "bicep_test": "networking/dns-private-resolver/bicep/tests/validate.py",
         "local_checks": "Three Terraform plans, five evaluated Bicep scenarios and four DNS protocol tests with two independent loopback servers checked the public alias and private IPv4 path.",
         "sandbox_deployment": "not_verified"
@@ -1363,7 +1363,7 @@
       "verified_implementation": {
         "catalog_id": "compute-quantum-classical-integration",
         "terraform": [
-          "compute/quantum-classical-integration/main.tf"
+          "compute/quantum-classical-integration/terraform/main.tf"
         ],
         "bicep": [
           "compute/quantum-classical-integration/bicep/main.bicep"
@@ -1372,7 +1372,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "c4bc9f9a499e53bf898d185a119e75d0238980ec",
-        "terraform_test": "compute/quantum-classical-integration/tests/workspace.tftest.hcl",
+        "terraform_test": "compute/quantum-classical-integration/terraform/tests/workspace.tftest.hcl",
         "bicep_test": "compute/quantum-classical-integration/bicep/tests/validate.py",
         "local_checks": "Three Terraform mock plans, two Bicep snapshots and a shared-key negative test, plus seven offline QDK/SDK tests. The transport tests checked the IonQ Base profile in the actual uploaded QIR for both parities.",
         "sandbox_deployment": "not_verified"
@@ -1397,7 +1397,7 @@
       "verified_implementation": {
         "catalog_id": "aca-dapr",
         "terraform": [
-          "compute/container-apps-dapr/container-apps-dapr.tf"
+          "compute/container-apps-dapr/terraform/container-apps-dapr.tf"
         ],
         "bicep": [
           "compute/container-apps-dapr/bicep/main.bicep"
@@ -1456,8 +1456,8 @@
       "verified_implementation": {
         "catalog_id": "disaster-recovery-aks-cross-region",
         "terraform": [
-          "disaster-recovery/aks-cross-region/release-dns.tf",
-          "disaster-recovery/aks-cross-region/main.tf"
+          "disaster-recovery/aks-cross-region/terraform/release-dns.tf",
+          "disaster-recovery/aks-cross-region/terraform/main.tf"
         ],
         "bicep": [
           "disaster-recovery/aks-cross-region/bicep/main.bicep",
@@ -1467,7 +1467,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "990ac916810b1f8aa6b4df27cb2209eec7ce46e9",
-        "terraform_test": "disaster-recovery/aks-cross-region/tests/release.tftest.hcl",
+        "terraform_test": "disaster-recovery/aks-cross-region/terraform/tests/release.tftest.hcl",
         "bicep_test": "disaster-recovery/aks-cross-region/bicep/tests/validate.py",
         "local_checks": "Eight native Terraform release scenarios and two registry role fixtures, compiled Bicep sample with four deployment scenarios and invalid alias rejection, three release tests and two live local Kubernetes clusters exercising promotion, rollback and refusal of an unhealthy release.",
         "sandbox_deployment": "not_verified"
@@ -1483,8 +1483,8 @@
       "verified_implementation": {
         "catalog_id": "governance-azure-sandbox",
         "terraform": [
-          "governance/azure-sandbox/main.tf",
-          "governance/azure-sandbox/variables.tf"
+          "governance/azure-sandbox/terraform/main.tf",
+          "governance/azure-sandbox/terraform/variables.tf"
         ],
         "bicep": [
           "governance/azure-sandbox/bicep/main.bicep"
@@ -1493,7 +1493,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "8e13f070e0a789c290231561c0c419c34d74d2ab",
-        "terraform_test": "governance/azure-sandbox/tests/sandbox.tftest.hcl",
+        "terraform_test": "governance/azure-sandbox/terraform/tests/sandbox.tftest.hcl",
         "bicep_test": "governance/azure-sandbox/bicep/tests/validate.py",
         "local_checks": "Nine Terraform plans and eight Bicep scenarios checked private access, resource scopes, diagnostics and peering.",
         "sandbox_deployment": "not_verified"
@@ -1527,8 +1527,8 @@
       "verified_implementation": {
         "catalog_id": "data-microsoft-fabric-analytics",
         "terraform": [
-          "data/microsoft-fabric-analytics/main.tf",
-          "data/microsoft-fabric-analytics/federated-product.tf"
+          "data/microsoft-fabric-analytics/terraform/main.tf",
+          "data/microsoft-fabric-analytics/terraform/federated-product.tf"
         ],
         "bicep": [
           "data/microsoft-fabric-analytics/bicep/main.bicep",
@@ -1538,7 +1538,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "497c10d1e7f9e249159c59df6dbd2d3b83c9ee13",
-        "terraform_test": "data/microsoft-fabric-analytics/tests/federated.tftest.hcl",
+        "terraform_test": "data/microsoft-fabric-analytics/terraform/tests/federated.tftest.hcl",
         "bicep_test": "data/microsoft-fabric-analytics/bicep/tests/validate.py",
         "local_checks": "Four Terraform mock plans, compiled Bicep parameter sets and snapshots with a widened-firewall negative control, and six local Fabric HTTP contract tests passed.",
         "sandbox_deployment": "not_verified"
@@ -1636,7 +1636,7 @@
       "verified_implementation": {
         "catalog_id": "azure-load-testing",
         "terraform": [
-          "devops/azure-load-testing-new/event-hub-sender.tf"
+          "devops/azure-load-testing-new/terraform/event-hub-sender.tf"
         ],
         "bicep": [
           "devops/azure-load-testing-new/bicep/event-hub-sender.bicep"
@@ -1645,7 +1645,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "31719ed9ced94a6b1bbc115baa4bb1c5782c3daa",
-        "terraform_test": "devops/azure-load-testing-new/tests/event-hub-sender.tftest.hcl",
+        "terraform_test": "devops/azure-load-testing-new/terraform/tests/event-hub-sender.tftest.hcl",
         "bicep_test": "devops/azure-load-testing-new/examples/event-hubs/tests/test_bicep.py",
         "local_checks": "Three Terraform plans and two Bicep snapshots. JMeter 5.6.3 ran the Java 17 plugin and the real Azure Identity credential against controlled local endpoints, validating two successful sends and one failed sample.",
         "sandbox_deployment": "not_verified"
@@ -1739,7 +1739,7 @@
       "verified_implementation": {
         "catalog_id": "azure-file-sync",
         "terraform": [
-          "storage/azure-file-sync/azure-file-sync.tf"
+          "storage/azure-file-sync/terraform/azure-file-sync.tf"
         ],
         "bicep": [
           "storage/azure-file-sync/bicep/main.bicep",
@@ -1766,7 +1766,7 @@
       "verified_implementation": {
         "catalog_id": "azure-management-groups",
         "terraform": [
-          "governance/management-groups/visualizer.tf"
+          "governance/management-groups/terraform/visualizer.tf"
         ],
         "bicep": [
           "governance/management-groups/bicep/visualizer-identity.bicep",
@@ -1776,7 +1776,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "6c454a45e68f14cedf6b92a3d4addaa7638b6da3",
-        "terraform_test": "governance/management-groups/tests/diagnostics.tftest.hcl",
+        "terraform_test": "governance/management-groups/terraform/tests/diagnostics.tftest.hcl",
         "bicep_test": "governance/management-groups/bicep/tests/validate.py",
         "local_checks": "Five Terraform plans, two evaluated Bicep snapshots, workflow lint and the pinned Visualizer release checked nested, empty and invalid hierarchy trees.",
         "sandbox_deployment": "not_verified"
@@ -1832,7 +1832,7 @@
       "verified_implementation": {
         "catalog_id": "azure-dns-private-resolver",
         "terraform": [
-          "networking/dns-private-resolver/dns-private-resolver.tf"
+          "networking/dns-private-resolver/terraform/dns-private-resolver.tf"
         ],
         "bicep": [
           "networking/dns-private-resolver/bicep/main.bicep"
@@ -1893,9 +1893,9 @@
       "verified_implementation": {
         "catalog_id": "networking-ipv6-dual-stack",
         "terraform": [
-          "networking/ipv6-dual-stack/main.tf",
-          "networking/ipv6-dual-stack/probes.tf",
-          "networking/ipv6-dual-stack/monitoring.tf"
+          "networking/ipv6-dual-stack/terraform/main.tf",
+          "networking/ipv6-dual-stack/terraform/probes.tf",
+          "networking/ipv6-dual-stack/terraform/monitoring.tf"
         ],
         "bicep": [
           "networking/ipv6-dual-stack/bicep/main.bicep"
@@ -1904,7 +1904,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "d10a372d5a242c7ec41e182fd861e46bcc745c4b",
-        "terraform_test": "networking/ipv6-dual-stack/tests/topology.tftest.hcl",
+        "terraform_test": "networking/ipv6-dual-stack/terraform/tests/topology.tftest.hcl",
         "bicep_test": "networking/ipv6-dual-stack/bicep/tests/validate.py",
         "local_checks": "Three native Terraform plans, Bicep compilation and three evaluated snapshots including an invalid self-peering mutation.",
         "sandbox_deployment": "not_verified"
@@ -1995,7 +1995,7 @@
       "verified_implementation": {
         "catalog_id": "disaster-recovery-aks-cross-region",
         "terraform": [
-          "disaster-recovery/aks-cross-region/aks-cross-region.tf"
+          "disaster-recovery/aks-cross-region/terraform/aks-cross-region.tf"
         ],
         "bicep": [
           "disaster-recovery/aks-cross-region/bicep/main.bicep",
@@ -2027,7 +2027,7 @@
       "verified_implementation": {
         "catalog_id": "data-databricks-modern-analytics",
         "terraform": [
-          "data/databricks-modern-analytics/taxi-stream.tf"
+          "data/databricks-modern-analytics/terraform/taxi-stream.tf"
         ],
         "bicep": [
           "data/databricks-modern-analytics/bicep/main.bicep"
@@ -2036,7 +2036,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "55330da37fdc4d7fc752a04b33da6125900bb982",
-        "terraform_test": "data/databricks-modern-analytics/tests/taxi-job.tftest.hcl",
+        "terraform_test": "data/databricks-modern-analytics/terraform/tests/taxi-job.tftest.hcl",
         "bicep_test": "data/databricks-modern-analytics/bicep/tests/validate.py",
         "local_checks": "Each starter passed two Terraform plans and two Bicep cases. Three Jobs registration tests and four real Spark/Delta checkpoint runs covered 16 raw inputs, three unique trips, late/replayed input and a stable gold output. Two publication passes left three items in the Cosmos emulator.",
         "sandbox_deployment": "not_verified"
@@ -2061,7 +2061,7 @@
       "verified_implementation": {
         "catalog_id": "expressroute-vpn-coexist",
         "terraform": [
-          "networking/expressroute-vpn-coexist/expressroute-vpn-coexist.tf"
+          "networking/expressroute-vpn-coexist/terraform/expressroute-vpn-coexist.tf"
         ],
         "bicep": [
           "networking/expressroute-vpn-coexist/bicep/main.bicep"
@@ -2094,8 +2094,8 @@
       "verified_implementation": {
         "catalog_id": "governance-azure-sandbox",
         "terraform": [
-          "governance/azure-sandbox/main.tf",
-          "governance/azure-sandbox/linux-workload.tf"
+          "governance/azure-sandbox/terraform/main.tf",
+          "governance/azure-sandbox/terraform/linux-workload.tf"
         ],
         "bicep": [
           "governance/azure-sandbox/bicep/main.bicep"
@@ -2104,7 +2104,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "b0909db0a51f96a70d6c754108b9e3df3d33ac73",
-        "terraform_test": "governance/azure-sandbox/tests/sandbox.tftest.hcl",
+        "terraform_test": "governance/azure-sandbox/terraform/tests/sandbox.tftest.hcl",
         "bicep_test": "governance/azure-sandbox/bicep/tests/validate.py",
         "local_checks": "Eleven Terraform plans and ten Bicep scenarios validated subnet NAT, static egress, a private NIC, LUN 0, VM identity and Bastion roles.",
         "sandbox_deployment": "not_verified"
@@ -2120,8 +2120,8 @@
       "verified_implementation": {
         "catalog_id": "networking-nat-gateway-secure-egress",
         "terraform": [
-          "networking/nat-gateway-secure-egress/private-windows-vm.tf",
-          "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf"
+          "networking/nat-gateway-secure-egress/terraform/private-windows-vm.tf",
+          "networking/nat-gateway-secure-egress/terraform/nat-gateway-secure-egress.tf"
         ],
         "bicep": [
           "networking/nat-gateway-secure-egress/bicep/main.bicep"
@@ -2130,7 +2130,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "1e25050efe99ded409e0da8e7b174da14c4f1256",
-        "terraform_test": "networking/nat-gateway-secure-egress/tests/private-vm.tftest.hcl",
+        "terraform_test": "networking/nat-gateway-secure-egress/terraform/tests/private-vm.tftest.hcl",
         "bicep_test": "networking/nat-gateway-secure-egress/bicep/tests/validate.py",
         "local_checks": "Eight native Terraform plans and a stateful watcher adoption test passed. Four Bicep tests covered five scenarios for the network, VM, monitoring and credentials. A resource-specific Bastion audit setting is enabled for the monitored VM. No Azure VM was provisioned.",
         "sandbox_deployment": "not_verified"
@@ -2173,8 +2173,8 @@
       "verified_implementation": {
         "catalog_id": "integration-event-hubs-functions-performance",
         "terraform": [
-          "integration/event-hubs-functions-performance/event-hubs.tf",
-          "integration/event-hubs-functions-performance/function-app.tf"
+          "integration/event-hubs-functions-performance/terraform/event-hubs.tf",
+          "integration/event-hubs-functions-performance/terraform/function-app.tf"
         ],
         "bicep": [
           "integration/event-hubs-functions-performance/bicep/main.bicep"
@@ -2217,7 +2217,7 @@
       "verified_implementation": {
         "catalog_id": "ai-ml-ai-search-vector-rag",
         "terraform": [
-          "ai-ml/ai-search-vector-rag/image-serving.tf"
+          "ai-ml/ai-search-vector-rag/terraform/image-serving.tf"
         ],
         "bicep": [
           "ai-ml/ai-search-vector-rag/bicep/image-storage.bicep",
@@ -2227,7 +2227,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "d5ef41f2d2dc23bbc848545c54d77e481fda5369",
-        "terraform_test": "ai-ml/ai-search-vector-rag/tests/images.tftest.hcl",
+        "terraform_test": "ai-ml/ai-search-vector-rag/terraform/tests/images.tftest.hcl",
         "bicep_test": "ai-ml/ai-search-vector-rag/bicep/tests/images.py",
         "local_checks": "Two Terraform plans, two Bicep snapshots and five application tests using the preview Search SDK with fixtures and real PDF extraction and Blob transfers via Azurite.",
         "sandbox_deployment": "not_verified"
@@ -2243,8 +2243,8 @@
       "verified_implementation": {
         "catalog_id": "catalog-storage-azure-netapp-files",
         "terraform": [
-          "storage/azure-netapp-files/main.tf",
-          "storage/azure-netapp-files/object-bucket.tf"
+          "storage/azure-netapp-files/terraform/main.tf",
+          "storage/azure-netapp-files/terraform/object-bucket.tf"
         ],
         "bicep": [
           "storage/azure-netapp-files/bicep/main.bicep",
@@ -2254,7 +2254,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "7d5e59309118a63464c9e63cb69e84e71f186c39",
-        "terraform_test": "storage/azure-netapp-files/tests/object-bucket.tftest.hcl",
+        "terraform_test": "storage/azure-netapp-files/terraform/tests/object-bucket.tftest.hcl",
         "bicep_test": "storage/azure-netapp-files/bicep/tests/validate.py",
         "local_checks": "Eight Terraform plans passed. Bicep evaluated file-only, producer preparation and publication; invalid or unrestricted source scopes, retained root and writable-bucket controls were rejected. Nine Fabric HTTP tests cover both supported shortcut types. No live storage or Fabric read.",
         "sandbox_deployment": "not_verified"
@@ -2313,7 +2313,7 @@
       "verified_implementation": {
         "catalog_id": "data-databricks-delta-lake",
         "terraform": [
-          "data/databricks-delta-lake/taxi-stream.tf"
+          "data/databricks-delta-lake/terraform/taxi-stream.tf"
         ],
         "bicep": [
           "data/databricks-delta-lake/bicep/main.bicep"
@@ -2322,7 +2322,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "55330da37fdc4d7fc752a04b33da6125900bb982",
-        "terraform_test": "data/databricks-delta-lake/tests/taxi-job.tftest.hcl",
+        "terraform_test": "data/databricks-delta-lake/terraform/tests/taxi-job.tftest.hcl",
         "bicep_test": "data/databricks-delta-lake/bicep/tests/validate.py",
         "local_checks": "Each starter passed two Terraform plans and two Bicep cases. Three Jobs registration tests and four real Spark/Delta checkpoint runs covered 16 raw inputs, three unique trips, late/replayed input and a stable gold output. Two publication passes left three items in the Cosmos emulator.",
         "sandbox_deployment": "not_verified"
@@ -2348,7 +2348,7 @@
       "verified_implementation": {
         "catalog_id": "storage-lifecycle-management",
         "terraform": [
-          "storage/storage-lifecycle-mgmt/mainframe.tf"
+          "storage/storage-lifecycle-mgmt/terraform/mainframe.tf"
         ],
         "bicep": [
           "storage/storage-lifecycle-mgmt/bicep/mainframe.bicep"
@@ -2357,7 +2357,7 @@
       "verification": {
         "date": "2026-12-09",
         "evidence_commit": "dd86f9a65d12e019b808d8fd8f0bf3c32f343948",
-        "terraform_test": "storage/storage-lifecycle-mgmt/tests/mainframe.tftest.hcl",
+        "terraform_test": "storage/storage-lifecycle-mgmt/terraform/tests/mainframe.tftest.hcl",
         "bicep_test": "storage/storage-lifecycle-mgmt/bicep/tests/validate.py",
         "local_checks": "Three Terraform plans, three Bicep scenarios and seven Python tests exercised real OpenSSH, verified SFTP, Azure Blob SDK calls to Azurite, interrupted uploads, byte-identical returns and fixed-length record conversion.",
         "sandbox_deployment": "not_verified"

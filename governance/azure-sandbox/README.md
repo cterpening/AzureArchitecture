@@ -1,6 +1,8 @@
 # Modular Azure Sandbox
 
-Start with one shared virtual network. Add a peered application network, a shared Azure Bastion host and a private Ubuntu jump box as the experiment grows. The module switches are validated by both infrastructure entry points. This starter implements the network and Linux management portion of Microsoft’s Azure Sandbox. The article also describes AD DS, Azure Firewall, private endpoints, registries, storage, SQL/MySQL and VPN. Those components, domain membership and image-level developer tools are separate work. [Microsoft architecture](https://learn.microsoft.com/en-us/azure/architecture/guide/azure-sandbox/azure-sandbox) · [Terraform](main.tf) · [Bicep](bicep/main.bicep)
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
+Start with one shared virtual network. Add a peered application network, a shared Azure Bastion host and a private Ubuntu jump box as the experiment grows. The module switches are validated by both infrastructure entry points. This starter implements the network and Linux management portion of Microsoft’s Azure Sandbox. The article also describes AD DS, Azure Firewall, private endpoints, registries, storage, SQL/MySQL and VPN. Those components, domain membership and image-level developer tools are separate work. [Microsoft architecture](https://learn.microsoft.com/en-us/azure/architecture/guide/azure-sandbox/azure-sandbox) · [Terraform](terraform/main.tf) · [Bicep](bicep/main.bicep)
 
 | Configuration | Resources and access |
 | --- | --- |
@@ -9,20 +11,20 @@ Start with one shared virtual network. Add a peered application network, a share
 | Management | Standard Bastion with native-client support and a static public IP in the shared VNet. The workload subnet admits TCP 22 only from its dedicated Bastion subnet. Requires the application network. |
 | Linux jump box | One Ubuntu Server 24.04 LTS VM in the application subnet with a private NIC, SSH key authentication, Trusted Launch, managed boot diagnostics, and a system-assigned identity. Requires the management configuration. The optional Entra operator group gets Reader on the VM, its NIC, the peered application VNet and Bastion. |
 
-The controls appear in Terraform’s [variables](variables.tf) and Bicep’s `modules` parameter. In both, the reserved subnet is separate from the application subnet. The application subnet disables default outbound access. No public IP is attached to the VM. This version supplies no Internet egress for guest package installation. An organization that needs it should provide approved egress, patch sources and associated policy before installing software. Standard Bastion and the optional workspace can incur charges even when the VM is deallocated.
+The controls appear in Terraform’s [variables](terraform/variables.tf) and Bicep’s `modules` parameter. In both, the reserved subnet is separate from the application subnet. The application subnet disables default outbound access. No public IP is attached to the VM. This version supplies no Internet egress for guest package installation. An organization that needs it should provide approved egress, patch sources and associated policy before installing software. Standard Bastion and the optional workspace can incur charges even when the VM is deallocated.
 
 ## Preview and stage
 
 Use one Azure public-cloud subscription, an approved region and a dedicated lab group. Confirm the chosen addresses do not overlap on-premises or peered networks. Network slot 0 yields `10.1.0.0/16` shared and `10.2.0.0/16` application. Use an integer slot from 0 through 63 to select a different pair. `enable_monitoring` (`enableMonitoring` in Bicep) defaults to true. It sends `VMProtectionAlerts` to the workspace, and `BastionAuditLogs` when Bastion is enabled. Private Link to Azure Monitor and guest telemetry require additional configuration. [VNet diagnostic category](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/supported-logs/microsoft-network-virtualnetworks-logs) · [Bastion diagnostic category](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/supported-logs/microsoft-network-bastionhosts-logs)
 
-Terraform 1.7 or later and AzureRM 5.16.0 create a resource group named `rg-<prefix>`. Set `ARM_SUBSCRIPTION_ID`, select the appropriate Azure CLI subscription and use the local state or remote backend your organization requires. The shipped [Terraform sample](terraform.tfvars.example) enables the peered network.
+Terraform 1.7 or later and AzureRM 5.16.0 create a resource group named `rg-<prefix>`. Set `ARM_SUBSCRIPTION_ID`, select the appropriate Azure CLI subscription and use the local state or remote backend your organization requires. The shipped [Terraform sample](terraform/terraform.tfvars.example) enables the peered network.
 
-AzureRM 5 leaves resource provider registration to the subscription owner. Ensure `Microsoft.Network` is registered for the shared network. The VM option also uses `Microsoft.Compute`, and audit logging uses `Microsoft.OperationalInsights` and `Microsoft.Insights`. Bastion reader assignments require role assignment permission at the configured scopes. When upgrading an existing sandbox, save the current state, run `terraform init -upgrade` and inspect the plan for replacement, role or routing changes before applying. All eleven local mock cases use 5.16.0. [AzureRM 5 migration guide](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/guides/5.0-upgrade-guide.html.markdown)
+AzureRM 5 leaves resource provider registration to the subscription owner. Ensure `Microsoft.Network` is registered for the shared network. The VM option also uses `Microsoft.Compute`, and audit logging uses `Microsoft.OperationalInsights` and `Microsoft.Insights`. Bastion reader assignments require role assignment permission at the configured scopes. When upgrading an existing sandbox, save the current state, run `terraform -chdir=terraform init -upgrade` and inspect the plan for replacement, role or routing changes before applying. All eleven local mock cases use 5.16.0. [AzureRM 5 migration guide](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/guides/5.0-upgrade-guide.html.markdown)
 
 
 ```sh
-terraform init
-terraform plan -var-file=terraform.tfvars.example
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var-file=terraform.tfvars.example
 ```
 
 Bicep deploys into an existing dedicated group. Edit a sibling copy of the [Bicep sample](bicep/network-only.bicepparam) and preview it from this directory.
@@ -42,7 +44,7 @@ modules = {
 }
 ```
 
-After reviewing your plan, use `terraform apply -var-file=<local-file>` or `az deployment group create -g <resource-group> -p bicep/local.bicepparam`. Check regional support for Standard Bastion, Trusted Launch, the chosen VM size and the Canonical image before applying. Choose the `linux_admin_username` / `linuxAdminUsername` that owns the key or retain `sandboxops`.
+After reviewing your plan, use `terraform -chdir=terraform apply -var-file=<local-file>` or `az deployment group create -g <resource-group> -p bicep/local.bicepparam`. Check regional support for Standard Bastion, Trusted Launch, the chosen VM size and the Canonical image before applying. Choose the `linux_admin_username` / `linuxAdminUsername` that owns the key or retain `sandboxops`.
 
 ## Verify management and clean up
 
@@ -54,17 +56,17 @@ az network bastion ssh --resource-group <resource-group> --name <bastion-name> -
 
 Verify the guest hostname and that the NIC has a private IP only. Check that both peerings report `Connected`, the source and destination NSGs permit the chosen path, and the session appears in the workspace’s Bastion audit logs after ingestion. The supplied SSH key must match the guest account. Actual login, permissions, routes, diagnostic ingestion and image availability require a live environment.
 
-The VM, disk, public IPv4, Bastion, peer traffic and monitoring can generate charges. Deallocating the VM reduces compute charges; the disk and Bastion remain billable. Preserve any required data and verify that the group contains only lab resources. Preview teardown with `terraform plan -destroy -var-file=<local-file>` and then use `terraform destroy -var-file=<local-file>`. Deselecting Bicep module flags on an incremental deployment leaves existing resources in place. For a dedicated disposable Bicep lab, delete the entire resource group after confirming its membership and backup requirements. Preserve any external operator identity and SSH key according to your retention policy.
+The VM, disk, public IPv4, Bastion, peer traffic and monitoring can generate charges. Deallocating the VM reduces compute charges; the disk and Bastion remain billable. Preserve any required data and verify that the group contains only lab resources. Preview teardown with `terraform -chdir=terraform plan -destroy -var-file=<local-file>` and then use `terraform -chdir=terraform destroy -var-file=<local-file>`. Deselecting Bicep module flags on an incremental deployment leaves existing resources in place. For a dedicated disposable Bicep lab, delete the entire resource group after confirming its membership and backup requirements. Preserve any external operator identity and SSH key according to your retention policy.
 
 ## Local validation
 
 From this directory run:
 
 ```sh
-terraform fmt -check -recursive
-terraform init -backend=false
-terraform validate
-terraform test
+terraform -chdir=terraform fmt -check -recursive
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 python bicep/tests/validate.py --bicep bicep
 ```
 

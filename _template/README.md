@@ -1,5 +1,7 @@
 # <!-- TODO: Architecture Title -->
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 ## Overview
 
 <!-- TODO: 2-3 sentence description of what this pattern solves and when to use it. -->
@@ -54,7 +56,7 @@
 
 ```bash
 # 1. Navigate to the solution folder
-cd <category>/<solution-slug>
+cd <category>/<solution-slug>/terraform
 
 # 2. Copy and edit the variables file
 cp terraform.tfvars.example terraform.tfvars

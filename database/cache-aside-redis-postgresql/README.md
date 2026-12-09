@@ -1,5 +1,7 @@
 # Cache-aside with Azure Managed Redis and PostgreSQL
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 An App Service API serves per-caller catalog items. PostgreSQL Flexible Server holds the authoritative values. Reads fill Azure Managed Redis on demand. Each committed write records which key to invalidate so an operator can recover missed invalidations after a process restart. [Microsoft architecture](https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/cache-aside-azure-managed-redis-postgresql) · [Architecture and operating limits](ARCHITECTURE.md)
 
 ## Local validation
@@ -7,10 +9,10 @@ An App Service API serves per-caller catalog items. PostgreSQL Flexible Server h
 Run the following from this directory with Bash, Python 3.12, Docker, Terraform 1.7+ and the Bicep CLI with snapshot support. The Terraform and Bicep suites exercise the default private deployment, the reduced-cost configuration and an invalid administrator. The local fixtures use synthetic values and loopback ports.
 
 ```bash
-terraform fmt -check -recursive
-terraform init -backend=false
-terraform validate
-terraform test
+terraform -chdir=terraform fmt -check -recursive
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 python bicep/tests/validate.py --bicep bicep
 
 python3.12 -m venv .venv
@@ -32,7 +34,7 @@ The four API/unit tests run without the two fixture variables. Nine integration 
 
 Use an existing resource group, a unique lowercase prefix, and an Entra group that can administer the demo database. Register a single-tenant API accepting v2 access tokens. Expose the `Cache.Items.ReadWrite` application role and assign it to the intended callers. The audience input is the API application's client ID. The workload derives the item owner from the token's tenant and principal object IDs.
 
-1. Select one IaC entry point. For Terraform, copy `terraform.tfvars.example` to `terraform.tfvars`, replace both sample object IDs and the group name, then run `terraform init`, `terraform plan` and `terraform apply`. Set `ARM_SUBSCRIPTION_ID` for AzureRM 4. For Bicep, copy `bicep/parameters.bicepparam` to a sibling file, set the same inputs and use `az deployment group create -g "$RESOURCE_GROUP" -p bicep/local.bicepparam`. Both default to East US 2. Verify regional availability, quotas and zone capacity before deployment.
+1. Select one IaC entry point. For Terraform, copy `terraform/terraform.tfvars.example` to `terraform/terraform.tfvars`, replace both sample object IDs and the group name, then run `terraform -chdir=terraform init`, `terraform -chdir=terraform plan` and `terraform -chdir=terraform apply`. Set `ARM_SUBSCRIPTION_ID` for AzureRM 4. For Bicep, copy `bicep/parameters.bicepparam` to a sibling file, set the same inputs and use `az deployment group create -g "$RESOURCE_GROUP" -p bicep/local.bicepparam`. Both default to East US 2. Verify regional availability, quotas and zone capacity before deployment.
 2. Record the App Service name, app principal object ID and PostgreSQL hostname. Terraform outputs are `web_app_name`, `app_object_id` and `postgres_host`. Bicep outputs are `webAppName`, `appObjectId` and `postgresHost`.
 3. From a host that resolves and routes to the private PostgreSQL endpoint, sign in to Azure as a member of the configured administrator group. Set `APP_NAME`, `APP_OID`, `PGHOST` and `PGUSER` from the outputs and the administrator **group display name**. Set `PGSSLROOTCERT` to a current trusted CA bundle. With `psql` installed, initialize the principal and tables. The principal gets table DML privileges inside the application database. [PostgreSQL managed identity](https://learn.microsoft.com/en-us/azure/postgresql/security/security-connect-with-managed-identity)
 
@@ -58,7 +60,7 @@ curl --fail -X DELETE -H "Authorization: Bearer $TOKEN" "$url"
 
 Run `python replay.py --limit 100` in the deployed application's environment after a Redis or app outage. Repeat until it reports zero. The command acknowledges keys after a successful Redis delete. Applications with a replay-time objective should schedule the bounded command inside the VNet with the authorized identity. Review `cache_invalidation=pending`, `cache_fill=failed`, cache hit/miss/bypass messages and PostgreSQL connections during an outage.
 
-Capacity charges include the S1 App Service plan, Balanced B3 Managed Redis, general-purpose PostgreSQL compute and storage, two private endpoints/DNS zones and Log Analytics ingestion. High availability is on for both data services. For a short-lived lab, `enable_high_availability=false` and `enable_monitoring=false` (Bicep `enableHighAvailability` and `enableMonitoring`) reduce charges. These settings still allocate paid compute. For Terraform use `terraform destroy` against its original state. For Bicep, remove the dedicated lab resource group after retaining any required PostgreSQL data. Release the fixture containers by exiting the local validation shell.
+Capacity charges include the S1 App Service plan, Balanced B3 Managed Redis, general-purpose PostgreSQL compute and storage, two private endpoints/DNS zones and Log Analytics ingestion. High availability is on for both data services. For a short-lived lab, `enable_high_availability=false` and `enable_monitoring=false` (Bicep `enableHighAvailability` and `enableMonitoring`) reduce charges. These settings still allocate paid compute. For Terraform use `terraform -chdir=terraform destroy` against its original state. For Bicep, remove the dedicated lab resource group after retaining any required PostgreSQL data. Release the fixture containers by exiting the local validation shell.
 
 Azure deployment, Entra sign-in, private DNS, failover, peak fallback load and regional pricing require verification in the target environment.
 

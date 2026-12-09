@@ -1,5 +1,7 @@
 # DR for Azure SQL with Auto-Failover Groups
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 **Pattern #266** | Category: `disaster-recovery` | CAF-compliant
 
 ## Overview
@@ -44,9 +46,9 @@ Applications → Failover Group Listener Endpoint (fog-sql-dr-dev.database.windo
 ## Usage
 
 ```bash
-terraform init
-terraform plan -var="environment=prod" -var="sql_admin_password=<secure_password>"
-terraform apply
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var="environment=prod" -var="sql_admin_password=<secure_password>"
+terraform -chdir=terraform apply
 ```
 
 ## Variables

@@ -12,6 +12,12 @@ spec.loader.exec_module(ci)
 
 
 class TerraformMatrixTest(unittest.TestCase):
+    def test_native_hub_change_selects_its_terraform_directory(self):
+        hub = "networking/hub-spoke-topology"
+        result = ci.matrices({f"{hub}/terraform/tests/topology.tftest.hcl"})
+        paths = [path for group in result["terraform"] for path in group["paths"]]
+        self.assertEqual(paths, [f"{hub}/terraform", f"{hub}/AVM_Terraform"])
+
     def test_root_constraint_selects_compatible_tested_cli(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

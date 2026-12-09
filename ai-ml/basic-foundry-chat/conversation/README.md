@@ -25,10 +25,10 @@ CONVERSATION_TEST_STORAGE='UseDevelopmentStorage=true' python -m unittest discov
 python -m pip check
 docker build -t conversation-worker:local conversation
 docker run --rm conversation-worker:local python calls.py --help
-terraform fmt -check -recursive
-terraform init -backend=false
-terraform validate
-terraform test
+terraform -chdir=terraform fmt -check -recursive
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 python bicep/tests/validate.py --bicep bicep
 bicep build-params bicep/conversation-example.bicepparam --stdout
 ```
@@ -37,7 +37,7 @@ The tests send a synthetic WAV and scripted service responses through the produc
 
 ## Stage resources and release
 
-1. From the starter root, use the existing Terraform or Bicep instructions. Set `conversation = {}` for Terraform or `param conversation = {}` for Bicep. The examples show the embedding capacity. This creates the private containers, worker identity, permissions and regional model before scheduling the job. [Foundation instructions](../README.md) · [Terraform example](../conversation.tfvars.example) · [Bicep example](../bicep/conversation-example.bicepparam)
+1. From the starter root, use the existing Terraform or Bicep instructions. Set `conversation = {}` for Terraform or `param conversation = {}` for Bicep. The examples show the embedding capacity. This creates the private containers, worker identity, permissions and regional model before scheduling the job. [Foundation instructions](../README.md) · [Terraform example](../terraform/conversation.tfvars.example) · [Bicep example](../bicep/conversation-example.bicepparam)
 2. Sign in through Azure CLI as the release operator. Index preparation needs Search Service Contributor. Building the image needs permission to build and publish in the registry. The worker gets a separate managed identity with read access on the recordings, write access on the insights, Foundry analysis and embedding access, Search index data write and registry pull. In the example commands, set the same prefix and group you used for the foundation. When running from your workstation, use your signed-in Azure CLI credential and leave `AZURE_CLIENT_ID` unset.
 
 ```bash

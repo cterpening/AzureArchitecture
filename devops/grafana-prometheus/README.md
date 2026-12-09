@@ -1,5 +1,7 @@
 # Azure Managed Grafana + Prometheus
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/).
+
 ## Summary
 
 Azure Managed Grafana (Standard SKU, Grafana 10) integrated with Azure Monitor managed Prometheus workspace for cloud-native observability. Grafana provides rich dashboarding and alerting, Prometheus provides metrics collection and querying via PromQL, and Log Analytics provides log correlation — all managed by Azure with no infrastructure to operate.
@@ -55,9 +57,9 @@ Azure Managed Grafana (Standard SKU, Grafana 10) integrated with Azure Monitor m
 
 ```bash
 cd devops/grafana-prometheus
-terraform init
-terraform plan -var-file=terraform.tfvars.example
-terraform apply -var-file=terraform.tfvars.example
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var-file=terraform.tfvars.example
+terraform -chdir=terraform apply -var-file=terraform.tfvars.example
 ```
 
 ### Bicep
@@ -79,13 +81,13 @@ az aks update \
   --name <aks-cluster> \
   --resource-group <aks-rg> \
   --enable-azure-monitor-metrics \
-  --azure-monitor-workspace-resource-id $(terraform output -raw prometheus_workspace_id)
+  --azure-monitor-workspace-resource-id $(terraform -chdir=terraform output -raw prometheus_workspace_id)
 
 # Link Grafana to the AKS cluster
 az aks update \
   --name <aks-cluster> \
   --resource-group <aks-rg> \
-  --grafana-resource-id $(terraform output -raw grafana_id)
+  --grafana-resource-id $(terraform -chdir=terraform output -raw grafana_id)
 ```
 
 ## Customization

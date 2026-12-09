@@ -1,5 +1,7 @@
 # Azure Container Apps with Dapr — Microservices Pattern
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 Azure Container Apps with Dapr provides a fully managed microservices platform. This pattern deploys a publisher/subscriber order processing system using Dapr's pub/sub building block with Azure Service Bus as the message broker.
 
@@ -51,7 +53,7 @@ Azure Container Apps with Dapr provides a fully managed microservices platform. 
 
 ### Terraform
 ```bash
-cd compute/container-apps-dapr
+cd compute/container-apps-dapr/terraform
 terraform init
 terraform fmt
 terraform validate
@@ -60,6 +62,8 @@ terraform apply tfplan
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 ```bash
 az deployment group create \
   --resource-group rg-aca-dapr-prod \

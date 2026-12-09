@@ -1,5 +1,7 @@
 # Azure Monitor Workbooks
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 ## Summary
 Azure Monitor Workbooks provide rich, interactive dashboards combining Log Analytics KQL queries, metrics, parameters, and markdown into a single pane. This pattern provisions a Log Analytics workspace and a shared workbook template.
 
@@ -26,7 +28,7 @@ A Log Analytics workspace is provisioned as the data source. An Application Insi
 
 ## Usage
 ```bash
-cd devops/monitor-workbooks
+cd devops/monitor-workbooks/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```

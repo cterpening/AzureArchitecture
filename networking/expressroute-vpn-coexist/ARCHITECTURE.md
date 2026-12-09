@@ -89,7 +89,7 @@ az network vpn-connection show \
 
 ### Enabling ExpressRoute After Circuit Provisioning
 ```bash
-terraform apply -var="enable_expressroute=true"
+terraform -chdir=terraform apply -var="enable_expressroute=true"
 ```
 Then add `azurerm_express_route_circuit_connection` referencing the circuit authorization key.
 

@@ -1,5 +1,7 @@
 # Azure ExpressRoute and VPN Gateway Coexistence
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 This pattern deploys an ExpressRoute Gateway and VPN Gateway in the same GatewaySubnet, enabling coexistence failover where VPN serves as the backup path when an ExpressRoute circuit is unavailable. Based on the Microsoft Azure Architecture Center ExpressRoute + VPN failover reference architecture.
 
@@ -7,7 +9,7 @@ This pattern deploys an ExpressRoute Gateway and VPN Gateway in the same Gateway
 
 Fresh deployments use VpnGw2AZ and optional ErGw1AZ with zone-redundant Standard static public IPs in a region supporting zones 1, 2 and 3. The AVM Bicep entry point uses `vNetGatewayConfig1` for the VPN IP configuration. The native Bicep entry point uses `vpn-gw-ipconfig`. Check any external references to those nested IDs before switching entry points.
 
-For an existing gateway, use the Azure guided migration first and validate tunnel connectivity, routes and public IPs before committing the migration. Changing a SKU or public IP zones in place can propose replacement and disrupt connections. Reconcile or import the resulting resource IDs in Terraform state, then review `terraform plan` or the Bicep what-if before applying the example. [VPN SKU migration](https://learn.microsoft.com/en-us/azure/vpn-gateway/gateway-sku-consolidation) and [ExpressRoute gateway migration](https://learn.microsoft.com/en-us/azure/expressroute/gateway-migration).
+For an existing gateway, use the Azure guided migration first and validate tunnel connectivity, routes and public IPs before committing the migration. Changing a SKU or public IP zones in place can propose replacement and disrupt connections. Reconcile or import the resulting resource IDs in Terraform state, then review `terraform -chdir=terraform plan` or the Bicep what-if before applying the example. [VPN SKU migration](https://learn.microsoft.com/en-us/azure/vpn-gateway/gateway-sku-consolidation) and [ExpressRoute gateway migration](https://learn.microsoft.com/en-us/azure/expressroute/gateway-migration).
 
 ## Source
 - Architecture Reference: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/expressroute-vpn-failover
@@ -61,9 +63,9 @@ For an existing gateway, use the Azure guided migration first and validate tunne
 
 ```bash
 cd networking/expressroute-vpn-coexist
-terraform init
-terraform plan -out=tfplan
-terraform apply tfplan
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -out=tfplan
+terraform -chdir=terraform apply tfplan
 ```
 
 ## Cost Considerations

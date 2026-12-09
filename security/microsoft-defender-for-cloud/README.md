@@ -1,5 +1,7 @@
 # Microsoft Defender for Cloud
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Pattern #203 — Security posture management and threat protection with Microsoft Defender for Cloud.
 
 ## Resources Deployed
@@ -13,9 +15,9 @@ Pattern #203 — Security posture management and threat protection with Microsof
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## AVM compatibility

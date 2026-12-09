@@ -1,5 +1,7 @@
 # Pattern #100 — Connected Factory / Industry 4.0
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Bicep](AVM_Bicep/).
+
 ## Overview
 
 Deploys an **Industrial IoT (IIoT) connected factory architecture** integrating Azure IoT Hub for device telemetry ingestion, Azure Digital Twins for spatial/physical model representation, Event Hubs for downstream event streaming, and Blob Storage for raw telemetry archival.
@@ -28,7 +30,7 @@ Deploys an **Industrial IoT (IIoT) connected factory architecture** integrating 
 
 ```hcl
 module "connected_factory" {
-  source       = "./industry/connected-factory-iiot"
+  source       = "./industry/connected-factory-iiot/terraform"
   project_name = "factory01"
   environment  = "prod"
   location     = "eastus"
@@ -38,9 +40,9 @@ module "connected_factory" {
 ```
 
 ```bash
-terraform init
-terraform plan -var="project_name=factory01" -var="owner=ot-team" -var="cost_center=CC-5001"
-terraform apply
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var="project_name=factory01" -var="owner=ot-team" -var="cost_center=CC-5001"
+terraform -chdir=terraform apply
 ```
 
 ## Usage — Bicep

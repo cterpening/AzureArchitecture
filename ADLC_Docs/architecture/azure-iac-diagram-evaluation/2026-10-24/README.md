@@ -97,7 +97,7 @@ The default route references the firewall's computed private IP; its literal val
 is unknown in this evidence. Bastion, intrusion detection and TLS configuration
 retain their source conditions.
 
-The [Terraform policy](../../../../security/zero-trust-network-firewall/firewall.tf#L63)
+The [Terraform policy](../../../../security/zero-trust-network-firewall/terraform/firewall.tf#L63)
 contains four collections with one rule each: Windows Update, Azure Monitor, DNS
 and NTP. The [Bicep counterpart](../../../../security/zero-trust-network-firewall/bicep/main.bicep#L423)
 contains only Windows Update and DNS. Its Windows Update list has five FQDN entries,
@@ -121,8 +121,8 @@ source facts.
 Whole-module diagnostics are essential:
 
 - `azurerm_log_analytics_workspace.main` appears in both
-  [main.tf](../../../../networking/hub-spoke-topology/main.tf#L34) and
-  [monitoring.tf](../../../../networking/hub-spoke-topology/monitoring.tf#L6).
+  [main.tf](../../../../networking/hub-spoke-topology/terraform/main.tf#L34) and
+  [monitoring.tf](../../../../networking/hub-spoke-topology/terraform/monitoring.tf#L6).
 - `azurerm_monitor_diagnostic_setting.main` also appears in both files.
 - References to `azurerm_resource_group.main`, `azurerm_firewall.main`,
   `var.environment` and `local.tags` lack matching declarations. The actual resource
@@ -141,9 +141,9 @@ one VNet, five subnet declarations, two NSGs, two route tables, one firewall and
 policy. Its main policy group has three collections and six rules. The second group,
 named `firewall_association`, contains zero collections and has `depends_on` entries.
 
-The [firewall block](../../../../networking/secure-hybrid-network/firewall.tf#L12)
+The [firewall block](../../../../networking/secure-hybrid-network/terraform/firewall.tf#L12)
 has no `firewall_policy_id`. The
-[association comment and ordering dependencies](../../../../networking/secure-hybrid-network/firewall.tf#L147)
+[association comment and ordering dependencies](../../../../networking/secure-hybrid-network/terraform/firewall.tf#L147)
 therefore must not create a policy-attachment edge. The policy and its declared rules
 can be shown separately, marked as having no source-declared firewall attachment.
 
@@ -152,7 +152,7 @@ The internal route table's on-premises route selects only
 Both tables use `disable_bgp_route_propagation = false`; preserve the actual property
 and value, including its inverse wording compared with other examples.
 
-There is also a source diagnostic: [locals.tf](../../../../networking/secure-hybrid-network/locals.tf#L2)
+There is also a source diagnostic: [locals.tf](../../../../networking/secure-hybrid-network/terraform/locals.tf#L2)
 references undeclared `var.log_retention_days`; the declared input is
 `log_analytics_retention_days`. This baseline does not repair it. Required VPN inputs
 remain unspecified, and the sensitive shared key must never appear in a diagram.

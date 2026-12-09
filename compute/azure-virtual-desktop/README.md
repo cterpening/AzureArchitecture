@@ -1,5 +1,7 @@
 # Azure Virtual Desktop Enterprise
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 > **Source**: [Azure Architecture Center — Azure Virtual Desktop for the enterprise](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/wvd/windows-virtual-desktop)
 > **Category**: Compute
 > **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
@@ -76,7 +78,7 @@ Users (web browser or AVD client)
 ## Deployment — Terraform
 
 ```bash
-cd compute/azure-virtual-desktop
+cd compute/azure-virtual-desktop/terraform
 
 cp terraform.tfvars.example terraform.tfvars
 # Supply TF_VAR_admin_password from your secret store or an interactive Terraform prompt.
@@ -87,6 +89,8 @@ terraform apply tfplan
 ```
 
 ## Deployment — Bicep
+
+Run this example from the starter folder containing this README.
 
 Set the vault resource ID and secret name in the example parameter file before running the command. ARM resolves the administrator password from that Key Vault reference.
 

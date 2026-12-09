@@ -1,5 +1,7 @@
 # Microsoft Entra External ID (B2C) — Customer Identity
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 The B2C settings in this starter require an existing Azure AD B2C customer and tenant. New customers have been unable to purchase B2C since May 1, 2025. New customer-identity projects should use Microsoft Entra External ID and configure the issuer, user flows and application registrations for that tenant. [Microsoft B2C FAQ](https://learn.microsoft.com/en-us/azure/active-directory-b2c/faq)
 
 ## Summary
@@ -55,7 +57,7 @@ Customer identity and access management (CIAM) pattern using Microsoft Entra Ext
 ## Usage
 
 ```bash
-cd security/entra-external-id-b2c
+cd security/entra-external-id-b2c/terraform
 terraform init
 terraform apply \
   -var="project_name=myapp" \

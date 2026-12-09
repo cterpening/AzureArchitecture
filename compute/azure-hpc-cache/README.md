@@ -1,5 +1,7 @@
 # Azure HPC Cache
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Pattern #197 — High-throughput NFS caching for HPC workloads with Azure HPC Cache.
 
 ## Overview

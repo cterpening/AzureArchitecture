@@ -1,5 +1,7 @@
 # Event-Driven Architecture on Azure
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 This implementation demonstrates an event-driven architecture pattern on Azure, enabling loosely coupled, scalable, and resilient systems through asynchronous event processing. The architecture uses Azure Event Grid for event routing, Azure Service Bus for reliable messaging, Azure Functions for event processing, and Azure Logic Apps for workflow orchestration.
@@ -71,23 +73,23 @@ This solution implements a comprehensive event-driven architecture with the foll
 1. **Initialize Terraform**:
    ```bash
    cd integration/event-driven-architecture
-   terraform init
+   terraform -chdir=terraform init
    ```
 
 2. **Configure Variables**:
    ```bash
-   cp terraform.tfvars.example terraform.tfvars
-   # Edit terraform.tfvars with your values
+   cp terraform/terraform.tfvars.example terraform/terraform.tfvars
+   # Edit terraform/terraform.tfvars with your values
    ```
 
 3. **Review Plan**:
    ```bash
-   terraform plan
+   terraform -chdir=terraform plan
    ```
 
 4. **Deploy**:
    ```bash
-   terraform apply
+   terraform -chdir=terraform apply
    ```
 
 ### Using Bicep
@@ -141,8 +143,8 @@ This solution implements a comprehensive event-driven architecture with the foll
 
 ```bash
 # Get Event Grid endpoint
-EVENT_GRID_ENDPOINT=$(terraform output -raw event_grid_endpoint)
-EVENT_GRID_KEY=$(terraform output -raw event_grid_key)
+EVENT_GRID_ENDPOINT=$(terraform -chdir=terraform output -raw event_grid_endpoint)
+EVENT_GRID_KEY=$(terraform -chdir=terraform output -raw event_grid_key)
 
 # Publish event
 curl -X POST "$EVENT_GRID_ENDPOINT" \
@@ -166,7 +168,7 @@ curl -X POST "$EVENT_GRID_ENDPOINT" \
 
 ```bash
 # Get Service Bus connection string
-SERVICE_BUS_CONNECTION=$(terraform output -raw service_bus_connection_string)
+SERVICE_BUS_CONNECTION=$(terraform -chdir=terraform output -raw service_bus_connection_string)
 
 # Send message using Azure CLI
 az servicebus topic message send \
@@ -208,7 +210,7 @@ az monitor app-insights query \
 
 ### Adding Event Subscriptions
 
-Edit `main.tf` or `main.bicep` to add new Event Grid subscriptions:
+Edit `terraform/main.tf` or `main.bicep` to add new Event Grid subscriptions:
 
 ```hcl
 resource "azurerm_eventgrid_event_subscription" "custom_subscription" {

@@ -15,7 +15,8 @@ def verify(case,pack):
         checks+=1
         if not value:failures.append(label)
     files,pages,facts,blocks=build.package(case,pack)
-    count=sum(len(re.findall(r'^resource\s+"[^"\n]+"\s+"[^"\n]+"',p.read_text(encoding='utf-8-sig'),re.M)) for p in (source.ROOT/case['source']).glob('*.tf'))
+    directory=facts['sourceDirectory']
+    count=sum(len(re.findall(r'^resource\s+"[^"\n]+"\s+"[^"\n]+"',p.read_text(encoding='utf-8-sig'),re.M)) for p in (source.ROOT/directory).glob('*.tf'))
     check(count==len(facts['coverage']),'independent declaration count')
     check(files==build.package(case,pack)[0],'deterministic generation')
     check(not source.compose.engine.lint_model(json.loads(files['model.json'])),'canonical graph contract')
@@ -73,7 +74,7 @@ def verify(case,pack):
                     l,t,r,b=card['x'],card['y'],card['x']+card['w'],card['y']+card['h']
                     hit=(first[0]==last[0] and l<first[0]<r and max(min(first[1],last[1]),t)<min(max(first[1],last[1]),b)) or (first[1]==last[1] and t<first[1]<b and max(min(first[0],last[0]),l)<min(max(first[0],last[0]),r))
                     check(not hit,'connector avoids unrelated card '+p['id'])
-    original,manifest=source.reader.extract(source.ROOT,case['source'],'terraform');stale=copy.deepcopy(manifest);stale['files'][0]['sha256']='0'*64
+    original,manifest=source.reader.extract(source.ROOT,directory,'terraform');stale=copy.deepcopy(manifest);stale['files'][0]['sha256']='0'*64
     with patch.object(source.reader,'extract',return_value=(original,stale)):
         try:source.read(case);check(False,'stale source rejection')
         except ValueError:check(True,'stale source rejection')

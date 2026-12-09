@@ -1,5 +1,7 @@
 # Pattern #107 — Azure OpenAI Assistants API
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 Deploys an **Azure OpenAI** account with GPT-4o and text-embedding-3-large model deployments, a storage account for file/vector stores used by the Assistants API, and comprehensive diagnostic logging. The OpenAI managed identity receives blob contributor access for file operations.
@@ -30,7 +32,7 @@ Deploys an **Azure OpenAI** account with GPT-4o and text-embedding-3-large model
 
 ```hcl
 module "openai_assistants" {
-  source       = "./ai-ml/openai-assistants"
+  source       = "./ai-ml/openai-assistants/terraform"
   project_name = "myproject"
   environment  = "dev"
   location     = "eastus"

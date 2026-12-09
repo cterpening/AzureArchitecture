@@ -1,5 +1,7 @@
 # Azure API Management Internal VNet
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #249 — Deploy APIM in Internal VNet mode, exposing the gateway only within a private subnet (no public endpoint).
 
 ## Resources

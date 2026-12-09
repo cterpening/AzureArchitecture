@@ -1,5 +1,7 @@
 # Azure Databricks Delta Lake
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 The [taxi streaming and Delta ETL guide](taxi-stream/README.md) covers the optional versioned job, two Event Hubs feeds, independent checkpoints, neighborhood serving tables, and the local Spark/Cosmos replay test.
 
 ## Summary
@@ -51,13 +53,15 @@ Implements the [Azure Databricks Delta Lake](https://learn.microsoft.com/en-us/a
 ## Usage — Terraform
 
 ```bash
-cd data/databricks-delta-lake
+cd data/databricks-delta-lake/terraform
 terraform init
 terraform plan -var="project_name=mydelta" -var="environment=dev"
 terraform apply -var="project_name=mydelta" -var="environment=dev"
 ```
 
 ## Usage — Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az group create --name rg-mydelta-dev --location eastus

@@ -115,5 +115,5 @@ _Add a new row each time the assessment is updated. Do not edit previous rows._
 
 ## Notes
 
-- The [Terraform module](../main.tf) now supplies the network, inline NSGs/rules and optional diagnostic exports. The original table above preserves the October assessment.
+- The [Terraform module](../terraform/main.tf) now supplies the network, inline NSGs/rules and optional diagnostic exports. The original table above preserves the October assessment.
 - NSG flow logs v2 with traffic analytics are the most operationally valuable addition — they are demonstrated in `networking/nat-gateway-secure-egress` and can be used as a reference.

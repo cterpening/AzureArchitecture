@@ -1,5 +1,7 @@
 # Azure Lighthouse (CSP Delegation)
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 ## Summary
 Azure Lighthouse enables cross-tenant delegated access for Managed Service Providers (MSPs) and Cloud Solution Providers (CSPs). This pattern creates a Lighthouse definition granting scoped Reader and Contributor access, then assigns it to the customer subscription.
 
@@ -28,7 +30,7 @@ A Lighthouse definition specifies the managing tenant ID and authorisation entri
 
 ## Usage
 ```bash
-cd governance/azure-lighthouse
+cd governance/azure-lighthouse/terraform
 cp terraform.tfvars.example terraform.tfvars
 # Set managing_tenant_id and managing_principal_id to real values
 terraform init && terraform validate && terraform plan

@@ -1,5 +1,7 @@
 # Azure Container Registry Tasks
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #253 — Deploy ACR Standard with a build task that auto-builds a Docker image on a daily timer trigger.
 
 The timer runs at 02:00 UTC and builds `myapp:{{.Run.ID}}` from the Azure Samples Dockerfile. [Sample build file](https://github.com/Azure-Samples/acr-tasks/blob/main/hello-world.dockerfile)

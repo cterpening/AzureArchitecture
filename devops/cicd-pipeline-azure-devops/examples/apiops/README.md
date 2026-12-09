@@ -19,7 +19,7 @@ The tests run the installed CLI for extract, dry-run and publish against an in-p
 
 Use separate APIM services and federated principals for source, test and production. Reserve `release-check` and its path for this release process. An APIM API import can replace operations. Review the current API and use the extraction procedure before adopting any existing API. This sample supports one revision and one operation. Scope any test subscription key to the intended API and keep it in the secured target variable group.
 
-The [Terraform grant](../../apiops.tf) in the existing application root and the [Bicep grant](../../bicep/apiops-access.bicep) use the same permissions. In the root Terraform variables, set the following for the source. In each target’s independent state, use its own service and principal and set `mode = "publish"`.
+The [Terraform grant](../../terraform/apiops.tf) in the existing application root and the [Bicep grant](../../bicep/apiops-access.bicep) use the same permissions. In the root Terraform variables, set the following for the source. In each target’s independent state, use its own service and principal and set `mode = "publish"`.
 
 ```hcl
 apiops_access = {
@@ -55,4 +55,4 @@ Run a live rehearsal in a dedicated target to verify private connectivity from t
 
 APIOps uses existing services. Azure can charge for APIM capacity, traffic and agent execution. Deploying the parent application templates can also create App Service, SQL, monitoring and other chargeable resources. Preview both IaC variants before use. For dedicated cleanup, retire the sample API and test subscription through their owning process, disable the pipelines, revoke the pipeline assignments, then remove unused custom role definitions. Terraform tracks grant removal in state. For Bicep incremental deployments, remove owned assignments explicitly. Preserve shared services and subscriptions.
 
-From the parent starter, `terraform init -backend=false`, `terraform validate` and `terraform test` check the Azure-side grants using mock providers. `python bicep/tests/validate.py --bicep bicep` compiles the original entry and evaluates read-only and publishing role assignments. The optional grants default off in both roots.
+From the parent starter, `terraform -chdir=terraform init -backend=false`, `terraform -chdir=terraform validate` and `terraform -chdir=terraform test` check the Azure-side grants using mock providers. `python bicep/tests/validate.py --bicep bicep` compiles the original entry and evaluates read-only and publishing role assignments. The optional grants default off in both roots.

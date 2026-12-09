@@ -1,5 +1,7 @@
 # Azure Policy Exemptions
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 Azure Policy assignment with a time-limited exemption demonstrating the Waiver and Mitigation exemption categories. Uses the built-in disk encryption audit policy applied at resource group scope.
 
@@ -27,7 +29,7 @@ A policy assignment is created at resource group scope using the built-in `Audit
 
 ## Usage
 ```bash
-cd governance/policy-exemptions
+cd governance/policy-exemptions/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```

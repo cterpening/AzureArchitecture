@@ -1,5 +1,7 @@
 # Real-time Analytics with Azure Stream Analytics
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 This implementation provides a production-ready real-time analytics solution using Azure Stream Analytics for processing streaming data from Azure Event Hubs.
 
 ## Source
@@ -58,23 +60,23 @@ The solution implements the following components:
 1. **Initialize Terraform**:
    ```bash
    cd data/real-time-analytics-stream-analytics
-   terraform init
+   terraform -chdir=terraform init
    ```
 
 2. **Configure Variables**:
    ```bash
-   cp terraform.tfvars.example terraform.tfvars
-   # Edit terraform.tfvars with your values
+   cp terraform/terraform.tfvars.example terraform/terraform.tfvars
+   # Edit terraform/terraform.tfvars with your values
    ```
 
 3. **Review Plan**:
    ```bash
-   terraform plan
+   terraform -chdir=terraform plan
    ```
 
 4. **Deploy**:
    ```bash
-   terraform apply
+   terraform -chdir=terraform apply
    ```
 
 ### Using Bicep
@@ -326,7 +328,7 @@ The `examples/` directory contains:
 ### Terraform
 
 ```bash
-terraform destroy
+terraform -chdir=terraform destroy
 ```
 
 ### Bicep

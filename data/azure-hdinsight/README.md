@@ -1,5 +1,7 @@
 # Azure HDInsight
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Pattern #188 — Managed Hadoop/Spark clusters for big data processing with Azure HDInsight.
 
 ## Overview

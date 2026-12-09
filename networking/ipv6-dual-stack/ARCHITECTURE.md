@@ -11,7 +11,7 @@ flowchart LR
     SV --> SB["Spoke boot diagnostics"]
 ```
 
-The probe opens TCP port 22 on the peer's IPv4 address and IPv6 address independently. Subnet rules permit those connections from the opposite subnet and deny other inbound traffic. The probe reads the SSH identification prefix, closes the connection and writes the result to the VM console. No guest login or private SSH key is needed for the measurement. [Probe code](probe.py) · [Subnet and peering definitions](main.tf)
+The probe opens TCP port 22 on the peer's IPv4 address and IPv6 address independently. Subnet rules permit those connections from the opposite subnet and deny other inbound traffic. The probe reads the SSH identification prefix, closes the connection and writes the result to the VM console. No guest login or private SSH key is needed for the measurement. [Probe code](probe.py) · [Subnet and peering definitions](terraform/main.tf)
 
 | Observation | What it establishes |
 | --- | --- |

@@ -1,5 +1,7 @@
 # Azure Kubernetes Service (AKS) Baseline Architecture
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 This implementation provides a baseline architecture for Azure Kubernetes Service (AKS) that follows Microsoft's recommended practices for production-ready Kubernetes clusters. It includes network isolation, security controls, monitoring, and scalability features suitable for enterprise workloads.
 
@@ -106,7 +108,7 @@ The AKS baseline architecture implements a production-ready Kubernetes cluster w
 ## Configuration Options
 
 ### Terraform Variables
-Key configuration parameters in `variables.tf`:
+Key configuration parameters in `terraform/variables.tf`:
 
 ```hcl
 cluster_name              # AKS cluster name
@@ -147,23 +149,23 @@ Equivalent parameters in `bicep/parameters.json`:
 1. **Initialize Terraform**:
    ```bash
    cd compute/aks-baseline
-   terraform init
+   terraform -chdir=terraform init
    ```
 
 2. **Configure Variables**:
    ```bash
-   cp terraform.tfvars.example terraform.tfvars
-   # Edit terraform.tfvars with your values
+   cp terraform/terraform.tfvars.example terraform/terraform.tfvars
+   # Edit terraform/terraform.tfvars with your values
    ```
 
 3. **Plan Deployment**:
    ```bash
-   terraform plan -out=tfplan
+   terraform -chdir=terraform plan -out=tfplan
    ```
 
 4. **Apply Configuration**:
    ```bash
-   terraform apply tfplan
+   terraform -chdir=terraform apply tfplan
    ```
 
 5. **Get Cluster Credentials**:

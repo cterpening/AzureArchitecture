@@ -1,5 +1,7 @@
 # Azure Cosmos DB for NoSQL (Serverless)
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Azure Cosmos DB for NoSQL in Serverless capacity mode — pay per RU consumed, no provisioned throughput. Deploys a Cosmos DB account with `EnableServerless` capability, a SQL database, and an `items` container with `/id` partition key and consistent indexing.
@@ -62,7 +64,7 @@ The optional retention workflow replicates recent Cosmos data to Azure Tables in
 ### Terraform
 
 ```bash
-cd data/cosmos-db-serverless
+cd data/cosmos-db-serverless/terraform
 terraform init
 terraform plan -var-file=terraform.tfvars.example
 terraform apply -var-file=terraform.tfvars.example

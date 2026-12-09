@@ -36,7 +36,7 @@ def short(address):return address.removeprefix('azurerm_')
 
 def read(case):
     facts,manifest,blocks=previous.original_catalog(ROOT,case)
-    _,payloads=reader.select_sources(ROOT,case['source'],'terraform')
+    _,payloads=reader.select_sources(ROOT,manifest['sourceDirectory'],'terraform')
     parsed=[]
     for path,text in payloads:parsed+=reader.parse_hcl(text,path)[0]
     sensitive={'var.'+b.labels[0] for b in parsed if b.kind=='variable' and (compose.SECRET.search(b.labels[0]) or b.attributes.get('sensitive',reader.Attribute(False,{})).value is True)}

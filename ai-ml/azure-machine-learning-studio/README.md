@@ -1,5 +1,7 @@
 # Azure Machine Learning Studio
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #219 — Azure Machine Learning Workspace with supporting infrastructure for model training and deployment.
 
 ## Resources Deployed
@@ -14,9 +16,9 @@ Pattern #219 — Azure Machine Learning Workspace with supporting infrastructure
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## Terraform with Azure Verified Modules

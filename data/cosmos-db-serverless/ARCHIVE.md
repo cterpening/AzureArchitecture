@@ -22,9 +22,9 @@ The five-minute expiry timer scans at most 100 candidates per invocation, using 
 
 ## Preview, publish and operate
 
-Use a globally unique Cosmos workload name, an existing producer principal’s Entra object ID and two approved Azure regions for the data. Terraform creates the resource group. Bicep targets an existing group. The deployment principal needs resource creation, Azure RBAC assignment and Cosmos native role-assignment permissions. Both archive accounts disable shared-key access and use public Azure service endpoints. Review regional residency for the second copy. The base Terraform state includes the existing Cosmos account key output. [Terraform entry](archive.tf) · [Bicep entry](bicep/main.bicep) · [Bicep sample inputs](bicep/archive.bicepparam)
+Use a globally unique Cosmos workload name, an existing producer principal’s Entra object ID and two approved Azure regions for the data. Terraform creates the resource group. Bicep targets an existing group. The deployment principal needs resource creation, Azure RBAC assignment and Cosmos native role-assignment permissions. Both archive accounts disable shared-key access and use public Azure service endpoints. Review regional residency for the second copy. The base Terraform state includes the existing Cosmos account key output. [Terraform entry](terraform/archive.tf) · [Bicep entry](bicep/main.bicep) · [Bicep sample inputs](bicep/archive.bicepparam)
 
-From the starter directory, add the following to a local Terraform variables file. Replace the example object ID and select the workload and region names. Use `terraform init` followed by `terraform plan -var-file=your.tfvars`. For Bicep, edit the example inputs and use `az deployment group what-if --resource-group "$RESOURCE_GROUP" --parameters bicep/archive.bicepparam`. Apply the selected implementation to a dedicated group when ready.
+From the starter directory, add the following to a local Terraform variables file. Replace the example object ID and select the workload and region names. Use `terraform -chdir=terraform init` followed by `terraform -chdir=terraform plan -var-file=../your.tfvars`. For Bicep, edit the example inputs and use `az deployment group what-if --resource-group "$RESOURCE_GROUP" --parameters bicep/archive.bicepparam`. Apply the selected implementation to a dedicated group when ready.
 
 ```hcl
 archive = {
@@ -56,7 +56,7 @@ The S1 plan incurs charges while provisioned. Additional costs include Cosmos se
 Use a disposable Python environment, Bicep CLI with snapshot support, Terraform 1.7 or later for native tests, and Docker Compose. The compose project binds three ports on loopback. The two Azurite accounts use the test-only key declared in the local fixture. Run these commands from the starter directory. [Emulator definitions](archive/tests/compose.yaml) · [Application tests](archive/tests/test_archive.py)
 
 ```bash
-terraform init -backend=false && terraform validate && terraform test
+terraform -chdir=terraform init -backend=false && terraform -chdir=terraform validate && terraform -chdir=terraform test
 python bicep/tests/validate.py
 python -m pip install -r archive/app/requirements.txt
 docker compose -p cosmos-archive-test -f archive/tests/compose.yaml up -d --wait

@@ -1,5 +1,7 @@
 # Azure Policy Governance Landing Zone
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/).
+
 ## Overview
 
 Deploys a **Policy-driven Governance baseline** following CAF principles. Includes custom policy definitions (mandatory tags, allowed locations), a Policy Initiative (Set), and resource group/subscription-level assignments to enforce guardrails across the landing zone.
@@ -33,9 +35,9 @@ Subscription Scope (Bicep) / Resource Group Scope (Terraform)
 ### Terraform
 
 ```hcl
-terraform init
-terraform plan -var="project_name=govlz"
-terraform apply -var="project_name=govlz"
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var="project_name=govlz"
+terraform -chdir=terraform apply -var="project_name=govlz"
 ```
 
 ### Bicep (subscription-scope deployment)

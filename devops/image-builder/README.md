@@ -1,5 +1,7 @@
 # Azure Image Builder
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 Azure Image Builder (AIB) with a Shared Image Gallery. AIB customizes Ubuntu 22.04 LTS with hardening scripts and distributes the result as a versioned shared image.
 
@@ -29,7 +31,7 @@ A user-assigned managed identity with Contributor access builds the image templa
 
 ## Usage
 ```bash
-cd devops/image-builder
+cd devops/image-builder/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 # After deploy: az image builder run --name <template> --resource-group <rg>

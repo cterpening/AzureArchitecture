@@ -1,5 +1,7 @@
 # Azure Stream Analytics + Power BI Real-Time Dashboard
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Real-time streaming analytics pipeline using Azure Stream Analytics to process events from Azure Event Hubs, apply windowed aggregations, and output results to Blob Storage for downstream Power BI reporting and archival.
@@ -45,7 +47,7 @@ Real-time streaming analytics pipeline using Azure Stream Analytics to process e
 ## Usage
 
 ```bash
-cd data/stream-analytics-powerbi
+cd data/stream-analytics-powerbi/terraform
 terraform init
 terraform apply -var="project_name=myproj" -var="environment=dev"
 ```

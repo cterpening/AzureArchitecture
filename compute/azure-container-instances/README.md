@@ -1,5 +1,7 @@
 # Azure Container Instances
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/).
+
 Pattern #190 — Serverless containers on demand with Azure Container Instances.
 
 ## Overview

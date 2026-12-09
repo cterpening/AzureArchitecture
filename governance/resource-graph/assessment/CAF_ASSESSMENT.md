@@ -10,7 +10,7 @@ Reviewed December 9, 2026 against the Terraform starter using AzureRM 5.16.0 and
 | Operational excellence | The actual Terraform group address is `azurerm_resource_group.main`. Workspace and identity references use that group. The Terraform output identifies the ARM deployment. Bicep returns the query ID. | Verify the actual backend and workspace before changing providers. Use the subscription's Activity Log for deployment evidence under the platform's logging policy. |
 | Performance efficiency | The query filters virtual machines and projects name, location, resource group and tags before ordering by name. | Check results, paging and throttling under the intended reader identity and subscription scope. |
 
-Both new mock plans passed using Terraform 1.13.5 with AzureRM 3.117.1, 4.58.0 and 5.16.0 in isolated local configurations. Two Bicep snapshots verified the default and custom query names, regions, API and KQL. These checks used no existing Azure state or subscription. [Terraform tests](../tests/shared_query.tftest.hcl) · [Resource Graph overview](https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview)
+Both new mock plans passed using Terraform 1.13.5 with AzureRM 3.117.1, 4.58.0 and 5.16.0 in isolated local configurations. Two Bicep snapshots verified the default and custom query names, regions, API and KQL. These checks used no existing Azure state or subscription. [Terraform tests](../terraform/tests/shared_query.tftest.hcl) · [Resource Graph overview](https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview)
 
 ## Revision history
 

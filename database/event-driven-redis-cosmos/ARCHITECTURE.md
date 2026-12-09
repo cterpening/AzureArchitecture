@@ -18,7 +18,7 @@ flowchart TD
     replay -->|"Apply current version atomically"| redis
 ```
 
-The API and worker share an S1 Linux plan. Both use the delegated `apps` subnet for outbound VNet access. The Redis and Cosmos names resolve to private endpoints on the separate `endpoints` subnet. The public HTTPS API validates a caller token before accessing data under its own managed identity. The worker has its own identity and uses a dedicated storage account for the Functions host. Run the optional replay job from a network with the same private data access. [Network resources](network.tf) · [Host and identity configuration](apps.tf)
+The API and worker share an S1 Linux plan. Both use the delegated `apps` subnet for outbound VNet access. The Redis and Cosmos names resolve to private endpoints on the separate `endpoints` subnet. The public HTTPS API validates a caller token before accessing data under its own managed identity. The worker has its own identity and uses a dedicated storage account for the Functions host. Run the optional replay job from a network with the same private data access. [Network resources](terraform/network.tf) · [Host and identity configuration](terraform/apps.tf)
 
 ## Reads and updates
 

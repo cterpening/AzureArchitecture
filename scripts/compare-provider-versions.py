@@ -103,11 +103,12 @@ def check(cli, root, files, seed, declaration, temp, plugin_dir):
             return result
         original = audit.starter_suites(work)
         result["suite"] = "starter-specific" if original else "shared-workspace-contract"
-        if not original and root.as_posix() != "_template":
+        starter = audit.starter_name(root)
+        if not original and starter != "_template":
             source = "\n".join(p.read_text(encoding="utf-8-sig") for p in work.glob("*.tf"))
-            audit.shared_suite(work, root.as_posix(), source)
+            audit.shared_suite(work, starter, source)
         if not audit.mock_only(work):
-            result["mock"] = "no-suite" if root.as_posix() == "_template" else "manual-review"
+            result["mock"] = "no-suite" if starter == "_template" else "manual-review"
             if result["mock"] == "no-suite":
                 result.pop("suite")
             return result
@@ -136,7 +137,7 @@ def main():
     parser.add_argument("--candidate", action="append", metavar="SOURCE=VERSION",
                         help="Override only this provider, repeatable. Other providers retain their source constraints.")
     scope = parser.add_mutually_exclusive_group()
-    scope.add_argument("--root", action="append", help="Check only this root, repeatable")
+    scope.add_argument("--root", action="append", help="Check this starter folder or Terraform working directory, repeatable")
     scope.add_argument("--native-only", action="store_true",
                        help="Compare original starters, companions and template, excluding AVM variants")
     parser.add_argument("--output", type=Path, required=True)
@@ -151,7 +152,7 @@ def main():
     if not cli:
         parser.error("Terraform executable not found")
     roots = audit.tracked_roots()
-    selected = sorted(map(Path, args.root)) if args.root else sorted(roots)
+    selected = sorted(audit.selected_roots(args.root, roots))
     if args.native_only:
         selected = [root for root in selected if "AVM_Terraform" not in root.parts]
     unknown = set(selected) - roots.keys()

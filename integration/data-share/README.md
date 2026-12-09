@@ -1,5 +1,7 @@
 # Pattern #96 — Azure Data Share
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 ## Overview
 
 Deploys an **Azure Data Share** solution enabling governed, scheduled data sharing with external or internal consumers. Includes a backing Storage Account with a private container, daily snapshot scheduling, and a role assignment so the Data Share managed identity can read blobs.
@@ -27,7 +29,7 @@ Deploys an **Azure Data Share** solution enabling governed, scheduled data shari
 
 ```hcl
 module "data_share" {
-  source       = "./integration/data-share"
+  source       = "./integration/data-share/terraform"
   project_name = "myapp"
   environment  = "prod"
   location     = "eastus"
@@ -37,9 +39,9 @@ module "data_share" {
 ```
 
 ```bash
-terraform init
-terraform plan -var="project_name=myapp" -var="owner=data-team" -var="cost_center=CC-5678"
-terraform apply
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var="project_name=myapp" -var="owner=data-team" -var="cost_center=CC-5678"
+terraform -chdir=terraform apply
 ```
 
 ## Usage — Bicep
@@ -76,7 +78,7 @@ az deployment group create \
 
 ## Notes on Snapshot Schedule
 
-The `start_time` for the daily snapshot is set to today's date at `06:00 UTC`. For production workloads, pin this to a known future date rather than relying on `timestamp()`, which is re-evaluated on every `terraform apply`.
+The `start_time` for the daily snapshot is set to today's date at `06:00 UTC`. For production workloads, pin this to a known future date rather than relying on `timestamp()`, which is re-evaluated on every `terraform -chdir=terraform apply`.
 
 ## Security Notes
 

@@ -1,5 +1,7 @@
 # Health endpoint monitoring
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Terraform and Bicep provision a Linux App Service plan (S1 by default) and HTTPS-only Node.js 24 web app with a system-assigned identity and Always On. App Service probes `/health` by default and uses ten failed pings as its eviction threshold. Deploy an application that returns HTTP 200 on the selected path when healthy.
 
 With monitoring enabled, a workspace-based Application Insights component receives standard availability tests every five minutes from three probe locations. Each test waits up to 30 seconds for HTTP 200 and requires at least seven days of certificate validity. A severity 1 metric alert checks the 15-minute average every five minutes and fires below 99% by default. The action group routes notifications to a configured email receiver. Web app diagnostics go to Log Analytics. [Health endpoint pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring) · [Standard availability tests](https://learn.microsoft.com/en-us/azure/azure-monitor/app/availability-standard-tests)
@@ -9,10 +11,10 @@ With monitoring enabled, a workspace-based Application Insights component receiv
 Terraform creates a resource group. Set `ARM_SUBSCRIPTION_ID` for AzureRM 4, then run from the starter directory. Supply an actual team address for the action group.
 
 ```sh
-terraform init
-terraform validate
-terraform test
-terraform plan -var="workload=myapp" -var="alert_email=ops@your-domain.example"
+terraform -chdir=terraform init
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
+terraform -chdir=terraform plan -var="workload=myapp" -var="alert_email=ops@your-domain.example"
 ```
 
 ## Bicep

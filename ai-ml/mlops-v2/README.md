@@ -1,5 +1,7 @@
 # MLOps v2 on Azure
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 > ℹ️ **SDK Note**: This pattern is aligned with the **Azure Machine Learning SDK v2** (`azure-ai-ml`) and CLI v2 (`az ml`). The legacy SDK v1 (`azureml-sdk`, `azureml-pipeline-*`) is in maintenance mode — all new MLOps pipelines should use SDK v2 or the YAML-based CLI v2 workflow.
 
 Terraform + Bicep implementation of the [MLOps v2 architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2) from the Azure Architecture Center.
@@ -47,7 +49,7 @@ Reference: [What is Azure Machine Learning CLI and SDK v2?](https://learn.micros
 ## Usage — Terraform
 
 ```bash
-cd ai-ml/mlops-v2
+cd ai-ml/mlops-v2/terraform
 
 cp terraform.tfvars.example terraform.tfvars
 # edit terraform.tfvars

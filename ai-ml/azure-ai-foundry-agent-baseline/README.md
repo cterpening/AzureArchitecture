@@ -1,5 +1,7 @@
 # Azure AI Foundry Agent Service Baseline
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 > **Source**: [Azure Architecture Center — AI Foundry Agent Service Baseline](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-baseline-landing-zone)
 > **Category**: AI & Machine Learning
 > **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
@@ -71,7 +73,7 @@ This pattern deploys a production-ready **Azure AI Foundry Agent Service** basel
 ## Deployment — Terraform
 
 ```bash
-cd ai-ml/azure-ai-foundry-agent-baseline
+cd ai-ml/azure-ai-foundry-agent-baseline/terraform
 
 # Copy and edit variables
 cp terraform.tfvars.example terraform.tfvars

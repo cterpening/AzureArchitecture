@@ -1,5 +1,7 @@
 # Azure App Service Environment
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #212 — Azure App Service Environment v3 (ILB) in a dedicated VNet for high-isolation web hosting.
 
 ## Resources Deployed
@@ -13,9 +15,9 @@ Pattern #212 — Azure App Service Environment v3 (ILB) in a dedicated VNet for 
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## Terraform with Azure Verified Modules

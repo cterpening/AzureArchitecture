@@ -1,5 +1,7 @@
 # Azure Database for PostgreSQL Flexible Server
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 Fully managed **PostgreSQL Flexible Server** with VNet integration (private subnet delegation), Azure AD authentication, high-availability (optional zone-redundant standby), configurable backup, and automatic maintenance windows. The admin password is generated at deploy time and stored in Key Vault — no plaintext secrets in code or state.
@@ -88,13 +90,15 @@ backup_retention_days = 35
 ```
 
 ```bash
-cd database/postgresql-flexible-server
+cd database/postgresql-flexible-server/terraform
 terraform init
 terraform plan -var-file=terraform.tfvars.example
 terraform apply -var-file=terraform.tfvars.example
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az group create --name rg-myapp-prod --location eastus

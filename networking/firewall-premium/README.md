@@ -1,5 +1,7 @@
 # Azure Firewall Premium
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 Azure Firewall Premium with Intrusion Detection and Prevention System (IDPS) in Alert mode. Includes Premium Firewall Policy, diagnostic settings for all rule categories, and VNet deployment with management subnet.
 
@@ -30,7 +32,7 @@ An Azure Firewall Premium is deployed in a dedicated VNet with `AzureFirewallSub
 
 ## Usage
 ```bash
-cd networking/firewall-premium
+cd networking/firewall-premium/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```

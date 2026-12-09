@@ -163,13 +163,16 @@ def catalog_data():
     return rows
 
 
-def entry_points(path):
+def entry_points(path, *, allow_legacy=False):
     folder = ROOT / path
-    tf = sorted(p.name for p in folder.glob("*.tf"))
-    tf_entry = "main.tf" if "main.tf" in tf else next(iter(tf), None)
+    tf_files = sorted(folder.glob("terraform/*.tf"))
+    if not tf_files and allow_legacy:
+        # Discovery also flags uncatalogued starters that still use the old layout.
+        tf_files = sorted(folder.glob("*.tf"))
+    tf_entry = next((file for file in tf_files if file.name == "main.tf"), next(iter(tf_files), None))
     bicep_entry = next((p for p in ("bicep/main.bicep", "main.bicep") if (folder / p).is_file()), None)
     return {language: f"{path}/{file}" if file else None for language, file in (
-        ("terraform", tf_entry), ("bicep", bicep_entry))}
+        ("terraform", tf_entry.relative_to(folder).as_posix() if tf_entry else None), ("bicep", bicep_entry))}
 
 
 def uncatalogued(catalog):
@@ -184,7 +187,7 @@ def uncatalogued(catalog):
             path = directory.relative_to(ROOT).as_posix()
             if path in known or not directory.is_dir():
                 continue
-            entries = entry_points(path)
+            entries = entry_points(path, allow_legacy=True)
             fragments = [] if entries["bicep"] else sorted(
                 file.relative_to(ROOT).as_posix()
                 for folder in (directory, directory / "bicep") for file in folder.glob("*.bicep")

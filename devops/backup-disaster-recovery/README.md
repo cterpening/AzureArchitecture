@@ -1,5 +1,7 @@
 # Azure Backup and Disaster Recovery
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 The original Terraform starter uses AzureRM 4.81.0 so both Recovery Services vaults can keep `soft_delete_enabled = true`. AzureRM 5 removed that setting. The monitor diagnostic settings use `enabled_metric` on the tested 4.x release.
 
 ## Overview
@@ -34,11 +36,11 @@ Primary Region (eastus)                    DR Region (westus)
 ### Terraform
 
 ```hcl
-terraform init
-terraform plan -var="project_name=mybkup" \
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var="project_name=mybkup" \
   -var="location=eastus" \
   -var="dr_location=westus"
-terraform apply -var="project_name=mybkup"
+terraform -chdir=terraform apply -var="project_name=mybkup"
 ```
 
 ### Bicep

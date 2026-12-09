@@ -15,7 +15,7 @@ class StreamAnalyticsSql(unittest.TestCase):
         self.assertEqual(view.count(";"), 1)
         self.assertTrue(queries.strip().startswith("SELECT"))
         columns = ("EventType", "EventCount", "AvgValue", "MinValue", "MaxValue", "WindowEnd")
-        transformation = (examples.parent / "locals.tf").read_text(encoding="utf-8")
+        transformation = (examples.parent / "terraform/locals.tf").read_text(encoding="utf-8")
         for column in columns:
             with self.subTest(column=column):
                 self.assertRegex(table, rf"(?m)^\s*{column}\s+\w+")

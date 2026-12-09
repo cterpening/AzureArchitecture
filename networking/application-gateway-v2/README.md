@@ -1,5 +1,7 @@
 # Azure Application Gateway v2
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #179 — WAF-enabled Application Gateway v2 for secure web application delivery.
 
 ## Overview

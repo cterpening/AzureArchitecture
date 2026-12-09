@@ -1,5 +1,7 @@
 # Event-driven cache updates with Azure Managed Redis and Azure Cosmos DB
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 This starter implements the read and write paths in Microsoft's reference architecture. An authenticated Python API on App Service reads through Azure Managed Redis and commits writes to Cosmos DB. A separate Azure Function consumes the committed change feed and updates the cache. The API can return the previous version between a successful write and the asynchronous refresh. [Azure Architecture Center design](https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/event-driven-cache-updates-azure-managed-redis-cosmos-db) · [Cache, retry and recovery contracts](ARCHITECTURE.md)
 
 **Catalog ID** `database-event-driven-redis-cosmos` · **Category** Database · **Status** In progress. Terraform, Bicep and the Python workflow passed local checks. Azure deployment verification is pending.
@@ -19,12 +21,12 @@ Use a dedicated, existing Azure resource group in the intended subscription and 
 
 Create a single-tenant Microsoft Entra API registration with v2 access tokens and an app role named `Cache.Items.ReadWrite`. Assign the role to the intended caller, then supply the registration's client ID as the API audience. Every request verifies the signature, issuer, audience, expiry and role before using the caller's tenant and object ID as its data partition. The registration and caller assignment are tenant prerequisites. [App roles in Microsoft Entra](https://learn.microsoft.com/entra/identity-platform/howto-add-app-roles-in-apps)
 
-**Terraform.** Set `ARM_SUBSCRIPTION_ID` and authenticate the deployer. Copy the [sample inputs](terraform.tfvars.example) to `terraform.tfvars`, substitute the group, prefix and audience, and run from this starter directory. AzureRM provisions the resources and AzAPI creates the Redis access-policy assignments. [Terraform entry point](main.tf) · [Application hosts and identity grants](apps.tf) · [Private networking](network.tf)
+**Terraform.** Set `ARM_SUBSCRIPTION_ID` and authenticate the deployer. Copy the [sample inputs](terraform/terraform.tfvars.example) to `terraform/terraform.tfvars`, substitute the group, prefix and audience, and run from this starter directory. AzureRM provisions the resources and AzAPI creates the Redis access-policy assignments. [Terraform entry point](terraform/main.tf) · [Application hosts and identity grants](terraform/apps.tf) · [Private networking](terraform/network.tf)
 
 ```sh
-terraform init
-terraform validate
-terraform plan -out=cache.tfplan
+terraform -chdir=terraform init
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan -out=cache.tfplan
 ```
 
 **Bicep.** Copy the [sample parameters](bicep/parameters.bicepparam) to `bicep/my.bicepparam`, replace its example values and run the following from this directory. Supply the selected resource group as `RG` in your shell. [Bicep entry point](bicep/main.bicep)
@@ -33,7 +35,7 @@ terraform plan -out=cache.tfplan
 az deployment group what-if --resource-group "$RG" --parameters bicep/my.bicepparam
 ```
 
-After reviewing the preview, apply the Terraform plan with `terraform apply cache.tfplan` or create the Bicep deployment with `az deployment group create --resource-group "$RG" --parameters bicep/my.bicepparam`. Choose one owner for a given prefix because both entry points use the same resource names.
+After reviewing the preview, apply the Terraform plan with `terraform -chdir=terraform apply cache.tfplan` or create the Bicep deployment with `az deployment group create --resource-group "$RG" --parameters bicep/my.bicepparam`. Choose one owner for a given prefix because both entry points use the same resource names.
 
 ## Customize the deployment
 
@@ -76,10 +78,10 @@ From this directory, use an isolated Python 3.12 environment and install the loc
 ```sh
 python -m pip install -r tests/requirements.txt
 python -m unittest discover -s tests -p test_workflow.py -v
-terraform init -backend=false
-terraform fmt -check -recursive
-terraform validate
-terraform test
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform fmt -check -recursive
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 bicep build bicep/main.bicep --stdout
 python bicep/tests/validate.py --bicep bicep
 ```

@@ -1,5 +1,7 @@
 # Azure OpenAI chat baseline
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 This starter hosts a Python chat application on App Service. For each message the sample queries Azure AI Search, adds retrieved text and conversation history to the prompt, calls Azure OpenAI and stores the exchange in Cosmos DB. The sample returns the titles and links of retrieved documents with its answer. The original Architecture Center article now redirects to the Microsoft Foundry chat baseline. The repository implements an Azure OpenAI variant. [Original article](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-openai-e2e-chat) · [Current Foundry architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-chat)
 
 **Category** `ai-ml`. Chat and Word export have passed local application and infrastructure tests. Live model quality, private networking and deployment permissions require a target environment.
@@ -8,7 +10,7 @@ This starter hosts a Python chat application on App Service. For each message th
 
 | Entry point | What to configure |
 | --- | --- |
-| [Terraform](main.tf) | Set `project_name` and `environment`. The [example inputs](terraform.tfvars.example) show the East US default, regional model versions, Search capacity, App Service plan and monitoring. `enable_private_endpoints` defaults to false. Enabling it adds private endpoints, DNS and app VNet integration and closes public App Service ingress. Run Terraform from a network that can resolve and reach private Storage and Key Vault endpoints for data-plane operations. |
+| [Terraform](terraform/main.tf) | Set `project_name` and `environment`. The [example inputs](terraform/terraform.tfvars.example) show the East US default, regional model versions, Search capacity, App Service plan and monitoring. `enable_private_endpoints` defaults to false. Enabling it adds private endpoints, DNS and app VNet integration and closes public App Service ingress. Run Terraform from a network that can resolve and reach private Storage and Key Vault endpoints for data-plane operations. |
 | [Bicep](bicep/README.md) | The original JSON sample creates its resource group. The [workload parameters](bicep/workload.bicepparam) set `deployWorkload = true` and enable private networking. Set the project, environment, region, model aliases and access options before a preview. |
 | [Application](examples/README.md) | Package the Flask app separately, configure its endpoints and deployment alias, and populate the Search index before sending a grounded chat request. |
 
@@ -25,9 +27,9 @@ The compatibility model is `gpt-4o` version `2024-11-20`. The local comparison u
 From this folder, using Terraform 1.13.5 and the example's installed Python dependencies:
 
 ```powershell
-terraform init -backend=false
-terraform validate
-terraform test
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 python -m unittest discover -s examples/tests
 ```
 

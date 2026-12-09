@@ -23,10 +23,10 @@ python -m pip install -r custom-app/requirements.txt
 python custom-app/release.py fixtures --output /tmp/warehouse-fixtures
 MODEL_TEST_STORAGE='UseDevelopmentStorage=true' python -m unittest discover -s custom-app/tests -v
 python -m pip check
-terraform init -backend=false
-terraform fmt -check -recursive
-terraform validate
-terraform test
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform fmt -check -recursive
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 python bicep/tests/validate.py --bicep bicep
 bicep build-params bicep/custom-example.bicepparam --stdout
 ```
@@ -35,7 +35,7 @@ The tests run the production Azure SDKs against a loopback HTTP service and real
 
 ## Stage resources
 
-Use one infrastructure format and the same settings for the two stages. Start with `custom_model = {}` for Terraform or `param customModel = {}` for Bicep. The stage adds the two private model containers and enables a system-assigned identity on the Document Intelligence account. The service uses that identity to read the training container. Document Intelligence and the storage account must be in the same supported region. The baseline user-assigned identity remains available to existing callers. [Terraform parameters](custom-model.tfvars.example) · [Bicep parameters](bicep/custom-example.bicepparam) · [Managed identity requirements](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/authentication/managed-identities)
+Use one infrastructure format and the same settings for the two stages. Start with `custom_model = {}` for Terraform or `param customModel = {}` for Bicep. The stage adds the two private model containers and enables a system-assigned identity on the Document Intelligence account. The service uses that identity to read the training container. Document Intelligence and the storage account must be in the same supported region. The baseline user-assigned identity remains available to existing callers. [Terraform parameters](terraform/custom-model.tfvars.example) · [Bicep parameters](bicep/custom-example.bicepparam) · [Managed identity requirements](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/authentication/managed-identities)
 
 Use an operator identity allowed to build, read and analyze document models, and to create/read the labeled training artifacts and the release records. Deployment requires authority to create the resource groups or resources and role assignments. For real data, control who can write or delete these model versions, training artifacts and release manifests. The built-in Cognitive Services User role grants broader service access than a narrowly scoped custom inference role. Review it for production.
 
@@ -43,7 +43,7 @@ After provisioning the stage, export settings for the Python client. The Bicep c
 
 ```bash
 # Terraform
-terraform output -json model_settings > model-settings.json
+terraform -chdir=terraform output -json model_settings > model-settings.json
 
 # Bicep
 az deployment group show -g "$GROUP" -n "$DEPLOYMENT" --query properties.outputs.modelSettings.value -o json > model-settings.json

@@ -7,8 +7,8 @@ Install python-hcl2 7.x to verify their module and mock-provider declarations. E
 
     python scripts/audit-terraform.py --plugin-dir /path/to/mirror --jobs 4 --output audit.json
 
-Repeat --root to select starters. Active roots without native suites receive a mock
-default and monitoring-off workspace contract. The template receives static checks.
+Repeat --root with a starter folder or a Terraform working directory. Active roots without native
+suites receive a mock default and monitoring-off workspace contract. The template receives static checks.
 Incomplete or failing checks return a nonzero exit code. Each root records diagnostics,
 provider versions and the SHA-256 of its input files as present in this checkout.
 """
@@ -185,6 +185,24 @@ def shared_suite(work, root, source):
     (tests / "monitoring-contract.tftest.hcl").write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
 
 
+def starter_name(root):
+    """Workspace expectations belong to the starter, independent of its Terraform directory."""
+    return (root.parent if root.name == "terraform" else root).as_posix()
+
+
+def selected_roots(requested, roots):
+    """Accept a Terraform working directory or the enclosing starter directory."""
+    if not requested:
+        return set(roots)
+    selected = set()
+    for name in requested:
+        path = Path(name)
+        if path not in roots and path / "terraform" in roots:
+            path = path / "terraform"
+        selected.add(path)
+    return selected
+
+
 def tracked_roots():
     listing = subprocess.check_output(["git", "ls-files", "-z"], cwd=REPO)
     files = [Path(os.fsdecode(name)) for name in listing.split(b"\0") if name]
@@ -197,16 +215,23 @@ def tracked_roots():
                 break
     tracked = set(files)
     for root, owned in contents.items():
-        # A starter may share checked-in scripts and templates with a sibling.
-        # Copy only literal, tracked file inputs; Terraform diagnoses missing files.
+        # A native module and its tests can read shared assets in the starter folder.
+        # Limit interpolated filenames to tracked matches in the declared directory.
         dependencies = set()
-        for config in (p for p in owned if p.parent == root and p.suffix == ".tf"):
-            for raw in re.findall(r'\b(?:file|filebase64|filesha256|templatefile)\(\s*"\$\{path\.module\}/([^"$\r\n]+)"',
-                                  (REPO / config).read_text(encoding="utf-8-sig")):
-                candidate = Path(os.path.normpath(root / raw))
-                if candidate in tracked and not candidate.is_relative_to(root):
+        for config in owned:
+            if not ((config.parent == root and config.suffix == ".tf") or
+                    (config.name.endswith(".tftest.hcl") and config.parent in (root, root / "tests"))):
+                continue
+            source = (REPO / config).read_text(encoding="utf-8-sig")
+            for raw in re.findall(r'\b(?:file|filebase64|filesha256|templatefile)\(\s*"([^"\r\n]+)"', source):
+                candidate = Path(os.path.normpath(root / raw.removeprefix("${path.module}/")))
+                if candidate in tracked:
                     dependencies.add(candidate)
-        owned.extend(sorted(dependencies))
+                elif "${" in candidate.name:
+                    literals = re.split(r'\$\{[\w.-]+\}', candidate.name)
+                    pattern = re.compile(".+".join(map(re.escape, literals)))
+                    dependencies.update(p for p in tracked if p.parent == candidate.parent and pattern.fullmatch(p.name))
+        owned.extend(sorted(dependencies.difference(owned)))
     return contents
 
 
@@ -386,9 +411,10 @@ def check(root, files, temp, cli, plugin_dir):
         if validated.returncode:
             return result
         original_suites = starter_suites(work)
-        if not original_suites and root.as_posix() != "_template":
+        starter = starter_name(root)
+        if not original_suites and starter != "_template":
             source = "\n".join(p.read_text(encoding="utf-8-sig") for p in work.glob("*.tf"))
-            shared_suite(work, root.as_posix(), source)
+            shared_suite(work, starter, source)
             result["suite"] = "shared-workspace-contract"
         elif original_suites:
             result["suite"] = "starter-specific"
@@ -469,7 +495,7 @@ def main():
     parser.add_argument("--plugin-dir", type=Path, help="Terraform filesystem mirror for offline installation")
     parser.add_argument("--jobs", type=int, default=4)
     scope = parser.add_mutually_exclusive_group()
-    scope.add_argument("--root", action="append", help="Check only this root; repeat as needed")
+    scope.add_argument("--root", action="append", help="Check this starter folder or Terraform working directory; repeat as needed")
     scope.add_argument("--native-only", action="store_true",
                        help="Audit original starters, companions and template, excluding AVM variants")
     parser.add_argument("--output", type=Path, required=True)
@@ -480,7 +506,7 @@ def main():
         parser.error("Terraform CLI could not be located")
     version = json.loads(subprocess.check_output([cli, "version", "-json"], cwd=REPO))
     contents = tracked_roots()
-    selected = set(Path(item) for item in args.root) if args.root else set(contents)
+    selected = selected_roots(args.root, contents)
     if args.native_only:
         selected = {root for root in selected if "AVM_Terraform" not in root.parts}
     if selected - set(contents):

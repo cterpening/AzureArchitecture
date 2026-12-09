@@ -18,11 +18,15 @@ class AvmAssessmentTests(unittest.TestCase):
                 "module child './child.bicep' = {}\n")
             (bicep / "child.bicep").write_text("resource job 'Microsoft.App/jobs@2024-01-01' = {}")
             (bicep / "unused.bicep").write_text("resource zone 'Microsoft.Network/privateDnsZones@2024-01-01' = {}")
-            (root / "main.tf").write_text('resource "azurerm_search_service" "workload" {}')
+            (root / "terraform").mkdir()
+            (root / "terraform/main.tf").write_text('resource "azurerm_search_service" "workload" {}')
+            (root / "AVM_Terraform").mkdir()
+            (root / "AVM_Terraform/main.tf").write_text('resource "azurerm_private_dns_zone" "avm_only" {}')
             tracked = set(root.rglob("*"))
             found = ASSESS["evidence"]
             self.assertEqual(found(root, tracked, "Bicep", {}), {"microsoft.app/jobs"})
-            self.assertEqual(found(root, tracked, "Terraform", {"azurerm_search_service": "Microsoft.Search/searchServices"}),
+            self.assertEqual(found(root, tracked, "Terraform", {"azurerm_search_service": "Microsoft.Search/searchServices",
+                                                                "azurerm_private_dns_zone": "Microsoft.Network/privateDnsZones"}),
                              {"microsoft.search/searchservices"})
 
     def test_supporting_resources_and_pattern_leads_cannot_prove_workload_match(self):

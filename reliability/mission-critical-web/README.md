@@ -1,5 +1,7 @@
 # Mission-Critical Baseline (Web Tier)
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 **Pattern #264** | Category: `reliability` | CAF-compliant
 
 ## Overview
@@ -48,9 +50,9 @@ Primary Region       Secondary Region
 ## Usage
 
 ```bash
-terraform init
-terraform plan -var="environment=prod" -var="owner=sre-team"
-terraform apply
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var="environment=prod" -var="owner=sre-team"
+terraform -chdir=terraform apply
 ```
 
 ## Variables

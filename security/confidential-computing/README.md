@@ -1,5 +1,7 @@
 # Azure Confidential Computing
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/).
+
 ## Overview
 
 Deploys an **Azure Confidential VM** using the DCsv3 series (`Standard_DC4s_v3`) with **Secure Boot**, **vTPM**, and hardware-based Trusted Execution Environment (TEE). Includes Azure Key Vault Premium for attestation key management and Log Analytics for audit logging.
@@ -32,11 +34,11 @@ Resource Group
 ### Terraform
 
 ```hcl
-terraform init
-terraform plan \
+terraform -chdir=terraform init
+terraform -chdir=terraform plan \
   -var="project_name=mycc" \
   -var="ssh_public_key=$(cat ~/.ssh/id_rsa.pub)"
-terraform apply \
+terraform -chdir=terraform apply \
   -var="project_name=mycc" \
   -var="ssh_public_key=$(cat ~/.ssh/id_rsa.pub)"
 ```

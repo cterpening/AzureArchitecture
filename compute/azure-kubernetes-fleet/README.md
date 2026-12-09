@@ -1,5 +1,7 @@
 # Azure Kubernetes Fleet Manager
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Pattern #230 — Azure Kubernetes Fleet Manager for multi-cluster management and workload orchestration.
 
 ## Resources Deployed
@@ -12,9 +14,9 @@ Pattern #230 — Azure Kubernetes Fleet Manager for multi-cluster management and
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## AVM compatibility

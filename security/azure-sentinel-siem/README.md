@@ -1,5 +1,7 @@
 # Azure Monitor SIEM with Microsoft Sentinel
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 ## Overview
 
 Deploys **Microsoft Sentinel** on a dedicated Log Analytics workspace for cloud-native SIEM and SOAR. Includes a scheduled analytics rule for brute-force detection, a Sentinel Watchlist, and an Azure Automation Account for playbook-driven incident response.
@@ -30,9 +32,9 @@ Resource Group
 ### Terraform
 
 ```hcl
-terraform init
-terraform plan -var="project_name=mysoc"
-terraform apply -var="project_name=mysoc"
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var="project_name=mysoc"
+terraform -chdir=terraform apply -var="project_name=mysoc"
 ```
 
 ### Bicep

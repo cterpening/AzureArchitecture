@@ -1,5 +1,7 @@
 # Azure Event Grid Event-Driven Architecture
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Implements the [Azure Event Grid event-driven architecture](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven) pattern — Event Grid custom topic for orders, Event Grid Domain for fan-out, Service Bus queue as delivery target, Azure Function App as event processor, and diagnostic logs to Log Analytics.
@@ -47,7 +49,7 @@ Implements the [Azure Event Grid event-driven architecture](https://learn.micros
 ## Usage — Terraform
 
 ```bash
-cd integration/event-grid-driven
+cd integration/event-grid-driven/terraform
 terraform init
 terraform plan -var="project_name=myevg" -var="environment=dev"
 terraform apply -var="project_name=myevg" -var="environment=dev"

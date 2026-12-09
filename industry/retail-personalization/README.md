@@ -1,5 +1,7 @@
 # Pattern #98 — Retail Personalization Engine
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 Deploys an **AI-powered retail personalization engine** combining Azure OpenAI (GPT-4o), Azure AI Search, and Cosmos DB. This architecture enables real-time product recommendations, personalized search results, and user preference storage for e-commerce and retail workloads.
@@ -29,7 +31,7 @@ Deploys an **AI-powered retail personalization engine** combining Azure OpenAI (
 
 ```hcl
 module "retail_personalization" {
-  source       = "./industry/retail-personalization"
+  source       = "./industry/retail-personalization/terraform"
   project_name = "retailapp"
   environment  = "prod"
   location     = "eastus"
@@ -39,9 +41,9 @@ module "retail_personalization" {
 ```
 
 ```bash
-terraform init
-terraform plan -var="project_name=retailapp" -var="owner=ecommerce-team" -var="cost_center=CC-3001"
-terraform apply
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var="project_name=retailapp" -var="owner=ecommerce-team" -var="cost_center=CC-3001"
+terraform -chdir=terraform apply
 ```
 
 ## Usage — Bicep

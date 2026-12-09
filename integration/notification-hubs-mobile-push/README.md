@@ -1,5 +1,7 @@
 # Azure Notification Hubs Mobile Push
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 ## Overview
 
 Fan-out mobile push notification delivery using **Azure Notification Hubs** — a multi-platform push engine that abstracts Apple Push Notification Service (APNS), Firebase Cloud Messaging (FCM), and other platform notification services (PNS) behind a single API. Backend services send one notification to Notification Hubs; it delivers to millions of devices across iOS and Android simultaneously.
@@ -72,7 +74,7 @@ Notification Hubs → fan-out to all registered devices
 ### Terraform (infrastructure only — no credentials)
 
 ```bash
-cd integration/notification-hubs-mobile-push
+cd integration/notification-hubs-mobile-push/terraform
 terraform init
 terraform apply -var project_name=myapp -var environment=prod
 ```

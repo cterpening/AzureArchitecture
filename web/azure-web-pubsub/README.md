@@ -1,5 +1,7 @@
 # Azure Web PubSub
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Azure Web PubSub service providing real-time bidirectional WebSocket messaging at scale, without managing any WebSocket servers. Includes a default hub with event handler integration, system-assigned managed identity, and diagnostic settings for connectivity and messaging logs.
@@ -59,13 +61,15 @@ Azure Web PubSub service providing real-time bidirectional WebSocket messaging a
 ### Terraform
 
 ```bash
-cd web/azure-web-pubsub
+cd web/azure-web-pubsub/terraform
 terraform init
 terraform plan -var-file=terraform.tfvars.example
 terraform apply -var-file=terraform.tfvars.example
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az deployment group create \

@@ -1,5 +1,7 @@
 # Azure Front Door Standard for static content
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 This starter provisions an Azure Front Door Standard profile, endpoint, origin group, origin and HTTPS route. Both Terraform and Bicep support these layouts.
 
 | Layout | Fresh origin | Front Door path and cache |
@@ -16,18 +18,18 @@ From this directory, select **one layout per state**. Use a new workspace or a d
 
 ```bash
 # New storage website
-terraform init
-terraform workspace new afd-website-dev
-terraform plan -out=website.tfplan -var='environment=dev' -var='origin_kind=blob-website'
-terraform apply website.tfplan
+terraform -chdir=terraform init
+terraform -chdir=terraform workspace new afd-website-dev
+terraform -chdir=terraform plan -out=website.tfplan -var='environment=dev' -var='origin_kind=blob-website'
+terraform -chdir=terraform apply website.tfplan
 ```
 
 ```bash
 # New Static Web App with separately hosted public media
-terraform init
-terraform workspace new afd-media-dev
-terraform plan -out=media.tfplan -var='environment=dev' -var='origin_kind=static-web-app-media'
-terraform apply media.tfplan
+terraform -chdir=terraform init
+terraform -chdir=terraform workspace new afd-media-dev
+terraform -chdir=terraform plan -out=media.tfplan -var='environment=dev' -var='origin_kind=static-web-app-media'
+terraform -chdir=terraform apply media.tfplan
 ```
 
 Terraform creates a dedicated resource group per storage layout and environment. The Front Door endpoint name derives from the group ID. Set `endpoint_name` for another available name. New Static Web Apps default to Standard in `eastus2`. Use `static_web_app_sku=Free` or `static_web_app_location` to select another supported SKU or region. Terraform enables profile diagnostics by default. Set `enable_monitoring=false` to omit them or `log_retention_days` to change workspace retention.
@@ -51,7 +53,7 @@ Bicep accepts `endpointName`, `staticWebAppSku` and `staticWebAppLocation`. Prof
 
 ## Publish and verify
 
-For Terraform, obtain the storage account and edge hostname with `terraform output -raw storage_account_name` and `terraform output -raw afd_endpoint_hostname`. For Bicep use the deployment outputs `storageAccountName` and `afdEndpointHostname`. Assign their values to the Bash variables `account` and `edge`. Allow time for Front Door configuration to propagate. The upload commands use an authenticated identity with Storage Blob Data Contributor or equivalent access.
+For Terraform, obtain the storage account and edge hostname with `terraform -chdir=terraform output -raw storage_account_name` and `terraform -chdir=terraform output -raw afd_endpoint_hostname`. For Bicep use the deployment outputs `storageAccountName` and `afdEndpointHostname`. Assign their values to the Bash variables `account` and `edge`. Allow time for Front Door configuration to propagate. The upload commands use an authenticated identity with Storage Blob Data Contributor or equivalent access.
 
 ```bash
 # blob-website: ./site contains index.html and 404.html
@@ -82,9 +84,9 @@ origin_url=$(az storage account show --name "$classic_account" --resource-group 
 origin_host=${origin_url#https://}
 origin_host=${origin_host%/}
 
-terraform init
-terraform workspace new "afd-stage-$kind"
-terraform plan -var=environment=stage -var="origin_kind=$kind" -var="existing_origin_host_name=$origin_host" -out=stage.tfplan
+terraform -chdir=terraform init
+terraform -chdir=terraform workspace new "afd-stage-$kind"
+terraform -chdir=terraform plan -var=environment=stage -var="origin_kind=$kind" -var="existing_origin_host_name=$origin_host" -out=stage.tfplan
 
 # Bicep alternative: use a separate staging group.
 az group create --name "$rg" --location eastus2
@@ -99,9 +101,9 @@ Azure Front Door Standard charges a profile base fee, requests and data transfer
 ## Local checks
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform test
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 python bicep/tests/validate.py --bicep bicep
 ```
 
@@ -122,5 +124,5 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py web/azu
 The native Terraform starter now manages the index and error documents in `azurerm_storage_account_static_website.origin[0]`. This resource exists only when the starter creates its own blob website. For a website previously configured inline in the storage account, import the existing settings with the account’s ARM ID, then review the plan before applying. [AzureRM static website import](https://registry.terraform.io/providers/hashicorp/azurerm/5.16.0/docs/resources/storage_account_static_website#import)
 
 ```shell
-terraform import 'azurerm_storage_account_static_website.origin[0]' "/subscriptions/<subscription-id>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<account-name>"
+terraform -chdir=terraform import 'azurerm_storage_account_static_website.origin[0]' "/subscriptions/<subscription-id>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<account-name>"
 ```

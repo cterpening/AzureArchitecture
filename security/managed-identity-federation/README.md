@@ -1,5 +1,7 @@
 # Azure Managed Identity Federation (Workload Identity)
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 User-assigned managed identity with a federated identity credential linking an AKS service account to Azure AD. Enables passwordless authentication from Kubernetes workloads to Azure services via OIDC token exchange.
 
@@ -29,7 +31,7 @@ A user-assigned managed identity is created. A federated identity credential is 
 
 ## Usage
 ```bash
-cd security/managed-identity-federation
+cd security/managed-identity-federation/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```

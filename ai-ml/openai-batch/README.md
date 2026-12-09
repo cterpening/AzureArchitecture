@@ -1,5 +1,7 @@
 # Azure OpenAI Batch API
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 Azure OpenAI Cognitive Services account (S0 SKU) with supporting Blob Storage containers for batch job input/output. Enables large-scale, asynchronous batch inference workloads at lower cost than online endpoints.
 
@@ -30,7 +32,7 @@ An Azure OpenAI account is provisioned with a system-assigned managed identity. 
 
 ## Usage
 ```bash
-cd ai-ml/openai-batch
+cd ai-ml/openai-batch/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```

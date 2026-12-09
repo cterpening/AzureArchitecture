@@ -1,5 +1,7 @@
 # Pattern #109 — Azure Front Door + Private Link Origins
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Azure Front Door Premium with HTTPS-only routing, health probes, and foundation for
@@ -18,7 +20,7 @@ Networking
 
 ## Implementation Status
 
-| Layer        | Terraform (`main.tf`) | Bicep (`bicep/main.bicep`) |
+| Layer        | Terraform (`terraform/main.tf`) | Bicep (`bicep/main.bicep`) |
 |--------------|:---------------------:|:--------------------------:|
 | IaC          | ✅                    | ✅                         |
 | README       | ✅                    | ✅                         |

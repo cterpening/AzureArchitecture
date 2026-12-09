@@ -1,5 +1,7 @@
 # Azure DevTest Labs
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Bicep](AVM_Bicep/).
+
 ## Terraform diagnostic export
 
 The service documents subscription Activity Log entries for lab operations. The Azure Monitor indexes do not confirm log or metric export for the exact ARM type `Microsoft.DevTestLab/labs`. The default keeps the workspace and skips the resource-level diagnostic setting. [Service monitoring documentation](https://learn.microsoft.com/azure/devtest-labs/activity-logs) · [Azure resource log index](https://learn.microsoft.com/azure/azure-monitor/reference/logs-index) · [Azure metrics index](https://learn.microsoft.com/azure/azure-monitor/reference/metrics-index)

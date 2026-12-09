@@ -1,5 +1,7 @@
 # Multi-Modal AI — Vision + Language (GPT-4o Vision)
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 End-to-end multi-modal AI pipeline combining **Azure OpenAI GPT-4o** (vision + language understanding), **Azure AI Vision** (image analysis, OCR, object detection), and **Azure AI Speech** (speech-to-text), unified behind an **API Management** gateway. Applications submit images, documents, or audio to a single API endpoint and receive rich natural-language responses grounded in visual and audio content.
@@ -66,7 +68,7 @@ GPT-4o          (image analysis,   (speech-to-text,
 ### Terraform
 
 ```bash
-cd ai-ml/multimodal-vision-language
+cd ai-ml/multimodal-vision-language/terraform
 terraform init
 terraform apply \
   -var project_name=multimodal \

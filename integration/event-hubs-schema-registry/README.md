@@ -1,5 +1,7 @@
 # Pattern #97 — Event Hubs Schema Registry
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 Deploys an **Azure Event Hubs namespace with Schema Registry** for schema-governed event streaming. Includes two schema groups (Avro with Forward compatibility, JSON with Backward compatibility), a dedicated consumer group for downstream processors, and full observability via Log Analytics.
@@ -27,7 +29,7 @@ Deploys an **Azure Event Hubs namespace with Schema Registry** for schema-govern
 
 ```hcl
 module "schema_registry" {
-  source       = "./integration/event-hubs-schema-registry"
+  source       = "./integration/event-hubs-schema-registry/terraform"
   project_name = "myapp"
   environment  = "prod"
   location     = "eastus"
@@ -37,9 +39,9 @@ module "schema_registry" {
 ```
 
 ```bash
-terraform init
-terraform plan -var="project_name=myapp" -var="owner=platform-team" -var="cost_center=CC-2345"
-terraform apply
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var="project_name=myapp" -var="owner=platform-team" -var="cost_center=CC-2345"
+terraform -chdir=terraform apply
 ```
 
 ## Usage — Bicep

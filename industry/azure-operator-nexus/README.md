@@ -1,5 +1,7 @@
 # Azure Operator Nexus
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Pattern #244 — Deploy Azure Operator Nexus infrastructure components: Network Fabric Controller and Nexus bare-metal cluster for telecommunications workloads.
 
 ## Resources
@@ -13,9 +15,9 @@ Pattern #244 — Deploy Azure Operator Nexus infrastructure components: Network 
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## CAF Tags
@@ -41,7 +43,7 @@ terraform plan
 
 Terraform attaches diagnostics to the Network Cloud cluster after its ARM deployment. The hardware rack, fabric and custom-location values must be supplied for live provisioning. If an earlier configuration already managed `azurerm_monitor_diagnostic_setting.main[0]`, inspect the plan before updating. Changing the target resource ID can replace the managed diagnostic setting. [Azure Monitor resource log index](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)
 
-Run `terraform init -backend=false`, `terraform validate` and `terraform test` locally. The diagnostic mock plans use Terraform CLI 1.11 or newer for plan-time ID overrides.
+Run `terraform -chdir=terraform init -backend=false`, `terraform -chdir=terraform validate` and `terraform -chdir=terraform test` locally. The diagnostic mock plans use Terraform CLI 1.11 or newer for plan-time ID overrides.
 
 ## AVM compatibility
 

@@ -40,10 +40,10 @@ For Terraform, include the same environment variables file used for the existing
 
 ```bash
 python examples/blue-green/release.py --route route.json --to green --expect-release v2 --format terraform > candidate.tfvars.json &&
-  terraform plan -var-file=environment.tfvars -var-file=candidate.tfvars.json -out=release.tfplan
+  terraform -chdir=terraform plan -var-file=../environment.tfvars -var-file=../candidate.tfvars.json -out=release.tfplan
 ```
 
-Inspect the saved plan with `terraform show release.tfplan`. For a switch between existing releases, expect one in-place CNAME target update. Investigate any cluster replacement, role change or unrelated change before applying. Apply the reviewed plan with `terraform apply release.tfplan`. Persist the selected routing inputs in the environment configuration for subsequent runs. Omitting the configured alias from a later Terraform plan schedules record deletion.
+Inspect the saved plan with `terraform -chdir=terraform show release.tfplan`. For a switch between existing releases, expect one in-place CNAME target update. Investigate any cluster replacement, role change or unrelated change before applying. Apply the reviewed plan with `terraform -chdir=terraform apply release.tfplan`. Persist the selected routing inputs in the environment configuration for subsequent runs. Omitting the configured alias from a later Terraform plan schedules record deletion.
 
 For Bicep, supply the existing deployment's full parameter file first. The generated parameter file adds the DNS selection. Use the same group and parameters when applying the reviewed change in incremental mode. The deploying identity needs permission for the deployment and record update in the DNS resource group.
 
@@ -59,9 +59,9 @@ After each change, resolve the stable name from the client network and fetch `ht
 ## Local checks
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform test
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 python bicep/tests/validate.py --bicep bicep
 python -m unittest discover -s tests -p test_release.py
 ```

@@ -1,5 +1,7 @@
 # Azure Private Link Service
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 Azure Private Link Service exposes a provider's internal load-balanced service to consumers in other VNets/subscriptions without traversing the public internet.
 
@@ -28,7 +30,7 @@ A Standard Load Balancer with an internal frontend is created in the provider VN
 
 ## Usage
 ```bash
-cd networking/private-link-service
+cd networking/private-link-service/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```

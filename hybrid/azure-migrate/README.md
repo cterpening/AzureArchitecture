@@ -1,5 +1,7 @@
 # Azure Migrate
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Pattern #168 — Cloud migration assessment and planning using Azure Migrate.
 
 ## Overview
@@ -25,9 +27,9 @@ Azure Migrate provides a centralized hub to assess and migrate servers, database
 
 ### Terraform
 ```bash
-terraform init
-terraform plan
-terraform apply
+terraform -chdir=terraform init
+terraform -chdir=terraform plan
+terraform -chdir=terraform apply
 ```
 
 ### Bicep

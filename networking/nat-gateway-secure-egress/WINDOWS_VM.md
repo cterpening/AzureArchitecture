@@ -4,15 +4,15 @@ The opt-in VM runs Windows Server 2025 Datacenter Azure Edition on a Standard_D2
 
 ## Terraform
 
-Set `enable_windows_vm = true` alongside `project_name` in your local `terraform.tfvars`. Supply the administrator password from your secret manager or enter it at the Bash prompt below. Use 12–123 characters that meet the Azure Windows complexity policy. The login defaults to `vmoperator` and can be changed with `windows_admin_username`. Terraform marks the password sensitive. Its state and saved plan files can contain it, so restrict access and use an encrypted backend.
+Set `enable_windows_vm = true` alongside `project_name` in your local `terraform/terraform.tfvars`. Supply the administrator password from your secret manager or enter it at the Bash prompt below. Use 12–123 characters that meet the Azure Windows complexity policy. The login defaults to `vmoperator` and can be changed with `windows_admin_username`. Terraform marks the password sensitive. Its state and saved plan files can contain it, so restrict access and use an encrypted backend.
 
 ```bash
 read -rsp 'Windows administrator password: ' TF_VAR_windows_admin_password
 echo
 export TF_VAR_windows_admin_password
-terraform init
-terraform plan
-terraform apply
+terraform -chdir=terraform init
+terraform -chdir=terraform plan
+terraform -chdir=terraform apply
 unset TF_VAR_windows_admin_password
 ```
 
@@ -44,7 +44,7 @@ az deployment group create -g rg-myworkload-prod -p bicep/windows.bicepparam
 
 Terraform 1.7 or later releases the old `azurerm_network_watcher.main` state address without deleting the regional watcher. Azure allows one watcher per subscription and region and normally enables it automatically. A new Windows deployment uses the existing network service without creating or looking up a watcher. On upgrade, inspect the saved plan for a state-only removal of the watcher and check that no watcher or retained flow log is scheduled for deletion or replacement. Take care with the watcher's resource group during subsequent cleanup. Deleting that group can also delete the shared watcher and its flow logs. [Azure Network Watcher FAQ](https://learn.microsoft.com/en-us/azure/network-watcher/frequently-asked-questions) · [Terraform state-only removal](https://developer.hashicorp.com/terraform/language/state/remove)
 
-If this state already manages an NSG flow log, set `enable_legacy_nsg_flow_log = true` before planning. The default uses the previous starter's watcher name and group. For a flow log already owned by another regional watcher, set `legacy_network_watcher = { name = "NetworkWatcher_eastus2", resource_group_name = "NetworkWatcherRG" }` to its **actual existing parent**. Changing parent can require replacement, and Azure no longer accepts new NSG flow logs. Leave legacy logging off on a fresh deployment. The disposable migration test runs `python tests/test_watcher_adoption.py` with Terraform 1.13.5 and checks the previous resource address receives the plan action `forget`.
+If this state already manages an NSG flow log, set `enable_legacy_nsg_flow_log = true` before planning. The default uses the previous starter's watcher name and group. For a flow log already owned by another regional watcher, set `legacy_network_watcher = { name = "NetworkWatcher_eastus2", resource_group_name = "NetworkWatcherRG" }` to its **actual existing parent**. Changing parent can require replacement, and Azure no longer accepts new NSG flow logs. Leave legacy logging off on a fresh deployment. The disposable migration test runs `python terraform/tests/test_watcher_adoption.py` with Terraform 1.13.5 and checks the previous resource address receives the plan action `forget`.
 
 The VM defaults off. Both formats preserve existing valid flow-log storage names. When the old generated name exceeds Azure Storage's 24-character limit, the template generates a shorter name with a uniqueness suffix. Bicep now defaults the Bastion subnet to /26. If an existing Bastion uses /27, keep its original input during review. Confirm adjacent space is available and schedule a supported resize or Bastion migration before changing the subnet. Review the what-if and retain existing flow-log records. [Bastion subnet requirements](https://learn.microsoft.com/en-us/azure/bastion/configuration-settings)
 
@@ -55,10 +55,10 @@ Enabling the VM adds Windows compute and two managed disks. Deallocating the VM 
 ## Local tests
 
 ```bash
-terraform fmt -check -recursive
-terraform init -backend=false
-terraform validate
-terraform test
+terraform -chdir=terraform fmt -check -recursive
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 python bicep/tests/validate.py --bicep bicep
 ```
 

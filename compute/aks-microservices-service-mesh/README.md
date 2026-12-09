@@ -1,5 +1,7 @@
 # AKS Microservices with Istio Service Mesh
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 Deploys an Azure Kubernetes Service (AKS) cluster configured for microservices workloads using **Istio** as the managed service mesh (AKS OSM add-on). The pattern provides mTLS between services, traffic management, observability, and a zone-redundant cluster with Azure CNI Overlay + Cilium network policy.
@@ -86,11 +88,11 @@ Internet → (optional Istio Ingress Gateway)
 
 ```bash
 cd compute/aks-microservices-service-mesh
-cp terraform.tfvars.example terraform.tfvars
-terraform init
-terraform validate
-terraform plan
-terraform apply
+cp terraform/terraform.tfvars.example terraform/terraform.tfvars
+terraform -chdir=terraform init
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
+terraform -chdir=terraform apply
 # Get kubeconfig
 az aks get-credentials --resource-group <rg> --name <aks-name>
 ```

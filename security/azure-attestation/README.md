@@ -1,5 +1,7 @@
 # Azure Attestation
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Pattern #204 — Azure Attestation Service for cryptographic verification of trusted execution environments.
 
 ## Resources Deployed
@@ -11,9 +13,9 @@ Pattern #204 — Azure Attestation Service for cryptographic verification of tru
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## AVM compatibility

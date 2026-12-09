@@ -51,17 +51,17 @@ Eleven starters pin `gpt-4o` version `2024-11-20` in 20 Terraform or Bicep files
 
 | Starter | Files containing a model-version setting |
 | --- | --- |
-| `ai-ml/ai-content-safety` | [ai-content-safety.tf](../ai-ml/ai-content-safety/ai-content-safety.tf), [bicep/main.bicep](../ai-ml/ai-content-safety/bicep/main.bicep) |
-| `ai-ml/ai-search-vector-rag` | [ai-search-vector-rag.tf](../ai-ml/ai-search-vector-rag/ai-search-vector-rag.tf), [bicep/main.bicep](../ai-ml/ai-search-vector-rag/bicep/main.bicep) |
-| `ai-ml/aks-azure-ai-foundry` | [bicep/main.bicep](../ai-ml/aks-azure-ai-foundry/bicep/main.bicep), [variables.tf](../ai-ml/aks-azure-ai-foundry/variables.tf) |
-| `ai-ml/azure-ai-foundry-agent-baseline` | [variables.tf](../ai-ml/azure-ai-foundry-agent-baseline/variables.tf) |
-| `ai-ml/azure-ai-foundry-rag` | [variables.tf](../ai-ml/azure-ai-foundry-rag/variables.tf) |
-| `ai-ml/azure-openai-chat-baseline` | [bicep/main.bicep](../ai-ml/azure-openai-chat-baseline/bicep/main.bicep), [variables.tf](../ai-ml/azure-openai-chat-baseline/variables.tf) |
-| `ai-ml/document-intelligence-pipeline` | [document-intelligence-pipeline.tf](../ai-ml/document-intelligence-pipeline/document-intelligence-pipeline.tf), [bicep/main.bicep](../ai-ml/document-intelligence-pipeline/bicep/main.bicep) |
-| `ai-ml/multimodal-vision-language` | [bicep/main.bicep](../ai-ml/multimodal-vision-language/bicep/main.bicep), [multimodal-vision-language.tf](../ai-ml/multimodal-vision-language/multimodal-vision-language.tf) |
-| `ai-ml/openai-apim-gateway` | [bicep/main.bicep](../ai-ml/openai-apim-gateway/bicep/main.bicep), [openai-apim-gateway.tf](../ai-ml/openai-apim-gateway/openai-apim-gateway.tf) |
-| `ai-ml/openai-assistants` | [bicep/main.bicep](../ai-ml/openai-assistants/bicep/main.bicep), [openai-assistants.tf](../ai-ml/openai-assistants/openai-assistants.tf) |
-| `industry/retail-personalization` | [bicep/main.bicep](../industry/retail-personalization/bicep/main.bicep), [retail-personalization.tf](../industry/retail-personalization/retail-personalization.tf) |
+| `ai-ml/ai-content-safety` | [ai-content-safety.tf](../ai-ml/ai-content-safety/terraform/ai-content-safety.tf), [bicep/main.bicep](../ai-ml/ai-content-safety/bicep/main.bicep) |
+| `ai-ml/ai-search-vector-rag` | [ai-search-vector-rag.tf](../ai-ml/ai-search-vector-rag/terraform/ai-search-vector-rag.tf), [bicep/main.bicep](../ai-ml/ai-search-vector-rag/bicep/main.bicep) |
+| `ai-ml/aks-azure-ai-foundry` | [bicep/main.bicep](../ai-ml/aks-azure-ai-foundry/bicep/main.bicep), [variables.tf](../ai-ml/aks-azure-ai-foundry/terraform/variables.tf) |
+| `ai-ml/azure-ai-foundry-agent-baseline` | [variables.tf](../ai-ml/azure-ai-foundry-agent-baseline/terraform/variables.tf) |
+| `ai-ml/azure-ai-foundry-rag` | [variables.tf](../ai-ml/azure-ai-foundry-rag/terraform/variables.tf) |
+| `ai-ml/azure-openai-chat-baseline` | [bicep/main.bicep](../ai-ml/azure-openai-chat-baseline/bicep/main.bicep), [variables.tf](../ai-ml/azure-openai-chat-baseline/terraform/variables.tf) |
+| `ai-ml/document-intelligence-pipeline` | [document-intelligence-pipeline.tf](../ai-ml/document-intelligence-pipeline/terraform/document-intelligence-pipeline.tf), [bicep/main.bicep](../ai-ml/document-intelligence-pipeline/bicep/main.bicep) |
+| `ai-ml/multimodal-vision-language` | [bicep/main.bicep](../ai-ml/multimodal-vision-language/bicep/main.bicep), [multimodal-vision-language.tf](../ai-ml/multimodal-vision-language/terraform/multimodal-vision-language.tf) |
+| `ai-ml/openai-apim-gateway` | [bicep/main.bicep](../ai-ml/openai-apim-gateway/bicep/main.bicep), [openai-apim-gateway.tf](../ai-ml/openai-apim-gateway/terraform/openai-apim-gateway.tf) |
+| `ai-ml/openai-assistants` | [bicep/main.bicep](../ai-ml/openai-assistants/bicep/main.bicep), [openai-assistants.tf](../ai-ml/openai-assistants/terraform/openai-assistants.tf) |
+| `industry/retail-personalization` | [bicep/main.bicep](../industry/retail-personalization/bicep/main.bicep), [retail-personalization.tf](../industry/retail-personalization/terraform/retail-personalization.tf) |
 
 The [Rev C inventory](../ai-ml/MODEL_INVENTORY.md) records replacement candidates, eligibility, processing geography and the next review date. The chat baseline Bicep workload parameters enable the regional model deployments; its original JSON resource-group sample retains its previous behavior. The Document Intelligence Bicep model is also opt-in.
 

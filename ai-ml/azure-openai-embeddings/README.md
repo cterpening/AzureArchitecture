@@ -1,5 +1,7 @@
 # Azure OpenAI Embeddings
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #218 — Azure OpenAI with text-embedding-3-large deployment for vector search and RAG.
 
 ## Resources Deployed
@@ -13,9 +15,9 @@ Pattern #218 — Azure OpenAI with text-embedding-3-large deployment for vector 
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## Terraform with Azure Verified Modules

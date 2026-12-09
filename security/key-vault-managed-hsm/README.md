@@ -1,5 +1,7 @@
 # Azure Key Vault + Managed HSM
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/).
+
 ## Summary
 
 Enterprise secret and key management using Azure Key Vault with RBAC authorization and optional Managed HSM for FIPS 140-2 Level 3 hardware-backed key operations. Includes user-assigned identity for app access, deployer admin role assignment, audit logging, and 90-day soft-delete protection.
@@ -44,14 +46,14 @@ Enterprise secret and key management using Azure Key Vault with RBAC authorizati
 
 ```bash
 cd security/key-vault-managed-hsm
-terraform init
-terraform apply -var="project_name=myproj" -var="environment=prod"
+terraform -chdir=terraform init
+terraform -chdir=terraform apply -var="project_name=myproj" -var="environment=prod"
 ```
 
 With Managed HSM:
 
 ```bash
-terraform apply -var="project_name=myproj" -var="deploy_managed_hsm=true"
+terraform -chdir=terraform apply -var="project_name=myproj" -var="deploy_managed_hsm=true"
 ```
 
 ## Accessing Key Vault from Applications

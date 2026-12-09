@@ -1,5 +1,7 @@
 # LLM Fine-Tuning on Azure AI Foundry
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 > **Source**: [Azure Architecture Center — Fine-tune a foundation model](https://learn.microsoft.com/en-us/azure/ai-studio/concepts/fine-tuning-overview)
 > **Category**: AI & Machine Learning
 > **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
@@ -64,7 +66,7 @@ Provisions the infrastructure for **LLM fine-tuning on Azure AI Foundry**: an AI
 ## Deployment
 
 ```bash
-cd ai-ml/ai-foundry-llm-fine-tuning
+cd ai-ml/ai-foundry-llm-fine-tuning/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform plan -out=tfplan && terraform apply tfplan
 ```

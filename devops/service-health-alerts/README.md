@@ -1,5 +1,7 @@
 # Azure Service Health + Alerts
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Azure Service Health alerting that notifies operations teams of Azure platform incidents, planned maintenance, and health advisories for monitored regions. Deploys three Activity Log Alerts covering service outages, planned maintenance, and informational health advisories, all routed to an email Action Group.
@@ -67,13 +69,15 @@ Azure Service Health alerting that notifies operations teams of Azure platform i
 ### Terraform
 
 ```bash
-cd devops/service-health-alerts
+cd devops/service-health-alerts/terraform
 terraform init
 terraform plan -var-file=terraform.tfvars.example
 terraform apply -var-file=terraform.tfvars.example
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az deployment group create \

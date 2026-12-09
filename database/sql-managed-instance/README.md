@@ -1,5 +1,7 @@
 # Azure SQL Managed Instance
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 > **Source**: [Azure Architecture Center — SQL Managed Instance](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/sql-managed-instance-landing-zone)
 > **Category**: Database
 > **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
@@ -28,7 +30,7 @@ Deploys **Azure SQL Managed Instance** — a fully managed PaaS SQL Server with 
 ## Deployment
 
 ```bash
-cd database/sql-managed-instance
+cd database/sql-managed-instance/terraform
 terraform init && terraform apply
 # Allow 4-6 hours for provisioning
 ```

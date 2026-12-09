@@ -1,5 +1,7 @@
 # Azure AI Search
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #180 — Managed search-as-a-service (formerly Azure Cognitive Search) with semantic AI capabilities.
 
 ## Overview

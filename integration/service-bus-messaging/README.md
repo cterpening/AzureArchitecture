@@ -1,5 +1,7 @@
 # Azure Service Bus Messaging Patterns
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 > **Source**: [Azure Architecture Center — Enterprise messaging with Service Bus](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/enterprise-integration/queues-events)
 > **Category**: Integration
 > **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
@@ -25,7 +27,7 @@ This pattern deploys **Azure Service Bus** with common enterprise messaging patt
 ## Deployment
 
 ```bash
-cd integration/service-bus-messaging
+cd integration/service-bus-messaging/terraform
 terraform init && terraform apply
 ```
 

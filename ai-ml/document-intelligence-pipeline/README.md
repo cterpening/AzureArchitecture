@@ -1,17 +1,19 @@
 # Document intelligence ingestion infrastructure
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 The Terraform and Bicep starters provision separate private `documents` and `results` blob containers, Document Intelligence, Azure OpenAI, Azure AI Search, and a purge-protected Key Vault. The search and Document Intelligence service identities receive Storage Blob Data Reader on the storage account. Optional diagnostics export logs and metrics from Search, Document Intelligence and OpenAI to Log Analytics. For the baseline, an ingestion workload must still call the services, persist its results and populate the search index. It needs its own authentication and data-plane permissions.
 
 The [optional emailed-PDF workflow](PDF_MAIL.md) supplies Outlook intake, per-page Document Intelligence processing and a Cosmos DB index.
 
 ## Terraform
 
-Terraform creates a resource group and a regional model deployment. Select an Azure subscription that can create those resources and grant roles at the storage account and vault. Terraform grants the deploying principal Key Vault Secrets Officer. From this directory, preview the plan using Terraform 1.3 or later and AzureRM 5.16.0 as declared in [main.tf](main.tf).
+Terraform creates a resource group and a regional model deployment. Select an Azure subscription that can create those resources and grant roles at the storage account and vault. Terraform grants the deploying principal Key Vault Secrets Officer. From this directory, preview the plan using Terraform 1.3 or later and AzureRM 5.16.0 as declared in [main.tf](terraform/main.tf).
 
 ```sh
-terraform init
-terraform validate
-terraform plan -var="location=eastus2" -var="openai_location=eastus"
+terraform -chdir=terraform init
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan -var="location=eastus2" -var="openai_location=eastus"
 ```
 
 ## Bicep

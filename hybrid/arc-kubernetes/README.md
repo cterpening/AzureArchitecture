@@ -1,5 +1,7 @@
 # Azure Arc-enabled Kubernetes
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Bicep](AVM_Bicep/).
+
 Pattern #173 — Extend Azure management plane to on-premises and multi-cloud Kubernetes clusters.
 
 ## Overview

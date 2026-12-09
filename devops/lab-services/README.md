@@ -1,5 +1,7 @@
 # Azure Lab Services
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 ## Terraform diagnostic export
 
 The service documents per-user usage in the lab portal. The Azure Monitor indexes do not confirm log or metric export for the exact ARM type `Microsoft.LabServices/labs`. The default keeps the workspace and skips the resource-level diagnostic setting. [Service monitoring documentation](https://learn.microsoft.com/azure/lab-services/tutorial-track-usage) · [Azure resource log index](https://learn.microsoft.com/azure/azure-monitor/reference/logs-index) · [Azure metrics index](https://learn.microsoft.com/azure/azure-monitor/reference/metrics-index)
@@ -40,10 +42,10 @@ The original Terraform starter uses AzureRM 3.117.1 for `azurerm_lab_service_pla
 
 ### Terraform
 ```bash
-cp terraform.tfvars.example terraform.tfvars
-terraform init
-terraform plan
-terraform apply
+cp terraform/terraform.tfvars.example terraform/terraform.tfvars
+terraform -chdir=terraform init
+terraform -chdir=terraform plan
+terraform -chdir=terraform apply
 ```
 
 ### Bicep

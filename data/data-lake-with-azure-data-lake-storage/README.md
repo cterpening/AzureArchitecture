@@ -1,5 +1,7 @@
 # Data lake with Azure Data Lake Storage
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 This implementation provides a reusable Azure data lake foundation based on Azure Data Lake Storage Gen2. It establishes a secure landing zone for raw, curated, and consumption data zones, with monitoring, encryption, lifecycle controls, and optional hierarchical namespace-enabled storage practices aligned to the Azure Architecture Center data lake scenario.
 

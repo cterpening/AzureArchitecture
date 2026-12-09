@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'
 $root = Join-Path ([IO.Path]::GetTempPath()) ('coverage-test-' + [Guid]::NewGuid())
 New-Item -Path $root -ItemType Directory | Out-Null
 try {
-    foreach ($sub in @('catalog','scripts','networking/example/AVM_Terraform','networking/alternate/bicep')) {
+    foreach ($sub in @('catalog','scripts','networking/example/terraform','networking/example/AVM_Terraform','networking/alternate/bicep')) {
         New-Item -Path (Join-Path $root $sub) -ItemType Directory -Force | Out-Null
     }
     foreach ($script in @('read-catalog-entries.ps1','export-site-coverage.ps1')) {
@@ -47,7 +47,7 @@ entries:
     $mapping = '{"schema":1,"mappings":[{"id":"public-one","catalog_ids":["record-one","record-two","record-alias"],"internalNote":"NEVER_EXPORT"}]}'
     Set-Content -LiteralPath $catalog -Value $text
     Set-Content -LiteralPath $spec -Value $mapping
-    Set-Content -LiteralPath (Join-Path $root 'networking/example/main.tf') -Value 'fixture'
+    Set-Content -LiteralPath (Join-Path $root 'networking/example/terraform/main.tf') -Value 'fixture'
     $avm = Join-Path $root 'networking/example/AVM_Terraform/main.tf'
     Set-Content -LiteralPath $avm -Value 'fixture'
     Set-Content -LiteralPath (Join-Path $root 'networking/alternate/bicep/main.bicep') -Value 'fixture'
@@ -96,6 +96,8 @@ entries:
     Remove-Item -LiteralPath $avm
     MustFail 'verified variant has no recognized entry file'
     Set-Content -LiteralPath $avm -Value 'fixture'
+    # Only the native Terraform implementation directory counts for a reviewed mapping.
+    Set-Content -LiteralPath (Join-Path $root 'networking/alternate/main.tf') -Value 'fixture'
     Remove-Item -LiteralPath (Join-Path $root 'networking/alternate/bicep/main.bicep')
     MustFail 'no recognized entry file'
     Write-Output 'Passed coverage export checks for README links, shared folders, variants, reviewed fields and invalid mappings.'

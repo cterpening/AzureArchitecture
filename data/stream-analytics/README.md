@@ -1,5 +1,7 @@
 # Azure Stream Analytics
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Pattern #189 — Real-time data stream processing with Azure Stream Analytics.
 
 ## Overview
@@ -19,7 +21,7 @@ Terraform enables monitoring by default. The job's diagnostic setting sends the 
 
 This starter pins AzureRM 5.16.0. Before a live plan, set `ARM_SUBSCRIPTION_ID` to the target subscription and confirm that `Microsoft.StreamAnalytics` is registered. Monitoring also uses `Microsoft.Insights`, `Microsoft.OperationalInsights` and `Microsoft.ManagedIdentity`. AzureRM 5 leaves registration to the subscription by default. [Provider registration changes](https://registry.terraform.io/providers/hashicorp/azurerm/5.16.0/docs/guides/5.0-upgrade-guide#resource-provider-registration-changes)
 
-For an existing 3.x deployment, back up the state and retain the current lock file. Review a plan with the existing configuration first. In a working copy of the updated starter, temporarily pin AzureRM to 4.58.0, run `terraform init -upgrade` and review the plan against the same backend, workspace and inputs. Repeat with the shipped 5.16.0 pin. Check the job for replacement and confirm that the diagnostic setting keeps its workspace, logs and metrics before applying. [AzureRM 4 upgrade guide](https://registry.terraform.io/providers/hashicorp/azurerm/4.58.0/docs/guides/4.0-upgrade-guide) · [AzureRM 5 upgrade guide](https://registry.terraform.io/providers/hashicorp/azurerm/5.16.0/docs/guides/5.0-upgrade-guide)
+For an existing 3.x deployment, back up the state and retain the current lock file. Review a plan with the existing configuration first. In a working copy of the updated starter, temporarily pin AzureRM to 4.58.0, run `terraform -chdir=terraform init -upgrade` and review the plan against the same backend, workspace and inputs. Repeat with the shipped 5.16.0 pin. Check the job for replacement and confirm that the diagnostic setting keeps its workspace, logs and metrics before applying. [AzureRM 4 upgrade guide](https://registry.terraform.io/providers/hashicorp/azurerm/4.58.0/docs/guides/4.0-upgrade-guide) · [AzureRM 5 upgrade guide](https://registry.terraform.io/providers/hashicorp/azurerm/5.16.0/docs/guides/5.0-upgrade-guide)
 
 ## References
 

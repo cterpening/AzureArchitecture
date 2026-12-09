@@ -1,5 +1,7 @@
 # Event Hubs and Azure Functions - Performance and Scale Architecture
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 This Terraform configuration implements a high-performance, scalable architecture for processing events using Azure Event Hubs and Azure Functions.
 
 ## Architecture Overview
@@ -29,17 +31,17 @@ This solution demonstrates:
 
 1. Initialize Terraform:
 ```bash
-terraform init
+terraform -chdir=terraform init
 ```
 
 2. Review the plan:
 ```bash
-terraform plan
+terraform -chdir=terraform plan
 ```
 
 3. Apply the configuration:
 ```bash
-terraform apply
+terraform -chdir=terraform apply
 ```
 
 4. Deploy your function code to the created Function App

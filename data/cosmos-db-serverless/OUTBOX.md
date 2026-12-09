@@ -13,11 +13,11 @@ A producer commits a contact and its event in one Cosmos DB transactional batch.
 
 Work in a dedicated Azure resource group with a globally unique Cosmos account name in a region offering the configured services. Terraform creates the group. Bicep targets an existing group. Supply an existing producer’s Entra **object ID**. The deployment principal needs resource creation, Azure role assignment and Cosmos native data-role assignment permissions. The worker and command use Entra access. The base Cosmos starter exposes a sensitive primary-key output to Terraform state, so restrict access to the state. The outbox uses public Azure service endpoints in the commercial cloud.
 
-The base deployment creates the serverless account, database and `items` container. Both languages add the outbox when a producer object ID is supplied. Terraform also enables the existing Cosmos workspace and diagnostics by default. Bicep deploys the base without that workspace. Preview one implementation per resource group. [Terraform entry](outbox.tf) · [Base inputs](terraform.tfvars.example) · [Bicep entry](bicep/main.bicep) · [Example Bicep inputs](bicep/outbox.bicepparam)
+The base deployment creates the serverless account, database and `items` container. Both languages add the outbox when a producer object ID is supplied. Terraform also enables the existing Cosmos workspace and diagnostics by default. Bicep deploys the base without that workspace. Preview one implementation per resource group. [Terraform entry](terraform/outbox.tf) · [Base inputs](terraform/terraform.tfvars.example) · [Bicep entry](bicep/main.bicep) · [Example Bicep inputs](bicep/outbox.bicepparam)
 
 ```bash
-terraform init
-terraform plan -var-file=terraform.tfvars.example -var="outbox_producer_object_id=$PRODUCER_OBJECT_ID"
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var-file=terraform.tfvars.example -var="outbox_producer_object_id=$PRODUCER_OBJECT_ID"
 # Bicep alternative, after editing the example workload and producer ID
 az deployment group what-if --resource-group "$RESOURCE_GROUP" --parameters bicep/outbox.bicepparam
 ```
@@ -50,14 +50,14 @@ python contact.py repair-view sample-contact 1 2
 
 The S1 Linux App Service plan and Standard Service Bus namespace accrue charges while provisioned. Cosmos serverless requests and storage, host Storage transactions, network traffic and optional log ingestion also contribute. A retry backlog increases data and execution work. Choose an approved region and estimate against its current rates. [Cosmos DB pricing](https://azure.microsoft.com/pricing/details/cosmos-db/) · [App Service pricing](https://azure.microsoft.com/pricing/details/app-service/linux/) · [Service Bus pricing](https://azure.microsoft.com/pricing/details/service-bus/)
 
-Before teardown, stop producers, drain the topic and save any required documents, dead letters and Terraform state. For Terraform use `terraform plan -destroy` and `terraform destroy` with the same inputs. For Bicep, delete the dedicated test resource group. An incremental redeployment with an empty producer object ID leaves previously created Azure resources present.
+Before teardown, stop producers, drain the topic and save any required documents, dead letters and Terraform state. For Terraform use `terraform -chdir=terraform plan -destroy` and `terraform -chdir=terraform destroy` with the same inputs. For Bicep, delete the dedicated test resource group. An incremental redeployment with an empty producer object ID leaves previously created Azure resources present.
 
 ## Local verification
 
 Run these commands from the starter directory with Terraform 1.7 or later, Bicep CLI with `snapshot`, Docker and Python. Install [the app requirements](outbox/app/requirements.txt) in a local virtual environment. The five emulator tests create and clean up a unique database. Bind the emulator to loopback. The four remaining tests exercise validation, AMQP message construction, retry behavior and trigger registration.
 
 ```bash
-terraform init -backend=false && terraform validate && terraform test
+terraform -chdir=terraform init -backend=false && terraform -chdir=terraform validate && terraform -chdir=terraform test
 python bicep/tests/validate.py
 docker run --rm -d --name contact-outbox-test -p 127.0.0.1:57881:8081 mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:vnext-latest
 # Once the gateway responds at http://127.0.0.1:57881/

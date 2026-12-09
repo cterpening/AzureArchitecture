@@ -1,5 +1,7 @@
 # Azure Cosmos DB for MongoDB
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/).
+
 Pattern #259 — Deploy Cosmos DB with MongoDB API (v4.2), Session consistency, and a collection with a unique `_id` index.
 
 ## Resources

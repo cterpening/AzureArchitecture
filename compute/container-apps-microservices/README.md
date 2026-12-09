@@ -1,5 +1,7 @@
 # Azure Container Apps Microservices
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 > **Source**: [Azure Architecture Center — Microservices with Azure Container Apps](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/serverless/microservices-with-container-apps)
 > **Category**: Compute
 > **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
@@ -76,7 +78,7 @@ This pattern deploys a **microservices architecture on Azure Container Apps** �
 ## Deployment — Terraform
 
 ```bash
-cd compute/container-apps-microservices
+cd compute/container-apps-microservices/terraform
 
 cp terraform.tfvars.example terraform.tfvars
 # Edit: set project_name, configure container_apps map
@@ -87,6 +89,8 @@ terraform apply tfplan
 ```
 
 ## Deployment — Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az group create --name rg-caapps-dev --location eastus

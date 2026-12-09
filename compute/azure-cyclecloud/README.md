@@ -1,5 +1,7 @@
 # Azure CycleCloud
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Pattern #195 — HPC cluster orchestration with Azure CycleCloud and auto-scaling compute nodes.
 
 ## Overview

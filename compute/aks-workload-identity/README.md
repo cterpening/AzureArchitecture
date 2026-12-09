@@ -1,5 +1,7 @@
 # Azure Kubernetes Service Workload Identity — Credential-Free K8s Pattern
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 AKS Workload Identity eliminates the need for long-lived secrets in Kubernetes workloads by federating Kubernetes service account tokens with Azure Managed Identities. This pattern deploys an AKS cluster with OIDC issuer, workload identity, federated credentials, and Key Vault access.
 
@@ -44,7 +46,7 @@ Azure Key Vault (kv-aks-wi-<env>)
 
 ### Terraform
 ```bash
-cd compute/aks-workload-identity
+cd compute/aks-workload-identity/terraform
 terraform init
 terraform fmt
 terraform validate
@@ -53,6 +55,8 @@ terraform apply tfplan
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 ```bash
 az deployment group create \
   --resource-group rg-aks-wi-prod \

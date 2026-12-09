@@ -156,8 +156,8 @@
         "verified_implementation": {
           "catalog_id": "catalog-compute-functions-durable",
           "terraform": [
-            "compute/functions-durable/classification.tf",
-            "compute/functions-durable/functions.tf"
+            "compute/functions-durable/terraform/classification.tf",
+            "compute/functions-durable/terraform/functions.tf"
           ],
           "bicep": [
             "compute/functions-durable/bicep/main.bicep",
@@ -167,7 +167,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "ca716951eab2fcec3b5f5ec516842d2489e8a9de",
-          "terraform_test": "compute/functions-durable/tests/classification.tftest.hcl",
+          "terraform_test": "compute/functions-durable/terraform/tests/classification.tftest.hcl",
           "bicep_test": "compute/functions-durable/bicep/tests/validate.py",
           "local_checks": "Three Terraform plans, three Bicep checks including two evaluated deployments, and seven application tests with actual Durable registration, Blob SDK and local Azurite, a classifier HTTP fixture, and Cosmos retry/duplicate contracts.",
           "sandbox_deployment": "not_verified"
@@ -202,7 +202,7 @@
         "verified_implementation": {
           "catalog_id": "document-intelligence-pipeline",
           "terraform": [
-            "ai-ml/document-intelligence-pipeline/mail-forms.tf"
+            "ai-ml/document-intelligence-pipeline/terraform/mail-forms.tf"
           ],
           "bicep": [
             "ai-ml/document-intelligence-pipeline/bicep/main.bicep",
@@ -212,7 +212,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "a0643633c568c01e1b6e755669836a156957c01d",
-          "terraform_test": "ai-ml/document-intelligence-pipeline/tests/mail.tftest.hcl",
+          "terraform_test": "ai-ml/document-intelligence-pipeline/terraform/tests/mail.tftest.hcl",
           "bicep_test": "ai-ml/document-intelligence-pipeline/bicep/tests/validate.py",
           "local_checks": "Four Terraform plans and four Bicep snapshots passed. Eight application tests exercised the Azure Blob SDK with Azurite, the actual Document Intelligence SDK and polling at a local HTTP endpoint, and a Cosmos index fixture.",
           "sandbox_deployment": "not_verified"
@@ -320,9 +320,9 @@
         "verified_implementation": {
           "catalog_id": "ai-ml-basic-foundry-chat",
           "terraform": [
-            "ai-ml/basic-foundry-chat/main.tf",
-            "ai-ml/basic-foundry-chat/resources.tf",
-            "ai-ml/basic-foundry-chat/ui.tf"
+            "ai-ml/basic-foundry-chat/terraform/main.tf",
+            "ai-ml/basic-foundry-chat/terraform/resources.tf",
+            "ai-ml/basic-foundry-chat/terraform/ui.tf"
           ],
           "bicep": [
             "ai-ml/basic-foundry-chat/bicep/main.bicep"
@@ -331,7 +331,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "06af8710d70ab426dcca307c145b701f9a5b8cec",
-          "terraform_test": "ai-ml/basic-foundry-chat/tests/chat.tftest.hcl",
+          "terraform_test": "ai-ml/basic-foundry-chat/terraform/tests/chat.tftest.hcl",
           "bicep_test": "ai-ml/basic-foundry-chat/bicep/tests/validate.py",
           "local_checks": "Three Terraform cases, three Bicep checks and seven Python application tests passed. Both Linux images built and served local requests; the hosted Responses server and actual SDKs were exercised without cloud credentials.",
           "sandbox_deployment": "not_verified"
@@ -373,7 +373,7 @@
         "verified_implementation": {
           "catalog_id": "ai-document-intelligence",
           "terraform": [
-            "ai-ml/ai-document-intelligence/custom-model.tf"
+            "ai-ml/ai-document-intelligence/terraform/custom-model.tf"
           ],
           "bicep": [
             "ai-ml/ai-document-intelligence/bicep/custom-model.bicep"
@@ -382,7 +382,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "065c186d7979ba2958e6b67a563c0e594743aaac",
-          "terraform_test": "ai-ml/ai-document-intelligence/tests/custom-model.tftest.hcl",
+          "terraform_test": "ai-ml/ai-document-intelligence/terraform/tests/custom-model.tftest.hcl",
           "bicep_test": "ai-ml/ai-document-intelligence/bicep/tests/validate.py",
           "local_checks": "Three Terraform plans, three Bicep snapshots and five SDK tests with real Azurite. Failed polling, wrong predictions, low confidence, duplicate versions and replay were checked.",
           "sandbox_deployment": "not_verified"
@@ -417,7 +417,7 @@
         "verified_implementation": {
           "catalog_id": "ai-ml-basic-foundry-chat",
           "terraform": [
-            "ai-ml/basic-foundry-chat/conversation.tf"
+            "ai-ml/basic-foundry-chat/terraform/conversation.tf"
           ],
           "bicep": [
             "ai-ml/basic-foundry-chat/bicep/conversation.bicep"
@@ -426,7 +426,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "df5a9ee77ba498f69d77c31e5326544e7de4e5f1",
-          "terraform_test": "ai-ml/basic-foundry-chat/tests/conversation.tftest.hcl",
+          "terraform_test": "ai-ml/basic-foundry-chat/terraform/tests/conversation.tftest.hcl",
           "bicep_test": "ai-ml/basic-foundry-chat/bicep/tests/validate.py",
           "local_checks": "Seven Terraform plans, five Bicep tests and five SDK/worker tests, including Azurite recovery. The Linux image ran the CLI and four offline SDK tests.",
           "sandbox_deployment": "not_verified"
@@ -461,7 +461,7 @@
         "verified_implementation": {
           "catalog_id": "ai-ml-ai-search-vector-rag",
           "terraform": [
-            "ai-ml/ai-search-vector-rag/metadata.tf"
+            "ai-ml/ai-search-vector-rag/terraform/metadata.tf"
           ],
           "bicep": [
             "ai-ml/ai-search-vector-rag/bicep/metadata.bicep"
@@ -470,7 +470,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "3b4814a047d486e589844628f1b78e3b2f4a45b0",
-          "terraform_test": "ai-ml/ai-search-vector-rag/tests/images.tftest.hcl",
+          "terraform_test": "ai-ml/ai-search-vector-rag/terraform/tests/images.tftest.hcl",
           "bicep_test": "ai-ml/ai-search-vector-rag/bicep/tests/validate.py",
           "local_checks": "Three Terraform plans, three Bicep snapshots and five SDK tests with actual Blob and Table endpoints on Azurite, including out-of-order indexing, replay, metadata updates and partial input.",
           "sandbox_deployment": "not_verified"
@@ -594,7 +594,7 @@
         "verified_implementation": {
           "catalog_id": "ai-ml-openai-apim-gateway",
           "terraform": [
-            "ai-ml/openai-apim-gateway/openai-apim-gateway.tf"
+            "ai-ml/openai-apim-gateway/terraform/openai-apim-gateway.tf"
           ],
           "bicep": [
             "ai-ml/openai-apim-gateway/bicep/main.bicep"
@@ -630,7 +630,7 @@
         "verified_implementation": {
           "catalog_id": "ai-ml-openai-apim-gateway",
           "terraform": [
-            "ai-ml/openai-apim-gateway/external-auth.tf",
+            "ai-ml/openai-apim-gateway/terraform/external-auth.tf",
             "ai-ml/openai-apim-gateway/entra-policy.xml"
           ],
           "bicep": [
@@ -641,7 +641,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "1240ec1b68f521ad8ce84b3e22ab96b39c241fac",
-          "terraform_test": "ai-ml/openai-apim-gateway/tests/gateway.tftest.hcl",
+          "terraform_test": "ai-ml/openai-apim-gateway/terraform/tests/gateway.tftest.hcl",
           "bicep_test": "ai-ml/openai-apim-gateway/bicep/tests/validate.py",
           "local_checks": "Five Terraform cases, four Bicep snapshots, a negative policy check and three caller tests passed locally. Live cross-tenant token issuance and role propagation require tenant evidence.",
           "sandbox_deployment": "not_verified"
@@ -675,8 +675,8 @@
         "verified_implementation": {
           "catalog_id": "ai-ml-openai-apim-gateway",
           "terraform": [
-            "ai-ml/openai-apim-gateway/gateway-monitoring.tf",
-            "ai-ml/openai-apim-gateway/openai-apim-gateway.tf"
+            "ai-ml/openai-apim-gateway/terraform/gateway-monitoring.tf",
+            "ai-ml/openai-apim-gateway/terraform/openai-apim-gateway.tf"
           ],
           "bicep": [
             "ai-ml/openai-apim-gateway/bicep/main.bicep"
@@ -685,7 +685,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "5da56e36fe6c31f315d0949a286bdcc130cfc16f",
-          "terraform_test": "ai-ml/openai-apim-gateway/tests/gateway.tftest.hcl",
+          "terraform_test": "ai-ml/openai-apim-gateway/terraform/tests/gateway.tftest.hcl",
           "bicep_test": "ai-ml/openai-apim-gateway/bicep/tests/validate.py",
           "local_checks": "Three Terraform mock plans, three Bicep snapshots and a negative XML policy test passed. Both saved queries passed local Kusto parse and semantic checks against the published table columns.",
           "sandbox_deployment": "not_verified"
@@ -719,7 +719,7 @@
         "verified_implementation": {
           "catalog_id": "ai-ml-openai-apim-gateway",
           "terraform": [
-            "ai-ml/openai-apim-gateway/model-routing.tf",
+            "ai-ml/openai-apim-gateway/terraform/model-routing.tf",
             "ai-ml/openai-apim-gateway/model-routing-policy.xml"
           ],
           "bicep": [
@@ -730,7 +730,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "71cf5487a2a55f02c3bbb1f99167aba103ab17ff",
-          "terraform_test": "ai-ml/openai-apim-gateway/tests/gateway.tftest.hcl",
+          "terraform_test": "ai-ml/openai-apim-gateway/terraform/tests/gateway.tftest.hcl",
           "bicep_test": "ai-ml/openai-apim-gateway/bicep/tests/validate.py",
           "local_checks": "Eight Terraform cases, six Bicep snapshots, three caller tests and six compiled policy-expression routing cases passed locally. No production model was selected.",
           "sandbox_deployment": "not_verified"
@@ -941,8 +941,8 @@
         "verified_implementation": {
           "catalog_id": "ai-ml-azure-openai-chat-baseline",
           "terraform": [
-            "ai-ml/azure-openai-chat-baseline/app-service.tf",
-            "ai-ml/azure-openai-chat-baseline/storage.tf"
+            "ai-ml/azure-openai-chat-baseline/terraform/app-service.tf",
+            "ai-ml/azure-openai-chat-baseline/terraform/storage.tf"
           ],
           "bicep": [
             "ai-ml/azure-openai-chat-baseline/bicep/workload.bicep",
@@ -952,7 +952,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "da2e66597f841692a48337bb46c021762b41e271",
-          "terraform_test": "ai-ml/azure-openai-chat-baseline/tests/model-selection.tftest.hcl",
+          "terraform_test": "ai-ml/azure-openai-chat-baseline/terraform/tests/model-selection.tftest.hcl",
           "bicep_test": "ai-ml/azure-openai-chat-baseline/bicep/tests/validate.py",
           "local_checks": "Four Terraform mock plans, four Bicep cases and nine Python application tests passed, including real Search, OpenAI and Blob SDK calls against local HTTP services. A generated document opened and rendered in Word.",
           "sandbox_deployment": "not_verified"
@@ -1012,8 +1012,8 @@
         "verified_implementation": {
           "catalog_id": "ai-ml-aml-batch-inference",
           "terraform": [
-            "ai-ml/aml-batch-inference/order-forecast.tf",
-            "ai-ml/aml-batch-inference/aml-batch-inference.tf"
+            "ai-ml/aml-batch-inference/terraform/order-forecast.tf",
+            "ai-ml/aml-batch-inference/terraform/aml-batch-inference.tf"
           ],
           "bicep": [
             "ai-ml/aml-batch-inference/bicep/main.bicep",
@@ -1023,7 +1023,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "19a31c30e4f114e3b4b3522009cd69f80de4f9d4",
-          "terraform_test": "ai-ml/aml-batch-inference/tests/forecast.tftest.hcl",
+          "terraform_test": "ai-ml/aml-batch-inference/terraform/tests/forecast.tftest.hcl",
           "bicep_test": "ai-ml/aml-batch-inference/bicep/tests/validate.py",
           "local_checks": "Three native Terraform plans, compiled Bicep gate and two evaluated container grants, and eight local application/SDK tests. The real Azure ML SDK loaded both jobs. Synthetic order data exercised chronological evaluation, parallel training, routing, registry replay and output conflicts.",
           "sandbox_deployment": "not_verified"
@@ -1118,8 +1118,8 @@
         "verified_implementation": {
           "catalog_id": "ai-ml-aml-batch-inference",
           "terraform": [
-            "ai-ml/aml-batch-inference/order-forecast.tf",
-            "ai-ml/aml-batch-inference/aml-batch-inference.tf"
+            "ai-ml/aml-batch-inference/terraform/order-forecast.tf",
+            "ai-ml/aml-batch-inference/terraform/aml-batch-inference.tf"
           ],
           "bicep": [
             "ai-ml/aml-batch-inference/bicep/main.bicep",
@@ -1129,7 +1129,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "19a31c30e4f114e3b4b3522009cd69f80de4f9d4",
-          "terraform_test": "ai-ml/aml-batch-inference/tests/forecast.tftest.hcl",
+          "terraform_test": "ai-ml/aml-batch-inference/terraform/tests/forecast.tftest.hcl",
           "bicep_test": "ai-ml/aml-batch-inference/bicep/tests/validate.py",
           "local_checks": "Three native Terraform plans, compiled Bicep gate and two evaluated container grants, and eight local application/SDK tests. The real Azure ML SDK loaded both jobs. Synthetic order data exercised chronological evaluation, parallel training, routing, registry replay and output conflicts.",
           "sandbox_deployment": "not_verified"
@@ -1189,7 +1189,7 @@
         "verified_implementation": {
           "catalog_id": "ai-ml-basic-foundry-chat",
           "terraform": [
-            "ai-ml/basic-foundry-chat/conversation.tf"
+            "ai-ml/basic-foundry-chat/terraform/conversation.tf"
           ],
           "bicep": [
             "ai-ml/basic-foundry-chat/bicep/conversation.bicep"
@@ -1198,7 +1198,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "df5a9ee77ba498f69d77c31e5326544e7de4e5f1",
-          "terraform_test": "ai-ml/basic-foundry-chat/tests/conversation.tftest.hcl",
+          "terraform_test": "ai-ml/basic-foundry-chat/terraform/tests/conversation.tftest.hcl",
           "bicep_test": "ai-ml/basic-foundry-chat/bicep/tests/validate.py",
           "local_checks": "Seven Terraform plans, five Bicep tests and five SDK/worker tests, including Azurite recovery. The Linux image ran the CLI and four offline SDK tests.",
           "sandbox_deployment": "not_verified"
@@ -2268,10 +2268,10 @@
         "verified_implementation": {
           "catalog_id": "database-cache-aside-redis-postgresql",
           "terraform": [
-            "database/cache-aside-redis-postgresql/main.tf",
-            "database/cache-aside-redis-postgresql/network.tf",
-            "database/cache-aside-redis-postgresql/postgres.tf",
-            "database/cache-aside-redis-postgresql/app.tf"
+            "database/cache-aside-redis-postgresql/terraform/main.tf",
+            "database/cache-aside-redis-postgresql/terraform/network.tf",
+            "database/cache-aside-redis-postgresql/terraform/postgres.tf",
+            "database/cache-aside-redis-postgresql/terraform/app.tf"
           ],
           "bicep": [
             "database/cache-aside-redis-postgresql/bicep/main.bicep"
@@ -2280,7 +2280,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "dc43265bf5e6f1c348e97f8ff408f340bcdcd163",
-          "terraform_test": "database/cache-aside-redis-postgresql/tests/infra.tftest.hcl",
+          "terraform_test": "database/cache-aside-redis-postgresql/terraform/tests/infra.tftest.hcl",
           "bicep_test": "database/cache-aside-redis-postgresql/bicep/tests/validate.py",
           "local_checks": "Three Terraform and three Bicep cases, four API/unit cases and nine integration cases using PostgreSQL and Redis passed. The real Redis Entra credential wrapper exercised acquisition errors. Reads fell back to the database, writes committed and pending invalidations were replayed.",
           "sandbox_deployment": "not_verified"
@@ -2342,8 +2342,8 @@
         "verified_implementation": {
           "catalog_id": "database-event-driven-redis-cosmos",
           "terraform": [
-            "database/event-driven-redis-cosmos/main.tf",
-            "database/event-driven-redis-cosmos/apps.tf",
+            "database/event-driven-redis-cosmos/terraform/main.tf",
+            "database/event-driven-redis-cosmos/terraform/apps.tf",
             "database/event-driven-redis-cosmos/app/function_app.py",
             "database/event-driven-redis-cosmos/app/cache.py"
           ],
@@ -2356,7 +2356,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "4d7ac04f7201bf9f9d4a2ae73bca7cda8701e061",
-          "terraform_test": "database/event-driven-redis-cosmos/tests/infra.tftest.hcl",
+          "terraform_test": "database/event-driven-redis-cosmos/terraform/tests/infra.tftest.hcl",
           "bicep_test": "database/event-driven-redis-cosmos/bicep/tests/validate.py",
           "local_checks": "Two full Terraform plans, two Bicep snapshots and twelve application tests covered the change-feed binding, signed requests, cache script, token acquisition outages and durable replay.",
           "sandbox_deployment": "not_verified"
@@ -2422,9 +2422,9 @@
         "verified_implementation": {
           "catalog_id": "database-write-through-redis-sql",
           "terraform": [
-            "database/write-through-redis-sql/main.tf",
-            "database/write-through-redis-sql/apps.tf",
-            "database/write-through-redis-sql/network.tf"
+            "database/write-through-redis-sql/terraform/main.tf",
+            "database/write-through-redis-sql/terraform/apps.tf",
+            "database/write-through-redis-sql/terraform/network.tf"
           ],
           "bicep": [
             "database/write-through-redis-sql/bicep/main.bicep"
@@ -2433,7 +2433,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "fb0da4991e73ceed8d132c5412b10a55fa1bd891",
-          "terraform_test": "database/write-through-redis-sql/tests/infra.tftest.hcl",
+          "terraform_test": "database/write-through-redis-sql/terraform/tests/infra.tftest.hcl",
           "bicep_test": "database/write-through-redis-sql/bicep/tests/validate.py",
           "local_checks": "Three Terraform plans, two compiled Bicep snapshots and one rejected parameter. Ten application tests included six with Babelfish over TDS and a real Redis server. ScriptDom parsed twelve T-SQL batches. Native SQL Server and Azure service execution remain unverified.",
           "sandbox_deployment": "not_verified"
@@ -2513,7 +2513,7 @@
         "verified_implementation": {
           "catalog_id": "catalog-data-cosmos-db-serverless",
           "terraform": [
-            "data/cosmos-db-serverless/outbox.tf"
+            "data/cosmos-db-serverless/terraform/outbox.tf"
           ],
           "bicep": [
             "data/cosmos-db-serverless/bicep/outbox.bicep"
@@ -2522,7 +2522,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "2190729657e7a63a0c82a8898dac60e095dd7f0a",
-          "terraform_test": "data/cosmos-db-serverless/tests/outbox.tftest.hcl",
+          "terraform_test": "data/cosmos-db-serverless/terraform/tests/outbox.tftest.hcl",
           "bicep_test": "data/cosmos-db-serverless/bicep/tests/validate.py",
           "local_checks": "Six Terraform plans, four Bicep scenarios and nine application tests. Five used the Cosmos DB emulator with SDK 4.17.1. Tests used actual Service Bus SDK AMQP messages and simulated loss of a send acknowledgement.",
           "sandbox_deployment": "not_verified"
@@ -2628,7 +2628,7 @@
         "verified_implementation": {
           "catalog_id": "catalog-data-cosmos-db-serverless",
           "terraform": [
-            "data/cosmos-db-serverless/archive.tf"
+            "data/cosmos-db-serverless/terraform/archive.tf"
           ],
           "bicep": [
             "data/cosmos-db-serverless/bicep/archive.bicep"
@@ -2637,7 +2637,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "9525a348c31b4e42c583e3e96981f8e851e3627a",
-          "terraform_test": "data/cosmos-db-serverless/tests/archive.tftest.hcl",
+          "terraform_test": "data/cosmos-db-serverless/terraform/tests/archive.tftest.hcl",
           "bicep_test": "data/cosmos-db-serverless/bicep/tests/validate.py",
           "local_checks": "Eleven Terraform plans, evaluated Bicep configurations, seven archive tests and nine outbox regression tests. Five archive tests exercised one actual Cosmos emulator and two independent Azurite Table services, including partial delivery and restart.",
           "sandbox_deployment": "not_verified"
@@ -2786,7 +2786,7 @@
         "verified_implementation": {
           "catalog_id": "azure-container-apps-jobs",
           "terraform": [
-            "compute/azure-container-apps-jobs/atlas-mirror.tf"
+            "compute/azure-container-apps-jobs/terraform/atlas-mirror.tf"
           ],
           "bicep": [
             "compute/azure-container-apps-jobs/bicep/main.bicep",
@@ -2796,7 +2796,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "3dc6ad5ab1d16d21d15ffa9e952d43d4c2452c23",
-          "terraform_test": "compute/azure-container-apps-jobs/tests/atlas-mirror.tftest.hcl",
+          "terraform_test": "compute/azure-container-apps-jobs/terraform/tests/atlas-mirror.tftest.hcl",
           "bicep_test": "compute/azure-container-apps-jobs/bicep/tests/validate.py",
           "local_checks": "Three Terraform cases, three compiled Bicep checks and nine application tests passed. A local MongoDB replica set and Azurite exercised actual change streams, Blob SDK uploads, Parquet readback, restart recovery and conflicting-file rejection. A topology regression covers initial and resumed runs.",
           "sandbox_deployment": "not_verified"
@@ -2906,8 +2906,8 @@
         "verified_implementation": {
           "catalog_id": "compute-functions-flex-consumption",
           "terraform": [
-            "compute/functions-flex-consumption/sci-storage.tf",
-            "compute/functions-flex-consumption/functions.tf",
+            "compute/functions-flex-consumption/terraform/sci-storage.tf",
+            "compute/functions-flex-consumption/terraform/functions.tf",
             "compute/functions-flex-consumption/examples/carbon-intensity/app/ScoreFunction.cs"
           ],
           "bicep": [
@@ -2919,7 +2919,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "464053914db8243071b09d90f88899ac1ee7a458",
-          "terraform_test": "compute/functions-flex-consumption/tests/monitoring-contract.tftest.hcl",
+          "terraform_test": "compute/functions-flex-consumption/terraform/tests/monitoring-contract.tftest.hcl",
           "bicep_test": "compute/functions-flex-consumption/bicep/tests/validate.py",
           "local_checks": "Three native Terraform mock plans, Bicep compilation and compiled-template assertions, three xUnit tests, plus HTTP and blob read-back checks through Functions Core Tools and Azurite.",
           "sandbox_deployment": "not_verified"
@@ -3214,7 +3214,7 @@
         "verified_implementation": {
           "catalog_id": "devops-cicd-pipeline-azure-devops",
           "terraform": [
-            "devops/cicd-pipeline-azure-devops/apiops.tf"
+            "devops/cicd-pipeline-azure-devops/terraform/apiops.tf"
           ],
           "bicep": [
             "devops/cicd-pipeline-azure-devops/bicep/main.bicep",
@@ -3224,7 +3224,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "afca298204f3116b40c88060105a3374823fb94f",
-          "terraform_test": "devops/cicd-pipeline-azure-devops/tests/apiops.tftest.hcl",
+          "terraform_test": "devops/cicd-pipeline-azure-devops/terraform/tests/apiops.tftest.hcl",
           "bicep_test": "devops/cicd-pipeline-azure-devops/bicep/tests/validate.py",
           "local_checks": "Six Terraform plans, a compiled default gate and two evaluated Bicep RBAC variations. Six Python integration tests exercised the real APIOps CLI 1.0.5 against an intercepted ARM transport, including import, target overrides, preview, promotion and readback.",
           "sandbox_deployment": "not_verified"
@@ -3312,7 +3312,7 @@
         "verified_implementation": {
           "catalog_id": "web-moodle-netapp-files",
           "terraform": [
-            "web/moodle-netapp-files/main.tf"
+            "web/moodle-netapp-files/terraform/main.tf"
           ],
           "bicep": [
             "web/moodle-netapp-files/bicep/main.bicep"
@@ -3321,7 +3321,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "dd5f1b667ee3671582dee66d7895c5274eeacd2a",
-          "terraform_test": "web/moodle-netapp-files/tests/moodle.tftest.hcl",
+          "terraform_test": "web/moodle-netapp-files/terraform/tests/moodle.tftest.hcl",
           "bicep_test": "web/moodle-netapp-files/bicep/tests/validate.py",
           "local_checks": "Five Terraform plans and four Bicep cases verified default tags, overrides and opt-in metrics scoped to the MySQL server. Two Moodle 5.3.2 nodes with PHP 8.4 and MySQL 8.4 retrieved identical course-file bytes after the upload node stopped. The TLS hostname and missing NFS mount negative controls passed.",
           "sandbox_deployment": "not_verified"
@@ -3712,8 +3712,8 @@
         "verified_implementation": {
           "catalog_id": "web-wordpress-app-service",
           "terraform": [
-            "web/wordpress-app-service/main.tf",
-            "web/wordpress-app-service/front-door.tf",
+            "web/wordpress-app-service/terraform/main.tf",
+            "web/wordpress-app-service/terraform/front-door.tf",
             "web/wordpress-app-service/scripts/bootstrap_database.py"
           ],
           "bicep": [
@@ -3725,7 +3725,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "e8058a232c3c2c2a2a9908334e7708fbd9ca2fbe",
-          "terraform_test": "web/wordpress-app-service/tests/wordpress.tftest.hcl",
+          "terraform_test": "web/wordpress-app-service/terraform/tests/wordpress.tftest.hcl",
           "bicep_test": "web/wordpress-app-service/bicep/tests/validate.py",
           "local_checks": "Three Terraform plans, four Bicep and database-bootstrap checks, and a local first-boot and restart test passed. The pinned image connected to MySQL 8.4 over TLS, verified the owner password and retained a post.",
           "sandbox_deployment": "not_verified"
@@ -3762,8 +3762,8 @@
         "verified_implementation": {
           "catalog_id": "web-wordpress-aks",
           "terraform": [
-            "web/wordpress-aks/main.tf",
-            "web/wordpress-aks/variables.tf"
+            "web/wordpress-aks/terraform/main.tf",
+            "web/wordpress-aks/terraform/variables.tf"
           ],
           "bicep": [
             "web/wordpress-aks/bicep/main.bicep",
@@ -3773,7 +3773,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "e8058a232c3c2c2a2a9908334e7708fbd9ca2fbe",
-          "terraform_test": "web/wordpress-aks/tests/wordpress.tftest.hcl",
+          "terraform_test": "web/wordpress-aks/terraform/tests/wordpress.tftest.hcl",
           "bicep_test": "web/wordpress-aks/bicep/tests/validate.py",
           "local_checks": "Three Terraform plans, two Bicep snapshots, five Kubernetes workload tests and two PHP syntax checks passed. A local first boot verified database TLS, owner authentication, repeatable installation and post persistence after restart.",
           "sandbox_deployment": "not_verified"
@@ -4124,7 +4124,7 @@
         "verified_implementation": {
           "catalog_id": "storage-lifecycle-management",
           "terraform": [
-            "storage/storage-lifecycle-mgmt/mainframe.tf"
+            "storage/storage-lifecycle-mgmt/terraform/mainframe.tf"
           ],
           "bicep": [
             "storage/storage-lifecycle-mgmt/bicep/mainframe.bicep"
@@ -4133,7 +4133,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "dd86f9a65d12e019b808d8fd8f0bf3c32f343948",
-          "terraform_test": "storage/storage-lifecycle-mgmt/tests/mainframe.tftest.hcl",
+          "terraform_test": "storage/storage-lifecycle-mgmt/terraform/tests/mainframe.tftest.hcl",
           "bicep_test": "storage/storage-lifecycle-mgmt/bicep/tests/validate.py",
           "local_checks": "Three Terraform plans, three Bicep scenarios and seven Python tests exercised real OpenSSH, verified SFTP, Azure Blob SDK calls to Azurite, interrupted uploads, byte-identical returns and fixed-length record conversion.",
           "sandbox_deployment": "not_verified"
@@ -4285,7 +4285,7 @@
         "verified_implementation": {
           "catalog_id": "data-fabric-real-time-analytics",
           "terraform": [
-            "data/fabric-real-time-analytics/media-qoe.tf"
+            "data/fabric-real-time-analytics/terraform/media-qoe.tf"
           ],
           "bicep": [
             "data/fabric-real-time-analytics/bicep/main.bicep"
@@ -4294,7 +4294,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "9bcff58b919ed71df9a306d9719c0ead47396967",
-          "terraform_test": "data/fabric-real-time-analytics/tests/media.tftest.hcl",
+          "terraform_test": "data/fabric-real-time-analytics/terraform/tests/media.tftest.hcl",
           "bicep_test": "data/fabric-real-time-analytics/bicep/tests/validate.py",
           "local_checks": "Two full Terraform plans, Bicep compilation and two snapshots. Four runtime tests included Microsoft Kusto Emulator, Event Hubs AMQP encoding, duplicate and malformed events, threshold crossing and recovery. The dashboard passed the published v74 schema.",
           "sandbox_deployment": "not_verified"
@@ -4329,7 +4329,7 @@
         "verified_implementation": {
           "catalog_id": "azure-dns-private-resolver",
           "terraform": [
-            "networking/dns-private-resolver/split-dns.tf"
+            "networking/dns-private-resolver/terraform/split-dns.tf"
           ],
           "bicep": [
             "networking/dns-private-resolver/bicep/split-dns.bicep",
@@ -4339,7 +4339,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "ee5adc90e0cfbdb2e34b6df87118d7dc742b7093",
-          "terraform_test": "networking/dns-private-resolver/tests/split-dns.tftest.hcl",
+          "terraform_test": "networking/dns-private-resolver/terraform/tests/split-dns.tftest.hcl",
           "bicep_test": "networking/dns-private-resolver/bicep/tests/validate.py",
           "local_checks": "Three Terraform plans, five evaluated Bicep scenarios and four DNS protocol tests with two independent loopback servers checked the public alias and private IPv4 path.",
           "sandbox_deployment": "not_verified"
@@ -4374,7 +4374,7 @@
         "verified_implementation": {
           "catalog_id": "compute-quantum-classical-integration",
           "terraform": [
-            "compute/quantum-classical-integration/main.tf"
+            "compute/quantum-classical-integration/terraform/main.tf"
           ],
           "bicep": [
             "compute/quantum-classical-integration/bicep/main.bicep"
@@ -4383,7 +4383,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "c4bc9f9a499e53bf898d185a119e75d0238980ec",
-          "terraform_test": "compute/quantum-classical-integration/tests/workspace.tftest.hcl",
+          "terraform_test": "compute/quantum-classical-integration/terraform/tests/workspace.tftest.hcl",
           "bicep_test": "compute/quantum-classical-integration/bicep/tests/validate.py",
           "local_checks": "Three Terraform mock plans, two Bicep snapshots and a shared-key negative test, plus seven offline QDK/SDK tests. The transport tests checked the IonQ Base profile in the actual uploaded QIR for both parities.",
           "sandbox_deployment": "not_verified"
@@ -4463,7 +4463,7 @@
         "verified_implementation": {
           "catalog_id": "aca-dapr",
           "terraform": [
-            "compute/container-apps-dapr/container-apps-dapr.tf"
+            "compute/container-apps-dapr/terraform/container-apps-dapr.tf"
           ],
           "bicep": [
             "compute/container-apps-dapr/bicep/main.bicep"
@@ -4642,8 +4642,8 @@
         "verified_implementation": {
           "catalog_id": "disaster-recovery-aks-cross-region",
           "terraform": [
-            "disaster-recovery/aks-cross-region/release-dns.tf",
-            "disaster-recovery/aks-cross-region/main.tf"
+            "disaster-recovery/aks-cross-region/terraform/release-dns.tf",
+            "disaster-recovery/aks-cross-region/terraform/main.tf"
           ],
           "bicep": [
             "disaster-recovery/aks-cross-region/bicep/main.bicep",
@@ -4653,7 +4653,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "990ac916810b1f8aa6b4df27cb2209eec7ce46e9",
-          "terraform_test": "disaster-recovery/aks-cross-region/tests/release.tftest.hcl",
+          "terraform_test": "disaster-recovery/aks-cross-region/terraform/tests/release.tftest.hcl",
           "bicep_test": "disaster-recovery/aks-cross-region/bicep/tests/validate.py",
           "local_checks": "Eight native Terraform release scenarios and two registry role fixtures, compiled Bicep sample with four deployment scenarios and invalid alias rejection, three release tests and two live local Kubernetes clusters exercising promotion, rollback and refusal of an unhealthy release.",
           "sandbox_deployment": "not_verified"
@@ -4794,8 +4794,8 @@
         "verified_implementation": {
           "catalog_id": "governance-azure-sandbox",
           "terraform": [
-            "governance/azure-sandbox/main.tf",
-            "governance/azure-sandbox/variables.tf"
+            "governance/azure-sandbox/terraform/main.tf",
+            "governance/azure-sandbox/terraform/variables.tf"
           ],
           "bicep": [
             "governance/azure-sandbox/bicep/main.bicep"
@@ -4804,7 +4804,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "8e13f070e0a789c290231561c0c419c34d74d2ab",
-          "terraform_test": "governance/azure-sandbox/tests/sandbox.tftest.hcl",
+          "terraform_test": "governance/azure-sandbox/terraform/tests/sandbox.tftest.hcl",
           "bicep_test": "governance/azure-sandbox/bicep/tests/validate.py",
           "local_checks": "Nine Terraform plans and eight Bicep scenarios checked private access, resource scopes, diagnostics and peering.",
           "sandbox_deployment": "not_verified"
@@ -5084,8 +5084,8 @@
         "verified_implementation": {
           "catalog_id": "data-microsoft-fabric-analytics",
           "terraform": [
-            "data/microsoft-fabric-analytics/main.tf",
-            "data/microsoft-fabric-analytics/federated-product.tf"
+            "data/microsoft-fabric-analytics/terraform/main.tf",
+            "data/microsoft-fabric-analytics/terraform/federated-product.tf"
           ],
           "bicep": [
             "data/microsoft-fabric-analytics/bicep/main.bicep",
@@ -5095,7 +5095,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "497c10d1e7f9e249159c59df6dbd2d3b83c9ee13",
-          "terraform_test": "data/microsoft-fabric-analytics/tests/federated.tftest.hcl",
+          "terraform_test": "data/microsoft-fabric-analytics/terraform/tests/federated.tftest.hcl",
           "bicep_test": "data/microsoft-fabric-analytics/bicep/tests/validate.py",
           "local_checks": "Four Terraform mock plans, compiled Bicep parameter sets and snapshots with a widened-firewall negative control, and six local Fabric HTTP contract tests passed.",
           "sandbox_deployment": "not_verified"
@@ -6459,7 +6459,7 @@
         "verified_implementation": {
           "catalog_id": "azure-load-testing",
           "terraform": [
-            "devops/azure-load-testing-new/event-hub-sender.tf"
+            "devops/azure-load-testing-new/terraform/event-hub-sender.tf"
           ],
           "bicep": [
             "devops/azure-load-testing-new/bicep/event-hub-sender.bicep"
@@ -6468,7 +6468,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "31719ed9ced94a6b1bbc115baa4bb1c5782c3daa",
-          "terraform_test": "devops/azure-load-testing-new/tests/event-hub-sender.tftest.hcl",
+          "terraform_test": "devops/azure-load-testing-new/terraform/tests/event-hub-sender.tftest.hcl",
           "bicep_test": "devops/azure-load-testing-new/examples/event-hubs/tests/test_bicep.py",
           "local_checks": "Three Terraform plans and two Bicep snapshots. JMeter 5.6.3 ran the Java 17 plugin and the real Azure Identity credential against controlled local endpoints, validating two successful sends and one failed sample.",
           "sandbox_deployment": "not_verified"
@@ -6745,7 +6745,7 @@
         "verified_implementation": {
           "catalog_id": "azure-file-sync",
           "terraform": [
-            "storage/azure-file-sync/azure-file-sync.tf"
+            "storage/azure-file-sync/terraform/azure-file-sync.tf"
           ],
           "bicep": [
             "storage/azure-file-sync/bicep/main.bicep",
@@ -6858,7 +6858,7 @@
         "verified_implementation": {
           "catalog_id": "azure-management-groups",
           "terraform": [
-            "governance/management-groups/visualizer.tf"
+            "governance/management-groups/terraform/visualizer.tf"
           ],
           "bicep": [
             "governance/management-groups/bicep/visualizer-identity.bicep",
@@ -6868,7 +6868,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "6c454a45e68f14cedf6b92a3d4addaa7638b6da3",
-          "terraform_test": "governance/management-groups/tests/diagnostics.tftest.hcl",
+          "terraform_test": "governance/management-groups/terraform/tests/diagnostics.tftest.hcl",
           "bicep_test": "governance/management-groups/bicep/tests/validate.py",
           "local_checks": "Five Terraform plans, two evaluated Bicep snapshots, workflow lint and the pinned Visualizer release checked nested, empty and invalid hierarchy trees.",
           "sandbox_deployment": "not_verified"
@@ -7164,7 +7164,7 @@
         "verified_implementation": {
           "catalog_id": "azure-dns-private-resolver",
           "terraform": [
-            "networking/dns-private-resolver/dns-private-resolver.tf"
+            "networking/dns-private-resolver/terraform/dns-private-resolver.tf"
           ],
           "bicep": [
             "networking/dns-private-resolver/bicep/main.bicep"
@@ -7355,9 +7355,9 @@
         "verified_implementation": {
           "catalog_id": "networking-ipv6-dual-stack",
           "terraform": [
-            "networking/ipv6-dual-stack/main.tf",
-            "networking/ipv6-dual-stack/probes.tf",
-            "networking/ipv6-dual-stack/monitoring.tf"
+            "networking/ipv6-dual-stack/terraform/main.tf",
+            "networking/ipv6-dual-stack/terraform/probes.tf",
+            "networking/ipv6-dual-stack/terraform/monitoring.tf"
           ],
           "bicep": [
             "networking/ipv6-dual-stack/bicep/main.bicep"
@@ -7366,7 +7366,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "d10a372d5a242c7ec41e182fd861e46bcc745c4b",
-          "terraform_test": "networking/ipv6-dual-stack/tests/topology.tftest.hcl",
+          "terraform_test": "networking/ipv6-dual-stack/terraform/tests/topology.tftest.hcl",
           "bicep_test": "networking/ipv6-dual-stack/bicep/tests/validate.py",
           "local_checks": "Three native Terraform plans, Bicep compilation and three evaluated snapshots including an invalid self-peering mutation.",
           "sandbox_deployment": "not_verified"
@@ -8420,7 +8420,7 @@
         "verified_implementation": {
           "catalog_id": "disaster-recovery-aks-cross-region",
           "terraform": [
-            "disaster-recovery/aks-cross-region/aks-cross-region.tf"
+            "disaster-recovery/aks-cross-region/terraform/aks-cross-region.tf"
           ],
           "bicep": [
             "disaster-recovery/aks-cross-region/bicep/main.bicep",
@@ -8518,7 +8518,7 @@
         "verified_implementation": {
           "catalog_id": "data-databricks-modern-analytics",
           "terraform": [
-            "data/databricks-modern-analytics/taxi-stream.tf"
+            "data/databricks-modern-analytics/terraform/taxi-stream.tf"
           ],
           "bicep": [
             "data/databricks-modern-analytics/bicep/main.bicep"
@@ -8527,7 +8527,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "55330da37fdc4d7fc752a04b33da6125900bb982",
-          "terraform_test": "data/databricks-modern-analytics/tests/taxi-job.tftest.hcl",
+          "terraform_test": "data/databricks-modern-analytics/terraform/tests/taxi-job.tftest.hcl",
           "bicep_test": "data/databricks-modern-analytics/bicep/tests/validate.py",
           "local_checks": "Each starter passed two Terraform plans and two Bicep cases. Three Jobs registration tests and four real Spark/Delta checkpoint runs covered 16 raw inputs, three unique trips, late/replayed input and a stable gold output. Two publication passes left three items in the Cosmos emulator.",
           "sandbox_deployment": "not_verified"
@@ -8669,7 +8669,7 @@
         "verified_implementation": {
           "catalog_id": "expressroute-vpn-coexist",
           "terraform": [
-            "networking/expressroute-vpn-coexist/expressroute-vpn-coexist.tf"
+            "networking/expressroute-vpn-coexist/terraform/expressroute-vpn-coexist.tf"
           ],
           "bicep": [
             "networking/expressroute-vpn-coexist/bicep/main.bicep"
@@ -8767,8 +8767,8 @@
         "verified_implementation": {
           "catalog_id": "governance-azure-sandbox",
           "terraform": [
-            "governance/azure-sandbox/main.tf",
-            "governance/azure-sandbox/linux-workload.tf"
+            "governance/azure-sandbox/terraform/main.tf",
+            "governance/azure-sandbox/terraform/linux-workload.tf"
           ],
           "bicep": [
             "governance/azure-sandbox/bicep/main.bicep"
@@ -8777,7 +8777,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "b0909db0a51f96a70d6c754108b9e3df3d33ac73",
-          "terraform_test": "governance/azure-sandbox/tests/sandbox.tftest.hcl",
+          "terraform_test": "governance/azure-sandbox/terraform/tests/sandbox.tftest.hcl",
           "bicep_test": "governance/azure-sandbox/bicep/tests/validate.py",
           "local_checks": "Eleven Terraform plans and ten Bicep scenarios validated subnet NAT, static egress, a private NIC, LUN 0, VM identity and Bastion roles.",
           "sandbox_deployment": "not_verified"
@@ -8812,8 +8812,8 @@
         "verified_implementation": {
           "catalog_id": "networking-nat-gateway-secure-egress",
           "terraform": [
-            "networking/nat-gateway-secure-egress/private-windows-vm.tf",
-            "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf"
+            "networking/nat-gateway-secure-egress/terraform/private-windows-vm.tf",
+            "networking/nat-gateway-secure-egress/terraform/nat-gateway-secure-egress.tf"
           ],
           "bicep": [
             "networking/nat-gateway-secure-egress/bicep/main.bicep"
@@ -8822,7 +8822,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "1e25050efe99ded409e0da8e7b174da14c4f1256",
-          "terraform_test": "networking/nat-gateway-secure-egress/tests/private-vm.tftest.hcl",
+          "terraform_test": "networking/nat-gateway-secure-egress/terraform/tests/private-vm.tftest.hcl",
           "bicep_test": "networking/nat-gateway-secure-egress/bicep/tests/validate.py",
           "local_checks": "Eight native Terraform plans and a stateful watcher adoption test passed. Four Bicep tests covered five scenarios for the network, VM, monitoring and credentials. A resource-specific Bastion audit setting is enabled for the monitored VM. No Azure VM was provisioned.",
           "sandbox_deployment": "not_verified"
@@ -8956,8 +8956,8 @@
         "verified_implementation": {
           "catalog_id": "integration-event-hubs-functions-performance",
           "terraform": [
-            "integration/event-hubs-functions-performance/event-hubs.tf",
-            "integration/event-hubs-functions-performance/function-app.tf"
+            "integration/event-hubs-functions-performance/terraform/event-hubs.tf",
+            "integration/event-hubs-functions-performance/terraform/function-app.tf"
           ],
           "bicep": [
             "integration/event-hubs-functions-performance/bicep/main.bicep"
@@ -9103,7 +9103,7 @@
         "verified_implementation": {
           "catalog_id": "ai-ml-ai-search-vector-rag",
           "terraform": [
-            "ai-ml/ai-search-vector-rag/image-serving.tf"
+            "ai-ml/ai-search-vector-rag/terraform/image-serving.tf"
           ],
           "bicep": [
             "ai-ml/ai-search-vector-rag/bicep/image-storage.bicep",
@@ -9113,7 +9113,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "d5ef41f2d2dc23bbc848545c54d77e481fda5369",
-          "terraform_test": "ai-ml/ai-search-vector-rag/tests/images.tftest.hcl",
+          "terraform_test": "ai-ml/ai-search-vector-rag/terraform/tests/images.tftest.hcl",
           "bicep_test": "ai-ml/ai-search-vector-rag/bicep/tests/images.py",
           "local_checks": "Two Terraform plans, two Bicep snapshots and five application tests using the preview Search SDK with fixtures and real PDF extraction and Blob transfers via Azurite.",
           "sandbox_deployment": "not_verified"
@@ -9148,8 +9148,8 @@
         "verified_implementation": {
           "catalog_id": "catalog-storage-azure-netapp-files",
           "terraform": [
-            "storage/azure-netapp-files/main.tf",
-            "storage/azure-netapp-files/object-bucket.tf"
+            "storage/azure-netapp-files/terraform/main.tf",
+            "storage/azure-netapp-files/terraform/object-bucket.tf"
           ],
           "bicep": [
             "storage/azure-netapp-files/bicep/main.bicep",
@@ -9159,7 +9159,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "7d5e59309118a63464c9e63cb69e84e71f186c39",
-          "terraform_test": "storage/azure-netapp-files/tests/object-bucket.tftest.hcl",
+          "terraform_test": "storage/azure-netapp-files/terraform/tests/object-bucket.tftest.hcl",
           "bicep_test": "storage/azure-netapp-files/bicep/tests/validate.py",
           "local_checks": "Eight Terraform plans passed. Bicep evaluated file-only, producer preparation and publication; invalid or unrestricted source scopes, retained root and writable-bucket controls were rejected. Nine Fabric HTTP tests cover both supported shortcut types. No live storage or Fabric read.",
           "sandbox_deployment": "not_verified"
@@ -9349,7 +9349,7 @@
         "verified_implementation": {
           "catalog_id": "data-databricks-delta-lake",
           "terraform": [
-            "data/databricks-delta-lake/taxi-stream.tf"
+            "data/databricks-delta-lake/terraform/taxi-stream.tf"
           ],
           "bicep": [
             "data/databricks-delta-lake/bicep/main.bicep"
@@ -9358,7 +9358,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "55330da37fdc4d7fc752a04b33da6125900bb982",
-          "terraform_test": "data/databricks-delta-lake/tests/taxi-job.tftest.hcl",
+          "terraform_test": "data/databricks-delta-lake/terraform/tests/taxi-job.tftest.hcl",
           "bicep_test": "data/databricks-delta-lake/bicep/tests/validate.py",
           "local_checks": "Each starter passed two Terraform plans and two Bicep cases. Three Jobs registration tests and four real Spark/Delta checkpoint runs covered 16 raw inputs, three unique trips, late/replayed input and a stable gold output. Two publication passes left three items in the Cosmos emulator.",
           "sandbox_deployment": "not_verified"
@@ -9419,7 +9419,7 @@
         "verified_implementation": {
           "catalog_id": "storage-lifecycle-management",
           "terraform": [
-            "storage/storage-lifecycle-mgmt/mainframe.tf"
+            "storage/storage-lifecycle-mgmt/terraform/mainframe.tf"
           ],
           "bicep": [
             "storage/storage-lifecycle-mgmt/bicep/mainframe.bicep"
@@ -9428,7 +9428,7 @@
         "verification": {
           "date": "2026-12-09",
           "evidence_commit": "dd86f9a65d12e019b808d8fd8f0bf3c32f343948",
-          "terraform_test": "storage/storage-lifecycle-mgmt/tests/mainframe.tftest.hcl",
+          "terraform_test": "storage/storage-lifecycle-mgmt/terraform/tests/mainframe.tftest.hcl",
           "bicep_test": "storage/storage-lifecycle-mgmt/bicep/tests/validate.py",
           "local_checks": "Three Terraform plans, three Bicep scenarios and seven Python tests exercised real OpenSSH, verified SFTP, Azure Blob SDK calls to Azurite, interrupted uploads, byte-identical returns and fixed-length record conversion.",
           "sandbox_deployment": "not_verified"
@@ -9973,7 +9973,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/container-apps/dapr-overview",
       "entry_points": {
-        "terraform": "compute/container-apps-dapr/main.tf",
+        "terraform": "compute/container-apps-dapr/terraform/main.tf",
         "bicep": "compute/container-apps-dapr/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -9984,7 +9984,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/container-registry/container-registry-tasks-overview",
       "entry_points": {
-        "terraform": "devops/acr-tasks/main.tf",
+        "terraform": "devops/acr-tasks/terraform/main.tf",
         "bicep": "devops/acr-tasks/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/container-registry/container-registry-tasks-overview",
@@ -9997,7 +9997,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
       "entry_points": {
-        "terraform": "ai-ml/ai-content-safety/main.tf",
+        "terraform": "ai-ml/ai-content-safety/terraform/main.tf",
         "bicep": "ai-ml/ai-content-safety/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10008,7 +10008,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence",
       "entry_points": {
-        "terraform": "ai-ml/ai-document-intelligence/main.tf",
+        "terraform": "ai-ml/ai-document-intelligence/terraform/main.tf",
         "bicep": "ai-ml/ai-document-intelligence/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10019,7 +10019,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/ai-studio/concepts/fine-tuning-overview",
       "entry_points": {
-        "terraform": "ai-ml/ai-foundry-llm-fine-tuning/main.tf",
+        "terraform": "ai-ml/ai-foundry-llm-fine-tuning/terraform/main.tf",
         "bicep": "ai-ml/ai-foundry-llm-fine-tuning/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/foundry-classic/concepts/fine-tuning-overview",
@@ -10032,7 +10032,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
       "entry_points": {
-        "terraform": "ai-ml/ai-search-vector-rag/main.tf",
+        "terraform": "ai-ml/ai-search-vector-rag/terraform/main.tf",
         "bicep": "ai-ml/ai-search-vector-rag/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10043,7 +10043,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-baseline-landing-zone",
       "entry_points": {
-        "terraform": "ai-ml/aks-azure-ai-foundry/main.tf",
+        "terraform": "ai-ml/aks-azure-ai-foundry/terraform/main.tf",
         "bicep": "ai-ml/aks-azure-ai-foundry/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-landing-zone",
@@ -10056,7 +10056,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/machine-learning-batch",
       "entry_points": {
-        "terraform": "ai-ml/aml-batch-inference/main.tf",
+        "terraform": "ai-ml/aml-batch-inference/terraform/main.tf",
         "bicep": "ai-ml/aml-batch-inference/bicep/main.bicep"
       },
       "http_status": 404,
@@ -10082,7 +10082,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-baseline-landing-zone",
       "entry_points": {
-        "terraform": "ai-ml/azure-ai-foundry-agent-baseline/main.tf",
+        "terraform": "ai-ml/azure-ai-foundry-agent-baseline/terraform/main.tf",
         "bicep": "ai-ml/azure-ai-foundry-agent-baseline/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-landing-zone",
@@ -10095,7 +10095,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
       "entry_points": {
-        "terraform": "ai-ml/azure-ai-foundry-rag/main.tf",
+        "terraform": "ai-ml/azure-ai-foundry-rag/terraform/main.tf",
         "bicep": "ai-ml/azure-ai-foundry-rag/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
@@ -10107,7 +10107,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-openai-e2e-chat",
       "entry_points": {
-        "terraform": "ai-ml/azure-openai-chat-baseline/main.tf",
+        "terraform": "ai-ml/azure-openai-chat-baseline/terraform/main.tf",
         "bicep": "ai-ml/azure-openai-chat-baseline/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-chat",
@@ -10120,7 +10120,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/basic-microsoft-foundry-chat",
       "entry_points": {
-        "terraform": "ai-ml/basic-foundry-chat/main.tf",
+        "terraform": "ai-ml/basic-foundry-chat/terraform/main.tf",
         "bicep": "ai-ml/basic-foundry-chat/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/basic-microsoft-foundry-chat",
@@ -10132,7 +10132,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2",
       "entry_points": {
-        "terraform": "ai-ml/mlops-v2/main.tf",
+        "terraform": "ai-ml/mlops-v2/terraform/main.tf",
         "bicep": "ai-ml/mlops-v2/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2",
@@ -10144,7 +10144,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/gpt-with-vision",
       "entry_points": {
-        "terraform": "ai-ml/multimodal-vision-language/main.tf",
+        "terraform": "ai-ml/multimodal-vision-language/terraform/main.tf",
         "bicep": "ai-ml/multimodal-vision-language/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10155,7 +10155,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-architecture",
       "entry_points": {
-        "terraform": "ai-ml/openai-apim-gateway/main.tf",
+        "terraform": "ai-ml/openai-apim-gateway/terraform/main.tf",
         "bicep": "ai-ml/openai-apim-gateway/bicep/main.bicep"
       },
       "http_status": 404,
@@ -10176,7 +10176,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/assistants",
       "entry_points": {
-        "terraform": "ai-ml/openai-assistants/main.tf",
+        "terraform": "ai-ml/openai-assistants/terraform/main.tf",
         "bicep": "ai-ml/openai-assistants/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10187,7 +10187,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/batch",
       "entry_points": {
-        "terraform": "ai-ml/openai-batch/main.tf",
+        "terraform": "ai-ml/openai-batch/terraform/main.tf",
         "bicep": "ai-ml/openai-batch/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10198,7 +10198,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard",
       "entry_points": {
-        "terraform": "ai-ml/responsible-ai-dashboard/main.tf",
+        "terraform": "ai-ml/responsible-ai-dashboard/terraform/main.tf",
         "bicep": "ai-ml/responsible-ai-dashboard/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10209,7 +10209,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
       "entry_points": {
-        "terraform": "ai-ml/ai-search-semantic/main.tf",
+        "terraform": "ai-ml/ai-search-semantic/terraform/main.tf",
         "bicep": "ai-ml/ai-search-semantic/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
@@ -10221,7 +10221,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/kubernetes-fleet/overview",
       "entry_points": {
-        "terraform": "compute/aks-fleet-manager/main.tf",
+        "terraform": "compute/aks-fleet-manager/terraform/main.tf",
         "bicep": "compute/aks-fleet-manager/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10232,7 +10232,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview",
       "entry_points": {
-        "terraform": "compute/aks-workload-identity/main.tf",
+        "terraform": "compute/aks-workload-identity/terraform/main.tf",
         "bicep": "compute/aks-workload-identity/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10243,7 +10243,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/event-grid/overview",
       "entry_points": {
-        "terraform": "integration/apim-event-grid-fanout/main.tf",
+        "terraform": "integration/apim-event-grid-fanout/terraform/main.tf",
         "bicep": "integration/apim-event-grid-fanout/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/event-grid/overview",
@@ -10256,7 +10256,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/api-management/api-management-using-with-internal-vnet",
       "entry_points": {
-        "terraform": "networking/apim-internal-vnet/main.tf",
+        "terraform": "networking/apim-internal-vnet/terraform/main.tf",
         "bicep": "networking/apim-internal-vnet/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/api-management/api-management-using-with-internal-vnet",
@@ -10269,7 +10269,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/azure-arc/data/overview",
       "entry_points": {
-        "terraform": "hybrid/arc-data-services/main.tf",
+        "terraform": "hybrid/arc-data-services/terraform/main.tf",
         "bicep": "hybrid/arc-data-services/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-arc/data/overview",
@@ -10282,7 +10282,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/azure-arc/kubernetes/overview",
       "entry_points": {
-        "terraform": "hybrid/arc-kubernetes/main.tf",
+        "terraform": "hybrid/arc-kubernetes/terraform/main.tf",
         "bicep": "hybrid/arc-kubernetes/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10293,7 +10293,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/sql/sql-server/azure-arc/overview",
       "entry_points": {
-        "terraform": "hybrid/arc-sql-server/main.tf",
+        "terraform": "hybrid/arc-sql-server/terraform/main.tf",
         "bicep": "hybrid/arc-sql-server/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10304,7 +10304,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview",
       "entry_points": {
-        "terraform": "reliability/availability-zones/main.tf",
+        "terraform": "reliability/availability-zones/terraform/main.tf",
         "bicep": "reliability/availability-zones/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview",
@@ -10317,7 +10317,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/advisor/advisor-overview",
       "entry_points": {
-        "terraform": "governance/azure-advisor/main.tf",
+        "terraform": "governance/azure-advisor/terraform/main.tf",
         "bicep": "governance/azure-advisor/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10328,7 +10328,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/ai-studio/what-is-ai-studio",
       "entry_points": {
-        "terraform": "ai-ml/azure-ai-foundry/main.tf",
+        "terraform": "ai-ml/azure-ai-foundry/terraform/main.tf",
         "bicep": "ai-ml/azure-ai-foundry/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry",
@@ -10341,7 +10341,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search",
       "entry_points": {
-        "terraform": "ai-ml/azure-search/main.tf",
+        "terraform": "ai-ml/azure-search/terraform/main.tf",
         "bicep": "ai-ml/azure-search/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10352,7 +10352,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts",
       "entry_points": {
-        "terraform": "web/api-management-developer-portal/main.tf",
+        "terraform": "web/api-management-developer-portal/terraform/main.tf",
         "bicep": "web/api-management-developer-portal/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10363,7 +10363,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/app-service/environment/intro",
       "entry_points": {
-        "terraform": "web/azure-app-service-environment/main.tf",
+        "terraform": "web/azure-app-service-environment/terraform/main.tf",
         "bicep": "web/azure-app-service-environment/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/app-service/environment/overview",
@@ -10376,7 +10376,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/application-gateway/overview",
       "entry_points": {
-        "terraform": "networking/application-gateway-v2/main.tf",
+        "terraform": "networking/application-gateway-v2/terraform/main.tf",
         "bicep": "networking/application-gateway-v2/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10387,7 +10387,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/applied-ai-services",
       "entry_points": {
-        "terraform": "ai-ml/azure-applied-ai-services/main.tf",
+        "terraform": "ai-ml/azure-applied-ai-services/terraform/main.tf",
         "bicep": "ai-ml/azure-applied-ai-services/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services",
@@ -10400,7 +10400,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview",
       "entry_points": {
-        "terraform": "hybrid/arc-enabled-sql/main.tf",
+        "terraform": "hybrid/arc-enabled-sql/terraform/main.tf",
         "bicep": "hybrid/arc-enabled-sql/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10411,7 +10411,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/attestation/overview",
       "entry_points": {
-        "terraform": "security/azure-attestation/main.tf",
+        "terraform": "security/azure-attestation/terraform/main.tf",
         "bicep": "security/azure-attestation/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/attestation/overview",
@@ -10424,7 +10424,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/backup/blob-backup-overview",
       "entry_points": {
-        "terraform": "storage/azure-backup-blobs/main.tf",
+        "terraform": "storage/azure-backup-blobs/terraform/main.tf",
         "bicep": "storage/azure-backup-blobs/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/backup/blob-backup-overview",
@@ -10437,7 +10437,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview",
       "entry_points": {
-        "terraform": "devops/backup-disaster-recovery/main.tf",
+        "terraform": "devops/backup-disaster-recovery/terraform/main.tf",
         "bicep": "devops/backup-disaster-recovery/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10448,7 +10448,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/backup/backup-vault-overview",
       "entry_points": {
-        "terraform": "disaster-recovery/backup-vault/main.tf",
+        "terraform": "disaster-recovery/backup-vault/terraform/main.tf",
         "bicep": "disaster-recovery/backup-vault/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10459,7 +10459,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview",
       "entry_points": {
-        "terraform": "compute/azure-batch/main.tf",
+        "terraform": "compute/azure-batch/terraform/main.tf",
         "bicep": "compute/azure-batch/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10470,7 +10470,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/governance/blueprints/overview",
       "entry_points": {
-        "terraform": "governance/azure-blueprints/main.tf",
+        "terraform": "governance/azure-blueprints/terraform/main.tf",
         "bicep": "governance/azure-blueprints/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10481,7 +10481,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/chaos-studio/chaos-studio-overview",
       "entry_points": {
-        "terraform": "devops/chaos-studio/main.tf",
+        "terraform": "devops/chaos-studio/terraform/main.tf",
         "bicep": "devops/chaos-studio/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10492,7 +10492,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/communication-services/overview",
       "entry_points": {
-        "terraform": "integration/azure-communication-services/main.tf",
+        "terraform": "integration/azure-communication-services/terraform/main.tf",
         "bicep": "integration/azure-communication-services/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10503,7 +10503,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/communication-services/overview",
       "entry_points": {
-        "terraform": "integration/azure-communication-services/main.tf",
+        "terraform": "integration/azure-communication-services/terraform/main.tf",
         "bicep": "integration/azure-communication-services/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10514,7 +10514,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/communication-services/overview",
       "entry_points": {
-        "terraform": "integration/communication-services/main.tf",
+        "terraform": "integration/communication-services/terraform/main.tf",
         "bicep": "integration/communication-services/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10525,7 +10525,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/confidential-computing/overview",
       "entry_points": {
-        "terraform": "security/confidential-computing/main.tf",
+        "terraform": "security/confidential-computing/terraform/main.tf",
         "bicep": "security/confidential-computing/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10536,7 +10536,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/confidential-computing/overview",
       "entry_points": {
-        "terraform": "security/azure-confidential-computing/main.tf",
+        "terraform": "security/azure-confidential-computing/terraform/main.tf",
         "bicep": "security/azure-confidential-computing/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/confidential-computing/overview",
@@ -10549,7 +10549,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/container-apps/jobs",
       "entry_points": {
-        "terraform": "compute/azure-container-apps-jobs/main.tf",
+        "terraform": "compute/azure-container-apps-jobs/terraform/main.tf",
         "bicep": "compute/azure-container-apps-jobs/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/container-apps/jobs",
@@ -10562,7 +10562,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview",
       "entry_points": {
-        "terraform": "compute/azure-container-instances/main.tf",
+        "terraform": "compute/azure-container-instances/terraform/main.tf",
         "bicep": "compute/azure-container-instances/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10573,7 +10573,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/storage/container-storage/container-storage-introduction",
       "entry_points": {
-        "terraform": "storage/azure-container-storage/main.tf",
+        "terraform": "storage/azure-container-storage/terraform/main.tf",
         "bicep": "storage/azure-container-storage/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/storage/container-storage/container-storage-introduction",
@@ -10586,7 +10586,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/cosmos-db/cassandra/introduction",
       "entry_points": {
-        "terraform": "database/azure-cosmosdb-cassandra/main.tf",
+        "terraform": "database/azure-cosmosdb-cassandra/terraform/main.tf",
         "bicep": "database/azure-cosmosdb-cassandra/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/cosmos-db/cassandra/overview",
@@ -10599,7 +10599,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/cyclecloud/overview",
       "entry_points": {
-        "terraform": "compute/azure-cyclecloud/main.tf",
+        "terraform": "compute/azure-cyclecloud/terraform/main.tf",
         "bicep": "compute/azure-cyclecloud/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10610,7 +10610,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-dashboards",
       "entry_points": {
-        "terraform": "devops/azure-dashboard/main.tf",
+        "terraform": "devops/azure-dashboard/terraform/main.tf",
         "bicep": "devops/azure-dashboard/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-dashboards",
@@ -10623,7 +10623,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview",
       "entry_points": {
-        "terraform": "data/azure-data-explorer/main.tf",
+        "terraform": "data/azure-data-explorer/terraform/main.tf",
         "bicep": "data/azure-data-explorer/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview",
@@ -10636,7 +10636,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/data-factory/introduction",
       "entry_points": {
-        "terraform": "data/azure-data-factory/main.tf",
+        "terraform": "data/azure-data-factory/terraform/main.tf",
         "bicep": "data/azure-data-factory/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10647,7 +10647,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/databricks/introduction",
       "entry_points": {
-        "terraform": "data/azure-databricks/main.tf",
+        "terraform": "data/azure-databricks/terraform/main.tf",
         "bicep": "data/azure-databricks/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10658,7 +10658,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview",
       "entry_points": {
-        "terraform": "security/azure-ddos-ip-protection/main.tf",
+        "terraform": "security/azure-ddos-ip-protection/terraform/main.tf",
         "bicep": "security/azure-ddos-ip-protection/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview",
@@ -10671,7 +10671,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/deployment-environments/overview-what-is-azure-deployment-environments",
       "entry_points": {
-        "terraform": "devops/deployment-environments/main.tf",
+        "terraform": "devops/deployment-environments/terraform/main.tf",
         "bicep": "devops/deployment-environments/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10682,7 +10682,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/digital-twins/overview",
       "entry_points": {
-        "terraform": "compute/azure-digital-twins/main.tf",
+        "terraform": "compute/azure-digital-twins/terraform/main.tf",
         "bicep": "compute/azure-digital-twins/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/digital-twins/overview",
@@ -10695,7 +10695,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/digital-twins",
       "entry_points": {
-        "terraform": "industry/azure-digital-twins/main.tf",
+        "terraform": "industry/azure-digital-twins/terraform/main.tf",
         "bicep": "industry/azure-digital-twins/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10706,7 +10706,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview",
       "entry_points": {
-        "terraform": "networking/dns-private-resolver/main.tf",
+        "terraform": "networking/dns-private-resolver/terraform/main.tf",
         "bicep": "networking/dns-private-resolver/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10717,7 +10717,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview",
       "entry_points": {
-        "terraform": "ai-ml/azure-form-recognizer/main.tf",
+        "terraform": "ai-ml/azure-form-recognizer/terraform/main.tf",
         "bicep": "ai-ml/azure-form-recognizer/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10728,7 +10728,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/storage/elastic-san/elastic-san-introduction",
       "entry_points": {
-        "terraform": "storage/azure-elastic-san/main.tf",
+        "terraform": "storage/azure-elastic-san/terraform/main.tf",
         "bicep": "storage/azure-elastic-san/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/storage/elastic-san/elastic-san-introduction",
@@ -10741,7 +10741,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/event-grid/overview",
       "entry_points": {
-        "terraform": "integration/azure-event-grid/main.tf",
+        "terraform": "integration/azure-event-grid/terraform/main.tf",
         "bicep": "integration/azure-event-grid/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10752,7 +10752,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/event-grid/mqtt-overview",
       "entry_points": {
-        "terraform": "integration/event-grid-mqtt/main.tf",
+        "terraform": "integration/event-grid-mqtt/terraform/main.tf",
         "bicep": "integration/event-grid-mqtt/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10763,7 +10763,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-introduction",
       "entry_points": {
-        "terraform": "storage/azure-file-sync/main.tf",
+        "terraform": "storage/azure-file-sync/terraform/main.tf",
         "bicep": "storage/azure-file-sync/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-introduction",
@@ -10776,7 +10776,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/firewall-manager/overview",
       "entry_points": {
-        "terraform": "networking/azure-firewall-manager/main.tf",
+        "terraform": "networking/azure-firewall-manager/terraform/main.tf",
         "bicep": "networking/azure-firewall-manager/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/firewall-manager/overview",
@@ -10789,7 +10789,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview",
       "entry_points": {
-        "terraform": "web/azure-front-door-cdn/main.tf",
+        "terraform": "web/azure-front-door-cdn/terraform/main.tf",
         "bicep": "web/azure-front-door-cdn/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview",
@@ -10802,7 +10802,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/hdinsight/hdinsight-overview",
       "entry_points": {
-        "terraform": "data/azure-hdinsight/main.tf",
+        "terraform": "data/azure-hdinsight/terraform/main.tf",
         "bicep": "data/azure-hdinsight/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10813,7 +10813,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/hpc-cache/hpc-cache-overview",
       "entry_points": {
-        "terraform": "compute/azure-hpc-cache/main.tf",
+        "terraform": "compute/azure-hpc-cache/terraform/main.tf",
         "bicep": "compute/azure-hpc-cache/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10824,7 +10824,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/key-vault/general/security-features",
       "entry_points": {
-        "terraform": "security/azure-key-vault-advanced/main.tf",
+        "terraform": "security/azure-key-vault-advanced/terraform/main.tf",
         "bicep": "security/azure-key-vault-advanced/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10835,7 +10835,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/kubernetes-fleet/overview",
       "entry_points": {
-        "terraform": "compute/azure-kubernetes-fleet/main.tf",
+        "terraform": "compute/azure-kubernetes-fleet/terraform/main.tf",
         "bicep": "compute/azure-kubernetes-fleet/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/kubernetes-fleet/overview",
@@ -10848,7 +10848,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/lab-services/lab-services-overview",
       "entry_points": {
-        "terraform": "devops/lab-services/main.tf",
+        "terraform": "devops/lab-services/terraform/main.tf",
         "bicep": "devops/lab-services/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10859,7 +10859,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-internal-overview",
       "entry_points": {
-        "terraform": "networking/load-balancer-internal/main.tf",
+        "terraform": "networking/load-balancer-internal/terraform/main.tf",
         "bicep": "networking/load-balancer-internal/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10870,7 +10870,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/load-testing/overview-what-is-azure-load-testing",
       "entry_points": {
-        "terraform": "devops/azure-load-testing-new/main.tf",
+        "terraform": "devops/azure-load-testing-new/terraform/main.tf",
         "bicep": "devops/azure-load-testing-new/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/app-testing/load-testing/overview-what-is-azure-load-testing",
@@ -10883,7 +10883,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-pricing",
       "entry_points": {
-        "terraform": "integration/azure-logic-apps-consumption/main.tf",
+        "terraform": "integration/azure-logic-apps-consumption/terraform/main.tf",
         "bicep": "integration/azure-logic-apps-consumption/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-pricing",
@@ -10896,7 +10896,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/machine-learning/overview-what-is-azure-machine-learning",
       "entry_points": {
-        "terraform": "ai-ml/azure-machine-learning-studio/main.tf",
+        "terraform": "ai-ml/azure-machine-learning-studio/terraform/main.tf",
         "bicep": "ai-ml/azure-machine-learning-studio/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/machine-learning/overview-what-is-azure-machine-learning",
@@ -10909,7 +10909,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/managed-grafana/overview",
       "entry_points": {
-        "terraform": "devops/azure-managed-grafana/main.tf",
+        "terraform": "devops/azure-managed-grafana/terraform/main.tf",
         "bicep": "devops/azure-managed-grafana/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/managed-grafana/overview",
@@ -10922,7 +10922,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview",
       "entry_points": {
-        "terraform": "governance/management-groups/main.tf",
+        "terraform": "governance/management-groups/terraform/main.tf",
         "bicep": "governance/management-groups/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10933,7 +10933,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview",
       "entry_points": {
-        "terraform": "hybrid/azure-migrate/main.tf",
+        "terraform": "hybrid/azure-migrate/terraform/main.tf",
         "bicep": "hybrid/azure-migrate/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -10944,7 +10944,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-overview",
       "entry_points": {
-        "terraform": "devops/azure-monitor-logs/main.tf",
+        "terraform": "devops/azure-monitor-logs/terraform/main.tf",
         "bicep": "devops/azure-monitor-logs/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-overview",
@@ -10957,7 +10957,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/notification-hubs/notification-hubs-push-notification-overview",
       "entry_points": {
-        "terraform": "integration/azure-notification-hubs/main.tf",
+        "terraform": "integration/azure-notification-hubs/terraform/main.tf",
         "bicep": "integration/azure-notification-hubs/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/notification-hubs/notification-hubs-push-notification-overview",
@@ -10970,7 +10970,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/understand-embeddings",
       "entry_points": {
-        "terraform": "ai-ml/azure-openai-embeddings/main.tf",
+        "terraform": "ai-ml/azure-openai-embeddings/terraform/main.tf",
         "bicep": "ai-ml/azure-openai-embeddings/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/concepts/understand-embeddings",
@@ -10983,7 +10983,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/operator-nexus/overview",
       "entry_points": {
-        "terraform": "industry/azure-operator-nexus/main.tf",
+        "terraform": "industry/azure-operator-nexus/terraform/main.tf",
         "bicep": "industry/azure-operator-nexus/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/operator-nexus/overview",
@@ -10996,7 +10996,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/payment-hsm/overview",
       "entry_points": {
-        "terraform": "security/azure-payment-hsm/main.tf",
+        "terraform": "security/azure-payment-hsm/terraform/main.tf",
         "bicep": "security/azure-payment-hsm/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/payment-hsm/overview",
@@ -11009,7 +11009,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction",
       "entry_points": {
-        "terraform": "security/defender-for-cloud/main.tf",
+        "terraform": "security/defender-for-cloud/terraform/main.tf",
         "bicep": "security/defender-for-cloud/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11020,7 +11020,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
       "entry_points": {
-        "terraform": "security/policy-governance-landing-zone/main.tf",
+        "terraform": "security/policy-governance-landing-zone/terraform/main.tf",
         "bicep": "security/policy-governance-landing-zone/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11031,7 +11031,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/initiative-definition-structure",
       "entry_points": {
-        "terraform": "governance/azure-policy-initiatives/main.tf",
+        "terraform": "governance/azure-policy-initiatives/terraform/main.tf",
         "bicep": "governance/azure-policy-initiatives/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/initiative-definition-structure",
@@ -11044,7 +11044,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/overview",
       "entry_points": {
-        "terraform": "database/azure-postgresql-geo-redundant/main.tf",
+        "terraform": "database/azure-postgresql-geo-redundant/terraform/main.tf",
         "bicep": "database/azure-postgresql-geo-redundant/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/postgresql/overview",
@@ -11057,7 +11057,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview",
       "entry_points": {
-        "terraform": "networking/azure-private-dns-resolver/main.tf",
+        "terraform": "networking/azure-private-dns-resolver/terraform/main.tf",
         "bicep": "networking/azure-private-dns-resolver/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11068,7 +11068,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/purview/overview",
       "entry_points": {
-        "terraform": "data/azure-purview/main.tf",
+        "terraform": "data/azure-purview/terraform/main.tf",
         "bicep": "data/azure-purview/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11079,7 +11079,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/openshift/intro-openshift",
       "entry_points": {
-        "terraform": "compute/azure-red-hat-openshift/main.tf",
+        "terraform": "compute/azure-red-hat-openshift/terraform/main.tf",
         "bicep": "compute/azure-red-hat-openshift/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/openshift/intro-openshift",
@@ -11092,7 +11092,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview",
       "entry_points": {
-        "terraform": "governance/resource-graph/main.tf",
+        "terraform": "governance/resource-graph/terraform/main.tf",
         "bicep": "governance/resource-graph/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11103,7 +11103,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/route-server/overview",
       "entry_points": {
-        "terraform": "networking/azure-route-server/main.tf",
+        "terraform": "networking/azure-route-server/terraform/main.tf",
         "bicep": "networking/azure-route-server/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11114,7 +11114,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/sentinel/overview",
       "entry_points": {
-        "terraform": "security/azure-sentinel/main.tf",
+        "terraform": "security/azure-sentinel/terraform/main.tf",
         "bicep": "security/azure-sentinel/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/sentinel/overview",
@@ -11127,7 +11127,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/sentinel/overview",
       "entry_points": {
-        "terraform": "security/azure-sentinel-siem/main.tf",
+        "terraform": "security/azure-sentinel-siem/terraform/main.tf",
         "bicep": "security/azure-sentinel-siem/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11138,7 +11138,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-geo-dr",
       "entry_points": {
-        "terraform": "integration/azure-service-bus-geo-dr/main.tf",
+        "terraform": "integration/azure-service-bus-geo-dr/terraform/main.tf",
         "bicep": "integration/azure-service-bus-geo-dr/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-geo-dr",
@@ -11151,7 +11151,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview",
       "entry_points": {
-        "terraform": "devops/site-recovery/main.tf",
+        "terraform": "devops/site-recovery/terraform/main.tf",
         "bicep": "devops/site-recovery/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11162,7 +11162,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview",
       "entry_points": {
-        "terraform": "disaster-recovery/site-recovery/main.tf",
+        "terraform": "disaster-recovery/site-recovery/terraform/main.tf",
         "bicep": "disaster-recovery/site-recovery/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11173,7 +11173,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/overview",
       "entry_points": {
-        "terraform": "compute/azure-spring-apps/main.tf",
+        "terraform": "compute/azure-spring-apps/terraform/main.tf",
         "bicep": "compute/azure-spring-apps/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/overview",
@@ -11186,7 +11186,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/spring-apps",
       "entry_points": {
-        "terraform": "compute/azure-spring-apps/main.tf",
+        "terraform": "compute/azure-spring-apps/terraform/main.tf",
         "bicep": "compute/azure-spring-apps/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11197,7 +11197,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/spring-apps/overview",
       "entry_points": {
-        "terraform": "compute/azure-spring-apps-v2/main.tf",
+        "terraform": "compute/azure-spring-apps-v2/terraform/main.tf",
         "bicep": "compute/azure-spring-apps-v2/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11208,7 +11208,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview",
       "entry_points": {
-        "terraform": "database/azure-sql-managed-instance-auto/main.tf",
+        "terraform": "database/azure-sql-managed-instance-auto/terraform/main.tf",
         "bicep": "database/azure-sql-managed-instance-auto/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview",
@@ -11221,7 +11221,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/static-web-apps/overview",
       "entry_points": {
-        "terraform": "web/azure-static-web-apps-api/main.tf",
+        "terraform": "web/azure-static-web-apps-api/terraform/main.tf",
         "bicep": "web/azure-static-web-apps-api/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/static-web-apps/overview",
@@ -11234,7 +11234,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/security-recommendations",
       "entry_points": {
-        "terraform": "storage/azure-storage-account-secure/main.tf",
+        "terraform": "storage/azure-storage-account-secure/terraform/main.tf",
         "bicep": "storage/azure-storage-account-secure/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/storage/blobs/security-recommendations",
@@ -11247,7 +11247,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-introduction",
       "entry_points": {
-        "terraform": "data/stream-analytics/main.tf",
+        "terraform": "data/stream-analytics/terraform/main.tf",
         "bicep": "data/stream-analytics/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11258,7 +11258,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is",
       "entry_points": {
-        "terraform": "data/azure-synapse-analytics/main.tf",
+        "terraform": "data/azure-synapse-analytics/terraform/main.tf",
         "bicep": "data/azure-synapse-analytics/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11269,7 +11269,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/resource-tagging",
       "entry_points": {
-        "terraform": "governance/azure-tags-governance/main.tf",
+        "terraform": "governance/azure-tags-governance/terraform/main.tf",
         "bicep": "governance/azure-tags-governance/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/resource-tagging",
@@ -11282,7 +11282,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/azure-video-indexer/video-indexer-overview",
       "entry_points": {
-        "terraform": "ai-ml/azure-video-indexer/main.tf",
+        "terraform": "ai-ml/azure-video-indexer/terraform/main.tf",
         "bicep": "ai-ml/azure-video-indexer/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11293,7 +11293,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview",
       "entry_points": {
-        "terraform": "networking/azure-virtual-network-manager/main.tf",
+        "terraform": "networking/azure-virtual-network-manager/terraform/main.tf",
         "bicep": "networking/azure-virtual-network-manager/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11304,7 +11304,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview",
       "entry_points": {
-        "terraform": "compute/azure-vmss-autoscale/main.tf",
+        "terraform": "compute/azure-vmss-autoscale/terraform/main.tf",
         "bicep": "compute/azure-vmss-autoscale/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11315,7 +11315,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/azure-vmware/introduction",
       "entry_points": {
-        "terraform": "hybrid/azure-vmware-solution/main.tf",
+        "terraform": "hybrid/azure-vmware-solution/terraform/main.tf",
         "bicep": "hybrid/azure-vmware-solution/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-vmware/introduction",
@@ -11328,7 +11328,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways",
       "entry_points": {
-        "terraform": "networking/vpn-gateway/main.tf",
+        "terraform": "networking/vpn-gateway/terraform/main.tf",
         "bicep": "networking/vpn-gateway/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11339,7 +11339,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-backup-vms",
       "entry_points": {
-        "terraform": "disaster-recovery/backup-policy-vms/main.tf",
+        "terraform": "disaster-recovery/backup-policy-vms/terraform/main.tf",
         "bicep": "disaster-recovery/backup-policy-vms/bicep/main.bicep"
       },
       "http_status": 404,
@@ -11360,7 +11360,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-introduction",
       "entry_points": {
-        "terraform": "disaster-recovery/backup-vms/main.tf",
+        "terraform": "disaster-recovery/backup-vms/terraform/main.tf",
         "bicep": "disaster-recovery/backup-vms/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-introduction",
@@ -11373,7 +11373,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/search/semantic-search-overview",
       "entry_points": {
-        "terraform": "ai-ml/ai-search-semantic/main.tf",
+        "terraform": "ai-ml/ai-search-semantic/terraform/main.tf",
         "bicep": "ai-ml/ai-search-semantic/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11384,7 +11384,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/bot-service/bot-overview",
       "entry_points": {
-        "terraform": "ai-ml/azure-bot-service/main.tf",
+        "terraform": "ai-ml/azure-bot-service/terraform/main.tf",
         "bicep": "ai-ml/azure-bot-service/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11395,7 +11395,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services",
       "entry_points": {
-        "terraform": "ai-ml/cognitive-services/main.tf",
+        "terraform": "ai-ml/cognitive-services/terraform/main.tf",
         "bicep": "ai-ml/cognitive-services/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11406,7 +11406,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-cloud-backup",
       "entry_points": {
-        "terraform": "compute/functions-durable/main.tf",
+        "terraform": "compute/functions-durable/terraform/main.tf",
         "bicep": "compute/functions-durable/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11417,7 +11417,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/cosmos-db/serverless",
       "entry_points": {
-        "terraform": "data/cosmos-db-serverless/main.tf",
+        "terraform": "data/cosmos-db-serverless/terraform/main.tf",
         "bicep": "data/cosmos-db-serverless/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11428,7 +11428,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog",
       "entry_points": {
-        "terraform": "data/databricks-unity-catalog/main.tf",
+        "terraform": "data/databricks-unity-catalog/terraform/main.tf",
         "bicep": "data/databricks-unity-catalog/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11439,7 +11439,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/mariadb/overview",
       "entry_points": {
-        "terraform": "database/mariadb/main.tf",
+        "terraform": "database/mariadb/terraform/main.tf",
         "bicep": "database/mariadb/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11450,7 +11450,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/managed-grafana/overview",
       "entry_points": {
-        "terraform": "devops/grafana-prometheus/main.tf",
+        "terraform": "devops/grafana-prometheus/terraform/main.tf",
         "bicep": "devops/grafana-prometheus/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11461,7 +11461,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview",
       "entry_points": {
-        "terraform": "devops/monitor-alerts-action-groups/main.tf",
+        "terraform": "devops/monitor-alerts-action-groups/terraform/main.tf",
         "bicep": "devops/monitor-alerts-action-groups/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11472,7 +11472,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/service-health/overview",
       "entry_points": {
-        "terraform": "devops/service-health-alerts/main.tf",
+        "terraform": "devops/service-health-alerts/terraform/main.tf",
         "bicep": "devops/service-health-alerts/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11483,7 +11483,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/azure-maps/about-azure-maps",
       "entry_points": {
-        "terraform": "industry/azure-maps/main.tf",
+        "terraform": "industry/azure-maps/terraform/main.tf",
         "bicep": "industry/azure-maps/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11494,7 +11494,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/iot-central/core/overview-iot-central",
       "entry_points": {
-        "terraform": "industry/iot-central/main.tf",
+        "terraform": "industry/iot-central/terraform/main.tf",
         "bicep": "industry/iot-central/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11505,7 +11505,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/api-management/api-management-features",
       "entry_points": {
-        "terraform": "integration/apim-consumption/main.tf",
+        "terraform": "integration/apim-consumption/terraform/main.tf",
         "bicep": "integration/apim-consumption/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11516,7 +11516,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview",
       "entry_points": {
-        "terraform": "integration/logic-apps-standard/main.tf",
+        "terraform": "integration/logic-apps-standard/terraform/main.tf",
         "bicep": "integration/logic-apps-standard/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11527,7 +11527,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview",
       "entry_points": {
-        "terraform": "networking/azure-bastion/main.tf",
+        "terraform": "networking/azure-bastion/terraform/main.tf",
         "bicep": "networking/azure-bastion/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11538,7 +11538,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network",
       "entry_points": {
-        "terraform": "networking/private-dns-zones/main.tf",
+        "terraform": "networking/private-dns-zones/terraform/main.tf",
         "bicep": "networking/private-dns-zones/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11549,7 +11549,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview",
       "entry_points": {
-        "terraform": "networking/traffic-manager/main.tf",
+        "terraform": "networking/traffic-manager/terraform/main.tf",
         "bicep": "networking/traffic-manager/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11560,7 +11560,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/azure-netapp-files",
       "entry_points": {
-        "terraform": "storage/azure-netapp-files/main.tf",
+        "terraform": "storage/azure-netapp-files/terraform/main.tf",
         "bicep": "storage/azure-netapp-files/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11571,7 +11571,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/azure-web-pubsub/overview",
       "entry_points": {
-        "terraform": "web/azure-web-pubsub/main.tf",
+        "terraform": "web/azure-web-pubsub/terraform/main.tf",
         "bicep": "web/azure-web-pubsub/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11582,7 +11582,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/cdn/cdn-create-a-storage-account-with-cdn",
       "entry_points": {
-        "terraform": "web/cdn-blob-static-site/main.tf",
+        "terraform": "web/cdn-blob-static-site/terraform/main.tf",
         "bicep": "web/cdn-blob-static-site/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11593,7 +11593,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks",
       "entry_points": {
-        "terraform": "compute/aks-baseline/main.tf",
+        "terraform": "compute/aks-baseline/terraform/main.tf",
         "bicep": "compute/aks-baseline/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks",
@@ -11605,7 +11605,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-microservices/aks-microservices-advanced",
       "entry_points": {
-        "terraform": "compute/aks-dapr-microservices/main.tf",
+        "terraform": "compute/aks-dapr-microservices/terraform/main.tf",
         "bicep": "compute/aks-dapr-microservices/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-microservices/aks-microservices-advanced",
@@ -11617,7 +11617,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/aks/keda-about",
       "entry_points": {
-        "terraform": "compute/aks-keda-autoscaling/main.tf",
+        "terraform": "compute/aks-keda-autoscaling/terraform/main.tf",
         "bicep": "compute/aks-keda-autoscaling/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11628,7 +11628,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-microservices/aks-microservices",
       "entry_points": {
-        "terraform": "compute/aks-microservices-service-mesh/main.tf",
+        "terraform": "compute/aks-microservices-service-mesh/terraform/main.tf",
         "bicep": "compute/aks-microservices-service-mesh/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-microservices/aks-microservices",
@@ -11640,7 +11640,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-pci/aks-pci-intro",
       "entry_points": {
-        "terraform": "compute/aks-secure-baseline-pci/main.tf",
+        "terraform": "compute/aks-secure-baseline-pci/terraform/main.tf",
         "bicep": "compute/aks-secure-baseline-pci/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/aks/pci-intro",
@@ -11653,7 +11653,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview",
       "entry_points": {
-        "terraform": "compute/azure-batch-rendering/main.tf",
+        "terraform": "compute/azure-batch-rendering/terraform/main.tf",
         "bicep": "compute/azure-batch-rendering/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11664,7 +11664,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aro/aro",
       "entry_points": {
-        "terraform": "compute/azure-red-hat-openshift/main.tf",
+        "terraform": "compute/azure-red-hat-openshift/terraform/main.tf",
         "bicep": "compute/azure-red-hat-openshift/bicep/main.bicep"
       },
       "http_status": 404,
@@ -11690,7 +11690,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/wvd/windows-virtual-desktop",
       "entry_points": {
-        "terraform": "compute/azure-virtual-desktop/main.tf",
+        "terraform": "compute/azure-virtual-desktop/terraform/main.tf",
         "bicep": "compute/azure-virtual-desktop/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/landing-zones/azure-virtual-desktop/design-guide",
@@ -11703,7 +11703,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview",
       "entry_points": {
-        "terraform": "compute/batch-processing-azure-batch/main.tf",
+        "terraform": "compute/batch-processing-azure-batch/terraform/main.tf",
         "bicep": "compute/batch-processing-azure-batch/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview",
@@ -11715,7 +11715,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/container-apps/jobs",
       "entry_points": {
-        "terraform": "compute/container-apps-jobs/main.tf",
+        "terraform": "compute/container-apps-jobs/terraform/main.tf",
         "bicep": "compute/container-apps-jobs/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11726,7 +11726,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/serverless/microservices-with-container-apps",
       "entry_points": {
-        "terraform": "compute/container-apps-microservices/main.tf",
+        "terraform": "compute/container-apps-microservices/terraform/main.tf",
         "bicep": "compute/container-apps-microservices/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/serverless/microservices-with-container-apps",
@@ -11738,7 +11738,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview",
       "entry_points": {
-        "terraform": "compute/container-instances/main.tf",
+        "terraform": "compute/container-instances/terraform/main.tf",
         "bicep": "compute/container-instances/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11749,7 +11749,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/azure-functions/flex-consumption-plan",
       "entry_points": {
-        "terraform": "compute/functions-flex-consumption/main.tf",
+        "terraform": "compute/functions-flex-consumption/terraform/main.tf",
         "bicep": "compute/functions-flex-consumption/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11760,7 +11760,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-premium-plan",
       "entry_points": {
-        "terraform": "compute/functions-premium-event-driven/main.tf",
+        "terraform": "compute/functions-premium-event-driven/terraform/main.tf",
         "bicep": "compute/functions-premium-event-driven/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11771,7 +11771,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/quantum/quantum-computing-integration-with-classical-apps",
       "entry_points": {
-        "terraform": "compute/quantum-classical-integration/main.tf",
+        "terraform": "compute/quantum-classical-integration/terraform/main.tf",
         "bicep": "compute/quantum-classical-integration/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/quantum/quantum-computing-integration-with-classical-apps",
@@ -11783,7 +11783,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/service-fabric/overview-managed-cluster",
       "entry_points": {
-        "terraform": "compute/service-fabric-managed/main.tf",
+        "terraform": "compute/service-fabric-managed/terraform/main.tf",
         "bicep": "compute/service-fabric-managed/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11794,7 +11794,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/service-fabric/service-fabric-overview",
       "entry_points": {
-        "terraform": "compute/service-fabric-stateful/main.tf",
+        "terraform": "compute/service-fabric-stateful/terraform/main.tf",
         "bicep": "compute/service-fabric-stateful/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11805,7 +11805,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/cyclecloud/overview",
       "entry_points": {
-        "terraform": "hpc/cyclecloud-slurm/main.tf",
+        "terraform": "hpc/cyclecloud-slurm/terraform/main.tf",
         "bicep": "hpc/cyclecloud-slurm/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/cyclecloud/overview",
@@ -11818,7 +11818,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching",
       "entry_points": {
-        "terraform": "data/azure-cache-redis/main.tf",
+        "terraform": "data/azure-cache-redis/terraform/main.tf",
         "bicep": "data/azure-cache-redis/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11829,7 +11829,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-data-explorer-interactive-analytics",
       "entry_points": {
-        "terraform": "data/azure-data-explorer/main.tf",
+        "terraform": "data/azure-data-explorer/terraform/main.tf",
         "bicep": "data/azure-data-explorer/bicep/main.bicep"
       },
       "http_status": 404,
@@ -11851,7 +11851,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/globally-distributed-mission-critical-applications-using-cosmos-db",
       "entry_points": {
-        "terraform": "data/cosmos-db-multi-region/main.tf",
+        "terraform": "data/cosmos-db-multi-region/terraform/main.tf",
         "bicep": "data/cosmos-db-multi-region/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/database-get-started",
@@ -11864,7 +11864,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/cosmos-db/synapse-link",
       "entry_points": {
-        "terraform": "data/cosmos-db-synapse-link/main.tf",
+        "terraform": "data/cosmos-db-synapse-link/terraform/main.tf",
         "bicep": "data/cosmos-db-synapse-link/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11875,7 +11875,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl",
       "entry_points": {
-        "terraform": "data/data-factory-etl/main.tf",
+        "terraform": "data/data-factory-etl/terraform/main.tf",
         "bicep": "data/data-factory-etl/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl",
@@ -11887,7 +11887,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake",
       "entry_points": {
-        "terraform": "data/data-lake-with-azure-data-lake-storage/main.tf",
+        "terraform": "data/data-lake-with-azure-data-lake-storage/terraform/main.tf",
         "bicep": "data/data-lake-with-azure-data-lake-storage/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake",
@@ -11899,7 +11899,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture",
       "entry_points": {
-        "terraform": "data/databricks-delta-lake/main.tf",
+        "terraform": "data/databricks-delta-lake/terraform/main.tf",
         "bicep": "data/databricks-delta-lake/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture",
@@ -11911,7 +11911,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture",
       "entry_points": {
-        "terraform": "data/databricks-modern-analytics/main.tf",
+        "terraform": "data/databricks-modern-analytics/terraform/main.tf",
         "bicep": "data/databricks-modern-analytics/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture",
@@ -11923,7 +11923,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl",
       "entry_points": {
-        "terraform": "data/etl-data-factory-synapse/main.tf",
+        "terraform": "data/etl-data-factory-synapse/terraform/main.tf",
         "bicep": "data/etl-data-factory-synapse/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl",
@@ -11935,7 +11935,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-capture-overview",
       "entry_points": {
-        "terraform": "data/event-hubs-capture/main.tf",
+        "terraform": "data/event-hubs-capture/terraform/main.tf",
         "bicep": "data/event-hubs-capture/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11946,7 +11946,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-for-kafka-ecosystem-overview",
       "entry_points": {
-        "terraform": "data/event-hubs-kafka/main.tf",
+        "terraform": "data/event-hubs-kafka/terraform/main.tf",
         "bicep": "data/event-hubs-kafka/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -11957,7 +11957,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start",
       "entry_points": {
-        "terraform": "data/fabric-real-time-analytics/main.tf",
+        "terraform": "data/fabric-real-time-analytics/terraform/main.tf",
         "bicep": "data/fabric-real-time-analytics/bicep/main.bicep"
       },
       "http_status": 404,
@@ -11978,7 +11978,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start",
       "entry_points": {
-        "terraform": "data/microsoft-fabric-analytics/main.tf",
+        "terraform": "data/microsoft-fabric-analytics/terraform/main.tf",
         "bicep": "data/microsoft-fabric-analytics/bicep/main.bicep"
       },
       "http_status": 404,
@@ -11999,7 +11999,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/purview/overview",
       "entry_points": {
-        "terraform": "data/purview-data-governance/main.tf",
+        "terraform": "data/purview-data-governance/terraform/main.tf",
         "bicep": "data/purview-data-governance/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12010,7 +12010,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/data/stream-processing-stream-analytics",
       "entry_points": {
-        "terraform": "data/real-time-analytics-stream-analytics/main.tf",
+        "terraform": "data/real-time-analytics-stream-analytics/terraform/main.tf",
         "bicep": "data/real-time-analytics-stream-analytics/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/data/stream-processing-stream-analytics",
@@ -12022,7 +12022,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-introduction",
       "entry_points": {
-        "terraform": "data/stream-analytics-powerbi/main.tf",
+        "terraform": "data/stream-analytics-powerbi/terraform/main.tf",
         "bicep": "data/stream-analytics-powerbi/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12033,7 +12033,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end",
       "entry_points": {
-        "terraform": "data/synapse-analytics-end-to-end/main.tf",
+        "terraform": "data/synapse-analytics-end-to-end/terraform/main.tf",
         "bicep": "data/synapse-analytics-end-to-end/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end",
@@ -12046,7 +12046,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/cosmos-db/synapse-link",
       "entry_points": {
-        "terraform": "data/synapse-link-cosmos/main.tf",
+        "terraform": "data/synapse-link-cosmos/terraform/main.tf",
         "bicep": "data/synapse-link-cosmos/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/cosmos-db/synapse-link",
@@ -12059,7 +12059,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/cache-aside-azure-managed-redis-postgresql",
       "entry_points": {
-        "terraform": "database/cache-aside-redis-postgresql/main.tf",
+        "terraform": "database/cache-aside-redis-postgresql/terraform/main.tf",
         "bicep": "database/cache-aside-redis-postgresql/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/cache-aside-azure-managed-redis-postgresql",
@@ -12071,7 +12071,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/cosmos-db/postgresql/introduction",
       "entry_points": {
-        "terraform": "database/cosmos-db-postgresql/main.tf",
+        "terraform": "database/cosmos-db-postgresql/terraform/main.tf",
         "bicep": "database/cosmos-db-postgresql/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12082,7 +12082,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/introduction",
       "entry_points": {
-        "terraform": "database/cosmos-mongodb/main.tf",
+        "terraform": "database/cosmos-mongodb/terraform/main.tf",
         "bicep": "database/cosmos-mongodb/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/overview",
@@ -12095,7 +12095,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/event-driven-cache-updates-azure-managed-redis-cosmos-db",
       "entry_points": {
-        "terraform": "database/event-driven-redis-cosmos/main.tf",
+        "terraform": "database/event-driven-redis-cosmos/terraform/main.tf",
         "bicep": "database/event-driven-redis-cosmos/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/event-driven-cache-updates-azure-managed-redis-cosmos-db",
@@ -12107,7 +12107,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-overview",
       "entry_points": {
-        "terraform": "database/managed-redis/main.tf",
+        "terraform": "database/managed-redis/terraform/main.tf",
         "bicep": "database/managed-redis/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12118,7 +12118,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-high-availability",
       "entry_points": {
-        "terraform": "database/mysql-flexible-ha/main.tf",
+        "terraform": "database/mysql-flexible-ha/terraform/main.tf",
         "bicep": "database/mysql-flexible-ha/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-high-availability",
@@ -12131,7 +12131,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/overview",
       "entry_points": {
-        "terraform": "database/mysql-flexible-server/main.tf",
+        "terraform": "database/mysql-flexible-server/terraform/main.tf",
         "bicep": "database/mysql-flexible-server/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12142,7 +12142,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/overview",
       "entry_points": {
-        "terraform": "database/postgresql-flexible-server/main.tf",
+        "terraform": "database/postgresql-flexible-server/terraform/main.tf",
         "bicep": "database/postgresql-flexible-server/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12153,7 +12153,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/azure-sql/database/security-overview",
       "entry_points": {
-        "terraform": "database/sql-database-security-module/main.tf",
+        "terraform": "database/sql-database-security-module/terraform/main.tf",
         "bicep": "database/sql-database-security-module/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/security-overview",
@@ -12166,7 +12166,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview",
       "entry_points": {
-        "terraform": "database/sql-elastic-pools/main.tf",
+        "terraform": "database/sql-elastic-pools/terraform/main.tf",
         "bicep": "database/sql-elastic-pools/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12177,7 +12177,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hyperscale",
       "entry_points": {
-        "terraform": "database/sql-hyperscale/main.tf",
+        "terraform": "database/sql-hyperscale/terraform/main.tf",
         "bicep": "database/sql-hyperscale/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12188,7 +12188,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/azure-sql/database/ledger-overview",
       "entry_points": {
-        "terraform": "database/sql-ledger/main.tf",
+        "terraform": "database/sql-ledger/terraform/main.tf",
         "bicep": "database/sql-ledger/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12199,7 +12199,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/sql-managed-instance-landing-zone",
       "entry_points": {
-        "terraform": "database/sql-managed-instance/main.tf",
+        "terraform": "database/sql-managed-instance/terraform/main.tf",
         "bicep": "database/sql-managed-instance/bicep/main.bicep"
       },
       "http_status": 404,
@@ -12220,7 +12220,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/write-through-caching-azure-sql-managed-redis",
       "entry_points": {
-        "terraform": "database/write-through-redis-sql/main.tf",
+        "terraform": "database/write-through-redis-sql/terraform/main.tf",
         "bicep": "database/write-through-redis-sql/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/write-through-caching-azure-sql-managed-redis",
@@ -12232,7 +12232,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-containers-introduction",
       "entry_points": {
-        "terraform": "security/defender-for-containers/main.tf",
+        "terraform": "security/defender-for-containers/terraform/main.tf",
         "bicep": "security/defender-for-containers/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-containers-introduction",
@@ -12245,7 +12245,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/container-registry/container-registry-geo-replication",
       "entry_points": {
-        "terraform": "devops/acr-premium/main.tf",
+        "terraform": "devops/acr-premium/terraform/main.tf",
         "bicep": "devops/acr-premium/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12256,7 +12256,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/azure-app-configuration/overview",
       "entry_points": {
-        "terraform": "devops/app-configuration-feature-flags/main.tf",
+        "terraform": "devops/app-configuration-feature-flags/terraform/main.tf",
         "bicep": "devops/app-configuration-feature-flags/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12267,7 +12267,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/dev-box/overview-what-is-microsoft-dev-box",
       "entry_points": {
-        "terraform": "devops/azure-dev-box/main.tf",
+        "terraform": "devops/azure-dev-box/terraform/main.tf",
         "bicep": "devops/azure-dev-box/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12278,7 +12278,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/load-testing/overview-what-is-azure-load-testing",
       "entry_points": {
-        "terraform": "devops/azure-load-testing/main.tf",
+        "terraform": "devops/azure-load-testing/terraform/main.tf",
         "bicep": "devops/azure-load-testing/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12289,7 +12289,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview",
       "entry_points": {
-        "terraform": "devops/azure-monitor-baseline/main.tf",
+        "terraform": "devops/azure-monitor-baseline/terraform/main.tf",
         "bicep": "devops/azure-monitor-baseline/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12300,7 +12300,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview",
       "entry_points": {
-        "terraform": "devops/backup-recovery-vault/main.tf",
+        "terraform": "devops/backup-recovery-vault/terraform/main.tf",
         "bicep": "devops/backup-recovery-vault/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12311,7 +12311,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/devops-dotnet-baseline",
       "entry_points": {
-        "terraform": "devops/cicd-pipeline-azure-devops/main.tf",
+        "terraform": "devops/cicd-pipeline-azure-devops/terraform/main.tf",
         "bicep": "devops/cicd-pipeline-azure-devops/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/architectures/devops-pipelines-baseline-architecture",
@@ -12324,7 +12324,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/container-registry/container-registry-geo-replication",
       "entry_points": {
-        "terraform": "devops/container-registry-geo-replication/main.tf",
+        "terraform": "devops/container-registry-geo-replication/terraform/main.tf",
         "bicep": "devops/container-registry-geo-replication/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12335,7 +12335,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/image-builder-overview",
       "entry_points": {
-        "terraform": "devops/image-builder/main.tf",
+        "terraform": "devops/image-builder/terraform/main.tf",
         "bicep": "devops/image-builder/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12346,7 +12346,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/managed-grafana/overview",
       "entry_points": {
-        "terraform": "devops/managed-grafana/main.tf",
+        "terraform": "devops/managed-grafana/terraform/main.tf",
         "bicep": "devops/managed-grafana/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12357,7 +12357,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/workbooks-overview",
       "entry_points": {
-        "terraform": "devops/monitor-workbooks/main.tf",
+        "terraform": "devops/monitor-workbooks/terraform/main.tf",
         "bicep": "devops/monitor-workbooks/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12368,7 +12368,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/devtest-labs/devtest-lab-overview",
       "entry_points": {
-        "terraform": "devops/devtest-labs/main.tf",
+        "terraform": "devops/devtest-labs/terraform/main.tf",
         "bicep": "devops/devtest-labs/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/devtest-labs/devtest-lab-overview",
@@ -12381,7 +12381,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/aks-multi-region",
       "entry_points": {
-        "terraform": "disaster-recovery/aks-cross-region/main.tf",
+        "terraform": "disaster-recovery/aks-cross-region/terraform/main.tf",
         "bicep": "disaster-recovery/aks-cross-region/bicep/main.bicep"
       },
       "http_status": 404,
@@ -12402,7 +12402,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/solutions/sql-failover-group",
       "entry_points": {
-        "terraform": "disaster-recovery/sql-auto-failover/main.tf",
+        "terraform": "disaster-recovery/sql-auto-failover/terraform/main.tf",
         "bicep": "disaster-recovery/sql-auto-failover/bicep/main.bicep"
       },
       "http_status": 404,
@@ -12423,7 +12423,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/doc-intelligence-ingestion",
       "entry_points": {
-        "terraform": "ai-ml/document-intelligence-pipeline/main.tf",
+        "terraform": "ai-ml/document-intelligence-pipeline/terraform/main.tf",
         "bicep": "ai-ml/document-intelligence-pipeline/bicep/main.bicep"
       },
       "http_status": 404,
@@ -12444,7 +12444,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/active-directory-b2c/overview",
       "entry_points": {
-        "terraform": "security/entra-external-id/main.tf",
+        "terraform": "security/entra-external-id/terraform/main.tf",
         "bicep": "security/entra-external-id/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/active-directory-b2c/overview",
@@ -12457,7 +12457,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/expressroute-vpn-failover",
       "entry_points": {
-        "terraform": "networking/expressroute-vpn-coexist/main.tf",
+        "terraform": "networking/expressroute-vpn-coexist/terraform/main.tf",
         "bicep": "networking/expressroute-vpn-coexist/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/expressroute-vpn-failover",
@@ -12469,7 +12469,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/lighthouse/overview",
       "entry_points": {
-        "terraform": "governance/azure-lighthouse/main.tf",
+        "terraform": "governance/azure-lighthouse/terraform/main.tf",
         "bicep": "governance/azure-lighthouse/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12480,7 +12480,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/guide/azure-sandbox/azure-sandbox",
       "entry_points": {
-        "terraform": "governance/azure-sandbox/main.tf",
+        "terraform": "governance/azure-sandbox/terraform/main.tf",
         "bicep": "governance/azure-sandbox/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/azure-sandbox/azure-sandbox",
@@ -12492,7 +12492,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/cost-management-billing/cost-management-billing-overview",
       "entry_points": {
-        "terraform": "governance/cost-management/main.tf",
+        "terraform": "governance/cost-management/terraform/main.tf",
         "bicep": "governance/cost-management/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12503,7 +12503,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/enterprise-scale/architecture",
       "entry_points": {
-        "terraform": "governance/enterprise-scale-landing-zone/main.tf",
+        "terraform": "governance/enterprise-scale-landing-zone/terraform/main.tf",
         "bicep": "governance/enterprise-scale-landing-zone/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12514,7 +12514,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/exemption-structure",
       "entry_points": {
-        "terraform": "governance/policy-exemptions/main.tf",
+        "terraform": "governance/policy-exemptions/terraform/main.tf",
         "bicep": "governance/policy-exemptions/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12525,7 +12525,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring",
       "entry_points": {
-        "terraform": "reliability/health-endpoint-monitoring/main.tf",
+        "terraform": "reliability/health-endpoint-monitoring/terraform/main.tf",
         "bicep": "reliability/health-endpoint-monitoring/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring",
@@ -12537,7 +12537,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/cyclecloud/overview",
       "entry_points": {
-        "terraform": "hpc/cyclecloud-hpc/main.tf",
+        "terraform": "hpc/cyclecloud-hpc/terraform/main.tf",
         "bicep": "hpc/cyclecloud-hpc/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12548,7 +12548,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/azure-arc/kubernetes/overview",
       "entry_points": {
-        "terraform": "hybrid/arc-enabled-kubernetes/main.tf",
+        "terraform": "hybrid/arc-enabled-kubernetes/terraform/main.tf",
         "bicep": "hybrid/arc-enabled-kubernetes/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12559,7 +12559,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/arc-hybrid-kubernetes",
       "entry_points": {
-        "terraform": "industry/azure-arc/main.tf",
+        "terraform": "industry/azure-arc/terraform/main.tf",
         "bicep": "industry/azure-arc/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/arc-hybrid-kubernetes",
@@ -12571,7 +12571,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-stack-hci-baseline",
       "entry_points": {
-        "terraform": "hybrid/azure-stack-hci/main.tf",
+        "terraform": "hybrid/azure-stack-hci/terraform/main.tf",
         "bicep": "hybrid/azure-stack-hci/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-local-baseline",
@@ -12584,7 +12584,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-vmware-solution-foundation-landing-zone",
       "entry_points": {
-        "terraform": "hybrid/azure-vmware-solution/main.tf",
+        "terraform": "hybrid/azure-vmware-solution/terraform/main.tf",
         "bicep": "hybrid/azure-vmware-solution/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/azure-vmware-solution/strategy",
@@ -12597,7 +12597,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/orbital/overview",
       "entry_points": {
-        "terraform": "industry/azure-orbital/main.tf",
+        "terraform": "industry/azure-orbital/terraform/main.tf",
         "bicep": "industry/azure-orbital/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12608,7 +12608,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/iot-hub/iot-concepts-and-iot-hub",
       "entry_points": {
-        "terraform": "industry/connected-factory-iiot/main.tf",
+        "terraform": "industry/connected-factory-iiot/terraform/main.tf",
         "bicep": "industry/connected-factory-iiot/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12619,7 +12619,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/industries/finance",
       "entry_points": {
-        "terraform": "industry/finance-payment-fraud/main.tf",
+        "terraform": "industry/finance-payment-fraud/terraform/main.tf",
         "bicep": "industry/finance-payment-fraud/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12630,7 +12630,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/gaming/azure/reference-architectures/multiplayer",
       "entry_points": {
-        "terraform": "industry/gaming-backend/main.tf",
+        "terraform": "industry/gaming-backend/terraform/main.tf",
         "bicep": "industry/gaming-backend/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/gaming/azure",
@@ -12643,7 +12643,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/healthcare-apis/healthcare-apis-overview",
       "entry_points": {
-        "terraform": "industry/healthcare-apis-fhir/main.tf",
+        "terraform": "industry/healthcare-apis-fhir/terraform/main.tf",
         "bicep": "industry/healthcare-apis-fhir/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12654,7 +12654,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/iot",
       "entry_points": {
-        "terraform": "industry/iot-hub-architecture/main.tf",
+        "terraform": "industry/iot-hub-architecture/terraform/main.tf",
         "bicep": "industry/iot-hub-architecture/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/iot/iot-introduction",
@@ -12667,7 +12667,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/iot-dps/about-iot-dps",
       "entry_points": {
-        "terraform": "industry/iot-hub-dps/main.tf",
+        "terraform": "industry/iot-hub-dps/terraform/main.tf",
         "bicep": "industry/iot-hub-dps/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12678,7 +12678,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/industries/retail",
       "entry_points": {
-        "terraform": "industry/retail-personalization/main.tf",
+        "terraform": "industry/retail-personalization/terraform/main.tf",
         "bicep": "industry/retail-personalization/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12689,7 +12689,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/sap/sap-overview",
       "entry_points": {
-        "terraform": "industry/sap-on-azure/main.tf",
+        "terraform": "industry/sap-on-azure/terraform/main.tf",
         "bicep": "industry/sap-on-azure/bicep/main.bicep"
       },
       "canonical_url": "https://azure.microsoft.com/en-us/solutions/sap",
@@ -12702,7 +12702,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/industry/financial-services/architecture/swift-on-azure-vsrx-content",
       "entry_points": {
-        "terraform": "industry/swift-on-azure/main.tf",
+        "terraform": "industry/swift-on-azure/terraform/main.tf",
         "bicep": "industry/swift-on-azure/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12713,7 +12713,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway",
       "entry_points": {
-        "terraform": "integration/api-gateway-application-gateway/main.tf",
+        "terraform": "integration/api-gateway-application-gateway/terraform/main.tf",
         "bicep": "integration/api-gateway-application-gateway/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway",
@@ -12725,7 +12725,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/integration/app-gateway-internal-api-management-function",
       "entry_points": {
-        "terraform": "integration/apim-developer-portal/main.tf",
+        "terraform": "integration/apim-developer-portal/terraform/main.tf",
         "bicep": "integration/apim-developer-portal/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/integration/app-gateway-internal-api-management-function",
@@ -12737,7 +12737,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/data-share/overview",
       "entry_points": {
-        "terraform": "integration/data-share/main.tf",
+        "terraform": "integration/data-share/terraform/main.tf",
         "bicep": "integration/data-share/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12748,7 +12748,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven",
       "entry_points": {
-        "terraform": "integration/event-driven-architecture/main.tf",
+        "terraform": "integration/event-driven-architecture/terraform/main.tf",
         "bicep": "integration/event-driven-architecture/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven",
@@ -12760,7 +12760,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven",
       "entry_points": {
-        "terraform": "integration/event-grid-driven/main.tf",
+        "terraform": "integration/event-grid-driven/terraform/main.tf",
         "bicep": "integration/event-grid-driven/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven",
@@ -12772,7 +12772,7 @@
       "origin": "custom",
       "source": null,
       "entry_points": {
-        "terraform": "integration/event-hubs-functions-performance/main.tf",
+        "terraform": "integration/event-hubs-functions-performance/terraform/main.tf",
         "bicep": "integration/event-hubs-functions-performance/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12783,7 +12783,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/event-hubs/schema-registry-overview",
       "entry_points": {
-        "terraform": "integration/event-hubs-schema-registry/main.tf",
+        "terraform": "integration/event-hubs-schema-registry/terraform/main.tf",
         "bicep": "integration/event-hubs-schema-registry/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12794,7 +12794,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/enterprise-integration/basic-enterprise-integration",
       "entry_points": {
-        "terraform": "integration/logic-apps-enterprise/main.tf",
+        "terraform": "integration/logic-apps-enterprise/terraform/main.tf",
         "bicep": "integration/logic-apps-enterprise/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/enterprise-integration/basic-enterprise-integration",
@@ -12806,7 +12806,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/notification-hubs/notification-hubs-push-notification-overview",
       "entry_points": {
-        "terraform": "integration/notification-hubs-mobile-push/main.tf",
+        "terraform": "integration/notification-hubs-mobile-push/terraform/main.tf",
         "bicep": "integration/notification-hubs-mobile-push/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12817,7 +12817,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/serverless/web-app",
       "entry_points": {
-        "terraform": "integration/serverless-api/main.tf",
+        "terraform": "integration/serverless-api/terraform/main.tf",
         "bicep": "integration/serverless-api/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-get-started",
@@ -12830,7 +12830,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues",
       "entry_points": {
-        "terraform": "integration/service-bus-dlq/main.tf",
+        "terraform": "integration/service-bus-dlq/terraform/main.tf",
         "bicep": "integration/service-bus-dlq/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12841,7 +12841,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/enterprise-integration/queues-events",
       "entry_points": {
-        "terraform": "integration/service-bus-messaging/main.tf",
+        "terraform": "integration/service-bus-messaging/terraform/main.tf",
         "bicep": "integration/service-bus-messaging/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/integration/queues-events",
@@ -12854,7 +12854,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-premium-messaging",
       "entry_points": {
-        "terraform": "integration/service-bus-premium/main.tf",
+        "terraform": "integration/service-bus-premium/terraform/main.tf",
         "bicep": "integration/service-bus-premium/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12865,7 +12865,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction",
       "entry_points": {
-        "terraform": "security/microsoft-defender-for-cloud/main.tf",
+        "terraform": "security/microsoft-defender-for-cloud/terraform/main.tf",
         "bicep": "security/microsoft-defender-for-cloud/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction",
@@ -12878,7 +12878,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/multi-region",
       "entry_points": {
-        "terraform": "reliability/multi-region-active-active/main.tf",
+        "terraform": "reliability/multi-region-active-active/terraform/main.tf",
         "bicep": "reliability/multi-region-active-active/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant",
@@ -12891,7 +12891,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/application-gateway/ingress-controller-overview",
       "entry_points": {
-        "terraform": "networking/agic-aks/main.tf",
+        "terraform": "networking/agic-aks/terraform/main.tf",
         "bicep": "networking/agic-aks/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12902,7 +12902,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview",
       "entry_points": {
-        "terraform": "networking/ddos-protection/main.tf",
+        "terraform": "networking/ddos-protection/terraform/main.tf",
         "bicep": "networking/ddos-protection/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12913,7 +12913,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-coexist-resource-manager",
       "entry_points": {
-        "terraform": "networking/expressroute-vpn-failover/main.tf",
+        "terraform": "networking/expressroute-vpn-failover/terraform/main.tf",
         "bicep": "networking/expressroute-vpn-failover/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12924,7 +12924,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/firewall/premium-features",
       "entry_points": {
-        "terraform": "networking/firewall-premium/main.tf",
+        "terraform": "networking/firewall-premium/terraform/main.tf",
         "bicep": "networking/firewall-premium/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12935,7 +12935,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/frontdoor/private-link",
       "entry_points": {
-        "terraform": "networking/front-door-private-link/main.tf",
+        "terraform": "networking/front-door-private-link/terraform/main.tf",
         "bicep": "networking/front-door-private-link/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12946,7 +12946,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/firewall-application-gateway",
       "entry_points": {
-        "terraform": "networking/front-door-waf/main.tf",
+        "terraform": "networking/front-door-waf/terraform/main.tf",
         "bicep": "networking/front-door-waf/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/firewall-application-gateway",
@@ -12959,7 +12959,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke",
       "entry_points": {
-        "terraform": "networking/hub-spoke-topology/main.tf",
+        "terraform": "networking/hub-spoke-topology/terraform/main.tf",
         "bicep": "networking/hub-spoke-topology/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke",
@@ -12971,7 +12971,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/ipv6-architecture",
       "entry_points": {
-        "terraform": "networking/ipv6-dual-stack/main.tf",
+        "terraform": "networking/ipv6-dual-stack/terraform/main.tf",
         "bicep": "networking/ipv6-dual-stack/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/ipv6-architecture",
@@ -12983,7 +12983,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/nat-gateway/nat-overview",
       "entry_points": {
-        "terraform": "networking/nat-gateway-secure-egress/main.tf",
+        "terraform": "networking/nat-gateway-secure-egress/terraform/main.tf",
         "bicep": "networking/nat-gateway-secure-egress/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -12994,7 +12994,7 @@
       "origin": "custom",
       "source": null,
       "entry_points": {
-        "terraform": "networking/network-security-module/main.tf",
+        "terraform": "networking/network-security-module/terraform/main.tf",
         "bicep": "networking/network-security-module/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -13005,7 +13005,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview",
       "entry_points": {
-        "terraform": "networking/network-watcher/main.tf",
+        "terraform": "networking/network-watcher/terraform/main.tf",
         "bicep": "networking/network-watcher/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -13016,7 +13016,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network",
       "entry_points": {
-        "terraform": "networking/private-endpoint-hub/main.tf",
+        "terraform": "networking/private-endpoint-hub/terraform/main.tf",
         "bicep": "networking/private-endpoint-hub/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network",
@@ -13028,7 +13028,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview",
       "entry_points": {
-        "terraform": "networking/private-link-service/main.tf",
+        "terraform": "networking/private-link-service/terraform/main.tf",
         "bicep": "networking/private-link-service/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -13039,7 +13039,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/secure-vnet-dmz",
       "entry_points": {
-        "terraform": "networking/secure-hybrid-network/main.tf",
+        "terraform": "networking/secure-hybrid-network/terraform/main.tf",
         "bicep": "networking/secure-hybrid-network/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/secure-vnet-dmz",
@@ -13051,7 +13051,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about",
       "entry_points": {
-        "terraform": "networking/virtual-wan-hub-spoke/main.tf",
+        "terraform": "networking/virtual-wan-hub-spoke/terraform/main.tf",
         "bicep": "networking/virtual-wan-hub-spoke/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -13062,7 +13062,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network",
       "entry_points": {
-        "terraform": "networking/private-endpoint-hub/main.tf",
+        "terraform": "networking/private-endpoint-hub/terraform/main.tf",
         "bicep": "networking/private-endpoint-hub/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network",
@@ -13074,7 +13074,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp",
       "entry_points": {
-        "terraform": "reliability/deployment-stamps/main.tf",
+        "terraform": "reliability/deployment-stamps/terraform/main.tf",
         "bicep": "reliability/deployment-stamps/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp",
@@ -13086,7 +13086,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro",
       "entry_points": {
-        "terraform": "reliability/mission-critical-baseline/main.tf",
+        "terraform": "reliability/mission-critical-baseline/terraform/main.tf",
         "bicep": "reliability/mission-critical-baseline/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/well-architected/mission-critical/mission-critical-overview",
@@ -13099,7 +13099,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro",
       "entry_points": {
-        "terraform": "reliability/mission-critical-web/main.tf",
+        "terraform": "reliability/mission-critical-web/terraform/main.tf",
         "bicep": "reliability/mission-critical-web/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/well-architected/mission-critical/mission-critical-overview",
@@ -13112,7 +13112,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard",
       "entry_points": {
-        "terraform": "ai-ml/responsible-ai-dashboard/main.tf",
+        "terraform": "ai-ml/responsible-ai-dashboard/terraform/main.tf",
         "bicep": "ai-ml/responsible-ai-dashboard/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard",
@@ -13124,7 +13124,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/defender-for-iot/organizations/overview",
       "entry_points": {
-        "terraform": "security/defender-for-iot/main.tf",
+        "terraform": "security/defender-for-iot/terraform/main.tf",
         "bicep": "security/defender-for-iot/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -13135,7 +13135,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/active-directory-b2c/overview",
       "entry_points": {
-        "terraform": "security/entra-external-id-b2c/main.tf",
+        "terraform": "security/entra-external-id-b2c/terraform/main.tf",
         "bicep": "security/entra-external-id-b2c/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -13146,7 +13146,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/key-vault/general/overview",
       "entry_points": {
-        "terraform": "security/key-vault-managed-hsm/main.tf",
+        "terraform": "security/key-vault-managed-hsm/terraform/main.tf",
         "bicep": "security/key-vault-managed-hsm/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -13157,7 +13157,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/active-directory/workload-identities/workload-identity-federation",
       "entry_points": {
-        "terraform": "security/managed-identity-federation/main.tf",
+        "terraform": "security/managed-identity-federation/terraform/main.tf",
         "bicep": "security/managed-identity-federation/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -13168,7 +13168,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-configure",
       "entry_points": {
-        "terraform": "security/pim/main.tf",
+        "terraform": "security/pim/terraform/main.tf",
         "bicep": "security/pim/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure",
@@ -13181,7 +13181,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-configure",
       "entry_points": {
-        "terraform": "security/pim-conditional-access/main.tf",
+        "terraform": "security/pim-conditional-access/terraform/main.tf",
         "bicep": "security/pim-conditional-access/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -13192,7 +13192,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/guide/security/security-start-here",
       "entry_points": {
-        "terraform": "security/zero-trust-access/main.tf",
+        "terraform": "security/zero-trust-access/terraform/main.tf",
         "bicep": "security/zero-trust-access/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/security/security-get-started",
@@ -13205,7 +13205,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/application-gateway-before-azure-firewall",
       "entry_points": {
-        "terraform": "security/zero-trust-network-firewall/main.tf",
+        "terraform": "security/zero-trust-network-firewall/terraform/main.tf",
         "bicep": "security/zero-trust-network-firewall/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/application-gateway-before-azure-firewall",
@@ -13217,7 +13217,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/site-recovery/avs-tutorial-prepare-azure",
       "entry_points": {
-        "terraform": "disaster-recovery/site-recovery-avs/main.tf",
+        "terraform": "disaster-recovery/site-recovery-avs/terraform/main.tf",
         "bicep": "disaster-recovery/site-recovery-avs/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/site-recovery/avs-tutorial-prepare-azure",
@@ -13230,7 +13230,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/industry/sovereignty/slz-overview",
       "entry_points": {
-        "terraform": "governance/sovereign-landing-zone/main.tf",
+        "terraform": "governance/sovereign-landing-zone/terraform/main.tf",
         "bicep": "governance/sovereign-landing-zone/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds",
@@ -13243,7 +13243,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview",
       "entry_points": {
-        "terraform": "storage/storage-lifecycle-mgmt/main.tf",
+        "terraform": "storage/storage-lifecycle-mgmt/terraform/main.tf",
         "bicep": "storage/storage-lifecycle-mgmt/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -13254,7 +13254,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-redundancy",
       "entry_points": {
-        "terraform": "storage/managed-disks-zrs/main.tf",
+        "terraform": "storage/managed-disks-zrs/terraform/main.tf",
         "bicep": "storage/managed-disks-zrs/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-redundancy",
@@ -13267,7 +13267,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/azure-netapp-files/cross-region-replication-introduction",
       "entry_points": {
-        "terraform": "storage/netapp-cross-region/main.tf",
+        "terraform": "storage/netapp-cross-region/terraform/main.tf",
         "bicep": "storage/netapp-cross-region/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-netapp-files/replication",
@@ -13280,7 +13280,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/networking/hub-spoke-vwan-architecture",
       "entry_points": {
-        "terraform": "networking/virtual-wan/main.tf",
+        "terraform": "networking/virtual-wan/terraform/main.tf",
         "bicep": "networking/virtual-wan/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke-virtual-wan-architecture",
@@ -13293,7 +13293,7 @@
       "origin": "unspecified",
       "source": "https://learn.microsoft.com/en-us/azure/well-architected",
       "entry_points": {
-        "terraform": "governance/waf-governance/main.tf",
+        "terraform": "governance/waf-governance/terraform/main.tf",
         "bicep": "governance/waf-governance/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/well-architected",
@@ -13306,7 +13306,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/api-center/overview",
       "entry_points": {
-        "terraform": "web/api-center/main.tf",
+        "terraform": "web/api-center/terraform/main.tf",
         "bicep": "web/api-center/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -13317,7 +13317,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/ag-overview",
       "entry_points": {
-        "terraform": "web/app-gateway-waf-v2/main.tf",
+        "terraform": "web/app-gateway-waf-v2/terraform/main.tf",
         "bicep": "web/app-gateway-waf-v2/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -13328,7 +13328,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview",
       "entry_points": {
-        "terraform": "web/app-service-autoscale/main.tf",
+        "terraform": "web/app-service-autoscale/terraform/main.tf",
         "bicep": "web/app-service-autoscale/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -13339,7 +13339,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant",
       "entry_points": {
-        "terraform": "web/app-service-landing-zone/main.tf",
+        "terraform": "web/app-service-landing-zone/terraform/main.tf",
         "bicep": "web/app-service-landing-zone/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant",
@@ -13351,7 +13351,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/basic-web-app",
       "entry_points": {
-        "terraform": "web/basic-web-application/main.tf",
+        "terraform": "web/basic-web-application/terraform/main.tf",
         "bicep": "web/basic-web-application/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/basic-web-app",
@@ -13364,7 +13364,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/file-storage/moodle-azure-netapp-files",
       "entry_points": {
-        "terraform": "web/moodle-netapp-files/main.tf",
+        "terraform": "web/moodle-netapp-files/terraform/main.tf",
         "bicep": "web/moodle-netapp-files/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/file-storage/moodle-azure-netapp-files",
@@ -13376,7 +13376,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/guides/multi-region-app-service/multi-region-app-service",
       "entry_points": {
-        "terraform": "web/multi-region-web-app/main.tf",
+        "terraform": "web/multi-region-web-app/terraform/main.tf",
         "bicep": "web/multi-region-web-app/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/guides/multi-region-app-service/multi-region-app-service",
@@ -13388,7 +13388,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/azure-signalr/signalr-overview",
       "entry_points": {
-        "terraform": "web/signalr-realtime/main.tf",
+        "terraform": "web/signalr-realtime/terraform/main.tf",
         "bicep": "web/signalr-realtime/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -13399,7 +13399,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/static-web-apps/overview",
       "entry_points": {
-        "terraform": "web/static-web-apps-cdn/main.tf",
+        "terraform": "web/static-web-apps-cdn/terraform/main.tf",
         "bicep": "web/static-web-apps-cdn/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -13410,7 +13410,7 @@
       "origin": "custom",
       "source": "https://learn.microsoft.com/en-us/azure/static-web-apps/overview",
       "entry_points": {
-        "terraform": "web/static-web-apps-hybrid/main.tf",
+        "terraform": "web/static-web-apps-hybrid/terraform/main.tf",
         "bicep": "web/static-web-apps-hybrid/bicep/main.bicep"
       },
       "source_status": "custom"
@@ -13421,7 +13421,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/static-web-app-with-api",
       "entry_points": {
-        "terraform": "web/static-website/main.tf",
+        "terraform": "web/static-website/terraform/main.tf",
         "bicep": "web/static-website/bicep/main.bicep"
       },
       "http_status": 404,
@@ -13442,7 +13442,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-container",
       "entry_points": {
-        "terraform": "web/wordpress-aks/main.tf",
+        "terraform": "web/wordpress-aks/terraform/main.tf",
         "bicep": "web/wordpress-aks/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-container",
@@ -13454,7 +13454,7 @@
       "origin": "azure-architecture-center",
       "source": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-app-service",
       "entry_points": {
-        "terraform": "web/wordpress-app-service/main.tf",
+        "terraform": "web/wordpress-app-service/terraform/main.tf",
         "bicep": "web/wordpress-app-service/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-app-service",

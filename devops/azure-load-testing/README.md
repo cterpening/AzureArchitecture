@@ -1,5 +1,7 @@
 # Pattern #104 — Azure Load Testing
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Bicep](AVM_Bicep/).
+
 ## Overview
 
 Deploys an **Azure Load Testing** service instance with a storage account for hosting JMX test scripts and a Log Analytics workspace for observability. The deploying identity receives the **Load Test Contributor** role for managing test runs.
@@ -26,7 +28,7 @@ Deploys an **Azure Load Testing** service instance with a storage account for ho
 
 ```hcl
 module "load_testing" {
-  source       = "./devops/azure-load-testing"
+  source       = "./devops/azure-load-testing/terraform"
   project_name = "myproject"
   environment  = "dev"
   owner        = "perf-team"

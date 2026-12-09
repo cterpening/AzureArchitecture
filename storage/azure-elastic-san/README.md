@@ -1,5 +1,7 @@
 # Azure Elastic SAN
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Bicep](AVM_Bicep/).
+
 Pattern #238 — Deploy an Azure Elastic SAN with a Premium_LRS SKU, a volume group with platform-managed encryption, and a 256 GiB iSCSI volume.
 
 ## Resources
@@ -14,9 +16,9 @@ Pattern #238 — Deploy an Azure Elastic SAN with a Premium_LRS SKU, a volume gr
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## CAF Tags

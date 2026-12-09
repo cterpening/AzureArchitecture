@@ -50,13 +50,13 @@ When explicitly enabled, the LLM diagnostic permits message capture up to 4,096 
 Use the existing provider identity, subscription and workspace when reviewing these IDs. In the examples, set `APIM_ID` and `WORKSPACE_ID` to full Azure resource IDs. Inspect a plan after import. Only import a resource that actually exists and whose ownership you intend to transfer.
 
 ```sh
-terraform import -var-file=terraform.tfvars 'azapi_resource.monitor_logger[0]' \
+terraform -chdir=terraform import -var-file=terraform.tfvars 'azapi_resource.monitor_logger[0]' \
   "$APIM_ID/loggers/azuremonitor?api-version=2024-05-01"
-terraform import -var-file=terraform.tfvars 'azapi_resource.llm_diagnostic[0]' \
+terraform -chdir=terraform import -var-file=terraform.tfvars 'azapi_resource.llm_diagnostic[0]' \
   "$APIM_ID/apis/azure-openai/diagnostics/azuremonitor?api-version=2025-03-01-preview"
-terraform import -var-file=terraform.tfvars azurerm_api_management_api_operation.chat \
+terraform -chdir=terraform import -var-file=terraform.tfvars azurerm_api_management_api_operation.chat \
   "$APIM_ID/apis/azure-openai/operations/chatcompletions_create"
-terraform import -var-file=terraform.tfvars 'azurerm_log_analytics_saved_search.gateway["usage"]' \
+terraform -chdir=terraform import -var-file=terraform.tfvars 'azurerm_log_analytics_saved_search.gateway["usage"]' \
   "$WORKSPACE_ID/savedSearches/openai-usage"
 ```
 

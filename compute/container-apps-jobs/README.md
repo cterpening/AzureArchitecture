@@ -1,5 +1,7 @@
 # Pattern #102 — Azure Container Apps Jobs
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Scheduled and event-driven Container App Jobs pattern for batch processing, data pipelines,
@@ -18,7 +20,7 @@ Compute
 
 ## Implementation Status
 
-| Layer     | Terraform (`main.tf`) | Bicep (`bicep/main.bicep`) |
+| Layer     | Terraform (`terraform/main.tf`) | Bicep (`bicep/main.bicep`) |
 |-----------|:---------------------:|:--------------------------:|
 | IaC       | ✅                    | ✅                         |
 | README    | ✅                    | ✅                         |

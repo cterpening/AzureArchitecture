@@ -6,7 +6,7 @@ An authorized caller supplies a brief. The Flask API retrieves up to five indexe
 
 1. Prepare the baseline chat infrastructure and populate its `documents` Search index with `id`, `title` and `content` fields. The chat UI also uses `url`. Export reads the indexed text directly. Each authorized export caller must have permission to read the entire indexed corpus. If sources have different access policies, add security trimming based on the verified caller before using such an index.
 2. Register a single-tenant Microsoft Entra API that accepts v2 access tokens, uses the application ID URI `api://<client-id>` and exposes the app role `Documents.Generate`. Assign that role to the intended caller. For a user-operated CLI, configure the API's delegated permission and grant/preauthorize it for the sign-in client as needed. For unattended runs, assign the app role to the client service principal. The registration's client ID is the token audience. [Entra application roles](https://learn.microsoft.com/entra/identity-platform/howto-add-app-roles-in-apps)
-3. For Terraform, set `document_export_audience` to the client ID and review `terraform plan`. For Bicep, add `param documentExportAudience = '<client-id>'` to a copy of the [workload parameters](bicep/workload.bicepparam) with `deployWorkload = true` and preview it using the [Bicep deployment guide](bicep/README.md). Both entry points leave export disabled when the audience is empty. Network and monitoring settings continue to follow the baseline.
+3. For Terraform, set `document_export_audience` to the client ID and review `terraform -chdir=terraform plan`. For Bicep, add `param documentExportAudience = '<client-id>'` to a copy of the [workload parameters](bicep/workload.bicepparam) with `deployWorkload = true` and preview it using the [Bicep deployment guide](bicep/README.md). Both entry points leave export disabled when the audience is empty. Network and monitoring settings continue to follow the baseline.
 4. Deploy the Flask files in [examples](examples/) with the updated [requirements](examples/requirements.txt). Bicep grants the web identity Storage Blob Data Contributor on the output container. Terraform uses the baseline identity's existing account-level Storage Blob Data Contributor grant. Supply your deployer access to the blob endpoint when Terraform operates in private mode. The application uses the blob endpoint from the template and signs requests with its Entra credential.
 
 To disable export for an existing deployment, review the plan first. Terraform can plan deletion of the container and its files. Preserve required documents before applying. Incremental Bicep deployments can leave the existing container and role assignment behind after removing the app settings. Apply the workload's retention and deletion policy to cached exports and retained blob versions.
@@ -35,15 +35,15 @@ This variant uses the baseline's text Search index, Azure OpenAI JSON mode and p
 
 The December 9 correction sets the Blob Data Contributor assignment explicitly on the `generated-documents` container in the emitted ARM template. Earlier templates could grant that role to the app identity across the resource group. Before upgrading an enabled deployment, list that identity's direct assignments at the resource-group scope and compare the assignment ID with the earlier export deployment record. Have the role owner coordinate removal of the confirmed overbroad assignment and apply the corrected template. An incremental ARM deployment can leave the old assignment in place. Verify that the app can write generated documents and has no unintended write access to sibling containers.
 
-On December 9, 2026, Python 3.11.15 tests exercised the real Search, OpenAI and Blob SDKs against loopback HTTP services using a locally signed token. The suite checked the Word package, its cited text, rejection of invented IDs and quotes, callers with missing roles, replay isolation, concurrent uploads and storage failures. A sample downloaded through the route opened in Microsoft Word and rendered on one US Letter page. Four Terraform 1.13.5 mock plans and four Bicep 0.49.2 contract tests covered default-off and enabled resources. AzureRM 3.117.1 reported existing deprecation warnings. No Azure resources were deployed. [Application tests](examples/tests/test_word_export.py) · [Terraform tests](tests/model-selection.tftest.hcl) · [Bicep tests](bicep/tests/validate.py)
+On December 9, 2026, Python 3.11.15 tests exercised the real Search, OpenAI and Blob SDKs against loopback HTTP services using a locally signed token. The suite checked the Word package, its cited text, rejection of invented IDs and quotes, callers with missing roles, replay isolation, concurrent uploads and storage failures. A sample downloaded through the route opened in Microsoft Word and rendered on one US Letter page. Four Terraform 1.13.5 mock plans and four Bicep 0.49.2 contract tests covered default-off and enabled resources. AzureRM 3.117.1 reported existing deprecation warnings. No Azure resources were deployed. [Application tests](examples/tests/test_word_export.py) · [Terraform tests](terraform/tests/model-selection.tftest.hcl) · [Bicep tests](bicep/tests/validate.py)
 
 ```sh
 python -m pip install -r examples/requirements.txt
 python -m unittest discover -s examples/tests -v
-terraform init -backend=false
-terraform fmt -check -recursive
-terraform validate
-terraform test
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform fmt -check -recursive
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 python bicep/tests/validate.py --bicep bicep
 ```
 

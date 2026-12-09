@@ -1,5 +1,7 @@
 # Azure NAT Gateway Secure Egress
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 Deterministic, secure outbound internet connectivity for private workloads using **Azure NAT Gateway**. All egress traffic from private subnets flows through a static public IP address (or prefix), enabling allowlisting by external partners while ensuring no inbound internet traffic reaches the workload. Azure Bastion provides SSH/RDP access without exposing management ports to the internet.
@@ -92,13 +94,15 @@ public_ip_prefix_length = 31
 ```
 
 ```bash
-cd networking/nat-gateway-secure-egress
+cd networking/nat-gateway-secure-egress/terraform
 terraform init
 terraform plan
 terraform apply
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az group create --name rg-myworkload-prod --location eastus

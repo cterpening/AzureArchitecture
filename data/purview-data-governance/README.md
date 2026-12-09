@@ -1,5 +1,7 @@
 # Microsoft Purview Data Governance
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Enterprise data governance platform using Microsoft Purview to scan, classify, and catalog data assets across Azure Storage, SQL, and other data sources. Provides a unified data map, glossary, and lineage tracking.
@@ -43,7 +45,7 @@ Enterprise data governance platform using Microsoft Purview to scan, classify, a
 ## Usage
 
 ```bash
-cd data/purview-data-governance
+cd data/purview-data-governance/terraform
 terraform init
 terraform apply -var="project_name=myproj" -var="environment=dev"
 ```

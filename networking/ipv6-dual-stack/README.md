@@ -1,5 +1,7 @@
 # Private IPv6 hub-and-spoke foundation
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 The `networking` catalog entry records passing local Terraform and Bicep checks for the peering, subnet rules, diagnostics and optional probe configuration. Azure sandbox deployment is unverified.
 
 Build one regional hub and one spoke that exchange IPv4 and IPv6 traffic over Azure VNet peering. The optional lab places a private Debian VM on each side. Each VM connects to the other VM’s SSH service over both address families and reports the result through managed boot diagnostics.
@@ -36,22 +38,22 @@ Subnet default outbound access is disabled. Workloads that need internet updates
 
 Use either implementation in its own dedicated resource group. Running both against the same resources creates conflicting ownership. For an authenticated preview, select the intended Azure subscription and use a principal permitted to read the deployment scope and preview the resources. Deployment needs permissions for Network, Operational Insights, Insights diagnostics, and Compute if probes are enabled. Terraform creates the group and requires subscription-level group creation permission. Bicep targets an existing group and leaves its ownership and tags with the caller.
 
-**Terraform** uses [main.tf](main.tf) and [terraform.tfvars.example](terraform.tfvars.example). Offline validation uses Terraform 1.11 or later and AzureRM 4.58.0. From this starter directory run:
+**Terraform** uses [main.tf](terraform/main.tf) and [terraform.tfvars.example](terraform/terraform.tfvars.example). Offline validation uses Terraform 1.11 or later and AzureRM 4.58.0. From this starter directory run:
 
 ```sh
-terraform fmt -check -recursive
-terraform init -backend=false
-terraform validate
-terraform test
+terraform -chdir=terraform fmt -check -recursive
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
 ```
 
 For an authenticated preview, copy the example inputs, select the active subscription for AzureRM 4, and run a plan. To include both probes, set the key before running the plan. The key must be an OpenSSH RSA **public** key of at least 2048 bits.
 
 ```sh
-cp terraform.tfvars.example terraform.tfvars
+cp terraform/terraform.tfvars.example terraform/terraform.tfvars
 export ARM_SUBSCRIPTION_ID="$(az account show --query id -o tsv)"
 # Optional: export TF_VAR_probe_ssh_public_key="$(cat ~/.ssh/id_rsa.pub)"
-terraform plan
+terraform -chdir=terraform plan
 ```
 
 **Bicep** uses [main.bicep](bicep/main.bicep) and [parameters.example.json](bicep/parameters.example.json). Run the local compiler and snapshot tests from the starter directory with Python 3 and the standalone Bicep CLI on PATH. For an authenticated preview, supply your existing test group.
@@ -78,7 +80,7 @@ done
 
 If data is missing, first check both peering states, NIC addresses, guest startup and the two subnet NSGs. The probe tests TCP/22 between the named VMs. It does not exercise internet routes, load balancing, or hybrid transit. [Probe implementation](probe.py)
 
-Peering data transfer and ingested or retained logs can incur charges. The optional VMs and disks incur additional charges. For a dedicated Terraform deployment, review `terraform plan -destroy`, then use `terraform destroy` with the original state and variables. For a dedicated Bicep test group, verify it contains only lab resources before removing it with `az group delete --name "$RG"`.
+Peering data transfer and ingested or retained logs can incur charges. The optional VMs and disks incur additional charges. For a dedicated Terraform deployment, review `terraform -chdir=terraform plan -destroy`, then use `terraform -chdir=terraform destroy` with the original state and variables. For a dedicated Bicep test group, verify it contains only lab resources before removing it with `az group delete --name "$RG"`.
 
 ## Terraform with Azure Verified Modules
 

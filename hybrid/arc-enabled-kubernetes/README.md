@@ -1,5 +1,7 @@
 # Pattern #105 — Azure Arc-Enabled Kubernetes
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Bicep](AVM_Bicep/).
+
 ## Overview
 
 Onboards an existing Kubernetes cluster (on-premises, edge, or other cloud) to **Azure Arc** and installs the **Flux GitOps extension** for declarative configuration management. Diagnostic settings stream audit and guard logs to Log Analytics.
@@ -27,7 +29,7 @@ Onboards an existing Kubernetes cluster (on-premises, edge, or other cloud) to *
 
 ```hcl
 module "arc_kubernetes" {
-  source                       = "./hybrid/arc-enabled-kubernetes"
+  source                       = "./hybrid/arc-enabled-kubernetes/terraform"
   project_name                 = "myproject"
   environment                  = "prod"
   location                     = "eastus"

@@ -1,5 +1,7 @@
 # Azure Blueprints
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Pattern #171 — Governance scaffolding with Azure Blueprints (historical Blueprint guidance).
 
 ## Overview
@@ -12,7 +14,7 @@ Azure Blueprints enables repeatable deployment of compliant environments by bund
 |---|---|
 | Blueprint definition | Bicep module / Terraform module |
 | Blueprint artifacts | Bicep resource / Terraform resource |
-| Blueprint assignment | `az deployment` / `terraform apply` |
+| Blueprint assignment | `az deployment` / `terraform -chdir=terraform apply` |
 | Resource group locks | Bicep `lock` / `azurerm_management_lock` |
 
 ## Resources Deployed

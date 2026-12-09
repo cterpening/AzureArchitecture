@@ -1,5 +1,7 @@
 # Azure Logic Apps Enterprise Integration
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Implements the [Azure Logic Apps Enterprise Integration](https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-enterprise-integration-overview) pattern — Logic Apps Standard (workflow service) with Service Bus topics for event-driven orchestration, Integration Account for B2B/EDI/XML scenarios, and managed identity RBAC for Service Bus access.
@@ -50,13 +52,15 @@ Implements the [Azure Logic Apps Enterprise Integration](https://learn.microsoft
 ## Usage — Terraform
 
 ```bash
-cd integration/logic-apps-enterprise
+cd integration/logic-apps-enterprise/terraform
 terraform init
 terraform plan -var="project_name=mylogic" -var="environment=dev"
 terraform apply -var="project_name=mylogic" -var="environment=dev"
 ```
 
 ## Usage — Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az group create --name rg-mylogic-dev --location eastus

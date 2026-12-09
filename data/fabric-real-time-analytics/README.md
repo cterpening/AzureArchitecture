@@ -1,5 +1,7 @@
 # Real-time Analytics with Microsoft Fabric
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 **Pattern #261** | Category: `data` | CAF-compliant
 
 ## Overview
@@ -46,9 +48,9 @@ Event Producers → Event Hubs (Standard, 4 partitions)
 ## Usage
 
 ```bash
-terraform init
-terraform plan -var="environment=prod" -var="owner=data-team"
-terraform apply
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var="environment=prod" -var="owner=data-team"
+terraform -chdir=terraform apply
 ```
 
 ## Variables

@@ -1,5 +1,7 @@
 # Azure Functions Premium — Event-Driven Serverless
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 Production-grade serverless compute using **Azure Functions Premium (Elastic Premium) plan** with VNet integration, no cold starts, and Service Bus queue triggers. Premium plan eliminates cold start latency, enables VNet integration for private resource access, and supports larger instances (up to 14 GB RAM) compared to Consumption plan.
@@ -52,7 +54,7 @@ Storage Account ← Functions runtime (bindings, durable state)
 ## Usage
 
 ```bash
-cd compute/functions-premium-event-driven
+cd compute/functions-premium-event-driven/terraform
 terraform init
 terraform apply -var project_name=myfunction -var environment=dev
 ```

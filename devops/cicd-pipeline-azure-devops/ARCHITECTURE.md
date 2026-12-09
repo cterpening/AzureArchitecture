@@ -357,7 +357,7 @@ Step 3: Full rollout to 100%
 ### Terraform Module Structure
 
 ```
-devops/cicd-pipeline-azure-devops/
+devops/cicd-pipeline-azure-devops/terraform/
 ├── main.tf                 # Provider configuration
 ├── locals.tf              # Local values and transformations
 ├── variables.tf           # Input variables

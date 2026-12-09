@@ -1,5 +1,7 @@
 # Azure Batch
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #193 — Large-scale parallel and HPC workloads with Azure Batch.
 
 ## Overview

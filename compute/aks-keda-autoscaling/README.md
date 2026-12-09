@@ -1,5 +1,7 @@
 # Azure Kubernetes Service with KEDA Autoscaling
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 Event-driven autoscaling for containerised workloads on AKS using the **Kubernetes Event-Driven Autoscaler (KEDA)**. KEDA scales deployments to zero when queues are empty and ramps up pods in response to queue depth, blob counts, or other event sources — reducing cost while handling burst loads seamlessly.
@@ -80,13 +82,15 @@ workload_max_nodes = 10
 ```
 
 ```bash
-cd compute/aks-keda-autoscaling
+cd compute/aks-keda-autoscaling/terraform
 terraform init
 terraform plan -var-file=terraform.tfvars.example
 terraform apply -var-file=terraform.tfvars.example
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az group create --name rg-kedademo-dev --location eastus

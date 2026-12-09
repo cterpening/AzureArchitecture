@@ -1,5 +1,7 @@
 # Azure Chaos Studio
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Pattern #166 — Resilience testing via chaos engineering using Azure Chaos Studio.
 
 ## Overview
@@ -25,10 +27,10 @@ Azure Chaos Studio helps you measure, understand, and improve resilience of clou
 
 ### Terraform
 ```bash
-cp terraform.tfvars.example terraform.tfvars
-terraform init
-terraform plan
-terraform apply
+cp terraform/terraform.tfvars.example terraform/terraform.tfvars
+terraform -chdir=terraform init
+terraform -chdir=terraform plan
+terraform -chdir=terraform apply
 ```
 
 ### Bicep
@@ -47,7 +49,7 @@ az deployment group create \
 
 With monitoring enabled, Terraform sends ExperimentOrchestration logs from the deployed Chaos experiment to the workspace. If an earlier configuration already managed `azurerm_monitor_diagnostic_setting.main[0]`, inspect the plan before updating. Changing the target resource ID can replace the managed diagnostic setting. [Azure Monitor resource log index](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)
 
-Run `terraform init -backend=false`, `terraform validate` and `terraform test` locally. The diagnostic mock plans use Terraform CLI 1.11 or newer for plan-time ID overrides.
+Run `terraform -chdir=terraform init -backend=false`, `terraform -chdir=terraform validate` and `terraform -chdir=terraform test` locally. The diagnostic mock plans use Terraform CLI 1.11 or newer for plan-time ID overrides.
 
 ## AVM compatibility
 

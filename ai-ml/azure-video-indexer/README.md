@@ -1,5 +1,7 @@
 # Azure Video Indexer
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Pattern #182 — AI-powered video analysis with speech, faces, topics, and sentiment.
 
 

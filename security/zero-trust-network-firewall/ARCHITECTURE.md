@@ -308,7 +308,7 @@ variable "idps_mode" {
 }
 ```
 
-Or set `idps_mode = "Deny"` in `terraform.tfvars`.
+Or set `idps_mode = "Deny"` in `terraform/terraform.tfvars`.
 
 ---
 

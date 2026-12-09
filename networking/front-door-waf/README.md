@@ -1,5 +1,7 @@
 # Azure Front Door + WAF Global Ingress
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Implements the [Azure Front Door with Web Application Firewall](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/firewall-application-gateway) global ingress pattern — Azure Front Door Premium with WAF Prevention mode, origin health probing, HTTPS-only routing, Bot Manager rule set, custom rate-limit rules, and diagnostic logs to Log Analytics.
@@ -50,13 +52,15 @@ Implements the [Azure Front Door with Web Application Firewall](https://learn.mi
 ## Usage — Terraform
 
 ```bash
-cd networking/front-door-waf
+cd networking/front-door-waf/terraform
 terraform init
 terraform plan -var="project_name=myapp" -var="environment=prod"
 terraform apply -var="project_name=myapp" -var="environment=prod"
 ```
 
 ## Usage — Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az group create --name rg-myapp-prod --location eastus

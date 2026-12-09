@@ -1,5 +1,7 @@
 # Azure Monitor SIEM (Microsoft Sentinel)
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Bicep](AVM_Bicep/).
+
 Pattern #251 — Deploy Microsoft Sentinel on a Log Analytics workspace with 90-day retention for cloud-native SIEM and SOAR.
 
 ## Resources

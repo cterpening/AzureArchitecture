@@ -18,7 +18,8 @@ def starter_dirs(repo):
         if not filename or path.parts[0].startswith(("_", ".")):
             continue
         if path.name == "main.tf":
-            dirs.add(repo / path.parent)
+            directory = path.parent
+            dirs.add(repo / (directory.parent if directory.name == "terraform" else directory))
         elif path.name == "main.bicep" and path.parent.name == "bicep":
             dirs.add(repo / path.parent.parent)
     return sorted(dirs)
@@ -34,7 +35,8 @@ def check(command, directory, env):
 
 
 def validate(directory, fix_fmt):
-    terraform = (directory / "main.tf").is_file()
+    module = directory / "terraform" if (directory / "terraform/main.tf").is_file() else directory
+    terraform = (module / "main.tf").is_file()
     template = directory / "bicep" / "main.bicep"
     if not terraform and not template.is_file():
         print(f"No starter entry point in {directory}", file=sys.stderr)
@@ -45,12 +47,12 @@ def validate(directory, fix_fmt):
         env = dict(os.environ, TF_DATA_DIR=str(Path(scratch) / "terraform"))
         if terraform:
             fmt = ["terraform", "fmt", "-recursive"]
-            results.append(check(fmt if fix_fmt else fmt + ["-check"], directory, env))
+            results.append(check(fmt if fix_fmt else fmt + ["-check"], module, env))
             initialized = check(["terraform", "init", "-backend=false", "-input=false",
-                                 "-lockfile=readonly"], directory, env)
+                                 "-lockfile=readonly"], module, env)
             results.append(initialized)
             if initialized:
-                results.append(check(["terraform", "validate"], directory, env))
+                results.append(check(["terraform", "validate"], module, env))
         if template.is_file():
             compiler = [shutil.which("bicep"), "build"] if shutil.which("bicep") else ["az", "bicep", "build", "--file"]
             modules = sorted((template.parent / "modules").glob("*.bicep"))

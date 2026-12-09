@@ -1,5 +1,7 @@
 # Azure Notification Hubs
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 Pattern #216 — Azure Notification Hubs for multi-platform push notifications at scale.
 
 ## Resources Deployed
@@ -12,9 +14,9 @@ Pattern #216 — Azure Notification Hubs for multi-platform push notifications a
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## AVM compatibility

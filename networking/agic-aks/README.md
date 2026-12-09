@@ -1,5 +1,7 @@
 # Azure Application Gateway Ingress Controller (AGIC) on AKS
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 AKS cluster with the AGIC add-on enabled, linking to a WAF_v2 Application Gateway. Kubernetes Ingress resources are automatically translated to App Gateway rules by the AGIC controller.
 
@@ -29,7 +31,7 @@ An AKS cluster with Azure CNI networking uses the `ingress_application_gateway` 
 
 ## Usage
 ```bash
-cd networking/agic-aks
+cd networking/agic-aks/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```

@@ -1,5 +1,7 @@
 # Azure Static Web Apps (Hybrid Rendering)
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 Azure Static Web Apps (Standard SKU) configured for hybrid rendering — combining static pre-rendered content with server-side rendered (SSR) API routes. Supports staging environments and custom domains.
 
@@ -27,7 +29,7 @@ A Static Web Apps instance in the Standard SKU is deployed. Standard tier enable
 
 ## Usage
 ```bash
-cd web/static-web-apps-hybrid
+cd web/static-web-apps-hybrid/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```

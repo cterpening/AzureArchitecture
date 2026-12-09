@@ -1,6 +1,8 @@
 # Azure Container Apps Jobs
 
-**Category** compute. The base starter creates a manually triggered Container Apps job. An optional scheduled job mirrors MongoDB Atlas data into Fabric. Both infrastructure paths have local tests. [Terraform](azure-container-apps-jobs.tf) · [Bicep](bicep/main.bicep) · [Architecture](ARCHITECTURE.md)
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
+**Category** compute. The base starter creates a manually triggered Container Apps job. An optional scheduled job mirrors MongoDB Atlas data into Fabric. Both infrastructure paths have local tests. [Terraform](terraform/azure-container-apps-jobs.tf) · [Bicep](bicep/main.bicep) · [Architecture](ARCHITECTURE.md)
 
 The [Atlas-to-Fabric setup and recovery guide](examples/atlas-mirror/README.md) covers identity, Key Vault, initial copy, change-stream replay, deployment previews and verification.
 
@@ -15,9 +17,9 @@ The [Atlas-to-Fabric setup and recovery guide](examples/atlas-mirror/README.md) 
 ## Usage
 
 ```bash
-terraform init -backend=false
-terraform validate
-terraform plan
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan
 ```
 
 ## Terraform with Azure Verified Modules

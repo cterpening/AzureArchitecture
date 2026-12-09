@@ -53,6 +53,8 @@ Storage Account
 
 ## Usage
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ### Submit a rendering job (Python SDK)
 
 ```python

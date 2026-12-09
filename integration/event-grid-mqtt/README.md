@@ -1,5 +1,7 @@
 # Azure Event Grid MQTT Namespace — IoT Messaging Pattern
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 Azure Event Grid MQTT Namespace provides a fully-managed MQTT v3.1.1 and v5.0 broker for IoT device messaging. This pattern deploys a namespace with topic spaces, client groups, permission bindings, and Event Hubs for downstream telemetry processing.
 
@@ -49,7 +51,7 @@ IoT Devices (MQTT v3.1.1 / v5.0)
 
 ### Terraform
 ```bash
-cd integration/event-grid-mqtt
+cd integration/event-grid-mqtt/terraform
 terraform init
 terraform fmt
 terraform validate
@@ -58,6 +60,8 @@ terraform apply tfplan
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 ```bash
 az deployment group create \
   --resource-group rg-eg-mqtt-prod \

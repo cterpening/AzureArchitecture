@@ -51,19 +51,19 @@ Example: `web/basic-web-application`, `integration/event-driven-architecture`.
   - Reference: [CAF abbreviations](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/resource-abbreviations)
 - [ ] Use `local.common_tags` on every resource
 - [ ] Use `azurerm_resource_group.main.location` and `.name` — never hardcode
-- [ ] Add diagnostic settings in `monitoring.tf` for each resource that supports them
+- [ ] Add diagnostic settings in `terraform/monitoring.tf` for each resource that supports them
 - [ ] Add an `rbac.tf` for any role assignments
-- [ ] Update `variables.tf` with architecture-specific variables
-- [ ] Update `outputs.tf` with architecture-specific outputs (mark sensitive values)
-- [ ] Update `terraform.tfvars.example` with architecture-specific examples
+- [ ] Update `terraform/variables.tf` with architecture-specific variables
+- [ ] Update `terraform/outputs.tf` with architecture-specific outputs (mark sensitive values)
+- [ ] Update `terraform/terraform.tfvars.example` with architecture-specific examples
 - [ ] Pin the azurerm provider to the minor version you tested (e.g. `~> 3.116`)
 
 ### Validation
 
 ```powershell
-terraform fmt -recursive
-terraform init -backend=false
-terraform validate
+terraform -chdir=terraform fmt -recursive
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
 ```
 
 ---
@@ -113,4 +113,4 @@ az bicep build --file bicep/main.bicep
 - [ ] `catalog/azure-architecture-catalog.yaml` status set to `implemented`
 - [ ] Root `README.md` index table updated with ✅
 - [ ] No secrets, subscription IDs, or tenant IDs committed
-- [ ] `terraform.tfvars` and `bicep/parameters.json` are in `.gitignore`
+- [ ] `terraform/terraform.tfvars` and `bicep/parameters.json` are in `.gitignore`

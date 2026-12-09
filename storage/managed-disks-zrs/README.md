@@ -1,5 +1,7 @@
 # Azure Managed Disks ZRS
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #255 — Deploy zone-redundant managed disks (Premium_ZRS) for OS and data volumes that survive availability zone failures.
 
 ## Resources
@@ -20,7 +22,7 @@ Each variant provisions an empty 128 GiB disk named `disk-os-zrs-<environment>` 
 
 | Variant | Run from | Scope and local verification |
 | --- | --- | --- |
-| Original Terraform | [Starter root](main.tf) | Creates its resource group and includes an optional workspace and identity. The repository audit runs default and monitoring-off mock plans. |
+| Original Terraform | [terraform/](terraform/) | Creates its resource group and includes an optional workspace and identity. The repository audit runs default and monitoring-off mock plans. |
 | Original Bicep | [bicep](bicep/main.bicep) | Deploys the two disks in an existing resource group. Both default and customized disk snapshots were compared with AVM Bicep. |
 | AVM Terraform | [AVM_Terraform](AVM_Terraform/main.tf) | Uses the published disk module for each disk. Three credential-free mock plans cover the default, monitoring off with a customized environment, and a 60-day workspace. |
 | AVM Bicep | [AVM_Bicep](AVM_Bicep/main.bicep) | Uses the published disk module twice at resource-group scope. The Bicep check compares disk IDs, sizes, SKU, zones, location, tags and creation options with the original. |

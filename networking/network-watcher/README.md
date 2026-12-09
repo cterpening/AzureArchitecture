@@ -1,5 +1,7 @@
 # Azure Network Watcher
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 Azure Network Watcher with virtual network flow logs and optional Traffic Analytics. Captures network traffic metadata to a storage account and forwards enriched analytics to Log Analytics for visualisation.
 
@@ -31,12 +33,12 @@ A Network Watcher instance is provisioned (one per region per subscription). The
 ## Usage
 ```bash
 cd networking/network-watcher
-cp terraform.tfvars.example terraform.tfvars
-terraform init && terraform validate && terraform plan
+cp terraform/terraform.tfvars.example terraform/terraform.tfvars
+terraform -chdir=terraform init && terraform -chdir=terraform validate && terraform -chdir=terraform plan
 ```
 
 ## Customisation
-- Terraform uses AzureRM 4.58 or later in the 4.x series. Set `ARM_SUBSCRIPTION_ID` for a live plan and run `terraform init -upgrade` when moving from 3.x.
+- Terraform uses AzureRM 4.58 or later in the 4.x series. Set `ARM_SUBSCRIPTION_ID` for a live plan and run `terraform -chdir=terraform init -upgrade` when moving from 3.x.
 - For an existing NSG flow log, set `use_existing_nsg_flow_log = true` before upgrading. Review the migration plan before switching targets. [Microsoft migration guide](https://learn.microsoft.com/azure/network-watcher/nsg-flow-logs-migrate)
 - Reduce `interval_in_minutes` to 10 (minimum) for near-real-time analytics
 - Enable IP geolocation enrichment in Traffic Analytics settings

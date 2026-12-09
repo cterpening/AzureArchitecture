@@ -1,5 +1,7 @@
 # Azure Private DNS Zones
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Centralized Private DNS Zones deployment for Azure Private Link resolution. Creates a hub-spoke VNet topology with zones for Blob, SQL Database, Key Vault, AI Search, and Container Registry, linked to both hub and spoke VNets for seamless private endpoint DNS resolution across the network.
@@ -12,7 +14,7 @@ Centralized Private DNS Zones deployment for Azure Private Link resolution. Crea
 
 | Implementation | Working directory | Verification |
 |---|---|---|
-| Original Terraform | [Starter root](main.tf) | Workspace on/off mock plans |
+| Original Terraform | [terraform/](terraform/) | Workspace on/off mock plans |
 | AVM Terraform | [AVM_Terraform](AVM_Terraform/) | Two mock plans verify the five default zones, both VNet link targets, disabled auto-registration, and a custom zone with monitoring off |
 | Original Bicep | [bicep](bicep/) | Reference snapshots for default, custom and empty zone lists |
 | AVM Bicep | [AVM_Bicep](AVM_Bicep/) | Same resource IDs, tags, routing and DNS link properties, and deployment outputs in all three snapshots |
@@ -70,13 +72,15 @@ From `AVM_Bicep/`, run `python tests/validate.py --bicep <path-to-bicep>` with B
 ### Terraform
 
 ```bash
-cd networking/private-dns-zones
+cd networking/private-dns-zones/terraform
 terraform init
 terraform plan -var-file=terraform.tfvars.example
 terraform apply -var-file=terraform.tfvars.example
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az deployment group create \

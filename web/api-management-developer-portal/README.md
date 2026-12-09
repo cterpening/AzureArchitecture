@@ -1,5 +1,7 @@
 # Azure API Management Developer Portal
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 Pattern #191 — API Management with self-hosted developer portal for API discovery and testing.
 
 ## Overview

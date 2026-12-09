@@ -1,5 +1,7 @@
 # Azure Bastion
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Azure Bastion (Basic SKU) providing secure RDP/SSH connectivity to VMs without exposing public IP addresses. Deployed in a dedicated `AzureBastionSubnet` (/26 minimum) with a Standard Public IP, alongside an isolated VM workload subnet protected by an NSG denying inbound internet traffic.
@@ -67,13 +69,15 @@ Azure Bastion (Basic SKU) providing secure RDP/SSH connectivity to VMs without e
 ### Terraform
 
 ```bash
-cd networking/azure-bastion
+cd networking/azure-bastion/terraform
 terraform init
 terraform plan -var-file=terraform.tfvars.example
 terraform apply -var-file=terraform.tfvars.example
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 
 ```bash
 az deployment group create \

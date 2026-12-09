@@ -1,5 +1,7 @@
 # Modern Analytics with Azure Databricks
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 The [taxi streaming and Delta ETL guide](../databricks-delta-lake/taxi-stream/README.md) covers the optional versioned job, two Event Hubs feeds, independent checkpoints, neighborhood serving tables, and the local Spark/Cosmos replay test.
 
 **Pattern #263** | Category: `data` | CAF-compliant
@@ -53,9 +55,9 @@ Source Systems
 ## Usage
 
 ```bash
-terraform init
-terraform plan -var="environment=prod" -var="owner=data-engineering"
-terraform apply
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var="environment=prod" -var="owner=data-engineering"
+terraform -chdir=terraform apply
 ```
 
 ## Variables

@@ -1,5 +1,7 @@
 # Azure Kubernetes Fleet Manager
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
+
 ## Overview
 
 Deploys an **Azure Kubernetes Fleet Manager** hub cluster used to orchestrate updates, workload placement, and configuration propagation across multiple AKS member clusters. The Fleet Manager acts as a control plane for multi-cluster Kubernetes operations without exposing application workloads directly.
@@ -27,9 +29,9 @@ Resource Group
 ### Terraform
 
 ```hcl
-terraform init
-terraform plan -var="project_name=myfleet"
-terraform apply -var="project_name=myfleet" \
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var="project_name=myfleet"
+terraform -chdir=terraform apply -var="project_name=myfleet" \
   -var='member_cluster_ids=["/subscriptions/.../resourceGroups/.../providers/Microsoft.ContainerService/managedClusters/aks1"]'
 ```
 

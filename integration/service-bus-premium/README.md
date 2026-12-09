@@ -1,5 +1,7 @@
 # Pattern #106 — Azure Service Bus Premium (Sessions + Dead-Letter)
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 
 Deploys an **Azure Service Bus Premium** namespace with session-enabled queues, dead-letter configuration, a pub/sub topic with subscription, and full diagnostic logging. Premium SKU provides dedicated capacity, network isolation readiness, and large message support.
@@ -29,7 +31,7 @@ Deploys an **Azure Service Bus Premium** namespace with session-enabled queues, 
 
 ```hcl
 module "service_bus" {
-  source       = "./integration/service-bus-premium"
+  source       = "./integration/service-bus-premium/terraform"
   project_name = "myproject"
   environment  = "prod"
   location     = "eastus"

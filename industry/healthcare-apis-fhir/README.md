@@ -1,5 +1,7 @@
 # Azure Healthcare APIs (FHIR)
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Bicep](AVM_Bicep/).
+
 ## Summary
 
 Deploys an Azure Health Data Services workspace, an R4 FHIR service, a DICOM service, bulk-export storage, a Premium Key Vault and FHIR audit logging. [Azure Health Data Services](https://learn.microsoft.com/en-us/azure/healthcare-apis/healthcare-apis-overview)
@@ -48,9 +50,9 @@ Deploys an Azure Health Data Services workspace, an R4 FHIR service, a DICOM ser
 
 ```bash
 cd industry/healthcare-apis-fhir
-terraform init
-terraform plan -var="project_name=myfhir" -var="environment=dev"
-terraform apply -var="project_name=myfhir" -var="environment=dev"
+terraform -chdir=terraform init
+terraform -chdir=terraform plan -var="project_name=myfhir" -var="environment=dev"
+terraform -chdir=terraform apply -var="project_name=myfhir" -var="environment=dev"
 ```
 
 ## Security Considerations
@@ -80,7 +82,7 @@ The FHIR endpoint uses both the workspace and service names. The Terraform outpu
 
 Both entry points configure the export account and grant the FHIR managed identity Storage Blob Data Contributor on that account. The caller also needs the FHIR Data Exporter application role. On an approved instance, retrieve the capability statement from the output URL's `/metadata` endpoint, then export synthetic data and verify the resulting blobs. [Microsoft export configuration](https://learn.microsoft.com/en-us/azure/healthcare-apis/fhir/configure-export-data)
 
-The Terraform suite exercises a short existing name and an overlength configuration. Two Bicep snapshots check the endpoint, export account and role scope. Run `terraform test` after backend-disabled initialization and `python bicep/tests/validate.py --bicep bicep` from this starter.
+The Terraform suite exercises a short existing name and an overlength configuration. Two Bicep snapshots check the endpoint, export account and role scope. Run `terraform -chdir=terraform test` after backend-disabled initialization and `python bicep/tests/validate.py --bicep bicep` from this starter.
 
 ## Bicep with Azure Verified Modules
 

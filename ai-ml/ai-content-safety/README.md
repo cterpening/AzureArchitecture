@@ -1,5 +1,7 @@
 # Azure AI Content Safety — Responsible AI Moderation Pattern
 
+Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
+
 ## Overview
 Azure AI Content Safety provides text and image moderation APIs to detect harmful content (hate speech, violence, sexual content, self-harm). This pattern deploys Content Safety with private endpoint isolation, paired with Azure OpenAI for a complete moderation pipeline.
 
@@ -51,7 +53,7 @@ Log Analytics Workspace
 
 ### Terraform
 ```bash
-cd ai-ml/ai-content-safety
+cd ai-ml/ai-content-safety/terraform
 terraform init
 terraform fmt
 terraform validate
@@ -60,6 +62,8 @@ terraform apply tfplan
 ```
 
 ### Bicep
+
+Run this example from the starter folder containing this README.
 ```bash
 az deployment group create \
   --resource-group rg-acs-safe-prod \
