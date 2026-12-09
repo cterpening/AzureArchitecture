@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "projectName": { "value": "dualstack" },
+    "environment": { "value": "dev" },
+    "location": { "value": "eastus" },
+    "ipv4Cidr": { "value": "10.42.0.0/16" },
+    "ipv6Cidr": { "value": "fd42:617a:7572::/48" },
+    "enableMonitoring": { "value": true },
+    "tags": { "value": { "Owner": "network-platform" } }
+  }
+}

@@ -1,0 +1,9 @@
+project_name      = "dualstack"
+environment       = "dev"
+location          = "eastus"
+ipv4_cidr         = "10.42.0.0/16"
+ipv6_cidr         = "fd42:617a:7572::/48"
+enable_monitoring = true
+tags              = { Owner = "network-platform" }
+
+# To add both private endpoint VMs, set TF_VAR_probe_ssh_public_key to your OpenSSH RSA public key.
