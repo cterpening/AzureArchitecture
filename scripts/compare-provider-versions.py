@@ -69,8 +69,9 @@ def run(cli, args, work, data):
 def check(cli, root, files, seed, declaration, temp):
     result = dict(root=root.as_posix(), validate="not-run", mock="not-run", diagnostics=[])
     with tempfile.TemporaryDirectory(dir=temp) as directory:
-        work = Path(directory)
-        audit.input_sha256(root, files, work)
+        checkout = Path(directory)
+        audit.input_sha256(root, files, checkout)
+        work = checkout / root
         (work / "zz_candidate_override.tf").write_text(declaration, encoding="utf-8")
         lock = seed / ".terraform.lock.hcl"
         shutil.copy(lock, work)

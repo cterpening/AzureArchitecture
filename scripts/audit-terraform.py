@@ -138,6 +138,18 @@ def tracked_roots():
             if parent in roots:
                 contents[parent].append(path)
                 break
+    tracked = set(files)
+    for root, owned in contents.items():
+        # A starter may share checked-in scripts and templates with a sibling.
+        # Copy only literal, tracked file inputs; Terraform diagnoses missing files.
+        dependencies = set()
+        for config in (p for p in owned if p.parent == root and p.suffix == ".tf"):
+            for raw in re.findall(r'\b(?:file|filebase64|filesha256|templatefile)\(\s*"\$\{path\.module\}/([^"$\r\n]+)"',
+                                  (REPO / config).read_text(encoding="utf-8-sig")):
+                candidate = Path(os.path.normpath(root / raw))
+                if candidate in tracked and not candidate.is_relative_to(root):
+                    dependencies.add(candidate)
+        owned.extend(sorted(dependencies))
     return contents
 
 
@@ -228,14 +240,14 @@ def aks_mock_targets(work, errors, graph):
     return sorted(leaves), sorted(excluded)
 
 
-def input_sha256(root, files, destination=None):
+def input_sha256(root, files, checkout=None):
     """Fingerprint the inputs in a checkout and optionally copy the same bytes for testing."""
     digest = hashlib.sha256()
     for path in sorted(files):
-        relative = path.relative_to(root)
+        relative = Path(os.path.relpath(path, root))
         content = (REPO / path).read_bytes()
-        if destination is not None:
-            dest = destination / relative
+        if checkout is not None:
+            dest = checkout / path
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(content)
         if path.suffix not in (".md", ".bicep", ".png", ".svg") and "bicep" not in path.parts:
@@ -248,8 +260,9 @@ def check(root, files, temp, cli, plugin_dir):
     # worker only. Each root keeps its own lock, module data and backend metadata.
     mirror = str(plugin_dir) if plugin_dir else None
     with tempfile.TemporaryDirectory(dir=temp) as work:
-        work = Path(work)
-        fingerprint = input_sha256(root, files, work)
+        checkout = Path(work)
+        fingerprint = input_sha256(root, files, checkout)
+        work = checkout / root
         env = {k: v for k, v in os.environ.items() if not k.startswith(("ARM_", "TF_CLI_ARGS", "TF_VAR_"))}
         data = work / ".terraform"
         env.update(TF_IN_AUTOMATION="1", TF_INPUT="0", CHECKPOINT_DISABLE="1", TF_DATA_DIR=str(data))
