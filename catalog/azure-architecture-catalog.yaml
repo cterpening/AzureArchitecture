@@ -5055,8 +5055,8 @@ entries:
     category: hybrid
     path: hybrid/arc-data-services
     source: https://learn.microsoft.com/en-us/azure/azure-arc/data/overview
-    description: Arc Data Controller with Log Analytics, supporting Arc SQL MI and Arc PostgreSQL on any Kubernetes.
-    tags: [arc, data-services, sql-mi, postgresql, hybrid, terraform, bicep, caf]
+    description: Directly connected data controller on a prepared Arc-enabled Kubernetes cluster, with an existing custom location and optional log upload.
+    tags: [arc, data-services, sql-mi, hybrid, terraform, bicep, caf]
   - id: entra-external-id
     pattern: 235
     name: Microsoft Entra External ID (B2C)

@@ -14,6 +14,7 @@ Every open article now has a proposed implementation or acceptance check in its 
 
 | Workload | Inputs needed for live verification |
 | --- | --- |
+| Arc data services | Select a prepared Arc-enabled cluster and its registered custom location. Compare the installed data extension with the Kubernetes profile, then confirm readiness and delivery of any requested telemetry. [Direct controller](hybrid/arc-data-services/README.md) |
 | Moodle | Supply a private gallery image and ingress, the approved NFS subnet and a test database. Validate boot-time mount enforcement, shared course files and coordinated recovery across MySQL and NetApp Files. [Two-node Moodle and acceptance checks](web/moodle-netapp-files/README.md) |
 | SQL write-through and media playback | Use an authorized SQL and Managed Redis target to verify service identities, network isolation and recovery under load. For media alerts, supply a Fabric workspace, Event Hubs connection, notification recipient and representative latency targets. [Write-through caching](database/write-through-redis-sql/README.md) · [Media observability](data/fabric-real-time-analytics/MEDIA_OBSERVABILITY.md) |
 | Mainframe restore and conversion | A closed test generation, LRECL, code page, file layout, verified SFTP host key and a mainframe owner to confirm the restored bytes can be allocated and consumed correctly. Agree on retention before storing enterprise records. [SFTP archive and replication](storage/storage-lifecycle-mgmt/examples/mainframe/README.md) |

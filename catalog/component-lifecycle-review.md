@@ -1,6 +1,6 @@
 # Starter component lifecycle review
 
-Reviewed December 8, 2026. These are the outcomes of the lifecycle checks across 269 starter folders. The [starter validation log](../STARTER_REFRESH_LOG.md) records the local tests and migration notes. The [initial findings](https://github.com/cterpening/AzureArchitecture/blob/6b102537/catalog/component-lifecycle-review.md) preserve the original settings and Microsoft references for comparison.
+The initial December 8, 2026 review covered 269 starter folders. The December 9 follow-ups below record the additional checks and fixes. The [starter validation log](../STARTER_REFRESH_LOG.md) records the local tests and migration notes. The [initial findings](https://github.com/cterpening/AzureArchitecture/blob/6b102537/catalog/component-lifecycle-review.md) preserve the original settings and Microsoft references for comparison.
 
 ## Hosting, runtimes and images
 
@@ -28,6 +28,8 @@ Reviewed December 8, 2026. These are the outcomes of the lifecycle checks across
 | Azure Maps and Blueprints | Both Maps entry points accept Gen2 only. Blueprints provides governance scaffolding and documents the phased retirement ending January 31, 2027. [Azure Maps](../industry/azure-maps/README.md) · [Blueprints](../governance/azure-blueprints/README.md) |
 
 ## ARM schema changes
+
+Azure Arc-enabled PostgreSQL retired in July 2025 and indirectly connected Arc SQL Managed Instance retired in September 2025. The Arc starter uses direct connectivity, the `2026-01-01` data controller API and the installed extension’s actual Kubernetes profile. [Arc starter](../hybrid/arc-data-services/README.md) · [PostgreSQL retirement](https://learn.microsoft.com/en-us/azure/azure-arc/data/what-is-azure-arc-enabled-postgresql) · [SQL connectivity](https://learn.microsoft.com/en-us/azure/azure-arc/data/connectivity)
 
 Resource Graph shared queries use the published `2024-04-01` API in both languages. The Health Data Services workspace, FHIR and DICOM Bicep declarations use `2024-03-31`. Local regression tests check valid resource names, the FHIR audience, export destination and storage grant. [Shared queries](https://learn.microsoft.com/en-us/azure/templates/microsoft.resourcegraph/2024-04-01/queries) · [Health starter](../industry/healthcare-apis-fhir/README.md)
 
