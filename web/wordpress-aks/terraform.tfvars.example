@@ -1,0 +1,8 @@
+resource_group_name        = "rg-wordpress-aks"
+name_prefix                = "wpakschange"
+vault_name                 = "kv-wp-aks-change"
+owner                      = "web-team"
+cost_center                = "engineering"
+private_endpoint_subnet_id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-aks/providers/Microsoft.Network/virtualNetworks/vnet-aks/subnets/private-endpoints"
+aks_oidc_issuer_url        = "https://example.invalid/replace-with-actual-issuer/"
+# Supply TF_VAR_mysql_admin_password in memory.
