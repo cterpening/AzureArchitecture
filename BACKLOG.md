@@ -10,6 +10,8 @@ The [Maximo readiness guide](compute/azure-red-hat-openshift/MAXIMO.md) covers O
 
 ## Azure Verified Modules (AVM) starter variants
 
+The [Hub-spoke Terraform pilot](networking/hub-spoke-topology/README.md#using-terraform-with-azure-verified-modules) passed four local mock plans with the published VNet module. Its catalog entry and site export report verification separately for original Terraform, original Bicep and AVM Terraform. Next, evaluate a published Bicep VNet module against the original Bicep peering and firewall behavior and its omission of workload monitoring. The public site update is pending.
+
 - [ ] Pilot this with Hub-spoke before expanding. Keep the original Terraform at the root of the architecture item and leave `bicep/` intact. Add `AVM_Bicep/` and `AVM_Terraform/` as sibling folders only where a suitable published module exists. Use runnable examples that reference pinned registry versions rather than copying upstream module source.
 - [ ] Keep one `README.md` at the root of each architecture item. List the available variants, where to run each one, and what was verified. Put variant-specific docs in a subfolder only when the setup or behavior differs.
 - [ ] Check each Hub-spoke AVM variant against the original starter's defaults and meaningful variations, including peering and the firewall opt-out in both languages. Verify Terraform's monitoring opt-out and that Bicep still provisions no monitoring. Treat AVM usage telemetry separately from workload diagnostics. Document deliberate differences. Track Bicep and Terraform verification separately; local checks are not evidence of a live Azure deployment.

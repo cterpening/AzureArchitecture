@@ -17,8 +17,13 @@ pwsh -NoProfile -File scripts/export-site-coverage.ps1 -OutputPath /path/to/cove
 ```
 
 Review and publish only the generated `coverage.js` to the public website repo.
-The export includes only the public ID, Microsoft source URL, available formats,
-and status. Private folder paths, notes, history, and code are not published.
+The export includes the public ID, Microsoft source URL, available formats, mapping
+status, and a `variants` list. Each variant has a fixed ID (`terraform`, `bicep`,
+`avm_terraform` or `avm_bicep`) and its own `verification` value. A checked-in entry
+with recorded local checks can report `offline_passed`; other available entries
+report `unverified`. The exporter omits variants with no entry point and rejects
+a catalog verification record whose entry point is missing. Private paths, notes,
+test details, and code stay in this repository.
 Missing entry files, duplicates, or noncanonical URLs stop export. A mapped
 starter has checked-in IaC; it is not deployed, fidelity-checked, or public.
 Publishing downloadable code is a separate approval and validation step.
@@ -43,7 +48,7 @@ from those checks. Do not infer parity from two files existing.
 
 | Starter | What to reconcile before claiming public coverage |
 | --- | --- |
-| Hub-spoke | The source and both formats are already mapped. The public card must still say the project code is not public. |
+| Hub-spoke | One article maps to the original Terraform and Bicep implementations and the Terraform AVM variant. The site export distinguishes their verification statuses. The [starter README](../networking/hub-spoke-topology/README.md) describes each variant and its checks. |
 | Basic App Service | The private inventory confirms a partial variant of the [current basic web app article](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/basic-web-app). A public mapping still requires review. |
 | Private Endpoint Hub | [Microsoft's Private Link guide](https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network) resolves but isn't in the current public listing by that URL. Check whether to index the guide separately; compare DNS and resolver scope before mapping. |
 | App Service Landing Zone | The [zone-redundant baseline](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant) is indexed. Both private starters passed offline Node.js 24 checks. Any future mapping should describe the outbound VNet integration and disclose the missing WAF gateway, private ingress and zone redundancy. |

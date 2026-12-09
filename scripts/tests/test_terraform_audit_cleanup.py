@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import runpy
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -29,11 +30,11 @@ class TerraformAuditCleanupTests(unittest.TestCase):
             sibling.write_text("keep")
             attempts = []
 
-            def remove(path):
+            def remove(path, **options):
                 attempts.append(path)
                 if len(attempts) == 1:
                     raise busy_directory()
-                real_remove(path)
+                real_remove(path, **options)
 
             with patch("shutil.rmtree", side_effect=remove), patch("time.sleep") as sleep:
                 with AUDIT["audit_directory"](dir=parent) as owned:
@@ -57,6 +58,16 @@ class TerraformAuditCleanupTests(unittest.TestCase):
             self.assertFalse(Path(owned).exists())
             self.assertEqual(mirror.read_bytes(), b"independent mirror entry")
             self.assertEqual(mirror.stat().st_nlink, 1)
+
+    @unittest.skipUnless(os.name == "nt", "Git pack files are read-only on Windows")
+    def test_downloaded_module_git_pack_is_cleaned_up(self):
+        with tempfile.TemporaryDirectory() as parent:
+            with AUDIT["audit_directory"](dir=parent) as owned:
+                pack = Path(owned, ".terraform/modules/hub/.git/objects/pack/example.idx")
+                pack.parent.mkdir(parents=True)
+                pack.write_bytes(b"index")
+                pack.chmod(stat.S_IREAD)
+            self.assertFalse(Path(owned).exists())
 
     def test_deferred_inner_and_outer_cleanup_preserves_native_reports(self):
         main = AUDIT["main"]

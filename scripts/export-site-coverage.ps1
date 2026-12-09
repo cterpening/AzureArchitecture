@@ -12,6 +12,10 @@ $spec = Get-Content -LiteralPath (Join-Path $root 'catalog/site-mappings.json') 
 if ($spec.schema -ne 1 -or $spec.mappings -isnot [array] -or $spec.mappings.Count -eq 0) { throw 'Unsupported coverage mapping schema.' }
 $keys = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
 $urls = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+$entryFiles = [ordered]@{
+    terraform = 'main.tf'; bicep = 'bicep/main.bicep'
+    avm_terraform = 'AVM_Terraform/main.tf'; avm_bicep = 'AVM_Bicep/main.bicep'
+}
 $records = foreach ($m in $spec.mappings | Sort-Object id) {
     if ($m.id -cnotmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$' -or -not $keys.Add($m.id)) {
         throw 'Public coverage ID must be a unique lowercase slug.'
@@ -20,6 +24,7 @@ $records = foreach ($m in $spec.mappings | Sort-Object id) {
     $source = $null
     $formats = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
     $related = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    $statuses = @{}
     foreach ($id in $m.catalog_ids) {
         if (-not $catalog.ContainsKey($id) -or -not $related.Add($id)) { throw 'Unknown or duplicate catalog ID.' }
         $entry = $catalog[$id]
@@ -30,16 +35,30 @@ $records = foreach ($m in $spec.mappings | Sort-Object id) {
         $source = $entry.Source
         if ($entry.Slug -cnotmatch '^[a-z0-9_-]+(?:/[a-z0-9_-]+)+$') { throw 'Unsafe catalog folder.' }
         $folder = Join-Path $root $entry.Slug
-        $hasTf = Test-Path -LiteralPath (Join-Path $folder 'main.tf') -PathType Leaf
-        $hasBicep = Test-Path -LiteralPath (Join-Path $folder 'bicep/main.bicep') -PathType Leaf
-        if (-not ($hasTf -or $hasBicep)) { throw 'A mapped variant has no recognized entry file.' }
-        if ($hasTf) { [void]$formats.Add('Terraform') }
-        if ($hasBicep) { [void]$formats.Add('Bicep') }
+        $found = $false
+        foreach ($variant in $entryFiles.Keys) {
+            $recorded = $entry.Verification.ContainsKey($variant)
+            if (-not (Test-Path -LiteralPath (Join-Path $folder $entryFiles[$variant]) -PathType Leaf)) {
+                if ($recorded) { throw "A verified variant has no recognized entry file." }
+                continue
+            }
+            $found = $true
+            [void]$formats.Add($(if ($variant.EndsWith('terraform')) { 'Terraform' } else { 'Bicep' }))
+            $status = if ($recorded) { $entry.Verification[$variant] } else { 'unverified' }
+            if ($status -cnotin @('offline_passed', 'unverified')) { throw 'Unknown public verification status.' }
+            # An article with several starters may claim a shared variant as verified
+            # only if every available instance has that verification.
+            if ($statuses[$variant] -ne 'unverified') { $statuses[$variant] = $status }
+        }
+        if (-not $found) { throw 'A mapped variant has no recognized entry file.' }
     }
     if (-not $urls.Add($source)) { throw 'A Microsoft article cannot have two public IDs.' }
     # This literal is the entire public contract. Never serialize catalog rows,
     # paths, internal notes, or diagnostic output into a public asset.
-    [ordered]@{id = $m.id; source = $source; formats = @($formats | Sort-Object); status = 'mapped'}
+    $variants = foreach ($variant in $entryFiles.Keys) {
+        if ($statuses.ContainsKey($variant)) { [ordered]@{id = $variant; verification = $statuses[$variant]} }
+    }
+    [ordered]@{id = $m.id; source = $source; formats = @($formats | Sort-Object); status = 'mapped'; variants = @($variants)}
 }
 $json = ConvertTo-Json -InputObject @($records) -Depth 4 -EscapeHandling EscapeHtml -Compress
 $text = [string]::Concat('window.STARTER_COVERAGE = ', $json, ';', [Environment]::NewLine)

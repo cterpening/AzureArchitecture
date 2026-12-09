@@ -262,3 +262,11 @@ The Stream Analytics starter pins AzureRM 5.16.0 and uses `enabled_metric` to ex
 With Terraform 1.13.5, the single-root `scripts/audit-terraform.py` run passed formatting, backend-disabled initialization, validation and both mock plans. Running `scripts/compare-provider-versions.py --root data/stream-analytics --candidate hashicorp/azurerm=4.58.0` also passed validation and both plans. Changing the metric category in a disposable copy failed the default assertion on 5.16.0, and the opt-out case still passed.
 
 Bicep CLI 0.49.2 compiled `data/stream-analytics/bicep/main.bicep` without warnings. The compiled template contained one streaming job with three streaming units. These checks ran locally and ship with the change. A plan against an existing Azure deployment remains open.
+
+## 2026-12-09 | Hub-spoke Terraform AVM pilot
+
+Added a separate Terraform root for the Hub-spoke pilot. It uses Azure's Virtual Network module 0.23.0 for the hub, spokes and subnets and accepts the original starter's example inputs. The root README lists the three runnable variants and explains state separation, telemetry, monitoring and cost. The catalog and site export carry an independent verification status for each variant. [Hub-spoke starter](networking/hub-spoke-topology/README.md) · [Site export](catalog/site-coverage.md)
+
+Locally ran `terraform init -backend=false`, `terraform validate` and `python tests/check_plans.py` on the AVM root with Terraform 1.12.0 and 1.13.5, AzureRM 4.58.0, AzAPI 2.14.0 and Random 3.9.1. Four plans covered subnet attachments, both peering directions, default routes and diagnostics, independent opt-outs, and a custom spoke. The checker caught a missing hub telemetry deployment in a disposable copy. The original Terraform starter passed all three mock plans. Bicep CLI 0.49.2 passed the original template and parameter checks, and the compiled template contained no workload monitoring resources.
+
+The Hub-spoke workflow runs each implementation separately. Local evidence ships in the same commit. Live routing, diagnostics delivery and Azure permissions still need a target environment. The Bicep AVM pilot and public site update remain open.

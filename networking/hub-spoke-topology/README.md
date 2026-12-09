@@ -13,16 +13,26 @@ This implementation provides a reusable hub-spoke network topology for Azure bas
 - Implementation Status: implemented
 - Solution Slug: `hub-spoke-topology`
 
-## Terraform and Bicep: what is actually provisioned
+## Choose a starter
 
-Both starters default to one hub, two spokes, subnet NSGs, bidirectional VNet
+Run one implementation per deployment. The two Terraform configurations manage their own resource group and use different state addresses for the virtual networks and subnets. For a side-by-side trial, give the AVM variant its own state and a dedicated resource group.
+
+| Implementation | Run from | Local verification |
+|---|---|---|
+| Original Terraform | [Starter root](main.tf) | Mock plans for the default topology, firewall off and monitoring off |
+| Terraform with Azure Verified Modules (AVM) | [AVM_Terraform](AVM_Terraform/) | Mock plans for the default topology, independent firewall and monitoring opt-outs, and a custom spoke |
+| Original Bicep | [bicep](bicep/) | Compiled template, two-spoke peering, conditional firewall and two parameter round trips |
+
+## What the starters provision
+
+All three starters default to one hub, two spokes, subnet NSGs, bidirectional VNet
 peering, and an enabled Standard Azure Firewall with a static public IP and
-spoke routes to the firewall. Both reserve subnets for Bastion and a virtual
+spoke routes to the firewall. They reserve subnets for Bastion and a virtual
 network gateway but **do not deploy** Bastion, VPN/ExpressRoute Gateway,
 private DNS, or a firewall policy or allow rules. The firewall's deny-by-default
 behavior means a spoke default route is not proof of working outbound traffic.
 
-| Area | Terraform | Bicep |
+| Area | Both Terraform variants | Bicep |
 |---|---|---|
 | Resource group | Creates and manages the group; location defaults to East US | Targets an existing group; location defaults to that group's location |
 | Firewall and spoke routes | Enabled by default, including the shipped example | Enabled by default, including the shipped example |
@@ -43,7 +53,7 @@ run `terraform validate`, and run `terraform test` with Terraform 1.7 or
 newer for the mock-provider tests. Run the offline Bicep regression checks with
 `python bicep/tests/validate.py`. These checks do not deploy anything or prove
 reachability, subscription quota, policy, or regional SKU/zone availability.
-The Hub-spoke GitHub Actions workflow runs both checks for changes to this starter.
+The Hub-spoke GitHub Actions workflow defines separate checks for each implementation.
 See the [starter validation checklist](../../STARTER_VALIDATION.md).
 
 ## Architecture Overview
@@ -87,7 +97,8 @@ The hub-spoke topology separates shared infrastructure from application landing 
 
 ## Prerequisites
 - Azure subscription with permissions to create networking resources
-- Terraform 1.5.0 or later OR Azure CLI with Bicep support
+- Original Terraform uses CLI 1.5 or later. The AVM variant requires Terraform 1.12 or later in the 1.x series. Use 1.13.5 to reproduce the local tests.
+- For Bicep, use Azure CLI with Bicep support.
 - Familiarity with Azure virtual networking, peering, and routing
 - Chosen non-overlapping IP address ranges for hub and spoke VNets
 - Optional: Security architecture decision on centralized egress inspection
@@ -171,6 +182,23 @@ Use the checked-in [ARM parameters example](bicep/parameters.example.json). The 
 
 ### Using Bicep
 See [bicep/README.md](bicep/README.md) for Bicep-specific deployment steps.
+
+### Using Terraform with Azure Verified Modules
+
+The AVM variant pins Azure's Virtual Network module at 0.23.0 for the hub, spokes and their subnets. Each workload subnet receives its NSG and, when the firewall is enabled, its route table through the module. The variant explicitly enables the subnet outbound-access setting to match the original Terraform starter. AzureRM resources manage the peerings, firewall, routes and diagnostics. [Pinned Virtual Network module](https://registry.terraform.io/modules/Azure/avm-res-network-virtualnetwork/azurerm/0.23.0)
+
+`enable_avm_telemetry` controls the module's usage telemetry and defaults to `false`. Independently, `enable_monitoring` defaults to `true` and sends hub and firewall diagnostics to the workspace. With the firewall off, the hub keeps its diagnostics.
+
+From the repository root, run these checks with Terraform 1.13.5 and Python 3. Initialization downloads the pinned modules and providers. The Python check runs the four Terraform mock plans and inspects the planned telemetry resources. It runs without Azure credentials.
+
+```sh
+cd networking/hub-spoke-topology/AVM_Terraform
+terraform init -backend=false
+terraform validate
+python tests/check_plans.py
+```
+
+For a live plan, configure the variant's own state, authenticate to Azure and set `ARM_SUBSCRIPTION_ID`. Copy the [Terraform example](terraform.tfvars.example) to `terraform.tfvars` **inside `AVM_Terraform/`**, edit its resource group and network settings, then run `terraform init` and `terraform plan` from that directory. The default firewall and workspace incur charges if applied. For a network-only lab, set both `enable_firewall` and `enable_monitoring` to `false`. The same directory and state are needed for the destroy preview.
 
 ## Teardown
 

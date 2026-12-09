@@ -1,7 +1,9 @@
 """Check tracked Terraform configurations in disposable copies with Git, Python and Terraform.
 
 Run from a checkout with all provider packages available through an unpacked filesystem
-mirror, or omit --plugin-dir to use Terraform's configured provider installers. Example:
+mirror, or omit --plugin-dir to use Terraform's configured provider installers.
+The Hub-spoke AVM variant also downloads pinned registry modules during init.
+Install python-hcl2 7.x to verify its module and mock-provider declarations. Example:
 
     python scripts/audit-terraform.py --plugin-dir /path/to/mirror --jobs 4 --output audit.json
 
@@ -23,6 +25,7 @@ from pathlib import Path
 import re
 import secrets
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -43,6 +46,23 @@ def cleanup_path(directory):
     return "\\\\?\\" + path
 
 
+def remove_module_git_file(function, path, failure):
+    # Git clones mark pack files read-only on Windows. Limit attribute changes
+    # to private, unlinked Git files in Terraform's installed module tree.
+    error = failure[1]
+    parts = Path(path).parts
+    if (os.name == "nt" and function is os.unlink and isinstance(error, PermissionError)
+            and any(parts[i:i + 2] == (".terraform", "modules") and ".git" in parts[i + 2:-1]
+                    for i in range(len(parts) - 2))):
+        info = os.lstat(path)
+        if (stat.S_ISREG(info.st_mode) and info.st_nlink == 1
+                and info.st_file_attributes & stat.FILE_ATTRIBUTE_READONLY):
+            os.chmod(path, stat.S_IWRITE)
+            os.unlink(path)
+            return
+    raise error
+
+
 @contextmanager
 def audit_directory(*, dir=None, prefix=None):
     """Only clean the directory created here. Cleanup must preserve the audit result."""
@@ -53,7 +73,7 @@ def audit_directory(*, dir=None, prefix=None):
         target = cleanup_path(directory)
         for delay in (0.05, 0.15, 0.4, 1.0, None):
             try:
-                shutil.rmtree(target)
+                shutil.rmtree(target, onerror=remove_module_git_file)
                 break
             except OSError as error:
                 if isinstance(error, FileNotFoundError) and not os.path.lexists(target):
@@ -198,9 +218,16 @@ def diagnostic(item):
     return result
 
 
+def starter_suites(root):
+    # Terraform loads suites from the root and its test directory. Downloaded
+    # modules may ship their own examples and tests under .terraform/modules.
+    return [path for folder in (root, root / "tests") for pattern in ("*.tftest.hcl", "*.tftest.json")
+            for path in folder.glob(pattern)]
+
+
 def mock_only(root):
-    tests = list(root.glob("*.tftest.hcl")) + list((root / "tests").glob("*.tftest.hcl"))
-    if list(root.rglob("*.tftest.json")) or list(root.glob("*.tf.json")):
+    tests = starter_suites(root)
+    if any(path.suffix == ".json" for path in tests) or list(root.glob("*.tf.json")):
         return False
     providers = set()
     for source in root.glob("*.tf"):
@@ -209,20 +236,26 @@ def mock_only(root):
         config = re.sub(r'"(?:\\.|[^"\\])*"|/\*.*?\*/|//[^\n]*|#[^\n]*',
                         lambda token: token[0] if token[0].startswith('"') else " ",
                         config, flags=re.S)
-        if re.search(r'\b(?:module\s+"|data\s+"(?:terraform_remote_state|external)")', config):
+        if re.search(r'\bdata\s+"(?:terraform_remote_state|external)"', config):
             return False
-        if re.search(r'\balias\s*=(?!=)', config):
-            # A resource's alias is ordinary input. Only a provider alias can select
-            # a second, unmocked configuration. Decline ambiguous/unparseable HCL.
+        if re.search(r'\b(?:module\s+"|alias\s*=(?!=))', config):
             try:
                 import hcl2
                 from lark.exceptions import UnexpectedInput
             except ImportError:
                 return False
             try:
-                declarations = hcl2.loads(config).get("provider", [])
-                if any("alias" in body for item in declarations for body in item.values()):
+                declarations = hcl2.loads(config)
+                if any("alias" in body for item in declarations.get("provider", []) for body in item.values()):
                     return False
+                for item in declarations.get("module", []):
+                    for module in item.values():
+                        # This release and its 0.10.0 interfaces dependency use
+                        # inherited AzAPI and Random. Any other module needs review.
+                        if (module.get("source") != "Azure/avm-res-network-virtualnetwork/azurerm"
+                                or module.get("version") != "0.23.0" or "providers" in module):
+                            return False
+                        providers.update(("azapi", "random"))
             except (UnexpectedInput, ValueError, TypeError, AttributeError):
                 return False
         providers.update(configuration_providers(config))
@@ -345,7 +378,7 @@ def check(root, files, temp, cli, plugin_dir):
         result["validate"] = "failed" if validated.returncode else "passed"
         if validated.returncode:
             return result
-        original_suites = list(work.rglob("*.tftest.hcl")) + list(work.rglob("*.tftest.json"))
+        original_suites = starter_suites(work)
         if not original_suites and root.as_posix() != "_template":
             source = "\n".join(p.read_text(encoding="utf-8-sig") for p in work.glob("*.tf"))
             shared_suite(work, root.as_posix(), source)

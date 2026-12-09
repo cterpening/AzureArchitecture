@@ -65,27 +65,43 @@ def run(cli, args, work, data):
                           encoding="utf-8", errors="replace", timeout=240)
 
 
-def check(cli, root, files, seed, declaration, temp):
+def initialize(cli, work, plugin_dir):
+    args = ["init", "-backend=false", "-input=false", "-no-color"]
+    if plugin_dir:
+        args.append(f"-plugin-dir={plugin_dir.resolve()}")
+    return run(cli, args, work, work / ".terraform")
+
+
+def check(cli, root, files, seed, declaration, temp, plugin_dir):
     result = dict(root=root.as_posix(), validate="not-run", mock="not-run", diagnostics=[])
     with audit.audit_directory(dir=temp) as directory:
         checkout = Path(directory)
         audit.input_sha256(root, files, checkout)
         work = checkout / root
         (work / "zz_candidate_override.tf").write_text(declaration, encoding="utf-8")
-        lock = seed / ".terraform.lock.hcl"
-        shutil.copy(lock, work)
+        if seed is None:
+            # Initialize real module calls inside their private checkout. The
+            # shared seeds contain only provider declarations, never child modules.
+            lock = work / ".terraform.lock.hcl"
+            lock.unlink(missing_ok=True)
+            initialized = initialize(cli, work, plugin_dir)
+            if initialized.returncode:
+                result.update(init="failed", diagnostics=[dict(severity="error", summary="Initialization failed",
+                              detail=(initialized.stderr or initialized.stdout).strip())])
+                return result
+            data = work / ".terraform"
+        else:
+            lock = seed / ".terraform.lock.hcl"
+            shutil.copy(lock, work)
+            data = seed / ".terraform"
         result["providers"] = dict(re.findall(r'provider "registry\.terraform\.io/([^"]+)" \{\s*version\s*=\s*"([^"]+)"', lock.read_text()))
-        # The provider installation is read-only during validate/test. The module directory,
-        # lockfile, fixtures and mock state are private to each root. This repository's
-        # roots have no child modules or backend declarations requiring per-root init.
-        data = seed / ".terraform"
         validation = run(cli, ["validate", "-json"], work, data)
         document = json.loads(validation.stdout)
         result["validate"] = "passed" if validation.returncode == 0 else "failed"
         result["diagnostics"] = [audit.diagnostic(d) for d in document["diagnostics"]]
         if validation.returncode:
             return result
-        original = list(work.rglob("*.tftest.hcl")) + list(work.rglob("*.tftest.json"))
+        original = audit.starter_suites(work)
         result["suite"] = "starter-specific" if original else "shared-workspace-contract"
         if not original and root.as_posix() != "_template":
             source = "\n".join(p.read_text(encoding="utf-8-sig") for p in work.glob("*.tf"))
@@ -148,18 +164,18 @@ def main():
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             for root, providers in configurations.items():
                 declaration = override(providers)
-                if declaration not in seeds:
+                has_modules = any(re.search(r'\bmodule\s+"', source.read_text(encoding="utf-8-sig"))
+                                  for source in (audit.REPO / root).glob("*.tf"))
+                if not has_modules and declaration not in seeds:
                     seed = temp / f"seed-{len(seeds)}"
                     seed.mkdir()
                     (seed / "main.tf").write_text(declaration, encoding="utf-8")
-                    init_args = ["init", "-backend=false", "-input=false", "-no-color"]
-                    if args.plugin_dir:
-                        init_args.append(f"-plugin-dir={args.plugin_dir.resolve()}")
-                    initialized = run(cli, init_args, seed, seed / ".terraform")
+                    initialized = initialize(cli, seed, args.plugin_dir)
                     if initialized.returncode:
                         raise RuntimeError(initialized.stderr)
                     seeds[declaration] = seed
-                job = pool.submit(check, cli, root, roots[root], seeds[declaration], declaration, temp)
+                seed = None if has_modules else seeds[declaration]
+                job = pool.submit(check, cli, root, roots[root], seed, declaration, temp, args.plugin_dir)
                 jobs[job] = root
             for n, job in enumerate(as_completed(jobs), 1):
                 try:

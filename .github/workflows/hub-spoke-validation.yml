@@ -17,12 +17,20 @@ permissions:
 
 jobs:
   terraform:
-    name: Terraform mock plans
+    name: Terraform mock plans (${{ matrix.variant }})
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - variant: original
+            path: networking/hub-spoke-topology
+          - variant: AVM
+            path: networking/hub-spoke-topology/AVM_Terraform
     defaults:
       run:
-        working-directory: networking/hub-spoke-topology
+        working-directory: ${{ matrix.path }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -31,9 +39,13 @@ jobs:
         with:
           terraform_version: '1.13.5'
           terraform_wrapper: false
+      - run: terraform fmt -check . tests
       - run: terraform init -backend=false -input=false
       - run: terraform validate -no-color
-      - run: terraform test -no-color
+      - if: matrix.variant == 'original'
+        run: terraform test -no-color
+      - if: matrix.variant == 'AVM'
+        run: python3 tests/check_plans.py
 
   bicep:
     name: Bicep compile and assertions

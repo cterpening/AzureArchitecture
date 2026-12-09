@@ -1,6 +1,6 @@
 # Shared reader for the checked-in catalog's block layout. Deliberately not a
 # general YAML parser. Read entry headers and direct keys only; skip prose and
-# nested metadata except source.article_url in the rich entry format.
+# nested metadata except the source URL and per-variant verification statuses.
 function Get-ArchitectureCatalogEntry {
     [CmdletBinding()]
     param([Parameter(Mandatory)][string] $CatalogPath)
@@ -31,6 +31,13 @@ function Get-ArchitectureCatalogEntry {
             $source = [regex]::Match($section.Groups['body'].Value, '(?m)^      article_url:[ \t]*(?<value>[^\r\n]*)').Groups['value'].Value.Trim().Trim('"').Trim("'")
         }
         if ($source -in @('null', '~')) { $source = '' }
-        [PSCustomObject]@{ Id = $entryId; Name = $title; Slug = $path.TrimEnd('/'); Source = $source }
+        $verification = @{}
+        $section = [regex]::Match($body, '(?ms)^    verification:[ \t]*\r?\n(?<body>.*?)(?=^    \S|(?![\s\S]))')
+        foreach ($variant in [regex]::Matches($section.Groups['body'].Value, '(?ms)^      (?<name>(?:avm_)?(?:terraform|bicep)):[ \t]*\r?\n(?<body>.*?)(?=^      \S|(?![\s\S]))')) {
+            $status = [regex]::Match($variant.Groups['body'].Value, '(?m)^        status:[ \t]*(?<value>[^\r\n]+)')
+            if (-not $status.Success) { throw "Missing verification status in catalog entry $entryId." }
+            $verification.Add($variant.Groups['name'].Value, $status.Groups['value'].Value.Trim())
+        }
+        [PSCustomObject]@{ Id = $entryId; Name = $title; Slug = $path.TrimEnd('/'); Source = $source; Verification = $verification }
     }
 }
