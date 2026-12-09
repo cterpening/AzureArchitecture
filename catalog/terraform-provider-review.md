@@ -2,15 +2,17 @@
 
 ## Integrated comparison on December 9, 2026
 
-The final sweep tested all 283 roots at commit `c803dc3b44632c60a7b1b8cc64f055bc3db82f32`. **54 roots passed candidate validation, 47 passed their mock suites, and 229 failed validation.** Six roots passed validation and failed during a mock plan. The template passed validation and has no suite. The 47 successful suites ran 119 cases. [Per-root results](terraform-provider-compatibility.json)
+At commit `c2c386e90ec8b4b3c9c63f207fa1b3d9048f80a7`, **55 of 283 roots passed candidate validation, 48 passed their mock suites, and 228 failed validation.** Six passed validation and failed during a mock plan. The template passed validation and has no suite. The 48 successful suites ran 122 cases. [Per-root results and verification history](terraform-provider-compatibility.json)
+
+The full sweep at `c803dc3b44632c60a7b1b8cc64f055bc3db82f32` validated 54 roots and passed 47 suites. The follow-up fingerprinted all 283 roots in both checkouts, including tracked sibling inputs. The checker and candidate versions matched. It retained the results for 281 roots with identical inputs and ran the two changed roots again. The Entra PIM resource-group policy passed both cases. The basic web application passed all three cases after its SQL diagnostic setting switched to `enabled_metric`.
 
 | AzureRM selected by the starter's own constraints | Roots | Candidate validation passed | Candidate validation failed |
 | --- | ---: | ---: | ---: |
 | 3.117.1 | 251 | 37 | 214 |
-| 4.58.0 | 30 | 15 | 15 |
+| 4.58.0 | 30 | 16 | 14 |
 | 5.16.0 | 2 | 2 | 0 |
 
-Data Factory ETL now passes both Spark/monitoring cases after its diagnostic setting moved to `enabled_metric`. The legacy `metric` block still appears in native errors for 151 roots. Azure Sandbox and Resource Graph use AzureRM 5.16.0 in their own configurations. The Entra PIM starter uses AzureAD 3.10.0. All three also passed with the full candidate set. The integrated sweep included the Databricks sibling notebook, registration manifest and publisher script. Databricks Modern Analytics still reported the removed diagnostic `metric` block and the required Key Vault authorization setting.
+Data Factory ETL passes both Spark/monitoring cases after its diagnostic setting moved to `enabled_metric`. The legacy `metric` block still appears in native errors for 150 roots. Azure Sandbox and Resource Graph use AzureRM 5.16.0 in their own configurations. The Entra PIM starter uses AzureAD 3.10.0. All three also passed with the full candidate set. The integrated sweep included the Databricks sibling notebook, registration manifest and publisher script. Databricks Modern Analytics still reported the removed diagnostic `metric` block and the required Key Vault authorization setting.
 
 The JSON contains a row for each starter, companion and template, with the exact provider versions, native diagnostics, repository-relative filenames within the root and mock case counts where tests ran. For example, this PowerShell command retrieves a single starter's result.
 
