@@ -30,9 +30,8 @@ resource "azurerm_monitor_diagnostic_setting" "adf" {
     category = "TriggerRuns"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
