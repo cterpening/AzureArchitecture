@@ -2,7 +2,7 @@
 
 > **Built with [IBM Bob](https://www.ibm.com/products/ibm-bob)** — the majority of the implementations, documentation, IaC validation, and tracking in this repository were generated and maintained by IBM Bob, an AI software engineering assistant. Bob scaffolded each pattern, wrote and validated Terraform and Bicep, authored README and ARCHITECTURE docs, and managed all Git commits end-to-end with minimal human intervention.
 
-This repository contains Azure infrastructure starters in Terraform and Bicep. All 274 starter folders have both Terraform and Bicep entry points and are registered under 282 private catalog IDs. The article inventory tracks 505 Microsoft Learn pages. Of 207 architecture scenarios, 40 have a confirmed starter relationship and 167 have an identified implementation gap.
+This repository contains Azure infrastructure starters in Terraform and Bicep. All 274 starter folders have both Terraform and Bicep entry points and are registered under 282 private catalog IDs. The article inventory tracks 505 Microsoft Learn pages. Of 207 architecture scenarios, 41 have a confirmed starter relationship and 166 have an identified implementation gap.
 
 The [Architecture Center coverage table](catalog/architecture-center-coverage.md) lists each concrete architecture, its Terraform and Bicep entry status, and remaining implementation gaps. The [full inventory](catalog/architecture-center-inventory.json) also includes the guidance pages from Microsoft Learn, source redirects, per-language implementation evidence, and unresolved historical sources.
 

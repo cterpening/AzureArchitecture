@@ -22,6 +22,10 @@ The starters use regional Standard capacity. A different model, region or Global
 
 The catalog now includes newer GA options in the GPT-5 family. For workloads using Chat Completions, check supported request parameters and token limits before choosing a reasoning model. The dated version and regional SKU must be explicitly verified for a destination subscription. Preserve embedding dimensions across document ingestion and queries. [Microsoft reasoning model guidance](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning)
 
+## December 9 starter changes
+
+The [basic Foundry chat starter](basic-foundry-chat/README.md) uses GPT-5.1 version `2025-11-13`, regional Standard, East US 2 and capacity 10 in its local examples. The [gateway](openai-apim-gateway/README.md) can stage a separate candidate deployment and route a selected subscription to it while retaining the original public alias. Its local tests cover promotion and rollback. Regional quota, response quality on the intended workload and cost remain inputs to a production rollout.
+
 ## Review procedure
 
 Check the retirement schedule and regional matrices, inspect the actual model deployment in each Terraform and Bicep entry point, and compare the example parameter files and application deployment names. Record workload-specific changes and any deliberate retention in each starter's `MODEL_HISTORY.md`. For a replacement, measure the application against both deployments before switching callers.

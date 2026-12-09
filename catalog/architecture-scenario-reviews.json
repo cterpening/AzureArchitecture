@@ -1507,11 +1507,30 @@
     },
     "aac-f69c29d8-4dd1-a073-e99e-8f514215ff87": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/analytics-netapp-object-api",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "storage/azure-netapp-files"
       ],
-      "assessment": "The starter provisions file capacity. It does not implement the NetApp Object REST API analytics integration."
+      "assessment": "Publish a populated NetApp NFS directory as a read-only S3-compatible bucket and expose it as a Fabric lakehouse shortcut through an existing standard-mode gateway. Supply the volume data, vault permissions, certificate, gateway connection and authorized Fabric workspace for a live read.",
+      "verified_implementation": {
+        "catalog_id": "catalog-storage-azure-netapp-files",
+        "terraform": [
+          "storage/azure-netapp-files/main.tf",
+          "storage/azure-netapp-files/object-bucket.tf"
+        ],
+        "bicep": [
+          "storage/azure-netapp-files/bicep/main.bicep",
+          "storage/azure-netapp-files/bicep/object-bucket.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "2d144242e387565295c7b7c9653b479685722a02",
+        "terraform_test": "storage/azure-netapp-files/tests/object-bucket.tftest.hcl",
+        "bicep_test": "storage/azure-netapp-files/bicep/tests/validate.py",
+        "local_checks": "Three Terraform mock plans, Bicep compilation, parameter and snapshot checks including rejection of a writable bucket mutation, and nine Fabric REST client tests covering both ADLS and S3-compatible shortcuts. No live storage or Fabric read.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-b311fd7a-d21c-959a-885a-903d9bbea286": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/analytics-service-bus",
