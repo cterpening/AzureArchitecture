@@ -110,6 +110,14 @@
     "reason": "The Private DNS zone has no listed resource logs and its platform metrics do not support diagnostic-settings export.",
     "source": "https://learn.microsoft.com/azure/azure-monitor/reference/supported-metrics/microsoft-network-privatednszones-metrics"
   },
+  "networking/private-dns-zones/AVM_Terraform": {
+    "resources": "azurerm_virtual_network azurerm_virtual_network_peering",
+    "modules": {
+      "zone": {"source": "Azure/avm-res-network-privatednszone/azurerm", "version": "0.6.0"}
+    },
+    "reason": "The pinned Private DNS zone module creates the zones and network links. The primary zones have no resource logs or exportable platform metrics.",
+    "source": "https://learn.microsoft.com/azure/azure-monitor/reference/supported-metrics/microsoft-network-privatednszones-metrics"
+  },
   "networking/virtual-wan-hub-spoke": {
     "resources": "azurerm_firewall azurerm_public_ip azurerm_virtual_hub azurerm_virtual_hub_connection azurerm_virtual_network azurerm_virtual_wan random_string",
     "reason": "This topology provisions the WAN, hub and spoke connections. Virtual WAN diagnostic logging applies to gateway or firewall resources outside this starter.",
@@ -147,6 +155,14 @@
   "storage/managed-disks-zrs": {
     "resources": "azurerm_managed_disk",
     "reason": "Managed disks have no listed resource logs and their platform metrics do not support diagnostic-settings export.",
+    "source": "https://learn.microsoft.com/azure/azure-monitor/reference/supported-metrics/microsoft-compute-disks-metrics"
+  },
+  "storage/managed-disks-zrs/AVM_Terraform": {
+    "resources": "",
+    "modules": {
+      "disk": {"source": "Azure/avm-res-compute-disk/azurerm", "version": "0.5.0"}
+    },
+    "reason": "The pinned disk module creates managed disks. Their platform metrics have no diagnostic-settings export and their resource type has no listed resource logs.",
     "source": "https://learn.microsoft.com/azure/azure-monitor/reference/supported-metrics/microsoft-compute-disks-metrics"
   }
 }

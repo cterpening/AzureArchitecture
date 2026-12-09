@@ -1,8 +1,8 @@
 """Compile tracked Bicep files, check ARM contracts and samples, and run starter suites.
 
-The CLI must be on PATH or passed with --bicep. Cache the pinned AVM modules
-for the sovereign landing zone and subscription vending before the audit.
-The repository audit guide lists both restore commands. Compilation uses --no-restore.
+The CLI must be on PATH or passed with --bicep. Restore published modules
+before the audit using the commands in catalog/repository-audit.md. File
+compilation uses --no-restore. Starter suites may restore modules to the CLI cache.
 Historical split files are compiled and reported separately from active failures.
 """
 import argparse
@@ -47,9 +47,11 @@ WORKLOAD_TYPES = {
     "hybrid/arc-enabled-kubernetes": {"Microsoft.Kubernetes/connectedClusters", "Microsoft.KubernetesConfiguration/extensions"},
     "industry/azure-digital-twins": {"Microsoft.DigitalTwins/digitalTwinsInstances", "Microsoft.Devices/IotHubs"},
     "integration/service-bus-premium": {"Microsoft.ServiceBus/namespaces/queues", "Microsoft.ServiceBus/namespaces/topics/subscriptions"},
+    "networking/hub-spoke-topology": {"Microsoft.Network/virtualNetworks", "Microsoft.Network/virtualNetworks/virtualNetworkPeerings", "Microsoft.Network/azureFirewalls"},
     "networking/private-dns-zones": {"Microsoft.Network/privateDnsZones/virtualNetworkLinks"},
     "reliability/deployment-stamps": {"Microsoft.Network/trafficmanagerprofiles", "Microsoft.Web/sites"},
     "security/managed-identity-federation": {"Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials"},
+    "storage/managed-disks-zrs": {"Microsoft.Compute/disks"},
     "storage/storage-lifecycle-mgmt": {"Microsoft.Storage/storageAccounts/managementPolicies"},
     "web/app-service-autoscale": {"Microsoft.Web/sites", "Microsoft.Insights/autoscalesettings"},
     "web/static-web-apps-cdn": {"Microsoft.Storage/storageAccounts/blobServices", "Microsoft.Cdn/profiles/endpoints"},
@@ -162,6 +164,19 @@ def credential_issues(obj, parameters):
             yield from credential_issues(value, parameters)
 
 
+def workload_types(template):
+    resources = template.get("resources", [])
+    for resource in resources.values() if isinstance(resources, dict) else resources:
+        if resource.get("existing"):
+            continue
+        resource_type = resource["type"].lower()
+        yield resource_type
+        if resource_type == "microsoft.resources/deployments":
+            nested = resource.get("properties", {}).get("template")
+            if isinstance(nested, dict):
+                yield from workload_types(nested)
+
+
 def check_template(template, classification, path):
     errors = []
     parameters = {name: parameter_schema(template, spec) for name, spec in template.get("parameters", {}).items()}
@@ -185,7 +200,7 @@ def check_template(template, classification, path):
                 errors.append("the gaming backend must forward kubernetesVersion to its game server module")
     if classification == "starter":
         expected = WORKLOAD_TYPES.get(path.parents[1].as_posix(), set())
-        actual = {resource["type"].lower() for resource in declarations}
+        actual = set(workload_types(template))
         errors.extend(f"missing workload resource: {name}" for name in sorted(expected) if name.lower() not in actual)
     for name, spec in parameters.items():
         value = spec.get("defaultValue")
@@ -281,7 +296,7 @@ def main():
     version = run(args.bicep, "--version")
     version.check_returncode()
     inputs = tracked("*.bicep", "*.bicepparam")
-    sample_files = tracked("*/bicep/*parameters*.json")
+    sample_files = tracked("*/bicep/*parameters*.json", "*/AVM_Bicep/*parameters*.json")
     by_directory = {}
     legacy_samples = []
     for path in sample_files:
@@ -296,16 +311,28 @@ def main():
             if index % 50 == 0 or index == len(inputs):
                 print(f"Checked {index}/{len(inputs)} Bicep files", flush=True)
     # Starter suites only compile or simulate in their own temporary directories.
-    def check_suite(suite):
-        result = run(sys.executable, str(suite), "--bicep", args.bicep)
-        item = {"path": suite.as_posix(), "status": "failed" if result.returncode else "passed"}
+    def check_suite(entry):
+        if entry.suffix == ".bicep":
+            runner = Path("scripts/avm-bicep-batches/check.py")
+            command = [str(runner), str(entry.parent)]
+        else:
+            runner = entry
+            command = [str(runner)]
+        result = run(sys.executable, *command, "--bicep", args.bicep)
+        item = {"path": entry.as_posix(), "status": "failed" if result.returncode else "passed"}
+        if runner != entry:
+            item["runner"] = runner.as_posix()
         if result.returncode:
             item["error"] = (result.stderr or result.stdout).strip().splitlines()[-1]
         return item
 
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         suites = []
-        for result in pool.map(check_suite, tracked("*/bicep/tests/validate.py")):
+        dedicated = tracked("*/bicep/tests/validate.py", "*/AVM_Bicep/tests/validate.py")
+        dedicated_roots = {suite.parents[1] for suite in dedicated}
+        shared = [path for path in inputs if path.parent.name == "AVM_Bicep" and path.name == "main.bicep"
+                  and path.parent not in dedicated_roots]
+        for result in pool.map(check_suite, sorted([*dedicated, *shared])):
             suites.append(result)
             print(f"{result['status']}: {result['path']}", flush=True)
     active = [f for f in files if f["kind"] != "legacy-fragment"]

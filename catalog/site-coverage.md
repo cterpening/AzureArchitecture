@@ -48,7 +48,7 @@ from those checks. Do not infer parity from two files existing.
 
 | Starter | What to reconcile before claiming public coverage |
 | --- | --- |
-| Hub-spoke | One article maps to the original Terraform and Bicep implementations and the Terraform AVM variant. The site export distinguishes their verification statuses. The [starter README](../networking/hub-spoke-topology/README.md) describes each variant and its checks. |
+| Hub-spoke | One article maps to four implementations: original Terraform and Bicep, and their two AVM variants. The site export distinguishes their verification statuses. The [starter README](../networking/hub-spoke-topology/README.md) describes each variant and its checks. |
 | Basic App Service | The private inventory confirms a partial variant of the [current basic web app article](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/basic-web-app). A public mapping still requires review. |
 | Private Endpoint Hub | [Microsoft's Private Link guide](https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network) resolves but isn't in the current public listing by that URL. Check whether to index the guide separately; compare DNS and resolver scope before mapping. |
 | App Service Landing Zone | The [zone-redundant baseline](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant) is indexed. Both private starters passed offline Node.js 24 checks. Any future mapping should describe the outbound VNet integration and disclose the missing WAF gateway, private ingress and zone redundancy. |

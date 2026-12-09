@@ -44,6 +44,7 @@ python scripts/audit-terraform.py --terraform terraform --jobs 4 --output terraf
 python scripts/audit-terraform-examples.py --terraform terraform --output examples-local.json
 bicep restore governance/sovereign-landing-zone/bicep/main.bicep
 bicep restore governance/enterprise-scale-landing-zone/examples/subscription-vending/bicep/main.bicep
+git ls-files '*/AVM_Bicep/main.bicep' | ForEach-Object { bicep restore $_; if ($LASTEXITCODE) { throw "Module restore failed for $_" } }
 python scripts/audit-bicep.py --bicep bicep --jobs 4 --report bicep-local.json
 python scripts/test-architecture-inventory.py
 python scripts/reconcile-architecture-inventory.py --report inventory-drift.json
@@ -66,7 +67,7 @@ python -m pytest -q scripts/tests ai-ml/azure-openai-chat-baseline/examples/test
 
 The new starters document their workload-specific commands and dependencies. [WordPress on AKS](../web/wordpress-aks/README.md) · [WordPress on App Service](../web/wordpress-app-service/README.md) · [Redis change-feed consumer](../database/event-driven-redis-cosmos/README.md) · [Gateway monitoring](../ai-ml/openai-apim-gateway/README.md) · [Grounded Word export](../ai-ml/azure-openai-chat-baseline/DOCUMENT_GENERATION.md)
 
-The Terraform checker accepts a read-only provider mirror via `--plugin-dir` and repeatable `--root` arguments. Its exit status calls out partial mock coverage. The Bicep report preserves standalone fragment failures, and the catalog link checker returns a failure while unresolved links remain. [Starter validation checklist](../STARTER_VALIDATION.md) · [Work log](../STARTER_REFRESH_LOG.md)
+The Terraform checker accepts a read-only provider mirror via `--plugin-dir` and repeatable `--root` arguments. Its exit status calls out partial mock coverage. The Bicep restore commands populate the CLI cache from the pinned public registry releases. The audit then compiles tracked files with `--no-restore`, checks workload types inside compiled modules, and discovers both original and AVM starter suites. The Bicep report preserves standalone fragment failures, and the catalog link checker returns a failure while unresolved links remain. [Starter validation checklist](../STARTER_VALIDATION.md) · [Work log](../STARTER_REFRESH_LOG.md)
 
 ## Service lifecycle and decisions
 

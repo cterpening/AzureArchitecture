@@ -1,0 +1,43 @@
+from pathlib import Path
+import runpy
+import tempfile
+import unittest
+
+
+ASSESS = runpy.run_path(str(Path(__file__).resolve().parents[1] / "assess-avm.py"))
+
+
+class AvmAssessmentTests(unittest.TestCase):
+    def test_workload_evidence_is_language_specific_and_excludes_existing_references(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            bicep = root / "bicep"
+            bicep.mkdir()
+            (bicep / "main.bicep").write_text(
+                "resource old 'Microsoft.Search/searchServices@2024-01-01' existing = {}\n"
+                "module child './child.bicep' = {}\n")
+            (bicep / "child.bicep").write_text("resource job 'Microsoft.App/jobs@2024-01-01' = {}")
+            (bicep / "unused.bicep").write_text("resource zone 'Microsoft.Network/privateDnsZones@2024-01-01' = {}")
+            (root / "main.tf").write_text('resource "azurerm_search_service" "workload" {}')
+            tracked = set(root.rglob("*"))
+            found = ASSESS["evidence"]
+            self.assertEqual(found(root, tracked, "Bicep", {}), {"microsoft.app/jobs"})
+            self.assertEqual(found(root, tracked, "Terraform", {"azurerm_search_service": "Microsoft.Search/searchServices"}),
+                             {"microsoft.search/searchservices"})
+
+    def test_supporting_resources_and_pattern_leads_cannot_prove_workload_match(self):
+        scope = dict(starter="test/example", scope="resource", workload_arm_types="Microsoft.Fabric/capacities",
+                     terraform_pattern="pattern")
+        result = ASSESS["classify"](scope, {"microsoft.resources/resourcegroups"}, "Terraform",
+                                    {("Terraform", "microsoft.resources/resourcegroups"): [{"name": "rg"}]},
+                                    {("Terraform", "pattern"): {"name": "pattern", "kind": "pattern"}})
+        self.assertEqual(result[0], "Manual")
+        self.assertEqual(result[-1]["Microsoft.Fabric/capacities"]["match"], "declaration-unconfirmed")
+
+    def test_parent_is_only_partial_even_for_a_single_workload_type(self):
+        arm = "Microsoft.Sql/servers/databases"
+        scope = dict(starter="test/example", scope="resource", workload_arm_types=arm, bicep_pattern="")
+        result = ASSESS["classify"](scope, {arm.lower()}, "Bicep",
+                                    {("Bicep", "microsoft.sql/servers"): [{"name": "server"}]}, {})
+        self.assertEqual(result[0], "Partial")
+        self.assertEqual(result[-1][arm], {"match": "parent", "modules": ["server"]})

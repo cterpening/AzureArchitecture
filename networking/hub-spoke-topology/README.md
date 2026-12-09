@@ -22,17 +22,18 @@ Run one implementation per deployment. The two Terraform configurations manage t
 | Original Terraform | [Starter root](main.tf) | Mock plans for the default topology, firewall off and monitoring off |
 | Terraform with Azure Verified Modules (AVM) | [AVM_Terraform](AVM_Terraform/) | Mock plans for the default topology, independent firewall and monitoring opt-outs, and a custom spoke |
 | Original Bicep | [bicep](bicep/) | Compiled template, two-spoke peering, conditional firewall and two parameter round trips |
+| Bicep with Azure Verified Modules (AVM) | [AVM_Bicep](AVM_Bicep/) | Compiled modules and local deployment snapshots compared with the original Bicep for defaults, the shipped sample and a custom spoke with the firewall off |
 
 ## What the starters provision
 
-All three starters default to one hub, two spokes, subnet NSGs, bidirectional VNet
+All four starters default to one hub, two spokes, subnet NSGs, bidirectional VNet
 peering, and an enabled Standard Azure Firewall with a static public IP and
 spoke routes to the firewall. They reserve subnets for Bastion and a virtual
 network gateway but **do not deploy** Bastion, VPN/ExpressRoute Gateway,
 private DNS, or a firewall policy or allow rules. The firewall's deny-by-default
 behavior means a spoke default route is not proof of working outbound traffic.
 
-| Area | Both Terraform variants | Bicep |
+| Area | Both Terraform variants | Both Bicep variants |
 |---|---|---|
 | Resource group | Creates and manages the group; location defaults to East US | Targets an existing group; location defaults to that group's location |
 | Firewall and spoke routes | Enabled by default, including the shipped example | Enabled by default, including the shipped example |
@@ -182,6 +183,23 @@ Use the checked-in [ARM parameters example](bicep/parameters.example.json). The 
 
 ### Using Bicep
 See [bicep/README.md](bicep/README.md) for Bicep-specific deployment steps.
+
+### Using Bicep with Azure Verified Modules
+
+The Bicep AVM starter uses the published Virtual Network module 0.10.2 for the hub, spokes and their subnets. The peering module waits for both networks and their subnets. It creates the hub-to-spoke peering before the reverse peering. Set `enableAvmTelemetry=true` to opt in to AVM usage telemetry. Both Bicep starters omit Log Analytics workspaces and workload diagnostics. [Pinned Virtual Network module](https://github.com/Azure/bicep-registry-modules/tree/avm/res/network/virtual-network/0.10.2/avm/res/network/virtual-network)
+
+From the Hub-spoke directory, run the following local check with Python 3 and Bicep CLI 0.49.2. The first restore downloads the pinned module from Microsoft's public registry. The check compares subnet associations, both peering directions, firewall routes and all six outputs against the original Bicep starter. Snapshot values for a firewall's allocated private IP remain symbolic until Azure provisions it.
+
+```sh
+python AVM_Bicep/tests/validate.py
+```
+
+For an Azure preview, use the existing Bicep parameters file and an existing resource group. Append `enableFirewall=false` to preview a new network without the firewall or its routes. On an existing network, an incremental ARM deployment can leave previously created firewall resources in place. Review the current subnet associations and inventory before changing this switch.
+
+```sh
+az deployment group what-if --resource-group "$RESOURCE_GROUP" \
+  --template-file AVM_Bicep/main.bicep --parameters @bicep/parameters.example.json
+```
 
 ### Using Terraform with Azure Verified Modules
 

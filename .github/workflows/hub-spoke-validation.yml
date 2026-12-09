@@ -1,36 +1,40 @@
-name: Hub-spoke starter checks
+name: AVM starter checks
 
 on:
   workflow_dispatch:
   pull_request:
-    paths:
-      - 'networking/hub-spoke-topology/**'
-      - '.github/workflows/hub-spoke-validation.yml'
   push:
     branches: [main]
-    paths:
-      - 'networking/hub-spoke-topology/**'
-      - '.github/workflows/hub-spoke-validation.yml'
 
 permissions:
   contents: read
 
 jobs:
-  terraform:
-    name: Terraform mock plans (${{ matrix.variant }})
+  discover:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    outputs:
+      terraform: ${{ steps.select.outputs.terraform }}
+      bicep: ${{ steps.select.outputs.bicep }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: select
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: python3 scripts/avm_ci.py discover --base "$BASE" >> "$GITHUB_OUTPUT"
+
+  terraform:
+    needs: discover
+    if: needs.discover.outputs.terraform != '[]'
+    name: Terraform mock plans (${{ matrix.group.label }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - variant: original
-            path: networking/hub-spoke-topology
-          - variant: AVM
-            path: networking/hub-spoke-topology/AVM_Terraform
-    defaults:
-      run:
-        working-directory: ${{ matrix.path }}
+        group: ${{ fromJSON(needs.discover.outputs.terraform) }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -39,21 +43,20 @@ jobs:
         with:
           terraform_version: '1.13.5'
           terraform_wrapper: false
-      - run: terraform fmt -check . tests
-      - run: terraform init -backend=false -input=false
-      - run: terraform validate -no-color
-      - if: matrix.variant == 'original'
-        run: terraform test -no-color
-      - if: matrix.variant == 'AVM'
-        run: python3 tests/check_plans.py
+      - env:
+          ROOTS: ${{ toJSON(matrix.group.paths) }}
+        run: python3 scripts/avm_ci.py check terraform "$ROOTS" --binary terraform
 
   bicep:
-    name: Bicep compile and assertions
+    needs: discover
+    if: needs.discover.outputs.bicep != '[]'
+    name: Bicep compile and assertions (${{ matrix.group.label }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: networking/hub-spoke-topology
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.discover.outputs.bicep) }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -65,4 +68,6 @@ jobs:
             --output "$RUNNER_TEMP/bicep"
           printf '%s  %s\n' 0ab9de90c2493f206f8281bae74f9ee2d5ed3605548dab1adf41fef185e1f7c5 "$RUNNER_TEMP/bicep" | sha256sum --check
           chmod +x "$RUNNER_TEMP/bicep"
-      - run: python3 bicep/tests/validate.py --bicep "$RUNNER_TEMP/bicep"
+      - env:
+          ROOTS: ${{ toJSON(matrix.group.paths) }}
+        run: python3 scripts/avm_ci.py check bicep "$ROOTS" --binary "$RUNNER_TEMP/bicep"

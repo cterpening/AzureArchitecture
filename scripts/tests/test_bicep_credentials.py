@@ -52,6 +52,17 @@ class CredentialSamples(unittest.TestCase):
         template["resources"][0]["scope"] = "[resourceId('Microsoft.Storage/storageAccounts/blobServices', 'storage', 'default')]"
         self.assertEqual(audit.check_template(template, "module", path), [])
 
+class ModuleWorkloads(unittest.TestCase):
+    def test_nested_symbolic_resources_must_deploy_the_expected_workload(self):
+        path = Path("networking/private-dns-zones/AVM_Bicep/main.bicep")
+        link = {"type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks"}
+        nested = {"resources": {"link": link}}
+        template = {"resources": [{"type": "Microsoft.Resources/deployments", "properties": {"template": nested}}]}
+        self.assertEqual(audit.check_template(template, "starter", path), [])
+        link["existing"] = True
+        self.assertIn(f"missing workload resource: {link['type']}", audit.check_template(template, "starter", path))
+
+
 class RegionalClusterTemplates(unittest.TestCase):
     def test_existing_cluster_companions_do_not_select_a_kubernetes_version(self):
         companion = Path("compute/aks-baseline/examples/gitops/bicep/main.bicep")

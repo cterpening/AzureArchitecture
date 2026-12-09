@@ -8,6 +8,21 @@ Centralized Private DNS Zones deployment for Azure Private Link resolution. Crea
 
 [Private Link and DNS integration at scale](https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network)
 
+## Implementations and local checks
+
+| Implementation | Working directory | Verification |
+|---|---|---|
+| Original Terraform | [Starter root](main.tf) | Workspace on/off mock plans |
+| AVM Terraform | [AVM_Terraform](AVM_Terraform/) | Two mock plans verify the five default zones, both VNet link targets, disabled auto-registration, and a custom zone with monitoring off |
+| Original Bicep | [bicep](bicep/) | Reference snapshots for default, custom and empty zone lists |
+| AVM Bicep | [AVM_Bicep](AVM_Bicep/) | Same resource IDs, tags, routing and DNS link properties, and deployment outputs in all three snapshots |
+
+The AVM variants use published Private DNS Zone modules for the zones and their VNet links. Both disable module usage telemetry. Terraform creates the resource group, monitoring identity and optional workspace. Bicep uses an existing resource group and creates the networking and DNS resources. Use a dedicated group and a separate state for an AVM Terraform trial because zones and links have new Terraform addresses. [Terraform module 0.6.0](https://registry.terraform.io/modules/Azure/avm-res-network-privatednszone/azurerm/0.6.0) · [Bicep module 0.8.1](https://github.com/Azure/bicep-registry-modules/tree/avm/res/network/private-dns-zone/0.8.1/avm/res/network/private-dns-zone)
+
+From `AVM_Terraform/`, run `terraform init -backend=false`, `terraform validate`, and `python tests/check_plans.py` with Terraform 1.13.5. For a live plan, initialize the dedicated backend, set `ARM_SUBSCRIPTION_ID`, and supply the same variables as the original. Choose a distinct workload or environment when testing alongside an existing deployment.
+
+From `AVM_Bicep/`, run `python tests/validate.py --bicep <path-to-bicep>` with Bicep 0.49.2. The first run downloads the pinned module. Use `az deployment group what-if` with the AVM entry point and your target resource group for a live preview. DNS resolution from clients requires live verification.
+
 ## Category
 
 `networking`

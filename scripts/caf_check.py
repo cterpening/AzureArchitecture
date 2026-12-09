@@ -27,6 +27,9 @@ AZAPI_TOKENS = re.compile(r'(?P<diagnostic>\btype\s*=\s*"Microsoft\.Insights/dia
                           r'\d{4}-\d{2}-\d{2}(?:-preview)?")|"(?:\\.|[^"\\])*"|[{}]', re.I)
 IDENTITY = re.compile(r'\bidentity\s*\{[^}]*\btype\s*=\s*"(?:SystemAssigned|UserAssigned)(?:,\s*(?:SystemAssigned|UserAssigned))*"', re.I)
 COMMENTS = re.compile(r'"(?:\\.|[^"\\])*"|/\*[\s\S]*?\*/|//[^\n]*|\#[^\n]*')
+MODULE_START = re.compile(r'(?m)^[ \t]*module\s+(?:"([^"]+)"|[\w-]+)\s*\{')
+MODULE_TOKENS = re.compile(
+    r'(?m)^[ \t]*(source|version)\s*=\s*"([^"\n]+)"[ \t]*$|"(?:\\.|[^"\\])*"|[{}]')
 LOGS = "https://learn.microsoft.com/azure/azure-monitor/reference/logs-index"
 METRICS = "https://learn.microsoft.com/azure/azure-monitor/reference/metrics-index"
 
@@ -60,6 +63,32 @@ def has_azapi_diagnostics(content):
     return False
 
 
+def reviewed_modules(content, expected):
+    """Match literal source/version pairs on the reviewed module calls themselves."""
+    modules = list(MODULE_START.finditer(content))
+    if not expected:
+        return not modules
+    # A heredoc can contain arbitrary module-looking lines and braces. Leave
+    # such roots for review rather than treating heredoc text as configuration.
+    if "<<" in content or len(modules) != len(expected):
+        return False
+    actual = {}
+    for module in modules:
+        depth = 1
+        attributes = {}
+        for token in MODULE_TOKENS.finditer(content, module.end()):
+            if token[0] == "{":
+                depth += 1
+            elif token[0] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            elif depth == 1 and token[1]:
+                attributes[token[1]] = token[2]
+        actual[module[1]] = attributes
+    return actual == expected
+
+
 def starter_checks(directory, exception, identity_exception=None):
     # Terraform evaluates the .tf files directly in a module. A child's identity
     # or diagnostic setting cannot establish that the parent declares one.
@@ -84,7 +113,8 @@ def starter_checks(directory, exception, identity_exception=None):
         if (same_template and resources - SUPPORT == set(exception["resources"].split())
                 and arm_types == set(exception.get("arm_types", "").split())
                 and ("requires" not in exception or re.search(exception["requires"], content))
-                and not re.search(r'(?m)^\s*module\s+"', content)):
+                and not any(directory.glob("*.tf.json"))
+                and reviewed_modules(content, exception.get("modules", {}))):
             status = "Reviewed exception"
     return missing, identity_status, status
 

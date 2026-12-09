@@ -225,6 +225,13 @@ def starter_suites(root):
             for path in folder.glob(pattern)]
 
 
+REVIEWED_AVM_PROVIDERS = {
+    ("Azure/avm-res-compute-disk/azurerm", "0.5.0"): {"azurerm", "azapi", "random"},
+    ("Azure/avm-res-network-privatednszone/azurerm", "0.6.0"): {"azapi", "random", "time"},
+    ("Azure/avm-res-network-virtualnetwork/azurerm", "0.23.0"): {"azapi", "random"},
+}
+
+
 def mock_only(root):
     tests = starter_suites(root)
     if any(path.suffix == ".json" for path in tests) or list(root.glob("*.tf.json")):
@@ -250,12 +257,10 @@ def mock_only(root):
                     return False
                 for item in declarations.get("module", []):
                     for module in item.values():
-                        # This release and its 0.10.0 interfaces dependency use
-                        # inherited AzAPI and Random. Any other module needs review.
-                        if (module.get("source") != "Azure/avm-res-network-virtualnetwork/azurerm"
-                                or module.get("version") != "0.23.0" or "providers" in module):
+                        inherited = REVIEWED_AVM_PROVIDERS.get((module.get("source"), module.get("version")))
+                        if inherited is None or "providers" in module:
                             return False
-                        providers.update(("azapi", "random"))
+                        providers.update(inherited)
             except (UnexpectedInput, ValueError, TypeError, AttributeError):
                 return False
         providers.update(configuration_providers(config))

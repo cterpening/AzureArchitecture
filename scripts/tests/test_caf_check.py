@@ -88,6 +88,49 @@ class CafTests(unittest.TestCase):
         file.write_text(file.read_text() + '\nresource "azurerm_key_vault" "new" {}\n')
         self.assertEqual(caf.starter_checks(file.parent, exceptions[name])[2], "Missing")
 
+    def test_avm_diagnostic_exceptions_follow_the_reviewed_calls(self):
+        exceptions = json.loads(caf.EXCEPTIONS.read_text())
+        for starter, label in [("storage/managed-disks-zrs", "disk"), ("networking/private-dns-zones", "zone")]:
+            with self.subTest(starter=starter):
+                name = starter + "/AVM_Terraform"
+                exception = exceptions[name]
+                for source in (caf.ROOT / name).glob("*.tf"):
+                    self.put(Path(name) / source.name, source.read_text(encoding="utf-8-sig"))
+                root = self.root / name
+                pin = exception["modules"][label]
+                module_file, = (source for source in root.glob("*.tf") if f'module "{label}"' in source.read_text())
+                original = module_file.read_text()
+                self.assertEqual(caf.starter_checks(root, exception)[2], "Reviewed exception")
+                for changed in [
+                    original.replace(pin["source"], "./different-module"),
+                    original.replace(f'"{pin["version"]}"', f'"~> {pin["version"]}"'),
+                    original.replace(f'module "{label}"', f'module "{label}_renamed"'),
+                    original + '\nmodule "other" { source = "./other" }',
+                    original + '\nmodule other { source = "./other" }',
+                    original + '\nresource "azurerm_key_vault" "added" {}',
+                    original.replace(pin["source"], "./different-module") + f'\n# source = "{pin["source"]}"',
+                ]:
+                    module_file.write_text(changed, encoding="utf-8")
+                    self.assertEqual(caf.starter_checks(root, exception)[2], "Missing")
+                module_file.write_text(original, encoding="utf-8")
+                self.put(Path(name) / "extra.tf.json", '{"module": {"unreviewed": {"source": "./other"}}}')
+                self.assertEqual(caf.starter_checks(root, exception)[2], "Missing")
+
+    def test_nested_or_quoted_module_metadata_cannot_satisfy_a_pin(self):
+        expected = {"disk": {"source": "Azure/avm-res-compute-disk/azurerm", "version": "0.5.0"}}
+        source = '''
+module "disk" {
+  source = "./unreviewed"
+  version = "1.0.0"
+  tags = {
+    source = "Azure/avm-res-compute-disk/azurerm"
+    version = "0.5.0"
+  }
+}
+'''
+        self.assertFalse(caf.reviewed_modules(source, expected))
+        self.assertFalse(caf.reviewed_modules(source, {}))
+
     def test_private_windows_workload_declares_bastion_diagnostics(self):
         name = "networking/nat-gateway-secure-egress"
         self.assertNotIn(name, json.loads(caf.EXCEPTIONS.read_text()))

@@ -265,6 +265,7 @@ entries:
       terraform_path: networking/hub-spoke-topology/
       bicep_path: networking/hub-spoke-topology/bicep/
       avm_terraform_path: networking/hub-spoke-topology/AVM_Terraform/
+      avm_bicep_path: networking/hub-spoke-topology/AVM_Bicep/
     verification:
       terraform:
         status: offline_passed
@@ -281,6 +282,10 @@ entries:
         checks: Terraform validation, four mock plans and AVM telemetry and topology assertions
         test_path: networking/hub-spoke-topology/AVM_Terraform/tests/topology.tftest.hcl
         plan_check_path: networking/hub-spoke-topology/AVM_Terraform/tests/check_plans.py
+      avm_bicep:
+        status: offline_passed
+        checks: Compiled VNet module and local deployment snapshots against the original for three configurations
+        test_path: networking/hub-spoke-topology/AVM_Bicep/tests/validate.py
       sandbox_deployment: not_verified
     tags:
       - networking
@@ -3405,6 +3410,19 @@ entries:
     category: networking
     status: implemented
     path: networking/private-dns-zones/
+    implementation:
+      readme_path: networking/private-dns-zones/README.md
+      avm_terraform_path: networking/private-dns-zones/AVM_Terraform/
+      avm_bicep_path: networking/private-dns-zones/AVM_Bicep/
+    verification:
+      avm_terraform:
+        status: offline_passed
+        checks: Two mock plans and inspection of the module's VNet link targets and auto-registration
+        test_path: networking/private-dns-zones/AVM_Terraform/tests/check_plans.py
+      avm_bicep:
+        status: offline_passed
+        checks: Compared default, custom and empty zone snapshots with the original
+        test_path: networking/private-dns-zones/AVM_Bicep/tests/validate.py
     source: https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network
     origin: custom
     description: >
@@ -5414,6 +5432,19 @@ entries:
     name: "Azure Managed Disks ZRS"
     category: storage
     path: storage/managed-disks-zrs
+    implementation:
+      readme_path: storage/managed-disks-zrs/README.md
+      avm_terraform_path: storage/managed-disks-zrs/AVM_Terraform/
+      avm_bicep_path: storage/managed-disks-zrs/AVM_Bicep/
+    verification:
+      avm_terraform:
+        status: offline_passed
+        checks: Validated and ran three disk and monitoring mock plans
+        test_path: storage/managed-disks-zrs/AVM_Terraform/tests/disks.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Compiled the disk module and compared default and custom snapshots with the original
+        test_path: storage/managed-disks-zrs/AVM_Bicep/tests/validate.py
     source: https://learn.microsoft.com/en-us/azure/virtual-machines/disks-redundancy
     pattern: 255
 
