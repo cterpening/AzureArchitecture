@@ -4,8 +4,8 @@
   "command": "terraform plan -input=false -lock=false -refresh=false -json -var-file=example.tfvars -out=example.tfplan",
   "conversion_check": "terraform show -json example.tfplan (in a temporary directory)",
   "scope": "Variable declarations and example values only. Resource/provider configuration and Azure deployment are excluded.",
-  "checked": 103,
-  "passed": 103,
+  "checked": 106,
+  "passed": 106,
   "roots": [
     {
       "root": "_template",
@@ -38,7 +38,7 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "a699bdcb5d16cb01431c9448359ebe7c37cff16d41b1b17db2fdc1ab3bad86f8"
+      "input_sha256": "12a6b99d6fdd90dd60ee7fe414853b5ab4b471c5ef2bd339b4c9fd3d8067058d"
     },
     {
       "root": "ai-ml/ai-foundry-llm-fine-tuning",
@@ -120,7 +120,7 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "01ebc9217055836c10d15d858c6d1504c9587ee6da886c8ae0291078bd05a386"
+      "input_sha256": "09f0affdc674ba74f49ef12ea2332922619c112763fb3c61cbca6e05eba505bc"
     },
     {
       "root": "ai-ml/azure-ai-foundry-agent-baseline",
@@ -234,7 +234,7 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "140e459f6df8b760f277d2e262d9bc36284d7c15aaa5b98ca3c5d366420d7719"
+      "input_sha256": "0bd7776c27dcd457308232d8708729c02398257a67f79e654645fcc6161047dd"
     },
     {
       "root": "ai-ml/cognitive-services",
@@ -538,7 +538,7 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "b72a308e29fc0eae7996fdee875461db805d0f3e442641fdab943142777344e2"
+      "input_sha256": "ebbfbead093fb2600af9f9491dfd698a6588f5339976d6bbef17e0eed55d0ec2"
     },
     {
       "root": "compute/functions-flex-consumption",
@@ -634,7 +634,7 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "1d21a7af2f5dca6bf890da323f809b4fe464b439f9d60d420d4fb7390c268319"
+      "input_sha256": "7301acbd906f7911469aaa6831738daf30259bafcf4d58cab92e1c2fff6b3a0b"
     },
     {
       "root": "data/data-lake-with-azure-data-lake-storage",
@@ -872,6 +872,22 @@
       "input_sha256": "36f055b54e0fa47ae7504ffd469200b28fb65dce822699f622a33c3d093703d9"
     },
     {
+      "root": "database/write-through-redis-sql",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "api_audience",
+        "prefix",
+        "resource_group_name",
+        "sql_admin_group_id",
+        "sql_admin_group_name"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "52866ee69ea00b8d234a4ab98c4738d51797544b502b868b0384fc8d7911fce6"
+    },
+    {
       "root": "devops/acr-premium",
       "status": "passed",
       "diagnostics": [],
@@ -953,7 +969,7 @@
       ],
       "unknown": [],
       "missing": [],
-      "input_sha256": "4794fb81c8d03a36d7b8c7c6b3e1003c7ae0d2e7be8d7f7fa07096e27aefc154"
+      "input_sha256": "7c6234e34bf4eac9f2ae9a6f178d2332ea9eeb1debd54171f97c85a5aed5d3e2"
     },
     {
       "root": "devops/deployment-environments",
@@ -1152,6 +1168,21 @@
       "input_sha256": "1a1a5db99a055702e817719fcce21069751845ed4848992f7f8fd86cd2b60c5e"
     },
     {
+      "root": "governance/azure-sandbox",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "location",
+        "modules",
+        "network_slot",
+        "prefix"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "363e451d29ecdae95431c99a462a9982fb39d08ee91d021d0ea2b2c013439f35"
+    },
+    {
       "root": "governance/cost-management",
       "status": "passed",
       "diagnostics": [],
@@ -1184,7 +1215,7 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "a373a6ff8a5f37b8599f8fb28a846cbb38bebe398d4ff65493e00858542b9752"
+      "input_sha256": "98a82d26d780fde3ac9e7e61d30793df258ba070fb46faf78d93a05f11041b0e"
     },
     {
       "root": "governance/policy-exemptions",
@@ -1264,7 +1295,7 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "26de819eef51669c3aae8a544dde1c15e0ddf948d0fba0d50a08349a437d782b"
+      "input_sha256": "0673117e558f366252ef787a8b2d5a5c04b1c0761693fef6ce653a26930b30d2"
     },
     {
       "root": "industry/azure-arc",
@@ -2041,7 +2072,7 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "fd8a4dc03b92a57cb739f73e217702c50612577f857fbef964050ec8cb587871"
+      "input_sha256": "cf6d60703be2990a2534d985ee8730f630f5fb9bc692c57318ab72ed6439aeb2"
     },
     {
       "root": "web/app-service-autoscale",
@@ -2122,6 +2153,34 @@
       "unknown": [],
       "missing": [],
       "input_sha256": "9d75bb71546ee09d93393b59c26cbd72e555683a063295a376d4b66182faa861"
+    },
+    {
+      "root": "web/moodle-netapp-files",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "admin_ssh_public_key",
+        "app_image_id",
+        "database_secret_uri",
+        "gallery_image_version_id",
+        "gateway_backend_pool_id",
+        "identity_client_id",
+        "identity_id",
+        "mysql_private_dns_zone_id",
+        "mysql_subnet_id",
+        "name_prefix",
+        "netapp_subnet_id",
+        "resource_group_name",
+        "web_subnet_cidr",
+        "web_subnet_id",
+        "wwwroot"
+      ],
+      "runtime_inputs": [
+        "mysql_admin_password"
+      ],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "df8e8d1b164596d9d915870e974f2ad463792133f05cc5b04635b735b0b7ac7b"
     },
     {
       "root": "web/multi-region-web-app",
@@ -2234,7 +2293,7 @@
     }
   ],
   "credential_scan": {
-    "terraform_files": 1778,
+    "terraform_files": 1807,
     "findings": [],
     "scope": "Literal credential-shaped provider arguments and nonempty secret-shaped input defaults."
   }
