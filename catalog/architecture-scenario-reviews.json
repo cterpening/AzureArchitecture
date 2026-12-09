@@ -107,11 +107,30 @@
     },
     "aac-738fa5c8-ca9e-d07f-b1a1-73d1c6cc6143": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/generative-ai-gateway-custom-authentication",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "ai-ml/openai-apim-gateway"
       ],
-      "assessment": "The gateway API and policy do not implement the article's alternative client authentication flows or brokered identity."
+      "assessment": "An optional gateway route validates an external Microsoft Entra tenant, client, audience and application role. API Management authenticates to the model with its own identity. Other identity providers and mutual TLS require separate policies.",
+      "verified_implementation": {
+        "catalog_id": "ai-ml-openai-apim-gateway",
+        "terraform": [
+          "ai-ml/openai-apim-gateway/external-auth.tf",
+          "ai-ml/openai-apim-gateway/entra-policy.xml"
+        ],
+        "bicep": [
+          "ai-ml/openai-apim-gateway/bicep/main.bicep",
+          "ai-ml/openai-apim-gateway/entra-policy.xml"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "1240ec1b68f521ad8ce84b3e22ab96b39c241fac",
+        "terraform_test": "ai-ml/openai-apim-gateway/tests/gateway.tftest.hcl",
+        "bicep_test": "ai-ml/openai-apim-gateway/bicep/tests/validate.py",
+        "local_checks": "Five Terraform cases, four Bicep snapshots, a negative policy check and three caller tests passed locally. Live cross-tenant token issuance and role propagation require tenant evidence.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-798f06c4-d043-f34c-d811-8bc1f3e8ec5b": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/generative-ai-gateway-monitoring",
