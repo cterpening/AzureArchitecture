@@ -13,11 +13,11 @@
     "toc_distinct_internal_urls": 505,
     "toc_distinct_external_urls": 6,
     "distinct_articles": 505,
-    "catalog_entries": 282,
-    "catalogued_folders": 274,
+    "catalog_entries": 284,
+    "catalogued_folders": 276,
     "uncatalogued_folders": 0,
-    "distinct_starter_folders": 274,
-    "active_folders_with_entry_points": 274,
+    "distinct_starter_folders": 276,
+    "active_folders_with_entry_points": 276,
     "by_kind": {
       "architecture": 207,
       "guidance": 296,
@@ -28,10 +28,10 @@
       "guidance": 17
     },
     "article_status": {
-      "catalog_mapped": 41,
+      "catalog_mapped": 44,
       "guidance_mapped": 7,
       "not_applicable": 291,
-      "planned": 166
+      "planned": 163
     },
     "catalog_status": {
       "custom": 152,
@@ -40,7 +40,7 @@
       "reviewed_guidance_reference": 3,
       "reviewed_redirect_variant": 4,
       "scope_mismatch": 6,
-      "source_matched": 34,
+      "source_matched": 36,
       "source_not_found": 12
     }
   },
@@ -2059,20 +2059,45 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "database-cache-aside-redis-postgresql"
+      ],
       "id": "aac-09274030-e423-5b9f-7a6b-8be8974840b7",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/cache-aside-azure-managed-redis-postgresql",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
-          "database/managed-redis"
+          "database/cache-aside-redis-postgresql"
         ],
-        "assessment": "The starter creates classic Premium Redis. It supplies neither a PostgreSQL-backed cache-aside application nor the Azure Managed Redis service."
+        "assessment": "An Entra-protected App Service API reads PostgreSQL through Azure Managed Redis and durably records cache invalidation with each committed write. Private endpoints and DNS connect the application to both data services. Target-tenant roles, networking, failover and the outbox replay schedule need deployment verification.",
+        "verified_implementation": {
+          "catalog_id": "database-cache-aside-redis-postgresql",
+          "terraform": [
+            "database/cache-aside-redis-postgresql/main.tf",
+            "database/cache-aside-redis-postgresql/network.tf",
+            "database/cache-aside-redis-postgresql/postgres.tf",
+            "database/cache-aside-redis-postgresql/app.tf"
+          ],
+          "bicep": [
+            "database/cache-aside-redis-postgresql/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "b3313d8f94bf5de234d803d6ea1f1b0fba416573",
+          "terraform_test": "database/cache-aside-redis-postgresql/tests/infra.tftest.hcl",
+          "bicep_test": "database/cache-aside-redis-postgresql/bicep/tests/validate.py",
+          "local_checks": "Three Terraform mock plans, three Bicep cases, four signed-token and API cases, and six integration cases using Redis 8.12.2 and PostgreSQL 17.12 covering concurrency, TTL, rollback, outages and replay.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [
+        "database-cache-aside-redis-postgresql"
+      ],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/dataops-mdw",
@@ -3868,18 +3893,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "compute-quantum-classical-integration"
+      ],
       "id": "aac-e981daa8-1bbc-9619-ebef-819a1a26a9fe",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/quantum/quantum-computing-integration-with-classical-apps",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No Azure Quantum and classical compute integration workflow was located."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "compute/quantum-classical-integration"
+        ],
+        "assessment": "A classical application compiles a parity circuit to QIR and submits, resumes and retrieves Azure Quantum jobs. The starter provisions a workspace with IonQ and dedicated identity-scoped storage. Separate HPC/GPU orchestration and hardware evaluation remain open.",
+        "verified_implementation": {
+          "catalog_id": "compute-quantum-classical-integration",
+          "terraform": [
+            "compute/quantum-classical-integration/main.tf"
+          ],
+          "bicep": [
+            "compute/quantum-classical-integration/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "685897d7d86e2eb56d309d278a6664a22e4aa3e3",
+          "terraform_test": "compute/quantum-classical-integration/tests/workspace.tftest.hcl",
+          "bicep_test": "compute/quantum-classical-integration/bicep/tests/validate.py",
+          "local_checks": "Three Terraform mock plans, two Bicep snapshots and a shared-key negative test, plus seven offline QDK and real SDK transport tests including circuit simulation, job submission, replay and failure handling.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [
+        "compute-quantum-classical-integration"
+      ],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/security/virtual-machine-compliance",
@@ -4088,20 +4137,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "disaster-recovery-aks-cross-region"
+      ],
       "id": "aac-75b93b83-916c-f871-a4a8-3bd9d637d586",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/aks/blue-green-deployment-for-aks",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "disaster-recovery/aks-cross-region"
         ],
-        "assessment": "The starter provisions two AKS clusters and can route to supplied ingress hosts. The upgrade workflow still needs state synchronization, workload validation, controlled traffic promotion and rollback."
+        "assessment": "Stage independent AKS and node-pool versions and switch a private DNS alias between ready blue and green releases after validating TLS and application identity. The local exercise also restores the former release. Azure ingress, DNS propagation, workload data migration and recovery targets need live verification.",
+        "verified_implementation": {
+          "catalog_id": "disaster-recovery-aks-cross-region",
+          "terraform": [
+            "disaster-recovery/aks-cross-region/release-dns.tf",
+            "disaster-recovery/aks-cross-region/main.tf"
+          ],
+          "bicep": [
+            "disaster-recovery/aks-cross-region/bicep/main.bicep",
+            "disaster-recovery/aks-cross-region/bicep/release-dns.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "990ac916810b1f8aa6b4df27cb2209eec7ce46e9",
+          "terraform_test": "disaster-recovery/aks-cross-region/tests/release.tftest.hcl",
+          "bicep_test": "disaster-recovery/aks-cross-region/bicep/tests/validate.py",
+          "local_checks": "Eight native Terraform release scenarios and two registry role fixtures, compiled Bicep sample with four deployment scenarios and invalid alias rejection, three release tests and two live local Kubernetes clusters exercising promotion, rollback and refusal of an unhealthy release.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles",
@@ -10879,6 +10950,18 @@
       "source_status": "custom"
     },
     {
+      "catalog_id": "compute-quantum-classical-integration",
+      "path": "compute/quantum-classical-integration",
+      "origin": "azure-architecture-center",
+      "source": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/quantum/quantum-computing-integration-with-classical-apps",
+      "entry_points": {
+        "terraform": "compute/quantum-classical-integration/main.tf",
+        "bicep": "compute/quantum-classical-integration/bicep/main.bicep"
+      },
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/quantum/quantum-computing-integration-with-classical-apps",
+      "source_status": "source_matched"
+    },
+    {
       "catalog_id": "compute-service-fabric-managed",
       "path": "compute/service-fabric-managed",
       "origin": "custom",
@@ -11153,6 +11236,18 @@
       "canonical_url": "https://learn.microsoft.com/en-us/azure/cosmos-db/synapse-link",
       "scope_note": "The starter index cites this Microsoft product documentation for Azure Synapse Link for Cosmos DB.",
       "source_status": "reviewed_external_reference"
+    },
+    {
+      "catalog_id": "database-cache-aside-redis-postgresql",
+      "path": "database/cache-aside-redis-postgresql",
+      "origin": "azure-architecture-center",
+      "source": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/cache-aside-azure-managed-redis-postgresql",
+      "entry_points": {
+        "terraform": "database/cache-aside-redis-postgresql/main.tf",
+        "bicep": "database/cache-aside-redis-postgresql/bicep/main.bicep"
+      },
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/cache-aside-azure-managed-redis-postgresql",
+      "source_status": "source_matched"
     },
     {
       "catalog_id": "database-cosmos-db-postgresql",

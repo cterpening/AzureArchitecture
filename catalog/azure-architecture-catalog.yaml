@@ -5531,3 +5531,49 @@ entries:
         test_path: ai-ml/basic-foundry-chat/bicep/tests/validate.py
         evidence_commit: 06af8710d70ab426dcca307c145b701f9a5b8cec
       sandbox_deployment: not_verified
+
+  - id: compute-quantum-classical-integration
+    name: "Azure Quantum integration with a classical application"
+    category: compute
+    path: compute/quantum-classical-integration
+    origin: azure-architecture-center
+    source: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/quantum/quantum-computing-integration-with-classical-apps
+    status: in-progress
+    description: "A classical application compiles a parity circuit to QIR and submits, resumes and retrieves Azure Quantum jobs. The starter provisions a workspace with IonQ and dedicated identity-scoped storage. Separate HPC/GPU orchestration and hardware evaluation remain open."
+    implementation:
+      type: terraform,bicep
+      terraform_path: compute/quantum-classical-integration/main.tf
+      bicep_path: compute/quantum-classical-integration/bicep/main.bicep
+    verification:
+      terraform:
+        status: offline_passed
+        test_path: compute/quantum-classical-integration/tests/workspace.tftest.hcl
+        evidence_commit: 685897d7d86e2eb56d309d278a6664a22e4aa3e3
+      bicep:
+        status: offline_passed
+        test_path: compute/quantum-classical-integration/bicep/tests/validate.py
+        evidence_commit: 685897d7d86e2eb56d309d278a6664a22e4aa3e3
+      sandbox_deployment: not_verified
+
+  - id: database-cache-aside-redis-postgresql
+    name: "Cache-aside with Azure Managed Redis and PostgreSQL"
+    category: database
+    path: database/cache-aside-redis-postgresql
+    origin: azure-architecture-center
+    source: https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/cache-aside-azure-managed-redis-postgresql
+    status: in-progress
+    description: "An Entra-protected App Service API reads PostgreSQL through Azure Managed Redis and durably records cache invalidation with each committed write. Private endpoints and DNS connect the application to both data services. Target-tenant roles, networking, failover and the outbox replay schedule need deployment verification."
+    implementation:
+      type: terraform,bicep
+      terraform_path: database/cache-aside-redis-postgresql/main.tf
+      bicep_path: database/cache-aside-redis-postgresql/bicep/main.bicep
+    verification:
+      terraform:
+        status: offline_passed
+        test_path: database/cache-aside-redis-postgresql/tests/infra.tftest.hcl
+        evidence_commit: b3313d8f94bf5de234d803d6ea1f1b0fba416573
+      bicep:
+        status: offline_passed
+        test_path: database/cache-aside-redis-postgresql/bicep/tests/validate.py
+        evidence_commit: b3313d8f94bf5de234d803d6ea1f1b0fba416573
+      sandbox_deployment: not_verified

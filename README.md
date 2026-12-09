@@ -2,7 +2,7 @@
 
 > **Built with [IBM Bob](https://www.ibm.com/products/ibm-bob)** — the majority of the implementations, documentation, IaC validation, and tracking in this repository were generated and maintained by IBM Bob, an AI software engineering assistant. Bob scaffolded each pattern, wrote and validated Terraform and Bicep, authored README and ARCHITECTURE docs, and managed all Git commits end-to-end with minimal human intervention.
 
-This repository contains Azure infrastructure starters in Terraform and Bicep. All 274 starter folders have both Terraform and Bicep entry points and are registered under 282 private catalog IDs. The article inventory tracks 505 Microsoft Learn pages. Of 207 architecture scenarios, 41 have a confirmed starter relationship and 166 have an identified implementation gap.
+This repository contains Azure infrastructure starters in Terraform and Bicep. All 276 starter folders have both Terraform and Bicep entry points and are registered under 284 private catalog IDs. The article inventory tracks 505 Microsoft Learn pages. Of 207 architecture scenarios, 44 have a confirmed starter relationship and 163 have an identified implementation gap.
 
 The [Architecture Center coverage table](catalog/architecture-center-coverage.md) lists each concrete architecture, its Terraform and Bicep entry status, and remaining implementation gaps. The [full inventory](catalog/architecture-center-inventory.json) also includes the guidance pages from Microsoft Learn, source redirects, per-language implementation evidence, and unresolved historical sources.
 
@@ -357,6 +357,8 @@ The table includes all 269 registered starter folders. Some folders have multipl
 | Event-driven Redis cache updates from Cosmos DB | database | Terraform and Bicep | `database/event-driven-redis-cosmos/` | [Microsoft article](https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/event-driven-cache-updates-azure-managed-redis-cosmos-db) |
 | WordPress on Azure Kubernetes Service | web | Terraform and Bicep | `web/wordpress-aks/` | [Microsoft article](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-container) |
 | Basic Microsoft Foundry hosted chat | ai-ml | Terraform and Bicep | `ai-ml/basic-foundry-chat/` | [Microsoft article](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/basic-microsoft-foundry-chat) |
+| Azure Quantum integration with a classical application | compute | Terraform and Bicep | `compute/quantum-classical-integration/` | [Microsoft article](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/quantum/quantum-computing-integration-with-classical-apps) |
+| Cache-aside with Azure Managed Redis and PostgreSQL | database | Terraform and Bicep | `database/cache-aside-redis-postgresql/` | [Microsoft article](https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/cache-aside-azure-managed-redis-postgresql) |
 
 ## Per-Solution Documentation Standard
 
