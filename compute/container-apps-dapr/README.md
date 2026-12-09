@@ -97,3 +97,7 @@ az role assignment create \
 From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-app-managedenvironment 0.2.1](https://registry.terraform.io/modules/Azure/avm-res-app-managedenvironment/azurerm/0.2.1). Set `enable_avm_telemetry` to opt in to module usage telemetry.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py compute/container-apps-dapr/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/app/managed-environment 0.17.1](https://github.com/Azure/bicep-registry-modules/tree/avm/res/app/managed-environment/0.17.1/avm/res/app/managed-environment). The Container Apps environment module uses ME_<environment-name> for the infrastructure resource group, truncated to 63 characters, when the original lets Azure choose this name. It preserves public access, zone redundancy, and peer traffic encryption from the original configuration.

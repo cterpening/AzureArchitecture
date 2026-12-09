@@ -1,0 +1,58 @@
+{
+  "*": {
+    "module.cluster_primary.azapi_resource.this": {
+      "body.properties.agentPoolProfiles.0.vmSize": "Standard_D4s_v3",
+      "body.properties.agentPoolProfiles.0.mode": "System",
+      "body.properties.enableRBAC": true,
+      "body.properties.networkProfile.networkPlugin": "azure",
+      "body.properties.agentPoolProfiles.0.availabilityZones": [
+        "1",
+        "2",
+        "3"
+      ],
+      "body.properties.agentPoolProfiles.0.enableAutoScaling": true,
+      "body.properties.agentPoolProfiles.0.minCount": 3,
+      "body.properties.agentPoolProfiles.0.maxCount": 9
+    },
+    "module.cluster_secondary.azapi_resource.this": {
+      "body.properties.agentPoolProfiles.0.vmSize": "Standard_D4s_v3",
+      "body.properties.agentPoolProfiles.0.mode": "System",
+      "body.properties.enableRBAC": true,
+      "body.properties.networkProfile.networkPlugin": "azure",
+      "body.properties.agentPoolProfiles.0.availabilityZones": [
+        "1",
+        "2",
+        "3"
+      ],
+      "body.properties.agentPoolProfiles.0.enableAutoScaling": true,
+      "body.properties.agentPoolProfiles.0.minCount": 3,
+      "body.properties.agentPoolProfiles.0.maxCount": 9
+    }
+  },
+  "default_workload": {
+    "module.cluster_primary.azapi_resource.this": {
+      "body.properties.addonProfiles.omsagent.enabled": true
+    },
+    "module.cluster_secondary.azapi_resource.this": {
+      "body.properties.addonProfiles.omsagent.enabled": true
+    }
+  },
+  "monitoring_off": {
+    "module.cluster_primary.azapi_resource.this": {
+      "body.properties.addonProfiles": {
+        "azurepolicy": {
+          "config": null,
+          "enabled": false
+        }
+      }
+    },
+    "module.cluster_secondary.azapi_resource.this": {
+      "body.properties.addonProfiles": {
+        "azurepolicy": {
+          "config": null,
+          "enabled": false
+        }
+      }
+    }
+  }
+}

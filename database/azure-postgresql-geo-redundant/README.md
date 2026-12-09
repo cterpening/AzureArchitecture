@@ -30,3 +30,7 @@ From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
 
 The secondary resource group adds a `-secondary` suffix. Each region needs its own resource group name.
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py database/azure-postgresql-geo-redundant/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/db-for-postgre-sql/flexible-server 0.16.2](https://github.com/Azure/bicep-registry-modules/tree/avm/res/db-for-postgre-sql/flexible-server/0.16.2/avm/res/db-for-postgre-sql/flexible-server).

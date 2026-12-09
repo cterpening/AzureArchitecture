@@ -72,7 +72,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   location: location
   tags: commonTags
   sku: {
-    name: storageReplicationType
+    name: 'Standard_${storageReplicationType}'
   }
   kind: 'StorageV2'
   properties: {

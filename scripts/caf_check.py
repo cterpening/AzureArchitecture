@@ -16,8 +16,15 @@ SUPPORT = {"azurerm_resource_group", "azurerm_user_assigned_identity", "azurerm_
 # These four network resources expose no workload identity. Review again if the module grows.
 IDENTITY_EXCEPTIONS = {
     "networking/network-security-module": {
-        "azurerm_virtual_network", "azurerm_network_security_group",
-        "azurerm_monitor_diagnostic_setting", "azurerm_network_watcher_flow_log",
+        "resources": {"azurerm_virtual_network", "azurerm_network_security_group",
+                      "azurerm_monitor_diagnostic_setting", "azurerm_network_watcher_flow_log"},
+        "modules": {},
+    },
+    "networking/network-security-module/AVM_Terraform": {
+        "resources": {"azurerm_virtual_network", "azurerm_monitor_diagnostic_setting",
+                      "azurerm_network_watcher_flow_log"},
+        "modules": {"nsg_tier": {"source": "Azure/avm-res-network-networksecuritygroup/azurerm",
+                                 "version": "0.7.0"}},
     },
 }
 RESOURCE = re.compile(r'(?m)^\s*resource\s+"([^"]+)"\s+"[^"]+"\s*\{')
@@ -30,26 +37,49 @@ COMMENTS = re.compile(r'"(?:\\.|[^"\\])*"|/\*[\s\S]*?\*/|//[^\n]*|\#[^\n]*')
 MODULE_START = re.compile(r'(?m)^[ \t]*module\s+(?:"([^"]+)"|[\w-]+)\s*\{')
 MODULE_TOKENS = re.compile(
     r'(?m)^[ \t]*(source|version)\s*=\s*"([^"\n]+)"[ \t]*$'
-    r'|^[ \t]*(managed_identities)\s*=\s*\{\s*system_assigned\s*=\s*true\s*\}'
-    r'|^[ \t]*(dev_center_identity)\s*=\s*\{\s*type\s*=\s*"SystemAssigned"\s*\}'
+    r'|^[ \t]*(managed_identities)\s*=\s*\{\s*system_assigned\s*=\s*true'
+    r'(?:\s*,?\s*user_assigned_resource_ids\s*=\s*\[\s*\])?\s*\}'
+    r'|^[ \t]*(dev_center_identity|identity)\s*=\s*\{\s*type\s*=\s*"SystemAssigned"\s*\}'
+    r'|^[ \t]*(identity)\s*=\s*\[\s*\{\s*type\s*=\s*"SystemAssigned"\s*\}\s*\]'
     r'|"(?:\\.|[^"\\])*"|[{}]')
+# Mask HCL heredocs before examining any declaration. Quoted strings and
+# comments are consumed first so embedded heredoc markers remain literal.
+SOURCE_TOKENS = re.compile(
+    r'"(?:\\.|[^"\\])*"|/\*[\s\S]*?\*/|//[^\n]*|\#[^\n]*'
+    r'|<<-?(?P<delimiter>[A-Za-z_][A-Za-z_0-9-]*)[ \t]*\r?\n'
+    r'[\s\S]*?^[ \t]*(?P=delimiter)[ \t]*\r?$', re.M)
 # Each pin's workload declares the identity from the indicated input, or
 # creates the identity as its primary resource. A changed pin requires review.
 AVM_IDENTITIES = {
-    ("Azure/avm-res-batch-batchaccount/azurerm", "0.3.0"): "managed_identities",
+    ("Azure/avm-ptn-policyassignment/azurerm", "0.2.2"): "identity",
+    ("Azure/avm-res-apimanagement-service/azurerm", "0.10.0"): "managed_identities",
+    ("Azure/avm-res-batch-batchaccount/azurerm", "0.3.0"): "identity_list",
+    ("Azure/avm-res-cache-redis/azurerm", "0.5.0"): "managed_identities",
     ("Azure/avm-res-cognitiveservices-account/azurerm", "0.14.0"): "managed_identities",
+    ("Azure/avm-res-compute-virtualmachine/azurerm", "0.22.1"): "managed_identities",
+    ("Azure/avm-res-containerinstance-containergroup/azurerm", "0.3.0"): "managed_identities",
     ("Azure/avm-res-containerregistry-registry/azurerm", "0.9.0"): "managed_identities",
+    ("Azure/avm-res-containerservice-managedcluster/azurerm", "0.9.0"): "managed_identities",
+    ("Azure/avm-res-dashboard-grafana/azurerm", "0.1.0"): "managed_identities",
     ("Azure/avm-res-datafactory-factory/azurerm", "0.3.0"): "managed_identities",
     ("Azure/avm-res-dataprotection-backupvault/azurerm", "1.2.0"): "managed_identities",
     ("Azure/avm-res-devcenter-devcenter/azurerm", "0.2.0"): "dev_center_identity",
+    ("Azure/avm-res-documentdb-databaseaccount/azurerm", "0.13.0"): "managed_identities",
+    ("Azure/avm-res-eventhub-namespace/azurerm", "0.2.0"): "managed_identities",
     ("Azure/avm-res-kusto-cluster/azurerm", "0.3.0"): "managed_identities",
+    ("Azure/avm-res-logic-workflow/azurerm", "0.2.0"): "managed_identities",
     ("Azure/avm-res-machinelearningservices-workspace/azurerm", "0.10.0"): "managed_identities",
     ("Azure/avm-res-managedidentity-userassignedidentity/azurerm", "0.6.0"): "primary",
     ("Azure/avm-res-purview-account/azure", "0.1.0"): "managed_identities",
     ("Azure/avm-res-recoveryservices-vault/azurerm", "1.4.0"): "managed_identities",
     ("Azure/avm-res-search-searchservice/azurerm", "0.4.0"): "managed_identities",
     ("Azure/avm-res-servicebus-namespace/azurerm", "0.5.0"): "managed_identities",
+    ("Azure/avm-res-signalrservice-webpubsub/azure", "0.2.0"): "managed_identities",
+    ("Azure/avm-res-sql-managedinstance/azurerm", "0.3.3"): "managed_identities",
+    ("Azure/avm-res-sql-server/azurerm", "0.3.0"): "managed_identities",
+    ("Azure/avm-res-storage-storageaccount/azurerm", "0.11.0"): "managed_identities",
     ("Azure/avm-res-synapse-workspace/azurerm", "0.2.0"): "managed_identities",
+    ("Azure/avm-res-web-site/azurerm", "0.25.1"): "managed_identities",
 }
 LOGS = "https://learn.microsoft.com/azure/azure-monitor/reference/logs-index"
 METRICS = "https://learn.microsoft.com/azure/azure-monitor/reference/metrics-index"
@@ -86,8 +116,7 @@ def has_azapi_diagnostics(content):
 
 def module_declarations(content):
     """Read literal pins and simple identity inputs from each module's own scope."""
-    # A heredoc can contain arbitrary module-looking lines and braces. Leave
-    # such roots for review rather than treating heredoc text as configuration.
+    content = SOURCE_TOKENS.sub(lambda m: m[0] if m[0].startswith('"') else "\n", content)
     pins = {}
     has_identity = False
     for module in MODULE_START.finditer(content):
@@ -105,8 +134,8 @@ def module_declarations(content):
                     break
             elif depth == 1 and token[1]:
                 attributes[token[1]] = token[2]
-            elif depth == 1 and (token[3] or token[4]):
-                identity_input = token[3] or token[4]
+            elif depth == 1 and (token[3] or token[4] or token[5]):
+                identity_input = "identity_list" if token[5] else token[3] or token[4]
         pins[module[1]] = attributes
         reviewed = AVM_IDENTITIES.get((attributes.get("source"), attributes.get("version")))
         has_identity |= bool(reviewed and reviewed in (identity_input, "primary"))
@@ -127,7 +156,8 @@ def starter_checks(directory, exception, identity_exception=None):
     identity = ("azurerm_user_assigned_identity" in resources or bool(IDENTITY.search(content))
                 or (module_identity and not has_json))
     identity_status = "Declared" if identity else "Missing"
-    if not identity and resources == identity_exception and not re.search(r'(?m)^\s*module\s+"', content):
+    if (not identity and identity_exception and not has_json and not arm_types
+            and resources == identity_exception["resources"] and modules == identity_exception["modules"]):
         identity_status = "Reviewed exception"
     # Management-group settings can be declared through the dedicated ARM API.
     diagnostic = "azurerm_monitor_diagnostic_setting" in resources or has_azapi_diagnostics(content)

@@ -5,17 +5,17 @@ output "resource_group_name" {
 
 output "ai_hub_id" {
   description = "Azure AI Hub resource ID"
-  value       = azurerm_machine_learning_workspace.hub.id
+  value       = module.ml_hub.resource_id
 }
 
 output "ai_hub_name" {
   description = "Azure AI Hub name"
-  value       = azurerm_machine_learning_workspace.hub.name
+  value       = module.ml_hub.workspace.name
 }
 
 output "ai_project_id" {
   description = "Azure AI Project resource ID"
-  value       = azurerm_machine_learning_workspace.project.id
+  value       = module.ml_project.resource_id
 }
 
 output "openai_endpoint" {

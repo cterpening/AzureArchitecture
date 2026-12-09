@@ -1,0 +1,25 @@
+{
+  "default_workload": {
+    "module.grafana[0].azapi_resource.this": {
+      "body.properties.apiKey": "Disabled",
+      "body.properties.deterministicOutboundIP": "Disabled",
+      "body.properties.publicNetworkAccess": "Enabled",
+      "body.properties.grafanaMajorVersion": "10",
+      "body.sku.name": "Standard"
+    }
+  },
+  "monitoring_off": {
+    "module.grafana[0].azapi_resource.this": {
+      "body.properties.apiKey": "Disabled",
+      "body.properties.deterministicOutboundIP": "Disabled",
+      "body.properties.publicNetworkAccess": "Enabled",
+      "body.properties.grafanaMajorVersion": "10",
+      "body.sku.name": "Standard"
+    }
+  },
+  "legacy_essential_sku": {
+    "azurerm_dashboard_grafana.legacy[0]": {
+      "sku": "Essential"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "default_monitoring": {
+    "module.gateway_expressroute.azapi_resource.vgw": {
+      "type": "Microsoft.Network/virtualNetworkGateways@2024-07-01",
+      "body.properties.gatewayType": "ExpressRoute",
+      "body.properties.activeActive": false,
+      "body.properties.vpnType": "RouteBased",
+      "body.properties.enableBgp": false,
+      "body.properties.allowRemoteVnetTraffic": false,
+      "body.properties.sku.name": "Standard"
+    },
+    "module.gateway_vpn.azapi_resource.vgw": {
+      "type": "Microsoft.Network/virtualNetworkGateways@2024-07-01",
+      "body.properties.gatewayType": "Vpn",
+      "body.properties.activeActive": true,
+      "body.properties.vpnType": "RouteBased",
+      "body.properties.enableBgp": true,
+      "body.properties.sku.name": "VpnGw1"
+    }
+  },
+  "monitoring_opt_out": {
+    "module.gateway_expressroute.azapi_resource.vgw": {
+      "type": "Microsoft.Network/virtualNetworkGateways@2024-07-01",
+      "body.properties.gatewayType": "ExpressRoute",
+      "body.properties.activeActive": false,
+      "body.properties.vpnType": "RouteBased",
+      "body.properties.enableBgp": false,
+      "body.properties.allowRemoteVnetTraffic": false,
+      "body.properties.sku.name": "Standard"
+    },
+    "module.gateway_vpn.azapi_resource.vgw": {
+      "type": "Microsoft.Network/virtualNetworkGateways@2024-07-01",
+      "body.properties.gatewayType": "Vpn",
+      "body.properties.activeActive": true,
+      "body.properties.vpnType": "RouteBased",
+      "body.properties.enableBgp": true,
+      "body.properties.sku.name": "VpnGw1"
+    }
+  }
+}

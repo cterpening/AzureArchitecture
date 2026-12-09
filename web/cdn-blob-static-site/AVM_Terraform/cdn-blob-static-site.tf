@@ -24,9 +24,20 @@ resource "azurerm_storage_account" "static" {
   tags = local.tags
 }
 
+# Classic CDN profiles are closed to new onboarding. Preserve the deployed origin timeout.
+data "azurerm_client_config" "current" {}
+
+data "azapi_resource" "existing_profile" {
+  type                   = "Microsoft.Cdn/profiles@2023-07-01-preview"
+  name                   = "cdnp-${local.prefix}"
+  parent_id              = "/subscriptions/${data.azurerm_client_config.current.subscription_id}/resourceGroups/${local.resource_group_name}"
+  response_export_values = ["properties.originResponseTimeoutSeconds"]
+}
+
 module "cdn_cdn" {
-  source  = "Azure/avm-res-cdn-profile/azurerm"
-  version = "0.3.0"
+  response_timeout_seconds = coalesce(try(data.azapi_resource.existing_profile.output.properties.originResponseTimeoutSeconds, null), 60)
+  source                   = "Azure/avm-res-cdn-profile/azurerm"
+  version                  = "0.3.0"
 
   name                = "cdnp-${local.prefix}"
   location            = "global"

@@ -1,0 +1,10 @@
+{
+  "*": {
+    "module.storage_main.module.blob_service[0].azapi_update_resource.this": {
+      "body.properties.isVersioningEnabled": true,
+      "body.properties.changeFeed.enabled": true,
+      "body.properties.deleteRetentionPolicy.enabled": true,
+      "body.properties.deleteRetentionPolicy.days": 30
+    }
+  }
+}

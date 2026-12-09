@@ -1,0 +1,11 @@
+{
+  "*": {
+    "module.cluster_main.azapi_resource.this": {
+      "body.properties.agentPoolProfiles.0.vmSize": "Standard_L8s_v3",
+      "body.properties.agentPoolProfiles.0.mode": "System",
+      "body.properties.enableRBAC": true,
+      "body.properties.networkProfile.networkPlugin": "kubenet",
+      "body.properties.agentPoolProfiles.0.count": 3
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "*": {
+    "module.assignment_caf_baseline.azapi_resource.policy_assignment": {
+      "body.properties.enforcementMode": "Default",
+      "body.properties.displayName": "CAF Baseline Governance — avmtest",
+      "body.properties.description": "Enforces mandatory CAF tags and approved Azure regions"
+    }
+  }
+}

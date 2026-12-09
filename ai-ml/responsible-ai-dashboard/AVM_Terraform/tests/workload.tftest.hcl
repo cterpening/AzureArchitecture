@@ -26,7 +26,12 @@ mock_provider "azurerm" {
     }
   }
 }
-mock_provider "random" {}
+mock_provider "random" {
+  mock_resource "random_string" {
+    override_during = plan
+    defaults        = { result = "aabbcc" }
+  }
+}
 
 variables {
   project_name    = "avmtest"

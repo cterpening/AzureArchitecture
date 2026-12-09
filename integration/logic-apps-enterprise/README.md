@@ -88,3 +88,9 @@ az deployment group create \
 ## Windows workflow runtime
 
 The deployed worker uses `FUNCTIONS_WORKER_RUNTIME=dotnet`. Terraform retains the documented Windows site example `WEBSITE_NODE_DEFAULT_VERSION=~18`. On December 9, a synthetic inline workflow passed all 15 checks on local hosts with Node 18 and 22. The same workflow failed on Node 24 because the in-process JavaScript worker rejected that major. Verify the candidate against representative workflows in an isolated Standard app before changing the estate. [Workflow, version matrix and test commands](../logic-apps-standard/examples/inline-order/README.md) · [Standard host settings](https://learn.microsoft.com/en-us/azure/logic-apps/edit-app-settings-host-settings)
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-web-site 0.25.1](https://registry.terraform.io/modules/Azure/avm-res-web-site/azurerm/0.25.1). The variant disables module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

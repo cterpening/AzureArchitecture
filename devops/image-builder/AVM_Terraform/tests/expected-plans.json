@@ -1,0 +1,17 @@
+{
+  "*": {
+    "module.image_template.azapi_resource.image_template": {
+      "body.properties.source.publisher": "Canonical",
+      "body.properties.source.sku": "22_04-lts-gen2",
+      "body.properties.customize.0.inline": [
+        "sudo apt-get update -y",
+        "sudo apt-get upgrade -y"
+      ],
+      "body.properties.distribute.0.type": "SharedImage",
+      "body.properties.distribute.0.runOutputName": "ubuntu-output",
+      "body.properties.distribute.0.replicationRegions": [
+        "eastus2"
+      ]
+    }
+  }
+}

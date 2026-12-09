@@ -36,3 +36,7 @@ terraform init && terraform validate && terraform plan
 - Add additional IoT Hubs to `iothub_ids` for multi-hub coverage
 - Configure alerts in Defender for Cloud to trigger Logic Apps
 - Enable Sentinel data connector for SIEM integration
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py security/defender-for-iot/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/devices/iot-hub 0.4.0](https://github.com/Azure/bicep-registry-modules/tree/avm/res/devices/iot-hub/0.4.0/avm/res/devices/iot-hub). The starter keeps SAS authentication for devices, modules and IoT Hub services. When omitted, the module selects TLS 1.2, the public endpoint and unrestricted outbound connectivity.

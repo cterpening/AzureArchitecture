@@ -1,0 +1,18 @@
+{
+  "Microsoft.Storage/storageAccounts": {
+    "settings": {
+      "properties.allowCrossTenantReplication": false,
+      "properties.isLocalUserEnabled": true
+    },
+    "note": "The storage-account variant disables cross-tenant object replication and retains local user support unless the original account sets either property explicitly."
+  },
+  "Microsoft.Kubernetes/connectedClusters": {
+    "settings": {
+      "properties.aadProfile.tenantID": "[tenant().tenantId]",
+      "properties.arcAgentProfile.agentAutoUpgrade": "Enabled",
+      "properties.oidcIssuerProfile.enabled": false,
+      "properties.securityProfile.workloadIdentity.enabled": false
+    },
+    "note": "The Arc connected-cluster module sets the subscription's tenant, enables automatic agent upgrades, and leaves OIDC and workload identity disabled."
+  }
+}

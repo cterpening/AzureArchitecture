@@ -8,6 +8,11 @@ mock_provider "azapi" {
   }
 }
 mock_provider "azurerm" {
+  mock_data "azurerm_resource_group" {
+    override_during = plan
+    defaults        = { id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-avm-test", location = "eastus2" }
+  }
+
   mock_resource "azurerm_resource_group" {
     override_during = plan
     defaults        = { id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-avm-test" }
@@ -21,11 +26,17 @@ mock_provider "azurerm" {
     }
   }
 }
-mock_provider "random" {}
+mock_provider "random" {
+  mock_resource "random_string" {
+    override_during = plan
+    defaults        = { result = "aabbcc" }
+  }
+}
 mock_provider "time" {}
 
 variables {
-  project_name = "avmtest"
+  project_name    = "avmtest"
+  resource_suffix = "avm01"
 }
 
 run "default_workload" {
@@ -33,6 +44,10 @@ run "default_workload" {
   assert {
     condition     = module.cognitive_openai.resource.kind == "OpenAI" && module.cognitive_openai.resource.sku_name == var.openai_sku
     error_message = "The cognitive_openai module must preserve the starter workload configuration."
+  }
+  assert {
+    condition     = module.ml_hub.workspace.name == local.hub_name
+    error_message = "The ml_hub module must preserve the starter workload configuration."
   }
 }
 
@@ -45,5 +60,9 @@ run "monitoring_disabled" {
   assert {
     condition     = module.cognitive_openai.resource.kind == "OpenAI" && module.cognitive_openai.resource.sku_name == var.openai_sku
     error_message = "The cognitive_openai module must preserve the starter workload configuration."
+  }
+  assert {
+    condition     = module.ml_hub.workspace.name == local.hub_name
+    error_message = "The ml_hub module must preserve the starter workload configuration."
   }
 }

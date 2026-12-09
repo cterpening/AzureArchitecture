@@ -1,0 +1,341 @@
+{
+  "ai-ml/azure-video-indexer": {
+    "terraform": {
+      "gap": "The original deploys Microsoft.VideoIndexer/accounts. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload."
+    }
+  },
+  "compute/aks-fleet-manager": {
+    "terraform": {
+      "gap": "The original deploys Microsoft.ContainerService/fleets. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload. The published AKS cluster resource and single-cluster AKS patterns do not model a Fleet Manager or fleet membership."
+    }
+  },
+  "compute/azure-container-instances": {
+    "bicep": {
+      "gap": "All 13 MCR-published avm/res/container-instance/container-group releases from 0.1.0 through 0.7.1 require integer CPU requests. The original uses 0.5 CPU or a configurable decimal CPU allocation. A fractional request fails the registry interface before deployment."
+    }
+  },
+  "compute/azure-cyclecloud": {
+    "terraform": {
+      "gap": "The original deploys only the locker storage and networking. No CycleCloud scheduler VM is declared, so substituting a VM module would add a new workload."
+    }
+  },
+  "compute/azure-hpc-cache": {
+    "terraform": {
+      "gap": "The original deploys Microsoft.StorageCache/caches. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload."
+    }
+  },
+  "compute/azure-kubernetes-fleet": {
+    "terraform": {
+      "gap": "The original deploys Microsoft.ContainerService/fleets. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload. The published AKS cluster resource and single-cluster AKS patterns do not model a Fleet Manager or fleet membership."
+    }
+  },
+  "compute/azure-spring-apps": {
+    "terraform": {
+      "gap": "The original deploys Microsoft.AppPlatform/Spring. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload."
+    }
+  },
+  "compute/azure-spring-apps-v2": {
+    "terraform": {
+      "gap": "The original deploys Microsoft.AppPlatform/Spring. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload."
+    }
+  },
+  "compute/container-instances": {
+    "bicep": {
+      "gap": "All 13 MCR-published avm/res/container-instance/container-group releases from 0.1.0 through 0.7.1 require integer CPU requests. The original uses 0.5 CPU or a configurable decimal CPU allocation. A fractional request fails the registry interface before deployment."
+    }
+  },
+  "compute/quantum-classical-integration": {
+    "terraform": {
+      "gap": "The original deploys Microsoft.Quantum/workspaces. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload."
+    }
+  },
+  "compute/service-fabric-managed": {
+    "terraform": {
+      "gap": "The original deploys Microsoft.ServiceFabric/managedClusters. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload. Microsoft Fabric capacity is a separate Azure service."
+    }
+  },
+  "compute/service-fabric-stateful": {
+    "terraform": {
+      "gap": "The original deploys Microsoft.ServiceFabric/clusters. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload. Microsoft Fabric capacity is a separate Azure service."
+    }
+  },
+  "data/azure-cache-redis": {
+    "bicep": {
+      "constraint": "Azure Cache for Redis creation is restricted to eligible existing customers during retirement."
+    },
+    "terraform": {
+      "constraint": "Azure Cache for Redis creation is restricted to eligible existing customers during retirement."
+    }
+  },
+  "data/azure-hdinsight": {
+    "terraform": {
+      "gap": "The original deploys Microsoft.HDInsight/clusters. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload."
+    }
+  },
+  "data/stream-analytics": {
+    "terraform": {
+      "gap": "The original deploys Microsoft.StreamAnalytics/streamingjobs. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload. The streaming job is the focal resource. No Event Hubs namespace is declared in this root to support a partial variant."
+    }
+  },
+  "database/cosmos-db-postgresql": {
+    "terraform": {
+      "gap": "The reviewed Terraform registry has no published workload module for Microsoft.DBforPostgreSQL/serverGroupsv2. PostgreSQL Flexible Server uses a different resource model from the original distributed cluster."
+    }
+  },
+  "database/managed-redis": {
+    "bicep": {
+      "constraint": "Azure Cache for Redis creation is restricted to eligible existing customers during retirement."
+    },
+    "terraform": {
+      "constraint": "Azure Cache for Redis creation is restricted to eligible existing customers during retirement."
+    }
+  },
+  "database/mariadb": {
+    "terraform": {
+      "gap": "The reviewed Terraform registry has no published workload module for Microsoft.DBforMariaDB/servers. The MySQL flexible server module would replace the database engine."
+    }
+  },
+  "devops/azure-load-testing": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.LoadTestService/loadTests."
+    }
+  },
+  "devops/azure-load-testing-new": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.LoadTestService/loadTests."
+    }
+  },
+  "devops/chaos-studio": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Chaos/experiments."
+    }
+  },
+  "devops/devtest-labs": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.DevTestLab/labs."
+    }
+  },
+  "devops/lab-services": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.LabServices/labs."
+    }
+  },
+  "devops/monitor-workbooks": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Insights/workbooks."
+    }
+  },
+  "governance/azure-blueprints": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Blueprint/blueprints. The native ARM deployment is an output-only placeholder and deploys no resource of the named workload type."
+    }
+  },
+  "governance/azure-lighthouse": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.ManagedServices/registrationDefinitions."
+    }
+  },
+  "governance/azure-policy-initiatives": {
+    "terraform": {
+      "gap": "The starter defines subscription policy artifacts without assigning them. The published assignment pattern requires a policy definition ID and creates a new assignment. The ALZ pattern creates its custom policy artifacts at management-group scope."
+    }
+  },
+  "governance/azure-tags-governance": {
+    "terraform": {
+      "gap": "The starter defines subscription policy artifacts without assigning them. The published assignment pattern requires a policy definition ID and creates a new assignment. The ALZ pattern creates its custom policy artifacts at management-group scope."
+    }
+  },
+  "governance/cost-management": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Consumption/budgets."
+    }
+  },
+  "governance/management-groups": {
+    "terraform": {
+      "gap": "The original four groups use runtime workload-derived names and an existing root management group. The published ALZ pattern derives its architecture and hierarchy from a preloaded static ALZ library. Its inputs do not expose the individual group names, parents or display names."
+    }
+  },
+  "hybrid/arc-data-services": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.AzureArcData/dataControllers."
+    }
+  },
+  "hybrid/arc-enabled-kubernetes": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Kubernetes/connectedClusters, Microsoft.KubernetesConfiguration/extensions."
+    }
+  },
+  "hybrid/arc-enabled-sql": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.AzureArcData/sqlServerInstances, Microsoft.AzureArcData/sqlManagedInstances."
+    }
+  },
+  "hybrid/arc-kubernetes": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Kubernetes/connectedClusters. The native ARM deployment is an output-only placeholder and deploys no resource of the named workload type."
+    }
+  },
+  "hybrid/arc-sql-server": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.AzureArcData/sqlServerInstances. The native ARM deployment is an output-only placeholder and deploys no resource of the named workload type."
+    }
+  },
+  "hybrid/azure-migrate": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Migrate/migrateProjects."
+    }
+  },
+  "hybrid/azure-stack-hci": {
+    "terraform": {
+      "gap": "The baseline registers an existing Azure Stack HCI cluster. The published AVM provisions a physical Azure Local system and requires servers, AD identity, OU and domain, networking, host and service credentials."
+    }
+  },
+  "industry/azure-arc": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Kubernetes/connectedClusters, Microsoft.KubernetesConfiguration/extensions."
+    }
+  },
+  "industry/azure-digital-twins": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.DigitalTwins/digitalTwinsInstances, Microsoft.Devices/IotHubs."
+    }
+  },
+  "industry/azure-maps": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Maps/accounts."
+    }
+  },
+  "industry/azure-operator-nexus": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.NetworkCloud/clusters."
+    }
+  },
+  "industry/azure-orbital": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Orbital/spacecrafts."
+    }
+  },
+  "industry/connected-factory-iiot": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.DigitalTwins/digitalTwinsInstances, Microsoft.Devices/IotHubs."
+    }
+  },
+  "industry/healthcare-apis-fhir": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.HealthcareApis/workspaces, Microsoft.HealthcareApis/workspaces/fhirservices."
+    }
+  },
+  "industry/iot-central": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.IoTCentral/iotApps."
+    }
+  },
+  "industry/iot-hub-architecture": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Devices/IotHubs, Microsoft.StreamAnalytics/streamingjobs."
+    }
+  },
+  "industry/iot-hub-dps": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Devices/IotHubs, Microsoft.Devices/provisioningServices."
+    }
+  },
+  "integration/azure-communication-services": {
+    "terraform": {
+      "gap": "The reviewed Terraform registry has no published workload module for Microsoft.Communication/communicationServices. The published Email Communication Service module targets a separate service."
+    }
+  },
+  "integration/azure-notification-hubs": {
+    "terraform": {
+      "gap": "The reviewed Terraform registry has no published workload module for Microsoft.NotificationHubs/namespaces. Service Bus cannot implement the original Notification Hubs registration model."
+    }
+  },
+  "integration/data-share": {
+    "terraform": {
+      "gap": "The reviewed Terraform registry has no published workload module for Microsoft.DataShare/accounts. A storage account module covers the data source only."
+    }
+  },
+  "integration/notification-hubs-mobile-push": {
+    "terraform": {
+      "gap": "The reviewed Terraform registry has no published workload module for Microsoft.NotificationHubs/namespaces. A messaging namespace module cannot implement the platform-specific push configurations."
+    }
+  },
+  "security/azure-attestation": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Attestation/attestationProviders."
+    }
+  },
+  "security/azure-payment-hsm": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.HardwareSecurityModules/dedicatedHSMs."
+    }
+  },
+  "security/azure-sentinel": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.SecurityInsights/onboardingStates, Microsoft.OperationsManagement/solutions."
+    }
+  },
+  "security/azure-sentinel-siem": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.SecurityInsights/onboardingStates."
+    }
+  },
+  "security/defender-for-cloud": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Security/pricings, Microsoft.Security/securityContacts."
+    }
+  },
+  "security/defender-for-iot": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Security/iotSecuritySolutions, Microsoft.Devices/IotHubs."
+    }
+  },
+  "security/entra-external-id": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.AzureActiveDirectory/b2cDirectories."
+    }
+  },
+  "security/entra-external-id-b2c": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.AzureActiveDirectory/b2cDirectories. The native starter hosts a sample relying-party application and consumes an externally supplied B2C tenant."
+    }
+  },
+  "security/microsoft-defender-for-cloud": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Security/securityContacts, Microsoft.Security/pricings."
+    }
+  },
+  "security/pim": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Authorization/roleEligibilityScheduleRequests."
+    }
+  },
+  "security/pim-conditional-access": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Authorization/roleEligibilityScheduleRequests. Existing groups, role grants and a tag-policy assignment do not deploy the named PIM or Conditional Access capability."
+    }
+  },
+  "storage/azure-elastic-san": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.ElasticSan/elasticSans."
+    }
+  },
+  "storage/azure-file-sync": {
+    "terraform": {
+      "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.StorageSync/storageSyncServices."
+    }
+  },
+  "web/api-center": {
+    "terraform": {
+      "gap": "The reviewed Terraform registry has no published workload module for Microsoft.ApiCenter/services. The API Management gateway module models a different service."
+    }
+  },
+  "web/cdn-blob-static-site": {
+    "bicep": {
+      "constraint": "Existing Microsoft classic CDN profiles only. Preserve the profile name, resource group and origin timeout."
+    },
+    "terraform": {
+      "constraint": "Existing Microsoft classic CDN profiles only. Preserve the profile name, resource group and origin timeout."
+    }
+  }
+}

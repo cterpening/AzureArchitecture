@@ -1,0 +1,20 @@
+{
+  "*": {
+    "module.shared_query.azapi_resource.query": {
+      "body.properties.query": "Resources | where type =~ 'microsoft.compute/virtualmachines' | project name, location, resourceGroup, tags | order by name asc",
+      "body.properties.description": "List all VMs with location, resource group, and tags"
+    }
+  },
+  "default_workload": {
+    "module.shared_query.azapi_resource.query": {
+      "name": "query-resgraph-dev",
+      "location": "eastus2"
+    }
+  },
+  "monitoring_off": {
+    "module.shared_query.azapi_resource.query": {
+      "name": "query-inventory-stage",
+      "location": "westus2"
+    }
+  }
+}

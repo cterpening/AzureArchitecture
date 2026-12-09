@@ -1,0 +1,92 @@
+// Azure Defender for IoT
+// Pattern #158 — security/defender-for-iot
+
+@description('Azure region.')
+param location string = 'eastus2'
+
+@description('Environment tag.')
+param environment string = 'dev'
+
+@description('Workload tag.')
+param workload string = 'defiot'
+
+@description('Owner tag.')
+param owner string = 'security-team'
+
+@description('Cost center tag.')
+param costCenter string = 'CC-000'
+
+@description('Data classification tag.')
+param dataClassification string = 'Confidential'
+
+@description('Opt in to Azure Verified Modules usage telemetry.')
+param enableAvmTelemetry bool = false
+
+var iothubName = 'iot-${workload}-${environment}'
+var workspaceName = 'log-${workload}-${environment}'
+
+var tags = {
+  Environment: environment
+  Workload: workload
+  ManagedBy: 'Bicep'
+  Owner: owner
+  CostCenter: costCenter
+  DataClassification: dataClassification
+}
+
+resource logWorkspace 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
+  name: workspaceName
+  location: location
+  tags: tags
+  properties: {
+    sku: {
+      name: 'PerGB2018'
+    }
+    retentionInDays: 90
+  }
+}
+
+// The starter keeps SAS authentication for devices, modules and IoT Hub services. When omitted, the module selects TLS 1.2, the public endpoint and unrestricted outbound connectivity.
+module iothubAvm 'br/public:avm/res/devices/iot-hub:0.4.0' = {
+  name: 'avm-${uniqueString(deployment().name, iothubName, 'iothub')}'
+  params: {
+    disableDeviceSAS: false
+    disableLocalAuth: false
+    disableModuleSAS: false
+    restrictOutboundNetworkAccess: false
+    publicNetworkAccess: 'Enabled'
+    name: iothubName
+    location: location
+    tags: tags
+    skuCapacity: 1
+    skuName: 'S1'
+    enableTelemetry: enableAvmTelemetry
+  }
+}
+
+resource iothub 'Microsoft.Devices/IotHubs@2022-04-30-preview' existing = {
+  name: iothubName
+}
+
+// Defender for IoT security solution
+resource defenderIot 'Microsoft.Security/IoTSecuritySolutions@2019-08-01' = {
+  name: 'defender-${iothubName}'
+  location: location
+  tags: tags
+  properties: {
+    displayName: 'Defender for IoT — ${workload}'
+    status: 'Enabled'
+    export: ['RawEvents']
+    disabledDataSources: []
+    iotHubs: [iothub.id]
+    workspace: logWorkspace.id
+    recommendationsConfiguration: []
+    unmaskedIpLoggingStatus: 'Enabled'
+  }
+  dependsOn: [
+    iothubAvm
+  ]
+}
+
+output iothubHostname string = iothub.properties.hostName
+output defenderSolutionId string = defenderIot.id

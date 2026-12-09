@@ -1,0 +1,28 @@
+{
+  "*": {
+    "module.cluster_primary.azapi_resource.this": {
+      "body.properties.agentPoolProfiles.0.vmSize": "Standard_D4s_v3",
+      "body.properties.agentPoolProfiles.0.mode": "System",
+      "body.properties.enableRBAC": true,
+      "body.properties.networkProfile.networkPlugin": "kubenet",
+      "body.properties.agentPoolProfiles.0.availabilityZones": [
+        "1",
+        "2",
+        "3"
+      ],
+      "body.properties.agentPoolProfiles.0.count": 3
+    },
+    "module.cluster_secondary.azapi_resource.this": {
+      "body.properties.agentPoolProfiles.0.vmSize": "Standard_D4s_v3",
+      "body.properties.agentPoolProfiles.0.mode": "System",
+      "body.properties.enableRBAC": true,
+      "body.properties.networkProfile.networkPlugin": "kubenet",
+      "body.properties.agentPoolProfiles.0.availabilityZones": [
+        "1",
+        "2",
+        "3"
+      ],
+      "body.properties.agentPoolProfiles.0.count": 3
+    }
+  }
+}

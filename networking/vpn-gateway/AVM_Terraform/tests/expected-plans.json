@@ -1,0 +1,22 @@
+{
+  "default_monitoring": {
+    "module.gateway_main.azapi_resource.vgw": {
+      "type": "Microsoft.Network/virtualNetworkGateways@2024-07-01",
+      "body.properties.gatewayType": "Vpn",
+      "body.properties.activeActive": false,
+      "body.properties.vpnType": "RouteBased",
+      "body.properties.enableBgp": false,
+      "body.properties.sku.name": "VpnGw1"
+    }
+  },
+  "monitoring_opt_out": {
+    "module.gateway_main.azapi_resource.vgw": {
+      "type": "Microsoft.Network/virtualNetworkGateways@2024-07-01",
+      "body.properties.gatewayType": "Vpn",
+      "body.properties.activeActive": false,
+      "body.properties.vpnType": "RouteBased",
+      "body.properties.enableBgp": false,
+      "body.properties.sku.name": "VpnGw1"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "*": {
+    "module.assignment_require_tags.azapi_resource.policy_assignment": {
+      "body.properties.displayName": "Require tags on resource groups",
+      "body.properties.enforcementMode": "DoNotEnforce",
+      "body.properties.policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/96670d01-0a4d-4649-9c89-2d3abc0a5025"
+    }
+  }
+}

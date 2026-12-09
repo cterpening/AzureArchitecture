@@ -1,0 +1,11 @@
+{
+  "*": {
+    "module.grafana.azapi_resource.this": {
+      "body.properties.apiKey": "Enabled",
+      "body.properties.deterministicOutboundIP": "Enabled",
+      "body.properties.publicNetworkAccess": "Enabled",
+      "body.properties.grafanaMajorVersion": "10",
+      "body.sku.name": "Standard"
+    }
+  }
+}

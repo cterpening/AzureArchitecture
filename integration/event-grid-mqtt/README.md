@@ -84,3 +84,11 @@ az eventgrid namespace client create \
 | Owner | platform-team@example.com |
 | CostCenter | CC-IOT-001 |
 | DataClassification | Internal |
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-eventhub-namespace 0.2.0](https://registry.terraform.io/modules/Azure/avm-res-eventhub-namespace/azurerm/0.2.0). After initialization, run `python scripts/avm_terraform_plans.py integration/event-grid-mqtt/AVM_Terraform` from the repository root to check properties inside the published module. The variant disables module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+The AVM configures the downstream Event Hubs namespace. The native template retains the MQTT broker settings. The starter references a namespace topic without provisioning it or a forwarding subscription, so delivery from MQTT to Event Hubs requires additional routing.

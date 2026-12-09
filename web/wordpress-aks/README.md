@@ -104,3 +104,9 @@ python ../wordpress-app-service/tests/smoke_wordpress.py aks
 ```
 
 December 9, 2026. Terraform 1.13.5 and AzureRM 4.58.0 passed three mock plans. Bicep 0.49.2 compiled the template and sample and passed both deployment snapshots. The offline workload tests validate native objects against strict Kubernetes 1.36 schemas and check CSI object references, private ingress, shared storage, federated identity and repeatable output. PHP 8.4.28 passed syntax checks for the configuration and installer. The Docker registry returned the official image's OCI index digest shown in the manifest, including a Linux/amd64 image. A local Docker test installed the pinned WordPress image against MySQL 8.4 over TLS using database-scoped credentials and simulated CSI-mounted files. The installer handled a second invocation, WordPress verified the owner password, and a newly created post was served over HTTP after a container restart. Live Azure provisioning, CSI mounts, Kubernetes admission, private ingress and managed failover still require a sandbox. [Official WordPress image](https://hub.docker.com/_/wordpress)
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 3 mock plans run locally. The workload uses [avm-res-dbformysql-flexibleserver 0.1.9](https://registry.terraform.io/modules/Azure/avm-res-dbformysql-flexibleserver/azurerm/0.1.9). After initialization, run `python scripts/avm_terraform_plans.py web/wordpress-aks/AVM_Terraform` from the repository root to check properties inside the published module. The variant disables module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

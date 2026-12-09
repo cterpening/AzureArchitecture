@@ -1,0 +1,196 @@
+import { BucketSettings } from '../bicep/./object-bucket.bicep'
+
+@description('Enable only after the target directory has been populated.')
+param objectBucket BucketSettings?
+
+type ProducerExport = {
+  clientCidr: string
+  bootstrapRoot: bool?
+}
+
+@description('Single NFSv3 writer export. Temporary root access is permitted only on a /32 host during setup.')
+param producerExport ProducerExport?
+
+@description('Opt in to Azure Verified Modules usage telemetry.')
+param enableAvmTelemetry bool = false
+
+var producerPolicy = producerExport == null
+  ? (objectBucket == null ? {} : fail('Specify producerExport before publishing an object bucket.'))
+  : {
+      exportPolicy: {
+        rules: [
+          {
+            ruleIndex: 1
+            allowedClients: contains(producerExport!.clientCidr, '.') && !contains(producerExport!.clientCidr, ':') && parseCidr(producerExport!.clientCidr).cidr > 0 && parseCidr(producerExport!.clientCidr).network == first(split(
+                producerExport!.clientCidr,
+                '/'
+              ))
+              ? producerExport!.clientCidr
+              : fail('Use a network-aligned IPv4 producer CIDR with a nonzero prefix.')
+            nfsv3: true
+            unixReadWrite: true
+            unixReadOnly: false
+            hasRootAccess: (producerExport!.?bootstrapRoot ?? false)
+              ? (endsWith(producerExport!.clientCidr, '/32') && objectBucket == null
+                  ? true
+                  : fail('Bootstrap root requires a single /32 host before bucket publication.'))
+              : false
+          }
+        ]
+      }
+    }
+
+@description('Azure region for all resources.')
+param location string = 'eastus2'
+
+@description('Deployment environment.')
+@allowed(['dev', 'staging', 'prod'])
+param environment string = 'dev'
+
+@description('Workload name used in resource naming.')
+param workload string = 'netapp'
+
+@description('Owner tag value.')
+param owner string = 'platform-team'
+
+@description('Cost center tag value.')
+param costCenter string = 'CC-000'
+
+@description('Data classification tag value.')
+param dataClassification string = 'Internal'
+
+@description('VNet address space.')
+param addressSpace string = '10.10.0.0/16'
+
+@description('Subnet prefix delegated to Azure NetApp Files.')
+param netappSubnetPrefix string = '10.10.1.0/24'
+
+@description('NetApp Files service level.')
+@allowed(['Standard', 'Premium', 'Ultra'])
+param serviceLevel string = 'Standard'
+
+@description('Capacity pool size in TiB.')
+param poolSizeTiB int = 4
+
+@description('Volume quota in GiB.')
+param volumeSizeGiB int = 100
+
+var resourceGroupName = 'rg-${workload}-${environment}'
+var netappAccountName = 'anf-${workload}-${environment}'
+var poolName = 'pool-${workload}-${environment}'
+var volumeName = 'vol-${workload}-${environment}'
+var vnetName = 'vnet-${workload}-${environment}'
+var subnetName = 'snet-netapp-${workload}-${environment}'
+
+var tags = {
+  Environment: environment
+  Workload: workload
+  ManagedBy: 'Bicep'
+  Owner: owner
+  CostCenter: costCenter
+  DataClassification: dataClassification
+}
+
+resource vnet 'Microsoft.Network/virtualNetworks@2023-04-01' = {
+  name: vnetName
+  location: location
+  tags: tags
+  properties: {
+    addressSpace: {
+      addressPrefixes: [
+        addressSpace
+      ]
+    }
+    subnets: [
+      {
+        name: subnetName
+        properties: {
+          addressPrefix: netappSubnetPrefix
+          delegations: [
+            {
+              name: 'netapp-delegation'
+              properties: {
+                serviceName: 'Microsoft.Netapp/volumes'
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
+
+module netappAccountAvm 'br/public:avm/res/net-app/net-app-account:0.12.5' = {
+  name: 'avm-${uniqueString(deployment().name, netappAccountName, 'netappAccount')}'
+  params: {
+    name: netappAccountName
+    location: location
+    tags: tags
+    enableTelemetry: enableAvmTelemetry
+  }
+}
+
+resource netappAccount 'Microsoft.NetApp/netAppAccounts@2023-05-01' existing = {
+  name: netappAccountName
+}
+
+resource capacityPool 'Microsoft.NetApp/netAppAccounts/capacityPools@2023-05-01' = {
+  parent: netappAccount
+  name: poolName
+  location: location
+  tags: tags
+  properties: {
+    serviceLevel: serviceLevel
+    size: poolSizeTiB * 1099511627776 // TiB in bytes
+  }
+  dependsOn: [
+    netappAccountAvm
+  ]
+}
+
+resource volume 'Microsoft.NetApp/netAppAccounts/capacityPools/volumes@2023-05-01' = {
+  parent: capacityPool
+  name: volumeName
+  location: location
+  tags: tags
+  properties: {
+    subnetId: vnet.properties.subnets[0].id
+    usageThreshold: volumeSizeGiB * 1073741824 // GiB in bytes
+    protocolTypes: [
+      'NFSv3'
+    ]
+    creationToken: volumeName
+    serviceLevel: serviceLevel
+    ...producerPolicy
+  }
+}
+
+output resourceGroupName string = resourceGroupName
+output netappAccountName string = netappAccount.name
+output capacityPoolName string = capacityPool.name
+output volumeName string = volume.name
+output vnetId string = vnet.id
+
+module publishBucket '../bicep/./object-bucket.bicep' = if (objectBucket != null) {
+  name: 'publish-netapp-bucket'
+  params: {
+    settings: objectBucket!
+    accountName: netappAccount.name
+    poolName: capacityPool.name
+    volumeName: volume.name
+  }
+  dependsOn: [
+    netappAccountAvm
+  ]
+}
+
+output objectShortcutContract object? = objectBucket == null
+  ? null
+  : {
+      kind: 'netappS3'
+      tenantId: tenant().tenantId
+      workspaceId: objectBucket!.fabricWorkspaceId
+      gatewayId: objectBucket!.fabricGatewayId
+      endpoint: 'https://${objectBucket!.fqdn}'
+      bucket: objectBucket!.name
+    }

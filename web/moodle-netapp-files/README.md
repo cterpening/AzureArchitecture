@@ -68,3 +68,13 @@ MySQL workspace export is off by default. To route exportable platform metrics, 
 Database backups cover MySQL. Choose and rehearse coordinated ANF snapshots or backups and database recovery points against your retention and recovery objectives. The starter uses a single region and database primary. Zone-redundant MySQL, Redis, cross-region replication, gateway creation and full-scale performance validation remain deployment design choices.
 
 For a dedicated lab, take and verify any required backups, drain the gateway, and confirm the ownership of every planned deletion. Remove the starter's scale set, database/server and ANF volume/pool/account through the owning IaC deployment. Protect shared network, gallery, gateway, vault, identity and resource group. Bicep incremental deployments require explicit resource cleanup. A live Azure deployment and storage failover test require an approved sandbox.
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 5 mock plans run locally. The workload uses [avm-res-netapp-netappaccount 0.4.0](https://registry.terraform.io/modules/Azure/avm-res-netapp-netappaccount/azurerm/0.4.0). The variant disables module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py web/moodle-netapp-files/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/net-app/net-app-account 0.12.5](https://github.com/Azure/bicep-registry-modules/tree/avm/res/net-app/net-app-account/0.12.5/avm/res/net-app/net-app-account).

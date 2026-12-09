@@ -61,3 +61,9 @@ Run `python replay.py --limit 100` in the deployed application's environment aft
 Capacity charges include the S1 App Service plan, Balanced B3 Managed Redis, general-purpose PostgreSQL compute and storage, two private endpoints/DNS zones and Log Analytics ingestion. High availability is on for both data services. For a short-lived lab, `enable_high_availability=false` and `enable_monitoring=false` (Bicep `enableHighAvailability` and `enableMonitoring`) reduce charges. These settings still allocate paid compute. For Terraform use `terraform destroy` against its original state. For Bicep, remove the dedicated lab resource group after retaining any required PostgreSQL data. Release the fixture containers by exiting the local validation shell.
 
 Azure deployment, Entra sign-in, private DNS, failover, peak fallback load and regional pricing require verification in the target environment.
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 3 mock plans run locally. The workload uses [avm-res-dbforpostgresql-flexibleserver 0.3.0](https://registry.terraform.io/modules/Azure/avm-res-dbforpostgresql-flexibleserver/azurerm/0.3.0). After initialization, run `python scripts/avm_terraform_plans.py database/cache-aside-redis-postgresql/AVM_Terraform` from the repository root to check properties inside the published module. The variant disables module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

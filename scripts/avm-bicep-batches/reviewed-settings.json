@@ -158,5 +158,137 @@
       "properties.enableMultipleWriteLocations": false
     },
     "note": "When unspecified, the account uses TLS 1.2, the public endpoint, key-based access, and periodic geo-redundant backups every four hours with eight hours of retention. Database throughput, account capacity mode, failover locations and consistency follow the original starter."
+  },
+  "Microsoft.Sql/servers": {
+    "settings": {
+      "properties.isIPv6Enabled": "Disabled",
+      "properties.version": "12.0",
+      "properties.minimalTlsVersion": "1.2",
+      "properties.administrators": {
+        "administratorType": "ActiveDirectory"
+      }
+    },
+    "note": "The module writes the Default SQL connection policy and a TLS 1.2 minimum when omitted. Set connectionPolicy to its deployed value when adopting a server with a custom policy. Existing administrator principals and native auditing follow the original."
+  },
+  "Microsoft.Cdn/profiles": {
+    "settings": {
+      "properties.originResponseTimeoutSeconds": 60
+    },
+    "note": "Front Door waits 60 seconds for the origin response when the starter omits the timeout."
+  },
+  "Microsoft.Network/virtualWans": {
+    "settings": {
+      "properties.allowBranchToBranchTraffic": true
+    },
+    "note": "Virtual WAN uses branch-to-branch connectivity when the original omits this setting."
+  },
+  "Microsoft.ServiceFabric/clusters": {
+    "settings": {
+      "properties.addOnFeatures": [],
+      "properties.applicationTypeVersionsCleanupPolicy": {
+        "maxUnusedVersionsToKeep": 3
+      },
+      "properties.clientCertificateCommonNames": [],
+      "properties.clientCertificateThumbprints": [],
+      "properties.eventStoreServiceEnabled": false,
+      "properties.infrastructureServiceManager": false,
+      "properties.sfZonalUpgradeMode": "Hierarchical",
+      "properties.vmssZonalUpgradeMode": "Hierarchical",
+      "properties.upgradeWave": "Wave0",
+      "properties.waveUpgradePaused": false
+    },
+    "note": "The module makes automatic upgrade wave zero and hierarchical zone upgrades explicit. Service Fabric retains three unused versions when application cleanup is enabled."
+  },
+  "Microsoft.Purview/accounts": {
+    "settings": {
+      "properties.cloudConnectors": {},
+      "properties.managedEventHubState": "NotSpecified",
+      "properties.managedResourcesPublicNetworkAccess": "NotSpecified",
+      "properties.publicNetworkAccess": "NotSpecified"
+    },
+    "note": "Azure chooses the managed Event Hubs and network-access defaults. The module names the managed resource group managed-rg- followed by the account name."
+  },
+  "Microsoft.Kusto/clusters": {
+    "settings": {
+      "properties.enableAutoStop": true,
+      "properties.enableDiskEncryption": false,
+      "properties.enableDoubleEncryption": false,
+      "properties.enablePurge": false,
+      "properties.enableStreamingIngest": false,
+      "properties.engineType": "V3",
+      "properties.languageExtensions": {
+        "value": []
+      },
+      "properties.optimizedAutoscale": {
+        "isEnabled": false,
+        "minimum": 2,
+        "maximum": 3,
+        "version": 1
+      },
+      "properties.publicIPType": "IPv4",
+      "properties.publicNetworkAccess": "Enabled",
+      "properties.restrictOutboundNetworkAccess": "Disabled"
+    },
+    "note": "When unspecified, the cluster uses IPv4, engine V3 and auto-stop when inactive. Optimized autoscale and purge are disabled."
+  },
+  "Microsoft.Devices/IotHubs": {
+    "settings": {
+      "properties.disableDeviceSAS": false,
+      "properties.disableLocalAuth": false,
+      "properties.disableModuleSAS": false,
+      "properties.enableDataResidency": false,
+      "properties.enableFileUploadNotifications": false,
+      "properties.features": "None",
+      "properties.minTlsVersion": "1.2",
+      "properties.publicNetworkAccess": "Enabled",
+      "properties.restrictOutboundNetworkAccess": false
+    },
+    "note": "The starter keeps SAS authentication for devices, modules and IoT Hub services. When omitted, the module selects TLS 1.2, the public endpoint and unrestricted outbound connectivity."
+  },
+  "Microsoft.ApiCenter/services": {
+    "settings": {
+      "sku": {
+        "name": "Free"
+      }
+    },
+    "note": "The module selects the Free SKU for the original starter's entry-level API inventory and explicitly manages its default workspace."
+  },
+  "Microsoft.Cache/redis": {
+    "settings": {
+      "properties.redisVersion": "6",
+      "properties.disableAccessKeyAuthentication": false,
+      "properties.tenantSettings": {},
+      "zones": []
+    },
+    "note": "The module uses Redis 6, preserves access-key authentication and requests no availability zones. Premium uses one replica unless the original specifies another count."
+  },
+  "Microsoft.Sql/managedInstances": {
+    "settings": {
+      "properties.servicePrincipal": {
+        "type": "None"
+      },
+      "properties.administrators": {
+        "administratorType": "ActiveDirectory"
+      },
+      "properties.proxyOverride": "Default",
+      "properties.timezoneId": "UTC",
+      "properties.zoneRedundant": false,
+      "properties.requestedBackupStorageRedundancy": "Geo",
+      "properties.managedInstanceCreateMode": "Default",
+      "properties.minimalTlsVersion": "1.2",
+      "properties.collation": "SQL_Latin1_General_CP1_CI_AS",
+      "properties.publicDataEndpointEnabled": false
+    },
+    "note": "The instance uses the service-default connection policy, UTC, TLS 1.2 and geo-redundant backup storage where the original leaves them implicit. The module sends an Entra administrator type without adding an administrator identity."
+  },
+  "Microsoft.SignalRService/webPubSub": {
+    "settings": {
+      "properties.disableAadAuth": false,
+      "properties.disableLocalAuth": false,
+      "properties.resourceLogConfiguration": {
+        "categories": []
+      }
+    },
+    "note": "The service preserves the original authentication options. The module starts with an empty resource-log category list unless the starter specifies logging."
   }
 }

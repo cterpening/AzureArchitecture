@@ -112,4 +112,10 @@ Terraform exports account transaction metrics and enables read, write and delete
 
 From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-cdn-profile 0.3.0](https://registry.terraform.io/modules/Azure/avm-res-cdn-profile/azurerm/0.3.0). The variant disables module usage telemetry.
 
-Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+Use this variant only with an existing Microsoft classic CDN profile and its existing resource group and endpoint names. The module reads the deployed profile to preserve its origin timeout. Azure closed new classic profile and domain onboarding on August 15, 2025. Before applying, import the deployed profile ID at `module.cdn_cdn.azapi_resource.front_door_profile` and import or move the existing endpoint, storage and resource group bindings. Check the plan for replacements. [Microsoft CDN lifecycle](https://learn.microsoft.com/en-us/azure/frontdoor/front-door-cdn-comparison)
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py web/cdn-blob-static-site/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/cdn/profile 0.20.0](https://github.com/Azure/bicep-registry-modules/tree/avm/res/cdn/profile/0.20.0/avm/res/cdn/profile).
+
+Use this variant only with an existing Microsoft classic CDN profile and its existing resource group and endpoint names. The module reads the deployed profile to preserve its origin timeout. Azure closed new classic profile and domain onboarding on August 15, 2025. [Microsoft CDN lifecycle](https://learn.microsoft.com/en-us/azure/frontdoor/front-door-cdn-comparison)

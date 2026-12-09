@@ -23,7 +23,7 @@ resource "azurerm_application_insights" "main" {
 resource "azurerm_monitor_diagnostic_setting" "hub" {
   count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-hub"
-  target_resource_id         = azurerm_machine_learning_workspace.hub.id
+  target_resource_id         = module.ml_hub.resource_id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
 
   enabled_log {

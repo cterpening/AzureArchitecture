@@ -7,10 +7,12 @@ import re
 import subprocess
 import tempfile
 
-from compute_settings import normalize_compute
+from compute_settings import expand_compute_children, make_compute_snapshot_readable, normalize_compute
+from governance_storage_settings import example_governance_storage, normalize_governance_storage, vary_governance_storage
 
 
 FIXTURES = {
+    "sqlAdminGroupName": "sql-test-admin", "sqlAdminGroupId": "00000000-0000-0000-0000-000000000008",
     "owner": "test-team", "costCenter": "CC-100", "environment": "dev", "projectName": "avmtest",
     "prefix": "avmtest", "location": "eastus2", "apiAudience": "api://00000000-0000-0000-0000-000000000002",
     "deployingPrincipalId": "00000000-0000-0000-0000-000000000003", "clusterCertThumbprint": "1" * 40,
@@ -84,9 +86,12 @@ def snapshot(cli, template, params, label):
         f"param {key} = loadJsonContent('./{values.name}').{key}" for key in params)]
     source.write_text("\n".join(statements) + "\n", encoding="utf-8")
     schema = read(template)["$schema"].rsplit("/", 1)[-1].lower()
-    scope = ("--resource-group", "rg-avm-test") if schema == "deploymenttemplate.json#" else ()
-    run(cli, "snapshot", source, "--mode", "overwrite", "--subscription-id", "00000000-0000-0000-0000-000000000001",
-        *scope, "--location", "eastus2", "--deployment-name", "local-avm-test")
+    subscription = ("--subscription-id", "00000000-0000-0000-0000-000000000001")
+    scopes = {"deploymenttemplate.json#": (*subscription, "--resource-group", "rg-avm-test"),
+              "subscriptiondeploymenttemplate.json#": subscription, "tenantdeploymenttemplate.json#": (),
+              "managementgroupdeploymenttemplate.json#": ("--management-group-id", "mg-avm-test")}
+    run(cli, "snapshot", source, "--mode", "overwrite", *scopes[schema],
+        "--location", "eastus2", "--deployment-name", "local-avm-test")
     result = read(source.with_suffix(".snapshot.json"))
     if result["diagnostics"]:
         raise ValueError(result["diagnostics"])
@@ -115,6 +120,16 @@ def contract(resource):
     # Compare effective service defaults too. An omitted setting in the original
     # must match Azure's default when an AVM sends an explicit value.
     kind = result["type"].lower()
+    if kind == "microsoft.sql/managedinstances":
+        sku = result["sku"]
+        if sku.get("capacity") is not None and sku["capacity"] == props.get("vCores"):
+            del sku["capacity"]  # Both fields describe the same provisioned core count.
+        if "_" in sku["name"]:
+            sku.setdefault("family", sku["name"].split("_")[-1])
+            sku.setdefault("tier", "BusinessCritical" if sku["name"].startswith("BC_") else "GeneralPurpose")
+    if kind == "microsoft.cache/redis" and props["sku"]["name"] == "Premium":
+        for field in ("replicasPerMaster", "replicasPerPrimary"):
+            props.setdefault(field, 1)
     if kind == "microsoft.cognitiveservices/accounts":
         for key in ("disableLocalAuth", "restrictOutboundNetworkAccess", "dynamicThrottlingEnabled", "restore"):
             props.setdefault(key, False)
@@ -178,6 +193,10 @@ def contract(resource):
         endpoint = re.fullmatch(r"\[reference\('([^']+)', '[^']+'\)\.primaryEndpoints\.dfs\]", storage["accountUrl"])
         if endpoint:
             storage.setdefault("resourceId", endpoint[1])
+        local_url = re.fullmatch(r"https://([a-z0-9]+)\.dfs\.core\.windows\.net/?", storage["accountUrl"])
+        if local_url:
+            group, _, _ = result["id"].partition("/providers/")
+            storage.setdefault("resourceId", f"{group}/providers/Microsoft.Storage/storageAccounts/{local_url[1]}")
         if props.get("managedVirtualNetwork"):
             storage.setdefault("createManagedPrivateEndpoint", False)
             props.setdefault("managedVirtualNetworkSettings", {"allowedAadTenantIdsForLinking": [],
@@ -216,13 +235,42 @@ def contract(resource):
             props.setdefault("enableCassandraConnector", False)
     elif kind == "microsoft.documentdb/databaseaccounts/sqldatabases":
         props.setdefault("options", {})
+    elif kind == "microsoft.documentdb/databaseaccounts/cassandrakeyspaces":
+        result.setdefault("tags", {})
+    elif kind == "microsoft.purview/accounts":
+        props.setdefault("managedResourceGroupName", f"managed-rg-{result['name']}")
+    elif kind == "microsoft.network/networksecuritygroups":
+        props.setdefault("flushConnection", False)
+        for rule in props.get("securityRules", []):
+            for field in ("sourcePortRanges", "destinationPortRanges", "sourceAddressPrefixes",
+                          "destinationAddressPrefixes", "sourceApplicationSecurityGroups", "destinationApplicationSecurityGroups"):
+                rule["properties"].setdefault(field, [])
+    elif kind == "microsoft.network/natgateways":
+        props.setdefault("publicIpAddressesV6", [])
+        props.setdefault("publicIpPrefixesV6", [])
+    elif kind == "microsoft.logic/workflows":
+        props.setdefault("accessControl", {})
+        props.setdefault("endpointsConfiguration", {})
+        if "definition" in props:
+            props["definition"].setdefault("outputs", {})
+    elif kind == "microsoft.web/hostingenvironments" and "kind" in result:
+        result["kind"] = result["kind"].casefold()
+    elif kind == "microsoft.signalrservice/webpubsub" and result["sku"]["name"] in {"Standard_S1", "Free_F1"}:
+        result["sku"].setdefault("tier", "Standard" if result["sku"]["name"] == "Standard_S1" else "Free")
+    elif kind == "microsoft.sql/servers" and props.get("administrators"):
+        props["administrators"].setdefault("administratorType", "ActiveDirectory")
     normalize_compute(result)
+    normalize_governance_storage(result)
     return normalize(result)
 
 
 def expected_resource(resource, reviewed):
     value = contract(resource)
-    settings = reviewed.get(resource["type"].casefold(), {}).get("settings", {})
+    kind = resource["type"].casefold()
+    settings = reviewed.get(kind, {}).get("settings", {})
+    if kind == "microsoft.cdn/profiles" and kind in reviewed and value["sku"]["name"] == "Standard_Microsoft":
+        value["properties"].setdefault("originResponseTimeoutSeconds",
+            f"[coalesce(reference('{value['id']}', 'API').originResponseTimeoutSeconds, 60)]")
     for path, explicit_value in settings.items():
         node = value
         *parents, key = path.split(".")
@@ -237,6 +285,7 @@ def cases(template, base):
     required = {}
     samples = sorted(base.glob("*parameters*.json"))
     sample = read(samples[0]).get("parameters", {}) if samples else {}
+    sample = {**example_governance_storage(base), **sample}
     for name, spec in template.get("parameters", {}).items():
         if "defaultValue" in spec or spec.get("nullable"):
             continue
@@ -265,6 +314,13 @@ def cases(template, base):
                 if spec.get("allowedValues") and value not in spec["allowedValues"]:
                     value = next((v for v in spec["allowedValues"] if v != spec.get("defaultValue")), spec["allowedValues"][0])
             custom[name] = value
+    if base.parent.name == "azure-cache-redis":
+        custom.update(redisSku="Premium", redisFamily="P", redisCapacity=2)
+    if base.parent.name == "sql-managed-instance":
+        custom.update(sqlmiSku="BC_Gen5", sqlmiVcores=8)
+    if base.parent.name == "write-through-redis-sql":
+        custom["enableHighAvailability"] = False
+    vary_governance_storage(base, custom)
     if custom == required:
         raise ValueError(f"A workload-specific variation is required for {base}")
     return [("defaults", required), ("custom", custom)]
@@ -294,19 +350,34 @@ def check(path, cli):
             raise ValueError("The variant adds no verified workload module")
         kinds = {entries[call]["arm"].casefold() for call in new_calls if entries[call].get("arm")}
         profiles = read(Path(__file__).with_name("reviewed-settings.json"))
-        compute_profiles = Path(__file__).with_name("compute-reviewed-settings.json")
-        if compute_profiles.is_file():
-            profiles.update(read(compute_profiles))
+        for name in ("compute-reviewed-settings.json", "governance-storage-reviewed-settings.json"):
+            extra_profiles = Path(__file__).with_name(name)
+            if extra_profiles.is_file():
+                profiles.update(read(extra_profiles))
         reviewed = {k.casefold(): v for k, v in profiles.items() if k.casefold() in kinds}
         for options in reviewed.values():
             print(options["note"])
+        variant_snapshot = make_compute_snapshot_readable(variant_arm)
         exercised = set()
         for label, values in cases(base, original):
             reference = snapshot(cli, base_arm, values, label)
             settings = dict(values, enableAvmTelemetry=True) if label == "custom" else values
-            candidate = snapshot(cli, variant_arm, settings, label)
-            left = {r["id"]: expected_resource(r, reviewed) for r in reference["predictedResources"]}
-            right = {r["id"]: contract(r) for r in candidate["predictedResources"]}
+            candidate = snapshot(cli, variant_snapshot, settings, label)
+            before = list(expand_compute_children(reference["predictedResources"]))
+            after = list(expand_compute_children(candidate["predictedResources"]))
+            left = {r["id"]: expected_resource(r, reviewed) for r in before}
+            right = {r["id"]: contract(r) for r in after}
+            if len(left) != len(before) or len(right) != len(after):
+                raise ValueError(f"{label}: multiple deployments write the same resource ID")
+            children = {"microsoft.sql/servers": ("connectionPolicies", {"connectionType": "Default"}),
+                        "microsoft.apicenter/services": ("workspaces", {"title": "Default workspace"})}
+            for resource in before:
+                kind = resource["type"].casefold()
+                if kind in reviewed and kind in children:
+                    child, properties = children[kind]
+                    child_id = f"{resource['id']}/{child}/default"
+                    left.setdefault(child_id, {"id": child_id, "name": resource["name"] + "/default",
+                                    "type": resource["type"] + "/" + child, "properties": properties})
             exercised.update(r["type"].casefold() for r in candidate["predictedResources"])
             if left.keys() != right.keys():
                 raise ValueError(f"{label}: resource identity differences {left.keys() ^ right.keys()}")

@@ -1,0 +1,12 @@
+{
+  "*": {
+    "module.vault.azapi_resource.this": {
+      "body.properties.enableRbacAuthorization": true,
+      "body.properties.enablePurgeProtection": true,
+      "body.properties.publicNetworkAccess": "Disabled",
+      "body.properties.sku.name": "premium",
+      "body.properties.softDeleteRetentionInDays": 90,
+      "body.properties.networkAcls.defaultAction": "Deny"
+    }
+  }
+}

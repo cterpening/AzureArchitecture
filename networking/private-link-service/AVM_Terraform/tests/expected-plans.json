@@ -1,0 +1,16 @@
+{
+  "default_monitoring": {
+    "module.lb_main.azurerm_lb.this": {
+      "sku": "Standard",
+      "frontend_ip_configuration.0.name": "frontend",
+      "frontend_ip_configuration.0.private_ip_address_allocation": "Dynamic"
+    }
+  },
+  "monitoring_opt_out": {
+    "module.lb_main.azurerm_lb.this": {
+      "sku": "Standard",
+      "frontend_ip_configuration.0.name": "frontend",
+      "frontend_ip_configuration.0.private_ip_address_allocation": "Dynamic"
+    }
+  }
+}

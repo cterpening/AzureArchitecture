@@ -105,6 +105,9 @@ def classify(scope, observed, language, resources, names):
 
 def report():
     folders, scopes, tracked = catalog_data()
+    reviews = json.loads((CATALOG / "avm-compatibility.json").read_text(encoding="utf-8"))
+    if set(reviews) - folders.keys():
+        raise ValueError("Compatibility entries must name a catalogued starter")
     snapshot = json.loads((CATALOG / "avm-source-snapshot.json").read_text(encoding="utf-8"))
     verified = [m for m in snapshot["modules"] if m["release"] and m["status"] in {"Available", "Orphaned"}]
     names = {(m["language"], m["name"]): m for m in verified}
@@ -150,6 +153,13 @@ def report():
                 lines.append("Variant " + (status or "unverified"))
                 if status == "offline_passed":
                     shipped[language].append(path)
+            review = reviews.get(path, {}).get(language.lower())
+            if review:
+                field = "constraint" if entry in tracked else "gap"
+                if field not in review or not review[field].strip():
+                    raise ValueError(f"Expected a {field} for {path} ({language})")
+                record[language.lower()][field] = review[field]
+                lines.append(review[field].replace("|", "&#124;"))
             lines.extend(module_link(m) for m in matches.values())
             if pattern:
                 lines.append("Pattern to compare: " + module_link(pattern))
@@ -176,13 +186,11 @@ def report():
         lines.append(f"| {fit} | {counts['Terraform'][fit]} | {counts['Bicep'][fit]} |")
     lines.extend([f"| AVM variants verified locally (included above) | {len(shipped['Terraform'])} | {len(shipped['Bicep'])} |", "",
                   "**Close** means the starter focuses on a resource whose exact ARM type has a released module. Test the required SKU, API version, settings and default behavior before adopting the pin. **Partial** means a published module covers a workload component or parent, or a related pattern warrants comparison. The rest of a composed scenario, including data-plane configuration, application code and recovery behavior, still requires review. **Manual** means the original language has no confirmed workload declaration or this assessment found no registry-verified match for its declared workload. An unmatched type can have an alternative module or a configurable child resource.", "",
-                  "## Rollout order", "",
-                  "1. **Network and disk pilots.** Verify Hub-spoke peering, firewall and workload monitoring, private DNS zone links and registration, and ZRS disk settings. Track each language independently in the table. [Hub-spoke](../networking/hub-spoke-topology/README.md) · [Private DNS](../networking/private-dns-zones/README.md) · [Managed disks](../storage/managed-disks-zrs/README.md)",
-                  "2. **Search and container registry.** Compare one Search service and one Premium registry against the original SKUs, networking and identity. Exercise a defaults case and an explicit opt-out in each variant before continuing. [Azure AI Search](../ai-ml/azure-search/README.md) · [ACR Premium](../devops/acr-premium/README.md)",
-                  "3. **Storage and Bastion.** Check public access and encryption settings on the secure storage account, then test the Bastion subnet and public IP dependencies. [Secure storage](../storage/azure-storage-account-secure/README.md) · [Bastion](../networking/azure-bastion/README.md)",
-                  "4. **Composed messaging and private DNS.** Start with one Service Bus namespace and its child entities, then exercise resolver endpoints, forwarding rules and VNet links. Keep workload-specific children when an AVM lacks the required setting. [Service Bus](../integration/service-bus-messaging/README.md) · [DNS resolver](../networking/dns-private-resolver/README.md)", "",
+                  "## Using the variants", "",
+                  "Open the starter README for the pinned module, run command and local test coverage. A scenario may use an AVM for one workload component and keep other resources in the original language. Terraform adoption requires a state import or move for existing resources. The Bicep comparisons exercise default and custom inputs. The checks run without an Azure deployment.", "",
+                  "The table records service restrictions and the reason for retaining a native implementation where compatibility has been reviewed. Recheck those decisions after a module release or service change. [Reviewed compatibility decisions](avm-compatibility.json)", "",
                   "## Evidence and reproduction", "",
-                  f"The immutable AVM indexes identify available and orphaned modules, including separately listed Bicep child modules. Of {len(snapshot['modules'])} resource and pattern entries, {len(verified)} also had a stable semantic version in MCR or the Terraform Registry. This yielded {versions.count(('Terraform','resource'))} Terraform resource and {versions.count(('Terraform','pattern'))} pattern entries, and {versions.count(('Bicep','resource'))} Bicep resource and {versions.count(('Bicep','pattern'))} pattern entries. Entries lacking registry confirmation, proposals, deprecated modules and utilities do not establish workload matches. Orphaned matches carry a label. [Microsoft indexes at the reviewed revision]({upstream}) · [Registry releases and index checksums](avm-source-snapshot.json)", "",
+                  f"The immutable AVM indexes identify available and orphaned modules, including separately listed Bicep child modules. Of {len(snapshot['modules'])} resource and pattern entries, {len(verified)} also had a stable semantic version in MCR or the Terraform Registry. This yielded {versions.count(('Terraform','resource'))} Terraform resource and {versions.count(('Terraform','pattern'))} pattern entries, and {versions.count(('Bicep','resource'))} Bicep resource and {versions.count(('Bicep','pattern'))} pattern entries. Entries lacking registry confirmation, proposals, deprecated modules and utilities do not establish workload matches. Orphaned matches carry a label. [Microsoft indexes at the reviewed revision]({upstream}) Â· [Registry releases and index checksums](avm-source-snapshot.json)", "",
                   "The reviewed scope for each folder names the workload resources. An incidental resource group, diagnostics setting or identity cannot earn a match. A vault or identity can be the workload when the starter explicitly focuses on that service. The comparison follows tracked local Bicep modules, excludes existing-resource declarations, and reads root Terraform AzureRM declarations and literal AzAPI or inline ARM resource types. AzureRM import IDs come from pinned provider documentation. Dynamic types, external data-plane configuration, optional examples, and child types with no independently resolved declaration require inspection. Pattern links are selected by purpose and require an input/output comparison. Shared ARM types such as `Microsoft.Web/sites` do not establish SKU or runtime support. [Reviewed workload scopes](avm-workload-scopes.csv)", "",
                   "Run `python -m pip install PyYAML` followed by `python scripts/assess-avm.py --check` to verify this report offline. To review a newer catalog, run `python scripts/refresh-avm-sources.py --index-commit <full-upstream-SHA>`, review the registry and type changes, and rerun `python scripts/assess-avm.py`. Registry refresh selects the newest stable three-part version reported at refresh time. The checked-in snapshot fixes the versions used below.", "",
                   "The [machine-readable assessment](avm-assessment.json) records each workload type, module ID and independent implementation status. Join module IDs to the [source snapshot](avm-source-snapshot.json) for registry coordinates and versions.", "",

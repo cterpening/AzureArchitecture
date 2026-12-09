@@ -1,4 +1,10 @@
 {
+  "Azure/avm-ptn-alz-connectivity-hub-and-spoke-vnet/azurerm//modules/virtual-network-gateway": {
+    "0.18.6": [
+      "azapi",
+      "azurerm"
+    ]
+  },
   "Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm": {
     "0.18.2": [
       "azapi",
@@ -122,6 +128,12 @@
       "random"
     ]
   },
+  "Azure/avm-res-dashboard-grafana/azurerm": {
+    "0.1.0": [
+      "azapi",
+      "random"
+    ]
+  },
   "Azure/avm-res-databricks-workspace/azurerm": {
     "0.6.0": [
       "azapi",
@@ -221,6 +233,14 @@
       "random"
     ]
   },
+  "Azure/avm-res-keyvault-vault/azurerm": {
+    "0.13.2": [
+      "azapi",
+      "azurerm",
+      "random",
+      "time"
+    ]
+  },
   "Azure/avm-res-kusto-cluster/azurerm": {
     "0.3.0": [
       "azapi",
@@ -315,6 +335,13 @@
       "azurerm"
     ]
   },
+  "Azure/avm-res-network-networksecuritygroup/azurerm": {
+    "0.7.0": [
+      "azapi",
+      "random",
+      "time"
+    ]
+  },
   "Azure/avm-res-network-networkwatcher/azurerm": {
     "0.4.0": [
       "azapi",
@@ -372,6 +399,12 @@
       "random"
     ]
   },
+  "Azure/avm-res-resourcegraph-query/azurerm": {
+    "0.2.0": [
+      "azapi",
+      "azurerm"
+    ]
+  },
   "Azure/avm-res-search-searchservice/azurerm": {
     "0.4.0": [
       "azapi",
@@ -417,6 +450,12 @@
       "azapi",
       "azurerm",
       "time"
+    ]
+  },
+  "Azure/avm-res-virtualmachineimages-imagetemplate/azurerm": {
+    "0.2.0": [
+      "azapi",
+      "azurerm"
     ]
   },
   "Azure/avm-res-web-hostingenvironment/azurerm": {

@@ -204,8 +204,8 @@ networking/azure-route-server,scenario,Microsoft.Network/virtualHubs,,avm-ptn-ne
 networking/azure-virtual-network-manager,resource,Microsoft.Network/networkManagers,,
 networking/ddos-protection,scenario,Microsoft.Network/ddosProtectionPlans,,
 networking/dns-private-resolver,scenario,Microsoft.Network/dnsResolvers,,
-networking/expressroute-vpn-coexist,scenario,Microsoft.Network/expressRouteCircuits;Microsoft.Network/virtualNetworkGateways,,
-networking/expressroute-vpn-failover,scenario,Microsoft.Network/expressRouteCircuits;Microsoft.Network/virtualNetworkGateways,,
+networking/expressroute-vpn-coexist,scenario,Microsoft.Network/expressRouteCircuits;Microsoft.Network/virtualNetworkGateways,,avm-ptn-alz-connectivity-hub-and-spoke-vnet
+networking/expressroute-vpn-failover,scenario,Microsoft.Network/expressRouteCircuits;Microsoft.Network/virtualNetworkGateways,,avm-ptn-alz-connectivity-hub-and-spoke-vnet
 networking/firewall-premium,scenario,Microsoft.Network/azureFirewalls;Microsoft.Network/firewallPolicies,,
 networking/front-door-private-link,scenario,Microsoft.Cdn/profiles;Microsoft.Network/privateEndpoints,,
 networking/front-door-waf,scenario,Microsoft.Cdn/profiles;Microsoft.Network/frontdoorWebApplicationFirewallPolicies,,
@@ -217,12 +217,12 @@ networking/network-security-module,scenario,Microsoft.Network/networkSecurityGro
 networking/network-watcher,scenario,Microsoft.Network/networkWatchers,,
 networking/private-dns-zones,resource,Microsoft.Network/privateDnsZones,avm/ptn/network/private-link-private-dns-zones,avm-ptn-network-private-link-private-dns-zones
 networking/private-endpoint-hub,scenario,Microsoft.Network/privateEndpoints;Microsoft.Network/dnsResolvers,avm/ptn/network/private-link-private-dns-zones,avm-ptn-network-private-link-private-dns-zones
-networking/private-link-service,resource,Microsoft.Network/privateLinkServices,,
+networking/private-link-service,scenario,Microsoft.Network/privateLinkServices;Microsoft.Network/loadBalancers,,
 networking/secure-hybrid-network,scenario,Microsoft.Network/virtualNetworkGateways;Microsoft.Network/azureFirewalls,avm/ptn/network/hub-networking,avm-ptn-alz-connectivity-hub-and-spoke-vnet
 networking/traffic-manager,resource,Microsoft.Network/trafficManagerProfiles,,
 networking/virtual-wan,scenario,Microsoft.Network/virtualWans;Microsoft.Network/virtualHubs,avm/ptn/network/virtual-wan,avm-ptn-alz-connectivity-virtual-wan
 networking/virtual-wan-hub-spoke,scenario,Microsoft.Network/virtualWans;Microsoft.Network/virtualHubs,avm/ptn/network/virtual-wan,avm-ptn-alz-connectivity-virtual-wan
-networking/vpn-gateway,scenario,Microsoft.Network/virtualNetworkGateways,,
+networking/vpn-gateway,scenario,Microsoft.Network/virtualNetworkGateways,,avm-ptn-alz-connectivity-hub-and-spoke-vnet
 reliability/availability-zones,scenario,Microsoft.Compute/virtualMachineScaleSets;Microsoft.Network/loadBalancers,,
 reliability/deployment-stamps,scenario,Microsoft.Web/sites;Microsoft.Network/trafficManagerProfiles,,
 reliability/health-endpoint-monitoring,scenario,Microsoft.Insights/webtests;Microsoft.Web/sites,,
@@ -272,7 +272,7 @@ web/basic-web-application,scenario,Microsoft.Web/sites;Microsoft.Sql/servers/dat
 web/cdn-blob-static-site,scenario,Microsoft.Cdn/profiles;Microsoft.Storage/storageAccounts,,
 web/moodle-netapp-files,scenario,Microsoft.Compute/virtualMachineScaleSets;Microsoft.NetApp/netAppAccounts/capacityPools/volumes;Microsoft.DBforMySQL/flexibleServers,,
 web/multi-region-web-app,scenario,Microsoft.Network/trafficManagerProfiles;Microsoft.Web/sites;Microsoft.Sql/servers/databases,,
-web/signalr-realtime,scenario,Microsoft.SignalRService/signalR,,
+web/signalr-realtime,scenario,Microsoft.SignalRService/signalR;Microsoft.Web/sites,,
 web/static-web-apps-cdn,scenario,Microsoft.Web/staticSites;Microsoft.Cdn/profiles,,
 web/static-web-apps-hybrid,scenario,Microsoft.Web/staticSites,,
 web/static-website,resource,Microsoft.Web/staticSites,,

@@ -37,3 +37,9 @@ terraform init && terraform validate && terraform plan
 - Add `auto_approval_subscription_ids` for automatic consumer approval
 - Add `visibility_subscription_ids` to restrict who can discover the service
 - Deploy a backend VM/VMSS and LB backend pool for a real service
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-network-loadbalancer 0.5.0](https://registry.terraform.io/modules/Azure/avm-res-network-loadbalancer/azurerm/0.5.0). After initialization, run `python scripts/avm_terraform_plans.py networking/private-link-service/AVM_Terraform` from the repository root to check properties inside the published module. The variant disables module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan. The AVM supplies the Standard internal load balancer frontend used by the Private Link Service. The root Terraform configuration owns the service and its NAT configuration.

@@ -1,0 +1,19 @@
+{
+  "*": {
+    "module.pg_source.azurerm_postgresql_flexible_server.this": {
+      "public_network_access_enabled": false,
+      "authentication.0.active_directory_auth_enabled": true,
+      "authentication.0.password_auth_enabled": false
+    }
+  },
+  "private_data_services": {
+    "module.pg_source.azurerm_postgresql_flexible_server.this": {
+      "high_availability.0.mode": "ZoneRedundant"
+    }
+  },
+  "dev_reduces_capacity": {
+    "module.pg_source.azurerm_postgresql_flexible_server.this": {
+      "high_availability": []
+    }
+  }
+}

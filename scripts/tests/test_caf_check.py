@@ -64,7 +64,7 @@ class CafTests(unittest.TestCase):
     def test_identity_exception_is_limited_to_reviewed_network_resources(self):
         name = "networking/network-security-module"
         resources = "\n".join(f'resource "{kind}" "example" {{}}'
-                              for kind in sorted(caf.IDENTITY_EXCEPTIONS[name]))
+                              for kind in sorted(caf.IDENTITY_EXCEPTIONS[name]["resources"]))
         source = "locals {\n  tags = {\n" + TAGS + "\n  }\n}\n" + resources
         file = self.put(f"{name}/main.tf", source)
         report = self.root / "scan.md"
@@ -147,6 +147,49 @@ module "vault" {
             content.replace("  managed_identities", "  tags = {\n    managed_identities").replace("true }", "true }\n  }"),
         ):
             self.assertFalse(caf.module_declarations(changed)[1])
+
+    def test_network_security_identity_exception_follows_module_pin(self):
+        name = "networking/network-security-module/AVM_Terraform"
+        entry = caf.IDENTITY_EXCEPTIONS[name]
+        root = self.root / name
+        for source in (caf.ROOT / name).glob("*.tf"):
+            self.put(Path(name) / source.name, source.read_text(encoding="utf-8-sig"))
+        self.assertEqual(caf.starter_checks(root, None, entry)[1], "Reviewed exception")
+        file = root / "main.tf"
+        original = file.read_text()
+        for altered in [original.replace('version = "0.7.0"', 'version = "0.7.1"'),
+                        original.replace('module "nsg_tier"', 'module "unreviewed"'),
+                        original + '\nmodule "other" { source = "./unknown" }']:
+            file.write_text(altered)
+            self.assertEqual(caf.starter_checks(root, None, entry)[1], "Missing")
+
+    def test_heredoc_does_not_supply_module_metadata(self):
+        call = ('module "vault" {\n'
+                '  source = "Azure/avm-res-recoveryservices-vault/azurerm"\n'
+                '  version = "1.4.0"\n'
+                '  managed_identities = { system_assigned = true }\n}\n')
+        heredoc = 'locals {\n  sample = <<-TEMPLATE\n' + call + '  TEMPLATE\n}\n'
+        self.assertEqual(caf.module_declarations(heredoc), ({}, False))
+        self.assertTrue(caf.module_declarations(heredoc + call)[1])
+        self.assertFalse(caf.module_declarations(heredoc + call.replace("true", "false"))[1])
+
+    def test_avm_identity_inputs_match_each_reviewed_schema(self):
+        def identity(source, version, setting):
+            content = f'module "workload" {{\n  source = "{source}"\n  version = "{version}"\n  {setting}\n}}'
+            return caf.module_declarations(content)[1]
+
+        batch = "Azure/avm-res-batch-batchaccount/azurerm"
+        policy = "Azure/avm-ptn-policyassignment/azurerm"
+        cluster = "Azure/avm-res-containerservice-managedcluster/azurerm"
+        setting = 'identity = { type = "SystemAssigned" }'
+        array_setting = 'identity = [{ type = "SystemAssigned" }]'
+        combined = "managed_identities = { system_assigned = true, user_assigned_resource_ids = [] }"
+        self.assertTrue(identity(batch, "0.3.0", array_setting))
+        self.assertFalse(identity(batch, "0.3.0", setting))
+        self.assertTrue(identity(policy, "0.2.2", setting))
+        self.assertFalse(identity(policy, "0.2.2", array_setting))
+        self.assertTrue(identity(cluster, "0.9.0", combined))
+        self.assertFalse(identity(cluster, "0.9.0", combined.replace("true", "false")))
 
     def test_private_windows_workload_declares_bastion_diagnostics(self):
         name = "networking/nat-gateway-secure-egress"

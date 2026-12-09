@@ -79,3 +79,7 @@ Management endpoint: https://sf-{name}.{region}.cloudapp.azure.com:19080
 ## Migration Consideration
 
 Service Fabric is a mature but niche platform. For new greenfield projects in 2025, evaluate **Container Apps** or **AKS with Dapr** for stateful microservices — they have broader ecosystem support and simpler operations. Service Fabric remains the right choice for existing SF workloads and actor-model patterns with embedded state.
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py compute/service-fabric-stateful/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/service-fabric/cluster 0.5.3](https://github.com/Azure/bicep-registry-modules/tree/avm/res/service-fabric/cluster/0.5.3/avm/res/service-fabric/cluster). The module makes automatic upgrade wave zero and hierarchical zone upgrades explicit. Service Fabric retains three unused versions when application cleanup is enabled.

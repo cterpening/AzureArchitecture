@@ -101,3 +101,11 @@ Set `ARM_SUBSCRIPTION_ID` or configure an explicit subscription ID for AzureRM 4
 From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-cache-redis 0.5.0](https://registry.terraform.io/modules/Azure/avm-res-cache-redis/azurerm/0.5.0). Set `enable_avm_telemetry` to opt in to module usage telemetry.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+This starter uses the retiring Azure Cache for Redis service. Creation of Basic, Standard and Premium caches is restricted to eligible existing customers. [Microsoft retirement timeline](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-whats-new)
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py data/azure-cache-redis/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/cache/redis 0.18.1](https://github.com/Azure/bicep-registry-modules/tree/avm/res/cache/redis/0.18.1/avm/res/cache/redis). The module uses Redis 6, preserves access-key authentication and requests no availability zones. Premium uses one replica unless the original specifies another count.
+
+This starter uses the retiring Azure Cache for Redis service. Creation of Basic, Standard and Premium caches is restricted to eligible existing customers. [Microsoft retirement timeline](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-whats-new)

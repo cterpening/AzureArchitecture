@@ -2,16 +2,17 @@ module "ml_main" {
   source  = "Azure/avm-res-machinelearningservices-workspace/azurerm"
   version = "0.10.0"
 
-  name                 = local.aml_workspace_name
-  location             = azurerm_resource_group.main.location
-  resource_group_name  = azurerm_resource_group.main.name
-  tags                 = local.common_tags
-  managed_identities   = { system_assigned = true }
-  application_insights = { resource_id = azurerm_application_insights.main.id }
-  key_vault            = { resource_id = azurerm_key_vault.main.id }
-  storage_account      = { resource_id = azurerm_storage_account.main.id }
-  container_registry   = { resource_id = azurerm_container_registry.main.id }
-  enable_telemetry     = var.enable_avm_telemetry
+  name                          = local.aml_workspace_name
+  location                      = azurerm_resource_group.main.location
+  resource_group_name           = azurerm_resource_group.main.name
+  tags                          = local.common_tags
+  managed_identities            = { system_assigned = true }
+  public_network_access_enabled = true
+  application_insights          = { resource_id = azurerm_application_insights.main.id }
+  key_vault                     = { resource_id = azurerm_key_vault.main.id }
+  storage_account               = { resource_id = azurerm_storage_account.main.id }
+  container_registry            = { resource_id = azurerm_container_registry.main.id }
+  enable_telemetry              = var.enable_avm_telemetry
 }
 
 resource "azurerm_machine_learning_compute_cluster" "main" {

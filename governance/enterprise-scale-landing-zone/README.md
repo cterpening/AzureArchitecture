@@ -83,3 +83,9 @@ terraform apply -var="project_name=myalz" -var="environment=prod"
 - Azure Policy Initiative for full CAF compliance not included
 - Spoke VNets and VNet peering not included — extend per workload
 - Defender for Cloud not enabled — add `azurerm_security_center_subscription_pricing`
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.17.3. The 2 mock plans run locally. The workload uses [avm-ptn-policyassignment 0.2.2](https://registry.terraform.io/modules/Azure/avm-ptn-policyassignment/azurerm/0.2.2). After initialization, run `python scripts/avm_terraform_plans.py governance/enterprise-scale-landing-zone/AVM_Terraform` from the repository root to check properties inside the published module. Set `enable_avm_telemetry` to opt in to module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

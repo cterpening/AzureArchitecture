@@ -13,9 +13,6 @@
         "IPv4"
       ],
       "properties.networkProfile.outboundType": "loadBalancer",
-      "properties.networkProfile.loadBalancerProfile.allocatedOutboundPorts": 0,
-      "properties.networkProfile.loadBalancerProfile.idleTimeoutInMinutes": 30,
-      "properties.networkProfile.loadBalancerProfile.backendPoolType": "NodeIPConfiguration",
       "properties.metricsProfile.costAnalysis.enabled": false,
       "properties.ingressProfile.webAppRouting.enabled": false,
       "properties.addonProfiles.httpApplicationRouting.enabled": false,
@@ -29,7 +26,8 @@
       "properties.storageProfile.blobCSIDriver.enabled": false,
       "properties.storageProfile.diskCSIDriver.enabled": true,
       "properties.storageProfile.fileCSIDriver.enabled": true,
-      "properties.storageProfile.snapshotController.enabled": true
+      "properties.storageProfile.snapshotController.enabled": true,
+      "properties.networkProfile.loadBalancerSku": "standard"
     }
   },
   "Microsoft.App/managedEnvironments": {
@@ -43,6 +41,76 @@
       "properties.publicNetworkAccess": "Enabled",
       "properties.vnetConfiguration.internal": false,
       "properties.zoneRedundant": false
+    }
+  },
+  "Microsoft.App/containerApps": {
+    "note": "The Container App module uses the current ARM environmentId field for the original environment and retains the service default of 100 inactive revisions.",
+    "settings": {
+      "kind": "containerapps",
+      "properties.configuration.activeRevisionsMode": "Single",
+      "properties.configuration.maxInactiveRevisions": 100
+    }
+  },
+  "Microsoft.DesktopVirtualization/hostPools": {
+    "note": "The AVD module retains the original 30-day token, omits custom RDP settings, and uses the standard agent update policy. It explicitly sends the service defaults for public access, validation, and UDP transport.",
+    "settings": {
+      "properties.publicNetworkAccess": "Enabled",
+      "properties.customRdpProperty": "",
+      "properties.personalDesktopAssignmentType": "",
+      "properties.startVMOnConnect": false,
+      "properties.validationEnvironment": false,
+      "properties.agentUpdate.type": "Default",
+      "properties.managedPrivateUDP": "Default",
+      "properties.directUDP": "Default",
+      "properties.publicUDP": "Default",
+      "properties.relayUDP": "Default",
+      "properties.managementType": "Standard"
+    }
+  },
+  "Microsoft.Batch/batchAccounts": {
+    "note": "The Batch module retains service-managed encryption and StorageKeys for automatic storage when the original uses those defaults.",
+    "settings": {
+      "properties.autoStorage.authenticationMode": "StorageKeys"
+    }
+  },
+  "Microsoft.Compute/virtualMachines": {
+    "note": "The VM module manages the original NIC under the same resource ID. If the original omits an OS disk name, the module explicitly names it <VM>-disk-os-01. The configuration keeps the Azure ARM Detach behavior for persistent OS disks and NICs. Offline comparison resolves only the synthetic administrator username in the compiled test copy.",
+    "settings": {
+      "properties.osProfile.allowExtensionOperations": true,
+      "properties.osProfile.linuxConfiguration.provisionVMAgent": true,
+      "properties.storageProfile.dataDisks": [],
+      "properties.additionalCapabilities.ultraSSDEnabled": false,
+      "properties.additionalCapabilities.hibernationEnabled": false,
+      "properties.diagnosticsProfile.bootDiagnostics.enabled": false
+    }
+  },
+  "Microsoft.Network/loadBalancers": {
+    "note": "The load balancer module preserves the original frontend placement and backend pool identifiers. Probes and load-balancing rules explicitly request the standard service defaults where the original omitted them.",
+    "settings": {
+      "sku.tier": "Regional",
+      "properties.outboundRules": []
+    }
+  },
+  "Microsoft.Compute/virtualMachineScaleSets": {
+    "note": "The VMSS module uses Uniform orchestration and preserves the original health-extension and repair settings. Its scale-set defaults explicitly use regular priority, the standard scale-in rule and one platform fault domain. The snapshot resolves only the synthetic administrator username from the already built module.",
+    "settings": {
+      "properties.orchestrationMode": "Uniform",
+      "properties.overprovision": true,
+      "properties.doNotRunExtensionsOnOverprovisionedVMs": false,
+      "properties.singlePlacementGroup": true,
+      "properties.platformFaultDomainCount": 1,
+      "properties.scaleInPolicy.rules": [
+        "Default"
+      ],
+      "properties.additionalCapabilities.ultraSSDEnabled": false,
+      "properties.automaticRepairsPolicy.enabled": false,
+      "properties.automaticRepairsPolicy.gracePeriod": "PT30M",
+      "properties.upgradePolicy.automaticOSUpgradePolicy.enableAutomaticOSUpgrade": false,
+      "properties.upgradePolicy.automaticOSUpgradePolicy.disableAutomaticRollback": false,
+      "properties.virtualMachineProfile.priority": "Regular",
+      "properties.virtualMachineProfile.storageProfile.dataDisks": [],
+      "properties.virtualMachineProfile.osProfile.secrets": [],
+      "properties.virtualMachineProfile.diagnosticsProfile.bootDiagnostics.enabled": false
     }
   }
 }

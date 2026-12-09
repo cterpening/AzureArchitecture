@@ -79,3 +79,9 @@ done
 If data is missing, first check both peering states, NIC addresses, guest startup and the two subnet NSGs. The probe tests TCP/22 between the named VMs. It does not exercise internet routes, load balancing, or hybrid transit. [Probe implementation](probe.py)
 
 Peering data transfer and ingested or retained logs can incur charges. The optional VMs and disks incur additional charges. For a dedicated Terraform deployment, review `terraform plan -destroy`, then use `terraform destroy` with the original state and variables. For a dedicated Bicep test group, verify it contains only lab resources before removing it with `az group delete --name "$RG"`.
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 3 mock plans run locally. The workload uses [avm-res-network-virtualnetwork 0.23.0](https://registry.terraform.io/modules/Azure/avm-res-network-virtualnetwork/azurerm/0.23.0). The variant disables module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

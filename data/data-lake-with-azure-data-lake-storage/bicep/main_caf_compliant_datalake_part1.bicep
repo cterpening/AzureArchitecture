@@ -236,7 +236,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   tags: commonTags
   kind: 'StorageV2'
   sku: {
-    name: storageReplicationType
+    name: 'Standard_${storageReplicationType}'
   }
   properties: {
     accessTier: storageAccessTier
