@@ -26,7 +26,7 @@ export TEST_REDIS_URL="redis://$(docker port "$redis_fixture" 6379)"
 python -m unittest discover -s tests -v
 ```
 
-The four API/unit tests run without the two fixture variables. Six integration tests use actual PostgreSQL and Redis commands to check a miss, cache hit, TTL expiry, caller isolation, commit and rollback, cache outage, replay, deletes and a racing fill. The suite creates a unique schema and removes its own keys. The December 9, 2026 run used PostgreSQL 17.12 and Redis 8.12.2.
+The four API/unit tests run without the two fixture variables. Nine integration tests use PostgreSQL and Redis to check a miss, cache hit, TTL expiry, caller isolation, commit and rollback, cache outage, replay, deletes and a racing fill. They also exercise a Redis Entra credential request failure, invalid token during cache fill and renewal failure after a database commit. The suite creates a unique schema and removes its own keys. The December 9, 2026 run used PostgreSQL 17.12 and Redis 8.12.2.
 
 ## Configure and deploy
 

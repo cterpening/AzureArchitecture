@@ -8,10 +8,11 @@ import time
 
 from azure.core.exceptions import AzureError
 import psycopg
+from redis.auth.err import InvalidTokenSchemaErr, RequestTokenErr, TokenRenewalErr
 from redis.exceptions import RedisError
 
 log = logging.getLogger(__name__)
-CACHE_ERRORS = (RedisError, AzureError)
+CACHE_ERRORS = (RedisError, AzureError, RequestTokenErr, TokenRenewalErr, InvalidTokenSchemaErr)
 DB_ERRORS = (psycopg.Error, AzureError)
 
 
@@ -92,7 +93,7 @@ class Catalog:
             try:
                 self.flush(owner, item)
                 return
-            except (RedisError, AzureError, psycopg.Error, Busy):
+            except (*CACHE_ERRORS, psycopg.Error, Busy):
                 if attempt == 0:
                     time.sleep(0.05)
         log.warning("cache_invalidation=pending")

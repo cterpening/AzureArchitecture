@@ -10,9 +10,12 @@ from unittest.mock import Mock, patch
 from urllib.parse import urlsplit
 from uuid import uuid4
 
+from azure.core.exceptions import ClientAuthenticationError
 import psycopg
 from psycopg import sql
 from redis import Redis
+from redis.auth.err import InvalidTokenSchemaErr, TokenRenewalErr
+from redis_entraid.cred_provider import create_from_default_azure_credential
 from redis.exceptions import ConnectionError as RedisUnavailable
 
 APP = Path(__file__).resolve().parents[1] / "app"
@@ -104,6 +107,45 @@ class IntegrationTests(unittest.TestCase):
         broken.set.side_effect = RedisUnavailable("write unavailable")
         self.assertEqual(Catalog(self.database, lambda: broken).read(self.owner, "item"), "source")
         self.assertIsNone(self.redis.get(self.k))
+
+    def test_redis_entra_token_request_failure_bypasses_cache(self):
+        self.store.write(self.owner, "item", "source")
+        provider = create_from_default_azure_credential(("https://redis.azure.com/.default",))
+        broken = Mock(wraps=self.redis)
+        broken.get.side_effect = lambda _: provider.get_credentials()
+        store = Catalog(self.database, lambda: broken)
+        with patch("azure.identity.DefaultAzureCredential.get_token",
+                   side_effect=ClientAuthenticationError("synthetic Redis token outage")):
+            self.assertEqual(store.read(self.owner, "item"), "source")
+            self.assertEqual(store.read(self.owner, "item"), "source")
+        broken.get.assert_called_once_with(self.k)
+        self.assertIsNone(self.redis.get(self.k))
+
+    def test_redis_entra_fill_failure_returns_source(self):
+        self.store.write(self.owner, "item", "source")
+        broken = Mock(wraps=self.redis)
+        broken.set.side_effect = InvalidTokenSchemaErr(["oid"])
+        self.assertEqual(Catalog(self.database, lambda: broken).read(self.owner, "item"), "source")
+        broken.set.assert_called_once()
+        self.assertIsNone(self.redis.get(self.k))
+
+    def test_redis_entra_delete_failure_preserves_commit_and_pending_row(self):
+        self.store.write(self.owner, "item", "before")
+        self.assertEqual(self.store.read(self.owner, "item"), "before")
+        broken = Mock(wraps=self.redis)
+        broken.delete.side_effect = TokenRenewalErr("synthetic token renewal failure")
+        failed = Catalog(self.database, lambda: broken)
+        failed.write(self.owner, "item", "after")
+        self.assertEqual(broken.delete.call_count, 2)
+        self.assertEqual(self.redis.get(self.k), "before")
+        with self.database() as conn:
+            self.assertEqual(conn.execute("SELECT value FROM cache_items WHERE owner_id=%s AND item_id='item'",
+                                          (self.owner,)).fetchone(), ("after",))
+            self.assertIsNotNone(conn.execute("SELECT 1 FROM cache_invalidations WHERE owner_id=%s AND item_id='item'",
+                                              (self.owner,)).fetchone())
+        self.assertEqual(self.store.replay(100), 1)
+        self.assertEqual(self.store.replay(100), 0)
+        self.assertEqual(self.store.read(self.owner, "item"), "after")
 
     def test_concurrent_fill_and_committed_write(self):
         self.store.write(self.owner, "item", "before")
