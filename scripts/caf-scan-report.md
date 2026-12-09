@@ -2,17 +2,17 @@
 
 **Generated:** 2026-12-09
 
-**Patterns scanned:** 273
+**Patterns scanned:** 276
 
-273 / 273 starters passed the applicable source checks.
+276 / 276 starters passed the applicable source checks.
 
 This scan checks each starter's root Terraform module for tag keys, a managed identity declaration and a diagnostic setting. Resource-level tag coverage, target eligibility and operational telemetry require separate verification.
 
 | Check | Declared | Reviewed exceptions | Missing |
 |---|---:|---:|---:|
-| All six CAF tag keys | 273 | 0 | 0 |
-| Managed identity | 272 | 1 | 0 |
-| Diagnostic setting | 239 | 34 | 0 |
+| All six CAF tag keys | 276 | 0 | 0 |
+| Managed identity | 275 | 1 | 0 |
+| Diagnostic setting | 243 | 33 | 0 |
 
 ## Per-pattern results
 
@@ -36,6 +36,7 @@ This scan checks each starter's root Terraform module for tag keys, a managed id
 | `ai-ml/azure-openai-embeddings` | Declared | Declared | Declared |
 | `ai-ml/azure-search` | Declared | Declared | Declared |
 | `ai-ml/azure-video-indexer` | Declared | Declared | Declared |
+| `ai-ml/basic-foundry-chat` | Declared | Declared | Declared |
 | `ai-ml/cognitive-services` | Declared | Declared | Declared |
 | `ai-ml/document-intelligence-pipeline` | Declared | Declared | Declared |
 | `ai-ml/mlops-v2` | Declared | Declared | Declared |
@@ -72,6 +73,7 @@ This scan checks each starter's root Terraform module for tag keys, a managed id
 | `compute/functions-durable` | Declared | Declared | Declared |
 | `compute/functions-flex-consumption` | Declared | Declared | Declared |
 | `compute/functions-premium-event-driven` | Declared | Declared | Declared |
+| `compute/quantum-classical-integration` | Declared | Declared | Declared |
 | `compute/service-fabric-managed` | Declared | Declared | Reviewed exception |
 | `compute/service-fabric-stateful` | Declared | Declared | Declared |
 | `data/azure-cache-redis` | Declared | Declared | Declared |
@@ -103,6 +105,7 @@ This scan checks each starter's root Terraform module for tag keys, a managed id
 | `database/azure-cosmosdb-cassandra` | Declared | Declared | Declared |
 | `database/azure-postgresql-geo-redundant` | Declared | Declared | Declared |
 | `database/azure-sql-managed-instance-auto` | Declared | Declared | Declared |
+| `database/cache-aside-redis-postgresql` | Declared | Declared | Declared |
 | `database/cosmos-db-postgresql` | Declared | Declared | Declared |
 | `database/cosmos-mongodb` | Declared | Declared | Declared |
 | `database/event-driven-redis-cosmos` | Declared | Declared | Declared |
@@ -226,7 +229,7 @@ This scan checks each starter's root Terraform module for tag keys, a managed id
 | `networking/hub-spoke-topology` | Declared | Declared | Declared |
 | `networking/ipv6-dual-stack` | Declared | Declared | Declared |
 | `networking/load-balancer-internal` | Declared | Declared | Declared |
-| `networking/nat-gateway-secure-egress` | Declared | Declared | Reviewed exception |
+| `networking/nat-gateway-secure-egress` | Declared | Declared | Declared |
 | `networking/network-security-module` | Declared | Reviewed exception | Declared |
 | `networking/network-watcher` | Declared | Declared | Reviewed exception |
 | `networking/private-dns-zones` | Declared | Declared | Reviewed exception |
@@ -323,7 +326,6 @@ These decisions concern the primary workload in each starter. See Microsoft's [r
 - `networking/azure-private-dns-resolver` — DNS query logging is configured on a DNS resolver policy. The resolver platform metrics have no diagnostic-settings export. [Microsoft Learn](https://learn.microsoft.com/azure/dns/dns-security-policy)
 - `networking/azure-route-server` — Route Server exposes BGP route and peer metrics through Azure Monitor. The virtual hub metrics have no diagnostic-settings export. [Microsoft Learn](https://learn.microsoft.com/azure/route-server/monitor-route-server)
 - `networking/dns-private-resolver` — DNS query logging is configured on a DNS resolver policy. The resolver platform metrics have no diagnostic-settings export. [Microsoft Learn](https://learn.microsoft.com/azure/dns/dns-security-policy)
-- `networking/nat-gateway-secure-egress` — The Standard NAT gateway exposes platform metrics without diagnostic-settings export. Flow logs require a StandardV2 NAT gateway. [Microsoft Learn](https://learn.microsoft.com/azure/nat-gateway/nat-gateway-flow-logs)
 - `networking/network-watcher` — The starter declares a flow-log resource for the regional watcher. The listed connection-monitor metrics apply to a separate child resource. [Microsoft Learn](https://learn.microsoft.com/azure/network-watcher/vnet-flow-logs-overview)
 - `networking/private-dns-zones` — The Private DNS zone has no listed resource logs and its platform metrics do not support diagnostic-settings export. [Microsoft Learn](https://learn.microsoft.com/azure/azure-monitor/reference/supported-metrics/microsoft-network-privatednszones-metrics)
 - `networking/virtual-wan-hub-spoke` — This topology provisions the WAN, hub and spoke connections. Virtual WAN diagnostic logging applies to gateway or firewall resources outside this starter. [Microsoft Learn](https://learn.microsoft.com/azure/virtual-wan/monitor-virtual-wan)

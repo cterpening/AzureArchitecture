@@ -33,12 +33,24 @@ class PrivateVmTests(unittest.TestCase):
         self.assertFalse(errors, errors)
         types = [r["type"] for r in resources]
         self.assertFalse(any(t.startswith("Microsoft.Compute/") or t.endswith("/networkInterfaces") for t in types))
+        self.assertNotIn("Microsoft.Insights/diagnosticSettings", types)
         vnet = next(r for r in resources if r["type"].endswith("/virtualNetworks"))
         subnets = {s["name"]: s["properties"] for s in vnet["properties"]["subnets"]}
         self.assertEqual(subnets["AzureBastionSubnet"]["addressPrefix"], "10.0.255.0/26")
         self.assertIn("natGateway", subnets["snet-workload"])
         storage = next(r for r in resources if r["type"].endswith("/storageAccounts"))
         self.assertRegex(storage["name"], r"^[a-z0-9]{3,24}$")
+
+    def test_punctuation_in_storage_name_and_disabled_session_logs(self):
+        credential = "Az!" + secrets.token_hex(20)
+        resources, errors = snapshot("param projectName = 'vm-lab'\nparam resourceSuffix = 'ab-c'\n"
+                                     "param enableWindowsVm = true\nparam enableWindowsAccessLogs = false\n"
+                                     f"param windowsAdminPassword = '{credential}'\n")
+        self.assertFalse(errors, errors)
+        by_type = {r["type"]: r for r in resources}
+        self.assertIn("Microsoft.Compute/virtualMachines", by_type)
+        self.assertNotIn("Microsoft.Insights/diagnosticSettings", by_type)
+        self.assertRegex(by_type["Microsoft.Storage/storageAccounts"]["name"], r"^[a-z0-9]{3,24}$")
 
     def test_windows_server(self):
         credential = "Az!" + secrets.token_hex(20)
@@ -48,6 +60,10 @@ class PrivateVmTests(unittest.TestCase):
                                      f"param windowsAdminPassword = '{credential}'\n")
         self.assertFalse(errors, errors)
         by_type = {r["type"]: r for r in resources}
+        audit = by_type["Microsoft.Insights/diagnosticSettings"]
+        self.assertTrue(audit["id"].startswith(by_type["Microsoft.Network/bastionHosts"]["id"] + "/providers/"))
+        self.assertEqual(audit["properties"]["workspaceId"], by_type["Microsoft.OperationalInsights/workspaces"]["id"])
+        self.assertEqual(audit["properties"]["logs"], [{"category": "BastionAuditLogs", "enabled": True}])
         vm = by_type["Microsoft.Compute/virtualMachines"]
         props = vm["properties"]
         self.assertEqual(props["securityProfile"], {"securityType": "TrustedLaunch", "uefiSettings": {"secureBootEnabled": True, "vTpmEnabled": True}})

@@ -44,6 +44,9 @@ param costCenter string = 'Engineering'
 @description('Add a private Windows Server instance on the workload subnet.')
 param enableWindowsVm bool = false
 
+@description('For a private Windows VM, send Bastion session audit logs to the workspace.')
+param enableWindowsAccessLogs bool = true
+
 @secure()
 @minLength(12)
 @maxLength(123)
@@ -76,7 +79,11 @@ var nsgWorkloadName = 'nsg-workload-${resourceSuffix}'
 var bastionPipName = 'pip-bastion-${projectName}-${environment}-${resourceSuffix}'
 var bastionName = 'bas-${projectName}-${environment}-${resourceSuffix}'
 var originalFlowStorageName = 'stflow${projectName}${resourceSuffix}'
-var flowStorageName = length(originalFlowStorageName) <= 24 ? originalFlowStorageName : 'stflow${take(toLower(projectName), 5)}${uniqueString(resourceGroup().id, projectName, resourceSuffix)}'
+var validStorageChars = 'abcdefghijklmnopqrstuvwxyz0123456789'
+var invalidStorageChars = filter(range(0, length(originalFlowStorageName)), i => !contains(validStorageChars, substring(originalFlowStorageName, i, 1)))
+var flowStorageName = length(originalFlowStorageName) <= 24 && empty(invalidStorageChars)
+  ? originalFlowStorageName
+  : 'stflow${uniqueString(resourceGroup().id, projectName, resourceSuffix)}'
 var windowsName = 'vm-${projectName}-${environment}-${resourceSuffix}'
 
 // ---------------------------------------------------------------------------
@@ -290,6 +297,21 @@ resource flowStorage 'Microsoft.Storage/storageAccounts@2023-01-01' = {
     minimumTlsVersion: 'TLS1_2'
     supportsHttpsTrafficOnly: true
     allowBlobPublicAccess: false
+  }
+}
+
+resource windowsBastionAudit 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = if (enableWindowsVm && enableWindowsAccessLogs) {
+  name: 'windows-bastion-audit'
+  scope: bastion
+  properties: {
+    workspaceId: logAnalytics.id
+    logAnalyticsDestinationType: 'Dedicated'
+    logs: [
+      {
+        category: 'BastionAuditLogs'
+        enabled: true
+      }
+    ]
   }
 }
 

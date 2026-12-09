@@ -21,3 +21,15 @@ resource "azurerm_user_assigned_identity" "main" {
 }
 
 # The Standard NAT gateway exposes platform metrics without diagnostic-settings export. Flow logs require a StandardV2 NAT gateway.
+# Record Bastion access for the private Windows workload.
+resource "azurerm_monitor_diagnostic_setting" "windows_bastion" {
+  count                          = var.enable_windows_vm && var.enable_monitoring ? 1 : 0
+  name                           = "windows-bastion-audit"
+  target_resource_id             = azurerm_bastion_host.main.id
+  log_analytics_workspace_id     = azurerm_log_analytics_workspace.main[0].id
+  log_analytics_destination_type = "Dedicated"
+
+  enabled_log {
+    category = "BastionAuditLogs"
+  }
+}

@@ -105,12 +105,6 @@
     "reason": "DNS query logging is configured on a DNS resolver policy. The resolver platform metrics have no diagnostic-settings export.",
     "source": "https://learn.microsoft.com/azure/dns/dns-security-policy"
   },
-  "networking/nat-gateway-secure-egress": {
-    "resources": "azurerm_bastion_host azurerm_nat_gateway azurerm_nat_gateway_public_ip_association azurerm_nat_gateway_public_ip_prefix_association azurerm_network_security_group azurerm_network_watcher azurerm_network_watcher_flow_log azurerm_public_ip azurerm_public_ip_prefix azurerm_storage_account azurerm_subnet azurerm_subnet_nat_gateway_association azurerm_subnet_network_security_group_association azurerm_virtual_network random_string",
-    "reason": "The Standard NAT gateway exposes platform metrics without diagnostic-settings export. Flow logs require a StandardV2 NAT gateway.",
-    "source": "https://learn.microsoft.com/azure/nat-gateway/nat-gateway-flow-logs",
-    "requires": "(?ms)^resource\\s+\"azurerm_nat_gateway\"\\s+\"main\"\\s*\\{(?:(?!^}).)*?^\\s*sku_name\\s*=\\s*\"Standard\"\\s*$"
-  },
   "networking/network-watcher": {
     "resources": "azurerm_network_security_group azurerm_network_watcher azurerm_network_watcher_flow_log azurerm_storage_account azurerm_virtual_network",
     "reason": "The starter declares a flow-log resource for the regional watcher. The listed connection-monitor metrics apply to a separate child resource.",

@@ -7,7 +7,7 @@ variables {
 run "network_only" {
   command = plan
   assert {
-    condition = (length(azurerm_windows_virtual_machine.private) == 0 && length(azurerm_network_interface.windows) == 0 &&
+    condition = (length(azurerm_monitor_diagnostic_setting.windows_bastion) == 0 && length(azurerm_windows_virtual_machine.private) == 0 && length(azurerm_network_interface.windows) == 0 &&
       length(azurerm_managed_disk.windows_data) == 0 && length(azurerm_network_security_group.windows) == 0 &&
       azurerm_storage_account.flow_logs.name == "stflowprivatevmdemo01" &&
     output.windows_vm_name == null && azurerm_subnet.bastion.address_prefixes[0] == "10.0.255.0/26")
@@ -32,6 +32,10 @@ run "private_windows_server" {
       azurerm_managed_disk.windows_data[0].disk_size_gb == 32 && azurerm_virtual_machine_data_disk_attachment.windows[0].lun == 0 &&
     azurerm_managed_disk.windows_data[0].zone == azurerm_windows_virtual_machine.private[0].zone)
     error_message = "Verify the Windows image, trusted launch, identity, diagnostics and separate persistent data disk."
+  }
+  assert {
+    condition     = one(azurerm_monitor_diagnostic_setting.windows_bastion[0].enabled_log).category == "BastionAuditLogs"
+    error_message = "Collect Bastion session audit events when monitoring the Windows workload."
   }
   assert {
     condition = (length(azurerm_network_interface_security_group_association.windows) == 1 &&

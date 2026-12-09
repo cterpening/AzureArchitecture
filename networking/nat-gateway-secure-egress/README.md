@@ -4,6 +4,8 @@
 
 Deterministic, secure outbound internet connectivity for private workloads using **Azure NAT Gateway**. All egress traffic from private subnets flows through a static public IP address (or prefix), enabling allowlisting by external partners while ensuring no inbound internet traffic reaches the workload. Azure Bastion provides SSH/RDP access without exposing management ports to the internet.
 
+When the optional [private Windows VM](WINDOWS_VM.md) is enabled, the monitored profile sends Bastion session events to the workspace’s resource-specific table. Terraform uses `enable_monitoring`; Bicep uses `enableWindowsAccessLogs`. Review access, retention and ingestion costs for session metadata. [Bastion audit log category](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/supported-logs/microsoft-network-bastionhosts-logs)
+
 ## Source Reference
 
 - [Azure NAT Gateway overview](https://learn.microsoft.com/en-us/azure/nat-gateway/nat-overview)
