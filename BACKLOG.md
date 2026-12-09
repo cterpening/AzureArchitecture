@@ -10,7 +10,9 @@ The [Maximo readiness guide](compute/azure-red-hat-openshift/MAXIMO.md) covers O
 
 ## Terraform provider upgrades
 
-Azure Sandbox and Resource Graph now run on AzureRM 5.16.0. The Entra group starter runs on AzureAD 3.10.0. The Data Factory and Synapse starter's diagnostics pass with both AzureRM 4.58.0 and 5.16.0. The next local migration work is to update legacy diagnostic metric blocks, Key Vault authorization settings, storage parent IDs and AzAPI request bodies. Existing installations need a plan against their own state to identify replacements or access changes. [All-root provider comparison and reproduction steps](catalog/terraform-provider-review.md)
+Azure Sandbox and Resource Graph now run on AzureRM 5.16.0. The Entra group starter runs on AzureAD 3.10.0. The Data Factory ETL and basic web application starters both tested their diagnostic settings on AzureRM 4.58.0 and 5.16.0. The next local migration work is to update legacy diagnostic metric blocks, Key Vault authorization settings, storage parent IDs and AzAPI request bodies. Existing installations need a plan against their own state to identify replacements or access changes. [All-root provider comparison and reproduction steps](catalog/terraform-provider-review.md)
+
+The December 9 comparison tested all 283 roots against the four current provider releases. Of these, 228 failed schema validation, six validated and failed a mock plan, 48 passed their mock suites and one reusable template passed static checks. Each root has its own result and native diagnostics. [Provider compatibility results](catalog/terraform-provider-compatibility.json)
 
 ## Azure checks saved for a target environment
 
@@ -18,6 +20,7 @@ Every open article now has a proposed implementation or acceptance check in its 
 
 | Workload | Inputs needed for live verification |
 | --- | --- |
+| Entra PIM and Conditional Access | An owner of a previously deployed subscription-wide tag assignment should review its scope before removing it. A licensed tenant and test identities are needed to evaluate PIM activation and a proposed Conditional Access policy in report-only mode. [Policy scope and adoption](security/pim-conditional-access/README.md) |
 | Databricks streaming and ETL | Supply approved Unity Catalog and Event Hubs identities, workspace job permissions and the Cosmos target. Verify managed ingestion, scheduling and downstream mirroring at the required volume. [Spark and Delta workload](data/databricks-delta-lake/taxi-stream/README.md) |
 | Oracle on a VM and Exadata Database@Azure | Use a licensed restored source and an authorized standby or Exadata target. The guide includes read-only checks, ZDM evaluation and the evidence needed to verify switchover, application reconnect and recovery. [Oracle migration rehearsal](catalog/oracle-migration-rehearsal.md) |
 | Arc data services | Select a prepared Arc-enabled cluster and its registered custom location. Compare the installed data extension with the Kubernetes profile, then confirm readiness and delivery of any requested telemetry. [Direct controller](hybrid/arc-data-services/README.md) |

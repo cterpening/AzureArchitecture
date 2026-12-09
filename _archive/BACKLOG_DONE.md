@@ -1,5 +1,11 @@
 # Completed backlog work
 
+## December 9 workload tests and policy corrections
+
+The shared Spark workload now covers two articles and passed a restart from saved checkpoints. Two Moodle web nodes shared course files across a node failure. The SQL write-through example exercised commits, concurrent updates and recovery using a TDS-compatible database and Redis. Other local tests covered Kusto playback queries, SFTP archive transfer, mainframe record conversion, Flux reconciliation and AKS release rollback. These changes brought the architecture inventory to 72 confirmed scenario matches. [Workload receipts](../STARTER_REFRESH_LOG.md) · [Current scenario coverage](../catalog/architecture-center-coverage.md)
+
+The Entra starter now limits its Environment-tag policy assignment to its resource group in both infrastructure formats. Bicep snapshots verified the assignment and definition IDs. Owners of an existing subscription-wide assignment should review it separately. Other repairs corrected the FHIR service audience, export role and resource names, the Arc controller deployment and the scope of a document exporter's Blob role. [Entra starter and adoption instructions](../security/pim-conditional-access/README.md) · [Repository audit](../catalog/repository-audit.md)
+
 ## December 9 governance, workload and runtime follow-up
 
 The private inventory records new paired Terraform and Bicep coverage for document classification and emailed PDF intake, two forecasting workflows, APIM promotion, sandbox and single-VM networking, governance reporting, subscription vending, conversation search and call analytics, image and metadata search, a Cosmos transactional outbox, split DNS, and JMeter telemetry. Local workflow-host tests also established which Node versions can run the sample inline action. The active worklist retains a concrete next check for every remaining architecture. [Code and local test evidence](../STARTER_REFRESH_LOG.md) · [Open work](../BACKLOG.md)

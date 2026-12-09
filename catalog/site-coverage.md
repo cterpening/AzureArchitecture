@@ -6,7 +6,7 @@ website. The public slug is stable; do not recycle it when a source link moves.
 An article can reference more than one catalog ID if all variants use the same
 canonical Microsoft Learn URL.
 
-The [private coverage report](architecture-center-coverage.md) and [active backlog](../BACKLOG.md) contain the current counts. The dated implementation passes below preserve the counts at each review.
+The December 9 private inventory covers all 505 English Architecture Center pages. Of 206 architecture scenarios, 72 map to a starter in both infrastructure formats. For the remaining 134, reviewers identified 99 scenarios with related code and missing capabilities and 35 articles with no matching starter. The dated entries below preserve earlier counts. [Private coverage report](architecture-center-coverage.md) · [Active backlog](../BACKLOG.md)
 
 ## Generate the public asset
 
