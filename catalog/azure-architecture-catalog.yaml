@@ -5484,3 +5484,26 @@ entries:
         test_path: database/event-driven-redis-cosmos/bicep/tests/validate.py
         evidence_commit: 8fcd0ec95f2f3b9ca68160d61b55992df7102a6a
       sandbox_deployment: not_verified
+
+  - id: web-wordpress-aks
+    name: "WordPress on Azure Kubernetes Service"
+    category: web
+    path: web/wordpress-aks
+    origin: azure-architecture-center
+    source: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-container
+    status: in-progress
+    description: "Both formats connect a private MySQL database, workload identity and scoped Key Vault access to WordPress on an existing AKS cluster. Kubernetes manifests mount shared uploads through a Trident Azure NetApp Files StorageClass. The cluster, storage backend and any ingress controller are prerequisites."
+    implementation:
+      type: terraform,bicep
+      terraform_path: web/wordpress-aks/main.tf
+      bicep_path: web/wordpress-aks/bicep/main.bicep
+    verification:
+      terraform:
+        status: offline_passed
+        test_path: web/wordpress-aks/tests/wordpress.tftest.hcl
+        evidence_commit: a062873bbda5f4880cd90fd3f33912ec96e8f0b8
+      bicep:
+        status: offline_passed
+        test_path: web/wordpress-aks/bicep/tests/validate.py
+        evidence_commit: a062873bbda5f4880cd90fd3f33912ec96e8f0b8
+      sandbox_deployment: not_verified

@@ -13,11 +13,11 @@
     "toc_distinct_internal_urls": 505,
     "toc_distinct_external_urls": 6,
     "distinct_articles": 505,
-    "catalog_entries": 280,
-    "catalogued_folders": 272,
+    "catalog_entries": 281,
+    "catalogued_folders": 273,
     "uncatalogued_folders": 0,
-    "distinct_starter_folders": 272,
-    "active_folders_with_entry_points": 272,
+    "distinct_starter_folders": 273,
+    "active_folders_with_entry_points": 273,
     "by_kind": {
       "architecture": 208,
       "guidance": 295,
@@ -28,10 +28,10 @@
       "guidance": 16
     },
     "article_status": {
-      "catalog_mapped": 33,
+      "catalog_mapped": 34,
       "guidance_mapped": 7,
       "not_applicable": 290,
-      "planned": 175
+      "planned": 174
     },
     "catalog_status": {
       "custom": 152,
@@ -40,7 +40,7 @@
       "reviewed_guidance_reference": 3,
       "reviewed_redirect_variant": 4,
       "scope_mismatch": 6,
-      "source_matched": 32,
+      "source_matched": 33,
       "source_not_found": 12
     }
   },
@@ -3224,18 +3224,44 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "web-wordpress-aks"
+      ],
       "id": "aac-f9c2a29a-4559-d2ae-8aa0-773a6e511545",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-container",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No containerized WordPress deployment with shared content and database was located."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "web/wordpress-aks"
+        ],
+        "assessment": "Both formats connect a private MySQL database, workload identity and scoped Key Vault access to WordPress on an existing AKS cluster. Kubernetes manifests mount shared uploads through a Trident Azure NetApp Files StorageClass. The cluster, storage backend and any ingress controller are prerequisites.",
+        "verified_implementation": {
+          "catalog_id": "web-wordpress-aks",
+          "terraform": [
+            "web/wordpress-aks/main.tf",
+            "web/wordpress-aks/variables.tf"
+          ],
+          "bicep": [
+            "web/wordpress-aks/bicep/main.bicep",
+            "web/wordpress-aks/bicep/secret-access.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "a062873bbda5f4880cd90fd3f33912ec96e8f0b8",
+          "terraform_test": "web/wordpress-aks/tests/wordpress.tftest.hcl",
+          "bicep_test": "web/wordpress-aks/bicep/tests/validate.py",
+          "local_checks": "Three Terraform mock plans, two Bicep snapshots, five Kubernetes workload tests and two PHP syntax checks passed. Strict local schemas covered the default and optional ingress and autoscaling manifests.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [
+        "web-wordpress-aks"
+      ],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/integration/app-gateway-internal-api-management-function",
@@ -12297,6 +12323,18 @@
         "candidate_document_id": "67ef84a6-1076-d717-54da-4ed62b322c45"
       },
       "source_status": "source_not_found"
+    },
+    {
+      "catalog_id": "web-wordpress-aks",
+      "path": "web/wordpress-aks",
+      "origin": "azure-architecture-center",
+      "source": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-container",
+      "entry_points": {
+        "terraform": "web/wordpress-aks/main.tf",
+        "bicep": "web/wordpress-aks/bicep/main.bicep"
+      },
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-container",
+      "source_status": "source_matched"
     },
     {
       "catalog_id": "web-wordpress-app-service",

@@ -2,7 +2,7 @@
 
 On 2026-12-09, Microsoft Browse returned 182 English cards across 7 pages. The Architecture Center table of contents contained 529 links, including repetitions. Together the indexes resolved to 505 distinct English Architecture Center pages. The audit lists the 6 external TOC destinations separately.
 
-The scope review identified **208 architecture or implementation scenarios**. Of these, **33** have an associated catalog starter and **175** need a confirmed implementation mapping. Planned entries have no verified implementation for that language. Source-matched starters are shown by entry file, excluding documented scaffolds. Independently reviewed infrastructure subsets are credited only for languages with supporting code. Test and deployment evidence belongs to each starter.
+The scope review identified **208 architecture or implementation scenarios**. Of these, **34** have an associated catalog starter and **174** need a confirmed implementation mapping. Planned entries have no verified implementation for that language. Source-matched starters are shown by entry file, excluding documented scaffolds. Independently reviewed infrastructure subsets are credited only for languages with supporting code. Test and deployment evidence belongs to each starter.
 
 The [private inventory](architecture-center-inventory.json) includes every article, its stable ID, both source indexes, guidance-only records, the catalog source resolution for every starter ID, and uncatalogued folders. [Reconciliation method and commands](site-coverage.md#private-architecture-center-inventory)
 
@@ -216,12 +216,12 @@ Jump to the [articles with no matching starter](#articles-with-no-matching-start
 | [Virtual WAN architecture optimized for department-specific requirements](https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/performance-security-optimized-vwan) | Planned | Planned | — |
 | [Windows 365 Azure Network Connection](https://learn.microsoft.com/en-us/azure/architecture/virtual-desktop/windows-365-azure-network-connection) | Planned | Planned | — |
 | [WordPress on App Service](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-app-service) | Entry present | Entry present | [web-wordpress-app-service](../web/wordpress-app-service/) |
-| [WordPress on Azure Kubernetes Service](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-container) | Planned | Planned | — |
+| [WordPress on Azure Kubernetes Service](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-container) | Entry present | Entry present | [web-wordpress-aks](../web/wordpress-aks/) |
 | [Write-Through Caching with Azure Managed Redis and Azure SQL Database](https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/write-through-caching-azure-sql-managed-redis) | Planned | Planned | — |
 
 ## Articles with no matching starter
 
-For these **52 articles**, the repository review found no starter implementing the workflow described by Microsoft. Each row identifies the capability to build.
+For these **51 articles**, the repository review found no starter implementing the workflow described by Microsoft. Each row identifies the capability to build.
 
 | Microsoft article | Missing workflow |
 | --- | --- |
@@ -276,7 +276,6 @@ For these **52 articles**, the repository review found no starter implementing t
 | [Use AI to Forecast Customer Orders](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/next-order-forecasting) | No next-order forecasting training and prediction application was located. |
 | [Use Teamcenter PLM with Azure NetApp Files](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/manufacturing/teamcenter-plm-netapp-files) | No Teamcenter product lifecycle management platform with Azure NetApp Files was located. |
 | [Use the Many-Models Approach to Scale Machine Learning Models](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/many-models-machine-learning-azure-machine-learning) | No reusable many-model training, model-selection and per-entity scoring workflow was located. |
-| [WordPress on Azure Kubernetes Service](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-container) | No containerized WordPress deployment with shared content and database was located. |
 
 ## Implementation comparisons
 
@@ -342,6 +341,7 @@ These articles have a candidate starter or a verified implementation. An infrast
 | [Azure Files Accessed from On-Premises and Secured by AD DS in a Private Network](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/azure-files-on-premises-authentication) | Related code [storage/azure-file-sync](../storage/azure-file-sync/) | The storage and sync service do not establish Active Directory Domain Services authentication for on-premises clients and the Azure share. |
 | [Multitier Web Application Built for High Availability and Disaster Recovery](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/multi-tier-app-disaster-recovery) | Related code [reliability/availability-zones](../reliability/availability-zones/) | Zone-distributed VM infrastructure does not supply regional recovery for a multitier application and its data. |
 | [WordPress on App Service](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-app-service) | Verified infrastructure subset [web/wordpress-app-service](../web/wordpress-app-service/) | WordPress runs on App Service with private MySQL, DNS and Key Vault references. Front Door Premium with WAF, same-zone database standby and diagnostic export are optional. The starter uses App Service persistent files for media. Live database bootstrap, image startup and edge approval need a target environment. The 2026-12-09 review exercised [Terraform](../web/wordpress-app-service/tests/wordpress.tftest.hcl) and [Bicep](../web/wordpress-app-service/bicep/tests/validate.py) at `93556678`. |
+| [WordPress on Azure Kubernetes Service](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-container) | Verified infrastructure subset [web/wordpress-aks](../web/wordpress-aks/) | Both formats connect a private MySQL database, workload identity and scoped Key Vault access to WordPress on an existing AKS cluster. Kubernetes manifests mount shared uploads through a Trident Azure NetApp Files StorageClass. The cluster, storage backend and any ingress controller are prerequisites. The 2026-12-09 review exercised [Terraform](../web/wordpress-aks/tests/wordpress.tftest.hcl) and [Bicep](../web/wordpress-aks/bicep/tests/validate.py) at `a062873b`. |
 | [Use a Message Broker and Events to Integrate Enterprise Systems](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/integration/queues-events) | Related code [integration/service-bus-messaging](../integration/service-bus-messaging/) | Queues, topics and subscriptions are provisioned. The gateway and workflow integration with back-end systems and events are absent. |
 | [Use Azure IoT Hub to Privately Upload Files to an Azure Storage Account](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/iot/iot-private-file-upload) | Related code [industry/iot-hub-architecture](../industry/iot-hub-architecture/) | An IoT Hub and Functions environment does not implement the article's private-network file-upload path. |
 | [High-volume batch transaction processing](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/process-batch-transactions) | Related code [compute/batch-processing-azure-batch](../compute/batch-processing-azure-batch/) | The starter uses Azure Batch pools. The article processes transactional batches with AKS and Service Bus. |
