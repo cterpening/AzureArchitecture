@@ -4,7 +4,7 @@ Reviewed December 9, 2026. All 273 catalogued starter folders have Terraform and
 
 ## Architecture implementation worklist
 
-The private inventory tracks 505 English Architecture Center pages. Of 208 concrete scenarios, 34 have a confirmed starter relationship in both languages. **174 scenarios remain**. For **123**, the review identified related code and named the missing capability. For **51**, it found no starter implementing the article’s workflow. [Full list of articles with no matching starter](catalog/architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](catalog/architecture-center-coverage.md#implementation-comparisons)
+The private inventory tracks 505 English Architecture Center pages. Of 208 concrete scenarios, 35 have a confirmed starter relationship in both languages. **173 scenarios remain**. For **122**, the review identified related code and named the missing capability. For **51**, it found no starter implementing the article’s workflow. [Full list of articles with no matching starter](catalog/architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](catalog/architecture-center-coverage.md#implementation-comparisons)
 
 ## Decisions and dated rechecks
 

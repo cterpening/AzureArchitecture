@@ -115,11 +115,29 @@
     },
     "aac-798f06c4-d043-f34c-d811-8bc1f3e8ec5b": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/generative-ai-gateway-monitoring",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "ai-ml/openai-apim-gateway"
       ],
-      "assessment": "Diagnostic settings collect gateway telemetry. The chargeback and audit workflows in the advanced monitoring design are absent."
+      "assessment": "Azure API Management exposes a chat operation with per-client usage limits and resource-specific LLM and gateway logs. Saved queries show token usage by subscription and model and gateway health. Content logging requires explicit opt-in. External analytics pipelines and live tenant traffic are outside this implementation.",
+      "verified_implementation": {
+        "catalog_id": "ai-ml-openai-apim-gateway",
+        "terraform": [
+          "ai-ml/openai-apim-gateway/gateway-monitoring.tf",
+          "ai-ml/openai-apim-gateway/openai-apim-gateway.tf"
+        ],
+        "bicep": [
+          "ai-ml/openai-apim-gateway/bicep/main.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "5da56e36fe6c31f315d0949a286bdcc130cfc16f",
+        "terraform_test": "ai-ml/openai-apim-gateway/tests/gateway.tftest.hcl",
+        "bicep_test": "ai-ml/openai-apim-gateway/bicep/tests/validate.py",
+        "local_checks": "Three Terraform mock plans, three Bicep snapshots and a negative XML policy test passed. Both saved queries passed local Kusto parse and semantic checks against the published table columns.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-01813993-067d-2590-c9ab-a28cd279c7a9": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/generative-ai-gateway-multiple-models",
@@ -285,10 +303,10 @@
       },
       "verification": {
         "date": "2026-12-09",
-        "evidence_commit": "8fcd0ec95f2f3b9ca68160d61b55992df7102a6a",
+        "evidence_commit": "4d7ac04f7201bf9f9d4a2ae73bca7cda8701e061",
         "terraform_test": "database/event-driven-redis-cosmos/tests/infra.tftest.hcl",
         "bicep_test": "database/event-driven-redis-cosmos/bicep/tests/validate.py",
-        "local_checks": "Two full Terraform plans, two compiled Bicep snapshots and eleven application tests covering the change-feed binding, signed requests, cache script and replay.",
+        "local_checks": "Two full Terraform plans, two Bicep snapshots and twelve application tests covered the change-feed binding, signed requests, cache script, token acquisition outages and durable replay.",
         "sandbox_deployment": "not_verified"
       }
     },
