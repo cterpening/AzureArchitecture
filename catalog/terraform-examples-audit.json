@@ -100,7 +100,7 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "e6c87add09468e0b335846d27f24368f535479e1b321da0659681217470024ae"
+      "input_sha256": "2f391f0d158415307c536cf4dafd8124aa6f63efe9696b818b4088dddfa465b8"
     },
     {
       "root": "ai-ml/aml-batch-inference",
@@ -142,7 +142,7 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "cbb191d214f41363391e86095100621eb9c6a3a5da8ebf0a9560da21bab4d1fe"
+      "input_sha256": "1327f2a682f8a14e5f27af06c251b1c8cf5a5b5645d122e179b4da9c48330a99"
     },
     {
       "root": "ai-ml/azure-ai-foundry-rag",
@@ -166,7 +166,7 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "48a593279a06caa4d36a47b47538423ebb87b27fd28e2693ae9dbafb43ee0a7c"
+      "input_sha256": "fafd768f1f3b76ae305d138413b47f1773b18a65265243b288b958fad61e5ce4"
     },
     {
       "root": "ai-ml/azure-bot-service",
@@ -221,7 +221,7 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "3117ed70266c3fbb91b1a4e1103870f2786882506b99587d2e2508c8d38ef143"
+      "input_sha256": "4e45ed0d6bf116c106658febf89badfc6a1d60e9e800ef42be30c4d107c0e117"
     },
     {
       "root": "ai-ml/cognitive-services",
@@ -503,6 +503,7 @@
       "inputs": [
         "cost_center",
         "data_classification",
+        "dotnet_version",
         "environment",
         "location",
         "owner",
@@ -511,7 +512,7 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "3a336a1028d007c2e72cc7fae06cec3f325f625811b4cd022d913b970c0a80c0"
+      "input_sha256": "3d6336e45215144a848c688483e3866c320681aff1428b02b17aeca343315ff0"
     },
     {
       "root": "compute/service-fabric-managed",
@@ -1181,7 +1182,7 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "b49baf91bec838c006dbb48dc6915625e638c3c4326ac3622a9b6e050204a9cb"
+      "input_sha256": "99f19682879de1815409b5eb4e6794a180ab121aeed89e0d2d68b1f80a3ed35b"
     },
     {
       "root": "industry/azure-orbital",
@@ -1427,6 +1428,7 @@
       "status": "passed",
       "diagnostics": [],
       "inputs": [
+        "configure_archive_subscription",
         "enable_event_archive",
         "enable_logic_apps",
         "environment",
@@ -1442,7 +1444,7 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "5747753725068acda3be0cf8d454d563be370d518964e2238d44cec5d2a64bc7"
+      "input_sha256": "4e5b0e7308959f11bbacdc304978d2135991a562783c04a4be238c25261f1a69"
     },
     {
       "root": "integration/event-hubs-functions-performance",
@@ -1475,7 +1477,7 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "e0c1b63c4cb518af877a294296eaba1e616d7216257ed86451716c3a866e9b3e"
+      "input_sha256": "2cda83795c7907177574f4133c1846661e2c189903cedcdaeb6ff6ede297c16f"
     },
     {
       "root": "integration/logic-apps-standard",
@@ -2029,7 +2031,7 @@
     }
   ],
   "credential_scan": {
-    "terraform_files": 1733,
+    "terraform_files": 1734,
     "findings": [],
     "scope": "Literal credential-shaped provider arguments and nonempty secret-shaped input defaults."
   }

@@ -51,7 +51,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "14858b732256752cf70309090f828c78126ed38a32cacc314af81b38149d7d37",
+      "input_sha256": "564013dda0bd7b083dd1870f699d38724845d5f37399db4330f33cd8fe5d6266",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -154,8 +154,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "partial",
-      "input_sha256": "47c50cde214d7d4329bd2738098a2081ec940abeceb697ad0d1be1338f1dd8b7",
+      "input_sha256": "476ea5ee2da9fa6b4442c3ca069ed0f9832864ba31e4060493cc0f3b079c4155",
       "diagnostics": [
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "Azure AD Integration (legacy) (https://aka.ms/aks/aad-legacy) is deprecated and clusters can no longer be created with the Azure AD integration (legacy) enabled. This field must be supplied with the value `true` for AKS-managed Entra Integration, but will be removed and defaulted to `true` for the user in v4.0 of the AzureRM Provider.",
+          "file": "aks.tf",
+          "line": 43
+        },
         {
           "severity": "warning",
           "summary": "Argument is deprecated",
@@ -176,13 +183,6 @@
           "detail": "The given key does not identify an element in this collection value: the collection has no elements.",
           "file": "acr.tf",
           "line": 13
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "Azure AD Integration (legacy) (https://aka.ms/aks/aad-legacy) is deprecated and clusters can no longer be created with the Azure AD integration (legacy) enabled. This field must be supplied with the value `true` for AKS-managed Entra Integration, but will be removed and defaulted to `true` for the user in v4.0 of the AzureRM Provider.",
-          "file": "aks.tf",
-          "line": 43
         },
         {
           "severity": "warning",
@@ -304,7 +304,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "2774829190293c9b777fea4a08761d3482f03705dec34b87b5f92c4cb072d86d",
+      "input_sha256": "b43ac49d161c4177e8c0a9de2a337130fdbe1d85a871673714b7d9dad6714751",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -325,7 +325,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "37ae416d7d8e34c7bbc8c617554948bed082e6a3aacb2ba7b65b2be489c6dcff",
+      "input_sha256": "69d8452795872966ffffc19fed99e5b2d8b72596ee2e5881d234b0068bb44c96",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -426,13 +426,97 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "ac4badbd0d1e4ef07a41c681f7a62a15b7de7018bb402306a613f91e07729c19",
+      "input_sha256": "f08bd4f9d252389791e59417b3f75a923cd7fc0ac348ff43e0d2bef3779057c2",
       "diagnostics": [
         {
           "severity": "warning",
           "summary": "Argument is deprecated",
           "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
           "file": "cosmos-db.tf",
+          "line": 90
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`private_endpoint_network_policies_enabled` will be removed in favour of the property `private_endpoint_network_policies` in version 4.0 of the AzureRM Provider",
+          "file": "networking.tf",
+          "line": 20
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "The property `enable_https_traffic_only` has been superseded by `https_traffic_only_enabled` and will be removed in v4.0 of the AzureRM Provider.",
+          "file": "storage.tf",
+          "line": 12
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
+          "file": "cosmos-db.tf",
+          "line": 66
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`private_endpoint_network_policies_enabled` will be removed in favour of the property `private_endpoint_network_policies` in version 4.0 of the AzureRM Provider",
+          "file": "networking.tf",
+          "line": 20
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
+          "file": "cosmos-db.tf",
+          "line": 66
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "The property `enable_https_traffic_only` has been superseded by `https_traffic_only_enabled` and will be removed in v4.0 of the AzureRM Provider.",
+          "file": "storage.tf",
+          "line": 12
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
+          "file": "cosmos-db.tf",
+          "line": 90
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
+          "file": "cosmos-db.tf",
+          "line": 90
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
+          "file": "cosmos-db.tf",
+          "line": 66
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "The property `enable_https_traffic_only` has been superseded by `https_traffic_only_enabled` and will be removed in v4.0 of the AzureRM Provider.",
+          "file": "storage.tf",
+          "line": 12
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
+          "file": "cosmos-db.tf",
+          "line": 90
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
+          "file": "cosmos-db.tf",
           "line": 66
         },
         {
@@ -454,20 +538,6 @@
           "summary": "Argument is deprecated",
           "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
           "file": "cosmos-db.tf",
-          "line": 90
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`private_endpoint_network_policies_enabled` will be removed in favour of the property `private_endpoint_network_policies` in version 4.0 of the AzureRM Provider",
-          "file": "networking.tf",
-          "line": 20
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "cosmos-db.tf",
           "line": 66
         },
         {
@@ -476,76 +546,6 @@
           "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
           "file": "cosmos-db.tf",
           "line": 90
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "The property `enable_https_traffic_only` has been superseded by `https_traffic_only_enabled` and will be removed in v4.0 of the AzureRM Provider.",
-          "file": "storage.tf",
-          "line": 12
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "The property `enable_https_traffic_only` has been superseded by `https_traffic_only_enabled` and will be removed in v4.0 of the AzureRM Provider.",
-          "file": "storage.tf",
-          "line": 12
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "cosmos-db.tf",
-          "line": 90
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "cosmos-db.tf",
-          "line": 66
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "The property `enable_https_traffic_only` has been superseded by `https_traffic_only_enabled` and will be removed in v4.0 of the AzureRM Provider.",
-          "file": "storage.tf",
-          "line": 12
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "cosmos-db.tf",
-          "line": 90
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`private_endpoint_network_policies_enabled` will be removed in favour of the property `private_endpoint_network_policies` in version 4.0 of the AzureRM Provider",
-          "file": "networking.tf",
-          "line": 20
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "cosmos-db.tf",
-          "line": 66
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "cosmos-db.tf",
-          "line": 90
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "cosmos-db.tf",
-          "line": 66
         },
         {
           "severity": "warning",
@@ -1010,7 +1010,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "8e0f68fa8b87b5872f7e0df0d93e69e905d91d3ea7b358dee5a0349268dc4a45",
+      "input_sha256": "888bbbde281aaac1386aa26193efaae39624e32e1e255d32d9545c58c144f86e",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1377,7 +1377,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "b09e66b412a7fa7eeb25eb190228921f0f7f8703c8fd21acc9d62fc99a538d81",
+      "input_sha256": "d2694f44fb1f31a4bad3f52c0d893267cf16bbc220b1637d4485b9c98d5e835d",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1477,7 +1477,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "fe620de125468557f0c816f786da810bf064c4db3477f376d64293eb3822aaf9",
+      "input_sha256": "a50bc4f63a63b6061b6d3a1f33d63e3a764557487f83bbc54fc8e93b9133d4e6",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1558,14 +1558,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "497acefefdfb93ca8428ca7474e2cdbae6f9ceedc31a7f5873b159ee8eec98fe",
+      "input_sha256": "9ab4d523f6a158df23efc35819eef50e3858953febfd1e86d27bd7c4bcaca01a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "3.117.1",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -1579,7 +1580,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "da8a8312761f4decaa93f3f1aea7313abfce652495e748b764c07cfc39c02c9f",
+      "input_sha256": "69641f42cc247998ddb7b32272d432cfe985058cf31e0004e91b95d5f348a953",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1599,7 +1600,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "567a43b839095f3df24dfa130f26590b3562b2de218a85e67dd81622820a4141",
+      "input_sha256": "295e223cf90671aa1383701b149de896426713d5215ed983a49e01cfe6edea3c",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1621,7 +1622,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "f2cc752d3ce850473220f34c1337e26d4ae5f6ba12c731f8bfdbd71d9d88d1d7",
+      "input_sha256": "97793a0808e364f7bd63e0cd7c497a8eb666c92ec78f97bcee8680eeddf93319",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1641,7 +1642,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "067d4dec904ae2e34f0f52341d13c461c3f5eec444ef251a4fe7f39ac6b406ec",
+      "input_sha256": "462d110e0fb572dfa263da73617dc0320f92400f38868528abc33524ad84cdd8",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1724,13 +1725,14 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "11935b871227e67e5a38bbba8f8d777a158f3f57e90204253bb42c2d5125c987",
+      "input_sha256": "0171fe71526df5427aa7996ae244d6e803f3af60a7a0de8e651c4060e9d96cb8",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1"
+        "hashicorp/azurerm": "4.58.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -1744,14 +1746,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "814f35c955d09605a18d9d171438cf56a59cf1d09a39df70f5ffc5dfb3732f75",
+      "input_sha256": "61f7eae405646fda277bd6a2125185b1245309f714c048979971445431579fb8",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1",
+        "hashicorp/azurerm": "4.58.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -1765,7 +1768,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "70147ac92d2f32da457337707823bf4cad8643b69056f10502e6f8de77e78322",
+      "input_sha256": "3999ee6a08c60513825e896d415ca300b8852709913be72a33deaed057d7e6b1",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1785,7 +1788,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "97262000410c00c436f209b1f5b3951bc05a19067fcca3f234926f90c5889839",
+      "input_sha256": "237629b33f97fc779873467a7b8e9ecef6e12f766e03defdf52e49968ad071b7",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1806,71 +1809,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "c533de6fb5082b72d664afa7413eafc56a7086edc474b5310f774f90e37bf8ff",
-      "diagnostics": [
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`enable_non_ssl_port` will be removed in favour of the property `non_ssl_port_enabled` in version 4.0 of the AzureRM Provider.",
-          "file": "azure-cache-redis.tf",
-          "line": 26
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`enable_non_ssl_port` will be removed in favour of the property `non_ssl_port_enabled` in version 4.0 of the AzureRM Provider.",
-          "file": "azure-cache-redis.tf",
-          "line": 51
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`enable_non_ssl_port` will be removed in favour of the property `non_ssl_port_enabled` in version 4.0 of the AzureRM Provider.",
-          "file": "azure-cache-redis.tf",
-          "line": 51
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`enable_non_ssl_port` will be removed in favour of the property `non_ssl_port_enabled` in version 4.0 of the AzureRM Provider.",
-          "file": "azure-cache-redis.tf",
-          "line": 26
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`enable_non_ssl_port` will be removed in favour of the property `non_ssl_port_enabled` in version 4.0 of the AzureRM Provider.",
-          "file": "azure-cache-redis.tf",
-          "line": 26
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`enable_non_ssl_port` will be removed in favour of the property `non_ssl_port_enabled` in version 4.0 of the AzureRM Provider.",
-          "file": "azure-cache-redis.tf",
-          "line": 51
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`enable_non_ssl_port` will be removed in favour of the property `non_ssl_port_enabled` in version 4.0 of the AzureRM Provider.",
-          "file": "azure-cache-redis.tf",
-          "line": 26
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`enable_non_ssl_port` will be removed in favour of the property `non_ssl_port_enabled` in version 4.0 of the AzureRM Provider.",
-          "file": "azure-cache-redis.tf",
-          "line": 26
-        }
-      ],
+      "input_sha256": "3e6520d0b53d6a0a1acd2f429b1c0d3ebed92b47929512b2c1b672c1f20809af",
+      "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1",
+        "hashicorp/azurerm": "4.58.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -1924,7 +1871,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "b1a92bce62a654c644ede0900673033ed6d85902805141992f487eb66ceffbbe",
+      "input_sha256": "a0068dff6adc7146c23b8cbf96d8516b8f74750ed0891fe2875e3f351e54cf9a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1944,7 +1891,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "d805996f4666848903a5b40385771b2f4750890990880d819bdac7f71be9d1e8",
+      "input_sha256": "a088ff63356809f5c9a6b164cf96bf3ebc587888f412eb73694713e27b5c7d5e",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2239,7 +2186,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "2a58a44cd11d4c37b641a168e4df8a71135b563517612e8d379ef0d0f97a714e",
+      "input_sha256": "36e679539f285c4fc6057318f4f752190e452d03fdab229d73ee5d0558656944",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2280,7 +2227,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "b8f3c3a9fd4fbb51aac764e8b73a7b549a43295a75e8222e5be23876942036ef",
+      "input_sha256": "e63c6ad7c1c2d691daf0e21b08c8cf8ff8eef1d63bea965b75e0782ddc53324a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2300,13 +2247,43 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "fec420dd2f93776743de61b1e8c43679df6a140b7a2e94bf73db350dcec4f75b",
-      "diagnostics": [],
+      "input_sha256": "a8a5774cab592d5ca40767ab5a3ead2b45545725bf78d126e952f1048de03c98",
+      "diagnostics": [
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`metric` has been deprecated in favor of the `enabled_metric` property and will be removed in v5.0 of the AzureRM provider",
+          "file": "monitoring.tf",
+          "line": 15
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`metric` has been deprecated in favor of the `enabled_metric` property and will be removed in v5.0 of the AzureRM provider",
+          "file": "monitoring.tf",
+          "line": 15
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`metric` has been deprecated in favor of the `enabled_metric` property and will be removed in v5.0 of the AzureRM provider",
+          "file": "monitoring.tf",
+          "line": 15
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`metric` has been deprecated in favor of the `enabled_metric` property and will be removed in v5.0 of the AzureRM provider",
+          "file": "monitoring.tf",
+          "line": 15
+        }
+      ],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1"
+        "hashicorp/azurerm": "4.58.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -2423,7 +2400,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "8600b2669159b281ea8f889321a54ae25a823cebd5191a6d963c04f9a12c9fb8",
+      "input_sha256": "87745a91c5df6e90b8e5508783e4abfb0afd9e7bf06ca325a26186140105641f",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2486,14 +2463,51 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "421aed6a5c60ca187939f76db6fbaf4543317f2bca063c3f820b3e131efad12c",
-      "diagnostics": [],
+      "input_sha256": "83f6600caa2d65db6cebd0fa31d9911727c999e605486185051d3d517ae8c3b4",
+      "diagnostics": [
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "This property has been renamed to `rbac_authorization_enabled` and will be removed in v5.0 of the provider",
+          "file": "synapse.tf",
+          "line": 59
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "This property has been renamed to `rbac_authorization_enabled` and will be removed in v5.0 of the provider",
+          "file": "synapse.tf",
+          "line": 59
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "This property has been renamed to `rbac_authorization_enabled` and will be removed in v5.0 of the provider",
+          "file": "synapse.tf",
+          "line": 59
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "This property has been renamed to `rbac_authorization_enabled` and will be removed in v5.0 of the provider",
+          "file": "synapse.tf",
+          "line": 59
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "This property has been renamed to `rbac_authorization_enabled` and will be removed in v5.0 of the provider",
+          "file": "synapse.tf",
+          "line": 59
+        }
+      ],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1",
+        "hashicorp/azurerm": "4.58.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -2664,14 +2678,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "e69aefef35faf159cfc34ff3845bd6fbd23e87bdf992d1dc369b5cfd149c0c68",
+      "input_sha256": "3c7227d514d626b4863756aca324e2dc07edbffc5c54d752b41f499f559bd971",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "3.117.1",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -3057,7 +3072,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "7b5ef82f57b92560c5261747675e45bda670f095f6824bfb52d4d105aeea0bd1",
+      "input_sha256": "50676f19a2e83ca8df46f1222387b83eab6efd2b29d5e9c0edb6ab7c7b174f6b",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -3078,7 +3093,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "47b174285f37066c9bd6f1926890c466376734bade0eb463d932e14f7a6acd57",
+      "input_sha256": "66724dbc3da5bb4847402ec39ce7bae2d6d51bc6bd289019377647092d7be54b",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -3222,14 +3237,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "ac5f0415430d28f267711d8025271bc88106f401766cf1d0048e2bc173793b35",
+      "input_sha256": "d3c511b857af7dfc08d78801eddd519c7f2177e097f0c3dc3cba1f0b2da5a3c7",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1",
+        "hashicorp/azurerm": "4.58.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -3536,16 +3552,18 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "c21b4c7ee39c49b68d26efae61b657c178e6b3d86c4519db13198a7c3229a448",
+      "input_sha256": "b91f6141e3a46bfdfbf29f2ee8e2481d156e43a683f550f3b3c4774a6bf9d181",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
+        "azure/azapi": "1.15.0",
         "hashicorp/azurerm": "3.117.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 4,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -3733,7 +3751,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "2e2ac9dc7ec5601ad36753256895da45a84165ac40cb85ffa4549e357fa7706b",
+      "input_sha256": "93c45a7ce70c5af6431b7b7ee4cebfc6b29c5b667451bb0d25a2ff3379703e6a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -3978,7 +3996,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "738a283acc1482329099faf95df177ca2119601b704f69038343317bd10de9b8",
+      "input_sha256": "ae9e9342f52b6ae7e7ee090f848d4c34810f8b334bcbaf645f72aea9a2e9d5c4",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4120,7 +4138,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "373e46f98c8a5ca83d4e16a046accf323448d4d2f6992b0151276adf984153f4",
+      "input_sha256": "76945fc727f39e3e9e1e83e45cee2e76540d9de402377ce3f60f3290145cbff0",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4204,7 +4222,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "8f6c15861e91a8c35bad005733275b67d64f050c4d6c3f9b58c342ad8bf92fab",
+      "input_sha256": "37ecc11221e597f7d8f7ddd888a105b261d533d763fb81e2a0abb4b2abbe0f08",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4245,7 +4263,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "799e84ee88119f010ba9fe77a31096b83c245c2ee138b91a76caf492b3489feb",
+      "input_sha256": "369e70d2d77529a317c64d1231a530cf3290300ea0750ad94ddb8741b7b8597f",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4631,7 +4649,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "7d7641b421bc83786f8aea28a9455c40ceb3c436f1d7837108691cd9187230b0",
+      "input_sha256": "11f99cceb9066e84b7ace03406b5a987457a6fbe3ff101c4667ecf09d34b1d22",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4924,16 +4942,17 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "0e388fbca30c33667004bff00aeb2bc190350a7133643d8af069d499e183a343",
+      "input_sha256": "dbef37cb4e2d22e80d70e1a8d0898435afa1551a5871764228e89d0e00341273",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "3.117.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 5,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -5085,85 +5104,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "6d4e5bc4a474afdc9018028986cc04162f1acd0168b8cd5c1a075bdb1cacdd45",
-      "diagnostics": [
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "The property `enable_partitioning` has been superseded by `partitioning_enabled` and will be removed in v4.0 of the AzureRM Provider.",
-          "file": "service-bus.tf",
-          "line": 40
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "The property `enable_partitioning` has been superseded by `partitioning_enabled` and will be removed in v4.0 of the AzureRM Provider.",
-          "file": "service-bus.tf",
-          "line": 24
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "The property `enable_partitioning` has been superseded by `partitioning_enabled` and will be removed in v4.0 of the AzureRM Provider.",
-          "file": "service-bus.tf",
-          "line": 40
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "The property `enable_partitioning` has been superseded by `partitioning_enabled` and will be removed in v4.0 of the AzureRM Provider.",
-          "file": "service-bus.tf",
-          "line": 24
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "The property `enable_partitioning` has been superseded by `partitioning_enabled` and will be removed in v4.0 of the AzureRM Provider.",
-          "file": "service-bus.tf",
-          "line": 40
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "The property `enable_partitioning` has been superseded by `partitioning_enabled` and will be removed in v4.0 of the AzureRM Provider.",
-          "file": "service-bus.tf",
-          "line": 24
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "The property `enable_partitioning` has been superseded by `partitioning_enabled` and will be removed in v4.0 of the AzureRM Provider.",
-          "file": "service-bus.tf",
-          "line": 24
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "The property `enable_partitioning` has been superseded by `partitioning_enabled` and will be removed in v4.0 of the AzureRM Provider.",
-          "file": "service-bus.tf",
-          "line": 40
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "The property `enable_partitioning` has been superseded by `partitioning_enabled` and will be removed in v4.0 of the AzureRM Provider.",
-          "file": "service-bus.tf",
-          "line": 40
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "The property `enable_partitioning` has been superseded by `partitioning_enabled` and will be removed in v4.0 of the AzureRM Provider.",
-          "file": "service-bus.tf",
-          "line": 24
-        }
-      ],
+      "input_sha256": "fd644230493929c3f9aa5b15f63735c22e25157d78418a25af37f66b70282669",
+      "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1",
+        "hashicorp/azurerm": "4.58.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -5177,14 +5126,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "1646c4e3ad274c5738dabc61e9d118f36bfb790b7d1ca3410c2e2a4663b8beb7",
+      "input_sha256": "acab813a52336af996f5980f743186374261ad97d6fb6d44b8b3cf46a88e0f43",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1",
+        "hashicorp/azurerm": "4.58.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -5218,32 +5168,18 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "41b54564ccc64f553c5b33065ac9d06f23f34826856ac4326755e5af6d7a9bbc",
-      "diagnostics": [
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "The `zone_redundant` property has been deprecated and will be removed in v4.0 of the provider.",
-          "file": "event-hubs.tf",
-          "line": 10
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "The `zone_redundant` property has been deprecated and will be removed in v4.0 of the provider.",
-          "file": "event-hubs.tf",
-          "line": 10
-        }
-      ],
+      "input_sha256": "a153603a9806ea0adfe0abfae1f586fdb8df8439c35b912ca433cb29725c8b56",
+      "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1",
+        "hashicorp/azurerm": "4.58.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 4,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -5275,14 +5211,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "e43f2106614ea1c9ebe4511ddeea9e4bbd6727792b6e645d1d9eaaf87ed79e9c",
+      "input_sha256": "45cdb8dd394f5ce11f464c32b2773253152d9be92d2d83dfa11d60657f52b345",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "3.117.1",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -5296,13 +5233,14 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "82ffcbc1c889202569fbd1488eedb39fa0dde1434c4f90bd3592d19ccd3c2b53",
+      "input_sha256": "8055f92408a021b167ed87eff228f24b591ba550a722aadc0582b97fa86c0590",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "3.117.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -5316,17 +5254,18 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "e1b1e7463a0927ff936d95d9f454b67b79678aa8db0e9bb7c628b78162274774",
+      "input_sha256": "3405864d77f92cb7094d8a8ad4ef761218feec229dc711eb8331625e49280beb",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "3.117.1",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 3,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -5597,7 +5536,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "32c6cb46ff86cbd212ce43ab95ae12d29c3c2ff0c0707b67e6bda162916b8810",
+      "input_sha256": "625eea621c7d0da2a8a795935075e61dbeef2e5b0ef3b11d22f9e602a74c4369",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5742,14 +5681,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "808efb0afd40f9f532a231c6f48d605676dc2c6b8714edffde50b729c966f227",
+      "input_sha256": "a5a24e3ceb9801e4414c6488f71c65eae8c9cd3abf4291b8e0f0df11f72a8ec9",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1",
+        "hashicorp/azurerm": "4.58.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -5925,7 +5865,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "608860b27a6f40734badd03da393342422add22e886f56a157f2664fa5c44f22",
+      "input_sha256": "63fb81cf9fce4dffca392f0b28859e6b4abbfef56ff1681c8aa7ae92d2405352",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6148,7 +6088,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "a9b7ec7194ee49fc41284044ab463656990837fb347ddc8bc998c375dd1a9904",
+      "input_sha256": "d1fd844f86e93d4ee72cfafb82d00b01e5eb9b969c520626d3c36eb821551064",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6188,14 +6128,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "5ddcec1b7bc3f79d784c1db72793fa88956fe968a8007151d3c5a398ae56764b",
+      "input_sha256": "376dc68e73e125050cea43813ffb111f0d69fceacf020bf81d0ffe7492a1c84b",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1",
+        "hashicorp/azurerm": "4.58.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -6317,7 +6258,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "92aea1faba9f942b84359ec0a15d2518ada3bb68c7983bb2951aba6c5149b687",
+      "input_sha256": "1a18f218ac11828c62f7013cb8dc1398c55e6aa9c207583d942949e15d91df02",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6337,7 +6278,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "c87882d8b6e51b3f5aabd081829ffc8c9016bc7a9bda86bec06f8897e4b7cfd0",
+      "input_sha256": "936906a4889741e41d6a4249fd2b71c0dc56cc5b1dcd13a271689e21bfba3ac3",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6357,7 +6298,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "bccf76954253786bf1efcc845f05e05f1f29af8581f52641a1ec0a7ce7d05279",
+      "input_sha256": "f90464192758baf7ee38586b2321136d1aaae6c144fabcd3043a9938f2c21dfb",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6417,13 +6358,14 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "0e195cad473f6d3faa1c0410a93cdbc97fc859bbc25ed13d3432426b2000becf",
+      "input_sha256": "c9476adaa0ab8aff593e11ca03ffef1d930bf9036ab8f327b657b8756cc7a3f0",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "3.117.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -6540,7 +6482,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "77f38f7750979d97317d4b8c2d07942199a20024bb44b6d69d7a951f4f76e3b5",
+      "input_sha256": "020e1c0fb5020a28d77af682189ba98d559ed3c6f3b17108c89ea26b01ab2115",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6560,14 +6502,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "6df78ef64643e2b83a100bbb6a8e58d5ea4882898172909171e26eb6d7e795ab",
+      "input_sha256": "16807c12261d7b92344c232f90698521c53e0281d8ba7d71d9dd0615f91d9dbe",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1",
+        "hashicorp/azurerm": "4.58.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -6823,7 +6766,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "bbe864ff658ce1a270c85a4c1290a00a1b60a430ca9b1a4adb865b25a6b0480a",
+      "input_sha256": "a49964b03fb43a64a5db950368f751ed4dd763ec43bee4dc1431d27487ced9da",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6843,7 +6786,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "59ae676a6c50ecb1e0cbf41a92a2bb63478f6be79d94c2d0a8f733520764d0a6",
+      "input_sha256": "6c202b44183884e209ddbe87e6cb6873c6c2c858784c70efbd770ae411a3b20a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6863,7 +6806,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "5e144da0bcbf55e6457df932f1843d8539c76f190af68f05aff1d07ec55fa5b0",
+      "input_sha256": "78e0b2a99a9700a6aa07d024e0e9413e3fa69421fce8a08e81cd07c4961dad9b",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -7089,16 +7032,17 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "b1b8b30944be1e310ff5488af93c6e2e8c68e6824ab2fd6d40cdca4e85d84aef",
+      "input_sha256": "14ece24ca22d94edb190c108b14b9e065578b85c755542e7b15dd520a7cbe1da",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "3.117.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 6,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -7257,14 +7201,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "cc961e29287d0cf9a38d083df6e9b2b055dba3b9316e63e5e51750d919a8c352",
+      "input_sha256": "f9fcd1d416df0d75d005600ab73969115d024c2f848814e76b2b3e92ffe62b13",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1",
+        "hashicorp/azurerm": "4.58.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -7278,7 +7223,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "9c4b6b735764a38878650192a8bb512e84f079430f4d67c96076f738ec8735fd",
+      "input_sha256": "9e67567151e64f853699405831e2656778bf3e0019f51b1abdb8ecf3293a0b96",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -7319,7 +7264,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "15894305a53ce7885ba79412b1b14c68826ab96ce5d479b127834dbff3639d59",
+      "input_sha256": "961a3170030be48fe5f2b4623bda53d59c71d71883fe1a2ade0a697464b57fd1",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {

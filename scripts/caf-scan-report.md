@@ -12,7 +12,7 @@ This scan checks each starter's root Terraform module for tag keys, a managed id
 |---|---:|---:|---:|
 | All six CAF tag keys | 267 | 0 | 0 |
 | Managed identity | 267 | 0 | 0 |
-| Diagnostic setting | 236 | 31 | 0 |
+| Diagnostic setting | 233 | 34 | 0 |
 
 ## Per-pattern results
 
@@ -58,7 +58,7 @@ This scan checks each starter's root Terraform module for tag keys, a managed id
 | `compute/azure-cyclecloud` | Declared | Declared | Declared |
 | `compute/azure-digital-twins` | Declared | Declared | Declared |
 | `compute/azure-hpc-cache` | Declared | Declared | Declared |
-| `compute/azure-kubernetes-fleet` | Declared | Declared | Declared |
+| `compute/azure-kubernetes-fleet` | Declared | Declared | Reviewed exception |
 | `compute/azure-red-hat-openshift` | Declared | Declared | Declared |
 | `compute/azure-spring-apps` | Declared | Declared | Declared |
 | `compute/azure-spring-apps-v2` | Declared | Declared | Declared |
@@ -72,7 +72,7 @@ This scan checks each starter's root Terraform module for tag keys, a managed id
 | `compute/functions-durable` | Declared | Declared | Declared |
 | `compute/functions-flex-consumption` | Declared | Declared | Declared |
 | `compute/functions-premium-event-driven` | Declared | Declared | Declared |
-| `compute/service-fabric-managed` | Declared | Declared | Declared |
+| `compute/service-fabric-managed` | Declared | Declared | Reviewed exception |
 | `compute/service-fabric-stateful` | Declared | Declared | Declared |
 | `data/azure-cache-redis` | Declared | Declared | Declared |
 | `data/azure-data-explorer` | Declared | Declared | Declared |
@@ -250,7 +250,7 @@ This scan checks each starter's root Terraform module for tag keys, a managed id
 | `security/defender-for-cloud` | Declared | Declared | Reviewed exception |
 | `security/defender-for-containers` | Declared | Declared | Declared |
 | `security/defender-for-iot` | Declared | Declared | Declared |
-| `security/entra-external-id` | Declared | Declared | Declared |
+| `security/entra-external-id` | Declared | Declared | Reviewed exception |
 | `security/entra-external-id-b2c` | Declared | Declared | Declared |
 | `security/key-vault-managed-hsm` | Declared | Declared | Declared |
 | `security/managed-identity-federation` | Declared | Declared | Reviewed exception |
@@ -290,6 +290,8 @@ This scan checks each starter's root Terraform module for tag keys, a managed id
 
 These decisions concern the primary workload in each starter. See Microsoft's [resource log index](https://learn.microsoft.com/azure/azure-monitor/reference/logs-index) and [metric index](https://learn.microsoft.com/azure/azure-monitor/reference/metrics-index).
 
+- `compute/azure-kubernetes-fleet` — This fleet has no hub cluster. The documented Kubernetes and hub agent log categories require a hub. Management operations appear in the subscription activity log. [Microsoft Learn](https://learn.microsoft.com/azure/kubernetes-fleet/concepts-choosing-fleet)
+- `compute/service-fabric-managed` — Service Fabric cluster events and performance counters require node-level collection. Azure Monitor does not collect cluster resource logs or platform metrics. [Microsoft Learn](https://learn.microsoft.com/azure/service-fabric/monitor-service-fabric-reference)
 - `devops/azure-dashboard` — The Portal dashboard is Microsoft.Portal/dashboards. The resource-log index lists Microsoft.Dashboard/dashboards under a different provider.
 - `devops/image-builder` — Image Builder writes customization and validation logs to its staging storage account. [Microsoft Learn](https://learn.microsoft.com/azure/virtual-machines/linux/image-builder-troubleshoot)
 - `devops/monitor-alerts-action-groups` — The starter configures action groups and alert rules. These Azure Monitor control-plane objects have no listed resource log or exportable metric.
@@ -317,6 +319,7 @@ These decisions concern the primary workload in each starter. See Microsoft's [r
 - `networking/virtual-wan-hub-spoke` — This topology provisions the WAN, hub and spoke connections. Virtual WAN diagnostic logging applies to gateway or firewall resources outside this starter. [Microsoft Learn](https://learn.microsoft.com/azure/virtual-wan/monitor-virtual-wan)
 - `security/azure-payment-hsm` — The template provisions a dedicatedHSMs resource. The paymentHsmClusters resource-log categories apply to a different resource type.
 - `security/defender-for-cloud` — The starter configures subscription-level Defender plans. Defender exports alerts and recommendations through continuous export. [Microsoft Learn](https://learn.microsoft.com/azure/defender-for-cloud/continuous-export)
+- `security/entra-external-id` — Azure AD B2C log export is configured in the B2C tenant, with delegated access to the workspace subscription. The billing directory resource is not the tenant diagnostic endpoint. [Microsoft Learn](https://learn.microsoft.com/azure/active-directory-b2c/azure-monitor)
 - `security/managed-identity-federation` — Managed identity sign-ins are available in Microsoft Entra sign-in logs. The user-assigned identity has no listed resource-log category or exportable metric. [Microsoft Learn](https://learn.microsoft.com/entra/identity/monitoring-health/concept-managed-identity-sign-ins)
 - `security/microsoft-defender-for-cloud` — The starter configures Defender contact and workspace settings. Defender exports alerts and recommendations through continuous export. [Microsoft Learn](https://learn.microsoft.com/azure/defender-for-cloud/continuous-export)
 - `security/policy-governance-landing-zone` — Policy definitions, initiatives and assignments have no listed resource logs or exportable metrics.
