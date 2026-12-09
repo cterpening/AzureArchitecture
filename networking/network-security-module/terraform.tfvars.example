@@ -1,0 +1,9 @@
+resource_group_name   = "rg-example"
+location              = "eastus"
+vnet_name             = "vnet-example"
+environment           = "dev"
+allow_internet_to_web = false
+tags = {
+  Owner     = "network-team"
+  CostCenter = "IT-001"
+}

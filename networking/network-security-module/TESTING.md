@@ -2,6 +2,8 @@
 
 The [Bicep entry point](bicep/main.bicep) deploys a VNet with four tier-specific subnets and NSGs. The [sample](bicep/parameters.json) leaves legacy NSG flow logging disabled. Azure stopped accepting new NSG flow logs after June 30, 2025. The existing-resource option requires a matching regional Network Watcher, storage account and workspace. [Microsoft retirement guidance](https://learn.microsoft.com/azure/network-watcher/nsg-flow-logs-overview)
 
+The [Terraform module](README.md) provides native mock plans for the same tier layout and ingress controls.
+
 ## Connectivity Tests
 
 ### Test 1: Web Tier → App Tier (Should Allow)

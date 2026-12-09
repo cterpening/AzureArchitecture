@@ -9,7 +9,7 @@
 
 ## Overall Compliance
 
-> **Note:** This pattern has no Terraform implementation. It is implemented as Bicep only, with architecture documentation in `ARCHITECTURE_part1.md`, `ARCHITECTURE_part2.md`, and `TESTING.md`. This assessment covers the Bicep implementation.
+This October assessment covers the Bicep implementation. The [Terraform module and validation instructions](../README.md) were added in December 2026.
 
 | Pillar | Status | Score |
 |---|---|---|

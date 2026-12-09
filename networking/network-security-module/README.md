@@ -1,0 +1,35 @@
+# Network security module
+
+Create a four-tier VNet in an existing resource group with a dedicated NSG on every subnet. Both [Terraform](main.tf) and [Bicep](bicep/main.bicep) create web, application, data and management subnets. Each tier has its own ingress, egress and service-endpoint rules. Azure's built-in default NSG rules still apply at lower priority. [Rule definitions](rules.tf) · [Bicep testing guide](TESTING.md)
+
+## Terraform
+
+Use Terraform 1.7 or later and AzureRM 4.58.x or a compatible 4.x release. Configure the provider and its subscription ID in the calling root. For example, a root in the repository can use the following module block with an appropriate relative source path.
+
+```hcl
+provider "azurerm" {
+  features {}
+  subscription_id = var.subscription_id
+}
+
+module "network_security" {
+  source                = "./networking/network-security-module"
+  resource_group_name   = var.resource_group_name
+  location              = "eastus"
+  vnet_name             = "vnet-app-dev-eastus"
+  allow_internet_to_web = false
+  tags                  = { Owner = "network-team", CostCenter = "IT-001" }
+}
+```
+
+Run `terraform init` and `terraform plan` in that root. The module attaches NSGs during VNet creation. The default permits HTTP and HTTPS from the internet to the web subnet, and disables management RDP unless a trusted address or CIDR is supplied. Specify non-overlapping subnet prefixes inside the chosen VNet address space. Use `log_analytics_workspace_id` to export NSG events and rule counters. Log ingestion and an existing DDoS plan can incur charges. Workloads, public IPs, gateways and a workspace are external to this module.
+
+## Adopting existing infrastructure
+
+For a Bicep-managed deployment, stop updating these resources through Bicep before adopting them. Match current names, CIDRs, rule settings, DNS, service endpoints, tags and any monitoring configuration. Import the VNet at `module.network_security.azurerm_virtual_network.main` and each NSG at `module.network_security.azurerm_network_security_group.tier["web"]` (repeat for `app`, `data`, and `management`). Subnets and rules are managed inline. Import each existing NSG diagnostic setting at the matching `azurerm_monitor_diagnostic_setting.nsg` key. Review the plan for any subnet, NSG or routing changes before applying.
+
+Azure stopped creating new NSG flow logs in June 2025. Use `legacy_nsg_flow_logs` only to import and operate the existing web and data flow logs in their regional Network Watcher. Supply the existing watcher, storage and workspace details and import both existing resources at `azurerm_network_watcher_flow_log.existing["web"]` and `["data"]` inside the module. For new collection use VNet flow logs. [Microsoft retirement and migration guidance](https://learn.microsoft.com/azure/network-watcher/nsg-flow-logs-overview)
+
+## Local validation
+
+From this directory run `terraform init -backend=false`, `terraform validate` and `terraform test`. The mock plans exercise all four subnet bindings, restricted web ingress, RDP source selection, optional service endpoints, DDoS and diagnostic exports. Actual traffic, DNS and Azure resource adoption require verification in the destination environment.
