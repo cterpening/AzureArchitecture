@@ -68,3 +68,8 @@ subscription identifiers, or other nonpublic environment details.
 
 - Updated eight Node.js 18 starters, the Static Web Apps sample, the Azure DevOps starter app and slot, and two App Service reliability Bicep templates. Node 22 is used on classic Linux Consumption and the managed Static Web Apps API. The newer App Service/Functions Premium Node targets use 24. App Service .NET targets use supported .NET 10 LTS.
 - Sixteen starter-specific Terraform mock plans covered defaults and variations. The hosted runtime checker compiled and checked ten Bicep templates and the managed API configuration. Inspected the merged Redis/B2C lifecycle notes. Azure-hosted application startup remains workload-specific.
+
+## 2026-12-08 | Compute images and Flex host defaults
+
+- Updated the CycleCloud controller and zonal scale-set defaults to Canonical Ubuntu Server 24.04 Gen2. The Intel SGX DCsv3 starter uses Microsoft's documented Ubuntu Server 22.04 Gen2 platform and documents enclave prerequisites. Both IaC implementations were changed together. Three Terraform roots passed backend-disabled initialization, schema validation and mock plans; all three Bicep templates compiled and their image references matched. No VMs were replaced.
+- The separate Functions Flex Consumption starter now has an FC1-compatible Function app, .NET 11 isolated, a private release container, managed identity, host storage permissions and a monitoring opt-out. The Terraform default and opt-out mock plans and Bicep structural assertions passed.

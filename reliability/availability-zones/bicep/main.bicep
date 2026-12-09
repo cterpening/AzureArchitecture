@@ -137,8 +137,8 @@ resource vmss 'Microsoft.Compute/virtualMachineScaleSets@2023-03-01' = {
       storageProfile: {
         imageReference: {
           publisher: 'Canonical'
-          offer: 'UbuntuServer'
-          sku: '18.04-LTS'
+          offer: 'ubuntu-24_04-lts'
+          sku: 'server'
           version: 'latest'
         }
         osDisk: {

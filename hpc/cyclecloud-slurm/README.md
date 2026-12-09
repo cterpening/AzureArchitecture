@@ -49,3 +49,7 @@ Inject `TF_VAR_admin_password` from your secret store before planning. For an ex
 ## Terraform monitoring upgrade
 
 Terraform exports account transaction metrics and enables read, write and delete logs on the storage service endpoints used by this starter. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)
+
+## OS image and migration
+
+The controller VM uses Canonical Ubuntu 24.04 Gen2. Choose matching CycleCloud and Slurm package repositories for the controller and each compute image. [Microsoft Slurm support matrix](https://learn.microsoft.com/en-us/azure/cyclecloud/slurm-4-operations)

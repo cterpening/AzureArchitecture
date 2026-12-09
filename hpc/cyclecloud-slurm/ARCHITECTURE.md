@@ -18,7 +18,7 @@ Azure CycleCloud is the HPC cluster manager for Azure, enabling autoscaling Slur
 │  │  │                                                      │  │  │
 │  │  │  ┌────────────────────────────────────────────────┐  │  │  │
 │  │  │  │  CycleCloud VM (vm-cyclecloud-dev)             │  │  │  │
-│  │  │  │  Standard_D4s_v3 | Ubuntu 20.04                │  │  │  │
+│  │  │  │  Standard_D4s_v3 | Ubuntu 24.04                │  │  │  │
 │  │  │  │  CycleCloud + Slurm Scheduler (slurmctld)      │  │  │  │
 │  │  │  │  MSI: SystemAssigned                           │  │  │  │
 │  │  │  └────────────────────────────────────────────────┘  │  │  │

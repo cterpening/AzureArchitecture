@@ -36,9 +36,12 @@ terraform plan
 ## Notes
 
 - VM size `Standard_DC2s_v3` provides Intel SGX enclaves
-- Ubuntu Confidential VM SKU (`20_04-lts-cvm`) includes the SGX driver
 - System-assigned managed identity enables Key Vault / Attestation access
 
 ## Terraform credentials
 
 Inject `TF_VAR_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.
+
+## OS image and migration
+
+The DCsv3 VM targets Intel SGX enclaves on Ubuntu Server 22.04 Gen2. Verify the SGX device and install the workload's DCAP/attestation and enclave runtime dependencies. Plan an image migration for an existing VM and test attestation in the target region. [Microsoft SGX VM requirements](https://learn.microsoft.com/en-us/azure/confidential-computing/virtual-machine-solutions-sgx)

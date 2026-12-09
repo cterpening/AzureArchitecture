@@ -19,7 +19,7 @@ Azure Confidential Computing uses hardware-based Trusted Execution Environments 
 │  │  │  ┌────────────────────────┐     │    │   │
 │  │  │  │  vm-sgx-dev            │     │    │   │
 │  │  │  │  Standard_DC2s_v3      │     │    │   │
-│  │  │  │  Ubuntu CVM 20.04      │     │    │   │
+│  │  │  │  Ubuntu 22.04 Gen2      │     │    │   │
 │  │  │  │  [SGX Enclave]         │     │    │   │
 │  │  │  │  MSI: SystemAssigned   │     │    │   │
 │  │  │  └────────────────────────┘     │    │   │
@@ -36,8 +36,8 @@ Azure Confidential Computing uses hardware-based Trusted Execution Environments 
 - Only attested code runs inside the enclave
 
 ### Confidential VM Image
-- Ubuntu `0001-com-ubuntu-confidential-vm-focal` with the `20_04-lts-cvm` SKU
-- Pre-loaded SGX DCAP drivers and Open Enclave SDK
+- Ubuntu Server 22.04 Gen2 on the SGX-capable DCsv3 series
+- Verify SGX device support and install the enclave runtime, SDK and attestation components required by the workload.
 
 ### Managed Identity
 - System-assigned identity enables passwordless access to Azure Key Vault for enclave secrets and to Azure Attestation for remote attestation

@@ -47,3 +47,7 @@ terraform plan
 ## Terraform credentials
 
 Inject `TF_VAR_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.
+
+## OS image and migration
+
+The zonal scale set uses Canonical Ubuntu 24.04 LTS Gen2. Plan the image rollout and validate boot, health and application startup on an isolated instance before replacing existing instances. [Canonical image identifiers](https://documentation.ubuntu.com/azure/azure-how-to/instances/find-ubuntu-images/)
