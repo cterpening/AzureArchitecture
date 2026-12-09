@@ -5,7 +5,7 @@ Historical example. Azure Orbital Ground Station retired in 2024. The spacecraft
 ## Pattern #156
 
 ## Overview
-Azure Orbital is a fully managed ground station as a service. It enables satellite operators to downlink telemetry and command spacecraft using Microsoft's global network of ground stations, without building or maintaining physical infrastructure.
+Azure Orbital was a fully managed ground station service. It enabled satellite operators to downlink telemetry and command spacecraft using Microsoft's global network of ground stations, without building or maintaining physical infrastructure.
 
 ## Component Diagram
 ```
@@ -28,7 +28,7 @@ Azure Orbital is a fully managed ground station as a service. It enables satelli
 ## Key Design Decisions
 - **TLE (Two-Line Element)** defines the orbital parameters for pass prediction
 - **S-band** is typical for telemetry/command; X-band for higher bandwidth imagery
-- Spacecraft must be approved by Azure Orbital team before contacts can be scheduled
+- The Azure Orbital team approved spacecraft before customers could schedule contacts
 
 ## Security Controls
 - Spacecraft registration is scoped to the resource group

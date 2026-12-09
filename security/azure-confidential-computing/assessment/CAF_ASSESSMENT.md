@@ -1,5 +1,7 @@
 # CAF Assessment — Azure Confidential Computing (Simple)
 
+Historical assessment of the earlier image. The active Terraform and Bicep now pair Intel SGX DCsv3 with Ubuntu 22.04 Gen2. See the [current image decision and attestation prerequisites](../README.md).
+
 **Last assessed:** 2026-10-02
 **Pattern:** `security/azure-confidential-computing/`
 **Source:** https://learn.microsoft.com/en-us/azure/confidential-computing/overview

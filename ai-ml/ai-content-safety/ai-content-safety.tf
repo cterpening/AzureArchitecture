@@ -76,7 +76,7 @@ resource "azurerm_cognitive_deployment" "gpt4o" {
   model {
     format  = "OpenAI"
     name    = "gpt-4o"
-    version = "2024-11-20" # rev B: pinned from 2024-05-13 (retiring Dec 2025)
+    version = "2024-11-20" # rev B: pinned from 2024-05-13
   }
 
   scale {

@@ -5,7 +5,7 @@ Existing applications only. Azure closed new IoT Central application creation on
 ## Design Decisions
 
 ### SaaS vs IaaS IoT
-IoT Central is a fully managed SaaS IoT platform — no IoT Hub, DPS, Stream Analytics, or custom dashboards to manage. It is the right choice for teams that want to ship IoT solutions without managing infrastructure.
+IoT Central is a fully managed SaaS IoT platform — no IoT Hub, DPS, Stream Analytics, or custom dashboards to manage. This existing-estate design manages device fleets and exports telemetry without operating those infrastructure components separately.
 
 ### ST1 SKU
 ST1 provides unlimited devices and 5,000 messages/month included. ST0 is free but limited to 2 devices and 400 messages (dev/test only). ST2 provides 30,000 messages/month for higher volume.

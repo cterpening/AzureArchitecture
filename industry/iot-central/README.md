@@ -4,7 +4,7 @@ Existing applications only. Azure closed new IoT Central application creation on
 
 ## Summary
 
-Azure IoT Central (ST1 SKU) — fully managed IoT SaaS application with built-in device management, dashboards, rules, and data export. Deploys an IoT Central application with system-assigned identity. No IoT Hub, Stream Analytics, or custom infrastructure required.
+Azure IoT Central (ST1 SKU) — fully managed IoT SaaS application with built-in device management, dashboards, rules, and data export. The templates describe an existing IoT Central application with a system-assigned identity. No IoT Hub, Stream Analytics, or custom infrastructure required.
 
 ## Source
 
@@ -48,10 +48,12 @@ Azure IoT Central (ST1 SKU) — fully managed IoT SaaS application with built-in
 ## Prerequisites
 
 - Terraform >= 1.3.0 / Azure CLI with Bicep
-- `subdomain` must be globally unique (used in the app URL)
+- Match `subdomain`, application name, SKU and resource group to the existing IoT Central application.
 - `Microsoft.IoTCentral` provider registered
 
-## Usage
+## Reviewing an existing application
+
+Use the backend and resource addresses that already own the application and its resource group. If the estate predates Terraform, import those existing resources into a backed-up state before planning. Review any proposed creation or replacement against the service restriction.
 
 ### Terraform
 
@@ -59,7 +61,6 @@ Azure IoT Central (ST1 SKU) — fully managed IoT SaaS application with built-in
 cd industry/iot-central
 terraform init
 terraform plan -var-file=terraform.tfvars.example
-terraform apply -var-file=terraform.tfvars.example
 ```
 
 ## Customization
