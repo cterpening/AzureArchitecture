@@ -179,6 +179,301 @@
       "relationship": "related_guidance",
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/security/security-get-started",
       "reason": "The current destination is the security design starting page. It does not specify a discrete Zero Trust network topology."
+    },
+    "acr-tasks": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/container-registry/container-registry-tasks-overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Container Registry Tasks."
+    },
+    "apim-event-grid-fanout": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/event-grid/overview",
+      "reason": "The original API Management integration URL returns HTTP 404. The starter assessment separately cites the Event Grid overview for the messaging service."
+    },
+    "apim-internal-vnet": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/api-management/api-management-using-with-internal-vnet",
+      "reason": "The starter index cites this Microsoft product documentation for Azure API Management Internal VNet."
+    },
+    "arc-data-services": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-arc/data/overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Arc-enabled Data Services."
+    },
+    "availability-zones": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview",
+      "reason": "The starter index cites this Microsoft product documentation for Availability Zones Pattern."
+    },
+    "azure-ai-foundry": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry",
+      "reason": "The starter index cites this Microsoft product documentation for Azure AI Foundry."
+    },
+    "azure-app-service-environment": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/app-service/environment/overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure App Service Environment."
+    },
+    "azure-applied-ai-services": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Applied AI Services."
+    },
+    "azure-attestation": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/attestation/overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Attestation."
+    },
+    "azure-backup-blobs": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/backup/blob-backup-overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Backup for Blobs."
+    },
+    "azure-confidential-computing--security-azure-confidential-computing": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/confidential-computing/overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Confidential Computing (SGX VMs)."
+    },
+    "azure-container-apps-jobs": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/container-apps/jobs",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Container Apps Jobs."
+    },
+    "azure-container-storage": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/storage/container-storage/container-storage-introduction",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Container Storage."
+    },
+    "azure-cosmosdb-cassandra": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/cosmos-db/cassandra/overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure CosmosDB Cassandra API."
+    },
+    "azure-dashboard": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-dashboards",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Dashboard."
+    },
+    "azure-data-explorer": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Data Explorer."
+    },
+    "azure-ddos-ip-protection": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure DDoS IP Protection."
+    },
+    "azure-digital-twins": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/digital-twins/overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Digital Twins."
+    },
+    "azure-elastic-san": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/storage/elastic-san/elastic-san-introduction",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Elastic SAN."
+    },
+    "azure-file-sync": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-introduction",
+      "reason": "The starter index cites this Microsoft product documentation for Azure File Sync."
+    },
+    "azure-firewall-manager": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/firewall-manager/overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Firewall Manager."
+    },
+    "azure-front-door-cdn": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Front Door CDN."
+    },
+    "azure-kubernetes-fleet": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/kubernetes-fleet/overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Kubernetes Fleet Manager."
+    },
+    "azure-load-testing": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/app-testing/load-testing/overview-what-is-azure-load-testing",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Load Testing."
+    },
+    "azure-logic-apps-consumption": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-pricing",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Logic Apps Consumption."
+    },
+    "azure-machine-learning-studio": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/machine-learning/overview-what-is-azure-machine-learning",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Machine Learning Studio."
+    },
+    "azure-managed-grafana": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/managed-grafana/overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Managed Grafana."
+    },
+    "azure-monitor-logs": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Monitor Logs."
+    },
+    "azure-notification-hubs": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/notification-hubs/notification-hubs-push-notification-overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Notification Hubs."
+    },
+    "azure-openai-embeddings": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/concepts/understand-embeddings",
+      "reason": "The starter index cites this Microsoft product documentation for Azure OpenAI Embeddings."
+    },
+    "azure-operator-nexus": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/operator-nexus/overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Operator Nexus."
+    },
+    "azure-payment-hsm": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/payment-hsm/overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Payment HSM."
+    },
+    "azure-policy-initiatives": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/initiative-definition-structure",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Policy Initiatives."
+    },
+    "azure-postgresql-geo-redundant": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/postgresql/overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure PostgreSQL Geo-Redundant."
+    },
+    "azure-red-hat-openshift": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/openshift/intro-openshift",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Red Hat OpenShift (ARO)."
+    },
+    "azure-sentinel": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/sentinel/overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Monitor SIEM (Sentinel)."
+    },
+    "azure-service-bus-geo-dr": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-geo-dr",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Service Bus Geo-DR."
+    },
+    "azure-spring-apps": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Spring Apps."
+    },
+    "azure-sql-managed-instance-auto": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure SQL Managed Instance Auto-failover."
+    },
+    "azure-static-web-apps-api": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/static-web-apps/overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Static Web Apps + API."
+    },
+    "azure-storage-account-secure": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/storage/blobs/security-recommendations",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Storage Account Secure."
+    },
+    "azure-tags-governance": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/resource-tagging",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Tags Governance."
+    },
+    "azure-vmware-solution": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-vmware/introduction",
+      "reason": "The starter index cites this Microsoft product documentation for Azure VMware Solution (AVS)."
+    },
+    "backup-vms": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-introduction",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Backup for VMs."
+    },
+    "cyclecloud-slurm": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/cyclecloud/overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure CycleCloud + Slurm."
+    },
+    "data-synapse-link-cosmos": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/cosmos-db/synapse-link",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Synapse Link for Cosmos DB."
+    },
+    "database-cosmos-mongodb": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Cosmos DB for MongoDB."
+    },
+    "database-mysql-flexible-ha": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-high-availability",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Database for MySQL HA."
+    },
+    "database-sql-database-security-module": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/security-overview",
+      "reason": "The module assessment cites the SQL Database security overview."
+    },
+    "defender-for-containers": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-containers-introduction",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Defender for Containers."
+    },
+    "devtest-labs": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/devtest-labs/devtest-lab-overview",
+      "reason": "The starter index cites this Microsoft product documentation for Azure DevTest Labs."
+    },
+    "entra-external-id": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/active-directory-b2c/overview",
+      "reason": "The starter index cites this Microsoft product documentation for Microsoft Entra External ID (B2C)."
+    },
+    "microsoft-defender-for-cloud": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction",
+      "reason": "The starter index cites this Microsoft product documentation for Microsoft Defender for Cloud."
+    },
+    "multi-region-active-active": {
+      "relationship": "scope_mismatch",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant",
+      "reason": "The original reference redirects to a single-region, zone-redundant App Service baseline. This starter uses Front Door across two regions."
+    },
+    "site-recovery-avs": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/site-recovery/avs-tutorial-prepare-azure",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Site Recovery for AVS."
+    },
+    "sovereign-landing-zone": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds",
+      "reason": "The original landing-zone URL returns HTTP 404. The assessment separately cites a sovereignty overview that now redirects to the Azure sovereign clouds hub."
+    },
+    "storage-managed-disks-zrs": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-redundancy",
+      "reason": "The starter index cites this Microsoft product documentation for Azure Managed Disks ZRS."
+    },
+    "storage-netapp-cross-region": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/azure-netapp-files/replication",
+      "reason": "The starter index cites this Microsoft product documentation for Azure NetApp Files Cross-Region."
+    },
+    "waf-governance": {
+      "relationship": "external_reference",
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/well-architected",
+      "reason": "The index cites the Well-Architected Framework landing page for general design guidance."
     }
   },
   "related_starters": {},
@@ -206,9 +501,14 @@
       "candidate_kind": "Architecture variant",
       "candidate_title": "OpenShift for financial services",
       "candidate_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aro/azure-redhat-openshift-financial-services-workloads",
-      "reason": "The architecture addresses regulated financial workloads. The starter provisions a general-purpose cluster with public API and ingress endpoints.",
+      "reason": "The architecture addresses regulated financial workloads. The starter provisions a general-purpose cluster with public API and ingress endpoints. The original starter index also cites the Azure Red Hat OpenShift introduction.",
       "reviewed_on": "2026-12-08",
-      "candidate_document_id": "16c53f22-b733-94d7-c483-fa81979005c2"
+      "candidate_document_id": "16c53f22-b733-94d7-c483-fa81979005c2",
+      "alternate_documented_source": {
+        "file": "README.md",
+        "commit": "6d9a5460c97ab2184702a9d7051ed1a23a670d7b",
+        "url": "https://learn.microsoft.com/en-us/azure/openshift/intro-openshift"
+      }
     },
     "data-azure-data-explorer": {
       "original_source": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-data-explorer-interactive-analytics",
@@ -261,9 +561,14 @@
       "candidate_kind": "Product guidance",
       "candidate_title": "Azure Machine Learning batch endpoints",
       "candidate_url": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints-batch",
-      "reason": "The current product guidance describes batch endpoints. It does not establish a successor to the legacy batch-scoring architecture URL.",
+      "reason": "The current product guidance describes batch endpoints. It does not establish a successor to the legacy batch-scoring architecture URL. A later starter index cites the Azure Machine Learning batch endpoints guide.",
       "reviewed_on": "2026-12-08",
-      "candidate_document_id": "9fc83726-9bd0-725c-8f4e-b87bd4feeb9c"
+      "candidate_document_id": "9fc83726-9bd0-725c-8f4e-b87bd4feeb9c",
+      "alternate_documented_source": {
+        "file": "README.md",
+        "commit": "6127aae27ebf8e2f75555ee37da2e74495e3114a",
+        "url": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints-batch"
+      }
     },
     "disaster-recovery-aks-cross-region": {
       "original_source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/aks-multi-region",

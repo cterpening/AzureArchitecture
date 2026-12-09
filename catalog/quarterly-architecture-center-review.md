@@ -20,6 +20,18 @@ Four newly announced articles describe concrete architectures and enter the impl
 | November | [Tenant customization and extensibility in multitenant solutions](https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/customization) | Guidance | `aac-c78f7ef1-fbc6-ee51-5387-44b9e0100695` |
 | December | [Implement a secure federated access data platform with Microsoft Fabric](https://learn.microsoft.com/en-us/azure/architecture/guide/fabric/fabric-secure-federated-access) | Architecture | `aac-430deafe-37bc-8e9f-8f77-09f2c629dc6b` |
 
+## December review through 8 December
+
+The live December changelog contained one new article and eight updates. Each of the nine resolved to a Microsoft document ID already in the inventory. The complete Browse and table-of-contents check also found no added, moved or missing articles across its 505 English pages. Browse returned 182 cards across seven pages. The table of contents returned 529 link occurrences, including six distinct links outside the Architecture Center. [Microsoft changelog](https://learn.microsoft.com/en-us/azure/architecture/changelog), [inventory](architecture-center-inventory.json)
+
+| Outcome | December articles | Repository decision |
+| --- | --- | --- |
+| Existing partial coverage (2) | Baseline Microsoft Foundry chat, Foundry model gateway | The mapped starters are `ai-ml-azure-openai-chat-baseline` and `ai-ml-openai-apim-gateway`. Their per-language implementation evidence is in the inventory. |
+| Implementation worklist (5) | Secure federated Fabric access (new), basic Foundry chat, custom gateway authentication, advanced gateway monitoring, routing across model deployments | These five have separate worklist IDs. Fabric capacity alone does not implement the access model. The gateway starter covers one provider and lacks the authentication, monitoring and routing designs described in the three specialized articles. |
+| Guidance (2) | Monitoring and diagnostics, Azure Private Link in a multitenant solution | Both are tracked as design guidance. |
+
+At quarter close, compare the entire December section against the nine titles recorded here to catch additions or revisions published after 8 December. Reconcile any late October or November entries in the same pass. [Quarterly procedure](#repeat-each-quarter)
+
 ## Updated articles reviewed
 
 An update can change a design, a service name, a supported runtime, or only prose. Use the linked Microsoft page and the inventory's current coverage decision for each item. Repeated entries are retained under each month in which Microsoft listed them.
@@ -133,5 +145,5 @@ An update can change a design, a service name, a supported runtime, or only pros
 
 1. Review each month in the [official changelog](https://learn.microsoft.com/en-us/azure/architecture/changelog) since the prior review. Record the cutoff and include late additions to the previous quarter.
 2. Run the [full-index reconciliation](site-coverage.md#private-architecture-center-inventory). Resolve each listed URL to a Microsoft document ID. Investigate missing articles directly, including redirects and material outside Browse.
-3. Compare new architecture articles with existing source and resource topology. Record the confirmed implementation or a stable planned gap. Record design guidance separately. Link newly identified gaps from [backlog section 3](../BACKLOG.md#3-architecture-center-coverage--new-patterns).
+3. Compare new architecture articles with existing source and resource topology. Record the confirmed implementation or a stable planned gap. Record design guidance separately. Link newly identified gaps from [architecture implementation worklist](../BACKLOG.md#architecture-implementation-worklist).
 4. Review previously mapped starters against changed designs, update citations or scope notes, and retain unresolved origin or mapping decisions with the supporting evidence.

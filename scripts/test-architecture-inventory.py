@@ -149,6 +149,26 @@ class InventoryTests(unittest.TestCase):
                          ("catalog_mapped", "entry_present", "planned"))
         self.assertTrue(result["catalog"][0]["entry_points"]["bicep"])
 
+    def test_catalog_preserves_reviewed_sources_and_separate_fallbacks(self):
+        review = json.loads(inventory.INDEX.with_name("starter-provenance-review.json").read_text(encoding="utf-8"))
+        catalog = inventory.catalog_data()
+        for key, evidence in review["starters"].items():
+            with self.subTest(catalog_id=key):
+                row = catalog[key]
+                self.assertEqual(row["path"], evidence["path"])
+                if evidence["disposition"] == "repository_custom":
+                    self.assertEqual(row["origin"], "custom")
+                    continue
+                original = evidence["recorded_primary_source"]
+                expected = evidence.get("catalog_reference", original)
+                self.assertEqual(row["source"], inventory.normalized(expected))
+                if "citation_evidence" in evidence:
+                    self.assertEqual(original, evidence["citation_evidence"]["cited_url"])
+                if evidence["disposition"] == "documented_reference_after_unavailable_source":
+                    self.assertEqual(evidence["citation_evidence"]["http_status"], 404)
+                    self.assertEqual(expected, evidence["assessment_evidence"]["source"])
+                    self.assertNotEqual(original, expected)
+
     def test_checked_in_coverage_is_consistent(self):
         data = json.loads(inventory.INDEX.read_text(encoding="utf-8"))
         ids = {r["id"] for r in data["articles"]}
