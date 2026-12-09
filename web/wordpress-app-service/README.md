@@ -80,4 +80,10 @@ bicep build bicep/main.bicep --stdout | Out-Null
 python bicep/tests/validate.py --bicep bicep -v
 ```
 
-December 9, 2026: Terraform 1.13.5 and AzureRM 4.58.0 passed formatting, backend-disabled initialization, validation and all three mock plans. Bicep 0.49.2 compiled the template. Python 3.13.14 passed two deployment snapshot tests and two database bootstrap tests. The bootstrap tests checked SQL scope and credential transport using a mock client. A follow-up local container run installed the pinned Microsoft image against a disposable MySQL 8.4 server using a database-scoped account that required TLS. WordPress verified the site owner password, reported a negotiated SQL TLS cipher, and retained a new post after restart. Azure Key Vault reference resolution, Azure Private Link approval, DNS propagation and managed database failover still require a sandbox.
+With Docker Engine running Linux containers and OpenSSL on PATH, run this optional first-boot check. It pulls the starter's WordPress image and a pinned MySQL 8.4 image, issues a disposable database certificate, and tests the site on a dedicated Docker network with no published host ports. It removes its containers, network, volume and test certificates on exit. Use `--openssl <path>` if OpenSSL is installed outside PATH.
+
+```powershell
+python tests/smoke_wordpress.py app-service
+```
+
+December 9, 2026: Terraform 1.13.5 and AzureRM 4.58.0 passed formatting, backend-disabled initialization, validation and all three mock plans. Bicep 0.49.2 compiled the template. Python 3.13.14 passed two deployment snapshot tests and two database bootstrap tests. The bootstrap tests checked SQL scope and credential transport using a mock client. A follow-up local container run installed the pinned Microsoft image against a disposable MySQL 8.4 server using a database-scoped account that required TLS. WordPress verified the site owner password, reported a negotiated SQL TLS cipher, and served a new post over HTTP after restart. Azure Key Vault reference resolution, Azure Private Link approval, DNS propagation and managed database failover still require a sandbox.
