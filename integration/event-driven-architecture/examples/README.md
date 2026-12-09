@@ -15,7 +15,7 @@ Create separate zip files containing each publish folder's **contents**, includi
 
 The Service Bus worker reads OrderTopic, OrderSubscription, EventTopic, EventSubscription and ServiceBusConnection__fullyQualifiedNamespace from the host. The templates supply the entity names they create. The sample dead-letter handler logs and completes messages, so verify its handling and retention policy before connecting an existing production subscription.
 
-For the Event Grid worker, set `ArchiveBlobEndpoint` to the storage account's blob service URI and grant the executing identity access to the private `event-archive` container. Infra supplies these values in Azure. For local execution, configure `AzureWebJobsStorage` and the selected worker's settings in an ignored local.settings.json file. The Event Grid input uses CloudEvents v1.0. [Identity-based connections](https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference#configure-an-identity-based-connection)
+For the Event Grid worker, set `ArchiveBlobEndpoint` to the storage account's blob service URI and grant the executing identity access to the private `event-archive` container. Infra supplies these values in Azure. The Event Grid input uses CloudEvents v1.0. [Identity-based connections](https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference#configure-an-identity-based-connection)
 
 ## Function Descriptions
 
@@ -77,34 +77,42 @@ npm install -g azurite
 azurite
 ```
 
-### 2. Run Functions Locally
+### 2. Run the Event Grid worker
+
+Install the .NET 11 SDK and Azure Functions Core Tools v4. From this examples directory, run the following with Azurite listening on its default ports.
 
 ```bash
-cd EventGridWorker  # or ServiceBusWorker for the broker triggers
-func start
+cd EventGridWorker
+export FUNCTIONS_WORKER_RUNTIME=dotnet-isolated
+export AzureWebJobsStorage='UseDevelopmentStorage=true'
+dotnet run
 ```
 
-### 3. Test Event Grid Trigger
+The host lists `ArchiveEvent` and `EventGridProcessor`. The following request invokes only the processing handler. It uses local host storage and needs no Azure credentials.
+
+### 3. Send a local order event
+
+Run this command in a second terminal.
 
 ```bash
-# Send test event to local endpoint
-curl -X POST http://localhost:7071/runtime/webhooks/EventGrid?functionName=EventGridProcessor \
-  -H "Content-Type: application/json" \
-  -H "aeg-event-type: Notification" \
-  -d '[{
+curl -i -X POST 'http://localhost:7071/runtime/webhooks/EventGrid?functionName=EventGridProcessor' \
+  -H 'Content-Type: application/cloudevents+json' \
+  -H 'aeg-event-type: Notification' \
+  -d '{
     "specversion": "1.0",
-    "id": "test-1",
-    "source": "https://contoso.com/test",
-    "type": "TestEvent",
-    "subject": "test/event",
-    "time": "'$(date -u +%Y-%m-%dT%H:%M:%SZ)'",
-    "data": {"message": "Test event"}
-  }]'
+    "id": "local-order-1",
+    "source": "https://contoso.com/orders",
+    "type": "OrderCreated",
+    "subject": "orders/12345",
+    "data": {"OrderId": "12345", "CustomerId": "customer-001", "Amount": 99.99}
+  }'
 ```
+
+Expect HTTP 202. The host logs `Order created: OrderId=12345, CustomerId=customer-001, Amount=99.99` and `Successfully processed event: local-order-1`.
 
 ### 4. Test Service Bus Trigger
 
-Use Azure Service Bus Explorer or Azure CLI to send test messages to your Service Bus topic.
+Start the Service Bus worker from its own project directory with `dotnet run`. Supply the broker connection and entity settings listed above, then send a test message to the topic using Service Bus Explorer or the Azure CLI.
 
 
 ## Monitoring
