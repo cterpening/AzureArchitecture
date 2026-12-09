@@ -1,0 +1,4 @@
+pymongo==4.20.2
+pyarrow==26.0.1
+azure-identity==1.27.1
+azure-storage-blob==12.31.1

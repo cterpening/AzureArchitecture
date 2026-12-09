@@ -1,0 +1,13 @@
+# Replace these illustrative IDs, image digest and secret URI before a preview.
+environment = "dev"
+atlas_mirror = {
+  image              = "example.azurecr.io/atlas-mirror@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  identity_id        = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/mirror-prereqs/providers/Microsoft.ManagedIdentity/userAssignedIdentities/mirror"
+  identity_client_id = "00000000-0000-0000-0000-000000000002"
+  atlas_secret_uri   = "https://example.vault.azure.net/secrets/atlas-uri"
+  source_database    = "sales"
+  source_collection  = "invoices"
+  workspace_id       = "00000000-0000-0000-0000-000000000003"
+  mirror_id          = "00000000-0000-0000-0000-000000000004"
+  table_name         = "Invoices"
+}

@@ -1,3 +1,8 @@
+import { MirrorSettings } from './atlas-mirror.bicep'
+
+@description('Optional Atlas-to-Fabric mirroring job settings.')
+param atlasMirror MirrorSettings?
+
 @description('Location')
 param location string = 'eastus2'
 @description('Environment')
@@ -72,3 +77,14 @@ resource containerAppJob 'Microsoft.App/jobs@2023-05-01' = {
 }
 
 output jobId string = containerAppJob.id
+
+module mirror './atlas-mirror.bicep' = if (atlasMirror != null) {
+  name: 'atlas-mirror-job'
+  params: {
+    location: location
+    environment: environment
+    environmentId: containerAppEnv.id
+    tags: tags
+    settings: atlasMirror!
+  }
+}
