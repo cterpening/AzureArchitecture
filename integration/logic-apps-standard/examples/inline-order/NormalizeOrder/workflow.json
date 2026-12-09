@@ -1,0 +1,45 @@
+{
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "triggers": {
+      "request": {
+        "type": "Request",
+        "kind": "Http",
+        "inputs": {
+          "method": "POST",
+          "schema": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "actions": {
+      "Normalize_order": {
+        "type": "JavaScriptCode",
+        "inputs": {
+          "code": "const order = workflowContext.trigger.outputs.body;\nif (!order || typeof order.orderId !== \"string\" || !order.orderId.trim() ||\n    !Number.isSafeInteger(order.quantity) || order.quantity < 1 || order.quantity > 1000) {\n  return { status: 422, body: { error: \"Supply an orderId and an integer quantity from 1 to 1000.\" } };\n}\nreturn { status: 200, body: { orderId: order.orderId.trim(), quantity: order.quantity } };",
+          "explicitDependencies": {
+            "includeTrigger": true
+          }
+        },
+        "runAfter": {}
+      },
+      "Respond": {
+        "type": "Response",
+        "kind": "Http",
+        "inputs": {
+          "statusCode": "@outputs('Normalize_order')['status']",
+          "body": "@outputs('Normalize_order')['body']"
+        },
+        "runAfter": {
+          "Normalize_order": [
+            "Succeeded"
+          ]
+        }
+      }
+    },
+    "outputs": {}
+  },
+  "kind": "Stateless"
+}
