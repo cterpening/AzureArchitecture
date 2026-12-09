@@ -64,7 +64,7 @@ The [coverage table](architecture-center-coverage.md) is the human-readable view
 - Record a planned Terraform or Bicep gap for a concrete article without a matching starter entry in that language. Historical catalog IDs sharing one directory remain intact. Uncatalogued starter folders and their README references appear separately. Custom origins stay custom even when they cite a Microsoft article.
 - Scan active category folders for Terraform root files and the main Bicep template at the starter root or in `bicep/`. Split Bicep fragments without a documented entry are listed as missing. This includes reusable modules and nested `custom/<category>/<starter>` folders. Archive, template, documentation and tooling folders are excluded. Three assessment-only directories (`compute/batch-processing`, `data/azure-synapse-analytics-e2e`, `database/azure-cosmosdb-multi-region`) contain no IaC. Separate offline test and deployment records govern readiness.
 
-### December 2026 reconciliation
+### December 8, 2026 reconciliation
 
 The [quarterly changelog review](quarterly-architecture-center-review.md) records every announced new and updated article from October through 8 December, together with the procedure for quarter close. The [scenario review](architecture-scenario-reviews.json) records the comparison for each of the 187 originally open architectures. Seven existing starters cover a verified infrastructure subset, 123 articles have related code, and 57 have no matching starter identified. The resulting worklist contains 180 architecture articles without confirmed coverage. Infrastructure subsets have per-language evidence and preserve the source URL and origin of the local starter.
 
@@ -78,7 +78,13 @@ Twelve other catalog IDs retain their original Architecture Center citations. Th
 
 Every formerly ambiguous redirect has a recorded disposition in [scope decisions](architecture-center-scope.json). Product guidance and broad navigation count separately from Architecture Center implementations. Reopen these decisions if Microsoft changes the canonical destination or new evidence identifies the specific previous design.
 
-From the repository root with Python 3.10 or later:
+### December 9, 2026 implementation update
+
+A fresh comparison of the English Browse results and table of contents returned the same 505 pages. Of 208 architecture scenarios, 35 now have a tested or previously confirmed relationship to a starter with Terraform and Bicep. The other 173 have individual worklist records. For 122, the review identifies a related starter and the missing behavior. For 51, it identifies the workflow for which no starter was found. [Articles with no matching starter](architecture-center-coverage.md#articles-with-no-matching-starter) · [Implementation comparisons](architecture-center-coverage.md#implementation-comparisons)
+
+Seven relationships were added. Six cover previously unmatched workflows. They include measuring software carbon intensity, peering dual-stack VNets, hosting WordPress on App Service and on AKS, updating Redis from the Cosmos DB change feed, and generating Word documents from indexed passages. The seventh adds per-client model usage monitoring to an existing API Management gateway. The inventory gives the tested scope and remaining deployment requirements for each. All 273 starter folders are registered under 281 stable IDs. [Implementation and verification log](../STARTER_REFRESH_LOG.md) · [Private inventory](architecture-center-inventory.json)
+
+From the repository root, run the following with Python 3.10 or later.
 
 ```sh
 python -m pip install PyYAML requests

@@ -32,6 +32,10 @@ The live December changelog contained one new article and eight updates. Each of
 
 At quarter close, compare the entire December section against the nine titles recorded here to catch additions or revisions published after 8 December. Reconcile any late October or November entries in the same pass. [Quarterly procedure](#repeat-each-quarter)
 
+## December 9 implementation follow-up
+
+Two articles in this quarter’s changelog now have tested implementations. The gateway starter reports token usage by APIM subscription and model, and the Cosmos DB starter propagates versioned changes into Azure Managed Redis. Four of the five December worklist articles recorded on December 8 remain open, covering federated Fabric access, basic Foundry chat, custom gateway authentication and multi-deployment model routing. The indexed page count remained 505 on December 9. Quarter-close changelog review remains due. [Gateway monitoring](../ai-ml/openai-apim-gateway/README.md) · [Change-feed cache](../database/event-driven-redis-cosmos/README.md) · [Full worklist](../BACKLOG.md)
+
 ## Updated articles reviewed
 
 An update can change a design, a service name, a supported runtime, or only prose. Use the linked Microsoft page and the inventory's current coverage decision for each item. Repeated entries are retained under each month in which Microsoft listed them.

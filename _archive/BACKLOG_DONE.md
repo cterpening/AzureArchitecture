@@ -1,5 +1,9 @@
 # Completed backlog work
 
+## December 9 architecture implementations
+
+Seven more articles have paired Terraform and Bicep coverage for the workflow described in their review. Six previously had no matching starter. They cover the Software Carbon Intensity calculation, IPv6 hub-and-spoke networking, WordPress on App Service, WordPress on AKS, Cosmos DB change-feed updates to Redis and Word generation from indexed data. The seventh extends an existing gateway to attribute model usage to API Management subscriptions. Each article links to the checked-in implementation and test evidence. [Work log](../STARTER_REFRESH_LOG.md) · [Architecture coverage](../catalog/architecture-center-coverage.md) · [Remaining work](../BACKLOG.md)
+
 ## December 8 follow-up on six starters and five review items
 
 | Work | Result |

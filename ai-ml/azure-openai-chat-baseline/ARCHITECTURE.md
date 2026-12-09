@@ -4,9 +4,25 @@
 
 The [document generation variant](DOCUMENT_GENERATION.md) adds an Entra-authorized export path, validates retrieved passages against model citations and stores Word output in a separate private container.
 
-The diagram and design options below describe the larger target architecture, including streaming, vector ingestion, caching, autoscaling and multi-region recovery. The checked-in Flask sample implements a synchronous chat request, text search, retrieved source links and Cosmos DB history. Its infrastructure and model selections are documented in the [starter guide](README.md), [Bicep guide](bicep/README.md) and [model inventory](../MODEL_INVENTORY.md). Historic model names in this diagram describe the original design.
+### Word export request
 
-## Architecture Diagram
+```mermaid
+flowchart LR
+    Client["Caller with Documents.Generate role"] -->|Brief and Entra token| API["Flask export route"]
+    API -->|Retrieve passages| Search["Azure AI Search"]
+    API -->|Read prior export| Blob["Private generated-documents container"]
+    API -->|Brief and passages on cache miss| Model["Azure OpenAI"]
+    Model -->|Draft and quotes| Check["Validate quotes against passages"]
+    Check -->|Render DOCX and conditionally store| Blob
+    Blob -->|Saved document| API
+    API -->|DOCX download| Client
+```
+
+Requests repeat authorization and retrieval. Concurrent writers select a single stored document for the same caller, brief, corpus evidence and model configuration. A rejected draft returns an error before storage. [Export behavior and limits](DOCUMENT_GENERATION.md)
+
+The remaining diagrams describe the larger design considered for the chat baseline, including streaming, vector ingestion, caching, autoscaling and multi-region recovery. The checked-in chat app uses synchronous requests, text search and Cosmos DB history. The starter guide and model inventory identify its current resources, models and regions. [Starter guide](README.md) · [Bicep guide](bicep/README.md) · [Model inventory](../MODEL_INVENTORY.md)
+
+## Original target architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
@@ -581,7 +597,7 @@ Secondary Region (West US)
 
 ## Cost Optimization Strategies
 
-1. **Model Selection**: Use GPT-3.5-turbo for 80% of queries
+1. **Model Selection**: Evaluate the regional models in the [model inventory](../MODEL_INVENTORY.md) against representative traffic and the approved budget
 2. **Token Management**: Limit context window size
 3. **Caching**: Reduce redundant API calls
 4. **Batch Processing**: Process documents in batches

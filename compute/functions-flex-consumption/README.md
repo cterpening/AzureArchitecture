@@ -37,9 +37,11 @@ cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```
 
+The [Terraform entry](main.tf) accepts the [example inputs](terraform.tfvars.example). The [Bicep entry](bicep/main.bicep) targets an existing resource group. The optional [measurement parameters](bicep/sci-example.bicepparam) enable a separate ADLS account. [Architecture diagram](ARCHITECTURE.md)
+
 ## Customisation
 - Add VNet integration for private outbound access
-- Deploy function code via CI/CD pipeline using the zip deploy endpoint
+- Deploy function code via OneDeploy after provisioning the Flex host
 - Add private endpoints on Storage for network isolation
 
 ## Runtime and migration

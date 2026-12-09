@@ -25,6 +25,18 @@ Flex Consumption combines the serverless billing model (pay per execution) with 
 └────────────────────────────────────────────────────┘
 ```
 
+## Optional carbon scoring workflow
+
+```mermaid
+flowchart LR
+    Exporter["Meter or reporting system"] -->|Energy, grid intensity and completed units| Worker[".NET 11 scoring function"]
+    Worker -->|Create or verify original measurement| Raw["ADLS Gen2 raw container"]
+    Worker -->|Write score for the same measurement ID| Scores["ADLS Gen2 scores container"]
+    Scores -->|Read access granted by operator| Report["Reporting consumer"]
+```
+
+The worker returns success after both records exist. Retrying the same measurement completes an interrupted score write. The caller supplies energy readings, embodied emissions and the reporting boundary. [Measurement contract and local checks](examples/carbon-intensity/README.md)
+
 ## Key Design Decisions
 - **FC1 SKU** is the Flex Consumption plan SKU — not available in all regions
 - **System identity** enables downstream RBAC without connection strings

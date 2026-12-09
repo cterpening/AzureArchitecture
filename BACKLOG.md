@@ -6,6 +6,14 @@ Reviewed December 9, 2026. All 273 catalogued starter folders have Terraform and
 
 The private inventory tracks 505 English Architecture Center pages. Of 208 concrete scenarios, 35 have a confirmed starter relationship in both languages. **173 scenarios remain**. For **122**, the review identified related code and named the missing capability. For **51**, it found no starter implementing the article’s workflow. [Full list of articles with no matching starter](catalog/architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](catalog/architecture-center-coverage.md#implementation-comparisons)
 
+## Azure checks saved for a target environment
+
+| Workload | Inputs needed for live verification |
+| --- | --- |
+| WordPress | An AKS cluster with workload identity, the Key Vault CSI driver and a Trident-backed Azure NetApp Files StorageClass for the AKS variant. Private MySQL connectivity and first-boot access for either hosting option. [AKS](web/wordpress-aks/README.md) · [App Service](web/wordpress-app-service/README.md) |
+| Grounded Word generation and model usage monitoring | A permitted Search corpus, a single-tenant API registration and a model deployment with regional quota to check generated briefs. Representative gateway traffic under two APIM subscriptions to verify token attribution in Log Analytics. [Word generation](ai-ml/azure-openai-chat-baseline/DOCUMENT_GENERATION.md) · [Usage monitoring](ai-ml/openai-apim-gateway/README.md) |
+| IPv6, Redis and carbon measurements | A target VNet to verify dual-stack routing, a private Cosmos DB and Redis deployment to observe identity propagation and change-feed recovery, and measured workload energy and emissions data to check the carbon score against the source. [IPv6](networking/ipv6-dual-stack/README.md) · [Redis](database/event-driven-redis-cosmos/README.md) · [Carbon measurements](compute/functions-flex-consumption/examples/carbon-intensity/README.md) |
+
 ## Decisions and dated rechecks
 
 | Item | Completed December 8 | What remains |
