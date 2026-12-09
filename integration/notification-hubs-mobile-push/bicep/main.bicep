@@ -20,6 +20,9 @@ param skuName string = 'Standard'
 @description('Log retention in days')
 param logRetentionDays int = 30
 
+@description('Existing same-region storage account for namespace operational logs. Omit to skip this archive.')
+param namespaceLogStorageAccountId string = ''
+
 @description('Owner tag value')
 param owner string = 'Platform-Team'
 
@@ -112,17 +115,25 @@ resource pushResultsQueue 'Microsoft.ServiceBus/namespaces/queues@2022-10-01-pre
 // Diagnostic settings
 // ---------------------------------------------------------------------------
 
-resource nhnsDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
+resource nhnsDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = if (!empty(namespaceLogStorageAccountId)) {
   name: 'diag-nhns-${resourceSuffix}'
   scope: nhNamespace
   properties: {
-    workspaceId: logAnalytics.id
+    storageAccountId: namespaceLogStorageAccountId
     logs: [
       {
         category: 'OperationalLogs'
         enabled: true
       }
     ]
+  }
+}
+
+resource hubMetrics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
+  name: 'diag-hub-metrics-${resourceSuffix}'
+  scope: notificationHub
+  properties: {
+    workspaceId: logAnalytics.id
     metrics: [
       {
         category: 'AllMetrics'

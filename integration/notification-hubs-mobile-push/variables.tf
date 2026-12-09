@@ -89,3 +89,9 @@ variable "tags" {
   type    = map(string)
   default = {}
 }
+
+variable "namespace_log_storage_account_id" {
+  description = "Existing same-region storage account for Notification Hubs namespace operational logs. Omit to skip archiving namespace logs."
+  type        = string
+  default     = null
+}

@@ -23,15 +23,10 @@ resource "azurerm_user_assigned_identity" "main" {
 resource "azurerm_monitor_diagnostic_setting" "main" {
   count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-service-fabric-stateful"
-  target_resource_id         = azurerm_service_fabric_cluster.main.id
+  target_resource_id         = azurerm_key_vault.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
-    category_group = "allLogs"
-  }
-
-  metric {
-    category = "AllMetrics"
-    enabled  = true
+    category = "AuditEvent"
   }
 }

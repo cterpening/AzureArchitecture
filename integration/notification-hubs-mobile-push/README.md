@@ -57,7 +57,7 @@ Notification Hubs → fan-out to all registered devices
 | `azurerm_notification_hub` | Hub with optional APNS + FCM credentials |
 | `azurerm_servicebus_namespace` | Relay for push delivery results |
 | `azurerm_servicebus_queue` (push-results) | Async delivery feedback queue |
-| `azurerm_monitor_diagnostic_setting` | OperationalLogs + AllMetrics → Log Analytics |
+| `azurerm_monitor_diagnostic_setting` | Hub metrics → Log Analytics. Optional namespace OperationalLogs → storage |
 
 ## Prerequisites
 
@@ -144,3 +144,5 @@ Standard also includes push telemetry and per-message delivery status.
 2. Migrate FCM credentials to FCM v1 (service account JSON) via Azure portal → Hub → Apple/Google settings.
 3. Implement per-user tag registration for targeted push delivery.
 4. Enable push telemetry and route delivery results to the `push-results` Service Bus queue.
+
+Namespace operational logs require an existing same-region storage account. Supply its resource ID with `namespace_log_storage_account_id` (Terraform) or `namespaceLogStorageAccountId` (Bicep). Hub metrics continue to use the diagnostics workspace. [Microsoft monitoring guidance](https://learn.microsoft.com/azure/notification-hubs/monitor-notification-hubs)

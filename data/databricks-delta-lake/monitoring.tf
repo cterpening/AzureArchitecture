@@ -29,9 +29,4 @@ resource "azurerm_monitor_diagnostic_setting" "dbw_diag" {
   enabled_log {
     category = "accounts"
   }
-
-  metric {
-    category = "AllMetrics"
-    enabled  = true
-  }
 }

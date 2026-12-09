@@ -192,7 +192,7 @@ resource cdnEndpoint 'Microsoft.Cdn/profiles/endpoints@2023-05-01' = {
 
 resource cdnDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
   name: 'diag-cdn-${resourceSuffix}'
-  scope: cdnEndpoint
+  scope: cdnProfile
   properties: {
     workspaceId: logAnalytics.id
     logs: [

@@ -1,4 +1,9 @@
 {
+  "compute/service-fabric-managed": {
+    "resources": "azurerm_service_fabric_managed_cluster",
+    "reason": "Service Fabric cluster events and performance counters require node-level collection. Azure Monitor does not collect cluster resource logs or platform metrics.",
+    "source": "https://learn.microsoft.com/azure/service-fabric/monitor-service-fabric-reference"
+  },
   "devops/azure-dashboard": {
     "resources": "azurerm_dashboard",
     "reason": "The Portal dashboard is Microsoft.Portal/dashboards. The resource-log index lists Microsoft.Dashboard/dashboards under a different provider."
@@ -124,6 +129,11 @@
     "resources": "azurerm_security_center_contact azurerm_security_center_subscription_pricing azurerm_security_center_workspace azurerm_subscription_policy_assignment",
     "reason": "The starter configures subscription-level Defender plans. Defender exports alerts and recommendations through continuous export.",
     "source": "https://learn.microsoft.com/azure/defender-for-cloud/continuous-export"
+  },
+  "security/entra-external-id": {
+    "resources": "azurerm_aadb2c_directory",
+    "reason": "Azure AD B2C log export is configured in the B2C tenant, with delegated access to the workspace subscription. The billing directory resource is not the tenant diagnostic endpoint.",
+    "source": "https://learn.microsoft.com/azure/active-directory-b2c/azure-monitor"
   },
   "security/managed-identity-federation": {
     "resources": "azurerm_federated_identity_credential azurerm_role_assignment",

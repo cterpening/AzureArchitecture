@@ -23,12 +23,8 @@ resource "azurerm_user_assigned_identity" "main" {
 resource "azurerm_monitor_diagnostic_setting" "main" {
   count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-azure-ddos-ip-protection"
-  target_resource_id         = azurerm_network_ddos_protection_plan.main.id
+  target_resource_id         = azurerm_virtual_network.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
-
-  enabled_log {
-    category_group = "allLogs"
-  }
 
   metric {
     category = "AllMetrics"
