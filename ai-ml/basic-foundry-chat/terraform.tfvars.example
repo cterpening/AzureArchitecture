@@ -1,0 +1,3 @@
+# Replace with a globally unique prefix.
+prefix   = "examplechat01"
+location = "eastus2"

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foundry knowledge chat</title></head>
+<body>
+<main>
+<h1>Ask the knowledge index</h1>
+<form method="post">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <label for="question">Question</label><br>
+  <textarea id="question" name="question" rows="5" cols="55" maxlength="2000" required></textarea><br>
+  <button type="submit">Ask</button>
+  <button type="submit" name="action" value="reset" formnovalidate>Start a new conversation</button>
+</form>
+{% if reply %}<h2>Reply</h2><div style="white-space:pre-wrap">{{ reply }}</div>{% endif %}
+</main>
+</body>
+</html>
