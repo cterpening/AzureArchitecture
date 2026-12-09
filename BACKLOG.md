@@ -6,7 +6,7 @@ Reviewed December 9, 2026. All 276 catalogued starter folders have Terraform and
 
 The private inventory tracks 505 English Architecture Center pages. Of 207 concrete scenarios, 44 have a confirmed starter relationship in both languages. **163 scenarios remain**. For **117**, the review identified related code and named the missing capability. For **46**, it found no starter implementing the article’s workflow. [Full list of articles with no matching starter](catalog/architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](catalog/architecture-center-coverage.md#implementation-comparisons)
 
-The December 9 review also identified existing platform code for Maximo and blue-green AKS deployments. Threat mapping is tracked as guidance, with a [worksheet for assessing an existing environment](security/threat-mapping.md).
+The December 9 review identified existing OpenShift platform code for Maximo. The [blue-green AKS starter](disaster-recovery/aks-cross-region/BLUE_GREEN.md) now includes a tested promotion and rollback workflow. Threat mapping is tracked as guidance, with a [worksheet for assessing an existing environment](security/threat-mapping.md).
 
 ## Azure checks saved for a target environment
 
@@ -18,6 +18,8 @@ The December 9 review also identified existing platform code for Maximo and blue
 | Foundry chat and gateway | Identify a permitted Search index, test users, external app registration and candidate APIM subscription. Confirm regional model quota and a representative prompt set before a live comparison. [Hosted chat](ai-ml/basic-foundry-chat/README.md) · [External authentication](ai-ml/openai-apim-gateway/EXTERNAL_AUTH.md) |
 | Fabric data access | Identify the producer group, authorized Fabric workspace, lakehouse and connection. For the NetApp variant, provide a populated NFS path, non-root file identity, trusted certificate and standard-mode gateway with private connectivity. [Federated storage](data/microsoft-fabric-analytics/README.md) · [NetApp object access](storage/azure-netapp-files/OBJECT_ACCESS.md) |
 | MongoDB Atlas mirroring | Select the source collection, confirm change-stream post-images and retention, and identify the Fabric open mirror and the managed identity allowed to write its landing zone. [Mirror runbook](compute/azure-container-apps-jobs/examples/atlas-mirror/README.md) |
+| Quantum jobs | Identify the approved subscription, IonQ offering and cost limit for a live test submission. The direct client also runs against the local QDK simulator. [Quantum starter](compute/quantum-classical-integration/README.md) |
+| Cache-aside and blue-green AKS | Agree on allowed cache staleness and an outbox replay interval, and nominate the Entra API role and database admin group. For AKS, identify both private ingress addresses, trusted TLS certificate, DNS owner and application data rollback procedure. [Cache-aside](database/cache-aside-redis-postgresql/README.md) · [Blue-green AKS](disaster-recovery/aks-cross-region/BLUE_GREEN.md) |
 
 ## Decisions and dated rechecks
 
