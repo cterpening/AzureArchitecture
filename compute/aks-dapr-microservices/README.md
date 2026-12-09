@@ -36,7 +36,7 @@ Implements the [Microservices with Dapr on AKS](https://learn.microsoft.com/en-u
 | Container Registry | `cr<project><suffix>` | Standard SKU |
 | Service Bus Namespace | `sb-<project>-<env>-<suffix>` | Standard SKU |
 | Cosmos DB Account | `cosmos-<project>-<suffix>` | Serverless, SQL API |
-| Key Vault | `kv-<project>-<suffix>` | RBAC mode |
+| Key Vault | `kv-<project>-<suffix>` | RBAC mode. Bicep shortens names over 24 characters using a hash of the full name. |
 | Log Analytics | `log-<project>-<env>-<suffix>` | PerGB2018 |
 
 ## Prerequisites

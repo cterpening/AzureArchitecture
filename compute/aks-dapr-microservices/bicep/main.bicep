@@ -10,7 +10,7 @@ param environment string = 'dev'
 @description('Azure region')
 param location string = resourceGroup().location
 
-@description('Resource suffix for uniqueness')
+@description('Alphanumeric resource suffix for uniqueness. An empty value derives a suffix from the resource group.')
 param resourceSuffix string = uniqueString(resourceGroup().id)
 
 @description('Log retention in days')
@@ -37,12 +37,14 @@ var commonTags = {
   DataClassification: 'Internal'
 }
 
-var logAnalyticsName = 'log-${projectName}-${environment}-${resourceSuffix}'
-var acrName = 'cr${projectName}${resourceSuffix}'
-var aksName = 'aks-${projectName}-${environment}-${resourceSuffix}'
-var sbName = 'sb-${projectName}-${environment}-${resourceSuffix}'
-var cosmosName = 'cosmos-${projectName}-${resourceSuffix}'
-var keyVaultName = 'kv-${projectName}-${resourceSuffix}'
+var resolvedSuffix = empty(resourceSuffix) ? uniqueString(resourceGroup().id) : resourceSuffix
+var logAnalyticsName = 'log-${projectName}-${environment}-${resolvedSuffix}'
+var acrName = 'cr${projectName}${resolvedSuffix}'
+var aksName = 'aks-${projectName}-${environment}-${resolvedSuffix}'
+var sbName = 'sb-${projectName}-${environment}-${resolvedSuffix}'
+var cosmosName = 'cosmos-${projectName}-${resolvedSuffix}'
+var preferredVaultName = 'kv-${projectName}-${resolvedSuffix}'
+var keyVaultName = length(preferredVaultName) <= 24 ? preferredVaultName : 'kv-${take(projectName, 7)}-${uniqueString(preferredVaultName)}'
 
 // ---------------------------------------------------------------------------
 // Log Analytics
@@ -240,7 +242,7 @@ resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
 // ---------------------------------------------------------------------------
 
 resource aksDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
-  name: 'diag-aks-${resourceSuffix}'
+  name: 'diag-aks-${resolvedSuffix}'
   scope: aks
   properties: {
     workspaceId: logAnalytics.id
