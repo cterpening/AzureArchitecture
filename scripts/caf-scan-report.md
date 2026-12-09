@@ -1,18 +1,18 @@
 # CAF Compliance Scan Report
 
-**Generated:** 2026-12-08
+**Generated:** 2026-12-09
 
-**Patterns scanned:** 269
+**Patterns scanned:** 273
 
-269 / 269 starters passed the applicable source checks.
+273 / 273 starters passed the applicable source checks.
 
 This scan checks each starter's root Terraform module for tag keys, a managed identity declaration and a diagnostic setting. Resource-level tag coverage, target eligibility and operational telemetry require separate verification.
 
 | Check | Declared | Reviewed exceptions | Missing |
 |---|---:|---:|---:|
-| All six CAF tag keys | 269 | 0 | 0 |
-| Managed identity | 268 | 1 | 0 |
-| Diagnostic setting | 235 | 34 | 0 |
+| All six CAF tag keys | 273 | 0 | 0 |
+| Managed identity | 272 | 1 | 0 |
+| Diagnostic setting | 239 | 34 | 0 |
 
 ## Per-pattern results
 
@@ -105,6 +105,7 @@ This scan checks each starter's root Terraform module for tag keys, a managed id
 | `database/azure-sql-managed-instance-auto` | Declared | Declared | Declared |
 | `database/cosmos-db-postgresql` | Declared | Declared | Declared |
 | `database/cosmos-mongodb` | Declared | Declared | Declared |
+| `database/event-driven-redis-cosmos` | Declared | Declared | Declared |
 | `database/managed-redis` | Declared | Declared | Declared |
 | `database/mariadb` | Declared | Declared | Declared |
 | `database/mysql-flexible-ha` | Declared | Declared | Declared |
@@ -223,6 +224,7 @@ This scan checks each starter's root Terraform module for tag keys, a managed id
 | `networking/front-door-private-link` | Declared | Declared | Declared |
 | `networking/front-door-waf` | Declared | Declared | Declared |
 | `networking/hub-spoke-topology` | Declared | Declared | Declared |
+| `networking/ipv6-dual-stack` | Declared | Declared | Declared |
 | `networking/load-balancer-internal` | Declared | Declared | Declared |
 | `networking/nat-gateway-secure-egress` | Declared | Declared | Reviewed exception |
 | `networking/network-security-module` | Declared | Reviewed exception | Declared |
@@ -287,6 +289,8 @@ This scan checks each starter's root Terraform module for tag keys, a managed id
 | `web/static-web-apps-cdn` | Declared | Declared | Declared |
 | `web/static-web-apps-hybrid` | Declared | Declared | Declared |
 | `web/static-website` | Declared | Declared | Declared |
+| `web/wordpress-aks` | Declared | Declared | Declared |
+| `web/wordpress-app-service` | Declared | Declared | Declared |
 
 ## Reviewed identity exception
 

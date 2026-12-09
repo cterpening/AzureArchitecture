@@ -1,19 +1,19 @@
 {
   "bicep": "Bicep CLI version 0.49.2 (b34271ac51)",
-  "checkoutCommit": "e0c820a252b47d1708eda64a5b809868648817ee",
-  "checkedUtc": "2026-12-09T02:16:32+00:00",
+  "checkoutCommit": "3841ac4c9f42c45dca8bccea238fa0416d935f4a",
+  "checkedUtc": "2026-12-09T10:57:59+00:00",
   "mode": "Local compilation (--no-restore), ARM structural and parameter checks, and starter suites. No Azure deployment.",
   "summary": {
-    "files": 318,
-    "active": 311,
+    "files": 331,
+    "active": 324,
     "activeCompileFailures": 0,
     "activeStructuralFailures": 0,
     "legacyFragments": 7,
     "legacyCompileFailures": 7,
-    "checkedJsonSamples": 35,
+    "checkedJsonSamples": 37,
     "legacyJsonSamples": 1,
-    "suitesPassed": 26,
-    "suites": 26,
+    "suitesPassed": 31,
+    "suites": 31,
     "compilerWarningsAcrossInvocations": 105,
     "warningsByCode": {
       "BCP037": 1,
@@ -21,11 +21,11 @@
       "BCP081": 5,
       "BCP187": 1,
       "BCP318": 21,
-      "BCP334": 16,
+      "BCP334": 17,
       "adminusername-should-not-be-literal": 5,
       "no-hardcoded-env-urls": 10,
       "no-unnecessary-dependson": 2,
-      "no-unused-params": 34,
+      "no-unused-params": 33,
       "no-unused-vars": 7,
       "prefer-unquoted-property-names": 1,
       "use-resource-symbol-reference": 1
@@ -48,11 +48,19 @@
       "status": "passed"
     },
     {
+      "path": "ai-ml/openai-apim-gateway/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
       "path": "compute/batch-processing-azure-batch/bicep/tests/validate.py",
       "status": "passed"
     },
     {
       "path": "compute/functions-flex-consumption/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "database/event-driven-redis-cosmos/bicep/tests/validate.py",
       "status": "passed"
     },
     {
@@ -89,6 +97,10 @@
     },
     {
       "path": "networking/hub-spoke-topology/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "networking/ipv6-dual-stack/bicep/tests/validate.py",
       "status": "passed"
     },
     {
@@ -137,6 +149,14 @@
     },
     {
       "path": "web/static-website/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "web/wordpress-aks/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "web/wordpress-app-service/bicep/tests/validate.py",
       "status": "passed"
     }
   ],
@@ -414,8 +434,9 @@
       "path": "ai-ml/openai-apim-gateway/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
-      "warnings": {
-        "no-unused-params": 1
+      "warnings": {},
+      "samples": {
+        "parameters.example.json": "passed"
       },
       "structuralChecks": "passed"
     },
@@ -659,6 +680,22 @@
       "warnings": {
         "BCP334": 1
       },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/functions-flex-consumption/bicep/sci-example.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {
+        "BCP334": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/functions-flex-consumption/bicep/sci-storage.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
       "structuralChecks": "passed"
     },
     {
@@ -988,6 +1025,20 @@
     {
       "path": "database/cosmos-mongodb/bicep/main.bicep",
       "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "database/event-driven-redis-cosmos/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "database/event-driven-redis-cosmos/bicep/parameters.bicepparam",
+      "kind": "parameter-file",
       "compile": "passed",
       "warnings": {},
       "structuralChecks": "passed"
@@ -2070,6 +2121,16 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "networking/ipv6-dual-stack/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "samples": {
+        "parameters.example.json": "passed"
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "networking/load-balancer-internal/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -2697,6 +2758,62 @@
       "samples": {
         "parameters.example.json": "passed"
       },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/wordpress-aks/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/wordpress-aks/bicep/main.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/wordpress-aks/bicep/secret-access.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/wordpress-app-service/bicep/edge.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/wordpress-app-service/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/wordpress-app-service/bicep/main.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/wordpress-app-service/bicep/private-endpoint.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/wordpress-app-service/bicep/secret-access.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
       "structuralChecks": "passed"
     }
   ]

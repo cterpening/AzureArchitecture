@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "terraform": "1.13.5",
   "platform": "windows_amd64",
   "checker_sha256_lf": "2bca1d8651d75437446251da93e0b9cc416ac6de134a39ac5dd8767773364435",
@@ -18,17 +18,17 @@
   },
   "counts": {
     "fmt": {
-      "passed": 270
+      "passed": 274
     },
     "init": {
-      "passed": 270
+      "passed": 274
     },
     "validate": {
-      "passed": 270
+      "passed": 274
     },
     "mock": {
       "no-suite": 1,
-      "passed": 263,
+      "passed": 267,
       "partial": 6
     }
   },
@@ -426,39 +426,11 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "f8964a7ccd1f92d89b6caa784f4858eb7b21091095f63bcd8a21ab53fd7d5917",
+      "input_sha256": "07379a61a00438d4200792ccaae34f68b522a07bd5f4157493cbd49424a92d85",
       "diagnostics": [
         {
           "severity": "warning",
           "summary": "Argument is deprecated",
-          "detail": "`private_endpoint_network_policies_enabled` will be removed in favour of the property `private_endpoint_network_policies` in version 4.0 of the AzureRM Provider",
-          "file": "networking.tf",
-          "line": 20
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "cosmos-db.tf",
-          "line": 66
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "cosmos-db.tf",
-          "line": 90
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "The property `enable_https_traffic_only` has been superseded by `https_traffic_only_enabled` and will be removed in v4.0 of the AzureRM Provider.",
-          "file": "storage.tf",
-          "line": 12
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
           "detail": "The property `enable_https_traffic_only` has been superseded by `https_traffic_only_enabled` and will be removed in v4.0 of the AzureRM Provider.",
           "file": "storage.tf",
           "line": 12
@@ -483,27 +455,6 @@
           "detail": "`private_endpoint_network_policies_enabled` will be removed in favour of the property `private_endpoint_network_policies` in version 4.0 of the AzureRM Provider",
           "file": "networking.tf",
           "line": 20
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "cosmos-db.tf",
-          "line": 90
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "cosmos-db.tf",
-          "line": 66
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "The property `enable_https_traffic_only` has been superseded by `https_traffic_only_enabled` and will be removed in v4.0 of the AzureRM Provider.",
-          "file": "storage.tf",
-          "line": 12
         },
         {
           "severity": "warning",
@@ -543,9 +494,37 @@
         {
           "severity": "warning",
           "summary": "Argument is deprecated",
+          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
+          "file": "cosmos-db.tf",
+          "line": 90
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
           "detail": "The property `enable_https_traffic_only` has been superseded by `https_traffic_only_enabled` and will be removed in v4.0 of the AzureRM Provider.",
           "file": "storage.tf",
           "line": 12
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
+          "file": "cosmos-db.tf",
+          "line": 66
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "The property `enable_https_traffic_only` has been superseded by `https_traffic_only_enabled` and will be removed in v4.0 of the AzureRM Provider.",
+          "file": "storage.tf",
+          "line": 12
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`private_endpoint_network_policies_enabled` will be removed in favour of the property `private_endpoint_network_policies` in version 4.0 of the AzureRM Provider",
+          "file": "networking.tf",
+          "line": 20
         },
         {
           "severity": "warning",
@@ -578,13 +557,6 @@
         {
           "severity": "warning",
           "summary": "Argument is deprecated",
-          "detail": "`private_endpoint_network_policies_enabled` will be removed in favour of the property `private_endpoint_network_policies` in version 4.0 of the AzureRM Provider",
-          "file": "networking.tf",
-          "line": 20
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
           "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
           "file": "cosmos-db.tf",
           "line": 66
@@ -606,9 +578,93 @@
         {
           "severity": "warning",
           "summary": "Argument is deprecated",
+          "detail": "`private_endpoint_network_policies_enabled` will be removed in favour of the property `private_endpoint_network_policies` in version 4.0 of the AzureRM Provider",
+          "file": "networking.tf",
+          "line": 20
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
           "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
           "file": "cosmos-db.tf",
           "line": 66
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`private_endpoint_network_policies_enabled` will be removed in favour of the property `private_endpoint_network_policies` in version 4.0 of the AzureRM Provider",
+          "file": "networking.tf",
+          "line": 20
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
+          "file": "cosmos-db.tf",
+          "line": 90
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "The property `enable_https_traffic_only` has been superseded by `https_traffic_only_enabled` and will be removed in v4.0 of the AzureRM Provider.",
+          "file": "storage.tf",
+          "line": 12
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
+          "file": "cosmos-db.tf",
+          "line": 66
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
+          "file": "cosmos-db.tf",
+          "line": 66
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
+          "file": "cosmos-db.tf",
+          "line": 90
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "The property `enable_https_traffic_only` has been superseded by `https_traffic_only_enabled` and will be removed in v4.0 of the AzureRM Provider.",
+          "file": "storage.tf",
+          "line": 12
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`private_endpoint_network_policies_enabled` will be removed in favour of the property `private_endpoint_network_policies` in version 4.0 of the AzureRM Provider",
+          "file": "networking.tf",
+          "line": 20
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
+          "file": "cosmos-db.tf",
+          "line": 66
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
+          "file": "cosmos-db.tf",
+          "line": 90
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "The property `enable_https_traffic_only` has been superseded by `https_traffic_only_enabled` and will be removed in v4.0 of the AzureRM Provider.",
+          "file": "storage.tf",
+          "line": 12
         }
       ],
       "fmt": "passed",
@@ -620,7 +676,7 @@
       "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 3,
+        "passed": 4,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -775,17 +831,19 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "60990ac98b8a6a47f673e2d4fb2d94a418eab9a050137ef7f5ba6eeeda35da84",
+      "input_sha256": "aa88f099b8678006adc5d21acfead6754f6ac4fed42724aab56ff7f6bf2ce818",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
+        "azure/azapi": "1.15.0",
         "hashicorp/azurerm": "3.117.1",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 3,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -1782,7 +1840,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "0171fe71526df5427aa7996ae244d6e803f3af60a7a0de8e651c4060e9d96cb8",
+      "input_sha256": "ebf05b6c07e4560f0d20ce805f7fbd1d0a3021b9b9dbe7f2fecf9dc853d34cd3",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1792,7 +1850,7 @@
       "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 3,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -2722,6 +2780,28 @@
         "hashicorp/azurerm": "3.117.1"
       },
       "suite": "shared-workspace-contract",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 2,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "database/event-driven-redis-cosmos",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "550426a5cf3154fcef8736d3b2e5a457c3781b7fca2e4bcfdd74e37dbab45b1c",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "azure/azapi": "1.15.0",
+        "hashicorp/azurerm": "4.58.0"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -5856,6 +5936,27 @@
       }
     },
     {
+      "root": "networking/ipv6-dual-stack",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "15e8929114ca953638ef54cb8cb0932701461c9975d6289d29956b128ca4bbef",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "4.58.0"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 3,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
       "root": "networking/load-balancer-internal",
       "init": "passed",
       "validate": "passed",
@@ -7427,6 +7528,48 @@
       "providers": {
         "hashicorp/azurerm": "3.117.1",
         "hashicorp/random": "3.9.1"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 3,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "web/wordpress-aks",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "8128613053d9ff18ebe0e7b2e299cf5e39a1b75f1d71cda550743b3b5c7b7f4a",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "4.58.0"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 3,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "web/wordpress-app-service",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "7d815f1d93dd428ae7ec132989b5dd1822b0aec41e1e8ec1f0034bffe15c8aec",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "4.58.0"
       },
       "suite": "starter-specific",
       "mock_scope": "full-plan",

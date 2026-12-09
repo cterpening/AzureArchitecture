@@ -4,8 +4,8 @@
   "command": "terraform plan -input=false -lock=false -refresh=false -json -var-file=example.tfvars -out=example.tfplan",
   "conversion_check": "terraform show -json example.tfplan (in a temporary directory)",
   "scope": "Variable declarations and example values only. Resource/provider configuration and Azure deployment are excluded.",
-  "checked": 93,
-  "passed": 93,
+  "checked": 98,
+  "passed": 98,
   "roots": [
     {
       "root": "_template",
@@ -221,7 +221,7 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "4e45ed0d6bf116c106658febf89badfc6a1d60e9e800ef42be30c4d107c0e117"
+      "input_sha256": "373b923f7fe8eb9109070ad94213b206c4cdc30030f370e73cc32715a41c755c"
     },
     {
       "root": "ai-ml/cognitive-services",
@@ -264,6 +264,24 @@
       "unknown": [],
       "missing": [],
       "input_sha256": "6c5af0fceb3510b908315793c21e3e989d0d4b5ed17c396d9208543414e9d281"
+    },
+    {
+      "root": "ai-ml/openai-apim-gateway",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "apim_publisher_email",
+        "apim_publisher_name",
+        "enable_monitoring",
+        "environment",
+        "location",
+        "openai_location",
+        "project_name"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "71fff1c8d535609759bc67519e31ca66b3f86df46188829cd0c31635eade7ed4"
     },
     {
       "root": "ai-ml/openai-batch",
@@ -512,7 +530,7 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "3d6336e45215144a848c688483e3866c320681aff1428b02b17aeca343315ff0"
+      "input_sha256": "d10401a69b588946ed8a2e3150dd10efe5b90cd07b76f7a5efd19e12de6380e7"
     },
     {
       "root": "compute/service-fabric-managed",
@@ -698,6 +716,20 @@
       "unknown": [],
       "missing": [],
       "input_sha256": "c9d04c3ba5dae7271259b88aef4726df9b1c6a896781cae466c533ddf739ab85"
+    },
+    {
+      "root": "database/event-driven-redis-cosmos",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "api_audience",
+        "prefix",
+        "resource_group_name"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "dd4d9c2978653bf856c1b206dd33b871d95204ea6adb20e9a977b6c2a2c2f60d"
     },
     {
       "root": "database/mariadb",
@@ -1656,6 +1688,24 @@
       "input_sha256": "7207ededce7abe09d9f6e234c18aaf4730e0a22fe660d00326e568383f3cd22b"
     },
     {
+      "root": "networking/ipv6-dual-stack",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "enable_monitoring",
+        "environment",
+        "ipv4_cidr",
+        "ipv6_cidr",
+        "location",
+        "project_name",
+        "tags"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "7246f2d32d87093310a066a110c7362f9e36198809de4a9a9e5d77daeac0537b"
+    },
+    {
       "root": "networking/network-security-module",
       "status": "passed",
       "diagnostics": [],
@@ -2068,10 +2118,49 @@
       "unknown": [],
       "missing": [],
       "input_sha256": "dd3468c979ed92cd90a280fade9e6cd91edf1c0a49760ac722096e0a8d335ff1"
+    },
+    {
+      "root": "web/wordpress-aks",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "aks_oidc_issuer_url",
+        "cost_center",
+        "name_prefix",
+        "owner",
+        "private_endpoint_subnet_id",
+        "resource_group_name",
+        "vault_name"
+      ],
+      "runtime_inputs": [
+        "mysql_admin_password"
+      ],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "fa2a9943eba8ec2e9086d62a7b198c3b088d7b091edd742a188a9bfb1cf476fa"
+    },
+    {
+      "root": "web/wordpress-app-service",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "admin_email",
+        "bootstrap_vault_name",
+        "cost_center",
+        "name_prefix",
+        "owner",
+        "resource_group_name"
+      ],
+      "runtime_inputs": [
+        "mysql_admin_password"
+      ],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "0e483f1225b87c0074a5276724e9be39903effce7bca763595985fb37a8c470a"
     }
   ],
   "credential_scan": {
-    "terraform_files": 1744,
+    "terraform_files": 1760,
     "findings": [],
     "scope": "Literal credential-shaped provider arguments and nonempty secret-shaped input defaults."
   }
