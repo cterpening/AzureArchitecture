@@ -1,108 +1,22 @@
-# CAF Assessment — Azure Resource Graph
+# CAF assessment for Azure Resource Graph
 
-**Last assessed:** 2026-10-03
-**Pattern:** `governance/resource-graph/`
-**Source:** https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview
-**Origin:** azure-architecture-center
+Reviewed December 9, 2026 against the Terraform starter using AzureRM 5.16.0 and the Bicep shared query. The [migration runbook](../README.md) explains subscription selection, provider registration, state adoption and deletion behavior.
 
----
+| Area | Evidence in this starter | Target-environment check |
+| --- | --- | --- |
+| Reliability | Terraform's named incremental ARM deployment owns one saved VM inventory query. Bicep deploys the same query directly into its target resource group. Offline plans verify the query and both monitoring states. | Confirm the deployment record and query exist at the expected IDs. Run the saved query against the intended subscriptions. |
+| Security | Query results depend on the reader's Azure RBAC scope. Terraform optionally creates a user-assigned identity without granting roles. Terraform applies six CAF tags to the group, query, workspace and identity. | Confirm reader and deployment access, the selected subscription, and the workspace authentication and network settings. |
+| Cost | The optional workspace uses PerGB2018 with 30-day retention. The shared-query resource has no resource-scoped log export. | Check existing workspace ingestion, retention and downstream consumers before changing the monitoring flag. |
+| Operational excellence | The actual Terraform group address is `azurerm_resource_group.main`. Workspace and identity references use that group. The Terraform output identifies the ARM deployment. Bicep returns the query ID. | Verify the actual backend and workspace before changing providers. Use the subscription's Activity Log for deployment evidence under the platform's logging policy. |
+| Performance efficiency | The query filters virtual machines and projects name, location, resource group and tags before ordering by name. | Check results, paging and throttling under the intended reader identity and subscription scope. |
 
-## Overall Compliance
+Both new mock plans passed using Terraform 1.13.5 with AzureRM 3.117.1, 4.58.0 and 5.16.0 in isolated local configurations. Two Bicep snapshots verified the default and custom query names, regions, API and KQL. These checks used no existing Azure state or subscription. [Terraform tests](../tests/shared_query.tftest.hcl) · [Resource Graph overview](https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview)
 
-| Pillar | Status | Score |
-|---|---|---|
-| Reliability | ⚠️ Partial | 4/5 |
-| Security | ⚠️ Partial | 4/6 |
-| Cost Optimization | ✅ Compliant | 4/5 |
-| Operational Excellence | ✅ Compliant | 5/6 |
-| Performance Efficiency | ✅ Compliant | 4/4 |
+## Revision history
 
-**Overall:** ⚠️ Partial — 21/26 checks passed (~81%)
-
----
-
-## Reliability
-
-### ✅ Compliant
-- Log Analytics workspace deployed (`PerGB2018`, 30-day retention)
-- UAMI provisioned for identity operations
-- Diagnostic setting on the policy assignment resource
-- ARM template deployment for Resource Graph shared query (`Incremental` mode — safe re-runs)
-
-### ❌ Gaps
-- No alert on Resource Graph query failure or ARM deployment failure
-
----
-
-## Security
-
-### ✅ Compliant
-- UAMI (`id-resource-graph`) for least-privilege identity
-- All 6 CAF tags applied in `locals.tf`
-- Diagnostic setting with `allLogs` + `AllMetrics` on policy assignment
-
-### ❌ Gaps
-- `azurerm_resource_group.main` referenced in UAMI and Log Analytics blocks but RG declared as `azurerm_resource_group.this` — will fail at `terraform plan`
-- Diagnostic setting targets `azurerm_resource_group_policy_assignment.main` which is not defined in the visible code — potential dangling reference
-- No network isolation on Log Analytics (public ingest endpoint)
-
----
-
-## Cost Optimization
-
-### ✅ Compliant
-- Resource Graph is free up to 15 standard queries per second
-- Log Analytics on `PerGB2018`
-- `Incremental` deployment mode avoids full re-deployment cost on updates
-
-### ❌ Gaps
-- No consumption budget on the resource group
-
----
-
-## Operational Excellence
-
-### ✅ Compliant
-- Resource Graph shared query exported via ARM deployment output
-- Both resource group name and query deployment ID exposed via outputs
-- All 6 CAF tags applied
-- KQL query is readable and well-commented in the template
-
-### ❌ Gaps
-- `azurerm_resource_group.main` vs `.this` naming inconsistency — plan will fail
-
----
-
-## Performance Efficiency
-
-### ✅ Compliant
-- Resource Graph queries run server-side on the Azure backend
-- Shared queries are cached and reusable across teams without re-executing KQL
-- Log Analytics scales with ingestion volume
-
----
-
-## Remediation Plan
-
-| Priority | Gap | Fix |
-|---|---|---|
-| High | `azurerm_resource_group.main` does not exist | Rename UAMI, Log Analytics, and diag setting references to `azurerm_resource_group.this` |
-| High | Dangling diag setting target | Either define `azurerm_resource_group_policy_assignment.main` or point diag setting at the monitoring RG |
-| Medium | No consumption budget | Add `azurerm_consumption_budget_resource_group` with 80%/100% thresholds |
-
----
-
-## Revision History
+The first row records the October assessment of an earlier revision. The December review checked the current resource addresses and the removal of the old policy diagnostic setting.
 
 | Rev | Date | Author | Score | Changes |
 |---|---|---|---|---|
 | A | 2026-10-03 | IBM Bob | ~81% | Initial assessment. Resource Graph query deployment is well-structured; RG naming inconsistency and dangling diag target are the primary blockers. |
-
-_Add a new row each time the assessment is updated. Do not edit previous rows._
-
----
-
-## Notes
-
-- The ARM template deployment approach for `Microsoft.ResourceGraph/queries` is the correct workaround for the missing native Terraform resource — well done.
-- For production, consider adding additional KQL queries covering compliance state, untagged resources, and orphaned NICs/disks.
+| B | 2026-12-09 | Repository review | Scope-based evidence above | Verified the AzureRM upgrade and replaced historical remediation advice with the current ownership and migration checks. |
