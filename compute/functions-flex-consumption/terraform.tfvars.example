@@ -5,3 +5,5 @@ owner               = "platform-team"
 cost_center         = "CC-000"
 data_classification = "Internal"
 dotnet_version      = "11.0"
+# For the carbon intensity example, supply a globally unique ADLS account name.
+# sci_storage_account_name = "scimeasurementsexample01"

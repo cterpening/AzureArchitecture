@@ -25,6 +25,9 @@ param dotnetVersion string = '11.0'
 @description('Create Application Insights, Log Analytics and diagnostic settings.')
 param enableMonitoring bool = true
 
+@description('Globally unique ADLS account name for the Software Carbon Intensity example. Empty keeps the host-only configuration.')
+param sciStorageAccountName string = ''
+
 @minValue(30)
 @maxValue(730)
 param logRetentionDays int = 30
@@ -141,7 +144,9 @@ resource funcApp 'Microsoft.Web/sites@2024-04-01' = {
     siteConfig: {
       appSettings: concat([
         { name: 'AzureWebJobsStorage__accountName', value: storage.name }
-      ], enableMonitoring ? [
+      ], !empty(sciStorageAccountName) ? [
+        { name: 'SCI_STORAGE_BLOB_ENDPOINT', value: 'https://${sciStorageAccountName}.blob.${az.environment().suffixes.storage}' }
+      ] : [], enableMonitoring ? [
         { name: 'APPLICATIONINSIGHTS_CONNECTION_STRING', value: appInsights!.properties.ConnectionString }
       ] : [])
     }
@@ -171,3 +176,14 @@ resource funcDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-previ
 }
 
 output functionAppHostname string = funcApp.properties.defaultHostName
+
+module sciStorage './sci-storage.bicep' = if (!empty(sciStorageAccountName)) {
+  name: 'sci-storage'
+  params: {
+    accountName: sciStorageAccountName
+    location: location
+    tags: tags
+    principalId: funcApp.identity.principalId
+    functionId: funcApp.id
+  }
+}

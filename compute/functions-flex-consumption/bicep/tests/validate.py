@@ -30,6 +30,17 @@ def check(template):
     for resource_type in ("Microsoft.OperationalInsights/workspaces", "Microsoft.Insights/components", "Microsoft.Insights/diagnosticSettings"):
         assert resources[resource_type]["condition"] == "[parameters('enableMonitoring')]"
     assert "parameters('enableMonitoring')" in settings
+    assert template["parameters"]["sciStorageAccountName"]["defaultValue"] == ""
+    assert "SCI_STORAGE_BLOB_ENDPOINT" in settings and "sciStorageAccountName" in settings
+    nested = resources["Microsoft.Resources/deployments"]
+    assert "not(empty(parameters('sciStorageAccountName')))" in nested["condition"]
+    lake_template = nested["properties"]["template"]
+    storage = next(r for r in lake_template["resources"] if r["type"] == "Microsoft.Storage/storageAccounts")
+    assert storage["properties"]["isHnsEnabled"] and not storage["properties"]["allowSharedKeyAccess"]
+    assert lake_template["variables"]["names"] == ["measurements", "scores"]
+    grant = next(r for r in lake_template["resources"] if r["type"] == "Microsoft.Authorization/roleAssignments")
+    assert "blobServices/containers" in grant["scope"]
+    assert grant["properties"]["principalId"] == "[parameters('principalId')]"
 
 
 if __name__ == "__main__":

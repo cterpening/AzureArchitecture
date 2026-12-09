@@ -16,6 +16,9 @@ compute
 A Flex Consumption Function App is provisioned on a Linux FC1 plan. Application Insights (workspace-based) provides telemetry. Storage Account provides the deployment and trigger backend. System-assigned managed identity enables downstream RBAC access.
 
 ## Deployed Resources
+
+The [Software Carbon Intensity example](examples/carbon-intensity/README.md) adds an optional ADLS Gen2 measurement lake and a .NET 11 scoring function. The generic host works without the example. Both infrastructure formats expose the storage option, and the worker is published separately.
+
 | Resource | Description |
 |---|---|
 | `azurerm_service_plan` (FC1) | Flex Consumption plan |

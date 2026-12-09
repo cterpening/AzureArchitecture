@@ -63,11 +63,13 @@ resource "azurerm_function_app_flex_consumption" "main" {
     application_insights_connection_string = one(azurerm_application_insights.main[*].connection_string)
   }
 
-  app_settings = {
+  app_settings = merge({
     # AzureRM 4.58 uses the identity-based host connection when this key is empty.
     AzureWebJobsStorage              = ""
     AzureWebJobsStorage__accountName = azurerm_storage_account.main.name
-  }
+    }, var.sci_storage_account_name == null ? {} : {
+    SCI_STORAGE_BLOB_ENDPOINT = azurerm_storage_account.sci[0].primary_blob_endpoint
+  })
 }
 
 resource "azurerm_role_assignment" "host_storage" {

@@ -3,6 +3,9 @@
 ## Pattern #152
 
 ## Overview
+
+For the optional [carbon measurement workload](examples/carbon-intensity/README.md), an exporter submits a reporting window to an HTTP function. The function writes the raw measurement to ADLS Gen2, computes grams CO₂e per completed unit and stores a second record for reporting. The function identity has data access on the two dedicated containers.
+
 Flex Consumption combines the serverless billing model (pay per execution) with fast startup, controlled concurrency, and first-class VNet integration — filling the gap between Consumption and Premium plans.
 
 ## Component Diagram

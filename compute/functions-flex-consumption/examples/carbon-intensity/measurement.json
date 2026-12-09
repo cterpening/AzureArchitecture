@@ -1,0 +1,12 @@
+{
+  "workload": "invoice-api",
+  "windowStart": "2026-11-01T00:00:00Z",
+  "windowEnd": "2026-12-01T00:00:00Z",
+  "functionalUnit": "invoice processed",
+  "completedUnits": 400,
+  "embodiedGramsCo2e": 200,
+  "energy": [
+    { "kwh": 10, "gramsCo2ePerKwh": 100 },
+    { "kwh": 20, "gramsCo2ePerKwh": 400 }
+  ]
+}

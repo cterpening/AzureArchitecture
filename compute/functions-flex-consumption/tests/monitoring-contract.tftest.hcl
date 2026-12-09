@@ -5,6 +5,14 @@ run "default_monitoring" {
 
   assert {
     condition = (
+      length(azurerm_storage_account.sci) == 0 &&
+      !contains(keys(azurerm_function_app_flex_consumption.main.app_settings), "SCI_STORAGE_BLOB_ENDPOINT")
+    )
+    error_message = "The generic Flex host must keep the optional carbon measurement lake disabled."
+  }
+
+  assert {
+    condition = (
       azurerm_service_plan.flex.sku_name == "FC1" &&
       azurerm_function_app_flex_consumption.main.runtime_name == "dotnet-isolated" &&
       azurerm_function_app_flex_consumption.main.runtime_version == var.dotnet_version &&
@@ -20,6 +28,24 @@ run "default_monitoring" {
   assert {
     condition     = length(azurerm_log_analytics_workspace.main) == 1
     error_message = "Unexpected Log Analytics workspace plan for default_monitoring."
+  }
+}
+
+run "carbon_measurement_lake" {
+  command = plan
+  variables {
+    sci_storage_account_name = "scimeasurementsexample01"
+  }
+  assert {
+    condition = (
+      azurerm_storage_account.sci[0].is_hns_enabled &&
+      !azurerm_storage_account.sci[0].shared_access_key_enabled &&
+      toset(keys(azurerm_storage_container.sci)) == toset(["measurements", "scores"]) &&
+      toset(keys(azurerm_role_assignment.sci)) == toset(["measurements", "scores"]) &&
+      alltrue([for grant in azurerm_role_assignment.sci : grant.role_definition_name == "Storage Blob Data Contributor"]) &&
+      contains(keys(azurerm_function_app_flex_consumption.main.app_settings), "SCI_STORAGE_BLOB_ENDPOINT")
+    )
+    error_message = "The worker needs its lake endpoint and container-scoped grants for both measurement artifacts."
   }
 }
 
