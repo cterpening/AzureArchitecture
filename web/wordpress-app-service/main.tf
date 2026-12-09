@@ -114,9 +114,10 @@ resource "azurerm_linux_web_app" "site" {
     identity_ids = [azurerm_user_assigned_identity.site.id]
   }
   site_config {
-    always_on           = true
-    ftps_state          = "Disabled"
-    minimum_tls_version = "1.2"
+    vnet_route_all_enabled = var.route_all_traffic_via_vnet
+    always_on              = true
+    ftps_state             = "Disabled"
+    minimum_tls_version    = "1.2"
     application_stack {
       docker_registry_url = "https://mcr.microsoft.com"
       docker_image_name   = "appsvc/wordpress-debian-php:${var.image_tag}"
@@ -128,7 +129,6 @@ resource "azurerm_linux_web_app" "site" {
     WORDPRESS_ADMIN_PASSWORD = "@Microsoft.KeyVault(VaultName=${var.bootstrap_vault_name};SecretName=wordpress-admin-password)"
     WORDPRESS_ADMIN_EMAIL    = var.admin_email
     WORDPRESS_ADMIN_USER     = var.admin_user
-    WORDPRESS_TITLE          = var.site_title
     }, var.enable_front_door ? {
     AFD_ENABLED  = "true"
     AFD_ENDPOINT = azurerm_cdn_frontdoor_endpoint.site[0].host_name

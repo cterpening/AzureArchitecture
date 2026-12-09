@@ -62,6 +62,7 @@ class Templates(unittest.TestCase):
         self.assertNotIn("Microsoft.Insights/diagnosticSettings", types)
         props = next(r["properties"] for r in resources if r["type"] == "Microsoft.Web/sites")
         self.assertFalse(props["enabled"])
+        self.assertFalse(props["siteConfig"]["vnetRouteAllEnabled"])
         self.assertEqual(props["publicNetworkAccess"], "Disabled")
         self.assertTrue(props["httpsOnly"])
         self.assertTrue(props["siteConfig"]["linuxFxVersion"].endswith("wordpress-debian-php:8.4_20261119.5.tuxprod"))
@@ -87,7 +88,7 @@ class Templates(unittest.TestCase):
 
     def test_published_with_standby(self):
         resources = self.evaluate("param logAnalyticsWorkspaceId = '/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-logs/providers/Microsoft.OperationalInsights/workspaces/test'\n"
-                                  "param enableFrontDoor = true\nparam enableDatabaseHa = true\n"
+                                  "param routeAllTrafficViaVnet = true\nparam enableFrontDoor = true\nparam enableDatabaseHa = true\n"
                                   "param edgeAdminCidrs = ['192.0.2.12/32']\nparam siteEnabled = true\n"
                                   "param workerCount = 2\nparam backupRetentionDays = 14\n")
         by_type = {r["type"]: r for r in resources}
@@ -96,6 +97,7 @@ class Templates(unittest.TestCase):
         self.assertEqual({log["category"] for log in setting["logs"]}, {"AppServiceHTTPLogs", "AppServiceConsoleLogs"})
         self.assertEqual(by_type["Microsoft.Web/sites"]["tags"]["ManagedBy"], "Bicep")
         self.assertTrue(by_type["Microsoft.Web/sites"]["properties"]["enabled"])
+        self.assertTrue(by_type["Microsoft.Web/sites"]["properties"]["siteConfig"]["vnetRouteAllEnabled"])
         self.assertEqual(by_type["Microsoft.Web/serverfarms"]["sku"]["capacity"], 2)
         server = by_type["Microsoft.DBforMySQL/flexibleServers"]["properties"]
         self.assertEqual(server["backup"]["backupRetentionDays"], 14)

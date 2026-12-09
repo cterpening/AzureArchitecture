@@ -8,7 +8,7 @@ param adminEmail string
 param owner string
 param costCenter string
 param adminUser string = 'siteowner'
-param siteTitle string = 'WordPress'
+param routeAllTrafficViaVnet bool = false
 param location string = resourceGroup().location
 param imageTag string = '8.4_20261119.5.tuxprod'
 param networkCidr string = '10.40.0.0/24'
@@ -119,7 +119,6 @@ var settings = union(loadJsonContent('../wordpress-settings.json'), {
   WORDPRESS_ADMIN_PASSWORD: '@Microsoft.KeyVault(VaultName=${bootstrapVaultName};SecretName=wordpress-admin-password)'
   WORDPRESS_ADMIN_EMAIL: adminEmail
   WORDPRESS_ADMIN_USER: adminUser
-  WORDPRESS_TITLE: siteTitle
 }, enableFrontDoor ? { AFD_ENABLED: 'true', AFD_ENDPOINT: edge!.properties.hostName } : {})
 resource app 'Microsoft.Web/sites@2023-12-01' = {
   name: 'app-${namePrefix}'
@@ -136,6 +135,7 @@ resource app 'Microsoft.Web/sites@2023-12-01' = {
     keyVaultReferenceIdentity: identity.id
     siteConfig: {
       alwaysOn: true
+      vnetRouteAllEnabled: routeAllTrafficViaVnet
       linuxFxVersion: 'DOCKER|mcr.microsoft.com/appsvc/wordpress-debian-php:${imageTag}'
       ftpsState: 'Disabled'
       minTlsVersion: '1.2'

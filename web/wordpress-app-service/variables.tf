@@ -21,10 +21,6 @@ variable "admin_user" {
   type    = string
   default = "siteowner"
 }
-variable "site_title" {
-  type    = string
-  default = "WordPress"
-}
 variable "image_tag" {
   type    = string
   default = "8.4_20261119.5.tuxprod"
@@ -93,4 +89,10 @@ variable "log_analytics_workspace_id" {
   type        = string
   default     = null
   description = "Optional existing Log Analytics workspace to receive web requests and container console logs."
+}
+
+variable "route_all_traffic_via_vnet" {
+  type        = bool
+  default     = false
+  description = "Route Linux app traffic through the integration VNet when resolving secrets from a network-restricted Key Vault."
 }

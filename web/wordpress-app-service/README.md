@@ -1,5 +1,7 @@
 # WordPress on Azure App Service
 
+**Category:** Web. **Implementation status:** Private App Service and MySQL origin with optional protected Front Door ingress. Both Terraform and Bicep are locally validated.
+
 Run WordPress on a private Linux App Service with Azure Database for MySQL Flexible Server. Both entry points target an existing resource group and use the same WordPress container settings. The private install is suitable for validation before publishing through Front Door. [Microsoft architecture](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-app-service) · [Terraform](main.tf) · [Bicep](bicep/main.bicep) · [Network and credential flow](ARCHITECTURE.md)
 
 | Capability | Default and options |
@@ -15,14 +17,14 @@ Run WordPress on a private Linux App Service with Azure Database for MySQL Flexi
 
 Use a dedicated resource group in a region supporting the selected MySQL compute, App Service plan and, if enabled, Front Door Private Link. Choose a globally unique 3–15 character prefix starting with a lowercase letter and containing only lowercase letters and digits. The operator needs rights to deploy resources, create secret-level role assignments, and approve private endpoint connections.
 
-Create or select a Key Vault using Azure RBAC in that resource group. The vault must be reachable by App Service and by the identity provisioning secrets. If the vault is network-restricted, arrange private connectivity, DNS and App Service routing before enabling the site. Create these two enabled secrets using Key Vault's secure entry form or a secret manager. Keep a separate MySQL administrator password in your secret manager.
+Create or select a Key Vault using Azure RBAC in that resource group. The vault must be reachable by App Service and by the identity provisioning secrets. For a network-restricted vault, connect its private endpoint to the integration VNet and make the vault hostname resolve privately there. Set `route_all_traffic_via_vnet` / `routeAllTrafficViaVnet` to true. Provide a working outbound route for WordPress downloads and platform dependencies before enabling the site. [Network-restricted Key Vault references](https://learn.microsoft.com/en-us/azure/app-service/app-service-key-vault-references#access-network-restricted-vaults) Create these two enabled secrets using Key Vault's secure entry form or a secret manager. Keep a separate MySQL administrator password in your secret manager.
 
 | Secret | Use |
 | --- | --- |
 | `wordpress-db-password` | Generate 32–128 random ASCII letters, digits, hyphens or underscores. The bootstrap script installs this value for `wpapp`. |
-| `wordpress-admin-password` | A separate strong password for the first WordPress owner. `admin_user` / `adminUser` and the admin email select that account. |
+| `wordpress-admin-password` | Generate a separate random password of at least 32 letters, digits, underscores or hyphens for the first WordPress owner. The pinned image passes this value to its installation command without shell quoting. `admin_user` / `adminUser` and the admin email select that account. Use a login name containing only letters, digits, underscores or hyphens. |
 
-Plan for private operator access to the VNet over peering, VPN or a connected host. Verify the app, SCM and MySQL hostnames resolve through the linked private DNS zones from that host. Existing enterprise DNS may need forwarding. Application settings for WordPress persist some choices on first boot. Decide whether to use Front Door before installation. [WordPress image settings](https://github.com/Azure/wordpress-linux-appservice/blob/main/WordPress/wordpress_application_settings.md) · [Front Door integration](https://github.com/Azure/wordpress-linux-appservice/blob/main/WordPress/wordpress_afd_configuration.md)
+Plan for private operator access to the VNet over peering, VPN or a connected host. Verify the app, SCM and MySQL hostnames resolve through the linked private DNS zones from that host. A DNS zone link applies to a specific VNet. For a peered operator VNet, add a zone link or forward the relevant zones to your Azure DNS resolver. Application settings for WordPress persist some choices on first boot. Decide whether to use Front Door before installation. [WordPress image settings](https://github.com/Azure/wordpress-linux-appservice/blob/main/WordPress/wordpress_application_settings.md) · [Front Door integration](https://github.com/Azure/wordpress-linux-appservice/blob/main/WordPress/wordpress_afd_configuration.md)
 
 ## Preview and provision
 
@@ -55,7 +57,7 @@ After review, use `az deployment group create` with the same group and parameter
    ```powershell
    python scripts/bootstrap_database.py --host mysql-<prefix>.mysql.database.azure.com --ssl-ca <trusted-ca-bundle-path>
    ```
-2. Verify the two App Service Key Vault references resolved. Set `site_enabled = true` or `siteEnabled = true` and redeploy. Allow up to 15 minutes for first installation. Visit the private hostname from the connected host. Sign in, publish a test post and upload test media.
+2. Verify the two App Service Key Vault references resolved. Set `site_enabled = true` or `siteEnabled = true` and redeploy. Allow up to 15 minutes for first installation. Visit the private hostname from the connected host. Sign in, set the site title under **Settings > General**, publish a test post and upload test media. The pinned image initializes the title as **WordPress on Azure**.
 3. For Front Door, set the edge option and a trusted administrative CIDR before first boot, verify the managed connection targets this profile and app, then approve it on the App Service **Private endpoint connections** page. Wait for propagation. Verify the edge hostname serves the post, HTTPS redirection works, access to the direct app hostname from the internet fails, and administrative paths are reachable only from your configured address. The WAF also restricts `/wp-admin/admin-ajax.php`; test public plugin features before allowing traffic. [Front Door to private App Service](https://learn.microsoft.com/en-us/azure/frontdoor/standard-premium/how-to-enable-private-link-web-app)
 4. Restart the site and verify the post and uploaded media remain. Exercise a MySQL point-in-time restore to a separate server and validate the database before redirecting traffic. Database backups cover the database. Arrange and test separate backup of WordPress files and uploads. When rotating `wordpress-db-password`, update the database user with the bootstrap script and refresh the web app's Key Vault references in a maintenance window. Change an already-installed WordPress owner's password through WordPress.
 
@@ -78,4 +80,4 @@ bicep build bicep/main.bicep --stdout | Out-Null
 python bicep/tests/validate.py --bicep bicep -v
 ```
 
-December 9, 2026: Terraform 1.13.5 and AzureRM 4.58.0 passed formatting, backend-disabled initialization, validation and all three mock plans. Bicep 0.49.2 compiled the template. Python 3.13.14 passed two deployment snapshot tests and two database bootstrap tests. The bootstrap tests checked SQL scope and credential transport using a mock client. A live WordPress installation, Azure Private Link approval, DNS propagation and database failover were not exercised. The local Docker Linux daemon was unavailable.
+December 9, 2026: Terraform 1.13.5 and AzureRM 4.58.0 passed formatting, backend-disabled initialization, validation and all three mock plans. Bicep 0.49.2 compiled the template. Python 3.13.14 passed two deployment snapshot tests and two database bootstrap tests. The bootstrap tests checked SQL scope and credential transport using a mock client. A follow-up local container run installed the pinned Microsoft image against a disposable MySQL 8.4 server using a database-scoped account that required TLS. WordPress verified the site owner password, reported a negotiated SQL TLS cipher, and retained a new post after restart. Azure Key Vault reference resolution, Azure Private Link approval, DNS propagation and managed database failover still require a sandbox.

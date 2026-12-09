@@ -23,7 +23,7 @@ run "private_installation" {
     error_message = "The default must have CAF ownership metadata and opt-in diagnostic export."
   }
   assert {
-    condition     = !azurerm_linux_web_app.site.enabled && !azurerm_linux_web_app.site.public_network_access_enabled && azurerm_linux_web_app.site.https_only && length(azurerm_cdn_frontdoor_profile.site) == 0
+    condition     = !azurerm_linux_web_app.site.site_config[0].vnet_route_all_enabled && !azurerm_linux_web_app.site.enabled && !azurerm_linux_web_app.site.public_network_access_enabled && azurerm_linux_web_app.site.https_only && length(azurerm_cdn_frontdoor_profile.site) == 0
     error_message = "New installations must be stopped and private until bootstrapped."
   }
   assert {
@@ -42,6 +42,7 @@ run "private_installation" {
 run "published_with_standby" {
   command = plan
   variables {
+    route_all_traffic_via_vnet = true
     log_analytics_workspace_id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-logs/providers/Microsoft.OperationalInsights/workspaces/test"
     enable_front_door          = true
     edge_admin_cidrs           = ["192.0.2.12/32"]
@@ -55,7 +56,7 @@ run "published_with_standby" {
     error_message = "An existing workspace must receive site diagnostics."
   }
   assert {
-    condition     = azurerm_linux_web_app.site.enabled && azurerm_service_plan.site.worker_count == 2 && azurerm_mysql_flexible_server.site.high_availability[0].mode == "SameZone" && azurerm_mysql_flexible_server.site.backup_retention_days == 14
+    condition     = azurerm_linux_web_app.site.site_config[0].vnet_route_all_enabled && azurerm_linux_web_app.site.enabled && azurerm_service_plan.site.worker_count == 2 && azurerm_mysql_flexible_server.site.high_availability[0].mode == "SameZone" && azurerm_mysql_flexible_server.site.backup_retention_days == 14
     error_message = "The running variation must honor worker count, standby and backup preferences."
   }
   assert {
