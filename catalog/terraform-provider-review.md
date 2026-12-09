@@ -21,6 +21,8 @@ $review = Get-Content -Raw catalog/terraform-provider-compatibility.json | Conve
 $review.roots | Where-Object root -eq 'data/databricks-modern-analytics' | ConvertTo-Json -Depth 8
 ```
 
+The pinned-provider audit and the candidate audit ran in different Windows checkouts. Across 2,350 distinct tracked input files, 57 files in 16 roots had different line endings. Recomputing fingerprints after normalizing CRLF to LF matched for all 283 roots. Both reports retain the hashes of the bytes each run actually tested.
+
 ## Initial comparison at `6cb40fec`
 
 On December 9, 2026, **53 of 283 tracked Terraform roots passed validation** with the current provider releases. **46 roots also passed their mock suites**, six validated but failed during a mock plan, and the starter template has no plan suite. The other 230 roots failed native provider validation. These counts describe commit `6cb40fec`, before subsequent starter migrations.
