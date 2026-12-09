@@ -965,10 +965,10 @@
       },
       "verification": {
         "date": "2026-12-09",
-        "evidence_commit": "526d0ea90de0e5293c9af69a9e0357f4480465d6",
+        "evidence_commit": "dd5f1b667ee3671582dee66d7895c5274eeacd2a",
         "terraform_test": "web/moodle-netapp-files/tests/moodle.tftest.hcl",
         "bicep_test": "web/moodle-netapp-files/bicep/tests/validate.py",
-        "local_checks": "Four full Terraform mock plans and three Bicep snapshot cases. Two real Moodle 5.3.2 instances with PHP 8.4 and MySQL 8.4 exercised a course file across replicas with verified database TLS and a local shared volume.",
+        "local_checks": "Five Terraform plans and four Bicep cases verified default tags, overrides and opt-in metrics scoped to the MySQL server. Two Moodle 5.3.2 nodes with PHP 8.4 and MySQL 8.4 retrieved identical course-file bytes after the upload node stopped. The TLS hostname and missing NFS mount negative controls passed.",
         "sandbox_deployment": "not_verified"
       }
     },

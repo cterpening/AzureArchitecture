@@ -5641,9 +5641,9 @@ entries:
       terraform:
         status: offline_passed
         test_path: web/moodle-netapp-files/tests/moodle.tftest.hcl
-        evidence_commit: 526d0ea90de0e5293c9af69a9e0357f4480465d6
+        evidence_commit: dd5f1b667ee3671582dee66d7895c5274eeacd2a
       bicep:
         status: offline_passed
         test_path: web/moodle-netapp-files/bicep/tests/validate.py
-        evidence_commit: 526d0ea90de0e5293c9af69a9e0357f4480465d6
+        evidence_commit: dd5f1b667ee3671582dee66d7895c5274eeacd2a
       sandbox_deployment: not_verified

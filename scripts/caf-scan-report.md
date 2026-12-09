@@ -2,17 +2,17 @@
 
 **Generated:** 2026-12-09
 
-**Patterns scanned:** 278
+**Patterns scanned:** 279
 
-278 / 278 starters passed the applicable source checks.
+279 / 279 starters passed the applicable source checks.
 
 This scan checks each starter's root Terraform module for tag keys, a managed identity declaration and a diagnostic setting. Resource-level tag coverage, target eligibility and operational telemetry require separate verification.
 
 | Check | Declared | Reviewed exceptions | Missing |
 |---|---:|---:|---:|
-| All six CAF tag keys | 278 | 0 | 0 |
-| Managed identity | 277 | 1 | 0 |
-| Diagnostic setting | 246 | 32 | 0 |
+| All six CAF tag keys | 279 | 0 | 0 |
+| Managed identity | 278 | 1 | 0 |
+| Diagnostic setting | 247 | 32 | 0 |
 
 ## Per-pattern results
 
@@ -289,6 +289,7 @@ This scan checks each starter's root Terraform module for tag keys, a managed id
 | `web/azure-web-pubsub` | Declared | Declared | Declared |
 | `web/basic-web-application` | Declared | Declared | Declared |
 | `web/cdn-blob-static-site` | Declared | Declared | Declared |
+| `web/moodle-netapp-files` | Declared | Declared | Declared |
 | `web/multi-region-web-app` | Declared | Declared | Declared |
 | `web/signalr-realtime` | Declared | Declared | Declared |
 | `web/static-web-apps-cdn` | Declared | Declared | Declared |

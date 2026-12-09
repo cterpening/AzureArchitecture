@@ -228,3 +228,5 @@ The CI/CD change at `4827ad75` guards two conditional ARM references. The Dapr c
 ## 2026-12-09 | Arc data services | Refreshed
 
 The [controller starter](hybrid/arc-data-services/README.md) uses a registered custom location, a matching data extension profile and the stable 2026-01-01 API. The upgrade guide covers adopting the existing resource group. Seven Terraform plans, six Python tests, a Bicep parameter build, two accepted snapshots and two rejected fixtures passed. Both entry points also accepted the AKS Premium profile from Microsoft’s arcdata 1.5.44 distribution. Verify scheduling, volume provisioning and telemetry with the target cluster. No Azure deployment ran.
+
+The Moodle follow-up at `dd5f1b66` passed five Terraform plans and four Bicep cases, including scoped MySQL metrics, six CAF tags and caller overrides. Serving the uploaded file after the original node stopped, the failed TLS hostname check and the missing-mount boot check passed on the local stack. All 279 starters passed the CAF source checks.
