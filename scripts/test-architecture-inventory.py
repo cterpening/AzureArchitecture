@@ -236,9 +236,26 @@ class InventoryTests(unittest.TestCase):
         self.assertIn(f"**{len(expected)} articles**", table)
         for row in data["articles"]:
             if row["url"] in expected:
-                action = row["scenario_review"]["next_step"]
-                self.assertTrue(action.strip())
-                self.assertIn(action, table)
+                self.assertIn(row["scenario_review"]["next_step"], table)
+
+    def test_each_open_architecture_has_an_acceptance_check(self):
+        data = json.loads(inventory.INDEX.read_text(encoding="utf-8"))
+        report = inventory.coverage_table(data)
+        for row in data["articles"]:
+            if row["implementation"] == "planned":
+                with self.subTest(article=row["id"]):
+                    next_step = row["scenario_review"]["next_step"]
+                    self.assertTrue(next_step.strip())
+                    self.assertIn(next_step, report)
+
+    def test_data_factory_series_preserves_its_three_child_architectures(self):
+        data = json.loads(inventory.INDEX.read_text(encoding="utf-8"))
+        rows = {r["url"].rsplit("/", 1)[-1]: r for r in data["articles"] if "data-factory" in r["url"]}
+        series = rows["azure-data-factory-on-azure-landing-zones-index"]
+        self.assertEqual((series["kind"], series["implementation"]), ("guidance", "not_applicable"))
+        for slug in ("azure-data-factory-on-azure-landing-zones-baseline",
+                     "azure-data-factory-enterprise-hardened", "azure-data-factory-mission-critical"):
+            self.assertEqual(rows[slug]["kind"], "architecture")
 
 
 if __name__ == "__main__":

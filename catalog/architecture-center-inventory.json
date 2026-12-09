@@ -19,19 +19,19 @@
     "distinct_starter_folders": 277,
     "active_folders_with_entry_points": 277,
     "by_kind": {
-      "architecture": 207,
-      "guidance": 296,
+      "architecture": 206,
+      "guidance": 297,
       "navigation": 2
     },
     "browse_by_kind": {
-      "architecture": 165,
-      "guidance": 17
+      "architecture": 164,
+      "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 56,
+      "catalog_mapped": 58,
       "guidance_mapped": 7,
-      "not_applicable": 291,
-      "planned": 151
+      "not_applicable": 292,
+      "planned": 148
     },
     "catalog_status": {
       "custom": 152,
@@ -125,7 +125,8 @@
         "candidate_paths": [
           "ai-ml/azure-video-indexer"
         ],
-        "assessment": "Video Indexer provisions the service and storage. The scenario combines video computer vision with a separately trained Machine Learning model."
+        "assessment": "Video Indexer provisions the service and storage. The scenario combines video computer vision with a separately trained Machine Learning model.",
+        "next_step": "Feed timestamped video frames into a versioned model and join its predictions back to the correct segment. Check missing frames and retries on a short fixture."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -240,7 +241,8 @@
         "candidate_paths": [
           "ai-ml/aml-batch-inference"
         ],
-        "assessment": "The batch endpoint starter does not establish the private AKS online inference plane and controlled model promotion."
+        "assessment": "The batch endpoint starter does not establish the private AKS online inference plane and controlled model promotion.",
+        "next_step": "Release a versioned scoring image to a private AKS endpoint. Test readiness, model promotion and rollback with a deterministic input."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -287,7 +289,8 @@
           "ai-ml/azure-ai-foundry-agent-baseline",
           "ai-ml/aks-azure-ai-foundry"
         ],
-        "assessment": "The first provisions a workspace and models. The second uses AKS. Neither establishes the Foundry Agent Service and App Service chat workload across the landing-zone boundary."
+        "assessment": "The first provisions a workspace and models. The second uses AKS. Neither establishes the Foundry Agent Service and App Service chat workload across the landing-zone boundary.",
+        "next_step": "Connect the hosted chat app to an agent using its workload identity. Verify that an authorized call succeeds and an unassigned caller cannot invoke the agent."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -364,7 +367,8 @@
           "url": "https://github.com/Azure/azureml-examples/blob/082b64a04320c373075cd7c6a60fadae42564743/sdk/python/foundation-models/system/finetune/Llama-notebooks/text-classification/emotion-detection-llama.ipynb",
           "scope": "Azure ML notebook for fine-tuning a Llama text classifier.",
           "reviewed_on": "2026-12-09"
-        }
+        },
+        "next_step": "Start a custom document-model training job against a labeled fixture. Poll it through failure and success, then test publishing a specific trained version and extracting fields from a held-out document."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -432,7 +436,8 @@
         "candidate_paths": [
           "ai-ml/ai-search-vector-rag"
         ],
-        "assessment": "The Search service and model accounts do not implement the article's blob metadata extraction and indexing."
+        "assessment": "The Search service and model accounts do not implement the article's blob metadata extraction and indexing.",
+        "next_step": "Ingest blobs with custom metadata into the Foundry IQ source. Retrieve and cite a permitted file, then change its metadata and verify that a subsequent index run reflects the change."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -456,7 +461,8 @@
         "candidate_paths": [
           "security/azure-confidential-computing"
         ],
-        "assessment": "A confidential VM is one component. The controlled research environment, secure data ingress and governed researcher access are absent."
+        "assessment": "A confidential VM is one component. The controlled research environment, secure data ingress and governed researcher access are absent.",
+        "next_step": "Define a researcher role, controlled input area and approved results export. Test an allowed analysis and a rejected export of a source file using synthetic data."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -937,7 +943,8 @@
         "candidate_paths": [
           "ai-ml/multimodal-vision-language"
         ],
-        "assessment": "Image-capable model infrastructure does not deploy the image processing application and its orchestration."
+        "assessment": "Image-capable model infrastructure does not deploy the image processing application and its orchestration.",
+        "next_step": "Submit a test image, persist its processing result and replay the same upload. Verify a deterministic result and a recoverable processing failure."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -1012,7 +1019,8 @@
           "url": "https://github.com/microsoft/content-processing-solution-accelerator/blob/8204a917d8c118390cd0fd5e9066a9a75bd236a9/infra/main.bicep",
           "scope": "Subscription deployment for the content-processing accelerator.",
           "reviewed_on": "2026-12-09"
-        }
+        },
+        "next_step": "Route a short document and media clip through the appropriate extractors. Verify that both outputs retain source identity and can resume after a failed stage."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -1041,7 +1049,8 @@
           "url": "https://github.com/microsoft/Multi-Agent-Custom-Automation-Engine-Solution-Accelerator/blob/d5d6cc834b5e7de7dc175a53c93d627c6875c04d/infra/avm/main.bicep",
           "scope": "Bicep deployment for the multi-agent automation accelerator.",
           "reviewed_on": "2026-12-09"
-        }
+        },
+        "next_step": "Run a representative task through two specialist agents with a persisted handoff. Verify that a retry and a denied approval cannot repeat an external action."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -1111,7 +1120,8 @@
         "candidate_paths": [
           "data/databricks-delta-lake"
         ],
-        "assessment": "The lakehouse configuration does not orchestrate the training, tracking and deployment of machine learning workloads."
+        "assessment": "The lakehouse configuration does not orchestrate the training, tracking and deployment of machine learning workloads.",
+        "next_step": "Track a reproducible training run, register its artifact and compare a promoted model with the prior version using held-out data."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -1833,7 +1843,8 @@
         "candidate_paths": [
           "data/microsoft-fabric-analytics"
         ],
-        "assessment": "A capacity and companion storage do not implement regional recovery of the data platform landing zone and workloads."
+        "assessment": "A capacity and companion storage do not implement regional recovery of the data platform landing zone and workloads.",
+        "next_step": "Recover a synthetic dataset and its processing configuration into a second-region profile. Record recovery time, latest consistent watermark and duplicate counts."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2123,7 +2134,8 @@
         "candidate_paths": [
           "data/azure-data-factory"
         ],
-        "assessment": "Factory provisioning does not supply the hardened network and self-hosted integration runtime topology."
+        "assessment": "Factory provisioning does not supply the hardened network and self-hosted integration runtime topology.",
+        "next_step": "Add the private endpoints and self-hosted integration runtime configuration. Verify network routes, DNS resolution and a source-to-storage copy with public access disabled."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2147,7 +2159,8 @@
         "candidate_paths": [
           "data/data-factory-etl"
         ],
-        "assessment": "The baseline pipeline resources do not supply the complete resilient, mission-critical Data Factory design."
+        "assessment": "The baseline pipeline resources do not supply the complete resilient, mission-critical Data Factory design.",
+        "next_step": "Recreate the pipeline in a recovery region and replay from a saved watermark. Verify row counts and capture the last record recovered."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2171,7 +2184,8 @@
         "candidate_paths": [
           "data/etl-data-factory-synapse"
         ],
-        "assessment": "The sample provisions Data Factory and Synapse rather than the article's self-hosted source ingestion and Databricks medallion processing."
+        "assessment": "The sample provisions Data Factory and Synapse rather than the article's self-hosted source ingestion and Databricks medallion processing.",
+        "next_step": "Route a small SQL source through Data Factory and Databricks bronze, silver and gold layers. Check row counts, deduplication and the final SQL serving table."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2188,18 +2202,9 @@
       ],
       "catalog_ids": [],
       "id": "aac-d38f2399-214e-9762-a9f9-c8230afa7e68",
-      "kind": "architecture",
-      "scenario_review": {
-        "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/azure-data-factory-on-azure-landing-zones-index",
-        "outcome": "related_only",
-        "candidate_paths": [
-          "data/azure-data-factory"
-        ],
-        "assessment": "The article introduces a family of landing-zone designs. A standalone factory cannot cover the family."
-      },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "kind": "guidance",
+      "scope_note": "Microsoft introduces a medallion lakehouse design series and links to three separate architectures for baseline implementation, enterprise hardening and mission-critical uplift. The inventory tracks and tests each of those designs independently.",
+      "implementation": "not_applicable"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/cache-aside-azure-managed-redis-postgresql",
@@ -2268,7 +2273,8 @@
         "candidate_paths": [
           "data/microsoft-fabric-analytics"
         ],
-        "assessment": "The capacity and storage are present. The Fabric medallion warehouse and its DataOps pipelines are absent."
+        "assessment": "The capacity and storage are present. The Fabric medallion warehouse and its DataOps pipelines are absent.",
+        "next_step": "Promote versioned Fabric warehouse changes through two environments and run a data-quality gate. Reject an incompatible schema change before publication."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2347,7 +2353,8 @@
           "url": "https://github.com/Azure/mongodb-atlas-landing-zone-accelerator/blob/aa922127ea1035a13dcc4a6a4af4eb1a63c31ba4/main.privateendpoint.tf",
           "scope": "Terraform for the Atlas private endpoint and its Azure connection.",
           "reviewed_on": "2026-12-09"
-        }
+        },
+        "next_step": "Plan an Atlas cluster and Azure Private Link connection with the two providers. With an authorized Atlas project, verify private DNS, client access and loss of public connectivity."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2371,7 +2378,8 @@
         "candidate_paths": [
           "database/managed-redis"
         ],
-        "assessment": "Provisioning a cache does not implement Azure SQL write-through behavior or provision the article's Managed Redis resource."
+        "assessment": "Provisioning a cache does not implement Azure SQL write-through behavior or provision the article's Managed Redis resource.",
+        "next_step": "Write through SQL to Azure Managed Redis. Test a failed cache update, concurrent writers and whether subsequent reads converge on the committed SQL value."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2424,25 +2432,45 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "catalog-data-cosmos-db-serverless"
+      ],
       "id": "aac-aee5446e-9377-e1fc-c5d7-2c8dee53aac5",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-out-box-cosmos",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "data/cosmos-db-serverless"
         ],
-        "assessment": "A Cosmos DB account and containers do not provide the transactionally written outbox and its publishing worker.",
+        "assessment": "Contact changes and their outbox events commit in one Cosmos DB transaction. A change-feed worker builds ordered Service Bus messages and an idempotent projection rejects gaps and recovers duplicates. The producer is a CLI. Live Functions checkpointing and Service Bus delivery remain to be verified.",
         "upstream_example": {
           "url": "https://github.com/Azure-Samples/transactional-outbox-pattern/blob/a32e372df2fe4bd1b175df3b1cd30f21bc4ce7a7/Contacts.Infrastructure/Context/CosmosContainerContext.cs",
           "scope": "Cosmos DB implementation of the transactional batch.",
           "reviewed_on": "2026-12-09"
+        },
+        "verified_implementation": {
+          "catalog_id": "catalog-data-cosmos-db-serverless",
+          "terraform": [
+            "data/cosmos-db-serverless/outbox.tf"
+          ],
+          "bicep": [
+            "data/cosmos-db-serverless/bicep/outbox.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "2190729657e7a63a0c82a8898dac60e095dd7f0a",
+          "terraform_test": "data/cosmos-db-serverless/tests/outbox.tftest.hcl",
+          "bicep_test": "data/cosmos-db-serverless/bicep/tests/validate.py",
+          "local_checks": "Six Terraform plans, four Bicep scenarios and nine application tests. Five used the Cosmos DB emulator with SDK 4.17.1. Tests used actual Service Bus SDK AMQP messages and simulated loss of a send acknowledgement.",
+          "sandbox_deployment": "not_verified"
         }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/combine-relational-nosql",
@@ -2462,7 +2490,8 @@
         "candidate_paths": [
           "database/sql-managed-instance"
         ],
-        "assessment": "An individual relational database starter does not implement the routed SQL and Cosmos DB application data paths."
+        "assessment": "An individual relational database starter does not implement the routed SQL and Cosmos DB application data paths.",
+        "next_step": "Route a transactional write and a document lookup to their respective stores. Verify propagation, missing references and retry behavior against local data."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2532,7 +2561,8 @@
         "candidate_paths": [
           "storage/storage-lifecycle-mgmt"
         ],
-        "assessment": "Lifecycle rules change blob tiers. They do not implement the change-feed replication path between distinct stores."
+        "assessment": "Lifecycle rules change blob tiers. They do not implement the change-feed replication path between distinct stores.",
+        "next_step": "Replay creates, overwrites and deletes into a separate store from a saved change-feed cursor. Verify the replica after restart and duplicate delivery."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2570,7 +2600,8 @@
         "candidate_paths": [
           "ai-ml/ai-document-intelligence"
         ],
-        "assessment": "The Document Intelligence resource does not deploy the AI Builder and Power Automate image text extraction flow."
+        "assessment": "The Document Intelligence resource does not deploy the AI Builder and Power Automate image text extraction flow.",
+        "next_step": "Package a Power Automate flow invoking AI Builder OCR. Replay a legible image and an unreadable image and verify the output and review route."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2594,7 +2625,8 @@
         "candidate_paths": [
           "networking/agic-aks"
         ],
-        "assessment": "The starter uses the Application Gateway ingress controller. The article requires Application Gateway for Containers and tenant-aware Gateway API routing."
+        "assessment": "The starter uses the Application Gateway ingress controller. The article requires Application Gateway for Containers and tenant-aware Gateway API routing.",
+        "next_step": "Deploy Gateway API routes for two tenant namespaces with distinct hostname and reference permissions. Test routing and verify access does not cross the tenant boundary."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2618,7 +2650,8 @@
         "candidate_paths": [
           "networking/front-door-private-link"
         ],
-        "assessment": "Front Door private origins are present in isolation. No AKS Gateway API ingress with the illustrated end-to-end TLS path was located."
+        "assessment": "Front Door private origins are present in isolation. No AKS Gateway API ingress with the illustrated end-to-end TLS path was located.",
+        "next_step": "Join the Front Door private origin to an AKS Gateway API listener. Verify hostname and certificate checks at each hop and exercise an unhealthy origin."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2642,7 +2675,8 @@
         "candidate_paths": [
           "data/microsoft-fabric-analytics"
         ],
-        "assessment": "The starter creates capacity and companion storage. It does not deploy the enterprise BI workloads and semantic models."
+        "assessment": "The starter creates capacity and companion storage. It does not deploy the enterprise BI workloads and semantic models.",
+        "next_step": "Build a semantic model and report on a small Fabric dataset. Reconcile measures with source totals and verify row-level visibility for two roles."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2711,7 +2745,8 @@
         "candidate_paths": [
           "web/api-management-developer-portal"
         ],
-        "assessment": "An API gateway or developer portal alone does not deploy the travel company's legacy web application modernization flow."
+        "assessment": "An API gateway or developer portal alone does not deploy the travel company's legacy web application modernization flow.",
+        "next_step": "Expose a legacy travel operation through a versioned API. Verify transformation of a representative booking, rejected input and a back-end failure."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2735,7 +2770,8 @@
         "candidate_paths": [
           "compute/azure-red-hat-openshift"
         ],
-        "assessment": "The ARO foundation has disjoint cluster and VNet networks, adjustable worker sizing and a tested preflight for OpenShift rollout and RWO/RWX storage claims. Installing the licensed MAS operators, chosen applications, database, SSO and recovery configuration remains open. See compute/azure-red-hat-openshift/MAXIMO.md."
+        "assessment": "The ARO foundation has disjoint cluster and VNet networks, adjustable worker sizing and a tested preflight for OpenShift rollout and RWO/RWX storage claims. Installing the licensed MAS operators, chosen applications, database, SSO and recovery configuration remains open. See compute/azure-red-hat-openshift/MAXIMO.md.",
+        "next_step": "Use the checked-in readiness preflight with the chosen MAS release. A licensed tenant is needed to install the selected application and verify SSO, storage and recovery."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2759,7 +2795,8 @@
         "candidate_paths": [
           "web/azure-app-service-environment"
         ],
-        "assessment": "An isolated environment is present. The candidate does not implement the article's full secured application and gateway ingress path."
+        "assessment": "An isolated environment is present. The candidate does not implement the article's full secured application and gateway ingress path.",
+        "next_step": "Route a test application through the gateway to the isolated environment. Verify permitted ingress, private dependency access and denial of direct public access."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2831,7 +2868,8 @@
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "The starter describes SAP hosting infrastructure. It does not deploy the article's production application, database and availability layout."
+        "assessment": "The starter describes SAP hosting infrastructure. It does not deploy the article's production application, database and availability layout.",
+        "next_step": "Plan the SAP application, Oracle database and availability layout. Verify service continuity and recovery with a supported SAP/Oracle installation and its owners."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2855,7 +2893,8 @@
         "candidate_paths": [
           "devops/azure-load-testing"
         ],
-        "assessment": "The load testing service starter does not implement the application performance model and iterative SRE workflow."
+        "assessment": "The load testing service starter does not implement the application performance model and iterative SRE workflow.",
+        "next_step": "Run a fixed workload through a local service, record latency and throughput, and compare measured behavior with an explicit capacity model."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2878,7 +2917,8 @@
         "candidate_paths": [
           "compute/azure-virtual-desktop"
         ],
-        "assessment": "The starter deploys a regional host pool. The article requires regional disaster recovery for host pools, user profiles and application access."
+        "assessment": "The starter deploys a regional host pool. The article requires regional disaster recovery for host pools, user profiles and application access.",
+        "next_step": "Model host pools, application groups and profile storage in two regions. Verify reconnection and profile consistency under a controlled regional failover."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2907,7 +2947,8 @@
           "url": "https://github.com/Azure/certlc/blob/042b69a7a4602bfe24550999c5aa0ef2f40d7aee/.runbook/runbook_v3.ps1",
           "scope": "PowerShell runbook for certificate lifecycle processing.",
           "reviewed_on": "2026-12-09"
-        }
+        },
+        "next_step": "Exercise issuance, renewal and version handoff against a local test CA, including a failed renewal. Check actual issuance policy with an authorized nonintegrated CA."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2931,7 +2972,8 @@
         "candidate_paths": [
           "data/microsoft-fabric-analytics"
         ],
-        "assessment": "The starter builds Azure platform resources, without the Fabric ingestion, warehouse and analytics workload in the article."
+        "assessment": "The starter builds Azure platform resources, without the Fabric ingestion, warehouse and analytics workload in the article.",
+        "next_step": "Load a small Fabric warehouse from staged source files. Reconcile facts and dimensions and rerun the load to check idempotency."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2983,7 +3025,8 @@
         "candidate_paths": [
           "data/databricks-delta-lake"
         ],
-        "assessment": "A Databricks Delta lake is a different platform from the article's greenfield Fabric lakehouse with Fabric-specific artifacts."
+        "assessment": "A Databricks Delta lake is a different platform from the article's greenfield Fabric lakehouse with Fabric-specific artifacts.",
+        "next_step": "Provision a Fabric lakehouse and run a versioned notebook across bronze, silver and gold. Verify duplicate handling and table lineage on a fixture."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3007,7 +3050,8 @@
         "candidate_paths": [
           "data/real-time-analytics-stream-analytics"
         ],
-        "assessment": "The starter processes an event stream with Stream Analytics. It does not implement the described Synapse lakehouse processing path."
+        "assessment": "The starter processes an event stream with Stream Analytics. It does not implement the described Synapse lakehouse processing path.",
+        "next_step": "Write a bounded stream to a Synapse lakehouse and query the persisted result. Replay a checkpoint with late and duplicate records."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3031,7 +3075,8 @@
         "candidate_paths": [
           "data/etl-data-factory-synapse"
         ],
-        "assessment": "An integration factory and Spark pool are present. The complete small-business warehouse, loading and consumption flow is absent."
+        "assessment": "An integration factory and Spark pool are present. The complete small-business warehouse, loading and consumption flow is absent.",
+        "next_step": "Load a dimension and fact table through the orchestration pipeline. Verify incremental updates, duplicate source rows and a representative reporting query."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3058,7 +3103,8 @@
         "candidate_paths": [
           "data/synapse-analytics-end-to-end"
         ],
-        "assessment": "The historical source now describes end-to-end Fabric analytics. The existing implementation creates Synapse resources."
+        "assessment": "The historical source now describes end-to-end Fabric analytics. The existing implementation creates Synapse resources.",
+        "next_step": "Follow one dataset from Fabric ingestion to its curated table and report. Verify lineage and matching totals across the stages."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3150,7 +3196,8 @@
         "candidate_paths": [
           "storage/netapp-cross-region"
         ],
-        "assessment": "The starter provisions Azure NetApp Files pools. Its topology does not implement the full file-share failover workflow, including the clients' regional cutover."
+        "assessment": "The starter provisions Azure NetApp Files pools. Its topology does not implement the full file-share failover workflow, including the clients' regional cutover.",
+        "next_step": "Capture the replication state of a test share, document failover and repoint a test client. Verify file contents, permissions and the failback point."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3202,7 +3249,8 @@
         "candidate_paths": [
           "storage/azure-netapp-files"
         ],
-        "assessment": "General NFS capacity does not deploy the Oracle database placement and storage design."
+        "assessment": "General NFS capacity does not deploy the Oracle database placement and storage design.",
+        "next_step": "Define separate Oracle data and log volumes with the intended mount options. Check storage visibility and database recovery in a supported Oracle environment."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3226,7 +3274,8 @@
         "candidate_paths": [
           "storage/azure-netapp-files"
         ],
-        "assessment": "The NetApp Files starter does not define SQL Server layout and integration for the article's workload."
+        "assessment": "The NetApp Files starter does not define SQL Server layout and integration for the article's workload.",
+        "next_step": "Map SQL data and log paths to the NetApp shares and define required identities. Verify database creation, backup and restore on a permitted SQL instance."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3293,7 +3342,8 @@
           "networking/front-door-waf",
           "networking/firewall-premium"
         ],
-        "assessment": "One starter uses Front Door WAF and the other deploys Azure Firewall. Neither implements their placement with Application Gateway in the same traffic path."
+        "assessment": "One starter uses Front Door WAF and the other deploys Azure Firewall. Neither implements their placement with Application Gateway in the same traffic path.",
+        "next_step": "Connect Application Gateway and Azure Firewall in the documented order. Trace a permitted request and a denied request and verify the return route."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3317,7 +3367,8 @@
         "candidate_paths": [
           "hybrid/arc-kubernetes"
         ],
-        "assessment": "Flux is configured for Arc-connected Kubernetes. The article covers GitOps management of AKS with Flux or Argo CD and the Git repository delivery flow."
+        "assessment": "Flux is configured for Arc-connected Kubernetes. The article covers GitOps management of AKS with Flux or Argo CD and the Git repository delivery flow.",
+        "next_step": "Sync a versioned app from Git into two cluster namespaces with Flux. Verify reconciliation after drift and rollback to a prior release commit."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3341,7 +3392,8 @@
         "candidate_paths": [
           "compute/aks-baseline"
         ],
-        "assessment": "The managed Azure AKS baseline differs from the hybrid AKS deployment and on-premises Azure Local platform."
+        "assessment": "The managed Azure AKS baseline differs from the hybrid AKS deployment and on-premises Azure Local platform.",
+        "next_step": "Define the baseline workload cluster on Azure Local with its identity, network and storage inputs. On supported hardware verify an isolated app can start, persist data and recover."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3365,7 +3417,8 @@
         "candidate_paths": [
           "hybrid/azure-stack-hci"
         ],
-        "assessment": "The Azure Local foundation does not deploy hybrid AKS and the associated workload cluster."
+        "assessment": "The Azure Local foundation does not deploy hybrid AKS and the associated workload cluster.",
+        "next_step": "Validate the Azure Local prerequisites and create the AKS cluster manifest. Use an authorized Azure Local instance to check workload scheduling and storage."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3389,7 +3442,8 @@
         "candidate_paths": [
           "storage/azure-file-sync"
         ],
-        "assessment": "The storage and sync service do not establish Active Directory Domain Services authentication for on-premises clients and the Azure share."
+        "assessment": "The storage and sync service do not establish Active Directory Domain Services authentication for on-premises clients and the Azure share.",
+        "next_step": "Configure the share with an AD DS identity, assign access and map it from a domain-joined on-premises client. Verify allowed and denied identities."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3505,7 +3559,8 @@
         "candidate_paths": [
           "reliability/availability-zones"
         ],
-        "assessment": "Zone-distributed VM infrastructure does not supply regional recovery for a multitier application and its data."
+        "assessment": "Zone-distributed VM infrastructure does not supply regional recovery for a multitier application and its data.",
+        "next_step": "Sequence database recovery before application failover. Run a synthetic transaction after cutover and verify the recovery watermark and rollback procedure."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3648,7 +3703,8 @@
         "candidate_paths": [
           "integration/service-bus-messaging"
         ],
-        "assessment": "Queues, topics and subscriptions are provisioned. The gateway and workflow integration with back-end systems and events are absent."
+        "assessment": "Queues, topics and subscriptions are provisioned. The gateway and workflow integration with back-end systems and events are absent.",
+        "next_step": "Wire one gateway request through the queue, back-end workflow and completion event. Test redelivery and a failed downstream call."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3685,7 +3741,8 @@
         "candidate_paths": [
           "industry/iot-hub-architecture"
         ],
-        "assessment": "An IoT Hub and Functions environment does not implement the article's private-network file-upload path."
+        "assessment": "An IoT Hub and Functions environment does not implement the article's private-network file-upload path.",
+        "next_step": "Stage the private storage and IoT endpoints, upload a small file and verify its completion notification. Check that the public client path fails."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3962,7 +4019,8 @@
         "candidate_paths": [
           "compute/batch-processing-azure-batch"
         ],
-        "assessment": "The starter uses Azure Batch pools. The article processes transactional batches with AKS and Service Bus."
+        "assessment": "The starter uses Azure Batch pools. The article processes transactional batches with AKS and Service Bus.",
+        "next_step": "Use a bounded Service Bus batch and a Kubernetes worker. Stop the worker mid-batch and verify completed transactions are preserved exactly once in the business store."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -4101,7 +4159,8 @@
         "candidate_paths": [
           "networking/dns-private-resolver"
         ],
-        "assessment": "Recursive private DNS resolution is present. Split-brain DNS additionally requires the internal and public views of the same namespace."
+        "assessment": "Recursive private DNS resolution is present. Split-brain DNS additionally requires the internal and public views of the same namespace.",
+        "next_step": "Create internal and public views for the same hostname. Query each from an appropriate client, check the returned address and verify the private record stays internal."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -4171,7 +4230,8 @@
         "candidate_paths": [
           "governance/azure-policy-initiatives"
         ],
-        "assessment": "A policy initiative is present. The scenario requires the article's full VM compliance evaluation and remediation flow."
+        "assessment": "A policy initiative is present. The scenario requires the article's full VM compliance evaluation and remediation flow.",
+        "next_step": "Define a VM policy and remediation assignment. Evaluate compliant and noncompliant fixtures and check how the remediation identity is scoped."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -4310,7 +4370,8 @@
         "candidate_paths": [
           "devops/cicd-pipeline-azure-devops"
         ],
-        "assessment": "The DevOps starter deploys App Service. The reference uses an AKS delivery pipeline with container artifacts and Kubernetes release stages."
+        "assessment": "The DevOps starter deploys App Service. The reference uses an AKS delivery pipeline with container artifacts and Kubernetes release stages.",
+        "next_step": "Build an image once, promote its digest through staged Kubernetes releases and test rollback after a failed readiness probe."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -4333,7 +4394,8 @@
         "candidate_paths": [
           "compute/aks-baseline"
         ],
-        "assessment": "A secured cluster is present. A verified implementation of the article's application cluster firewall rules and outbound path was not identified."
+        "assessment": "A secured cluster is present. A verified implementation of the article's application cluster firewall rules and outbound path was not identified.",
+        "next_step": "Route test workload egress through Azure Firewall. Verify required cluster dependencies remain reachable and a disallowed destination is denied."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -4581,7 +4643,8 @@
         "candidate_paths": [
           "hpc/cyclecloud-slurm"
         ],
-        "assessment": "A Slurm host or cluster is one HPC deployment option. The broad article includes additional workload, scheduler, networking and storage choices."
+        "assessment": "A Slurm host or cluster is one HPC deployment option. The broad article includes additional workload, scheduler, networking and storage choices.",
+        "next_step": "Choose a representative scheduler and storage profile for one workload, run a small parallel job and compare its outputs with a serial reference."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -4787,7 +4850,8 @@
         "candidate_paths": [
           "compute/aks-secure-baseline-pci"
         ],
-        "assessment": "The hardened cluster does not provide the article's integrated DevSecOps build, image checks, policy and deployment workflow."
+        "assessment": "The hardened cluster does not provide the article's integrated DevSecOps build, image checks, policy and deployment workflow.",
+        "next_step": "Build and scan a fixture image, evaluate its admission policy and publish the approved digest. Verify a policy failure prevents promotion."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -5026,7 +5090,8 @@
         "candidate_paths": [
           "industry/connected-factory-iiot"
         ],
-        "assessment": "Connected-factory Azure resources are related. The end-to-end industrial edge, connectivity and data architecture is broader than this starter."
+        "assessment": "Connected-factory Azure resources are related. The end-to-end industrial edge, connectivity and data architecture is broader than this starter.",
+        "next_step": "Connect a synthetic industrial data source through an edge gateway to the cloud pipeline. Verify offline buffering, replay order and measurements after reconnect."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -5776,7 +5841,8 @@
         "candidate_paths": [
           "networking/front-door-waf"
         ],
-        "assessment": "The starter secures a web origin; the article's mission-critical content delivery and failure-handling design is broader."
+        "assessment": "The starter secures a web origin; the article's mission-critical content delivery and failure-handling design is broader.",
+        "next_step": "Exercise cacheable and uncached requests against two origin stamps. Verify behavior when an origin fails and when a new asset version is released."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -5799,7 +5865,8 @@
         "candidate_paths": [
           "networking/front-door-private-link"
         ],
-        "assessment": "The private origin configuration does not deploy the complete mission-critical global HTTP ingress and redundant deployment stamps."
+        "assessment": "The private origin configuration does not deploy the complete mission-critical global HTTP ingress and redundant deployment stamps.",
+        "next_step": "Place two independently deployable origin stamps behind the global ingress. Verify health-based removal, recovered traffic and session behavior."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -5900,7 +5967,8 @@
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "The SAP starter does not implement the article's internet ingress and egress design across SAP tiers."
+        "assessment": "The SAP starter does not implement the article's internet ingress and egress design across SAP tiers.",
+        "next_step": "Define ingress and egress routes separately for the SAP web, application and database tiers. Verify permitted flows against the SAP team’s approved endpoints."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -5923,7 +5991,8 @@
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "Generic SAP infrastructure does not establish the Windows NetWeaver application and database layout."
+        "assessment": "Generic SAP infrastructure does not establish the Windows NetWeaver application and database layout.",
+        "next_step": "Model Windows application-server and database placement, then validate instance discovery and failover using an entitled NetWeaver system."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -5946,7 +6015,8 @@
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "Generic SAP infrastructure does not establish the prescribed S/4HANA application and database layout."
+        "assessment": "Generic SAP infrastructure does not establish the prescribed S/4HANA application and database layout.",
+        "next_step": "Map supported S/4HANA application and database tiers to their availability boundaries. Verify takeover and application reconnection with the chosen licensed release."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -5969,7 +6039,8 @@
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "The starter does not deploy the article's complete SAP landscape and shared services."
+        "assessment": "The starter does not deploy the article's complete SAP landscape and shared services.",
+        "next_step": "Model development, test, production and shared services. Check isolation and which dependencies remain reachable during a production recovery exercise."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -6178,7 +6249,8 @@
           "url": "https://github.com/Azure-Samples/load-testing-jmeter-plugins/blob/8486ac78a006333799dad386f2a6b44ff15af34c/src/main/java/com/microsoft/eventhubplugin/EventHubPlugin.java",
           "scope": "Java source of the JMeter Event Hubs sampler.",
           "reviewed_on": "2026-12-09"
-        }
+        },
+        "next_step": "Build the JMeter plugin and run a small synthetic device test. Verify message shape, failed-send reporting and the workload identity’s send-only access."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -6203,7 +6275,8 @@
           "networking/traffic-manager",
           "networking/application-gateway-v2"
         ],
-        "assessment": "The individual traffic manager and application gateway starters do not assemble a cross-region gateway topology."
+        "assessment": "The individual traffic manager and application gateway starters do not assemble a cross-region gateway topology.",
+        "next_step": "Direct one hostname to two regional application gateways. Test probe failure, DNS TTL and restoration with one regional backend unavailable."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -6245,7 +6318,8 @@
         "candidate_paths": [
           "hybrid/arc-data-services"
         ],
-        "assessment": "The data controller foundation does not implement the paired Arc-enabled SQL managed instances and failover group."
+        "assessment": "The data controller foundation does not implement the paired Arc-enabled SQL managed instances and failover group.",
+        "next_step": "Configure the two Arc SQL managed instances and a failover group. Verify committed test data and client reconnection after a planned failover."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -6269,7 +6343,8 @@
         "candidate_paths": [
           "hybrid/arc-sql-server"
         ],
-        "assessment": "The scaffolding for Arc SQL Server does not demonstrate the article's full management path on registered on-premises SQL Server instances."
+        "assessment": "The scaffolding for Arc SQL Server does not demonstrate the article's full management path on registered on-premises SQL Server instances.",
+        "next_step": "Connect one approved non-Azure SQL Server and verify inventory, extension health and the expected management policy result."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -6293,7 +6368,8 @@
         "candidate_paths": [
           "storage/azure-file-sync"
         ],
-        "assessment": "The Azure share and sync group do not implement AD DS identity-based authorization for the file share."
+        "assessment": "The Azure share and sync group do not implement AD DS identity-based authorization for the file share.",
+        "next_step": "Apply AD DS share permissions and filesystem ACLs. Test read, write and denial on the same file using representative domain identities."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -6317,7 +6393,8 @@
         "candidate_paths": [
           "storage/azure-file-sync"
         ],
-        "assessment": "The starter covers the cloud sync endpoint. The enterprise private design also needs private endpoints, private DNS and the file-server access paths."
+        "assessment": "The starter covers the cloud sync endpoint. The enterprise private design also needs private endpoints, private DNS and the file-server access paths.",
+        "next_step": "Add private DNS and the Files and Sync endpoints required by the workflow. Check sync and SMB access from a private file server with public access disabled."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -6359,7 +6436,8 @@
         "candidate_paths": [
           "hybrid/azure-stack-hci"
         ],
-        "assessment": "The foundation does not configure three or four physical nodes, direct storage links and redundant top-of-rack switches."
+        "assessment": "The foundation does not configure three or four physical nodes, direct storage links and redundant top-of-rack switches.",
+        "next_step": "Document and validate the physical node-to-node storage links and redundant uplinks. Compare the intended port map with a supported hardware inventory and link-failure test."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -6388,7 +6466,8 @@
           "url": "https://github.com/Azure/RDS-Templates/blob/1d60e227b53cca5f808554382c32347d8a455e62/ARM-wvd-templates/HCI/QuickDeploy/CreateHciHostpoolQuickDeployTemplate.json",
           "scope": "ARM quickstart for creating an Azure Virtual Desktop host pool on Azure Local.",
           "reviewed_on": "2026-12-09"
-        }
+        },
+        "next_step": "Add host-pool registration for Azure Local session hosts. Verify broker registration, application launch and profile access on an authorized host."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -6412,7 +6491,8 @@
         "candidate_paths": [
           "networking/dns-private-resolver"
         ],
-        "assessment": "Resolver endpoints overlap, but the complete on-premises DNS forwarding, domain and hybrid topology has no verified mapping."
+        "assessment": "Resolver endpoints overlap, but the complete on-premises DNS forwarding, domain and hybrid topology has no verified mapping.",
+        "next_step": "Define the on-premises conditional forwarder and Azure inbound and outbound rulesets. Query a private Azure name and an on-premises name from opposite sides."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -6473,7 +6553,8 @@
         "candidate_paths": [
           "devops/azure-monitor-baseline"
         ],
-        "assessment": "General Azure Monitor resources do not deploy the hybrid agents, collection rules and host performance monitoring topology."
+        "assessment": "General Azure Monitor resources do not deploy the hybrid agents, collection rules and host performance monitoring topology.",
+        "next_step": "Attach the monitoring agent and a scoped data collection rule to a representative hybrid host. Verify that the agreed performance counters reach the intended workspace."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -6680,7 +6761,8 @@
         "candidate_paths": [
           "devops/cicd-pipeline-azure-devops"
         ],
-        "assessment": "The App Service pipeline does not implement the containerized Kubernetes CI/CD delivery sequence."
+        "assessment": "The App Service pipeline does not implement the containerized Kubernetes CI/CD delivery sequence.",
+        "next_step": "Build and promote one image digest to a Kubernetes test namespace. Verify rollout status, failed-image handling and redeployment of the previous digest."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -6925,7 +7007,8 @@
         "candidate_paths": [
           "networking/hub-spoke-topology"
         ],
-        "assessment": "A small hub-and-spoke baseline does not implement the routing and scale-unit assumptions of the massive-scale architecture."
+        "assessment": "A small hub-and-spoke baseline does not implement the routing and scale-unit assumptions of the massive-scale architecture.",
+        "next_step": "Model multiple Virtual WAN scale units, route propagation and address allocation. Compare the route model with provider limits before sizing a real estate."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -6949,7 +7032,8 @@
         "candidate_paths": [
           "networking/virtual-wan"
         ],
-        "assessment": "The starter provisions a virtual hub and connections. The integrated inspection and performance-optimized paths in the article are absent."
+        "assessment": "The starter provisions a virtual hub and connections. The integrated inspection and performance-optimized paths in the article are absent.",
+        "next_step": "Evaluate which traffic traverses the inspection path in each routing policy. Verify expected routes and latency for representative branch and spoke flows."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -7005,7 +7089,8 @@
           "url": "https://github.com/Azure/Secure-Cross-Tenant-Azure-App-Access-with-Private-Endpoints/blob/1dea1924347be5341048b931b44f862ea184b6cb/deploy/consumer.bicep",
           "scope": "Consumer-side private endpoint deployment for cross-tenant access.",
           "reviewed_on": "2026-12-09"
-        }
+        },
+        "next_step": "Separate provider and consumer deployment inputs. Test manual connection approval, consumer-side private DNS and denied access before approval."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -7101,7 +7186,8 @@
         "candidate_paths": [
           "networking/firewall-premium"
         ],
-        "assessment": "A managed Azure Firewall is a different design from a highly available pair of third-party network virtual appliances."
+        "assessment": "A managed Azure Firewall is a different design from a highly available pair of third-party network virtual appliances.",
+        "next_step": "Model a redundant NVA pair with health probes and symmetric return paths. Validate deterministic routing in fixtures, then test an actual licensed appliance failover."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -7146,7 +7232,8 @@
         "candidate_paths": [
           "networking/virtual-wan"
         ],
-        "assessment": "A virtual hub alone does not integrate Private Link DNS resolution and forwarding as described."
+        "assessment": "A virtual hub alone does not integrate Private Link DNS resolution and forwarding as described.",
+        "next_step": "Define the resolver rules and Private Link zone links. Trace private-endpoint DNS answers from a spoke and an on-premises client."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -7170,7 +7257,8 @@
         "candidate_paths": [
           "networking/private-endpoint-hub"
         ],
-        "assessment": "The starter does not create the article's single-region Virtual WAN workload and DNS resolution path."
+        "assessment": "The starter does not create the article's single-region Virtual WAN workload and DNS resolution path.",
+        "next_step": "Join a single-region workload spoke and its private endpoint to the hub DNS path. Verify the public hostname resolves to the expected private address."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -7194,7 +7282,8 @@
         "candidate_paths": [
           "networking/virtual-wan"
         ],
-        "assessment": "The starter does not provide the Virtual WAN hub extension and private DNS integration."
+        "assessment": "The starter does not provide the Virtual WAN hub extension and private DNS integration.",
+        "next_step": "Model the resolver in the hub extension VNet and the connected workload spokes. Verify forwarding for Azure private zones and on-premises domains."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -7382,7 +7471,8 @@
         "candidate_paths": [
           "networking/front-door-waf"
         ],
-        "assessment": "Front Door and WAF provide edge protection. The article's tested health-based failover between independent origins is outside this starter."
+        "assessment": "Front Door and WAF provide edge protection. The article's tested health-based failover between independent origins is outside this starter.",
+        "next_step": "Configure independent origins and health probes at Front Door. Check failure and restoration of each origin with a synthetic endpoint."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8040,7 +8130,8 @@
         "candidate_paths": [
           "ai-ml/aks-azure-ai-foundry"
         ],
-        "assessment": "A Kubernetes node pool is present. The dedicated GPU inference workload and drivers in the article have no confirmed implementation."
+        "assessment": "A Kubernetes node pool is present. The dedicated GPU inference workload and drivers in the article have no confirmed implementation.",
+        "next_step": "Add a GPU node pool and a workload requesting an accelerator. Verify scheduling constraints locally and actual driver/model inference on an approved GPU."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8173,7 +8264,8 @@
           "url": "https://github.com/Azure/ARO-Landing-Zone-Accelerator/blob/0a9bddd5785448604b3c47232ad969b06186a291/Scenarios/Secure-Baseline/bicep/04-ARO/main.bicep",
           "scope": "OpenShift cluster deployment from the secure landing-zone accelerator.",
           "reviewed_on": "2026-12-09"
-        }
+        },
+        "next_step": "Add the private cluster, network isolation and identity boundaries required for a representative financial workload. Validate the design against the institution’s actual controls."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8197,7 +8289,8 @@
         "candidate_paths": [
           "data/databricks-modern-analytics"
         ],
-        "assessment": "The workspace and data lake are present. The candidate does not ship the streaming Databricks processing and serving path."
+        "assessment": "The workspace and data lake are present. The candidate does not ship the streaming Databricks processing and serving path.",
+        "next_step": "Run a structured-streaming transformation with a durable checkpoint. Compare output for on-time, late and replayed events before publishing to the serving table."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8274,7 +8367,8 @@
         "candidate_paths": [
           "networking/expressroute-vpn-coexist"
         ],
-        "assessment": "The gateway coexistence starter omits a provisioned ExpressRoute circuit with private peering and a configured circuit connection."
+        "assessment": "The gateway coexistence starter omits a provisioned ExpressRoute circuit with private peering and a configured circuit connection.",
+        "next_step": "Define the circuit, private peering and gateway connection with explicit provider inputs. Verify BGP routes and failover with an authorized carrier circuit."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8377,7 +8471,8 @@
         "candidate_paths": [
           "networking/hub-spoke-topology"
         ],
-        "assessment": "The hub-and-spoke starter demonstrates peering. A verified implementation of the article's alternative spoke-to-spoke and VPN paths was not identified."
+        "assessment": "The hub-and-spoke starter demonstrates peering. A verified implementation of the article's alternative spoke-to-spoke and VPN paths was not identified.",
+        "next_step": "Exercise direct spoke-to-spoke peering and the documented transit alternative. Test route propagation, isolation and symmetric return paths."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8514,7 +8609,8 @@
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "The starter does not install and configure BW/4HANA on Linux with the article's application and database design."
+        "assessment": "The starter does not install and configure BW/4HANA on Linux with the article's application and database design.",
+        "next_step": "Define the supported Linux, storage and SAP BW/4HANA database topology. Run installation and recovery checks only with the approved media and landscape."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8538,7 +8634,8 @@
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "SAP infrastructure scaffolding does not install HANA on Linux or establish the prescribed database availability design."
+        "assessment": "SAP infrastructure scaffolding does not install HANA on Linux or establish the prescribed database availability design.",
+        "next_step": "Validate supported HANA VM sizing, Linux and data/log storage layout. Verify replication and takeover with an entitled HANA installation."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8574,7 +8671,8 @@
         "candidate_paths": [
           "disaster-recovery/backup-policy-vms"
         ],
-        "assessment": "A Recovery Services vault and VM policy do not implement immutable copies across subscriptions and regions or the recovery testing process."
+        "assessment": "A Recovery Services vault and VM policy do not implement immutable copies across subscriptions and regions or the recovery testing process.",
+        "next_step": "Model immutable backup copies across the required subscriptions and regions. Restore a synthetic dataset into an isolated environment and verify its checksum."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8727,7 +8825,8 @@
         "candidate_paths": [
           "ai-ml/azure-ai-foundry-agent-baseline"
         ],
-        "assessment": "The model and agent platform starter does not supply dynamic selection and orchestration from a pool of agents."
+        "assessment": "The model and agent platform starter does not supply dynamic selection and orchestration from a pool of agents.",
+        "next_step": "Route representative requests among a registered pool of agents. Test an unavailable agent, capability mismatch and bounded retries."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8742,25 +8841,46 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "ai-ml-ai-search-vector-rag"
+      ],
       "id": "aac-fa51dd26-a100-8712-2fcc-166e92784dce",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/ai-search-skillsets",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "ai-ml/ai-search-vector-rag"
         ],
-        "assessment": "Provisioning Azure AI Search does not supply the article's image and text processing skillset, indexer and source pipeline.",
+        "assessment": "A managed Blob knowledge source requests document extraction, image verbalization, indexing and private image projections. The client compares image-enabled and text-only grounded retrieval and only downloads the projected image referenced by a citation. Actual service-side processing, model quality and tenant permissions need a live environment.",
         "upstream_example": {
           "url": "https://github.com/Azure-Samples/azure-search-python-samples/blob/28f7bfa0a6b9e2e7bed19aeb7393fa5ddcadc7bf/image-serving-example/image_serving.ipynb",
           "scope": "Python notebook for serving images with Azure AI Search.",
           "reviewed_on": "2026-12-09"
+        },
+        "verified_implementation": {
+          "catalog_id": "ai-ml-ai-search-vector-rag",
+          "terraform": [
+            "ai-ml/ai-search-vector-rag/image-serving.tf"
+          ],
+          "bicep": [
+            "ai-ml/ai-search-vector-rag/bicep/image-storage.bicep",
+            "ai-ml/ai-search-vector-rag/bicep/image-foundry-access.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "d5ef41f2d2dc23bbc848545c54d77e481fda5369",
+          "terraform_test": "ai-ml/ai-search-vector-rag/tests/images.tftest.hcl",
+          "bicep_test": "ai-ml/ai-search-vector-rag/bicep/tests/images.py",
+          "local_checks": "Two Terraform plans, two Bicep snapshots and five application tests using the preview Search SDK with fixtures and real PDF extraction and Blob transfers via Azurite.",
+          "sandbox_deployment": "not_verified"
         }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/analytics-netapp-object-api",
@@ -8826,7 +8946,8 @@
         "candidate_paths": [
           "data/fabric-real-time-analytics"
         ],
-        "assessment": "The Fabric starter uses Event Hubs. It does not deploy the Service Bus-to-Fabric production flow in this article."
+        "assessment": "The Fabric starter uses Event Hubs. It does not deploy the Service Bus-to-Fabric production flow in this article.",
+        "next_step": "Ingest a Service Bus message into Fabric using the source connector or consumer described in the article. Verify retained event identity and redelivery behavior."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8869,7 +8990,8 @@
         "candidate_paths": [
           "security/defender-for-cloud"
         ],
-        "assessment": "The Defender starter provides platform configuration. The article's benchmark-driven first-layer protection across the IT estate requires additional controls."
+        "assessment": "The Defender starter provides platform configuration. The article's benchmark-driven first-layer protection across the IT estate requires additional controls.",
+        "next_step": "Map a representative workload to the benchmark controls and implement one measurable policy per relevant control family. Exercise the compliance evidence on fixtures."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8906,7 +9028,8 @@
         "candidate_paths": [
           "data/real-time-analytics-stream-analytics"
         ],
-        "assessment": "The starter uses a managed Stream Analytics job. The article processes the sensor stream with a Kubernetes-based workload."
+        "assessment": "The starter uses a managed Stream Analytics job. The article processes the sensor stream with a Kubernetes-based workload.",
+        "next_step": "Run the sensor-stream processor as a Kubernetes workload and restart it during processing. Reconcile event time, checkpoints and output counts."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8930,7 +9053,8 @@
         "candidate_paths": [
           "devops/cicd-pipeline-azure-devops"
         ],
-        "assessment": "The application CI/CD starter does not implement the safe IaC promotion and security validation process across environments."
+        "assessment": "The application CI/CD starter does not implement the safe IaC promotion and security validation process across environments.",
+        "next_step": "Create a reviewed IaC plan artifact, enforce policy checks and promote the approved revision through environments. Verify that a changed or rejected plan cannot be applied."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8977,7 +9101,8 @@
         "candidate_paths": [
           "data/databricks-delta-lake"
         ],
-        "assessment": "The lake storage and Databricks workspace are present. A verified streaming ingest-to-transform ETL workload was not located."
+        "assessment": "The lake storage and Databricks workspace are present. A verified streaming ingest-to-transform ETL workload was not located.",
+        "next_step": "Connect the event source to a versioned Databricks ETL job. Verify schema handling, checkpoint restart and output consistency on replay."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -9002,7 +9127,8 @@
           "data/azure-data-explorer",
           "industry/iot-hub-architecture"
         ],
-        "assessment": "Standalone Data Explorer and IoT Hub starters do not connect an IoT Hub source to Data Explorer tables and ingestion mappings."
+        "assessment": "Standalone Data Explorer and IoT Hub starters do not connect an IoT Hub source to Data Explorer tables and ingestion mappings.",
+        "next_step": "Connect a dedicated IoT Hub consumer group to a Data Explorer table and mapping. Check a valid telemetry row and an invalid payload against ingestion diagnostics."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -9064,7 +9190,8 @@
         "candidate_paths": [
           "security/microsoft-defender-for-cloud"
         ],
-        "assessment": "The Azure posture-management starter does not deploy the Defender XDR integration across Microsoft 365 and Azure."
+        "assessment": "The Azure posture-management starter does not deploy the Defender XDR integration across Microsoft 365 and Azure.",
+        "next_step": "Map the required Azure and Microsoft 365 data sources, permissions and connector configuration. Compare a permitted sample alert with its normalized incident."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -9088,7 +9215,8 @@
         "candidate_paths": [
           "security/azure-sentinel"
         ],
-        "assessment": "Sentinel workspace onboarding does not implement the article's Defender XDR cross-product detection and second-layer defense."
+        "assessment": "Sentinel workspace onboarding does not implement the article's Defender XDR cross-product detection and second-layer defense.",
+        "next_step": "Correlate benign test alerts from two licensed workloads. Verify incident membership, timestamps and analyst access in the permitted Defender XDR tenant."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -9112,7 +9240,8 @@
         "candidate_paths": [
           "security/azure-sentinel-siem"
         ],
-        "assessment": "Sentinel onboarding and analytics do not establish the article's incident-triggered response playbook and action workflow."
+        "assessment": "Sentinel onboarding and analytics do not establish the article's incident-triggered response playbook and action workflow.",
+        "next_step": "Deliver a synthetic Sentinel incident to a narrowly scoped playbook. Verify approval, idempotent handling and a recorded failure when the action is denied."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -9159,7 +9288,8 @@
         "candidate_paths": [
           "security/azure-confidential-computing"
         ],
-        "assessment": "A confidential VM protects data in use. It does not implement the reference architecture's layered identity, network and operational access controls."
+        "assessment": "A confidential VM protects data in use. It does not implement the reference architecture's layered identity, network and operational access controls.",
+        "next_step": "Combine identity, restricted management ingress and guest monitoring on the VM. Verify the approved operator path and evidence for a denied access attempt."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -9183,7 +9313,8 @@
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "The starter does not configure SUSE automation for the article's SAP deployment and operations workflow."
+        "assessment": "The starter does not configure SUSE automation for the article's SAP deployment and operations workflow.",
+        "next_step": "Validate the SUSE automation inputs and generated inventory from a test landscape. Check configuration convergence on an entitled SAP/SUSE environment."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -9208,7 +9339,8 @@
           "database/sql-managed-instance",
           "security/azure-payment-hsm"
         ],
-        "assessment": "The two starters target different services. Neither configures a SQL managed instance to use Managed HSM as its protection mechanism."
+        "assessment": "The two starters target different services. Neither configures a SQL managed instance to use Managed HSM as its protection mechanism.",
+        "next_step": "Configure the managed instance identity and HSM-backed protector. Verify rotation and database availability against permitted nonproduction keys."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -9233,7 +9365,8 @@
           "data/microsoft-fabric-analytics",
           "data/databricks-modern-analytics"
         ],
-        "assessment": "The separate candidates do not implement the integrated Fabric and Databricks data platform for small and medium businesses."
+        "assessment": "The separate candidates do not implement the integrated Fabric and Databricks data platform for small and medium businesses.",
+        "next_step": "Move one fixture through Databricks and Fabric, record the boundary schema and check the reporting totals after repeated ingestion."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -9282,7 +9415,8 @@
         "candidate_paths": [
           "compute/azure-virtual-desktop"
         ],
-        "assessment": "An Azure Virtual Desktop host pool does not provision Windows 365 Cloud PCs, Azure network connections or provisioning policies."
+        "assessment": "An Azure Virtual Desktop host pool does not provision Windows 365 Cloud PCs, Azure network connections or provisioning policies.",
+        "next_step": "Define a Windows 365 network connection and provisioning policy. With the required license, verify health checks, Cloud PC provisioning and network reachability."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -9306,7 +9440,8 @@
         "candidate_paths": [
           "reliability/availability-zones"
         ],
-        "assessment": "The scale set demonstrates zone placement. The rest of the VM workload baseline, including ingress, network segmentation and workload data, is absent."
+        "assessment": "The scale set demonstrates zone placement. The rest of the VM workload baseline, including ingress, network segmentation and workload data, is absent.",
+        "next_step": "Assemble private ingress, separate workload subnets and a persistent data tier for the VM application. Verify allowed traffic and zone placement in both plans."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -9330,7 +9465,8 @@
         "candidate_paths": [
           "governance/enterprise-scale-landing-zone"
         ],
-        "assessment": "The landing-zone starter does not deploy the article's baseline virtual machine application into a workload subscription."
+        "assessment": "The landing-zone starter does not deploy the article's baseline virtual machine application into a workload subscription.",
+        "next_step": "Place the VM baseline in a workload subscription and bind it to the platform networking and policies. Verify inherited controls and application reachability."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -9367,7 +9503,8 @@
         "candidate_paths": [
           "networking/apim-internal-vnet"
         ],
-        "assessment": "The internal API gateway supplies part of the network path. The complete API protection topology and its ingress controls are outside this starter."
+        "assessment": "The internal API gateway supplies part of the network path. The complete API protection topology and its ingress controls are outside this starter.",
+        "next_step": "Join the article’s ingress controls to the private API gateway and backend. Verify authorized requests and rejected traffic at each boundary."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -9391,7 +9528,8 @@
         "candidate_paths": [
           "web/azure-app-service-environment"
         ],
-        "assessment": "The environment starter does not establish the complete zonal enterprise application, dependencies and ingress in the availability design."
+        "assessment": "The environment starter does not establish the complete zonal enterprise application, dependencies and ingress in the availability design.",
+        "next_step": "Deploy the enterprise application and dependent services across supported availability zones. Exercise health-based routing and dependency failover."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -9415,7 +9553,8 @@
         "candidate_paths": [
           "web/azure-app-service-environment"
         ],
-        "assessment": "The starter provisions ASE v3. The article also deploys the enterprise application tier, network ingress and dependent data services."
+        "assessment": "The starter provisions ASE v3. The article also deploys the enterprise application tier, network ingress and dependent data services.",
+        "next_step": "Deploy an application and its data dependencies into the ASE topology. Send a request through the intended ingress and verify private backend access."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -9495,7 +9634,8 @@
         "candidate_paths": [
           "web/basic-web-application"
         ],
-        "assessment": "Regional App Service and SQL infrastructure do not configure on-premises private ingress and its DNS resolution path."
+        "assessment": "Regional App Service and SQL infrastructure do not configure on-premises private ingress and its DNS resolution path.",
+        "next_step": "Route a test client on the on-premises side to the private App Service endpoint. Check DNS, TLS hostnames and that no public path is required."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -9523,7 +9663,8 @@
           "url": "https://github.com/Azure/no-token-in-the-browser-pattern/blob/abb0169fa23a02755c3cb1cc1f0efa037fd0bd34/src/api/proxy/all-operations.xml",
           "scope": "API Management proxy policy for the server-side access-token pattern.",
           "reviewed_on": "2026-12-09"
-        }
+        },
+        "next_step": "Implement the server-side token exchange and protected proxy. Verify login, cookie properties, expiry and logout without exposing access tokens to browser JavaScript."
       },
       "implementation": "planned",
       "terraform": "planned",

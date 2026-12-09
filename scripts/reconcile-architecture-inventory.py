@@ -300,7 +300,7 @@ def manifest(browse, pages, toc, external, occurrences, catalog, resolved, previ
         row["kind"] = ("architecture" if topic in ARCHITECTURE_TOPICS or row["url"][len(CENTER):] in scoped else
                        "navigation" if topic in NAVIGATION_TOPICS else "guidance")
         assessment = decisions.get("scenario_reviews", {}).get(row["id"], {})
-        if assessment.get("outcome") == "assessment_guidance":
+        if assessment.get("outcome") in {"assessment_guidance", "design_series_guidance"}:
             row["kind"] = "guidance"
             row["scope_note"] = assessment["assessment"]
         if row["kind"] == "architecture":
@@ -413,6 +413,8 @@ def coverage_table(data):
             label = labels[assessment["outcome"]]
             title = row["title"].split(" - Azure Architecture Center")[0].replace("|", "\\|")
             comparison = assessment["assessment"]
+            if row["implementation"] == "planned" and assessment.get("next_step"):
+                comparison += " **Next check** " + assessment["next_step"]
             verification = assessment.get("verification")
             if verification:
                 comparison += (f" The {verification['date']} review exercised "
