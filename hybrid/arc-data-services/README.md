@@ -57,3 +57,9 @@ python bicep/tests/validate.py --bicep bicep
 The local Terraform plans and Bicep snapshots use a synthetic custom location, a reserved test registry and example storage classes. They check both monitoring configurations, profile preservation and invalid inputs. The tests do not contact Azure or start a Kubernetes controller. Cluster readiness, release compatibility, role assignments and successful telemetry ingestion require an existing installation.
 
 See [architecture and operations](ARCHITECTURE.md) for cost, upgrades and teardown.
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.AzureArcData/dataControllers.
+
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.AzureArcData/dataControllers.

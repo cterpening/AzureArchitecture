@@ -53,3 +53,9 @@ terraform apply -var="project_name=myhci" -var="environment=prod"
 - HCI deployment (new 23H2+ API) not configured — requires additional `Microsoft.AzureStackHCI/deploymentSettings`
 - AKS on HCI not configured — add `Microsoft.HybridContainerService` resources
 - Azure Virtual Desktop on HCI not configured
+
+## AVM compatibility
+
+**Bicep.** The source registers an Azure Stack HCI cluster with a system identity and empty properties. All 19 published cluster modules are full provisioning modules requiring deployment settings and/or provider identity outside the starter contract. [Source 1](https://github.com/Azure/bicep-registry-modules/blob/avm/res/azure-stack-hci/cluster/0.6.0/avm/res/azure-stack-hci/cluster/main.bicep) · [Source 2](https://mcr.microsoft.com/v2/bicep/avm/res/azure-stack-hci/cluster/tags/list)
+
+**Terraform.** The baseline registers an existing Azure Stack HCI cluster. The published AVM provisions a physical Azure Local system and requires servers, AD identity, OU and domain, networking, host and service credentials.

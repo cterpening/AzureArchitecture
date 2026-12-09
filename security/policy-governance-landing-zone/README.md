@@ -68,3 +68,7 @@ az deployment sub create \
 From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.17.3. The 2 mock plans run locally. The workload uses [avm-ptn-policyassignment 0.2.2](https://registry.terraform.io/modules/Azure/avm-ptn-policyassignment/azurerm/0.2.2). After initialization, run `python scripts/avm_terraform_plans.py security/policy-governance-landing-zone/AVM_Terraform` from the repository root to check properties inside the published module. Set `enable_avm_telemetry` to opt in to module usage telemetry.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+## AVM compatibility
+
+**Bicep.** The original publishes two policy definitions and a policy set with three exported IDs. No Bicep resource module publishes either scoped definition type. The available pattern creates a policy assignment, which would enforce governance absent from the original. [Source 1](https://github.com/Azure/bicep-registry-modules/blob/avm/ptn/authorization/policy-assignment/0.5.4/avm/ptn/authorization/policy-assignment/main.bicep)

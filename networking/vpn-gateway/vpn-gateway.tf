@@ -29,6 +29,7 @@ resource "azurerm_public_ip" "vpngw" {
   location            = azurerm_resource_group.main.location
   allocation_method   = "Static"
   sku                 = "Standard"
+  zones               = ["1", "2", "3"]
   tags                = local.tags
 }
 
@@ -38,7 +39,7 @@ resource "azurerm_virtual_network_gateway" "main" {
   location            = azurerm_resource_group.main.location
   type                = "Vpn"
   vpn_type            = "RouteBased"
-  sku                 = "VpnGw1"
+  sku                 = "VpnGw1AZ"
   active_active       = false
   enable_bgp          = false
 

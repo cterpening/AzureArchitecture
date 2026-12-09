@@ -26,3 +26,9 @@ az sql server-arc create \
 ## References
 
 - [Azure Arc SQL Server overview](https://learn.microsoft.com/en-us/sql/sql-server/azure-arc/overview)
+
+## AVM compatibility
+
+**Bicep.** The original Bicep entry point does not deploy Microsoft.AzureArcData/sqlServerInstances.
+
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.AzureArcData/sqlServerInstances. The native ARM deployment is an output-only placeholder and deploys no resource of the named workload type.

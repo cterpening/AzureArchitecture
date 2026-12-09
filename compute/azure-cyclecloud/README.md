@@ -25,3 +25,9 @@ CycleCloud server VM is deployed from the Azure Marketplace image. After deploym
 ## Terraform monitoring upgrade
 
 Terraform exports account transaction metrics and enables read, write and delete logs on the storage service endpoints used by this starter. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)
+
+## AVM compatibility
+
+**Bicep.** The Bicep entry creates only a storage account and VNet. It does not deploy a CycleCloud scheduler VM. Replacing either dependency would not create a scheduler-module implementation.
+
+**Terraform.** The original deploys only the locker storage and networking. No CycleCloud scheduler VM is declared, so substituting a VM module would add a new workload.

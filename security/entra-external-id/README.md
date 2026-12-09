@@ -35,3 +35,9 @@ terraform plan
 - PremiumP1 enables conditional access, MFA, and custom domains
 - B2C tenant is separate from the Azure subscription directory
 - User flows and custom policies are configured post-deployment in the B2C portal
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.AzureActiveDirectory/b2cDirectories.
+
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.AzureActiveDirectory/b2cDirectories.

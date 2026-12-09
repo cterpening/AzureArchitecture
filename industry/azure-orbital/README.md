@@ -26,3 +26,9 @@ The historical design registered a spacecraft with its NORAD ID and two-line ele
 ## Inspecting the historical configuration
 
 The [Terraform source](orbital.tf) and [Bicep source](bicep/main.bicep) preserve the original resource definitions. Use backend-disabled Terraform validation or local Bicep compilation for archival review.
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.Orbital/spacecrafts.
+
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.Orbital/spacecrafts.

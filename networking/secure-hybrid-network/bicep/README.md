@@ -88,7 +88,7 @@ az deployment group show --resource-group "$RG_NAME" \
 | `environment` | string | prod | Environment (dev/staging/prod) |
 | `projectName` | string | secure-hybrid | Project name for resource naming |
 | `vnetAddressSpace` | array | ["10.0.0.0/16"] | Virtual network address space |
-| `vpnGatewaySku` | string | VpnGw1 | VPN Gateway SKU |
+| `vpnGatewaySku` | string | VpnGw1AZ | VPN Gateway SKU |
 | `firewallSkuTier` | string | Standard | Azure Firewall SKU |
 | `enableBastion` | bool | true | Deploy Azure Bastion |
 
@@ -181,7 +181,7 @@ Azure Bastion and its public IP are enabled by default. Set `enableBastion` to `
 
 ### Cost Optimization
 
-- Start with VpnGw1 SKU for development
+- Start with VpnGw1AZ SKU for development
 - Use Firewall Standard tier unless Premium features needed
 - Consider Bastion Basic SKU for smaller deployments
 - Set appropriate log retention periods

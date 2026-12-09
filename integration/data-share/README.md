@@ -83,3 +83,9 @@ The `start_time` for the daily snapshot is set to today's date at `06:00 UTC`. F
 - TLS 1.2 enforced on storage account
 - Public blob access is disabled
 - Data Share account uses system-assigned identity for least-privilege blob reading
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.DataShare/accounts.
+
+**Terraform.** The reviewed Terraform registry has no published workload module for Microsoft.DataShare/accounts. A storage account module covers the data source only.

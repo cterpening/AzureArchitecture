@@ -56,3 +56,12 @@ run "monitoring_opt_out" {
     error_message = "Unexpected Log Analytics workspace plan for monitoring_opt_out."
   }
 }
+
+run "scaled_failover" {
+  command = plan
+  variables {
+    vpn_gateway_sku = "VpnGw4AZ"
+    er_gateway_sku  = "ErGw2AZ"
+    vpn_bgp_asn     = 65001
+  }
+}

@@ -72,3 +72,9 @@ az deployment sub create \
 | Owner | security-team@example.com |
 | CostCenter | CC-SEC-001 |
 | DataClassification | Internal |
+
+## AVM compatibility
+
+**Bicep.** The original Bicep entry point does not deploy Microsoft.Security/pricings, Microsoft.Security/securityContacts.
+
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.Security/pricings, Microsoft.Security/securityContacts.

@@ -3,6 +3,12 @@
 ## Summary
 This pattern deploys an ExpressRoute Gateway and VPN Gateway in the same GatewaySubnet, enabling coexistence failover where VPN serves as the backup path when an ExpressRoute circuit is unavailable. Based on the Microsoft Azure Architecture Center ExpressRoute + VPN failover reference architecture.
 
+## Existing gateway deployments
+
+Fresh deployments use VpnGw2AZ and optional ErGw1AZ with zone-redundant Standard static public IPs in a region supporting zones 1, 2 and 3. The AVM Bicep entry point uses `vNetGatewayConfig1` for the VPN IP configuration. The native Bicep entry point uses `vpn-gw-ipconfig`. Check any external references to those nested IDs before switching entry points.
+
+For an existing gateway, use the Azure guided migration first and validate tunnel connectivity, routes and public IPs before committing the migration. Changing a SKU or public IP zones in place can propose replacement and disrupt connections. Reconcile or import the resulting resource IDs in Terraform state, then review `terraform plan` or the Bicep what-if before applying the example. [VPN SKU migration](https://learn.microsoft.com/en-us/azure/vpn-gateway/gateway-sku-consolidation) and [ExpressRoute gateway migration](https://learn.microsoft.com/en-us/azure/expressroute/gateway-migration).
+
 ## Source
 - Architecture Reference: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/expressroute-vpn-failover
 - Implementation Status: Implemented
@@ -22,8 +28,8 @@ This pattern deploys an ExpressRoute Gateway and VPN Gateway in the same Gateway
 | GatewaySubnet | Shared by both gateways (required) |
 | Public IP (VPN) | Static Standard SKU |
 | Public IP (ER, optional) | Static Standard SKU — only when `enable_expressroute = true` |
-| VPN Gateway | `VpnGw2`, RouteBased — coexistence requires Gw2+ |
-| ExpressRoute Gateway | `Standard` — optional via flag |
+| VPN Gateway | `VpnGw2AZ`, RouteBased — coexistence requires Gw2+ |
+| ExpressRoute Gateway | `ErGw1AZ` — optional via flag |
 | Local Network Gateway | Represents on-premises address space and VPN device IP |
 | VPN Connection | IPsec tunnel to on-premises |
 | Log Analytics Workspace | Diagnostic sink |
@@ -61,8 +67,7 @@ terraform apply tfplan
 ```
 
 ## Cost Considerations
-- **VPN Gateway VpnGw2**: ~$280/month
-- **ExpressRoute Gateway Standard** (if enabled): ~$110/month
+- Gateway charges depend on the region, VPN SKU and whether ExpressRoute is enabled. [Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/)
 - Both gateways run continuously — use `enable_expressroute = false` until ER circuit is available
 - Gateway deployment can take 30–45 minutes
 
@@ -84,3 +89,7 @@ The [Bicep entry point](bicep/main.bicep) deploys into a dedicated resource grou
 From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 3 mock plans run locally. The workload uses [avm-ptn-alz-connectivity-hub-and-spoke-vnet 0.18.6](https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-hub-and-spoke-vnet/azurerm/0.18.6/submodules/virtual-network-gateway). After initialization, run `python scripts/avm_terraform_plans.py networking/expressroute-vpn-coexist/AVM_Terraform` from the repository root to check properties inside the published module. The variant disables module usage telemetry.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py networking/expressroute-vpn-coexist/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/network/virtual-network-gateway 0.14.0](https://github.com/Azure/bicep-registry-modules/tree/avm/res/network/virtual-network-gateway/0.14.0/avm/res/network/virtual-network-gateway). For fresh deployments, the gateway module names its nested IP configurations vNetGatewayConfig1 and vNetGatewayConfig2 in slot order. Retain the original entry point for in-place adoption or dependencies on prior IP configuration IDs. Public IPs, subnets and gateway SKUs are compared independently.

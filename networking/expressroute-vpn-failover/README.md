@@ -4,6 +4,12 @@
 
 Dual hybrid connectivity pattern using Azure ExpressRoute as the primary path and an active-active VPN Gateway as the automatic failover. Both gateways share the GatewaySubnet in the hub VNet and use BGP for dynamic routing.
 
+## Existing gateway deployments
+
+Fresh deployments use VpnGw1AZ and ErGw1AZ with zone-redundant Standard static public IPs in a region supporting zones 1, 2 and 3. The AVM Bicep entry point uses `vNetGatewayConfig1`, `vNetGatewayConfig2` for the VPN IP configurations. The native Bicep entry point uses `vpnGwIpConfig`, `vpnGwIpConfigAA`. Check any external references to those nested IDs before switching entry points.
+
+For an existing gateway, use the Azure guided migration first and validate tunnel connectivity, routes and public IPs before committing the migration. Changing a SKU or public IP zones in place can propose replacement and disrupt connections. Reconcile or import the resulting resource IDs in Terraform state, then review `terraform plan` or the Bicep what-if before applying the example. [VPN SKU migration](https://learn.microsoft.com/en-us/azure/vpn-gateway/gateway-sku-consolidation) and [ExpressRoute gateway migration](https://learn.microsoft.com/en-us/azure/expressroute/gateway-migration).
+
 ## Source
 
 [ExpressRoute and site-to-site coexistence](https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-coexist-resource-manager)
@@ -70,8 +76,7 @@ terraform apply -var="project_name=myproj" -var="environment=prod"
 
 ## Cost Considerations
 
-- ER gateway Standard: ~$0.19/hour
-- VPN Gateway VpnGw1: ~$0.19/hour
+- Price the ErGw1AZ and VpnGw1AZ gateways in the deployment region. [Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/)
 - Both run 24/7 — consider reserved capacity
 
 ## Security Considerations
@@ -93,6 +98,10 @@ terraform apply -var="project_name=myproj" -var="environment=prod"
 
 ## Terraform with Azure Verified Modules
 
-From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-ptn-alz-connectivity-hub-and-spoke-vnet 0.18.6](https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-hub-and-spoke-vnet/azurerm/0.18.6/submodules/virtual-network-gateway). After initialization, run `python scripts/avm_terraform_plans.py networking/expressroute-vpn-failover/AVM_Terraform` from the repository root to check properties inside the published module. The variant disables module usage telemetry.
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 3 mock plans run locally. The workload uses [avm-ptn-alz-connectivity-hub-and-spoke-vnet 0.18.6](https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-hub-and-spoke-vnet/azurerm/0.18.6/submodules/virtual-network-gateway). After initialization, run `python scripts/avm_terraform_plans.py networking/expressroute-vpn-failover/AVM_Terraform` from the repository root to check properties inside the published module. The variant disables module usage telemetry.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py networking/expressroute-vpn-failover/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/network/virtual-network-gateway 0.14.0](https://github.com/Azure/bicep-registry-modules/tree/avm/res/network/virtual-network-gateway/0.14.0/avm/res/network/virtual-network-gateway). For fresh deployments, the gateway module names its nested IP configurations vNetGatewayConfig1 and vNetGatewayConfig2 in slot order. Retain the original entry point for in-place adoption or dependencies on prior IP configuration IDs. Public IPs, subnets and gateway SKUs are compared independently.

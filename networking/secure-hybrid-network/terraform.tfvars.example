@@ -12,7 +12,7 @@ internal_subnet_prefix   = "10.0.2.0/24"
 bastion_subnet_prefix    = "10.0.3.0/26"
 
 # VPN Gateway Configuration
-vpn_gateway_sku        = "VpnGw1"
+vpn_gateway_sku        = "VpnGw1AZ"
 vpn_gateway_generation = "Generation1"
 enable_active_active_vpn = false
 enable_bgp             = false

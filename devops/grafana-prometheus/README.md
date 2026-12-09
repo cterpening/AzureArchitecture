@@ -134,3 +134,7 @@ az aks update \
 From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.17.3. The 3 mock plans run locally. The workload uses [avm-res-dashboard-grafana 0.1.0](https://registry.terraform.io/modules/Azure/avm-res-dashboard-grafana/azurerm/0.1.0). Standard SKU is managed by the release; the original Essential SKU option is passed through to the native AzureRM resource. The AVM index marks this published release Orphaned. After initialization, run `python scripts/avm_terraform_plans.py devops/grafana-prometheus/AVM_Terraform` from the repository root to check properties inside the published module. Set `enable_avm_telemetry` to opt in to module usage telemetry.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.Dashboard/grafana, Microsoft.Monitor/accounts.

@@ -38,6 +38,28 @@ resource "azurerm_public_ip" "agw" {
   tags                = local.common_tags
 }
 
+resource "azurerm_web_application_firewall_policy" "main" {
+  name                = "agw-${var.project_name}-${local.resource_suffix}-waf"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  tags                = local.common_tags
+
+  policy_settings {
+    enabled                     = true
+    mode                        = "Prevention"
+    request_body_check          = true
+    max_request_body_size_in_kb = 128
+    file_upload_limit_in_mb     = 100
+  }
+
+  managed_rules {
+    managed_rule_set {
+      type    = "OWASP"
+      version = "3.2"
+    }
+  }
+}
+
 resource "azurerm_application_gateway" "main" {
   name                = "agw-${var.project_name}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
@@ -98,12 +120,7 @@ resource "azurerm_application_gateway" "main" {
     backend_http_settings_name = local.backend_http_settings_name
   }
 
-  waf_configuration {
-    enabled          = true
-    firewall_mode    = "Prevention"
-    rule_set_type    = "OWASP"
-    rule_set_version = "3.2"
-  }
+  firewall_policy_id = azurerm_web_application_firewall_policy.main.id
 
   identity {
     type         = "UserAssigned"

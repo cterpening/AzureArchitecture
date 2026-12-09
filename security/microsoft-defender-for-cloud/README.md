@@ -17,3 +17,9 @@ terraform init -backend=false
 terraform validate
 terraform plan
 ```
+
+## AVM compatibility
+
+**Bicep.** The original Bicep entry point does not deploy Microsoft.Security/securityContacts, Microsoft.Security/pricings.
+
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.Security/securityContacts, Microsoft.Security/pricings.

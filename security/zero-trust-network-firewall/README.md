@@ -315,3 +315,11 @@ Azure has retired creation of new NSG flow logs. Existing deployments that manag
 From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.17.3. The 5 mock plans run locally. The workload uses [avm-res-network-firewallpolicy 0.4.0](https://registry.terraform.io/modules/Azure/avm-res-network-firewallpolicy/azurerm/0.4.0). Set `enable_avm_telemetry` to opt in to module usage telemetry.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py security/zero-trust-network-firewall/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/network/azure-firewall 0.11.1](https://github.com/Azure/bicep-registry-modules/tree/avm/res/network/azure-firewall/0.11.1/avm/res/network/azure-firewall). For fresh deployments the firewall module names its nested IP configurations after their attached public IP resources. Retain the original entry point for in-place adoption or dependencies on prior IP configuration IDs. The module retains the original subnets, rule placement and public IPs.
+
+## AVM compatibility
+
+**Bicep.** For a new deployment the firewall uses the existing public IP resource names for its data and management IP configurations. Existing callers that address fw-ipconfig or fw-mgmt-ipconfig by child ID require a migration.

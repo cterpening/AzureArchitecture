@@ -20,3 +20,7 @@ Pattern #259 — Deploy Cosmos DB with MongoDB API (v4.2), Session consistency, 
 From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-documentdb-databaseaccount 0.13.0](https://registry.terraform.io/modules/Azure/avm-res-documentdb-databaseaccount/azurerm/0.13.0). The variant disables module usage telemetry.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+## AVM compatibility
+
+**Bicep.** The original Mongo database has no shared database throughput. All 42 published account releases select the MongoDB account kind only when a database is supplied. All 42 matching database modules assign a minimum of 400 shared RU/s. This changes billing and throughput ownership. [Source 1](https://github.com/Azure/bicep-registry-modules/blob/avm/res/document-db/database-account/0.21.2/avm/res/document-db/database-account/main.bicep) · [Source 2](https://github.com/Azure/bicep-registry-modules/blob/avm/res/document-db/database-account/0.21.2/avm/res/document-db/database-account/mongodb-database/main.bicep) · [Source 3](https://mcr.microsoft.com/v2/bicep/avm/res/document-db/database-account/tags/list)

@@ -84,3 +84,9 @@ az spring app deploy \
 | Owner | platform-team@example.com |
 | CostCenter | CC-APP-004 |
 | DataClassification | Internal |
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.AppPlatform/Spring.
+
+**Terraform.** The original deploys Microsoft.AppPlatform/Spring. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload.

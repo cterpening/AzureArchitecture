@@ -34,6 +34,16 @@ class AvmAssessmentTests(unittest.TestCase):
         self.assertEqual(result[0], "Manual")
         self.assertEqual(result[-1]["Microsoft.Fabric/capacities"]["match"], "declaration-unconfirmed")
 
+    def test_requires_gap_for_each_missing_implementation(self):
+        check = ASSESS["compatibility_details"]
+        with self.assertRaisesRegex(ValueError, "Record the reviewed AVM gap"):
+            check("test/example", "Bicep", False, None)
+        with self.assertRaisesRegex(ValueError, "Expected a constraint"):
+            check("test/example", "Bicep", True, {"gap": "Resource absent"})
+        decision = {"gap": "Module requires 400 RU/s", "reviewed_pins": ["service:1.2.3"]}
+        self.assertEqual(check("test/example", "Bicep", False, decision), decision)
+        self.assertEqual(check("test/example", "Terraform", True, None), {})
+
     def test_reports_real_pins_and_terraform_submodule_urls(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp).resolve()

@@ -41,3 +41,9 @@ terraform plan
 ## Terraform diagnostics
 
 This starter deploys Microsoft.HardwareSecurityModules/dedicatedHSMs. The separately listed paymentHsmClusters log categories apply to a different resource type. Terraform omits the previously invalid resource-level diagnostic setting. If an earlier configuration already managed `azurerm_monitor_diagnostic_setting.main[0]`, inspect the plan before updating. Removing that resource from configuration plans deletion of its managed diagnostic setting. [Azure Monitor resource log index](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.HardwareSecurityModules/dedicatedHSMs.
+
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.HardwareSecurityModules/dedicatedHSMs.

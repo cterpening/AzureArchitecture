@@ -25,3 +25,9 @@ Inject `TF_VAR_gateway_password`, `TF_VAR_node_password` from your secret store 
 ## Existing clusters
 
 Microsoft retired HDInsight 4.0 on March 31, 2025. Provision the replacement separately, migrate jobs and data dependencies, and validate the new cluster before retiring the old one. Head and worker nodes default to four-vCPU E4a v4 instances. Set `head_node_vm_size` and `worker_node_vm_size` for regional availability and workload capacity. [HDInsight retirement guidance](https://learn.microsoft.com/en-us/azure/hdinsight/hdinsight-component-retirements-and-action-required) and [Cluster migration procedure](https://learn.microsoft.com/en-us/azure/hdinsight/hdinsight-upgrade-cluster)
+
+## AVM compatibility
+
+**Bicep.** The original Bicep entry point does not deploy Microsoft.HDInsight/clusters.
+
+**Terraform.** The original deploys Microsoft.HDInsight/clusters. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload.

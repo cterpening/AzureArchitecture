@@ -8,6 +8,8 @@ canonical Microsoft Learn URL.
 
 The December 9 private inventory covers all 505 English Architecture Center pages. Of 206 architecture scenarios, 72 map to a starter in both infrastructure formats. For the remaining 134, reviewers identified 99 scenarios with related code and missing capabilities and 35 articles with no matching starter. The dated entries below preserve earlier counts. [Private coverage report](architecture-center-coverage.md) · [Active backlog](../BACKLOG.md)
 
+The private AVM assessment covers all 279 starter folders. The public exporter reads verification for the allowlisted article mappings in this repository. The current mapping is Hub-spoke and its export includes all four implementations. Publication to the companion site is pending. [Catalog-wide AVM assessment](avm-assessment.md)
+
 ## Generate the public asset
 
 Run in the repository root with PowerShell 7:

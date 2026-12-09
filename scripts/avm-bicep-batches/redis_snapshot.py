@@ -3,6 +3,11 @@
 import json
 
 
+def object_value(mapping, key):
+    value = mapping.get(key)
+    return value if isinstance(value, dict) else {}
+
+
 def resolve_cluster_sku(path):
     template = json.loads(path.read_text(encoding="utf-8-sig"))
     changed = False
@@ -13,17 +18,22 @@ def resolve_cluster_sku(path):
         props = resource.get("properties", {})
         if not isinstance(props, dict):
             continue
-        params = props.get("parameters", {})
-        sku = params.get("skuName", {}).get("value") if isinstance(params.get("skuName"), dict) else None
+        params = object_value(props, "parameters")
+        sku = object_value(params, "skuName").get("value")
         if not isinstance(sku, str) or sku.startswith("[") or "database" not in params:
             continue
-        deployments = props.get("template", {}).get("resources", {})
+        deployments = object_value(props, "template").get("resources", {})
+        if not isinstance(deployments, (dict, list)):
+            continue
         parents = deployments.values() if isinstance(deployments, dict) else deployments
         if not any(parent["type"] == "Microsoft.Cache/redisEnterprise" and
-                   parent.get("sku", {}).get("name") == "[parameters('skuName')]" for parent in parents):
+                   object_value(parent, "sku").get("name") == "[parameters('skuName')]" for parent in parents):
             continue
-        for deployment in deployments.values() if isinstance(deployments, dict) else deployments:
-            children = deployment.get("properties", {}).get("template", {}).get("resources", {})
+        for deployment in parents:
+            if deployment["type"].casefold() != "microsoft.resources/deployments":
+                continue
+            child_template = object_value(object_value(deployment, "properties"), "template")
+            children = object_value(child_template, "resources")
             cluster = children.get("redisCluster", {}) if isinstance(children, dict) else {}
             if cluster.get("type") != "Microsoft.Cache/redisEnterprise" or not cluster.get("existing"):
                 continue
@@ -31,8 +41,8 @@ def resolve_cluster_sku(path):
             for child in children.values():
                 if child["type"] != "Microsoft.Cache/redisEnterprise/databases":
                     continue
-                access = child["properties"].get("accessKeysAuthentication", "")
-                if operand in access:
+                access = object_value(child, "properties").get("accessKeysAuthentication")
+                if isinstance(access, str) and operand in access:
                     # The deployed parent uses this literal SKU. Keep the complete SKU-family
                     # predicate and the nested accessKeysAuthentication input for evaluation.
                     child["properties"]["accessKeysAuthentication"] = access.replace(operand, "'" + sku + "'")

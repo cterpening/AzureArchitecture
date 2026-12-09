@@ -1,6 +1,10 @@
 mock_provider "azapi" {}
 mock_provider "random" {}
 mock_provider "azurerm" {
+  mock_resource "azurerm_web_application_firewall_policy" {
+    override_during = plan
+    defaults        = { id = "/subscriptions/00000000-0000-0000-0000-000000000003/resourceGroups/test/providers/Microsoft.Network/applicationGatewayWebApplicationFirewallPolicies/test" }
+  }
   mock_data "azurerm_client_config" {
     defaults = {
       tenant_id       = "00000000-0000-0000-0000-000000000001"

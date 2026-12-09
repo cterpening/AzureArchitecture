@@ -33,7 +33,7 @@ This architecture implements a secure hybrid network that connects an on-premise
 │  │                                                                  │   │
 │  │  ┌──────────────────┐         ┌──────────────────┐            │   │
 │  │  │   VPN Gateway    │◄────────┤ Local Network    │            │   │
-│  │  │   (VpnGw1)       │         │    Gateway       │            │   │
+│  │  │   (VpnGw1AZ)     │         │    Gateway       │            │   │
 │  │  └────────┬─────────┘         └──────────────────┘            │   │
 │  └───────────┼──────────────────────────────────────────────────┘   │
 │              │                                                          │
@@ -125,10 +125,8 @@ This architecture implements a secure hybrid network that connects an on-premise
 **Purpose**: Provides encrypted site-to-site connectivity between on-premises and Azure.
 
 **SKU Options**:
-- **VpnGw1**: Up to 650 Mbps, 30 tunnels, $140/month
-- **VpnGw2**: Up to 1 Gbps, 30 tunnels, $360/month
-- **VpnGw3**: Up to 1.25 Gbps, 30 tunnels, $1,160/month
-- **VpnGw1AZ**: Zone-redundant VpnGw1, $170/month
+- **VpnGw1AZ** is the default and uses Generation1.
+- **VpnGw2AZ** and **VpnGw3AZ** support Generation1 and Generation2. [Gateway SKU specifications](https://learn.microsoft.com/en-us/azure/vpn-gateway/about-gateway-skus)
 
 **Features**:
 - Active-active configuration (optional)
@@ -141,7 +139,7 @@ This architecture implements a secure hybrid network that connects an on-premise
 ```hcl
 Gateway Type: VPN
 VPN Type: Route-based
-SKU: VpnGw1 (or higher)
+SKU: VpnGw1AZ (or VpnGw2AZ or VpnGw3AZ)
 Active-Active: Enabled (optional)
 BGP: Enabled (optional)
 ```
@@ -520,7 +518,10 @@ AzureNetworkAnalytics_CL
 
 ### Cost Breakdown
 
-**Monthly Costs (Estimated)**:
+**Historical monthly estimate for a VpnGw1 deployment**
+
+Use current regional pricing to size the zone-redundant gateway. [Azure VPN Gateway pricing](https://azure.microsoft.com/en-us/pricing/details/vpn-gateway/)
+
 - VPN Gateway (VpnGw1): $140
 - Azure Firewall (Standard): $900 (730 hours × $1.25)
 - Azure Bastion: $140

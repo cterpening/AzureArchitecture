@@ -1,0 +1,40 @@
+{
+  "*": {
+    "azurerm_public_ip.vpn_gateway": {
+      "zones": [
+        "1",
+        "2",
+        "3"
+      ],
+      "sku": "Standard",
+      "allocation_method": "Static"
+    },
+    "module.policy_main.azapi_resource.this": {
+      "body.properties.sku.tier": "Standard"
+    }
+  },
+  "default_monitoring": {
+    "azurerm_virtual_network_gateway.vpn": {
+      "sku": "VpnGw1AZ",
+      "active_active": false,
+      "enable_bgp": false
+    }
+  },
+  "active_active_bgp": {
+    "azurerm_virtual_network_gateway.vpn": {
+      "sku": "VpnGw2AZ",
+      "active_active": true,
+      "enable_bgp": true,
+      "generation": "Generation2",
+      "bgp_settings.0.asn": 65001
+    },
+    "azurerm_public_ip.vpn_gateway_secondary[0]": {
+      "zones": [
+        "1",
+        "2",
+        "3"
+      ],
+      "sku": "Standard"
+    }
+  }
+}

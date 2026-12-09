@@ -37,3 +37,9 @@ terraform init && terraform validate && terraform plan
 - Scope budgets at subscription or management group level for broader coverage
 
 Terraform keeps the Log Analytics workspace in both monitoring-flag configurations. The primary resource type has no Azure Monitor resource-log or metric categories for a diagnostic setting. Review any proposed removal of the old diagnostic setting when upgrading existing state. [Azure Monitor supported resources](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)
+
+## AVM compatibility
+
+**Bicep.** The resource-group budget separates an 80 percent Forecasted notification and a 100 percent Actual notification. The RG budget 0.1.0 has one thresholdType across every threshold. All earlier published root budgets (0.1.0 through 0.3.8) use Actual only or one shared thresholdType, and the root budget targets subscription scope. [Source 1](https://github.com/Azure/bicep-registry-modules/blob/avm/res/consumption/budget/rg-scope/0.1.0/avm/res/consumption/budget/rg-scope/main.bicep) · [Source 2](https://github.com/Azure/bicep-registry-modules/blob/avm/res/consumption/budget/0.3.8/avm/res/consumption/budget/main.bicep)
+
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.Consumption/budgets.

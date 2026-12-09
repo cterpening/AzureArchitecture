@@ -73,3 +73,9 @@ After deploying infrastructure, configure PIM in the Azure portal:
 - PIM role assignment policies (`Microsoft.Authorization/roleManagementPolicies`) are configurable via the azurerm provider `azurerm_role_management_policy` resource (azurerm 3.x) or ARM template at subscription scope
 - 365-day retention on Log Analytics meets most compliance requirements (ISO 27001, SOC 2, PCI DSS)
 - Break-glass identity provides emergency access when PIM or MFA is unavailable
+
+## AVM compatibility
+
+**Bicep.** The original Bicep entry point does not deploy Microsoft.Authorization/roleEligibilityScheduleRequests.
+
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.Authorization/roleEligibilityScheduleRequests.

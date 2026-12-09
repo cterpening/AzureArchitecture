@@ -66,13 +66,13 @@ variable "bastion_subnet_prefix" {
 
 # VPN Gateway Configuration
 variable "vpn_gateway_sku" {
-  description = "SKU for the VPN Gateway (VpnGw1, VpnGw2, VpnGw3, VpnGw1AZ, VpnGw2AZ, VpnGw3AZ)"
+  description = "Availability zone SKU for the route-based VPN gateway."
   type        = string
-  default     = "VpnGw1"
+  default     = "VpnGw1AZ"
 
   validation {
-    condition     = contains(["VpnGw1", "VpnGw2", "VpnGw3", "VpnGw1AZ", "VpnGw2AZ", "VpnGw3AZ"], var.vpn_gateway_sku)
-    error_message = "VPN Gateway SKU must be one of: VpnGw1, VpnGw2, VpnGw3, VpnGw1AZ, VpnGw2AZ, VpnGw3AZ."
+    condition     = contains(["VpnGw1AZ", "VpnGw2AZ", "VpnGw3AZ"], var.vpn_gateway_sku)
+    error_message = "Choose one of VpnGw1AZ, VpnGw2AZ, VpnGw3AZ."
   }
 }
 

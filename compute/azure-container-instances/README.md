@@ -22,3 +22,7 @@ Azure Container Instances provides the fastest and simplest way to run container
 From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-containerinstance-containergroup 0.3.0](https://registry.terraform.io/modules/Azure/avm-res-containerinstance-containergroup/azurerm/0.3.0). Set `enable_avm_telemetry` to opt in to module usage telemetry.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+## AVM compatibility
+
+**Bicep.** All 13 MCR-published avm/res/container-instance/container-group releases from 0.1.0 through 0.7.1 require integer CPU requests. The original uses 0.5 CPU or a configurable decimal CPU allocation. A fractional request fails the registry interface before deployment.

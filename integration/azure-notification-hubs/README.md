@@ -16,3 +16,9 @@ terraform init -backend=false
 terraform validate
 terraform plan
 ```
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.NotificationHubs/namespaces.
+
+**Terraform.** The reviewed Terraform registry has no published workload module for Microsoft.NotificationHubs/namespaces. Service Bus cannot implement the original Notification Hubs registration model.

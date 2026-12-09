@@ -40,3 +40,9 @@ terraform init && terraform validate && terraform plan
 ## Terraform credentials
 
 Inject `TF_VAR_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.ServiceFabric/managedClusters.
+
+**Terraform.** The original deploys Microsoft.ServiceFabric/managedClusters. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload. Microsoft Fabric capacity is a separate Azure service.

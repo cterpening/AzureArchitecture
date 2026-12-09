@@ -60,15 +60,25 @@ variable "gateway_subnet_cidr" {
 }
 
 variable "er_gateway_sku" {
-  description = "ExpressRoute gateway SKU: Standard, HighPerformance, UltraPerformance"
+  description = "ExpressRoute gateway SKU. AZ SKUs use zone-redundant public IP addresses."
   type        = string
-  default     = "Standard"
+  default     = "ErGw1AZ"
+
+  validation {
+    condition     = contains(["ErGw1AZ", "ErGw2AZ", "ErGw3AZ", "Standard", "HighPerformance", "UltraPerformance"], var.er_gateway_sku)
+    error_message = "Choose one of ErGw1AZ, ErGw2AZ, ErGw3AZ, Standard, HighPerformance, UltraPerformance."
+  }
 }
 
 variable "vpn_gateway_sku" {
-  description = "VPN gateway SKU: VpnGw1, VpnGw2, VpnGw3 (AZ variants for zone redundancy)"
+  description = "Availability zone SKU for the route-based VPN gateway."
   type        = string
-  default     = "VpnGw1"
+  default     = "VpnGw1AZ"
+
+  validation {
+    condition     = contains(["VpnGw1AZ", "VpnGw2AZ", "VpnGw3AZ", "VpnGw4AZ", "VpnGw5AZ"], var.vpn_gateway_sku)
+    error_message = "Choose one of VpnGw1AZ, VpnGw2AZ, VpnGw3AZ, VpnGw4AZ, VpnGw5AZ."
+  }
 }
 
 variable "vpn_bgp_asn" {

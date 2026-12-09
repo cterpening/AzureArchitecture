@@ -41,3 +41,9 @@ python bicep/tests/validate.py
 ```
 
 The Terraform mocks check the directory groups, Reader and policy assignment scopes and the monitoring switch. The Bicep snapshots evaluate both full ARM resource IDs and the Indexed Deny rule for two input sets. For an approved Azure preview, set the Terraform `project_name` input or use `az deployment sub what-if --location eastus --template-file bicep/main.bicep --parameters projectName=<name>`. Live assignment enforcement, tenant licenses, identity permissions, activity-log delivery and sign-in behavior require the target environment.
+
+## AVM compatibility
+
+**Bicep.** The original Bicep entry point does not deploy Microsoft.Authorization/roleEligibilityScheduleRequests.
+
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.Authorization/roleEligibilityScheduleRequests. Existing groups, role grants and a tag-policy assignment do not deploy the named PIM or Conditional Access capability.

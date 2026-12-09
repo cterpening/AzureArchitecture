@@ -27,7 +27,7 @@
   },
   "compute/azure-cyclecloud": {
     "bicep": {
-      "gap": "The original Bicep entry point does not deploy Microsoft.Compute/virtualMachines."
+      "gap": "The Bicep entry creates only a storage account and VNet. It does not deploy a CycleCloud scheduler VM. Replacing either dependency would not create a scheduler-module implementation."
     },
     "terraform": {
       "gap": "The original deploys only the locker storage and networking. No CycleCloud scheduler VM is declared, so substituting a VM module would add a new workload."
@@ -98,10 +98,16 @@
   },
   "data/azure-cache-redis": {
     "bicep": {
-      "constraint": "Azure Cache for Redis creation is restricted to eligible existing customers during retirement."
+      "constraint": "Azure Cache for Redis creation is restricted to eligible existing customers during retirement.",
+      "references": [
+        "https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-whats-new"
+      ]
     },
     "terraform": {
-      "constraint": "Azure Cache for Redis creation is restricted to eligible existing customers during retirement."
+      "constraint": "Azure Cache for Redis creation is restricted to eligible existing customers during retirement.",
+      "references": [
+        "https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-whats-new"
+      ]
     }
   },
   "data/azure-hdinsight": {
@@ -128,12 +134,31 @@
       "gap": "The reviewed Terraform registry has no published workload module for Microsoft.DBforPostgreSQL/serverGroupsv2. PostgreSQL Flexible Server uses a different resource model from the original distributed cluster."
     }
   },
+  "database/cosmos-mongodb": {
+    "bicep": {
+      "gap": "The original Mongo database has no shared database throughput. All 42 published account releases select the MongoDB account kind only when a database is supplied. All 42 matching database modules assign a minimum of 400 shared RU/s. This changes billing and throughput ownership.",
+      "references": [
+        "https://github.com/Azure/bicep-registry-modules/blob/avm/res/document-db/database-account/0.21.2/avm/res/document-db/database-account/main.bicep",
+        "https://github.com/Azure/bicep-registry-modules/blob/avm/res/document-db/database-account/0.21.2/avm/res/document-db/database-account/mongodb-database/main.bicep",
+        "https://mcr.microsoft.com/v2/bicep/avm/res/document-db/database-account/tags/list"
+      ],
+      "reviewed_pins": [
+        "br/public:avm/res/document-db/database-account:0.21.2"
+      ]
+    }
+  },
   "database/managed-redis": {
     "bicep": {
-      "constraint": "Azure Cache for Redis creation is restricted to eligible existing customers during retirement."
+      "constraint": "Azure Cache for Redis creation is restricted to eligible existing customers during retirement.",
+      "references": [
+        "https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-whats-new"
+      ]
     },
     "terraform": {
-      "constraint": "Azure Cache for Redis creation is restricted to eligible existing customers during retirement."
+      "constraint": "Azure Cache for Redis creation is restricted to eligible existing customers during retirement.",
+      "references": [
+        "https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-whats-new"
+      ]
     }
   },
   "database/mariadb": {
@@ -142,6 +167,26 @@
     },
     "terraform": {
       "gap": "The reviewed Terraform registry has no published workload module for Microsoft.DBforMariaDB/servers. The MySQL flexible server module would replace the database engine."
+    }
+  },
+  "database/mysql-flexible-ha": {
+    "bicep": {
+      "constraint": "Pinned AVM 0.5.0 preserves MySQL 8.0.21 and leaves Defender enrollment to the operator. The generated server explicitly requests 32 GiB, 360 baseline IOPS and storage autogrowth.",
+      "references": [
+        "https://github.com/Azure/bicep-registry-modules/blob/avm/res/db-for-my-sql/flexible-server/0.5.0/avm/res/db-for-my-sql/flexible-server/main.bicep",
+        "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/quickstart-create-bicep",
+        "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-service-tiers-storage"
+      ]
+    }
+  },
+  "database/mysql-flexible-server": {
+    "bicep": {
+      "constraint": "Pinned AVM 0.5.0 preserves MySQL 8.0.21 and leaves Defender enrollment to the operator. The generated server explicitly requests 32 GiB, 360 baseline IOPS and storage autogrowth.",
+      "references": [
+        "https://github.com/Azure/bicep-registry-modules/blob/avm/res/db-for-my-sql/flexible-server/0.5.0/avm/res/db-for-my-sql/flexible-server/main.bicep",
+        "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/quickstart-create-bicep",
+        "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-service-tiers-storage"
+      ]
     }
   },
   "devops/azure-load-testing": {
@@ -175,6 +220,14 @@
   "devops/grafana-prometheus": {
     "bicep": {
       "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.Dashboard/grafana, Microsoft.Monitor/accounts."
+    }
+  },
+  "devops/image-builder": {
+    "bicep": {
+      "constraint": "The published orphaned AVM uses the existing workload and environment as the template name prefix and stable suffix. The Gen2 source retains its default D2ds_v4 builder SKU and source OS-disk size; source image, customization and gallery distribution are preserved.",
+      "references": [
+        "https://learn.microsoft.com/en-us/azure/virtual-machines/linux/image-builder-json"
+      ]
     }
   },
   "devops/lab-services": {
@@ -293,6 +346,16 @@
     }
   },
   "hybrid/azure-stack-hci": {
+    "bicep": {
+      "gap": "The source registers an Azure Stack HCI cluster with a system identity and empty properties. All 19 published cluster modules are full provisioning modules requiring deployment settings and/or provider identity outside the starter contract.",
+      "references": [
+        "https://github.com/Azure/bicep-registry-modules/blob/avm/res/azure-stack-hci/cluster/0.6.0/avm/res/azure-stack-hci/cluster/main.bicep",
+        "https://mcr.microsoft.com/v2/bicep/avm/res/azure-stack-hci/cluster/tags/list"
+      ],
+      "reviewed_pins": [
+        "br/public:avm/res/azure-stack-hci/cluster:0.6.0"
+      ]
+    },
     "terraform": {
       "gap": "The baseline registers an existing Azure Stack HCI cluster. The published AVM provisions a physical Azure Local system and requires servers, AD identity, OU and domain, networking, host and service credentials."
     }
@@ -390,12 +453,119 @@
       "gap": "The reviewed Terraform registry has no published workload module for Microsoft.NotificationHubs/namespaces. A messaging namespace module cannot implement the platform-specific push configurations."
     }
   },
+  "networking/application-gateway-v2": {
+    "bicep": {
+      "constraint": "Fresh installations use a standalone WAF policy. For an existing inline configuration, migrate its settings before attaching the policy and review the resulting gateway plan.",
+      "references": [
+        "https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/upgrade-ag-waf-policy"
+      ]
+    },
+    "terraform": {
+      "constraint": "Fresh installations use a standalone WAF policy. For an existing inline configuration, migrate its settings before attaching the policy and review the resulting gateway plan.",
+      "references": [
+        "https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/upgrade-ag-waf-policy"
+      ]
+    }
+  },
+  "networking/azure-bastion": {
+    "bicep": {
+      "constraint": "Fresh deployments use the internal IP configuration name IpConfAzureBastionSubnet. Existing deployments that need the original child name ipconfig must use the original template. Public IP, subnet, scale settings and exports are preserved.",
+      "references": [
+        "https://github.com/Azure/bicep-registry-modules/blob/avm/res/network/bastion-host/0.8.2/avm/res/network/bastion-host/main.bicep"
+      ]
+    }
+  },
+  "networking/azure-route-server": {
+    "bicep": {
+      "gap": "All 14 published Virtual Hub releases require a Virtual WAN resource ID and address prefix. The original Azure Route Server deploys a standalone virtual hub without either. The registry Route Server pattern is Terraform-only.",
+      "references": [
+        "https://github.com/Azure/bicep-registry-modules/blob/avm/res/network/virtual-hub/0.5.1/avm/res/network/virtual-hub/main.bicep",
+        "https://mcr.microsoft.com/v2/bicep/avm/res/network/virtual-hub/tags/list"
+      ],
+      "reviewed_pins": [
+        "br/public:avm/res/network/virtual-hub:0.5.1"
+      ]
+    }
+  },
+  "networking/expressroute-vpn-coexist": {
+    "bicep": {
+      "constraint": "Use the Bicep AVM for fresh deployments. The nested VPN IP configuration names change from vpn-gw-ipconfig to vNetGatewayConfig1. Existing gateways require a guided migration and a review of dependent resource IDs.",
+      "references": [
+        "https://learn.microsoft.com/en-us/azure/vpn-gateway/gateway-sku-consolidation",
+        "https://learn.microsoft.com/en-us/azure/expressroute/gateway-migration"
+      ]
+    },
+    "terraform": {
+      "constraint": "For an existing non-AZ gateway, use the Azure gateway migration procedure before adopting the current SKU and public IP configuration in Terraform. Review state bindings and any planned replacements.",
+      "references": [
+        "https://learn.microsoft.com/en-us/azure/vpn-gateway/gateway-sku-consolidation",
+        "https://learn.microsoft.com/en-us/azure/expressroute/gateway-migration"
+      ]
+    }
+  },
+  "networking/expressroute-vpn-failover": {
+    "bicep": {
+      "constraint": "Use the Bicep AVM for fresh deployments. The nested VPN IP configuration names change from vpnGwIpConfig/vpnGwIpConfigAA to vNetGatewayConfig1/vNetGatewayConfig2. Existing gateways require a guided migration and a review of dependent resource IDs.",
+      "references": [
+        "https://learn.microsoft.com/en-us/azure/vpn-gateway/gateway-sku-consolidation",
+        "https://learn.microsoft.com/en-us/azure/expressroute/gateway-migration"
+      ]
+    },
+    "terraform": {
+      "constraint": "For an existing non-AZ gateway, use the Azure gateway migration procedure before adopting the current SKU and public IP configuration in Terraform. Review state bindings and any planned replacements.",
+      "references": [
+        "https://learn.microsoft.com/en-us/azure/vpn-gateway/gateway-sku-consolidation",
+        "https://learn.microsoft.com/en-us/azure/expressroute/gateway-migration"
+      ]
+    }
+  },
+  "networking/secure-hybrid-network": {
+    "bicep": {
+      "constraint": "Use the Bicep AVM for fresh deployments. The nested VPN IP configuration names change from vnetGatewayConfig to vNetGatewayConfig1. Existing gateways require a guided migration and a review of dependent resource IDs.",
+      "references": [
+        "https://learn.microsoft.com/en-us/azure/vpn-gateway/gateway-sku-consolidation"
+      ]
+    },
+    "terraform": {
+      "constraint": "For an existing non-AZ gateway, use the Azure gateway migration procedure before adopting the current SKU and public IP configuration in Terraform. Review state bindings and any planned replacements.",
+      "references": [
+        "https://learn.microsoft.com/en-us/azure/vpn-gateway/gateway-sku-consolidation"
+      ]
+    }
+  },
+  "networking/vpn-gateway": {
+    "bicep": {
+      "constraint": "Use the Bicep AVM for fresh deployments. The nested VPN IP configuration names change from vnetGatewayConfig to vNetGatewayConfig1. Existing gateways require a guided migration and a review of dependent resource IDs.",
+      "references": [
+        "https://learn.microsoft.com/en-us/azure/vpn-gateway/gateway-sku-consolidation"
+      ]
+    },
+    "terraform": {
+      "constraint": "For an existing non-AZ gateway, use the Azure gateway migration procedure before adopting the current SKU and public IP configuration in Terraform. Review state bindings and any planned replacements.",
+      "references": [
+        "https://learn.microsoft.com/en-us/azure/vpn-gateway/gateway-sku-consolidation"
+      ]
+    }
+  },
+  "reliability/availability-zones": {
+    "bicep": {
+      "constraint": "The load balancer AVM retains the zonal public IP. The scale set stays native to preserve zoneBalance=true."
+    }
+  },
   "security/azure-attestation": {
     "bicep": {
       "gap": "The published Bicep index has no matching workload module or scoped pattern for Microsoft.Attestation/attestationProviders."
     },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Attestation/attestationProviders."
+    }
+  },
+  "security/azure-key-vault-advanced": {
+    "bicep": {
+      "constraint": "Fresh vaults in the deployment subscription tenant. The retained tenantId input must equal that tenant and a mismatched GUID is rejected before creating the vault. Use the original for updates to existing vaults during a directory or subscription transfer.",
+      "references": [
+        "https://learn.microsoft.com/en-us/azure/key-vault/general/move-subscription"
+      ]
     }
   },
   "security/azure-payment-hsm": {
@@ -417,6 +587,11 @@
     },
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.SecurityInsights/onboardingStates."
+    }
+  },
+  "security/confidential-computing": {
+    "bicep": {
+      "gap": "The original requires ConfidentialVM, UEFI Secure Boot and vTPM, and guest-state-only encryption (DiskWithVMGuestState). The VM AVM 0.23.0 drops both UEFI switches for ConfidentialVM and does not forward the managed OS disk securityEncryptionType, as confirmed in the native comparison. All 41 published VM Bicep tags through 0.23.0 condition UEFI settings on TrustedLaunch or lack this coverage. The confidential-compute pattern in the pinned index is Terraform-only."
     }
   },
   "security/defender-for-cloud": {
@@ -477,6 +652,22 @@
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.Authorization/roleEligibilityScheduleRequests. Existing groups, role grants and a tag-policy assignment do not deploy the named PIM or Conditional Access capability."
     }
   },
+  "security/policy-governance-landing-zone": {
+    "bicep": {
+      "gap": "The original publishes two policy definitions and a policy set with three exported IDs. No Bicep resource module publishes either scoped definition type. The available pattern creates a policy assignment, which would enforce governance absent from the original.",
+      "references": [
+        "https://github.com/Azure/bicep-registry-modules/blob/avm/ptn/authorization/policy-assignment/0.5.4/avm/ptn/authorization/policy-assignment/main.bicep"
+      ],
+      "reviewed_pins": [
+        "br/public:avm/ptn/authorization/policy-assignment:0.5.4"
+      ]
+    }
+  },
+  "security/zero-trust-network-firewall": {
+    "bicep": {
+      "constraint": "For a new deployment the firewall uses the existing public IP resource names for its data and management IP configurations. Existing callers that address fw-ipconfig or fw-mgmt-ipconfig by child ID require a migration."
+    }
+  },
   "storage/azure-elastic-san": {
     "terraform": {
       "gap": "The reviewed registry snapshot contains no published resource module for Microsoft.ElasticSan/elasticSans."
@@ -495,12 +686,46 @@
       "gap": "The reviewed Terraform registry has no published workload module for Microsoft.ApiCenter/services. The API Management gateway module models a different service."
     }
   },
-  "web/cdn-blob-static-site": {
+  "web/app-gateway-waf-v2": {
     "bicep": {
-      "constraint": "Existing Microsoft classic CDN profiles only. Preserve the profile name, resource group and origin timeout."
+      "constraint": "Fresh installations use a standalone WAF policy. For an existing inline configuration, migrate its settings before attaching the policy and review the resulting gateway plan.",
+      "references": [
+        "https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/upgrade-ag-waf-policy"
+      ]
     },
     "terraform": {
-      "constraint": "Existing Microsoft classic CDN profiles only. Preserve the profile name, resource group and origin timeout."
+      "constraint": "Fresh installations use a standalone WAF policy. For an existing inline configuration, migrate its settings before attaching the policy and review the resulting gateway plan.",
+      "references": [
+        "https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/upgrade-ag-waf-policy"
+      ]
+    }
+  },
+  "web/cdn-blob-static-site": {
+    "bicep": {
+      "constraint": "Existing Standard_Microsoft profiles only. Reuse the original profile ID and resource group. New classic profile/domain onboarding closed August 15, 2025. The module reads the existing origin timeout before applying its update.",
+      "references": [
+        "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-cdn-comparison",
+        "https://learn.microsoft.com/en-us/azure/cdn/migrate-tier"
+      ]
+    },
+    "terraform": {
+      "constraint": "Existing Microsoft classic CDN profiles only. Preserve the profile name, resource group and origin timeout.",
+      "references": [
+        "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-cdn-comparison"
+      ]
+    }
+  },
+  "web/wordpress-aks": {
+    "bicep": {
+      "gap": "The original creates private MySQL 8.4 without changing Microsoft Defender enrollment. Releases supporting this version always write the Advanced Threat Protection child, enabling paid protection or explicitly disabling it. None of the 26 published releases supports both this MySQL contract and leaving Defender unmanaged. The original deploys no AKS cluster or NetApp volume.",
+      "references": [
+        "https://github.com/Azure/bicep-registry-modules/blob/avm/res/db-for-my-sql/flexible-server/0.11.2/avm/res/db-for-my-sql/flexible-server/main.bicep",
+        "https://github.com/Azure/bicep-registry-modules/blob/avm/res/db-for-my-sql/flexible-server/0.5.0/avm/res/db-for-my-sql/flexible-server/main.bicep",
+        "https://mcr.microsoft.com/v2/bicep/avm/res/db-for-my-sql/flexible-server/tags/list"
+      ],
+      "reviewed_pins": [
+        "br/public:avm/res/db-for-my-sql/flexible-server:0.11.2"
+      ]
     }
   }
 }

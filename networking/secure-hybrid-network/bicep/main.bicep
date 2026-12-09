@@ -39,8 +39,8 @@ param bastionSubnetPrefix string = '10.0.3.0/26'
 
 // VPN Gateway Configuration
 @description('SKU for the VPN Gateway')
-@allowed(['VpnGw1', 'VpnGw2', 'VpnGw3', 'VpnGw1AZ', 'VpnGw2AZ', 'VpnGw3AZ'])
-param vpnGatewaySku string = 'VpnGw1'
+@allowed(['VpnGw1AZ', 'VpnGw2AZ', 'VpnGw3AZ'])
+param vpnGatewaySku string = 'VpnGw1AZ'
 
 @description('Generation of the VPN Gateway')
 @allowed(['Generation1', 'Generation2'])
@@ -242,6 +242,7 @@ resource nsgInternal 'Microsoft.Network/networkSecurityGroups@2023-05-01' = {
 resource vpnGatewayPip 'Microsoft.Network/publicIPAddresses@2023-05-01' = {
   name: vpnGatewayPipName
   location: location
+  zones: ['1', '2', '3']
   tags: commonTags
   sku: {
     name: 'Standard'

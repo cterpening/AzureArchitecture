@@ -32,6 +32,28 @@ resource "azurerm_public_ip" "appgw" {
   tags                = local.tags
 }
 
+resource "azurerm_web_application_firewall_policy" "main" {
+  name                = "appgw-${var.environment}-waf"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  tags                = local.tags
+
+  policy_settings {
+    enabled                     = true
+    mode                        = "Prevention"
+    request_body_check          = true
+    max_request_body_size_in_kb = 128
+    file_upload_limit_in_mb     = 100
+  }
+
+  managed_rules {
+    managed_rule_set {
+      type    = "OWASP"
+      version = "3.2"
+    }
+  }
+}
+
 module "gateway_main" {
   source  = "Azure/avm-res-network-applicationgateway/azurerm"
   version = "0.6.0"
@@ -45,12 +67,7 @@ module "gateway_main" {
     tier     = "WAF_v2"
     capacity = 2
   }
-  web_application_firewall_configuration = {
-    enabled          = true
-    firewall_mode    = "Prevention"
-    rule_set_type    = "OWASP"
-    rule_set_version = "3.2"
-  }
+  firewall_policy = { id = azurerm_web_application_firewall_policy.main.id }
   backend_address_pools = [{
     name = "backend-pool"
   }]

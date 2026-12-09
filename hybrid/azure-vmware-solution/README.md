@@ -41,3 +41,7 @@ terraform plan
 From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.17.3. The 2 mock plans run locally. The workload uses [avm-res-avs-privatecloud 0.13.1](https://registry.terraform.io/modules/Azure/avm-res-avs-privatecloud/azurerm/0.13.1). After initialization, run `python scripts/avm_terraform_plans.py hybrid/azure-vmware-solution/AVM_Terraform` from the repository root to check properties inside the published module. Set `enable_avm_telemetry` to opt in to module usage telemetry.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.AVS/privateClouds.

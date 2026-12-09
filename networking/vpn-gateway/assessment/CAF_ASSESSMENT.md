@@ -1,6 +1,8 @@
 # CAF Assessment — VPN Gateway
 
 **Last assessed:** 2026-10-02
+
+The assessment below describes the October deployment. The current starter uses VpnGw1AZ with a zone-redundant Standard public IP.
 **Pattern:** `networking/vpn-gateway/`
 **Source:** https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways
 **Origin:** azure-architecture-center

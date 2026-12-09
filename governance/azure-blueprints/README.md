@@ -26,3 +26,9 @@ Azure Blueprints enables repeatable deployment of compliant environments by bund
 - [Azure Blueprints overview](https://learn.microsoft.com/en-us/azure/governance/blueprints/overview)
 - [Blueprints retirement](https://learn.microsoft.com/en-us/azure/governance/blueprints/overview#retire-azure-blueprints)
 - [Migrate to Bicep](https://learn.microsoft.com/en-us/azure/governance/blueprints/migrate-from-blueprints)
+
+## AVM compatibility
+
+**Bicep.** The original Bicep declares zero deployable resources. Its two outputs document the service lifecycle and tags. A resource or pattern module would create new infrastructure.
+
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.Blueprint/blueprints. The native ARM deployment is an output-only placeholder and deploys no resource of the named workload type.

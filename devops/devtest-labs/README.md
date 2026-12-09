@@ -20,3 +20,11 @@ Pattern #254 — Deploy Azure DevTest Labs with cost control policies: max 5 VMs
 ## Notes
 - DevTest Labs enables cost-controlled dev/test environments
 - Additional policies: auto-shutdown, IP restriction, marketplace images
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py devops/devtest-labs/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/dev-test-lab/lab/policyset/policy 0.1.0](https://github.com/Azure/bicep-registry-modules/tree/avm/res/dev-test-lab/lab/policyset/policy/0.1.0/avm/res/dev-test-lab/lab/policyset/policy). The policy module explicitly sends an empty description and fact data for the per-user VM quota. The lab retains its native storage and VM resource-group defaults.
+
+## AVM compatibility
+
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.DevTestLab/labs.

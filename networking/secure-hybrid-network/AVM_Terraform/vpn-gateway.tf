@@ -5,6 +5,7 @@ resource "azurerm_public_ip" "vpn_gateway" {
   resource_group_name = azurerm_resource_group.main.name
   allocation_method   = "Static"
   sku                 = "Standard"
+  zones               = ["1", "2", "3"]
   tags                = local.common_tags
 }
 
@@ -16,6 +17,7 @@ resource "azurerm_public_ip" "vpn_gateway_secondary" {
   resource_group_name = azurerm_resource_group.main.name
   allocation_method   = "Static"
   sku                 = "Standard"
+  zones               = ["1", "2", "3"]
   tags                = local.common_tags
 }
 
@@ -31,6 +33,13 @@ resource "azurerm_virtual_network_gateway" "vpn" {
   sku                 = var.vpn_gateway_sku
   generation          = var.vpn_gateway_generation
   tags                = local.common_tags
+
+  lifecycle {
+    precondition {
+      condition     = var.vpn_gateway_sku != "VpnGw1AZ" || var.vpn_gateway_generation == "Generation1"
+      error_message = "VpnGw1AZ requires Generation1. Use VpnGw2AZ or VpnGw3AZ for Generation2."
+    }
+  }
 
   ip_configuration {
     name                          = "vnetGatewayConfig"

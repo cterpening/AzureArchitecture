@@ -9,6 +9,12 @@ This solution implements a secure hybrid network architecture that connects an o
 **Category**: Networking
 **Status**: Implemented
 
+## Existing gateway deployments
+
+Fresh deployments use VpnGw1AZ with zone-redundant Standard static public IPs in a region supporting zones 1, 2 and 3. The AVM Bicep entry point uses `vNetGatewayConfig1` for the VPN IP configuration. The native Bicep entry point uses `vnetGatewayConfig`. Check any external references to those nested IDs before switching entry points.
+
+For an existing gateway, use the Azure guided migration first and validate tunnel connectivity, routes and public IPs before committing the migration. Changing a SKU or public IP zones in place can propose replacement and disrupt connections. Reconcile or import the resulting resource IDs in Terraform state, then review `terraform plan` or the Bicep what-if before applying the example. [VPN SKU migration](https://learn.microsoft.com/en-us/azure/vpn-gateway/gateway-sku-consolidation).
+
 ## Architecture
 
 This implementation creates:
@@ -120,7 +126,7 @@ tags = {
 
 ### Networking
 - Virtual Network with 4+ subnets
-- VPN Gateway (VpnGw1 or higher SKU)
+- VPN Gateway (VpnGw1AZ or higher SKU)
 - Local Network Gateway (represents on-premises)
 - VPN Connection (site-to-site)
 - Azure Firewall (Standard or Premium)
@@ -192,7 +198,7 @@ tags = {
 - **Bandwidth**: Outbound data transfer charges
 
 ### Cost Optimization
-- Use VpnGw1 SKU for development/test
+- Use VpnGw1AZ SKU for development/test
 - Consider Azure Firewall Basic for smaller deployments
 - Use Log Analytics data retention policies
 - Monitor and optimize firewall rules
@@ -311,6 +317,10 @@ Azure has retired creation of new NSG flow logs. Existing deployments that manag
 
 ## Terraform with Azure Verified Modules
 
-From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 3 mock plans run locally. The workload uses [avm-res-network-firewallpolicy 0.4.0](https://registry.terraform.io/modules/Azure/avm-res-network-firewallpolicy/azurerm/0.4.0). The variant disables module usage telemetry.
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 4 mock plans run locally. The workload uses [avm-res-network-firewallpolicy 0.4.0](https://registry.terraform.io/modules/Azure/avm-res-network-firewallpolicy/azurerm/0.4.0). After initialization, run `python scripts/avm_terraform_plans.py networking/secure-hybrid-network/AVM_Terraform` from the repository root to check properties inside the published module. The variant disables module usage telemetry.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py networking/secure-hybrid-network/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/network/virtual-network-gateway 0.14.0](https://github.com/Azure/bicep-registry-modules/tree/avm/res/network/virtual-network-gateway/0.14.0/avm/res/network/virtual-network-gateway). For fresh deployments, the gateway module names its nested IP configurations vNetGatewayConfig1 and vNetGatewayConfig2 in slot order. Retain the original entry point for in-place adoption or dependencies on prior IP configuration IDs. Public IPs, subnets and gateway SKUs are compared independently.

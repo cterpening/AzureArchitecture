@@ -40,3 +40,7 @@ terraform plan
 ## Bicep with Azure Verified Modules
 
 From the repository root, run `python scripts/avm-bicep-batches/check.py storage/azure-elastic-san/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/elastic-san/elastic-san/volume-group/volume 0.1.1](https://github.com/Azure/bicep-registry-modules/tree/avm/res/elastic-san/elastic-san/volume-group/volume/0.1.1/avm/res/elastic-san/elastic-san/volume-group/volume).
+
+## AVM compatibility
+
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.ElasticSan/elasticSans.

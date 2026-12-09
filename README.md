@@ -8,7 +8,7 @@ The [Architecture Center coverage table](catalog/architecture-center-coverage.md
 
 The [local repository audit](catalog/repository-audit.md) records Terraform, Bicep, application and file checks, their results, and the commands to repeat them.
 
-The [Azure Verified Modules assessment](catalog/avm-assessment.md) lists the Terraform and Bicep variants available for each starter, their tested releases and the remaining coverage gaps. Each variant links to local verification instructions in the starter README.
+Of the 279 starters, 237 have a locally verified Azure Verified Modules alternative. There are 218 Terraform variants and 223 Bicep variants, including 204 starters with both. Open a starter README for the test commands and existing-deployment guidance. The [AVM assessment](catalog/avm-assessment.md) records the exact module pins and explains each coverage gap.
 
 ## Repository Goals
 

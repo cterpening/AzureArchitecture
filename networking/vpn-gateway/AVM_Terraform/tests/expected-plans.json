@@ -6,7 +6,7 @@
       "body.properties.activeActive": false,
       "body.properties.vpnType": "RouteBased",
       "body.properties.enableBgp": false,
-      "body.properties.sku.name": "VpnGw1"
+      "body.properties.sku.name": "VpnGw1AZ"
     }
   },
   "monitoring_opt_out": {
@@ -16,7 +16,18 @@
       "body.properties.activeActive": false,
       "body.properties.vpnType": "RouteBased",
       "body.properties.enableBgp": false,
-      "body.properties.sku.name": "VpnGw1"
+      "body.properties.sku.name": "VpnGw1AZ"
+    }
+  },
+  "*": {
+    "azurerm_public_ip.vpngw": {
+      "zones": [
+        "1",
+        "2",
+        "3"
+      ],
+      "sku": "Standard",
+      "allocation_method": "Static"
     }
   }
 }

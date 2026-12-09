@@ -72,22 +72,30 @@ def pinned_modules(entry, required=True):
 def telemetry_wiring(template):
     count = 0
     resources = template["resources"]
+    if not isinstance(resources, (list, dict)):
+        return count
     for resource in resources.values() if isinstance(resources, dict) else resources:
         if resource["type"].casefold() != "microsoft.resources/deployments":
             continue
-        deployment = resource["properties"]
-        nested = deployment.get("template", {})
+        deployment = resource.get("properties")
+        nested = deployment.get("template") if isinstance(deployment, dict) else None
+        if not isinstance(nested, dict):
+            continue
         parameters = nested.get("parameters", {})
+        if not isinstance(parameters, dict):
+            continue
         switch = next((k for k in ("enableAvmTelemetry", "enableTelemetry") if k in parameters), None)
         if not switch:
             continue
-        if deployment["parameters"].get(switch, {}).get("value") != "[parameters('enableAvmTelemetry')]":
+        passed = deployment.get("parameters", {})
+        binding = passed.get(switch) if isinstance(passed, dict) else None
+        if not isinstance(binding, dict) or binding.get("value") != "[parameters('enableAvmTelemetry')]":
             raise ValueError(f"AVM telemetry switch is disconnected in {resource['name']}")
         count += telemetry_wiring(nested) if switch == "enableAvmTelemetry" else 1
     return count
 
 
-def snapshot(cli, template, params, label):
+def snapshot(cli, template, params, label, *, tenant_id=None):
     values = template.with_name(label + ".inputs.json")
     values.write_text(json.dumps(params), encoding="utf-8")
     source = template.with_name(label + ".bicepparam")
@@ -99,7 +107,8 @@ def snapshot(cli, template, params, label):
     scopes = {"deploymenttemplate.json#": (*subscription, "--resource-group", "rg-avm-test"),
               "subscriptiondeploymenttemplate.json#": subscription, "tenantdeploymenttemplate.json#": (),
               "managementgroupdeploymenttemplate.json#": ("--management-group-id", "mg-avm-test")}
-    run(cli, "snapshot", source, "--mode", "overwrite", *scopes[schema],
+    tenant = ("--tenant-id", tenant_id) if tenant_id else ()
+    run(cli, "snapshot", source, "--mode", "overwrite", *scopes[schema], *tenant,
         "--location", "eastus2", "--deployment-name", "local-avm-test")
     result = read(source.with_suffix(".snapshot.json"))
     if result["diagnostics"]:
@@ -284,6 +293,16 @@ def contract(resource):
     elif kind == "microsoft.cache/redisenterprise/databases":
         props.setdefault("modules", [])
         props.setdefault("deferUpgrade", "NotDeferred")
+    elif kind == "microsoft.appconfiguration/configurationstores":
+        result["sku"]["name"] = result["sku"]["name"].casefold()
+    elif kind == "microsoft.keyvault/vaults" and isinstance(props.get("publicNetworkAccess"), str):
+        props["publicNetworkAccess"] = props["publicNetworkAccess"].casefold()
+    elif kind == "microsoft.virtualmachineimages/imagetemplates":
+        for dist in props.get("distribute", []):
+            if dist["type"] == "SharedImage":
+                dist.setdefault("artifactTags", {})
+                dist.setdefault("excludeFromLatest", False)
+                dist.setdefault("storageAccountType", "Standard_LRS")
     normalize_compute(result)
     normalize_governance_storage(result)
     return normalize(result)
@@ -343,6 +362,8 @@ def cases(template, base):
         custom.update(redisSku="Premium", redisFamily="P", redisCapacity=2)
     if base.parent.name == "sap-on-azure":
         custom["enableHa"] = False
+    if base.parent.name == "app-configuration-feature-flags":
+        custom["sku"] = "free"
     if base.parent.name == "secure-hybrid-network":
         custom["enableBgp"] = True
     if base.parent.name == "expressroute-vpn-coexist":
@@ -383,6 +404,9 @@ def check(path, cli):
         new_calls = set(calls) - original_pins
         if not new_calls:
             raise ValueError("The variant adds no verified workload module")
+        unknown = new_calls - entries.keys()
+        if unknown:
+            raise ValueError(f"Unreviewed AVM release for {starter}: {', '.join(sorted(unknown))}")
         kinds = {entries[call]["arm"].casefold() for call in new_calls if entries[call].get("arm")}
         profiles = read(Path(__file__).with_name("reviewed-settings.json"))
         for name in ("compute-reviewed-settings.json", "governance-storage-reviewed-settings.json"):
@@ -394,10 +418,11 @@ def check(path, cli):
             print(options["note"])
         variant_snapshot = resolve_cluster_sku(make_compute_snapshot_readable(variant_arm))
         exercised = set()
+        vault_tenant = "00000000-0000-0000-0000-000000000007" if starter == "security/azure-key-vault-advanced" else None
         for label, values in cases(base, original):
-            reference = snapshot(cli, base_arm, values, label)
+            reference = snapshot(cli, base_arm, values, label, tenant_id=vault_tenant)
             settings = dict(values, enableAvmTelemetry=True) if label == "custom" else values
-            candidate = snapshot(cli, variant_snapshot, settings, label)
+            candidate = snapshot(cli, variant_snapshot, settings, label, tenant_id=vault_tenant)
             before = list(expand_compute_children(governance_storage_resources(original, reference["predictedResources"], values)))
             after = list(expand_compute_children(governance_storage_resources(original, candidate["predictedResources"], settings)))
             left = {r["id"]: expected_resource(r, reviewed) for r in before}
@@ -430,6 +455,16 @@ def check(path, cli):
             print(f"{path.parent.name} {label}: {len(left)} resources and {len(reference['outputs'])} outputs matched")
         if not kinds <= exercised:
             raise ValueError(f"No scenario deployed these AVM workloads: {sorted(kinds - exercised)}")
+        if vault_tenant:
+            try:
+                snapshot(cli, variant_snapshot, {"tenantId": "00000000-0000-0000-0000-000000000099"},
+                         "foreign-tenant", tenant_id=vault_tenant)
+            except (ValueError, RuntimeError) as error:
+                if "The vault tenantId must match the deployment subscription tenant." not in str(error):
+                    raise
+            else:
+                raise ValueError("The advanced Key Vault accepted a different tenant ID")
+            print("The advanced Key Vault rejected a different tenant ID")
 
 
 if __name__ == "__main__":

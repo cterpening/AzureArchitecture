@@ -17,3 +17,9 @@ Microsoft retired Azure HPC Cache on September 30, 2025. This historical example
 ## References
 
 - [Azure HPC Cache overview](https://learn.microsoft.com/en-us/azure/hpc-cache/hpc-cache-overview)
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.StorageCache/caches.
+
+**Terraform.** The original deploys Microsoft.StorageCache/caches. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload.

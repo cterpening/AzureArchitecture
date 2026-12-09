@@ -4,7 +4,7 @@
 
 - **Active-active VPN** — two tunnel endpoints for no-single-point-of-failure failover
 - **BGP on both gateways** — automatic failover without manual route table edits
-- **Standard ER gateway** — supports most deployment sizes; upgrade to HighPerformance for >2 Gbps
+- **ExpressRoute gateway** — the default ErGw1AZ gateway uses a Standard zone-redundant public IP
 - **DataClassification: Confidential** — on-premises traffic is business-critical
 
 ## Failover Topology
@@ -37,9 +37,9 @@ On-Premises Network
 
 | Scenario | ER SKU | VPN SKU |
 |---|---|---|
-| Dev/Test | Standard | VpnGw1 |
-| Production | HighPerformance | VpnGw2AZ |
-| Ultra-high bandwidth | UltraPerformance | VpnGw3AZ |
+| Dev/Test | ErGw1AZ | VpnGw1AZ |
+| Production | ErGw2AZ | VpnGw2AZ |
+| Ultra-high bandwidth | ErGw3AZ | VpnGw3AZ |
 
 ## CAF Tags Applied
 

@@ -172,7 +172,8 @@ def workload_types(template):
         resource_type = resource["type"].lower()
         yield resource_type
         if resource_type == "microsoft.resources/deployments":
-            nested = resource.get("properties", {}).get("template")
+            properties = resource.get("properties")
+            nested = properties.get("template") if isinstance(properties, dict) else None
             if isinstance(nested, dict):
                 yield from workload_types(nested)
 

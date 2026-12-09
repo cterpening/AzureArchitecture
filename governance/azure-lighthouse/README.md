@@ -42,3 +42,9 @@ terraform init && terraform validate && terraform plan
 ## Terraform monitoring upgrade
 
 An upgrade can plan removal of the former resource-level diagnostic setting. The monitoring workspace remains controlled by the starter configuration. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)
+
+## AVM compatibility
+
+**Bicep.** All three published Lighthouse releases use one registrationId for both subscription resources. The original derives separate registration and assignment GUIDs and exposes both IDs. The module cannot preserve both identities. [Source 1](https://github.com/Azure/bicep-registry-modules/blob/avm/res/managed-services/registration-definition/0.1.2/avm/res/managed-services/registration-definition/main.bicep)
+
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.ManagedServices/registrationDefinitions.

@@ -10,14 +10,12 @@ The [Maximo readiness guide](compute/azure-red-hat-openshift/MAXIMO.md) covers O
 
 ## Azure Verified Modules (AVM) starter variants
 
-The [catalog-wide AVM assessment](catalog/avm-assessment.md) tracks published module candidates and verified implementations independently for every starter and language. Work through the candidate families in batches, checking the original starter's inputs, outputs and significant defaults before recording a pass.
+All 279 starters have a recorded decision for each language. 237 have a locally verified alternative, including 204 with both languages, 14 with Terraform only and 19 with Bicep only. For the 42 starters with native implementations in both languages and no suitable AVM, the assessment records the specific module, service or interface gap. [Starter lookup and tested releases](catalog/avm-assessment.md)
 
-Both [Hub-spoke AVM variants](networking/hub-spoke-topology/README.md) passed their local tests. The Bicep pilot matched the original topology with both firewall settings and optional module telemetry. The first rollout batch adds verified Terraform and Bicep variants for [Private DNS Zones](networking/private-dns-zones/README.md) and [ZRS managed disks](storage/managed-disks-zrs/README.md). The catalog and site export track each implementation separately. The public site update is pending.
-
-- [x] Pilot this with Hub-spoke before expanding. Keep the original Terraform at the root of the architecture item and leave `bicep/` intact. Add `AVM_Bicep/` and `AVM_Terraform/` as sibling folders only where a suitable published module exists. Use runnable examples that reference pinned registry versions rather than copying upstream module source.
-- [ ] Keep one `README.md` at the root of each architecture item. List the available variants, where to run each one, and what was verified. Put variant-specific docs in a subfolder only when the setup or behavior differs.
-- [x] Check each Hub-spoke AVM variant against the original starter's defaults and meaningful variations, including peering and the firewall opt-out in both languages. Verify Terraform's monitoring opt-out and that Bicep still provisions no monitoring. Treat AVM usage telemetry separately from workload diagnostics. Document deliberate differences. Track Bicep and Terraform verification separately; local checks are not evidence of a live Azure deployment.
-- [ ] Show available variants and separate verification statuses in the catalog and on the starter site; use the root README as the starting point. Bicep and Terraform can ship independently. If either has no suitable AVM, note that without creating a placeholder folder or broken link. Revisit gaps during normal catalog reviews as new modules are published. Missing AVM coverage does not make the original starter incomplete.
+- [x] Add pinned AVM variants for compatible workloads. Keep each starter’s commands and adoption notes in its root README.
+- [x] Run local Terraform mock plans and Bicep comparisons. Track the results for each language separately in the catalog.
+- [x] Export available variants and their verification status for the reviewed public mappings. [Site coverage contract](catalog/site-coverage.md)
+- [ ] Publish the updated coverage asset on the companion site. Revisit the documented gaps as Azure or its module releases change.
 
 ## Terraform provider upgrades
 

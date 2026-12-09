@@ -48,3 +48,9 @@ az deployment group create \
 With monitoring enabled, Terraform sends ExperimentOrchestration logs from the deployed Chaos experiment to the workspace. If an earlier configuration already managed `azurerm_monitor_diagnostic_setting.main[0]`, inspect the plan before updating. Changing the target resource ID can replace the managed diagnostic setting. [Azure Monitor resource log index](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)
 
 Run `terraform init -backend=false`, `terraform validate` and `terraform test` locally. The diagnostic mock plans use Terraform CLI 1.11 or newer for plan-time ID overrides.
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.Chaos/experiments.
+
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.Chaos/experiments.

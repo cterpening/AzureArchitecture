@@ -716,8 +716,12 @@ entries:
     verification:
       avm_terraform:
         status: offline_passed
-        checks: Terraform 1.13.5 validated the configuration and passed 3 local mock plans
-        test_path: networking/secure-hybrid-network/AVM_Terraform/tests/monitoring-contract.tftest.hcl
+        checks: Terraform 1.13.5 validated the configuration and passed 4 local mock plans including assertions on properties inside the published module
+        test_path: scripts/avm_terraform_plans.py
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/secure-vnet-dmz
@@ -733,6 +737,7 @@ entries:
       terraform_path: networking/secure-hybrid-network/
       bicep_path: networking/secure-hybrid-network/bicep/
       avm_terraform_path: networking/secure-hybrid-network/AVM_Terraform/
+      avm_bicep_path: networking/secure-hybrid-network/AVM_Bicep/
     tags:
       - networking
       - hybrid
@@ -919,6 +924,10 @@ entries:
         status: offline_passed
         checks: Terraform 1.17.3 validated the configuration and passed 2 local mock plans
         test_path: industry/sap-on-azure/AVM_Terraform/tests/workload.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       has_terraform: true
       has_bicep: true
@@ -928,6 +937,7 @@ entries:
       terraform_path: industry/sap-on-azure/
       bicep_path: industry/sap-on-azure/bicep/
       avm_terraform_path: industry/sap-on-azure/AVM_Terraform/
+      avm_bicep_path: industry/sap-on-azure/AVM_Bicep/
     tags:
       - sap
       - sap-hana
@@ -1069,6 +1079,10 @@ entries:
         status: offline_passed
         checks: Terraform 1.17.3 validated the configuration and passed 5 local mock plans
         test_path: security/zero-trust-network-firewall/AVM_Terraform/tests/monitoring-contract.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     source:
       browse_url: https://learn.microsoft.com/en-us/azure/architecture/browse/
       article_url: https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/application-gateway-before-azure-firewall
@@ -1086,6 +1100,7 @@ entries:
       has_terraform: true
       has_bicep: true
       avm_terraform_path: security/zero-trust-network-firewall/AVM_Terraform/
+      avm_bicep_path: security/zero-trust-network-firewall/AVM_Bicep/
     tags:
       - azure-firewall
       - azure-firewall-premium
@@ -2374,9 +2389,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans
         test_path: integration/logic-apps-enterprise/AVM_Terraform/tests/monitoring-contract.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: integration/logic-apps-enterprise/README.md
       avm_terraform_path: integration/logic-apps-enterprise/AVM_Terraform/
+      avm_bicep_path: integration/logic-apps-enterprise/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/enterprise-integration/basic-enterprise-integration
     origin: azure-architecture-center
     description: >
@@ -2761,6 +2781,14 @@ entries:
     category: industry
     status: implemented
     path: industry/healthcare-apis-fhir
+    verification:
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
+    implementation:
+      readme_path: industry/healthcare-apis-fhir/README.md
+      avm_bicep_path: industry/healthcare-apis-fhir/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/healthcare-apis/healthcare-apis-overview
     origin: custom
     description: >
@@ -2864,9 +2892,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.17.3 validated the configuration and passed 2 local mock plans
         test_path: devops/app-configuration-feature-flags/AVM_Terraform/tests/workload.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: devops/app-configuration-feature-flags/README.md
       avm_terraform_path: devops/app-configuration-feature-flags/AVM_Terraform/
+      avm_bicep_path: devops/app-configuration-feature-flags/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/azure-app-configuration/overview
     origin: custom
     description: >
@@ -3405,11 +3438,16 @@ entries:
     verification:
       avm_terraform:
         status: offline_passed
-        checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans including assertions on properties inside the published module
+        checks: Terraform 1.13.5 validated the configuration and passed 3 local mock plans including assertions on properties inside the published module
         test_path: scripts/avm_terraform_plans.py
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: networking/expressroute-vpn-failover/README.md
       avm_terraform_path: networking/expressroute-vpn-failover/AVM_Terraform/
+      avm_bicep_path: networking/expressroute-vpn-failover/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-coexist-resource-manager
     origin: custom
     description: >
@@ -3605,9 +3643,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans including assertions on properties inside the published module
         test_path: scripts/avm_terraform_plans.py
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: web/app-gateway-waf-v2/README.md
       avm_terraform_path: web/app-gateway-waf-v2/AVM_Terraform/
+      avm_bicep_path: web/app-gateway-waf-v2/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/ag-overview
     origin: custom
     description: >
@@ -4302,9 +4345,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans including assertions on properties inside the published module
         test_path: scripts/avm_terraform_plans.py
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: integration/event-grid-mqtt/README.md
       avm_terraform_path: integration/event-grid-mqtt/AVM_Terraform/
+      avm_bicep_path: integration/event-grid-mqtt/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/event-grid/mqtt-overview
     origin: custom
     description: >
@@ -4699,9 +4747,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans
         test_path: networking/azure-bastion/AVM_Terraform/tests/monitoring-contract.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: networking/azure-bastion/README.md
       avm_terraform_path: networking/azure-bastion/AVM_Terraform/
+      avm_bicep_path: networking/azure-bastion/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/bastion/bastion-overview
     origin: custom
     description: >
@@ -5767,9 +5820,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.17.3 validated the configuration and passed 2 local mock plans including assertions on properties inside the published module
         test_path: scripts/avm_terraform_plans.py
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: devops/image-builder/README.md
       avm_terraform_path: devops/image-builder/AVM_Terraform/
+      avm_bicep_path: devops/image-builder/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/virtual-machines/image-builder-overview
     origin: custom
     description: >
@@ -6102,9 +6160,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans including assertions on properties inside the published module
         test_path: scripts/avm_terraform_plans.py
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: networking/vpn-gateway/README.md
       avm_terraform_path: networking/vpn-gateway/AVM_Terraform/
+      avm_bicep_path: networking/vpn-gateway/AVM_Bicep/
     status: implemented
     description: Site-to-site IPsec VPN connectivity between on-premises and Azure VNets
     source: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways
@@ -6156,9 +6219,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans including assertions on properties inside the published module
         test_path: scripts/avm_terraform_plans.py
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: networking/application-gateway-v2/README.md
       avm_terraform_path: networking/application-gateway-v2/AVM_Terraform/
+      avm_bicep_path: networking/application-gateway-v2/AVM_Bicep/
     status: implemented
     description: WAF-enabled Application Gateway v2 for L7 load balancing and OWASP protection
     source: https://learn.microsoft.com/en-us/azure/application-gateway/overview
@@ -6257,9 +6325,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.17.3 validated the configuration and passed 2 local mock plans including assertions on properties inside the published module
         test_path: scripts/avm_terraform_plans.py
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: security/azure-key-vault-advanced/README.md
       avm_terraform_path: security/azure-key-vault-advanced/AVM_Terraform/
+      avm_bicep_path: security/azure-key-vault-advanced/AVM_Bicep/
     status: implemented
     description: Production-grade Key Vault Premium with HSM, purge protection, RBAC, and private access
     source: https://learn.microsoft.com/en-us/azure/key-vault/general/security-features
@@ -6961,9 +7034,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans
         test_path: web/azure-app-service-environment/AVM_Terraform/tests/monitoring-contract.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: web/azure-app-service-environment/README.md
       avm_terraform_path: web/azure-app-service-environment/AVM_Terraform/
+      avm_bicep_path: web/azure-app-service-environment/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/app-service/environment/intro
     description: ASEv3 ILB for high-isolation web hosting in a dedicated VNet.
     tags: [ase, app-service-environment, isolation, web, terraform, bicep, caf]
@@ -7470,9 +7548,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.17.3 validated the configuration and passed 2 local mock plans
         test_path: reliability/availability-zones/AVM_Terraform/tests/workload.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: reliability/availability-zones/README.md
       avm_terraform_path: reliability/availability-zones/AVM_Terraform/
+      avm_bicep_path: reliability/availability-zones/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview
     description: Zone-redundant Standard LB, zone-balanced VMSS (zones 1-3), and Premium Redis across 3 AZs.
     tags: [availability-zones, vmss, load-balancer, redis, reliability, terraform, bicep, caf]
@@ -7669,9 +7752,18 @@ entries:
     name: Azure DevTest Labs
     category: devops
     path: devops/devtest-labs
+    verification:
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
+    implementation:
+      readme_path: devops/devtest-labs/README.md
+      avm_bicep_path: devops/devtest-labs/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/devtest-labs/devtest-lab-overview
     description: DevTest Lab with cost-control policies for max VM count and allowed VM sizes.
     tags: [devtest-labs, cost-control, dev, devops, terraform, bicep, caf]
+
   - id: ai-search-semantic
     pattern: 270
     name: Azure AI Search with Semantic Ranking
@@ -7747,9 +7839,14 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 3 local mock plans including assertions on properties inside the published module
         test_path: scripts/avm_terraform_plans.py
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
     implementation:
       readme_path: networking/expressroute-vpn-coexist/README.md
       avm_terraform_path: networking/expressroute-vpn-coexist/AVM_Terraform/
+      avm_bicep_path: networking/expressroute-vpn-coexist/AVM_Bicep/
     source: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/expressroute-vpn-failover
     description: Coexisting ExpressRoute and site-to-site VPN gateways in the same VNet for redundant hybrid connectivity with VPN as encrypted failover path when ExpressRoute is unavailable.
     tags: [expressroute, vpn, coexistence, failover, hybrid-networking, networking, terraform, caf]
@@ -8167,6 +8264,7 @@ entries:
       terraform_path: networking/ipv6-dual-stack/main.tf
       bicep_path: networking/ipv6-dual-stack/bicep/main.bicep
       avm_terraform_path: networking/ipv6-dual-stack/AVM_Terraform/
+      avm_bicep_path: networking/ipv6-dual-stack/AVM_Bicep/
     verification:
       terraform:
         status: offline_passed
@@ -8181,6 +8279,10 @@ entries:
         status: offline_passed
         checks: Terraform 1.13.5 validated the configuration and passed 3 local mock plans
         test_path: networking/ipv6-dual-stack/AVM_Terraform/tests/topology.tftest.hcl
+      avm_bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
+        test_path: scripts/avm-bicep-batches/check.py
 
   - id: web-wordpress-app-service
     name: "WordPress on App Service"

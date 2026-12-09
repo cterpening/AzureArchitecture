@@ -102,17 +102,25 @@ def make_compute_snapshot_readable(compiled_path):
     def visit(template):
         nonlocal changed
         entries = template.get("resources", [])
-        resources = list(entries.values()) if isinstance(entries, dict) else entries
+        if not isinstance(entries, (list, dict)):
+            return
+        resources = entries.values() if isinstance(entries, dict) else entries
         for resource in resources:
             if resource["type"].casefold() != "microsoft.resources/deployments":
                 continue
-            deployment = resource["properties"]
+            deployment = resource.get("properties")
+            if not isinstance(deployment, dict):
+                continue
             child = deployment.get("template")
-            if not child:
+            # Linked Data Factory operations can supply the entire ARM template as an expression.
+            if not isinstance(child, dict):
                 continue
             metadata = child.get("metadata", {})
-            key = (metadata.get("name"), metadata.get("_generator", {}).get("templateHash"))
-            if key in published and "adminUsername" in deployment.get("parameters", {}):
+            key = None
+            if isinstance(metadata, dict) and isinstance(metadata.get("_generator"), dict):
+                key = (metadata.get("name"), metadata["_generator"].get("templateHash"))
+            parameters = deployment.get("parameters", {})
+            if key in published and isinstance(parameters, dict) and "adminUsername" in parameters:
                 children = child["resources"]
                 children = children.values() if isinstance(children, dict) else children
                 if any(entry["type"].casefold() == published[key] for entry in children):

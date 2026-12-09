@@ -7,7 +7,7 @@
       "body.properties.vpnType": "RouteBased",
       "body.properties.enableBgp": false,
       "body.properties.allowRemoteVnetTraffic": false,
-      "body.properties.sku.name": "Standard"
+      "body.properties.sku.name": "ErGw1AZ"
     },
     "module.gateway_vpn.azapi_resource.vgw": {
       "type": "Microsoft.Network/virtualNetworkGateways@2024-07-01",
@@ -15,7 +15,9 @@
       "body.properties.activeActive": true,
       "body.properties.vpnType": "RouteBased",
       "body.properties.enableBgp": true,
-      "body.properties.sku.name": "VpnGw1"
+      "body.properties.sku.name": "VpnGw1AZ",
+      "body.properties.bgpSettings.asn": 65515,
+      "body.properties.vpnGatewayGeneration": "Generation1"
     }
   },
   "monitoring_opt_out": {
@@ -26,7 +28,7 @@
       "body.properties.vpnType": "RouteBased",
       "body.properties.enableBgp": false,
       "body.properties.allowRemoteVnetTraffic": false,
-      "body.properties.sku.name": "Standard"
+      "body.properties.sku.name": "ErGw1AZ"
     },
     "module.gateway_vpn.azapi_resource.vgw": {
       "type": "Microsoft.Network/virtualNetworkGateways@2024-07-01",
@@ -34,7 +36,59 @@
       "body.properties.activeActive": true,
       "body.properties.vpnType": "RouteBased",
       "body.properties.enableBgp": true,
-      "body.properties.sku.name": "VpnGw1"
+      "body.properties.sku.name": "VpnGw1AZ",
+      "body.properties.bgpSettings.asn": 65515,
+      "body.properties.vpnGatewayGeneration": "Generation1"
+    }
+  },
+  "scaled_failover": {
+    "module.gateway_expressroute.azapi_resource.vgw": {
+      "type": "Microsoft.Network/virtualNetworkGateways@2024-07-01",
+      "body.properties.gatewayType": "ExpressRoute",
+      "body.properties.activeActive": false,
+      "body.properties.vpnType": "RouteBased",
+      "body.properties.enableBgp": false,
+      "body.properties.allowRemoteVnetTraffic": false,
+      "body.properties.sku.name": "ErGw2AZ"
+    },
+    "module.gateway_vpn.azapi_resource.vgw": {
+      "type": "Microsoft.Network/virtualNetworkGateways@2024-07-01",
+      "body.properties.gatewayType": "Vpn",
+      "body.properties.activeActive": true,
+      "body.properties.vpnType": "RouteBased",
+      "body.properties.enableBgp": true,
+      "body.properties.sku.name": "VpnGw4AZ",
+      "body.properties.bgpSettings.asn": 65001,
+      "body.properties.vpnGatewayGeneration": "Generation2"
+    }
+  },
+  "*": {
+    "azurerm_public_ip.er_gateway": {
+      "zones": [
+        "1",
+        "2",
+        "3"
+      ],
+      "sku": "Standard",
+      "allocation_method": "Static"
+    },
+    "azurerm_public_ip.vpn_gateway": {
+      "zones": [
+        "1",
+        "2",
+        "3"
+      ],
+      "sku": "Standard",
+      "allocation_method": "Static"
+    },
+    "azurerm_public_ip.vpn_gateway_aa": {
+      "zones": [
+        "1",
+        "2",
+        "3"
+      ],
+      "sku": "Standard",
+      "allocation_method": "Static"
     }
   }
 }

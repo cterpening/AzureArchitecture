@@ -2,9 +2,17 @@
   "*": {
     "module.gateway_main.azapi_resource.this": {
       "body.properties.sku.tier": "WAF_v2",
-      "body.properties.webApplicationFirewallConfiguration.enabled": true,
-      "body.properties.webApplicationFirewallConfiguration.ruleSetType": "OWASP",
-      "body.properties.webApplicationFirewallConfiguration.firewallMode": "Prevention"
+      "body.properties.firewallPolicy.id": "/subscriptions/00000000-0000-0000-0000-000000000003/resourceGroups/test/providers/Microsoft.Network/applicationGatewayWebApplicationFirewallPolicies/test",
+      "body.properties.webApplicationFirewallConfiguration": null
+    },
+    "azurerm_web_application_firewall_policy.main": {
+      "policy_settings.0.mode": "Prevention",
+      "policy_settings.0.enabled": true,
+      "policy_settings.0.request_body_check": true,
+      "policy_settings.0.max_request_body_size_in_kb": 128,
+      "policy_settings.0.file_upload_limit_in_mb": 100,
+      "managed_rules.0.managed_rule_set.0.type": "OWASP",
+      "managed_rules.0.managed_rule_set.0.version": "3.2"
     }
   }
 }

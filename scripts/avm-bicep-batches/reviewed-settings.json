@@ -332,5 +332,36 @@
       "properties.scaleUnits": 2,
       "properties.enableKerberos": false
     }
+  },
+  "Microsoft.DevTestLab/labs/policySets/policies": {
+    "note": "The policy module explicitly sends an empty description and fact data for the per-user VM quota. The lab retains its native storage and VM resource-group defaults.",
+    "settings": {
+      "properties.description": "",
+      "properties.factData": ""
+    }
+  },
+  "Microsoft.VirtualMachineImages/imageTemplates": {
+    "note": "The Gen2 build VM keeps its default Standard_D2ds_v4 size and the source OS disk size. The existing workload and environment provide the template name and stable suffix.",
+    "settings": {
+      "properties.buildTimeoutInMinutes": 0,
+      "properties.autoRun.state": "Disabled",
+      "properties.vmProfile.vmSize": "Standard_D2ds_v4",
+      "properties.vmProfile.osDiskSizeGB": 0,
+      "properties.vmProfile.userAssignedIdentities": [],
+      "properties.errorHandling.onCustomizerError": "cleanup",
+      "properties.errorHandling.onValidationError": "cleanup"
+    }
+  },
+  "Microsoft.KeyVault/vaults": {
+    "note": "For new vaults the tenantId must match the subscription tenant. Use the original for bringing an existing vault across directories. The module keeps the vault private, with purge protection, RBAC and 90-day soft deletion.",
+    "settings": {
+      "properties.enabledForDeployment": false,
+      "properties.enabledForTemplateDeployment": false,
+      "properties.enabledForDiskEncryption": false,
+      "properties.createMode": "default",
+      "properties.accessPolicies": [],
+      "properties.networkAcls.virtualNetworkRules": [],
+      "properties.networkAcls.ipRules": []
+    }
   }
 }

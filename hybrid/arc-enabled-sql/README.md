@@ -88,3 +88,9 @@ Invoke-WebRequest -Uri https://aka.ms/AzureArcData -OutFile .\AzureArcData.ps1
 ## Terraform diagnostics
 
 With monitoring enabled, Terraform exports `AuditEvent` from the starter's assessment Key Vault to its workspace. The existing 90-day default retention is configurable through `log_retention_days`. Register the SQL Server and Arc-enabled machine separately for server-specific telemetry. Review plans from earlier revisions for removal of the old `azurerm_monitor_diagnostic_setting.main[0]` and creation of the vault setting. [Key Vault log categories](https://learn.microsoft.com/azure/azure-monitor/reference/supported-logs/microsoft-keyvault-vaults-logs)
+
+## AVM compatibility
+
+**Bicep.** The original Bicep entry point does not deploy Microsoft.AzureArcData/sqlServerInstances, Microsoft.AzureArcData/sqlManagedInstances.
+
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.AzureArcData/sqlServerInstances, Microsoft.AzureArcData/sqlManagedInstances.

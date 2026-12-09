@@ -80,3 +80,9 @@ terraform apply -var="project_name=mycitus" -var="environment=dev" -var="admin_p
 ## Terraform credentials
 
 Inject `TF_VAR_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.DBforPostgreSQL/serverGroupsv2.
+
+**Terraform.** The reviewed Terraform registry has no published workload module for Microsoft.DBforPostgreSQL/serverGroupsv2. PostgreSQL Flexible Server uses a different resource model from the original distributed cluster.

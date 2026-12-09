@@ -87,3 +87,9 @@ python -m unittest discover -s app -v
 ```
 
 Use `--bicep <executable>` to point the snapshot checker at a specific CLI. The repository evidence is local. Regional offer availability, marketplace acceptance, tenant permissions, cloud job completion and billing still need an approved Azure subscription run.
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.Quantum/workspaces.
+
+**Terraform.** The original deploys Microsoft.Quantum/workspaces. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload.

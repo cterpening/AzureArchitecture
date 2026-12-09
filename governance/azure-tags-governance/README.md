@@ -19,3 +19,9 @@ terraform plan
 ## Terraform diagnostics
 
 The tag policy assignment has no resource-scoped log category in the Azure Monitor index. The existing optional workspace and identity are available for integration. Terraform omits the previously invalid resource-level diagnostic setting. If an earlier configuration already managed `azurerm_monitor_diagnostic_setting.main[0]`, inspect the plan before updating. Removing that resource from configuration plans deletion of its managed diagnostic setting. [Azure Monitor resource log index](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)
+
+## AVM compatibility
+
+**Bicep.** This subscription deployment authors a standalone policy definition for inherited tags. The published policy assignment modules deploy a different resource, and ALZ definition patterns target management groups.
+
+**Terraform.** The starter defines subscription policy artifacts without assigning them. The published assignment pattern requires a policy definition ID and creates a new assignment. The ALZ pattern creates its custom policy artifacts at management-group scope.

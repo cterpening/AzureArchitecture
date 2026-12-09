@@ -61,3 +61,9 @@ az deployment group create \
 - [Microsoft Sentinel overview](https://learn.microsoft.com/en-us/azure/sentinel/overview)
 - [Sentinel analytics rules](https://learn.microsoft.com/en-us/azure/sentinel/detect-threats-built-in)
 - [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/browse/)
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.SecurityInsights/onboardingStates.
+
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.SecurityInsights/onboardingStates.

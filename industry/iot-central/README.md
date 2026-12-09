@@ -74,3 +74,9 @@ terraform plan -var-file=terraform.tfvars.example
 - IoT Central uses SAS tokens or X.509 certificates for device authentication
 - System-assigned identity enables data export to Azure services without credentials
 - Built-in RBAC: Administrator, Builder, Operator roles
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.IoTCentral/iotApps.
+
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.IoTCentral/iotApps.

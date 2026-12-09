@@ -38,6 +38,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2023-04-01' = {
 resource pip 'Microsoft.Network/publicIPAddresses@2023-04-01' = {
   name: 'pip-vpngw-${environment}'
   location: location
+  zones: ['1', '2', '3']
   tags: tags
   sku: {
     name: 'Standard'
@@ -55,8 +56,8 @@ resource vpnGateway 'Microsoft.Network/virtualNetworkGateways@2023-04-01' = {
     gatewayType: 'Vpn'
     vpnType: 'RouteBased'
     sku: {
-      name: 'VpnGw1'
-      tier: 'VpnGw1'
+      name: 'VpnGw1AZ'
+      tier: 'VpnGw1AZ'
     }
     enableBgp: false
     activeActive: false

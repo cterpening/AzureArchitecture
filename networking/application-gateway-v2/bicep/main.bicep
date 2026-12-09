@@ -47,6 +47,29 @@ resource pip 'Microsoft.Network/publicIPAddresses@2023-04-01' = {
   }
 }
 
+resource wafPolicy 'Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies@2024-05-01' = {
+  name: 'appgw-${environment}-waf'
+  location: location
+  tags: tags
+  properties: {
+    policySettings: {
+      state: 'Enabled'
+      mode: 'Prevention'
+      requestBodyCheck: true
+      maxRequestBodySizeInKb: 128
+      fileUploadLimitInMb: 100
+    }
+    managedRules: {
+      managedRuleSets: [
+        {
+          ruleSetType: 'OWASP'
+          ruleSetVersion: '3.2'
+        }
+      ]
+    }
+  }
+}
+
 resource appGateway 'Microsoft.Network/applicationGateways@2023-04-01' = {
   name: 'appgw-${environment}'
   location: location
@@ -133,12 +156,7 @@ resource appGateway 'Microsoft.Network/applicationGateways@2023-04-01' = {
         }
       }
     ]
-    webApplicationFirewallConfiguration: {
-      enabled: true
-      firewallMode: 'Prevention'
-      ruleSetType: 'OWASP'
-      ruleSetVersion: '3.2'
-    }
+    firewallPolicy: { id: wafPolicy.id }
   }
 }
 

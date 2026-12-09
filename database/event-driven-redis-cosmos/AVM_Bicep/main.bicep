@@ -68,25 +68,24 @@ module redisAvm 'br/public:avm/res/cache/redis-enterprise:0.6.0' = {
     publicNetworkAccess: 'Disabled'
     minimumTlsVersion: '1.2'
     enableTelemetry: enableAvmTelemetry
+    database: {
+      name: 'default'
+      clientProtocol: 'Encrypted'
+      clusteringPolicy: 'EnterpriseCluster'
+      evictionPolicy: 'VolatileLRU'
+      accessKeysAuthentication: 'Disabled'
+      port: 10000
+    }
+    availabilityZones: []
   }
 }
 
 resource redis 'Microsoft.Cache/redisEnterprise@2025-07-01' existing = {
   name: '${prefix}-redis'
 }
-resource redisDb 'Microsoft.Cache/redisEnterprise/databases@2025-07-01' = {
+resource redisDb 'Microsoft.Cache/redisEnterprise/databases@2025-07-01' existing = {
   parent: redis
   name: 'default'
-  properties: {
-    clientProtocol: 'Encrypted'
-    clusteringPolicy: 'EnterpriseCluster'
-    evictionPolicy: 'VolatileLRU'
-    accessKeysAuthentication: 'Disabled'
-    port: 10000
-  }
-  dependsOn: [
-    redisAvm
-  ]
 }
 resource vnet 'Microsoft.Network/virtualNetworks@2024-05-01' = {
   name: '${prefix}-vnet'
@@ -135,7 +134,7 @@ resource endpoints 'Microsoft.Network/privateEndpoints@2024-05-01' = [
       subnet: { id: '${vnet.id}/subnets/endpoints' }
       privateLinkServiceConnections: [{ name: s.name, properties: { privateLinkServiceId: s.id, groupIds: [s.group] } }]
     }
-    dependsOn: [redisDb]
+    dependsOn: [redisDb, redisAvm]
   }
 ]
 resource zoneGroups 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-05-01' = [
@@ -269,11 +268,17 @@ resource redisApi 'Microsoft.Cache/redisEnterprise/databases/accessPolicyAssignm
   parent: redisDb
   name: 'api'
   properties: { accessPolicyName: 'default', user: { objectId: api.identity.principalId } }
+  dependsOn: [
+    redisAvm
+  ]
 }
 resource redisWorker 'Microsoft.Cache/redisEnterprise/databases/accessPolicyAssignments@2025-07-01' = {
   parent: redisDb
   name: 'worker'
   properties: { accessPolicyName: 'default', user: { objectId: worker.identity.principalId } }
+  dependsOn: [
+    redisAvm
+  ]
 }
 resource apiDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = if (enableMonitoring) {
   name: 'workspace'

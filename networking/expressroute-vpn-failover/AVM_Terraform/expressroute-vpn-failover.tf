@@ -37,6 +37,7 @@ resource "azurerm_public_ip" "er_gateway" {
   location            = azurerm_resource_group.main.location
   allocation_method   = "Static"
   sku                 = "Standard"
+  zones               = endswith(var.er_gateway_sku, "AZ") ? ["1", "2", "3"] : null
   tags                = local.common_tags
 }
 
@@ -46,6 +47,7 @@ resource "azurerm_public_ip" "vpn_gateway" {
   location            = azurerm_resource_group.main.location
   allocation_method   = "Static"
   sku                 = "Standard"
+  zones               = ["1", "2", "3"]
   tags                = local.common_tags
 }
 
@@ -76,6 +78,7 @@ resource "azurerm_public_ip" "vpn_gateway_aa" {
   location            = azurerm_resource_group.main.location
   allocation_method   = "Static"
   sku                 = "Standard"
+  zones               = ["1", "2", "3"]
   tags                = local.common_tags
 }
 
@@ -102,6 +105,7 @@ module "gateway_vpn" {
   }
   type             = "Vpn"
   sku              = var.vpn_gateway_sku
+  vpn_generation   = contains(["VpnGw4AZ", "VpnGw5AZ"], var.vpn_gateway_sku) ? "Generation2" : "Generation1"
   vpn_type         = "RouteBased"
   enable_telemetry = false
 }

@@ -61,3 +61,9 @@ az deployment group create \
 ## Terraform credentials
 
 Inject `TF_VAR_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.LabServices/labs.
+
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.LabServices/labs.

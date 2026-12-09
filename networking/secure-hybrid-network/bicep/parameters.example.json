@@ -37,7 +37,7 @@
       "value": "10.0.3.0/26"
     },
     "vpnGatewaySku": {
-      "value": "VpnGw1"
+      "value": "VpnGw1AZ"
     },
     "vpnGatewayGeneration": {
       "value": "Generation1"

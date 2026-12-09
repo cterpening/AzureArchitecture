@@ -66,22 +66,17 @@ module aksClusterAvm 'br/public:avm/res/container-service/managed-cluster:0.15.0
   }
 }
 
-resource aksCluster 'Microsoft.ContainerService/managedClusters@2023-07-01' existing = {
-  name: aksName
-}
-
-resource containerStorageExtension 'Microsoft.KubernetesConfiguration/extensions@2023-05-01' = {
-  name: 'azurecontainerstorage'
-  scope: aksCluster
-  properties: {
+module containerStorageExtension 'br/public:avm/res/kubernetes-configuration/extension:0.4.0' = {
+  name: 'avm-${uniqueString(deployment().name, aksName, 'azurecontainerstorage')}'
+  params: {
+    clusterName: aksClusterAvm.outputs.name
+    clusterType: 'managedCluster'
+    name: 'azurecontainerstorage'
     extensionType: 'microsoft.azurecontainerstorage'
-    autoUpgradeMinorVersion: true
     releaseTrain: 'stable'
     configurationSettings: {
       'global.cli.activeControl': 'true'
     }
+    enableTelemetry: enableAvmTelemetry
   }
-  dependsOn: [
-    aksClusterAvm
-  ]
 }

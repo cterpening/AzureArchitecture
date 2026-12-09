@@ -29,3 +29,7 @@ An upgrade can plan removal of the former resource-level diagnostic setting. The
 From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-ptn-network-routeserver 0.1.6](https://registry.terraform.io/modules/Azure/avm-ptn-network-routeserver/azurerm/0.1.6). After initialization, run `python scripts/avm_terraform_plans.py networking/azure-route-server/AVM_Terraform` from the repository root to check properties inside the published module. The variant disables module usage telemetry.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+## AVM compatibility
+
+**Bicep.** All 14 published Virtual Hub releases require a Virtual WAN resource ID and address prefix. The original Azure Route Server deploys a standalone virtual hub without either. The registry Route Server pattern is Terraform-only. [Source 1](https://github.com/Azure/bicep-registry-modules/blob/avm/res/network/virtual-hub/0.5.1/avm/res/network/virtual-hub/main.bicep) · [Source 2](https://mcr.microsoft.com/v2/bicep/avm/res/network/virtual-hub/tags/list)

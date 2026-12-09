@@ -27,3 +27,9 @@ Terraform sends the Video Indexer account's `Audit` and `IndexingLogs` categorie
 ## References
 
 - [Azure Video Indexer overview](https://learn.microsoft.com/en-us/azure/azure-video-indexer/video-indexer-overview)
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.VideoIndexer/accounts.
+
+**Terraform.** The original deploys Microsoft.VideoIndexer/accounts. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload.

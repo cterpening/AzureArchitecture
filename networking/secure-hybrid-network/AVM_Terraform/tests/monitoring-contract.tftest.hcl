@@ -48,3 +48,26 @@ run "existing_flow_logs_without_watcher" {
     error_message = "Disabling the watcher must remove both legacy log definitions and retain their storage."
   }
 }
+
+run "active_active_bgp" {
+  command = plan
+  variables {
+    enable_active_active_vpn = true
+    enable_bgp               = true
+    bgp_asn                  = 65001
+    vpn_gateway_sku          = "VpnGw2AZ"
+    vpn_gateway_generation   = "Generation2"
+  }
+
+  assert {
+    condition = (
+      azurerm_virtual_network_gateway.vpn.active_active &&
+      azurerm_virtual_network_gateway.vpn.enable_bgp &&
+      length(azurerm_virtual_network_gateway.vpn.ip_configuration) == 2 &&
+      one(azurerm_virtual_network_gateway.vpn.bgp_settings).asn == 65001 &&
+      length(azurerm_public_ip.vpn_gateway_secondary) == 1 &&
+      toset(azurerm_public_ip.vpn_gateway_secondary[0].zones) == toset(["1", "2", "3"])
+    )
+    error_message = "Active-active routing needs two zone-redundant IPs and the selected BGP ASN."
+  }
+}

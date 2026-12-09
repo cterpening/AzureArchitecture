@@ -37,3 +37,9 @@ terraform init && terraform validate && terraform plan
 - Share the workbook with specific resource groups using RBAC `Monitoring Reader` role
 
 Terraform keeps the Log Analytics workspace in both monitoring-flag configurations. The primary resource type has no Azure Monitor resource-log or metric categories for a diagnostic setting. Review any proposed removal of the old diagnostic setting when upgrading existing state. [Azure Monitor supported resources](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.Insights/workbooks.
+
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.Insights/workbooks.

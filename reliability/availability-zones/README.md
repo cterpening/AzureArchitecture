@@ -57,3 +57,11 @@ The zonal scale set uses Canonical Ubuntu 24.04 LTS Gen2. Plan the image rollout
 From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.17.3. The 2 mock plans run locally. The workload uses [avm-res-network-loadbalancer 0.6.1](https://registry.terraform.io/modules/Azure/avm-res-network-loadbalancer/azurerm/0.6.1). SAP HA frontend addresses are read from Azure after the load balancers are created. Set `enable_avm_telemetry` to opt in to module usage telemetry.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py reliability/availability-zones/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/network/load-balancer 0.8.0](https://github.com/Azure/bicep-registry-modules/tree/avm/res/network/load-balancer/0.8.0/avm/res/network/load-balancer). The load balancer module preserves the original frontend placement and backend pool identifiers. Probes and load-balancing rules explicitly request the standard service defaults where the original omitted them.
+
+## AVM compatibility
+
+**Bicep.** The load balancer AVM retains the zonal public IP. The scale set stays native to preserve zoneBalance=true.

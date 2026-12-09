@@ -6,7 +6,7 @@
       "body.properties.activeActive": false,
       "body.properties.vpnType": "RouteBased",
       "body.properties.enableBgp": false,
-      "body.properties.sku.name": "VpnGw2"
+      "body.properties.sku.name": "VpnGw2AZ"
     }
   },
   "monitoring_opt_out": {
@@ -16,7 +16,7 @@
       "body.properties.activeActive": false,
       "body.properties.vpnType": "RouteBased",
       "body.properties.enableBgp": false,
-      "body.properties.sku.name": "VpnGw2"
+      "body.properties.sku.name": "VpnGw2AZ"
     }
   },
   "expressroute_enabled": {
@@ -27,7 +27,7 @@
       "body.properties.vpnType": "RouteBased",
       "body.properties.enableBgp": false,
       "body.properties.allowRemoteVnetTraffic": false,
-      "body.properties.sku.name": "Standard"
+      "body.properties.sku.name": "ErGw1AZ"
     },
     "module.gateway_vpn.azapi_resource.vgw": {
       "type": "Microsoft.Network/virtualNetworkGateways@2024-07-01",
@@ -35,7 +35,27 @@
       "body.properties.activeActive": false,
       "body.properties.vpnType": "RouteBased",
       "body.properties.enableBgp": false,
-      "body.properties.sku.name": "VpnGw2"
+      "body.properties.sku.name": "VpnGw2AZ"
+    },
+    "azurerm_public_ip.er_gw[0]": {
+      "zones": [
+        "1",
+        "2",
+        "3"
+      ],
+      "sku": "Standard",
+      "allocation_method": "Static"
+    }
+  },
+  "*": {
+    "azurerm_public_ip.vpn_gw": {
+      "zones": [
+        "1",
+        "2",
+        "3"
+      ],
+      "sku": "Standard",
+      "allocation_method": "Static"
     }
   }
 }

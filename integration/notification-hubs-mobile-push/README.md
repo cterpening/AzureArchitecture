@@ -146,3 +146,9 @@ Standard also includes push telemetry and per-message delivery status.
 4. Enable push telemetry and route delivery results to the `push-results` Service Bus queue.
 
 Namespace operational logs require an existing same-region storage account. Supply its resource ID with `namespace_log_storage_account_id` (Terraform) or `namespaceLogStorageAccountId` (Bicep). Hub metrics continue to use the diagnostics workspace. [Microsoft monitoring guidance](https://learn.microsoft.com/azure/notification-hubs/monitor-notification-hubs)
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.NotificationHubs/namespaces.
+
+**Terraform.** The reviewed Terraform registry has no published workload module for Microsoft.NotificationHubs/namespaces. A messaging namespace module cannot implement the platform-specific push configurations.

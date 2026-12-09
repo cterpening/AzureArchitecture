@@ -60,3 +60,9 @@ az deployment group create \
 - [AKS Fleet Manager overview](https://learn.microsoft.com/en-us/azure/kubernetes-fleet/overview)
 - [Multi-cluster workload placement](https://learn.microsoft.com/en-us/azure/kubernetes-fleet/concepts-fleet)
 - [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/browse/)
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.ContainerService/fleets.
+
+**Terraform.** The original deploys Microsoft.ContainerService/fleets. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload. The published AKS cluster resource and single-cluster AKS patterns do not model a Fleet Manager or fleet membership.

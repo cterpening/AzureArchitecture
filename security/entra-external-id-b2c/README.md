@@ -104,3 +104,9 @@ terraform apply \
 ## Runtime upgrade
 
 Set `ARM_SUBSCRIPTION_ID` or configure an explicit subscription ID for AzureRM 4. Review the plan and test deployed code and dependencies on Node.js 24 before switching traffic.
+
+## AVM compatibility
+
+**Bicep.** The original Bicep entry point does not deploy Microsoft.AzureActiveDirectory/b2cDirectories.
+
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.AzureActiveDirectory/b2cDirectories. The native starter hosts a sample relying-party application and consumes an externally supplied B2C tenant.

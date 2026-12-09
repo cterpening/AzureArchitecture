@@ -24,3 +24,9 @@ For an existing 3.x deployment, back up the state and retain the current lock fi
 ## References
 
 - [Azure Stream Analytics overview](https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-introduction)
+
+## AVM compatibility
+
+**Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.StreamAnalytics/streamingjobs.
+
+**Terraform.** The original deploys Microsoft.StreamAnalytics/streamingjobs. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload. The streaming job is the focal resource. No Event Hubs namespace is declared in this root to support a partial variant.

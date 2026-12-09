@@ -20,12 +20,12 @@ param hubCidr string = '10.0.0.0/22'
 param gatewaySubnetCidr string = '10.0.0.0/27'
 
 @description('ExpressRoute gateway SKU')
-@allowed(['Standard', 'HighPerformance', 'UltraPerformance', 'ErGw1AZ', 'ErGw2AZ', 'ErGw3AZ'])
-param erGatewaySku string = 'Standard'
+@allowed(['ErGw1AZ', 'ErGw2AZ', 'ErGw3AZ'])
+param erGatewaySku string = 'ErGw1AZ'
 
 @description('VPN gateway SKU')
-@allowed(['VpnGw1', 'VpnGw2', 'VpnGw3', 'VpnGw1AZ', 'VpnGw2AZ', 'VpnGw3AZ'])
-param vpnGatewaySku string = 'VpnGw1'
+@allowed(['VpnGw1AZ', 'VpnGw2AZ', 'VpnGw3AZ'])
+param vpnGatewaySku string = 'VpnGw1AZ'
 
 @description('BGP ASN for VPN gateway')
 param vpnBgpAsn int = 65515
@@ -81,6 +81,7 @@ var gatewaySubnetId = '${hubVnet.id}/subnets/GatewaySubnet'
 resource erGwPip 'Microsoft.Network/publicIPAddresses@2023-04-01' = {
   name: 'pip-ergw-${projectName}-${resourceSuffix}'
   location: location
+  zones: ['1', '2', '3']
   tags: commonTags
   sku: { name: 'Standard' }
   properties: { publicIPAllocationMethod: 'Static' }
@@ -89,6 +90,7 @@ resource erGwPip 'Microsoft.Network/publicIPAddresses@2023-04-01' = {
 resource vpnGwPip1 'Microsoft.Network/publicIPAddresses@2023-04-01' = {
   name: 'pip-vpngw-${projectName}-${resourceSuffix}'
   location: location
+  zones: ['1', '2', '3']
   tags: commonTags
   sku: { name: 'Standard' }
   properties: { publicIPAllocationMethod: 'Static' }
@@ -97,6 +99,7 @@ resource vpnGwPip1 'Microsoft.Network/publicIPAddresses@2023-04-01' = {
 resource vpnGwPip2 'Microsoft.Network/publicIPAddresses@2023-04-01' = {
   name: 'pip-vpngw-aa-${projectName}-${resourceSuffix}'
   location: location
+  zones: ['1', '2', '3']
   tags: commonTags
   sku: { name: 'Standard' }
   properties: { publicIPAllocationMethod: 'Static' }

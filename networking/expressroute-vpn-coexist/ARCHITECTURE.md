@@ -16,7 +16,7 @@ This pattern places an ExpressRoute Gateway and a VPN Gateway in the same Gatewa
 │  │  │  GatewaySubnet (10.0.255.0/27)                          │  │  │
 │  │  │  ┌──────────────────┐   ┌──────────────────────────┐    │  │  │
 │  │  │  │  VPN Gateway     │   │  ExpressRoute Gateway    │    │  │  │
-│  │  │  │  VpnGw2          │   │  Standard (optional)     │    │  │  │
+│  │  │  │  VpnGw2AZ        │   │  ErGw1AZ (optional)      │    │  │  │
 │  │  │  │  RouteBased      │   │                          │    │  │  │
 │  │  │  └────────┬─────────┘   └────────────┬─────────────┘    │  │  │
 │  │  └───────────┼──────────────────────────┼──────────────────┘  │  │
@@ -37,13 +37,13 @@ This pattern places an ExpressRoute Gateway and a VPN Gateway in the same Gatewa
 
 ## Design Decisions
 
-### 1. VpnGw2 SKU Required for Coexistence
-**Decision**: Use `sku = "VpnGw2"` for the VPN Gateway.
+### 1. VPN and ExpressRoute gateway SKUs
+**Decision**: The VPN gateway uses `VpnGw2AZ`. The optional ExpressRoute gateway uses `ErGw1AZ`.
 
 **Rationale**:
-- Coexistence with ExpressRoute requires VpnGw1 or higher — Basic SKU is not supported
-- VpnGw2 provides higher aggregate throughput (1.25 Gbps vs 0.65 Gbps for Gw1)
-- VpnGw2 supports up to 30 S2S tunnels
+- ExpressRoute and VPN coexistence uses a route-based VPN gateway.
+- The Generation1 VpnGw2AZ throughput benchmark is 1 Gbps.
+- VpnGw2AZ supports up to 30 site-to-site tunnels.
 
 ### 2. Shared GatewaySubnet
 **Decision**: Both gateways share a single GatewaySubnet.
