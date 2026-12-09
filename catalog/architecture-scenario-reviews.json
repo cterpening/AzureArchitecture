@@ -1513,15 +1513,33 @@
     },
     "aac-2da310dc-1543-c9c9-9863-4606afd20ba1": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/landing-zones/subscription-vending",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "governance/enterprise-scale-landing-zone"
       ],
-      "assessment": "Landing-zone policies and management groups do not implement automatic subscription vending and workload handoff.",
+      "assessment": "Approved requests create an EA subscription alias or adopt an existing subscription, place it in a management group, set tags and a budget, and grant application-team access on its resource group. The GitHub workflow uses OIDC. Live billing, tenant permissions and other agreement types require separate acceptance.",
       "upstream_example": {
         "url": "https://github.com/Azure/bicep-registry-modules/blob/aa56027bdbe7c59b02c34ceadba5220db164a8a5/avm/ptn/lz/sub-vending/main.bicep",
         "scope": "Azure Verified Modules subscription-vending Bicep entry point.",
         "reviewed_on": "2026-12-09"
+      },
+      "verified_implementation": {
+        "catalog_id": "governance-enterprise-scale-landing-zone",
+        "terraform": [
+          "governance/enterprise-scale-landing-zone/examples/subscription-vending/terraform/main.tf"
+        ],
+        "bicep": [
+          "governance/enterprise-scale-landing-zone/examples/subscription-vending/bicep/main.bicep",
+          "governance/enterprise-scale-landing-zone/examples/subscription-vending/bicep/handoff.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "9184eeff3ba83a69e8a80103c1e3ce672604e964",
+        "terraform_test": "governance/enterprise-scale-landing-zone/examples/subscription-vending/terraform/tests/vending.tftest.hcl",
+        "bicep_test": "governance/enterprise-scale-landing-zone/examples/subscription-vending/tests/test_iac.py",
+        "local_checks": "Two Terraform plans, two evaluated Bicep snapshots using AVM 0.8.0, four request-test groups and workflow lint.",
+        "sandbox_deployment": "not_verified"
       }
     },
     "aac-57f4d213-3eb1-5b4c-aa67-116e8fa36f7d": {
@@ -1767,11 +1785,29 @@
     },
     "aac-8af3a0e6-6629-3044-4bdc-4f73a6f77861": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/n-tier/linux-vm",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
-        "reliability/availability-zones"
+        "governance/azure-sandbox"
       ],
-      "assessment": "The Linux VM scale set does not deploy a complete N-tier Linux application and its separate data tier."
+      "assessment": "The current Microsoft article describes a single Linux VM. The opt-in sandbox workload offers private Bastion SSH across a peering, separate NAT egress and a managed data disk. Guest setup, backup policy and a real login and recovery test remain environment-specific.",
+      "verified_implementation": {
+        "catalog_id": "governance-azure-sandbox",
+        "terraform": [
+          "governance/azure-sandbox/main.tf",
+          "governance/azure-sandbox/linux-workload.tf"
+        ],
+        "bicep": [
+          "governance/azure-sandbox/bicep/main.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "b0909db0a51f96a70d6c754108b9e3df3d33ac73",
+        "terraform_test": "governance/azure-sandbox/tests/sandbox.tftest.hcl",
+        "bicep_test": "governance/azure-sandbox/bicep/tests/validate.py",
+        "local_checks": "Eleven Terraform plans and ten Bicep scenarios validated subnet NAT, static egress, a private NIC, LUN 0, VM identity and Bastion roles.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-678f3299-1ff9-8a31-a434-be16f33f90ef": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/n-tier/windows-vm",
