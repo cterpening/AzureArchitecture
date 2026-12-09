@@ -30,9 +30,8 @@ resource "azurerm_monitor_diagnostic_setting" "hub" {
     category = "AmlComputeClusterEvent"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 moved {

@@ -41,7 +41,7 @@ resource "azurerm_virtual_network_gateway" "main" {
   vpn_type            = "RouteBased"
   sku                 = "VpnGw1AZ"
   active_active       = false
-  enable_bgp          = false
+  bgp_enabled         = false
 
   ip_configuration {
     name                          = "vnetGatewayConfig"

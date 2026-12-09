@@ -36,7 +36,7 @@
 ## Security
 
 ### ✅ Compliant
-- `enable_rbac_authorization = true` on `azurerm_key_vault.main` — access policies replaced with Azure RBAC; least-privilege model enforced
+- `rbac_authorization_enabled = true` on `azurerm_key_vault.main` — access policies replaced with Azure RBAC; least-privilege model enforced
 - `azurerm_role_assignment.app_secrets_user` grants `Key Vault Secrets User` (read-only secrets) to the app identity — least-privilege
 - `azurerm_role_assignment.deployer_admin` grants `Key Vault Administrator` to the current deployer via `data.azurerm_client_config.current.object_id` — no hard-coded principal IDs
 - `azurerm_key_vault_managed_hardware_security_module.main` deployed conditionally (`count = var.deploy_managed_hsm ? 1 : 0`) with `purge_protection_enabled = true` — FIPS 140-2 Level 3 key storage available when needed

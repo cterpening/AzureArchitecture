@@ -13,6 +13,8 @@ enable_auto_scaling = true
 node_min_count      = 2
 node_max_count      = 10
 
+# Choose a revision returned by az aks mesh get-revisions --location eastus.
+istio_revisions        = ["asm-1-28"]
 service_mesh_mode      = "Istio"
 enable_ingress_gateway = true
 

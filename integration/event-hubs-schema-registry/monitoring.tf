@@ -26,8 +26,7 @@ resource "azurerm_monitor_diagnostic_setting" "eventhub_namespace" {
     category = "OperationalLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

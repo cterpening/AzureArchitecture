@@ -21,6 +21,11 @@ resource "azurerm_kubernetes_cluster" "aks" {
   oidc_issuer_enabled       = true
   workload_identity_enabled = true
 
+  node_provisioning_profile {
+    mode               = "Manual"
+    default_node_pools = "None"
+  }
+
   default_node_pool {
     name       = "system"
     node_count = 2
@@ -58,17 +63,16 @@ resource "azurerm_key_vault" "kv" {
   sku_name                   = "standard"
   soft_delete_retention_days = 7
   purge_protection_enabled   = false
-  enable_rbac_authorization  = true
+  rbac_authorization_enabled = true
   tags                       = local.tags
 }
 
 resource "azurerm_federated_identity_credential" "workload_fic" {
-  name                = "fic-${local.prefix}-workload"
-  resource_group_name = azurerm_resource_group.rg.name
-  audience            = ["api://AzureADTokenExchange"]
-  issuer              = azurerm_kubernetes_cluster.aks.oidc_issuer_url
-  parent_id           = azurerm_user_assigned_identity.workload.id
-  subject             = "system:serviceaccount:default:workload-sa"
+  name                      = "fic-${local.prefix}-workload"
+  audience                  = ["api://AzureADTokenExchange"]
+  issuer                    = azurerm_kubernetes_cluster.aks.oidc_issuer_url
+  user_assigned_identity_id = azurerm_user_assigned_identity.workload.id
+  subject                   = "system:serviceaccount:default:workload-sa"
 }
 
 resource "azurerm_role_assignment" "kv_secrets_user" {

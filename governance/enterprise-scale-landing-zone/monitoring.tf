@@ -26,9 +26,8 @@ resource "azurerm_monitor_diagnostic_setting" "firewall_diag" {
     category = "AzureFirewallNetworkRule"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 

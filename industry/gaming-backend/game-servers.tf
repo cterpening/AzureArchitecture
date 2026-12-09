@@ -5,6 +5,12 @@ resource "azurerm_kubernetes_cluster" "main" {
   dns_prefix          = local.aks_name
   kubernetes_version  = var.aks_kubernetes_version
 
+  oidc_issuer_enabled = false
+
+  node_provisioning_profile {
+    mode = "Manual"
+  }
+
   default_node_pool {
     name                         = "system"
     node_count                   = 2
@@ -55,9 +61,9 @@ resource "azurerm_kubernetes_cluster_node_pool" "game_servers" {
   os_disk_size_gb       = 128
   mode                  = "User"
 
-  enable_auto_scaling = true
-  min_count           = var.aks_game_min_count
-  max_count           = var.aks_game_max_count
+  auto_scaling_enabled = true
+  min_count            = var.aks_game_min_count
+  max_count            = var.aks_game_max_count
 
   node_labels = {
     "workload-type" = "game-server"

@@ -24,19 +24,20 @@ resource "azurerm_subnet" "hpc" {
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = "sthpc${var.environment}"
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Premium"
-  account_replication_type = "LRS"
-  account_kind             = "FileStorage"
-  tags                     = local.tags
+  name                            = "sthpc${var.environment}"
+  resource_group_name             = azurerm_resource_group.main.name
+  location                        = azurerm_resource_group.main.location
+  account_tier                    = "Premium"
+  account_replication_type        = "LRS"
+  allow_nested_items_to_be_public = true
+  account_kind                    = "FileStorage"
+  tags                            = local.tags
 }
 
 resource "azurerm_storage_share" "slurm" {
-  name                 = "slurm-shared"
-  storage_account_name = azurerm_storage_account.main.name
-  quota                = 100
+  name               = "slurm-shared"
+  storage_account_id = azurerm_storage_account.main.id
+  quota              = 100
 }
 
 resource "azurerm_network_interface" "cyclecloud" {

@@ -4,6 +4,7 @@ resource "azurerm_key_vault" "main" {
   resource_group_name        = azurerm_resource_group.main.name
   location                   = local.location
   tenant_id                  = data.azurerm_client_config.current.tenant_id
+  rbac_authorization_enabled = false
   sku_name                   = var.key_vault_sku
   soft_delete_retention_days = var.key_vault_soft_delete_retention_days
   purge_protection_enabled   = true
@@ -101,7 +102,7 @@ resource "azurerm_monitor_diagnostic_setting" "key_vault" {
     category = "AuditEvent"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
   }
 }

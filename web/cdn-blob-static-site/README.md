@@ -121,3 +121,11 @@ Use this variant only with an existing Microsoft classic CDN profile and its exi
 From the repository root, run `python scripts/avm-bicep-batches/check.py web/cdn-blob-static-site/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/cdn/profile 0.20.0](https://github.com/Azure/bicep-registry-modules/tree/avm/res/cdn/profile/0.20.0/avm/res/cdn/profile).
 
 Use this variant only with an existing Microsoft classic CDN profile and its existing resource group and endpoint names. The module reads the deployed profile to preserve its origin timeout. Azure closed new classic profile and domain onboarding on August 15, 2025. [Microsoft CDN lifecycle](https://learn.microsoft.com/en-us/azure/frontdoor/front-door-cdn-comparison)
+
+## Adopting an existing storage website
+
+The native Terraform starter now manages the index and error documents in `azurerm_storage_account_static_website.static`. For a website previously configured inline in the storage account, import the existing settings with the account’s ARM ID, then review the plan before applying. [AzureRM static website import](https://registry.terraform.io/providers/hashicorp/azurerm/5.16.0/docs/resources/storage_account_static_website#import)
+
+```shell
+terraform import 'azurerm_storage_account_static_website.static' "/subscriptions/<subscription-id>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<account-name>"
+```

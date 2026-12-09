@@ -28,13 +28,14 @@ resource "azurerm_subnet" "logic_app" {
 # Storage Account (Logic Apps Standard requires storage)
 ###############################################################################
 resource "azurerm_storage_account" "main" {
-  name                     = local.storage_account_name
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  min_tls_version          = "TLS1_2"
-  tags                     = local.tags
+  name                            = local.storage_account_name
+  resource_group_name             = azurerm_resource_group.main.name
+  location                        = azurerm_resource_group.main.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  allow_nested_items_to_be_public = true
+  min_tls_version                 = "TLS1_2"
+  tags                            = local.tags
 }
 
 ###############################################################################
@@ -66,6 +67,7 @@ resource "azurerm_service_plan" "main" {
 # Logic App Standard
 ###############################################################################
 resource "azurerm_logic_app_standard" "main" {
+  client_certificate_mode    = "Optional"
   name                       = local.logic_app_name
   location                   = azurerm_resource_group.main.location
   resource_group_name        = azurerm_resource_group.main.name

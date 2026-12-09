@@ -10,6 +10,12 @@ The December 9 private inventory covers all 505 English Architecture Center page
 
 The private AVM assessment covers all 279 starter folders. The public exporter reads verification for the allowlisted article mappings in this repository. The current mapping is Hub-spoke and its export includes all four implementations. Publication to the companion site is pending. [Catalog-wide AVM assessment](avm-assessment.md)
 
+## GitHub links after the repository becomes public
+
+Once `cterpening/AzureArchitecture` is publicly readable, add a **View starter on GitHub** link to each reviewed mapping on the companion site. For Hub-spoke, link to the [starter README](https://github.com/cterpening/AzureArchitecture/blob/main/networking/hub-spoke-topology/README.md). It contains the original Terraform and Bicep entry points, the AVM alternatives and the local test commands. The Microsoft Learn link on the same card continues to identify the source architecture.
+
+Derive these links from the mapped catalog folders in the coverage exporter. For an article with multiple mapped starters, provide one labeled link per starter. Verify each destination from a signed-out session before publishing the asset and site change. [Companion site](https://cterpening.github.io/azure-architecture-starter-site/) · [Site repository](https://github.com/cterpening/azure-architecture-starter-site)
+
 ## Generate the public asset
 
 Run in the repository root with PowerShell 7:

@@ -6,7 +6,7 @@ The [optional emailed-PDF workflow](PDF_MAIL.md) supplies Outlook intake, per-pa
 
 ## Terraform
 
-Terraform creates a resource group and a regional model deployment. Select an Azure subscription that can create those resources and grant roles at the storage account and vault. Terraform grants the deploying principal Key Vault Secrets Officer. From this directory, preview the plan using Terraform 1.3 or later and the AzureRM 3.x provider declared in [main.tf](main.tf).
+Terraform creates a resource group and a regional model deployment. Select an Azure subscription that can create those resources and grant roles at the storage account and vault. Terraform grants the deploying principal Key Vault Secrets Officer. From this directory, preview the plan using Terraform 1.3 or later and AzureRM 5.16.0 as declared in [main.tf](main.tf).
 
 ```sh
 terraform init
@@ -37,3 +37,7 @@ Use a separate Terraform state for a new installation. To adopt existing resourc
 ## Bicep with Azure Verified Modules
 
 From the repository root, run `python scripts/avm-bicep-batches/check.py ai-ml/document-intelligence-pipeline/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/cognitive-services/account 0.19.3](https://github.com/Azure/bicep-registry-modules/tree/avm/res/cognitive-services/account/0.19.3/avm/res/cognitive-services/account).
+
+## Terraform provider upgrade
+
+This starter pins AzureRM 5.16.0. Diagnostic settings retain `AllMetrics` through `enabled_metric`. Key Vault explicitly uses Azure RBAC for data access. Check the parent storage account ARM ID for each container in the plan. [Upgrade an existing installation](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)

@@ -19,8 +19,8 @@ output "volume_name" {
 }
 
 output "volume_mount_ip" {
-  description = "Mount target IP address for NFS clients."
-  value       = azurerm_netapp_volume.main.mount_ip_addresses
+  description = "Mount target IP addresses for NFS clients."
+  value       = tolist(azurerm_netapp_volume.main.mount_target[*].ip_address)
 }
 
 output "vnet_id" {

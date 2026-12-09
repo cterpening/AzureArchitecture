@@ -35,11 +35,10 @@ resource "azurerm_monitor_diagnostic_setting" "main" {
     category_group = "allLogs"
   }
 
-  dynamic "metric" {
+  dynamic "enabled_metric" {
     for_each = contains(data.azurerm_monitor_diagnostic_categories.workload[0].metrics, "AllMetrics") ? ["AllMetrics"] : []
     content {
-      category = metric.value
-      enabled  = true
+      category = enabled_metric.value
     }
   }
 }

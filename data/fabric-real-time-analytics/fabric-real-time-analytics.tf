@@ -22,22 +22,22 @@ resource "azurerm_eventhub_namespace" "main" {
 }
 
 resource "azurerm_eventhub" "main" {
-  name                = "evh-realtime"
-  namespace_name      = azurerm_eventhub_namespace.main.name
-  resource_group_name = azurerm_resource_group.main.name
-  partition_count     = 4
-  message_retention   = 1
+  name              = "evh-realtime"
+  namespace_id      = azurerm_eventhub_namespace.main.id
+  partition_count   = 4
+  message_retention = 1
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = "stfabric${var.environment}"
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  account_kind             = "StorageV2"
-  is_hns_enabled           = true
-  tags                     = local.tags
+  name                            = "stfabric${var.environment}"
+  resource_group_name             = azurerm_resource_group.main.name
+  location                        = azurerm_resource_group.main.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  allow_nested_items_to_be_public = true
+  account_kind                    = "StorageV2"
+  is_hns_enabled                  = true
+  tags                            = local.tags
 
   identity {
     type = "SystemAssigned"

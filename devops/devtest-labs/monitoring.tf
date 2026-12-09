@@ -45,11 +45,10 @@ resource "azurerm_monitor_diagnostic_setting" "main" {
     content { category_group = enabled_log.value }
   }
 
-  dynamic "metric" {
+  dynamic "enabled_metric" {
     for_each = var.resource_diagnostic_categories.metrics
     content {
-      category = metric.value
-      enabled  = true
+      category = enabled_metric.value
     }
   }
 

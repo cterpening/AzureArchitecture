@@ -36,15 +36,22 @@ resource "azurerm_kubernetes_cluster" "main" {
   dns_prefix          = "${var.project_name}-${var.environment}"
   tags                = local.common_tags
 
+  oidc_issuer_enabled = false
+
+  node_provisioning_profile {
+    mode               = "Manual"
+    default_node_pools = "None"
+  }
+
   default_node_pool {
-    name                = "system"
-    node_count          = var.aks_node_count
-    vm_size             = var.aks_vm_size
-    os_disk_size_gb     = 128
-    zones               = ["1", "2", "3"]
-    enable_auto_scaling = true
-    min_count           = var.aks_node_count
-    max_count           = var.aks_node_count * 3
+    name                 = "system"
+    node_count           = var.aks_node_count
+    vm_size              = var.aks_vm_size
+    os_disk_size_gb      = 128
+    zones                = ["1", "2", "3"]
+    auto_scaling_enabled = true
+    min_count            = var.aks_node_count
+    max_count            = var.aks_node_count * 3
   }
 
   identity {
@@ -141,7 +148,7 @@ resource "azurerm_cosmosdb_sql_container" "state" {
   resource_group_name = azurerm_cosmosdb_account.main.resource_group_name
   account_name        = azurerm_cosmosdb_account.main.name
   database_name       = azurerm_cosmosdb_sql_database.dapr_state.name
-  partition_key_path  = "/partitionKey"
+  partition_key_paths = ["/partitionKey"]
 }
 
 resource "azurerm_role_assignment" "aks_cosmos_contributor" {
@@ -151,14 +158,14 @@ resource "azurerm_role_assignment" "aks_cosmos_contributor" {
 }
 
 resource "azurerm_key_vault" "main" {
-  name                      = "kv-${var.project_name}-${local.resource_suffix}"
-  resource_group_name       = azurerm_resource_group.main.name
-  location                  = azurerm_resource_group.main.location
-  tenant_id                 = data.azurerm_client_config.current.tenant_id
-  sku_name                  = "standard"
-  purge_protection_enabled  = true
-  enable_rbac_authorization = true
-  tags                      = local.common_tags
+  name                       = "kv-${var.project_name}-${local.resource_suffix}"
+  resource_group_name        = azurerm_resource_group.main.name
+  location                   = azurerm_resource_group.main.location
+  tenant_id                  = data.azurerm_client_config.current.tenant_id
+  sku_name                   = "standard"
+  purge_protection_enabled   = true
+  rbac_authorization_enabled = true
+  tags                       = local.common_tags
 }
 
 resource "azurerm_role_assignment" "aks_kv_reader" {

@@ -16,12 +16,14 @@ resource "azurerm_application_insights" "main" {
 # Note: Azure Bot Service requires a pre-created Microsoft App ID (AAD app registration)
 ###############################################################################
 resource "azurerm_bot_channels_registration" "main" {
-  name                = local.bot_name
-  location            = "global"
-  resource_group_name = azurerm_resource_group.main.name
-  sku                 = var.sku
-  microsoft_app_id    = var.microsoft_app_id
-  endpoint            = var.endpoint
+  name                    = local.bot_name
+  location                = "global"
+  resource_group_name     = azurerm_resource_group.main.name
+  sku                     = var.sku
+  microsoft_app_id        = var.microsoft_app_id
+  microsoft_app_type      = var.microsoft_app_tenant_id == null ? "MultiTenant" : "SingleTenant"
+  microsoft_app_tenant_id = var.microsoft_app_tenant_id
+  endpoint                = var.endpoint
 
   developer_app_insights_key            = azurerm_application_insights.main.instrumentation_key
   developer_app_insights_api_key        = azurerm_application_insights.main.instrumentation_key

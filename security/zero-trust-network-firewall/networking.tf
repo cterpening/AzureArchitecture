@@ -182,13 +182,14 @@ resource "azurerm_network_watcher" "main" {
 }
 
 resource "azurerm_storage_account" "flow_logs" {
-  name                     = "stflow${var.project_name}${local.resource_suffix}"
-  location                 = azurerm_resource_group.main.location
-  resource_group_name      = azurerm_resource_group.main.name
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  min_tls_version          = "TLS1_2"
-  tags                     = local.common_tags
+  name                            = "stflow${var.project_name}${local.resource_suffix}"
+  location                        = azurerm_resource_group.main.location
+  resource_group_name             = azurerm_resource_group.main.name
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  allow_nested_items_to_be_public = true
+  min_tls_version                 = "TLS1_2"
+  tags                            = local.common_tags
 }
 
 moved {
@@ -199,13 +200,13 @@ moved {
 resource "azurerm_network_watcher_flow_log" "workload" {
   count = var.enable_legacy_nsg_flow_log ? 1 : 0
 
-  name                      = "flowlog-workload-${var.project_name}-${var.environment}"
-  network_watcher_name      = azurerm_network_watcher.main.name
-  resource_group_name       = azurerm_resource_group.main.name
-  network_security_group_id = azurerm_network_security_group.workload.id
-  storage_account_id        = azurerm_storage_account.flow_logs.id
-  enabled                   = true
-  version                   = 2
+  name                 = "flowlog-workload-${var.project_name}-${var.environment}"
+  network_watcher_name = azurerm_network_watcher.main.name
+  resource_group_name  = azurerm_resource_group.main.name
+  target_resource_id   = azurerm_network_security_group.workload.id
+  storage_account_id   = azurerm_storage_account.flow_logs.id
+  enabled              = true
+  version              = 2
 
   retention_policy {
     enabled = true

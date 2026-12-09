@@ -49,9 +49,8 @@ resource "azurerm_eventhub_namespace" "main" {
 }
 
 resource "azurerm_eventhub" "dt_events" {
-  name                = local.eventhub_name
-  namespace_name      = azurerm_eventhub_namespace.main.name
-  resource_group_name = azurerm_resource_group.main.name
-  partition_count     = 2
-  message_retention   = 1
+  name              = local.eventhub_name
+  namespace_id      = azurerm_eventhub_namespace.main.id
+  partition_count   = 2
+  message_retention = 1
 }

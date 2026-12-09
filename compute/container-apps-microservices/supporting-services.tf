@@ -25,9 +25,8 @@ resource "azurerm_monitor_diagnostic_setting" "acr" {
     category = "ContainerRegistryRepositoryEvents"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -66,8 +65,7 @@ resource "azurerm_monitor_diagnostic_setting" "servicebus" {
     category = "OperationalLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

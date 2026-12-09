@@ -48,9 +48,8 @@ resource "azurerm_monitor_diagnostic_setting" "aks" {
     category = "cluster-autoscaler"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -76,9 +75,8 @@ resource "azurerm_monitor_diagnostic_setting" "cosmos" {
     category = "PartitionKeyStatistics"
   }
 
-  metric {
+  enabled_metric {
     category = "Requests"
-    enabled  = true
   }
 }
 
@@ -92,9 +90,8 @@ resource "azurerm_monitor_diagnostic_setting" "redis" {
   target_resource_id         = azurerm_redis_cache.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 

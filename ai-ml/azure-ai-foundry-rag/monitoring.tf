@@ -44,9 +44,8 @@ resource "azurerm_monitor_diagnostic_setting" "openai" {
     category = "RequestResponse"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -68,8 +67,7 @@ resource "azurerm_monitor_diagnostic_setting" "storage" {
     category = "StorageWrite"
   }
 
-  metric {
+  enabled_metric {
     category = "Transaction"
-    enabled  = true
   }
 }

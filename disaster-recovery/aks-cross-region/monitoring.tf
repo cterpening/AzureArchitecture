@@ -26,9 +26,8 @@ resource "azurerm_monitor_diagnostic_setting" "acr" {
     category = "ContainerRegistryLoginEvents"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -53,9 +52,8 @@ resource "azurerm_monitor_diagnostic_setting" "aks_primary" {
     category = "kube-controller-manager"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -73,9 +71,8 @@ resource "azurerm_monitor_diagnostic_setting" "aks_secondary" {
     category = "kube-controller-manager"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -89,9 +86,8 @@ resource "azurerm_monitor_diagnostic_setting" "tm" {
     category = "ProbeHealthStatusEvents"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 # Keep the existing workload identity when upgrading a counted configuration.

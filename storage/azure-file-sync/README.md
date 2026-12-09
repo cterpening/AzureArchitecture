@@ -13,6 +13,8 @@ Pattern #208 — Azure File Sync for cloud tiering and multi-site file synchroni
 
 ## Usage
 
+The native Terraform root uses AzureRM 5.16.0. The 50 GiB `share-sync` share uses its parent storage account’s Resource Manager ID. For an existing deployment, back up the current state and review the upgrade plan for `azurerm_storage_share.main`. If the existing share needs importing, use its Azure resource ID ending in `/fileServices/default/shares/share-sync`. Confirm that the plan retains the share and its sync endpoint before applying. [AzureRM file share import format](https://registry.terraform.io/providers/hashicorp/azurerm/5.16.0/docs/resources/storage_share#import)
+
 ```bash
 terraform init -backend=false
 terraform validate

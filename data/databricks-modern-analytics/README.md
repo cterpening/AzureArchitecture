@@ -84,3 +84,7 @@ Use a separate Terraform state for a new installation. To adopt existing resourc
 ## Bicep with Azure Verified Modules
 
 From the repository root, run `python scripts/avm-bicep-batches/check.py data/databricks-modern-analytics/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/databricks/workspace 0.12.1](https://github.com/Azure/bicep-registry-modules/tree/avm/res/databricks/workspace/0.12.1/avm/res/databricks/workspace). For settings omitted by the original workspace, the variant enables secure cluster connectivity without public compute IPs, uses Standard_GRS for managed storage, and selects the 10.139 managed VNet prefix. The workspace front end remains public. An explicit networking or encryption setting in the original takes precedence.
+
+## Terraform provider upgrade
+
+This starter pins AzureRM 5.16.0. Diagnostic settings retain `AllMetrics` through `enabled_metric`. Key Vault explicitly uses access policies. [Upgrade an existing installation](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)

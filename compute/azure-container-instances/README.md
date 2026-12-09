@@ -23,6 +23,10 @@ From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
 
+## Terraform provider upgrade
+
+This starter pins AzureRM 5.16.0. Diagnostic settings retain `AllMetrics` through `enabled_metric`. [Upgrade an existing installation](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
+
 ## AVM compatibility
 
 **Bicep.** All 13 MCR-published avm/res/container-instance/container-group releases from 0.1.0 through 0.7.1 require integer CPU requests. The original uses 0.5 CPU or a configurable decimal CPU allocation. A fractional request fails the registry interface before deployment.

@@ -44,7 +44,7 @@ Supporting Infrastructure:
 | Resource Group | `rg-pim-dev` | |
 | Log Analytics | `law-pim-dev` | 365-day retention (compliance) |
 | Storage (Audit Archive) | `stpimauditdev` | GRS, TLS 1.2+, public blob access off |
-| Key Vault | `kv-pim-dev` | Public access disabled, purge-protected, 90-day soft delete |
+| Key Vault | `kv-pim-dev` | Access-policy authorization, public access disabled, purge protection, 90-day soft delete |
 | User-Assigned Identity | `uid-pim-breakglass-dev` | Break-glass automation identity |
 
 ## CAF Compliance
@@ -70,7 +70,7 @@ After deploying infrastructure, configure PIM in the Azure portal:
 
 ## Notes
 
-- PIM role assignment policies (`Microsoft.Authorization/roleManagementPolicies`) are configurable via the azurerm provider `azurerm_role_management_policy` resource (azurerm 3.x) or ARM template at subscription scope
+- PIM role assignment policies (`Microsoft.Authorization/roleManagementPolicies`) are configurable via the azurerm provider `azurerm_role_management_policy` resource or ARM template at subscription scope
 - 365-day retention on Log Analytics meets most compliance requirements (ISO 27001, SOC 2, PCI DSS)
 - Break-glass identity provides emergency access when PIM or MFA is unavailable
 

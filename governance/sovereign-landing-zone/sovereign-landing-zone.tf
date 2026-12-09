@@ -9,6 +9,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_key_vault" "main" {
+  rbac_authorization_enabled  = false
   name                        = "kv-${var.workload}-${var.environment}"
   resource_group_name         = azurerm_resource_group.main.name
   location                    = azurerm_resource_group.main.location

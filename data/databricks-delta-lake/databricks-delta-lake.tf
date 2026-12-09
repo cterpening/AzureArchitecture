@@ -17,15 +17,16 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_storage_account" "delta" {
-  name                     = "stdelta${var.project_name}${local.resource_suffix}"
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  account_kind             = "StorageV2"
-  is_hns_enabled           = true
-  min_tls_version          = "TLS1_2"
-  tags                     = local.common_tags
+  name                            = "stdelta${var.project_name}${local.resource_suffix}"
+  resource_group_name             = azurerm_resource_group.main.name
+  location                        = azurerm_resource_group.main.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  allow_nested_items_to_be_public = true
+  account_kind                    = "StorageV2"
+  is_hns_enabled                  = true
+  min_tls_version                 = "TLS1_2"
+  tags                            = local.common_tags
 
   identity {
     type = "SystemAssigned"
@@ -34,19 +35,19 @@ resource "azurerm_storage_account" "delta" {
 
 resource "azurerm_storage_container" "bronze" {
   name                  = "bronze"
-  storage_account_name  = azurerm_storage_account.delta.name
+  storage_account_id    = azurerm_storage_account.delta.id
   container_access_type = "private"
 }
 
 resource "azurerm_storage_container" "silver" {
   name                  = "silver"
-  storage_account_name  = azurerm_storage_account.delta.name
+  storage_account_id    = azurerm_storage_account.delta.id
   container_access_type = "private"
 }
 
 resource "azurerm_storage_container" "gold" {
   name                  = "gold"
-  storage_account_name  = azurerm_storage_account.delta.name
+  storage_account_id    = azurerm_storage_account.delta.id
   container_access_type = "private"
 }
 
@@ -139,7 +140,7 @@ resource "azurerm_key_vault" "main" {
   sku_name                   = "standard"
   purge_protection_enabled   = true
   soft_delete_retention_days = 90
-  enable_rbac_authorization  = true
+  rbac_authorization_enabled = true
   tags                       = local.common_tags
 }
 

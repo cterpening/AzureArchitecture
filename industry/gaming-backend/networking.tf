@@ -19,7 +19,7 @@ resource "azurerm_subnet" "data" {
   virtual_network_name = azurerm_virtual_network.main.name
   address_prefixes     = [var.subnet_data_prefix]
 
-  private_endpoint_network_policies_enabled = false
+  private_endpoint_network_policies = "Disabled"
 }
 
 resource "azurerm_subnet" "apim" {

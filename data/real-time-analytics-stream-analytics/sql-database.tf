@@ -109,19 +109,16 @@ resource "azurerm_monitor_diagnostic_setting" "sql_database" {
     category = "Deadlocks"
   }
 
-  metric {
+  enabled_metric {
     category = "Basic"
-    enabled  = true
   }
 
-  metric {
+  enabled_metric {
     category = "InstanceAndAppAdvanced"
-    enabled  = true
   }
 
-  metric {
+  enabled_metric {
     category = "WorkloadManagement"
-    enabled  = true
   }
 }
 

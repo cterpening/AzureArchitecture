@@ -104,7 +104,7 @@ terraform validate
 terraform test -verbose
 ```
 
-The tests check the workspace, both AKS monitoring agents and three diagnostic settings with monitoring enabled and disabled. Terraform 1.13.5 and AzureRM 3.117.1 planned 21 resources with the defaults and 17 with monitoring disabled. Both plans exclude `azurerm_key_vault_access_policy.aks_primary` because the mock returns an empty kubelet identity list for a system-assigned AKS cluster. The production policy reads the primary cluster’s kubelet object ID. Whole-configuration validation includes the policy. Confirm its effective permissions in an authorized Azure deployment.
+The tests check the workspace, both AKS monitoring agents and three diagnostic settings with monitoring enabled and disabled. The plans use Terraform 1.13.5 and AzureRM 5.16.0. Both clusters explicitly select manual node provisioning, and the vault keeps access policy authorization for the primary AKS identity. Both plans exclude `azurerm_key_vault_access_policy.aks_primary` because the mock returns an empty kubelet identity list for a system-assigned AKS cluster. The production policy reads the primary cluster’s kubelet object ID. Whole-configuration validation includes the policy. Confirm its effective permissions in an authorized Azure deployment.
 
 ## Known Gaps
 

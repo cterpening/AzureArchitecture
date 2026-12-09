@@ -101,8 +101,7 @@ resource "azurerm_monitor_diagnostic_setting" "stream_analytics" {
     category = "Authoring"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

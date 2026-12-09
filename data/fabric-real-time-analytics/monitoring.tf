@@ -26,9 +26,8 @@ resource "azurerm_monitor_diagnostic_setting" "evhns" {
     category = "OperationalLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -46,8 +45,7 @@ resource "azurerm_monitor_diagnostic_setting" "storage" {
     category = "StorageWrite"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

@@ -38,8 +38,8 @@ resource "azurerm_cognitive_deployment" "candidate" {
     name    = var.model_routing.model_name
     version = var.model_routing.model_version
   }
-  scale {
-    type     = "Standard"
+  sku {
+    name     = "Standard"
     capacity = var.model_routing.capacity_tpm_thousands
   }
   # Install the alias guard before the additional deployment becomes reachable.

@@ -23,6 +23,10 @@ override_resource {
   override_during = plan
   values = {
     id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.NetApp/netAppAccounts/acct/capacityPools/pool/volumes/source"
+    mount_target = [
+      { ip_address = "10.10.1.4", smb_server_fqdn = "" },
+      { ip_address = "10.10.1.5", smb_server_fqdn = "" }
+    ]
   }
 }
 
@@ -32,6 +36,15 @@ run "baseline_nfs_only" {
     producer_export = null
     object_bucket   = null
   }
+  assert {
+    condition     = output.volume_mount_ip == tolist(["10.10.1.4", "10.10.1.5"])
+    error_message = "NFS clients must receive the ordered list of IP addresses from every mount target."
+  }
+  assert {
+    condition     = one(azurerm_monitor_diagnostic_setting.main[0].enabled_metric).category == "AllMetrics"
+    error_message = "Diagnostics must export the configured metric categories when monitoring is enabled."
+  }
+
   assert {
     condition     = length(azapi_resource.object_bucket) == 0 && length(azurerm_netapp_volume.main.export_policy_rule) == 0 && output.object_shortcut_contract == null && length(azurerm_log_analytics_workspace.main) == 1
     error_message = "The existing NFS volume and monitoring deploy without object access."
@@ -50,7 +63,7 @@ run "prepare_host_export" {
       one(azurerm_netapp_volume.main.export_policy_rule).allowed_clients == toset(["10.10.2.15/32"]) &&
       one(azurerm_netapp_volume.main.export_policy_rule).root_access_enabled &&
       one(azurerm_netapp_volume.main.export_policy_rule).unix_read_write &&
-      toset(one(azurerm_netapp_volume.main.export_policy_rule).protocols_enabled) == toset(["NFSv3"])
+      toset(one(azurerm_netapp_volume.main.export_policy_rule).protocol) == toset(["NFSv3"])
     )
     error_message = "Prepare the volume from only the approved bootstrap host."
   }

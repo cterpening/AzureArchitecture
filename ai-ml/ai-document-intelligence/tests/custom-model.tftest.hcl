@@ -4,6 +4,14 @@ mock_provider "azurerm" {
   }
 }
 mock_provider "random" {}
+override_resource {
+  target          = azurerm_storage_account.main
+  override_during = plan
+  values = {
+    id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/example/providers/Microsoft.Storage/storageAccounts/exampleforms"
+  }
+}
+
 variables {
   project_name      = "forms"
   resource_suffix   = "sample"
@@ -12,6 +20,19 @@ variables {
 run "stage_training" {
   command = plan
   variables { custom_model = {} }
+  assert {
+    condition = (
+      azurerm_key_vault.main.rbac_authorization_enabled &&
+      azurerm_storage_account.main.allow_nested_items_to_be_public &&
+      azurerm_storage_container.documents.container_access_type == "private" &&
+      azurerm_storage_container.results.container_access_type == "private" &&
+      alltrue([for container in azurerm_storage_container.models : container.container_access_type == "private"]) &&
+      azurerm_storage_container.documents.storage_account_id == azurerm_storage_account.main.id &&
+      azurerm_storage_container.results.storage_account_id == azurerm_storage_account.main.id &&
+      alltrue([for container in azurerm_storage_container.models : container.storage_account_id == azurerm_storage_account.main.id])
+    )
+    error_message = "The vault must use RBAC and each container must stay private on the original storage account, which retains its existing public-container policy."
+  }
   assert {
     condition     = azurerm_cognitive_account.docintel.identity[0].type == "SystemAssigned, UserAssigned" && length(azurerm_storage_container.models) == 2 && azurerm_role_assignment.training_reader[0].role_definition_name == "Storage Blob Data Reader" && length(azurerm_linux_function_app.forms) == 0
     error_message = "Stage private training access and defer the timer until a release is selected."

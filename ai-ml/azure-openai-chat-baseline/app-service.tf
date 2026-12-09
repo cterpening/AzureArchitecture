@@ -27,7 +27,8 @@ resource "azurerm_linux_web_app" "main" {
     }
 
     # Enable health check
-    health_check_path = "/health"
+    health_check_path                 = "/health"
+    health_check_eviction_time_in_min = 10
 
     # CORS configuration
     cors {
@@ -140,10 +141,9 @@ resource "azurerm_private_dns_zone" "app_service" {
 
 # Link Private DNS Zone to VNet
 resource "azurerm_private_dns_zone_virtual_network_link" "app_service" {
-  count                 = var.enable_private_endpoints ? 1 : 0
-  name                  = "${local.app_service_name}-dns-link"
-  resource_group_name   = azurerm_resource_group.main.name
-  private_dns_zone_name = azurerm_private_dns_zone.app_service[0].name
-  virtual_network_id    = azurerm_virtual_network.main[0].id
-  tags                  = local.common_tags
+  count               = var.enable_private_endpoints ? 1 : 0
+  name                = "${local.app_service_name}-dns-link"
+  private_dns_zone_id = azurerm_private_dns_zone.app_service[0].id
+  virtual_network_id  = azurerm_virtual_network.main[0].id
+  tags                = local.common_tags
 }

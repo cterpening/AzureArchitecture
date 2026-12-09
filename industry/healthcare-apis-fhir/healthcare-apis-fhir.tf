@@ -54,18 +54,19 @@ resource "azurerm_healthcare_dicom_service" "main" {
 }
 
 resource "azurerm_storage_account" "fhir_export" {
-  name                     = local.resource_names["storage"]
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  min_tls_version          = "TLS1_2"
-  tags                     = local.common_tags
+  name                            = local.resource_names["storage"]
+  resource_group_name             = azurerm_resource_group.main.name
+  location                        = azurerm_resource_group.main.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  allow_nested_items_to_be_public = true
+  min_tls_version                 = "TLS1_2"
+  tags                            = local.common_tags
 }
 
 resource "azurerm_storage_container" "fhir_export" {
   name                  = "fhir-exports"
-  storage_account_name  = azurerm_storage_account.fhir_export.name
+  storage_account_id    = azurerm_storage_account.fhir_export.id
   container_access_type = "private"
 }
 
@@ -76,12 +77,12 @@ resource "azurerm_role_assignment" "fhir_storage_contributor" {
 }
 
 resource "azurerm_key_vault" "main" {
-  name                      = local.resource_names["vault"]
-  resource_group_name       = azurerm_resource_group.main.name
-  location                  = azurerm_resource_group.main.location
-  tenant_id                 = data.azurerm_client_config.current.tenant_id
-  sku_name                  = "premium"
-  purge_protection_enabled  = true
-  enable_rbac_authorization = true
-  tags                      = local.common_tags
+  name                       = local.resource_names["vault"]
+  resource_group_name        = azurerm_resource_group.main.name
+  location                   = azurerm_resource_group.main.location
+  tenant_id                  = data.azurerm_client_config.current.tenant_id
+  sku_name                   = "premium"
+  purge_protection_enabled   = true
+  rbac_authorization_enabled = true
+  tags                       = local.common_tags
 }

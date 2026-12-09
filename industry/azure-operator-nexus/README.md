@@ -31,7 +31,7 @@ terraform plan
 
 ## Notes
 
-- Azure Operator Nexus resources (`Microsoft.NetworkCloud`, `Microsoft.ManagedNetworkFabric`) are not in azurerm 3.x — ARM template used
+- The original Terraform starter deploys its Operator Nexus resources through an ARM template targeting `Microsoft.NetworkCloud` and `Microsoft.ManagedNetworkFabric`.
 - Requires quota approval and dedicated bare-metal hardware from Microsoft
 - Designed for telco network functions (5G core, RAN, edge computing)
 - Custom location must be pre-provisioned for cluster attachment

@@ -89,9 +89,8 @@ resource "azurerm_monitor_diagnostic_setting" "iothub" {
   enabled_log { category = "JobsOperations" }
   enabled_log { category = "DirectMethods" }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 

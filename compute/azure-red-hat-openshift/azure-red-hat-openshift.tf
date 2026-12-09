@@ -23,7 +23,9 @@ resource "azurerm_subnet" "master" {
   address_prefixes                              = ["10.0.0.0/23"]
   private_link_service_network_policies_enabled = false
 
-  service_endpoints = ["Microsoft.ContainerRegistry"]
+  service_endpoint {
+    service = "Microsoft.ContainerRegistry"
+  }
 }
 
 resource "azurerm_subnet" "worker" {
@@ -32,7 +34,9 @@ resource "azurerm_subnet" "worker" {
   virtual_network_name = azurerm_virtual_network.main.name
   address_prefixes     = ["10.0.2.0/23"]
 
-  service_endpoints = ["Microsoft.ContainerRegistry"]
+  service_endpoint {
+    service = "Microsoft.ContainerRegistry"
+  }
 }
 
 resource "azurerm_redhat_openshift_cluster" "main" {

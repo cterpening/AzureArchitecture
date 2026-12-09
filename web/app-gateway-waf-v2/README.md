@@ -46,7 +46,7 @@ For an existing gateway, use Azure’s WAF policy upgrade workflow to carry over
 ## Prerequisites
 
 - Azure subscription
-- Terraform >= 1.0 (AzureRM provider ~> 3.0) or Azure CLI >= 2.45.0
+- Terraform >= 1.0 (AzureRM provider 5.16.0) or Azure CLI >= 2.45.0
 - Registered resource providers: `Microsoft.Network`, `Microsoft.ManagedIdentity`, `Microsoft.OperationalInsights`, `Microsoft.Insights`
 
 ## Usage

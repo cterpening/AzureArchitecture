@@ -26,8 +26,7 @@ resource "azurerm_monitor_diagnostic_setting" "arc_cluster" {
     category = "Guard"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

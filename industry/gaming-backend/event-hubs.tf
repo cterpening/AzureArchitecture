@@ -13,29 +13,26 @@ resource "azurerm_eventhub_namespace" "main" {
 
 # Telemetry hub — raw game events (kills, pickups, movements)
 resource "azurerm_eventhub" "telemetry" {
-  name                = "eh-telemetry"
-  namespace_name      = azurerm_eventhub_namespace.main.name
-  resource_group_name = azurerm_resource_group.main.name
-  partition_count     = var.eventhub_partition_count
-  message_retention   = var.eventhub_message_retention
+  name              = "eh-telemetry"
+  namespace_id      = azurerm_eventhub_namespace.main.id
+  partition_count   = var.eventhub_partition_count
+  message_retention = var.eventhub_message_retention
 }
 
 # Matchmaking hub — player match requests and results
 resource "azurerm_eventhub" "matchmaking" {
-  name                = "eh-matchmaking"
-  namespace_name      = azurerm_eventhub_namespace.main.name
-  resource_group_name = azurerm_resource_group.main.name
-  partition_count     = 4
-  message_retention   = 1
+  name              = "eh-matchmaking"
+  namespace_id      = azurerm_eventhub_namespace.main.id
+  partition_count   = 4
+  message_retention = 1
 }
 
 # Audit hub — economy transactions, purchases, entitlement changes
 resource "azurerm_eventhub" "audit" {
-  name                = "eh-audit"
-  namespace_name      = azurerm_eventhub_namespace.main.name
-  resource_group_name = azurerm_resource_group.main.name
-  partition_count     = 4
-  message_retention   = 7
+  name              = "eh-audit"
+  namespace_id      = azurerm_eventhub_namespace.main.id
+  partition_count   = 4
+  message_retention = 7
 }
 
 # ---------------------------------------------------------------------------
@@ -98,8 +95,7 @@ resource "azurerm_monitor_diagnostic_setting" "eventhub_ns" {
     category = "OperationalLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

@@ -29,7 +29,7 @@ resource "azurerm_monitor_diagnostic_setting" "batch" {
     }
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
   }
 }

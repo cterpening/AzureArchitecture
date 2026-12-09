@@ -25,13 +25,14 @@ resource "azurerm_container_app_environment" "main" {
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = "st${var.project_name}${local.resource_suffix}"
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  min_tls_version          = "TLS1_2"
-  tags                     = local.common_tags
+  name                            = "st${var.project_name}${local.resource_suffix}"
+  resource_group_name             = azurerm_resource_group.main.name
+  location                        = azurerm_resource_group.main.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  allow_nested_items_to_be_public = true
+  min_tls_version                 = "TLS1_2"
+  tags                            = local.common_tags
 
   identity {
     type = "SystemAssigned"
@@ -40,7 +41,7 @@ resource "azurerm_storage_account" "main" {
 
 resource "azurerm_storage_container" "jobs" {
   name                  = "job-outputs"
-  storage_account_name  = azurerm_storage_account.main.name
+  storage_account_id    = azurerm_storage_account.main.id
   container_access_type = "private"
 }
 
@@ -84,8 +85,8 @@ resource "azurerm_container_app_job" "scheduled" {
 }
 
 resource "azurerm_storage_queue" "trigger" {
-  name                 = "job-trigger-queue"
-  storage_account_name = azurerm_storage_account.main.name
+  name               = "job-trigger-queue"
+  storage_account_id = azurerm_storage_account.main.id
 }
 
 resource "azurerm_container_app_job" "event_driven" {

@@ -13,11 +13,10 @@ resource "azurerm_eventhub_namespace" "main" {
 
 # Event Hub
 resource "azurerm_eventhub" "input" {
-  name                = local.event_hub_name
-  namespace_name      = azurerm_eventhub_namespace.main.name
-  resource_group_name = azurerm_resource_group.main.name
-  partition_count     = var.event_hub_partition_count
-  message_retention   = var.event_hub_retention_days
+  name              = local.event_hub_name
+  namespace_id      = azurerm_eventhub_namespace.main.id
+  partition_count   = var.event_hub_partition_count
+  message_retention = var.event_hub_retention_days
 }
 
 # Consumer Group for Stream Analytics
@@ -76,8 +75,7 @@ resource "azurerm_monitor_diagnostic_setting" "eventhub_namespace" {
     category = "KafkaCoordinatorLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

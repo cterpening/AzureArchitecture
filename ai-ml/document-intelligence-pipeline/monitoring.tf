@@ -22,9 +22,8 @@ resource "azurerm_monitor_diagnostic_setting" "search" {
     category_group = "allLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -38,9 +37,8 @@ resource "azurerm_monitor_diagnostic_setting" "doc_intelligence" {
     category_group = "allLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -54,8 +52,7 @@ resource "azurerm_monitor_diagnostic_setting" "openai" {
     category_group = "allLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

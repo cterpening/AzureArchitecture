@@ -38,7 +38,7 @@ Enterprise DDoS protection for Azure-hosted workloads using Azure DDoS Protectio
 ## Prerequisites
 
 - Azure subscription (DDoS Protection Standard has a fixed monthly cost)
-- Terraform >= 1.0, AzureRM provider ~> 3.0
+- Terraform >= 1.3.0, AzureRM provider 5.16.0
 
 ## Usage
 

@@ -25,13 +25,13 @@ resource "azurerm_storage_account" "main" {
 # Container for source documents to be indexed
 resource "azurerm_storage_container" "documents" {
   name                  = "documents"
-  storage_account_name  = azurerm_storage_account.main.name
+  storage_account_id    = azurerm_storage_account.main.id
   container_access_type = "private"
 }
 
 # Container for processed/chunked content
 resource "azurerm_storage_container" "chunks" {
   name                  = "chunks"
-  storage_account_name  = azurerm_storage_account.main.name
+  storage_account_id    = azurerm_storage_account.main.id
   container_access_type = "private"
 }

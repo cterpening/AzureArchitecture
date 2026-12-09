@@ -25,9 +25,8 @@ resource "azurerm_monitor_diagnostic_setting" "main" {
   target_resource_id         = azurerm_container_app.order_processor.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.law[0].id
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 # Keep the existing workload identity when upgrading a counted configuration.

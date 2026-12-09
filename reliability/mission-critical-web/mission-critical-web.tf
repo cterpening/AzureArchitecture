@@ -28,6 +28,12 @@ resource "azurerm_kubernetes_cluster" "primary" {
   dns_prefix          = "${var.workload}-primary"
   tags                = local.tags
 
+  oidc_issuer_enabled = false
+
+  node_provisioning_profile {
+    mode = "Manual"
+  }
+
   default_node_pool {
     name       = "systempool"
     node_count = 3
@@ -47,6 +53,12 @@ resource "azurerm_kubernetes_cluster" "secondary" {
   resource_group_name = azurerm_resource_group.secondary.name
   dns_prefix          = "${var.workload}-secondary"
   tags                = local.tags
+
+  oidc_issuer_enabled = false
+
+  node_provisioning_profile {
+    mode = "Manual"
+  }
 
   default_node_pool {
     name       = "systempool"

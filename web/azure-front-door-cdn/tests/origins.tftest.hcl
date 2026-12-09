@@ -2,6 +2,7 @@ mock_provider "azurerm" {
   mock_resource "azurerm_storage_account" {
     override_during = plan
     defaults = {
+      id                = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/mock/providers/Microsoft.Storage/storageAccounts/mockstore"
       primary_web_host  = "site.z13.web.core.windows.net"
       primary_blob_host = "assets.blob.core.windows.net"
     }
@@ -18,8 +19,8 @@ run "new_storage_website" {
   assert {
     condition = (
       azurerm_cdn_frontdoor_profile.main.sku_name == "Standard_AzureFrontDoor" &&
-      azurerm_storage_account.origin[0].static_website[0].index_document == "index.html" &&
-      azurerm_storage_account.origin[0].static_website[0].error_404_document == "404.html" &&
+      azurerm_storage_account_static_website.origin[0].index_document == "index.html" &&
+      azurerm_storage_account_static_website.origin[0].error_404_document == "404.html" &&
       length(azurerm_static_web_app.site) == 0
     )
     error_message = "The site needs a Standard edge profile and the storage static website."
@@ -63,6 +64,7 @@ run "new_static_web_app_and_media" {
   assert {
     condition = (
       azurerm_static_web_app.site[0].sku_tier == "Free" &&
+      length(azurerm_storage_account_static_website.origin) == 0 &&
       azurerm_storage_container.media[0].name == "media" &&
       azurerm_storage_container.media[0].container_access_type == "blob" &&
       azurerm_storage_account.origin[0].account_replication_type == "GRS"
@@ -95,6 +97,7 @@ run "stage_existing_site" {
   }
   assert {
     condition = (
+      length(azurerm_storage_account_static_website.origin) == 0 &&
       length(azurerm_storage_account.origin) == 0 &&
       output.origin_host_name == "oldsite.z13.web.core.windows.net" &&
       azurerm_cdn_frontdoor_origin.main.origin_host_header == output.origin_host_name
@@ -113,6 +116,7 @@ run "stage_existing_media" {
     condition = (
       length(azurerm_static_web_app.site) == 0 &&
       length(azurerm_storage_container.media) == 0 &&
+      length(azurerm_storage_account_static_website.origin) == 0 &&
       length(azurerm_storage_account.origin) == 0 &&
       azurerm_cdn_frontdoor_origin.main.origin_host_header == "oldassets.blob.core.windows.net" &&
       contains(azurerm_cdn_frontdoor_route.main.patterns_to_match, format("%s*", "/media/"))
@@ -128,6 +132,7 @@ run "explicit_generic_origin" {
   }
   assert {
     condition = (
+      length(azurerm_storage_account_static_website.origin) == 0 &&
       length(azurerm_storage_account.origin) == 0 &&
       length(azurerm_cdn_frontdoor_route.main.cache) == 0 &&
       azurerm_cdn_frontdoor_endpoint.main.name == "ep-dev" &&

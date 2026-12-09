@@ -19,7 +19,7 @@ run "diagnostics_on" {
   assert {
     condition = (
       toset([for log in azurerm_monitor_diagnostic_setting.main[0].enabled_log : log.category]) == toset(["ExperimentOrchestration"]) &&
-      length(azurerm_monitor_diagnostic_setting.main[0].metric) == 0
+      length(azurerm_monitor_diagnostic_setting.main[0].enabled_metric) == 0
     )
     error_message = "The diagnostic setting must request the supported log and metric categories."
   }

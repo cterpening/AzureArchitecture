@@ -9,19 +9,21 @@ resource "azurerm_resource_group" "rg" {
 }
 
 resource "azurerm_storage_account" "static" {
-  name                     = substr(local.storage_name, 0, 24)
-  resource_group_name      = azurerm_resource_group.rg.name
-  location                 = local.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  account_kind             = "StorageV2"
-
-  static_website {
-    index_document     = "index.html"
-    error_404_document = "404.html"
-  }
+  name                            = substr(local.storage_name, 0, 24)
+  resource_group_name             = azurerm_resource_group.rg.name
+  location                        = local.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  allow_nested_items_to_be_public = true
+  account_kind                    = "StorageV2"
 
   tags = local.tags
+}
+
+resource "azurerm_storage_account_static_website" "static" {
+  storage_account_id = azurerm_storage_account.static.id
+  index_document     = "index.html"
+  error_404_document = "404.html"
 }
 
 resource "azurerm_cdn_profile" "cdn" {

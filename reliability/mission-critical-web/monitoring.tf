@@ -33,9 +33,8 @@ resource "azurerm_monitor_diagnostic_setting" "afd" {
     category = "FrontDoorHealthProbeLog"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -53,9 +52,8 @@ resource "azurerm_monitor_diagnostic_setting" "aks_primary" {
     category = "kube-controller-manager"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -73,9 +71,8 @@ resource "azurerm_monitor_diagnostic_setting" "aks_secondary" {
     category = "kube-controller-manager"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -89,9 +86,8 @@ resource "azurerm_monitor_diagnostic_setting" "cosmos" {
     category = "DataPlaneRequests"
   }
 
-  metric {
+  enabled_metric {
     category = "Requests"
-    enabled  = true
   }
 }
 # Keep the existing workload identity when upgrading a counted configuration.

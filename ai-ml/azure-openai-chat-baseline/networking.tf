@@ -17,7 +17,7 @@ resource "azurerm_subnet" "private_endpoints" {
   virtual_network_name = azurerm_virtual_network.main[0].name
   address_prefixes     = [cidrsubnet(var.vnet_address_space, 8, 0)]
 
-  private_endpoint_network_policies_enabled = false
+  private_endpoint_network_policies = "Disabled"
 }
 
 # Subnet for App Service VNet Integration
@@ -46,7 +46,9 @@ resource "azurerm_subnet" "openai" {
   virtual_network_name = azurerm_virtual_network.main[0].name
   address_prefixes     = [cidrsubnet(var.vnet_address_space, 8, 2)]
 
-  service_endpoints = ["Microsoft.CognitiveServices"]
+  service_endpoint {
+    service = "Microsoft.CognitiveServices"
+  }
 }
 
 # Subnet for Cosmos DB Service Endpoint
@@ -57,7 +59,9 @@ resource "azurerm_subnet" "cosmos" {
   virtual_network_name = azurerm_virtual_network.main[0].name
   address_prefixes     = [cidrsubnet(var.vnet_address_space, 8, 3)]
 
-  service_endpoints = ["Microsoft.AzureCosmosDB"]
+  service_endpoint {
+    service = "Microsoft.AzureCosmosDB"
+  }
 }
 
 # Subnet for Storage Service Endpoint
@@ -68,7 +72,9 @@ resource "azurerm_subnet" "storage" {
   virtual_network_name = azurerm_virtual_network.main[0].name
   address_prefixes     = [cidrsubnet(var.vnet_address_space, 8, 4)]
 
-  service_endpoints = ["Microsoft.Storage"]
+  service_endpoint {
+    service = "Microsoft.Storage"
+  }
 }
 
 # Subnet for Key Vault Service Endpoint
@@ -79,7 +85,9 @@ resource "azurerm_subnet" "key_vault" {
   virtual_network_name = azurerm_virtual_network.main[0].name
   address_prefixes     = [cidrsubnet(var.vnet_address_space, 8, 5)]
 
-  service_endpoints = ["Microsoft.KeyVault"]
+  service_endpoint {
+    service = "Microsoft.KeyVault"
+  }
 }
 
 # Network Security Group for Private Endpoints Subnet

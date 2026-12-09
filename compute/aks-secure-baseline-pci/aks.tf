@@ -7,12 +7,19 @@ resource "azurerm_kubernetes_cluster" "main" {
   private_cluster_enabled = true
   tags                    = local.common_tags
 
+  oidc_issuer_enabled = false
+
+  node_provisioning_profile {
+    mode               = "Manual"
+    default_node_pools = "None"
+  }
+
   default_node_pool {
     name                         = "system"
     node_count                   = var.enable_auto_scaling ? null : var.system_node_count
     min_count                    = var.enable_auto_scaling ? var.node_min_count : null
     max_count                    = var.enable_auto_scaling ? var.node_max_count : null
-    enable_auto_scaling          = var.enable_auto_scaling
+    auto_scaling_enabled         = var.enable_auto_scaling
     vm_size                      = var.node_vm_sku
     os_disk_size_gb              = 128
     vnet_subnet_id               = azurerm_subnet.aks_nodes.id
@@ -44,7 +51,7 @@ resource "azurerm_kubernetes_cluster" "main" {
   role_based_access_control_enabled = true
 
   azure_active_directory_role_based_access_control {
-    managed            = true
+    tenant_id          = data.azurerm_client_config.current.tenant_id
     azure_rbac_enabled = true
   }
 
@@ -74,7 +81,7 @@ resource "azurerm_kubernetes_cluster_node_pool" "user" {
   node_count            = var.enable_auto_scaling ? null : var.system_node_count
   min_count             = var.enable_auto_scaling ? var.node_min_count : null
   max_count             = var.enable_auto_scaling ? var.node_max_count : null
-  enable_auto_scaling   = var.enable_auto_scaling
+  auto_scaling_enabled  = var.enable_auto_scaling
   vnet_subnet_id        = azurerm_subnet.aks_nodes.id
   pod_subnet_id         = azurerm_subnet.aks_pods.id
   os_disk_size_gb       = 128

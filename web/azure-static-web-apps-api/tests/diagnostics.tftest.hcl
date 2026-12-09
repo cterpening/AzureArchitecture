@@ -7,7 +7,7 @@ run "static_site_logs" {
     condition = (
       azurerm_log_analytics_workspace.main[0].retention_in_days == var.log_retention_days &&
       toset([for log in azurerm_monitor_diagnostic_setting.main[0].enabled_log : log.category]) == toset(["StaticSiteDiagnosticLogs", "StaticSiteHttpLogs"]) &&
-      length(azurerm_monitor_diagnostic_setting.main[0].metric) == 0
+      length(azurerm_monitor_diagnostic_setting.main[0].enabled_metric) == 0
     )
     error_message = "The site must export its diagnostic and HTTP logs. Its platform metrics have no diagnostic-settings export."
   }

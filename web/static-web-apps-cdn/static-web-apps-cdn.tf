@@ -15,13 +15,14 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_storage_account" "assets" {
-  name                     = "st${var.project_name}${local.resource_suffix}"
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Standard"
-  account_replication_type = "GRS"
-  min_tls_version          = "TLS1_2"
-  tags                     = local.common_tags
+  name                            = "st${var.project_name}${local.resource_suffix}"
+  resource_group_name             = azurerm_resource_group.main.name
+  location                        = azurerm_resource_group.main.location
+  account_tier                    = "Standard"
+  account_replication_type        = "GRS"
+  allow_nested_items_to_be_public = true
+  min_tls_version                 = "TLS1_2"
+  tags                            = local.common_tags
 
   blob_properties {
     cors_rule {
@@ -36,16 +37,17 @@ resource "azurerm_storage_account" "assets" {
       days = 7
     }
   }
+}
 
-  static_website {
-    index_document     = "index.html"
-    error_404_document = "404.html"
-  }
+resource "azurerm_storage_account_static_website" "assets" {
+  storage_account_id = azurerm_storage_account.assets.id
+  index_document     = "index.html"
+  error_404_document = "404.html"
 }
 
 resource "azurerm_storage_container" "media" {
   name                  = "media"
-  storage_account_name  = azurerm_storage_account.assets.name
+  storage_account_id    = azurerm_storage_account.assets.id
   container_access_type = "blob"
 }
 

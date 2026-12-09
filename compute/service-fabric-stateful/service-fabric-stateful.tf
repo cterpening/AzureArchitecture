@@ -17,14 +17,14 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_key_vault" "main" {
-  name                      = "kv-${var.project_name}-${local.resource_suffix}"
-  resource_group_name       = azurerm_resource_group.main.name
-  location                  = azurerm_resource_group.main.location
-  tenant_id                 = data.azurerm_client_config.current.tenant_id
-  sku_name                  = "standard"
-  purge_protection_enabled  = true
-  enable_rbac_authorization = true
-  tags                      = local.common_tags
+  name                       = "kv-${var.project_name}-${local.resource_suffix}"
+  resource_group_name        = azurerm_resource_group.main.name
+  location                   = azurerm_resource_group.main.location
+  tenant_id                  = data.azurerm_client_config.current.tenant_id
+  sku_name                   = "standard"
+  purge_protection_enabled   = true
+  rbac_authorization_enabled = true
+  tags                       = local.common_tags
 }
 
 resource "azurerm_role_assignment" "deployer_kv_admin" {
@@ -81,13 +81,14 @@ resource "azurerm_key_vault_certificate" "cluster" {
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = "st${var.project_name}${local.resource_suffix}"
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  min_tls_version          = "TLS1_2"
-  tags                     = local.common_tags
+  name                            = "st${var.project_name}${local.resource_suffix}"
+  resource_group_name             = azurerm_resource_group.main.name
+  location                        = azurerm_resource_group.main.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  allow_nested_items_to_be_public = true
+  min_tls_version                 = "TLS1_2"
+  tags                            = local.common_tags
 }
 
 resource "azurerm_service_fabric_cluster" "main" {

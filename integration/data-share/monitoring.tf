@@ -26,8 +26,7 @@ resource "azurerm_monitor_diagnostic_setting" "data_share_account" {
     category = "ShareOperations"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

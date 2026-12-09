@@ -15,7 +15,7 @@ locals {
 resource "azurerm_storage_container" "models" {
   for_each              = local.custom_containers
   name                  = each.value
-  storage_account_name  = azurerm_storage_account.main.name
+  storage_account_id    = azurerm_storage_account.main.id
   container_access_type = "private"
 }
 resource "azurerm_role_assignment" "training_reader" {

@@ -1,5 +1,7 @@
 # SAP on Azure
 
+The original Terraform starter uses AzureRM 4.81.0 to retain the VM deletion settings, including `graceful_shutdown = false`. AzureRM 5 removed this switch. The vault explicitly uses its existing RBAC authorization model and diagnostic settings use `enabled_metric`.
+
 **Category:** Industry  
 **Status:** Implemented  
 **Source:** [SAP on Azure Architecture Guide](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/sap/sap-overview)

@@ -5,7 +5,7 @@ run "default_monitoring" {
   command = plan
 
   assert {
-    condition     = toset(keys(azurerm_monitor_diagnostic_setting.capacity_pool)) == toset(["primary", "secondary"]) && alltrue([for setting in azurerm_monitor_diagnostic_setting.capacity_pool : one(setting.metric).category == "AllMetrics"])
+    condition     = toset(keys(azurerm_monitor_diagnostic_setting.capacity_pool)) == toset(["primary", "secondary"]) && alltrue([for setting in azurerm_monitor_diagnostic_setting.capacity_pool : one(setting.enabled_metric).category == "AllMetrics"])
     error_message = "Unexpected diagnostic settings for default_monitoring."
   }
 

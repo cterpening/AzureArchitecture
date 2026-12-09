@@ -33,9 +33,8 @@ resource "azurerm_monitor_diagnostic_setting" "aml" {
     category = "AmlComputeJobEvent"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 moved {

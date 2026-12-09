@@ -1,9 +1,33 @@
-mock_provider "azurerm" {}
+mock_provider "azurerm" {
+  mock_resource "azurerm_eventhub_namespace" {
+    override_during = plan
+    defaults        = { id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/mock/providers/Microsoft.EventHub/namespaces/mockevents" }
+  }
+  mock_resource "azurerm_storage_account" {
+    override_during = plan
+    defaults        = { id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/mock/providers/Microsoft.Storage/storageAccounts/mockstore" }
+  }
+}
 
 mock_provider "random" {}
 
 run "default_monitoring" {
   command = plan
+
+  assert {
+    condition = (
+      azurerm_eventhub.main.namespace_id == azurerm_eventhub_namespace.main.id &&
+      azurerm_eventhub.main.partition_count == var.eventhub_partition_count &&
+      azurerm_eventhub_authorization_rule.function_listen.listen &&
+      !azurerm_eventhub_authorization_rule.function_listen.send &&
+      !azurerm_eventhub_authorization_rule.function_listen.manage &&
+      azurerm_storage_container.checkpoints.storage_account_id == azurerm_storage_account.function.id &&
+      azurerm_storage_account.function.allow_nested_items_to_be_public &&
+      azurerm_storage_container.checkpoints.container_access_type == "private" &&
+      one(azurerm_monitor_diagnostic_setting.eventhub.enabled_metric).category == "AllMetrics"
+    )
+    error_message = "The worker needs listen-only access, private checkpoints on its storage account and namespace metrics."
+  }
 
   assert {
     condition = (

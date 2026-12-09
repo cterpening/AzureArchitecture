@@ -1,4 +1,8 @@
-mock_provider "azurerm" {}
+mock_provider "azurerm" {
+  mock_data "azurerm_private_dns_zone" {
+    defaults = { id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-dns/providers/Microsoft.Network/privateDnsZones/apps.example.test" }
+  }
+}
 mock_provider "azapi" {}
 
 variables {
@@ -22,8 +26,9 @@ run "promote_green_independently" {
       azurerm_kubernetes_cluster.primary.default_node_pool[0].orchestrator_version == "1.35.8" &&
       azurerm_kubernetes_cluster.secondary.kubernetes_version == "1.36.4" &&
       azurerm_kubernetes_cluster.secondary.default_node_pool[0].orchestrator_version == "1.36.4" &&
-      azurerm_private_dns_cname_record.release[0].resource_group_name == "rg-dns" &&
-      azurerm_private_dns_cname_record.release[0].zone_name == "apps.example.test" &&
+      data.azurerm_private_dns_zone.release[0].resource_group_name == "rg-dns" &&
+      data.azurerm_private_dns_zone.release[0].name == "apps.example.test" &&
+      azurerm_private_dns_cname_record.release[0].private_dns_zone_id == data.azurerm_private_dns_zone.release[0].id &&
       azurerm_private_dns_cname_record.release[0].name == "api" &&
       azurerm_private_dns_cname_record.release[0].ttl == 30 &&
       azurerm_private_dns_cname_record.release[0].record == "green.apps.example.test" &&

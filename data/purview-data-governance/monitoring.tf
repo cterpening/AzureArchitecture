@@ -22,8 +22,7 @@ resource "azurerm_monitor_diagnostic_setting" "purview_diag" {
     category = "ScanStatusLogEvent"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

@@ -9,19 +9,20 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = local.storage_name
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  is_hns_enabled           = true
-  min_tls_version          = "TLS1_2"
-  tags                     = local.tags
+  name                            = local.storage_name
+  resource_group_name             = azurerm_resource_group.main.name
+  location                        = azurerm_resource_group.main.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  allow_nested_items_to_be_public = true
+  is_hns_enabled                  = true
+  min_tls_version                 = "TLS1_2"
+  tags                            = local.tags
 }
 
 resource "azurerm_storage_container" "main" {
   name                  = "hdinsight"
-  storage_account_name  = azurerm_storage_account.main.name
+  storage_account_id    = azurerm_storage_account.main.id
   container_access_type = "private"
 }
 
@@ -31,6 +32,8 @@ resource "azurerm_hdinsight_hadoop_cluster" "main" {
   location            = azurerm_resource_group.main.location
   cluster_version     = "5.1"
   tier                = "Standard"
+
+  tls_min_version = "1.2"
 
   component_version {
     hadoop = "3.3"
@@ -42,9 +45,9 @@ resource "azurerm_hdinsight_hadoop_cluster" "main" {
   }
 
   storage_account {
-    is_default           = true
-    storage_account_key  = azurerm_storage_account.main.primary_access_key
-    storage_container_id = azurerm_storage_container.main.id
+    is_default            = true
+    storage_account_key   = azurerm_storage_account.main.primary_access_key
+    storage_container_url = azurerm_storage_container.main.url
   }
 
   roles {

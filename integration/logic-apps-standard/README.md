@@ -134,3 +134,5 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py integra
 From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-web-site 0.25.1](https://registry.terraform.io/modules/Azure/avm-res-web-site/azurerm/0.25.1). The variant disables module usage telemetry.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+The native AzureRM 5 host explicitly uses optional client certificates so existing webhook callers can continue to connect without presenting one. If the deployed host enforces mutual TLS, match its certificate policy before applying the upgrade. [Provider upgrade steps](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)

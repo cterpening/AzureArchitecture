@@ -48,7 +48,7 @@
 - `sku_name = "premium"` — HSM-backed keys available
 - `purge_protection_enabled = true` — prevents accidental or malicious key destruction
 - `soft_delete_retention_days = 90` — full recovery window
-- `enable_rbac_authorization = true` — data plane access via Azure AD RBAC (no legacy access policies)
+- `rbac_authorization_enabled = true` — data plane access via Azure AD RBAC (no legacy access policies)
 - `public_network_access_enabled = false` — no public internet access
 - `network_acls { default_action = "Deny", bypass = "AzureServices" }` — explicit deny-by-default
 - All 6 CAF tags present (`Environment`, `Workload`, `ManagedBy`, `Owner`, `CostCenter`, `DataClassification = "confidential"`)

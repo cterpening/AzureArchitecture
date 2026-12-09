@@ -47,13 +47,13 @@ resource "azapi_resource" "forms_container" {
 }
 
 resource "azurerm_cosmosdb_account" "forms" {
-  count                         = local.forms_enabled ? 1 : 0
-  name                          = "${local.forms_prefix}-db"
-  resource_group_name           = azurerm_resource_group.main.name
-  location                      = local.location
-  offer_type                    = "Standard"
-  kind                          = "GlobalDocumentDB"
-  local_authentication_disabled = true
+  count                        = local.forms_enabled ? 1 : 0
+  name                         = "${local.forms_prefix}-db"
+  resource_group_name          = azurerm_resource_group.main.name
+  location                     = local.location
+  offer_type                   = "Standard"
+  kind                         = "GlobalDocumentDB"
+  local_authentication_enabled = false
   capabilities { name = "EnableServerless" }
   consistency_policy { consistency_level = "Session" }
   geo_location {

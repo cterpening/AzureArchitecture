@@ -14,7 +14,7 @@ run "active_active_bgp" {
       azurerm_virtual_network_gateway.expressroute.sku == "ErGw1AZ" &&
       azurerm_virtual_network_gateway.vpn.sku == "VpnGw1AZ" &&
       azurerm_virtual_network_gateway.vpn.active_active &&
-      azurerm_virtual_network_gateway.vpn.enable_bgp &&
+      azurerm_virtual_network_gateway.vpn.bgp_enabled &&
       length(azurerm_virtual_network_gateway.vpn.ip_configuration) == 2 &&
       one(azurerm_virtual_network_gateway.vpn.bgp_settings).asn == 65515
     )

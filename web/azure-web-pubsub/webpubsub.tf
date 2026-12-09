@@ -51,8 +51,7 @@ resource "azurerm_monitor_diagnostic_setting" "webpubsub" {
     category = "MessagingLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

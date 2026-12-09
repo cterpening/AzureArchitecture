@@ -19,10 +19,18 @@ resource "azurerm_subnet" "batch" {
   virtual_network_name = azurerm_virtual_network.main[0].name
   address_prefixes     = [var.batch_subnet_prefix]
 
-  service_endpoints = [
-    "Microsoft.Storage",
-    "Microsoft.KeyVault"
-  ]
+  service_endpoint {
+    service = "Microsoft.Storage"
+  }
+
+  service_endpoint {
+    service = "Microsoft.KeyVault"
+  }
+
+  dynamic "service_endpoint" {
+    for_each = var.enable_container_registry ? ["Microsoft.ContainerRegistry"] : []
+    content { service = service_endpoint.value }
+  }
 
   delegation {
     name = "batch-delegation"

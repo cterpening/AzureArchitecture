@@ -20,7 +20,7 @@ resource "azurerm_subnet" "private_endpoints" {
   virtual_network_name = azurerm_virtual_network.hub.name
   address_prefixes     = [var.pe_subnet_prefix]
 
-  private_endpoint_network_policies_enabled = false
+  private_endpoint_network_policies = "Disabled"
 }
 
 # ---------------------------------------------------------------------------

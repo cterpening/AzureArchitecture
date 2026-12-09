@@ -27,8 +27,7 @@ locals {
   # Subnet names
   node_pools = {
     system = {
-      name   = "system"
-      taints = ["CriticalAddonsOnly=true:NoSchedule"]
+      name = "system"
       labels = {
         "nodepool-type" = "system"
         "environment"   = var.tags["Environment"]

@@ -22,8 +22,7 @@ resource "azurerm_monitor_diagnostic_setting" "batch_diag" {
     category = "ServiceLog"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

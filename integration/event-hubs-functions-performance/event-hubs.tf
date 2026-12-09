@@ -13,11 +13,10 @@ resource "azurerm_eventhub_namespace" "main" {
 
 # Event Hub
 resource "azurerm_eventhub" "main" {
-  name                = local.eventhub_name
-  namespace_name      = azurerm_eventhub_namespace.main.name
-  resource_group_name = azurerm_resource_group.main.name
-  partition_count     = var.eventhub_partition_count
-  message_retention   = var.eventhub_message_retention
+  name              = local.eventhub_name
+  namespace_id      = azurerm_eventhub_namespace.main.id
+  partition_count   = var.eventhub_partition_count
+  message_retention = var.eventhub_message_retention
 }
 
 # Event Hub Authorization Rule for Function App

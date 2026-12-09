@@ -46,9 +46,8 @@ resource "azurerm_monitor_diagnostic_setting" "main" {
     category = "VMOrchestrationLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 
   depends_on = [azurerm_resource_group_template_deployment.nexus_cluster]

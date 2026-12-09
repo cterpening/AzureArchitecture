@@ -6,7 +6,7 @@ resource "azurerm_storage_account" "assets" {
   account_replication_type = var.storage_replication_type
   account_kind             = "StorageV2"
 
-  enable_https_traffic_only       = true
+  https_traffic_only_enabled      = true
   min_tls_version                 = "TLS1_2"
   allow_nested_items_to_be_public = false
   shared_access_key_enabled       = true
@@ -36,19 +36,19 @@ resource "azurerm_storage_account" "assets" {
 
 resource "azurerm_storage_container" "game_assets" {
   name                  = "game-assets"
-  storage_account_name  = azurerm_storage_account.assets.name
+  storage_account_id    = azurerm_storage_account.assets.id
   container_access_type = "blob" # public read for CDN-served assets
 }
 
 resource "azurerm_storage_container" "player_saves" {
   name                  = "player-saves"
-  storage_account_name  = azurerm_storage_account.assets.name
+  storage_account_id    = azurerm_storage_account.assets.id
   container_access_type = "private"
 }
 
 resource "azurerm_storage_container" "telemetry_archive" {
   name                  = "telemetry-archive"
-  storage_account_name  = azurerm_storage_account.assets.name
+  storage_account_id    = azurerm_storage_account.assets.id
   container_access_type = "private"
 }
 
@@ -74,8 +74,7 @@ resource "azurerm_monitor_diagnostic_setting" "storage_blob" {
     category = "StorageDelete"
   }
 
-  metric {
+  enabled_metric {
     category = "Transaction"
-    enabled  = true
   }
 }

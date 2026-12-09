@@ -90,8 +90,7 @@ resource "azurerm_monitor_diagnostic_setting" "apim" {
     category = "GatewayLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

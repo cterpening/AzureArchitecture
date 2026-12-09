@@ -31,11 +31,10 @@ resource "azurerm_eventhub_namespace" "main" {
 }
 
 resource "azurerm_eventhub" "transactions" {
-  name                = "payment-transactions"
-  namespace_name      = azurerm_eventhub_namespace.main.name
-  resource_group_name = azurerm_resource_group.main.name
-  partition_count     = 8
-  message_retention   = 1
+  name              = "payment-transactions"
+  namespace_id      = azurerm_eventhub_namespace.main.id
+  partition_count   = 8
+  message_retention = 1
 }
 
 resource "azurerm_storage_account" "main" {
@@ -56,7 +55,7 @@ resource "azurerm_storage_account" "main" {
 
 resource "azurerm_storage_container" "fraud_alerts" {
   name                  = "fraud-alerts"
-  storage_account_name  = azurerm_storage_account.main.name
+  storage_account_id    = azurerm_storage_account.main.id
   container_access_type = "private"
 }
 
@@ -68,7 +67,7 @@ resource "azurerm_key_vault" "main" {
   tenant_id                  = data.azurerm_client_config.current.tenant_id
   purge_protection_enabled   = true
   soft_delete_retention_days = 90
-  enable_rbac_authorization  = true
+  rbac_authorization_enabled = true
 
   tags = local.common_tags
 }

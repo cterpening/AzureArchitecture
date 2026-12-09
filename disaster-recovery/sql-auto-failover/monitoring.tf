@@ -18,9 +18,8 @@ resource "azurerm_monitor_diagnostic_setting" "sql_primary" {
   target_resource_id         = azurerm_mssql_server.primary.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
-  metric {
+  enabled_metric {
     category = "Basic"
-    enabled  = true
   }
 }
 
@@ -38,8 +37,7 @@ resource "azurerm_monitor_diagnostic_setting" "db" {
     category = "AutomaticTuning"
   }
 
-  metric {
+  enabled_metric {
     category = "Basic"
-    enabled  = true
   }
 }

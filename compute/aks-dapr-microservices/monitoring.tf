@@ -26,8 +26,7 @@ resource "azurerm_monitor_diagnostic_setting" "aks_diag" {
     category = "kube-controller-manager"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

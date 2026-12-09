@@ -17,7 +17,7 @@ locals {
 resource "azurerm_storage_container" "documents" {
   count                 = local.class_count
   name                  = "incoming-documents"
-  storage_account_name  = azurerm_storage_account.main.name
+  storage_account_id    = azurerm_storage_account.main.id
   container_access_type = "private"
 }
 
@@ -53,14 +53,14 @@ resource "azurerm_cognitive_account" "classifier" {
 }
 
 resource "azurerm_cosmosdb_account" "metadata" {
-  count                         = local.class_count
-  name                          = local.class_name
-  location                      = azurerm_resource_group.main.location
-  resource_group_name           = azurerm_resource_group.main.name
-  offer_type                    = "Standard"
-  kind                          = "GlobalDocumentDB"
-  local_authentication_disabled = true
-  tags                          = local.tags
+  count                        = local.class_count
+  name                         = local.class_name
+  location                     = azurerm_resource_group.main.location
+  resource_group_name          = azurerm_resource_group.main.name
+  offer_type                   = "Standard"
+  kind                         = "GlobalDocumentDB"
+  local_authentication_enabled = false
+  tags                         = local.tags
 
   capabilities { name = "EnableServerless" }
   consistency_policy { consistency_level = "Session" }
@@ -89,7 +89,7 @@ resource "azurerm_cosmosdb_sql_container" "manifests" {
 resource "azurerm_role_assignment" "read_documents" {
   count                = local.class_count
   role_definition_name = "Storage Blob Data Reader"
-  scope                = azurerm_storage_container.documents[0].resource_manager_id
+  scope                = azurerm_storage_container.documents[0].id
   principal_id         = azurerm_linux_function_app.main.identity[0].principal_id
 }
 

@@ -7,13 +7,13 @@ variable "enable_metadata_search" {
 resource "azurerm_storage_container" "metadata_documents" {
   count                 = var.enable_metadata_search ? 1 : 0
   name                  = "metadata-documents"
-  storage_account_name  = azurerm_storage_account.corpus.name
+  storage_account_id    = azurerm_storage_account.corpus.id
   container_access_type = "private"
 }
 resource "azurerm_storage_table" "document_metadata" {
-  count                = var.enable_metadata_search ? 1 : 0
-  name                 = "DocumentMetadata"
-  storage_account_name = azurerm_storage_account.corpus.name
+  count              = var.enable_metadata_search ? 1 : 0
+  name               = "DocumentMetadata"
+  storage_account_id = azurerm_storage_account.corpus.id
 }
 resource "azurerm_role_assignment" "table_reader" {
   count                = var.enable_metadata_search ? 1 : 0

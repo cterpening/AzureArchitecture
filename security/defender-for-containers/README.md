@@ -17,6 +17,8 @@ Pattern #252 — Enable Microsoft Defender for Containers at subscription scope 
 
 Set `enable_monitoring = false` to skip additional AKS diagnostic settings. Defender keeps its workspace and sensor integration in both modes. Terraform retains the existing workspace through an explicit state-address move.
 
+The native Terraform root defaults `oidc_issuer_enabled` to `false` to preserve its earlier configuration. When adopting a cluster with an enabled OIDC issuer, set `oidc_issuer_enabled = true` before planning. Disabling an enabled issuer forces cluster replacement. [AKS OIDC issuer behavior](https://learn.microsoft.com/azure/aks/use-oidc-issuer)
+
 ## Terraform with Azure Verified Modules
 
 From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.17.3. The 2 mock plans run locally. The workload uses [avm-res-containerservice-managedcluster 0.9.0](https://registry.terraform.io/modules/Azure/avm-res-containerservice-managedcluster/azurerm/0.9.0). After initialization, run `python scripts/avm_terraform_plans.py security/defender-for-containers/AVM_Terraform` from the repository root to check properties inside the published module. Set `enable_avm_telemetry` to opt in to module usage telemetry.

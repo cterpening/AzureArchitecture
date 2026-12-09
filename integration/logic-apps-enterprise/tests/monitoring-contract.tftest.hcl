@@ -19,6 +19,11 @@ run "default_monitoring" {
   command = plan
 
   assert {
+    condition     = azurerm_logic_app_standard.main.client_certificate_mode == "Optional"
+    error_message = "Existing webhook clients must be able to connect without presenting a client certificate."
+  }
+
+  assert {
     condition     = azurerm_logic_app_standard.main.app_settings["FUNCTIONS_WORKER_RUNTIME"] == "dotnet"
     error_message = "Azure Logic Apps Standard requires the deployed dotnet workflow host."
   }

@@ -26,9 +26,8 @@ resource "azurerm_monitor_diagnostic_setting" "aml_workspace" {
   enabled_log { category = "AmlComputeJobEvent" }
   enabled_log { category = "AmlRunStatusChangedEvent" }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -40,9 +39,8 @@ resource "azurerm_monitor_diagnostic_setting" "key_vault" {
 
   enabled_log { category = "AuditEvent" }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -56,9 +54,8 @@ resource "azurerm_monitor_diagnostic_setting" "storage_blob" {
   enabled_log { category = "StorageWrite" }
   enabled_log { category = "StorageDelete" }
 
-  metric {
+  enabled_metric {
     category = "Transaction"
-    enabled  = true
   }
 }
 
@@ -71,9 +68,8 @@ resource "azurerm_monitor_diagnostic_setting" "container_registry" {
   enabled_log { category = "ContainerRegistryRepositoryEvents" }
   enabled_log { category = "ContainerRegistryLoginEvents" }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 

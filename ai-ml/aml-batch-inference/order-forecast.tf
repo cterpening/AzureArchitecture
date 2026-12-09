@@ -14,7 +14,7 @@ locals {
 resource "azurerm_storage_container" "forecast" {
   for_each              = local.forecast_roles
   name                  = each.key
-  storage_account_name  = azurerm_storage_account.main.name
+  storage_account_id    = azurerm_storage_account.main.id
   container_access_type = "private"
 }
 
@@ -22,12 +22,12 @@ resource "azurerm_machine_learning_datastore_datalake_gen2" "forecast" {
   for_each             = local.forecast_roles
   name                 = each.key
   workspace_id         = azurerm_machine_learning_workspace.main.id
-  storage_container_id = azurerm_storage_container.forecast[each.key].resource_manager_id
+  storage_container_id = azurerm_storage_container.forecast[each.key].id
 }
 
 resource "azurerm_role_assignment" "forecast_compute" {
   for_each             = local.forecast_roles
-  scope                = azurerm_storage_container.forecast[each.key].resource_manager_id
+  scope                = azurerm_storage_container.forecast[each.key].id
   principal_id         = azurerm_machine_learning_compute_cluster.batch.identity[0].principal_id
   role_definition_name = each.value
   principal_type       = "ServicePrincipal"

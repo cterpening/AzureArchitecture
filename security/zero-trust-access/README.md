@@ -34,7 +34,7 @@ Logs: NSG Flow Logs + Firewall Logs → Log Analytics
 | NSG (workload) | `nsg-workload-dev` | Deny-all inbound, allow LB:443 |
 | Azure Firewall Premium | `afw-zero-trust-dev` | IDPS, TLS inspection, zone-redundant |
 | Firewall Policy (Premium) | `afwp-zero-trust-dev` | Insights → Log Analytics |
-| Key Vault | `kv-zero-trust-dev` | Public access disabled, purge-protected |
+| Key Vault | `kv-zero-trust-dev` | Access-policy authorization, public access disabled, purge protection |
 | User-Assigned Identity | `uid-zero-trust-dev` | Workload identity (no passwords) |
 | Log Analytics | `law-zero-trust-dev` | 90-day retention |
 

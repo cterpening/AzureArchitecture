@@ -6,12 +6,19 @@ resource "azurerm_kubernetes_cluster" "main" {
   kubernetes_version  = var.kubernetes_version
   tags                = local.common_tags
 
+  oidc_issuer_enabled = false
+
+  node_provisioning_profile {
+    mode               = "Manual"
+    default_node_pools = "None"
+  }
+
   default_node_pool {
     name                         = "system"
     node_count                   = var.enable_auto_scaling ? null : var.system_node_count
     min_count                    = var.enable_auto_scaling ? var.node_min_count : null
     max_count                    = var.enable_auto_scaling ? var.node_max_count : null
-    enable_auto_scaling          = var.enable_auto_scaling
+    auto_scaling_enabled         = var.enable_auto_scaling
     vm_size                      = var.system_node_vm_sku
     os_disk_size_gb              = 128
     vnet_subnet_id               = azurerm_subnet.aks_nodes.id
@@ -44,7 +51,7 @@ resource "azurerm_kubernetes_cluster" "main" {
   role_based_access_control_enabled = true
 
   azure_active_directory_role_based_access_control {
-    managed            = true
+    tenant_id          = data.azurerm_client_config.current.tenant_id
     azure_rbac_enabled = true
   }
 
@@ -56,6 +63,7 @@ resource "azurerm_kubernetes_cluster" "main" {
   dynamic "service_mesh_profile" {
     for_each = var.service_mesh_mode == "Istio" ? [1] : []
     content {
+      revisions                        = var.istio_revisions
       mode                             = "Istio"
       internal_ingress_gateway_enabled = false
       external_ingress_gateway_enabled = var.enable_ingress_gateway
@@ -75,6 +83,13 @@ resource "azurerm_kubernetes_cluster" "main" {
     balance_similar_node_groups = true
     skip_nodes_with_system_pods = true
   }
+
+  lifecycle {
+    precondition {
+      condition     = var.service_mesh_mode != "Istio" || length(var.istio_revisions) > 0
+      error_message = "Set istio_revisions to a supported AKS mesh revision in the target region."
+    }
+  }
 }
 
 resource "azurerm_kubernetes_cluster_node_pool" "user" {
@@ -84,7 +99,7 @@ resource "azurerm_kubernetes_cluster_node_pool" "user" {
   node_count            = var.enable_auto_scaling ? null : var.user_node_count
   min_count             = var.enable_auto_scaling ? var.node_min_count : null
   max_count             = var.enable_auto_scaling ? var.node_max_count : null
-  enable_auto_scaling   = var.enable_auto_scaling
+  auto_scaling_enabled  = var.enable_auto_scaling
   vnet_subnet_id        = azurerm_subnet.aks_nodes.id
   pod_subnet_id         = azurerm_subnet.aks_pods.id
   os_disk_size_gb       = 128

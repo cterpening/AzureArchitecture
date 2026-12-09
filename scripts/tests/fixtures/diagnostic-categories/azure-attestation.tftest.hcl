@@ -10,9 +10,9 @@ run "metric_advertised" {
 
   assert {
     condition = (
-      length(azurerm_monitor_diagnostic_setting.main[0].metric) == 1 &&
+      length(azurerm_monitor_diagnostic_setting.main[0].enabled_metric) == 1 &&
       one(azurerm_monitor_diagnostic_setting.main[0].enabled_log).category_group == "allLogs" &&
-      one(azurerm_monitor_diagnostic_setting.main[0].metric).category == "AllMetrics"
+      one(azurerm_monitor_diagnostic_setting.main[0].enabled_metric).category == "AllMetrics"
     )
     error_message = "Export the resource's advertised categories while retaining its documented telemetry."
   }
@@ -28,7 +28,7 @@ run "metric_absent" {
 
   assert {
     condition = (
-      length(azurerm_monitor_diagnostic_setting.main[0].metric) == 0 &&
+      length(azurerm_monitor_diagnostic_setting.main[0].enabled_metric) == 0 &&
       one(azurerm_monitor_diagnostic_setting.main[0].enabled_log).category_group == "allLogs"
     )
     error_message = "Export the resource's advertised categories while retaining its documented telemetry."

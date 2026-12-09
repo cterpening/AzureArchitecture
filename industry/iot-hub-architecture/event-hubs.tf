@@ -15,20 +15,18 @@ resource "azurerm_eventhub_namespace" "main" {
 
 # Telemetry hub: receives device-to-cloud messages routed from IoT Hub
 resource "azurerm_eventhub" "telemetry" {
-  name                = "evh-telemetry"
-  namespace_name      = azurerm_eventhub_namespace.main.name
-  resource_group_name = azurerm_resource_group.main.name
-  partition_count     = 4
-  message_retention   = var.eventhub_message_retention_days
+  name              = "evh-telemetry"
+  namespace_id      = azurerm_eventhub_namespace.main.id
+  partition_count   = 4
+  message_retention = var.eventhub_message_retention_days
 }
 
 # Alerts hub: receives alert events from Stream Analytics
 resource "azurerm_eventhub" "alerts" {
-  name                = "evh-alerts"
-  namespace_name      = azurerm_eventhub_namespace.main.name
-  resource_group_name = azurerm_resource_group.main.name
-  partition_count     = 2
-  message_retention   = var.eventhub_message_retention_days
+  name              = "evh-alerts"
+  namespace_id      = azurerm_eventhub_namespace.main.id
+  partition_count   = 2
+  message_retention = var.eventhub_message_retention_days
 }
 
 # Consumer group for Stream Analytics
@@ -81,8 +79,7 @@ resource "azurerm_monitor_diagnostic_setting" "eventhub_namespace" {
   enabled_log { category = "AutoScaleLogs" }
   enabled_log { category = "KafkaCoordinatorLogs" }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

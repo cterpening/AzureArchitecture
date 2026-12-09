@@ -17,14 +17,14 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_key_vault" "main" {
-  name                      = substr("kv-${var.project_name}-${local.resource_suffix}", 0, 24)
-  resource_group_name       = azurerm_resource_group.main.name
-  location                  = azurerm_resource_group.main.location
-  tenant_id                 = data.azurerm_client_config.current.tenant_id
-  sku_name                  = "standard"
-  purge_protection_enabled  = true
-  enable_rbac_authorization = true
-  tags                      = local.common_tags
+  name                       = substr("kv-${var.project_name}-${local.resource_suffix}", 0, 24)
+  resource_group_name        = azurerm_resource_group.main.name
+  location                   = azurerm_resource_group.main.location
+  tenant_id                  = data.azurerm_client_config.current.tenant_id
+  sku_name                   = "standard"
+  purge_protection_enabled   = true
+  rbac_authorization_enabled = true
+  tags                       = local.common_tags
 }
 
 resource "azurerm_role_assignment" "deployer_kv" {
@@ -61,8 +61,8 @@ resource "azurerm_cognitive_deployment" "gpt4" {
     version = "2024-11-20"
   }
 
-  scale {
-    type     = "Standard"
+  sku {
+    name     = "Standard"
     capacity = var.openai_capacity_tpm
   }
 }

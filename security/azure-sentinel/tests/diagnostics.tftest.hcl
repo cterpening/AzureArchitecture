@@ -15,7 +15,7 @@ run "sentinel_health_export" {
       azurerm_monitor_diagnostic_setting.main[0].target_resource_id == "${azurerm_log_analytics_workspace.main.id}/providers/Microsoft.SecurityInsights/settings/SentinelHealth" &&
       azurerm_monitor_diagnostic_setting.main[0].log_analytics_workspace_id == azurerm_log_analytics_workspace.main.id &&
       one(azurerm_monitor_diagnostic_setting.main[0].enabled_log).category_group == "allLogs" &&
-      length(azurerm_monitor_diagnostic_setting.main[0].metric) == 0
+      length(azurerm_monitor_diagnostic_setting.main[0].enabled_metric) == 0
     )
     error_message = "Sentinel health and auditing must target the workspace health settings extension."
   }

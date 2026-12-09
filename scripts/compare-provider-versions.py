@@ -76,7 +76,7 @@ def check(cli, root, files, seed, declaration, temp, plugin_dir):
     result = dict(root=root.as_posix(), validate="not-run", mock="not-run", diagnostics=[])
     with audit.audit_directory(dir=temp) as directory:
         checkout = Path(directory)
-        audit.input_sha256(root, files, checkout)
+        result["input_sha256"] = audit.input_sha256(root, files, checkout)
         work = checkout / root
         (work / "zz_candidate_override.tf").write_text(declaration, encoding="utf-8")
         if seed is None:
@@ -135,7 +135,10 @@ def main():
     parser.add_argument("--jobs", default=4, type=int)
     parser.add_argument("--candidate", action="append", metavar="SOURCE=VERSION",
                         help="Override only this provider, repeatable. Other providers retain their source constraints.")
-    parser.add_argument("--root", action="append", help="Check only this root, repeatable")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--root", action="append", help="Check only this root, repeatable")
+    scope.add_argument("--native-only", action="store_true",
+                       help="Compare original starters, companions and template, excluding AVM variants")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     candidates = CANDIDATES.copy() if not args.candidate else {}
@@ -149,6 +152,8 @@ def main():
         parser.error("Terraform executable not found")
     roots = audit.tracked_roots()
     selected = sorted(map(Path, args.root)) if args.root else sorted(roots)
+    if args.native_only:
+        selected = [root for root in selected if "AVM_Terraform" not in root.parts]
     unknown = set(selected) - roots.keys()
     if unknown:
         parser.error(f"Unrecognized Terraform roots: {', '.join(map(str, sorted(unknown)))}")

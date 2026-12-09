@@ -11,7 +11,7 @@ terraform {
     }
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "= 3.117.1"
+      version = "5.16.0"
     }
   }
 }

@@ -67,7 +67,7 @@ For a deployable App Service workload that caches PostgreSQL reads and invalidat
 ## Prerequisites
 
 - Azure subscription with Contributor access
-- Terraform ≥ 1.0
+- Terraform ≥ 1.3.0 with AzureRM 5.16.0
 - Azure CLI with Bicep extension
 - `Microsoft.DBforPostgreSQL` RP registered
 
@@ -129,7 +129,7 @@ Password retrieved from Key Vault at app startup (use Secrets Store CSI Driver o
 
 ## Operational Considerations
 
-- **Storage auto-grow**: Not exposed in azurerm 3.x — set initial storage generously or enable auto-grow via `azurerm_postgresql_flexible_server_configuration` (`storage_auto_grow`).
+- Set the database storage allocation with `pg_storage_mb`. The native starter leaves the automatic growth setting at its provider default.
 - **HA failover**: Zone-redundant HA provides ~60 second RTO (automatic failover). SameZone HA provides faster failover but no zone protection.
 - **Read replicas**: Not provisioned in this baseline — add `azurerm_postgresql_flexible_server_virtual_endpoint` (preview) or use Azure portal for read replica creation.
 - **Maintenance window**: Set to Sunday 02:00 UTC to minimise business-hours impact.

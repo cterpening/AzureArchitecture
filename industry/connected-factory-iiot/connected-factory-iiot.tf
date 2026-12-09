@@ -34,7 +34,7 @@ resource "azurerm_storage_account" "main" {
 
 resource "azurerm_storage_container" "iot_data" {
   name                  = "iot-data"
-  storage_account_name  = azurerm_storage_account.main.name
+  storage_account_id    = azurerm_storage_account.main.id
   container_access_type = "private"
 }
 
@@ -95,9 +95,8 @@ resource "azurerm_eventhub_namespace" "main" {
 }
 
 resource "azurerm_eventhub" "iot_events" {
-  name                = "iot-events"
-  namespace_name      = azurerm_eventhub_namespace.main.name
-  resource_group_name = azurerm_resource_group.main.name
-  partition_count     = 4
-  message_retention   = 1
+  name              = "iot-events"
+  namespace_id      = azurerm_eventhub_namespace.main.id
+  partition_count   = 4
+  message_retention = 1
 }

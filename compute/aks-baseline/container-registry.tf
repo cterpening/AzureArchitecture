@@ -10,8 +10,9 @@ resource "azurerm_container_registry" "acr" {
   dynamic "georeplications" {
     for_each = var.enable_acr_geo_replication && var.acr_sku == "Premium" ? var.acr_geo_replication_locations : []
     content {
-      location = georeplications.value
-      tags     = var.tags
+      location                        = georeplications.value
+      global_endpoint_routing_enabled = false
+      tags                            = var.tags
     }
   }
 }

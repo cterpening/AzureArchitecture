@@ -30,9 +30,8 @@ resource "azurerm_monitor_diagnostic_setting" "aks_diag" {
     category = "kube-scheduler"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -46,8 +45,7 @@ resource "azurerm_monitor_diagnostic_setting" "sb_diag" {
     category = "OperationalLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

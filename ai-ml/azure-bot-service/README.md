@@ -59,9 +59,9 @@ Azure Bot Service (Bot Channels Registration, F0 SKU) for connecting a conversat
 ## Post-Deploy: Register Azure AD App
 
 ```bash
-# Create AAD app registration
-az ad app create --display-name "MyBot" --sign-in-audience AzureADMultipleOrgs
-# Note the appId — use it as microsoft_app_id
+# Register a single-tenant app for a new bot.
+az ad app create --display-name "MyBot" --sign-in-audience AzureADMyOrg
+# Set microsoft_app_id to the appId and microsoft_app_tenant_id to the home tenant.
 ```
 
 ## Usage
@@ -106,6 +106,10 @@ terraform apply -var-file=terraform.tfvars.example -var="microsoft_app_id=<your-
 From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-botservice-botservice 0.7.0](https://registry.terraform.io/modules/Azure/avm-res-botservice-botservice/azurerm/0.7.0). The global Bot Service registration uses the bot kind and disables module usage telemetry. Enabling usage telemetry would require a regional deployment.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+## Terraform provider upgrade
+
+This starter pins AzureRM 5.16.0. Diagnostic settings retain `AllMetrics` through `enabled_metric`. For the existing multi-tenant registration, omit `microsoft_app_tenant_id`. Supplying the app’s home tenant selects single-tenant mode. Changing a registration’s app type forces replacement. New multi-tenant bots are no longer supported. [Azure Bot registration](https://learn.microsoft.com/azure/bot-service/bot-service-quickstart-registration) [Upgrade an existing installation](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
 
 ## AVM compatibility
 

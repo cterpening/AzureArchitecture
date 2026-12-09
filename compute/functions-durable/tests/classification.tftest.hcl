@@ -29,7 +29,7 @@ run "classification_enabled" {
       azurerm_cognitive_account.classifier[0].kind == "FormRecognizer" && !azurerm_cognitive_account.classifier[0].local_auth_enabled &&
       !azurerm_servicebus_namespace.documents[0].local_auth_enabled && azurerm_servicebus_queue.classify[0].name == "classify" &&
       azurerm_storage_container.documents[0].container_access_type == "private" &&
-      azurerm_cosmosdb_account.metadata[0].local_authentication_disabled &&
+      !azurerm_cosmosdb_account.metadata[0].local_authentication_enabled &&
       azurerm_cosmosdb_sql_container.manifests[0].partition_key_paths == tolist(["/id"]) &&
       azurerm_role_assignment.read_documents[0].role_definition_name == "Storage Blob Data Reader" &&
       azurerm_role_assignment.receive_commands[0].role_definition_name == "Azure Service Bus Data Receiver" &&

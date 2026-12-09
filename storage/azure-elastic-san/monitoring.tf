@@ -38,8 +38,7 @@ resource "azurerm_monitor_diagnostic_setting" "main" {
     }
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

@@ -36,7 +36,7 @@
 ## Security
 
 ### ✅ Compliant
-- `azurerm_key_vault.main` (Premium SKU) with `purge_protection_enabled = true`, `soft_delete_retention_days = 90`, and `enable_rbac_authorization = true` — correct Key Vault hardening
+- `azurerm_key_vault.main` (Premium SKU) with `purge_protection_enabled = true`, `soft_delete_retention_days = 90`, and `rbac_authorization_enabled = true` — correct Key Vault hardening
 - `azurerm_network_security_group.main` with explicit `DenyAllInbound` rule at priority 4096 — zero-trust inbound posture
 - `azurerm_user_assigned_identity.cc_vm` assigned to the confidential VM (`UserAssigned` identity type with explicit `identity_ids`)
 - `vtpm_enabled = true` and `secure_boot_enabled = true` — hardware-rooted trust chain enforced

@@ -86,7 +86,7 @@ resource "azurerm_virtual_network_gateway" "vpn" {
   vpn_type            = "RouteBased"
   sku                 = var.vpn_gateway_sku
   active_active       = true
-  enable_bgp          = true
+  bgp_enabled         = true
   tags                = local.common_tags
 
   ip_configuration {

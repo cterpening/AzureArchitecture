@@ -15,13 +15,13 @@ All 279 starters have a recorded decision for each language. 237 have a locally 
 - [x] Add pinned AVM variants for compatible workloads. Keep each starter’s commands and adoption notes in its root README.
 - [x] Run local Terraform mock plans and Bicep comparisons. Track the results for each language separately in the catalog.
 - [x] Export available variants and their verification status for the reviewed public mappings. [Site coverage contract](catalog/site-coverage.md)
-- [ ] Publish the updated coverage asset on the companion site. Revisit the documented gaps as Azure or its module releases change.
+- [ ] After the starter repository becomes public, publish the updated coverage asset and add GitHub README links for reviewed mappings on the companion site. Hub-spoke is the first mapping. [Publication steps](catalog/site-coverage.md#github-links-after-the-repository-becomes-public)
 
 ## Terraform provider upgrades
 
-Azure Sandbox, Resource Graph and Stream Analytics now use AzureRM 5.16.0. The Entra group starter runs on AzureAD 3.10.0. Data Factory ETL, the basic web application and Stream Analytics have tested their diagnostic settings on AzureRM 4.58.0 and 5.16.0. The next local migration work is to update legacy diagnostic metric blocks, Key Vault authorization settings, storage parent IDs and AzAPI request bodies. Existing installations need a plan against their own state to identify replacements or access changes. [All-root provider comparison and reproduction steps](catalog/terraform-provider-review.md)
+Reviewed diagnostics, Key Vault authorization, Storage parent IDs, Event Hubs namespace IDs and AKS provisioning in 196 affected native Terraform roots. Of these, 190 now use AzureRM 5.16.0, four retain tested 4.x releases, and MariaDB and Lab Services retain their 3.x resource and diagnostic schemas. [Provider results and exceptions](catalog/terraform-provider-review.md)
 
-The December 9 comparison tested all 283 roots against the four current provider releases. Of these, 228 failed schema validation, six validated and failed a mock plan, 48 passed their mock suites and one reusable template passed static checks. Each root has its own result and native diagnostics. [Provider compatibility results](catalog/terraform-provider-compatibility.json)
+Next, finish the remaining private DNS parent-ID changes, then review outstanding Cognitive Services and Managed Grafana schema changes against the new comparison. Track the AzAPI 2 request-body migration separately. The per-root diagnostics identify where each change still applies. [Compatibility results](catalog/terraform-provider-compatibility.json)
 
 ## Azure checks saved for a target environment
 

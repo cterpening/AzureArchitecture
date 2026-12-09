@@ -85,6 +85,10 @@ az spring app deploy \
 | CostCenter | CC-APP-004 |
 | DataClassification | Internal |
 
+## Terraform provider upgrade
+
+This starter pins AzureRM 5.16.0. Diagnostic settings retain `AllMetrics` through `enabled_metric`. Key Vault explicitly uses Azure RBAC for data access. [Upgrade an existing installation](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
+
 ## AVM compatibility
 
 **Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.AppPlatform/Spring.

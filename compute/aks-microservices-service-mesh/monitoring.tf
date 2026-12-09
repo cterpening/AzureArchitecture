@@ -22,9 +22,8 @@ resource "azurerm_monitor_diagnostic_setting" "aks" {
   enabled_log { category = "guard" }
   enabled_log { category = "cluster-autoscaler" }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -37,8 +36,7 @@ resource "azurerm_monitor_diagnostic_setting" "acr" {
   enabled_log { category = "ContainerRegistryRepositoryEvents" }
   enabled_log { category = "ContainerRegistryLoginEvents" }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

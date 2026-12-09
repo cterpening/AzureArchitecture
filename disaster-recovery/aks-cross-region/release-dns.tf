@@ -33,11 +33,16 @@ variable "release_dns" {
   }
 }
 
+data "azurerm_private_dns_zone" "release" {
+  count               = var.release_dns == null ? 0 : 1
+  name                = var.release_dns.zone
+  resource_group_name = var.release_dns.dns_resource_group
+}
+
 resource "azurerm_private_dns_cname_record" "release" {
   count               = var.release_dns == null ? 0 : 1
   name                = var.release_dns.record_name
-  zone_name           = var.release_dns.zone
-  resource_group_name = var.release_dns.dns_resource_group
+  private_dns_zone_id = data.azurerm_private_dns_zone.release[0].id
   ttl                 = 30
   record              = var.release_dns.active_slot == "blue" ? var.release_dns.blue_target : var.release_dns.green_target
   tags                = local.tags

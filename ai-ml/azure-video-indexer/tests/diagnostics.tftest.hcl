@@ -40,7 +40,7 @@ run "diagnostics_on" {
         jsondecode(azurerm_resource_group_template_deployment.video_indexer.parameters_content).accountName.value
       ) &&
       toset([for item in azurerm_monitor_diagnostic_setting.main[0].enabled_log : item.category]) == toset(["Audit", "IndexingLogs"]) &&
-      length(azurerm_monitor_diagnostic_setting.main[0].metric) == 0
+      length(azurerm_monitor_diagnostic_setting.main[0].enabled_metric) == 0
     )
     error_message = "Route both supported log categories from the deployed Video Indexer account."
   }

@@ -26,7 +26,7 @@ resource "azurerm_monitor_diagnostic_setting" "mysql" {
     category = "MySqlSlowLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
   }
 }

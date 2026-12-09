@@ -27,16 +27,16 @@ API governance and discovery catalog using Azure API Center to inventory all API
 | Resource | Purpose |
 |---|---|
 | `azurerm_api_management` | API gateway and developer portal |
-| `azurerm_resource_group_template_deployment` | API Center (ARM template, no TF resource in 3.x) |
+| `azurerm_resource_group_template_deployment` | API Center ARM template |
 | `azurerm_log_analytics_workspace` | APIM diagnostics |
 
 ## Prerequisites
 
 - Azure subscription
 - `Microsoft.ApiCenter` resource provider registered
-- Terraform >= 1.0, AzureRM provider ~> 3.0
+- Terraform >= 1.3.0, AzureRM provider 5.16.0
 
-> **Note**: `azurerm_api_center` resource does not exist in AzureRM ~> 3.x. This pattern uses `azurerm_resource_group_template_deployment` for API Center, or upgrade to AzureRM ~> 4.x.
+The native starter deploys API Center through `azurerm_resource_group_template_deployment` and manages API Management with AzureRM 5.16.0.
 
 ## Usage
 

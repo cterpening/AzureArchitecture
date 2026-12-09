@@ -119,8 +119,8 @@ run "stage_without_switching_traffic" {
     condition = (
       azurerm_cognitive_deployment.candidate[0].name == "chat-candidate" &&
       azurerm_cognitive_deployment.candidate[0].cognitive_account_id == azurerm_cognitive_account.openai.id &&
-      azurerm_cognitive_deployment.candidate[0].scale[0].type == "Standard" &&
-      azurerm_cognitive_deployment.candidate[0].scale[0].capacity == 5 &&
+      azurerm_cognitive_deployment.candidate[0].sku[0].name == "Standard" &&
+      azurerm_cognitive_deployment.candidate[0].sku[0].capacity == 5 &&
       azurerm_api_management_api_operation_policy.model_routing[0].operation_id == azurerm_api_management_api_operation.chat.operation_id &&
       azurerm_api_management_api_operation_policy.model_routing[0].xml_content == replace(replace(file("model-routing-policy.xml"),
       "__CANARY_ENABLED__", "false"), "__CANARY_SUBSCRIPTION__", var.model_routing.canary_subscription_id)

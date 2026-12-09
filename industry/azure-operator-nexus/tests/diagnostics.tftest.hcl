@@ -19,7 +19,7 @@ run "diagnostics_on" {
   assert {
     condition = (
       toset([for log in azurerm_monitor_diagnostic_setting.main[0].enabled_log : log.category]) == toset(["CustomerContainerLogs", "IdracContainerLogs", "KubeAPIAudit", "PlatformOperations", "VMOrchestrationLogs"]) &&
-      one(azurerm_monitor_diagnostic_setting.main[0].metric).category == "AllMetrics"
+      one(azurerm_monitor_diagnostic_setting.main[0].enabled_metric).category == "AllMetrics"
     )
     error_message = "The diagnostic setting must request the supported log and metric categories."
   }

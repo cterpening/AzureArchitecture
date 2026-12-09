@@ -57,3 +57,9 @@ variable "log_retention_days" {
   type        = number
   default     = 30
 }
+
+variable "microsoft_app_tenant_id" {
+  description = "Home tenant ID of a single-tenant bot app registration. Omit for an existing multi-tenant bot."
+  type        = string
+  default     = null
+}

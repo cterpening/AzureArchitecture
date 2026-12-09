@@ -26,9 +26,8 @@ resource "azurerm_monitor_diagnostic_setting" "main" {
   target_resource_id         = azurerm_storage_account.static.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.law[0].id
 
-  metric {
+  enabled_metric {
     category = "Transaction"
-    enabled  = true
   }
 }
 

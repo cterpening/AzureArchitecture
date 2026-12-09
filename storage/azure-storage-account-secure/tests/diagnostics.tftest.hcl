@@ -7,7 +7,7 @@ run "account_metrics_and_service_logs" {
     condition = (
       azurerm_log_analytics_workspace.main[0].retention_in_days == var.log_retention_days &&
       length(azurerm_monitor_diagnostic_setting.main[0].enabled_log) == 0 &&
-      one(azurerm_monitor_diagnostic_setting.main[0].metric).category == "Transaction" &&
+      one(azurerm_monitor_diagnostic_setting.main[0].enabled_metric).category == "Transaction" &&
       toset(keys(azurerm_monitor_diagnostic_setting.storage_service)) == toset(["blobServices", "fileServices", "queueServices", "tableServices"]) &&
       alltrue([for setting in azurerm_monitor_diagnostic_setting.storage_service :
         toset([for log in setting.enabled_log : log.category]) == toset(["StorageRead", "StorageWrite", "StorageDelete"])

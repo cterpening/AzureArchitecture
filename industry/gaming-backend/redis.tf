@@ -6,12 +6,13 @@ resource "azurerm_redis_cache" "main" {
   family              = var.redis_family
   sku_name            = var.redis_sku_name
 
-  enable_non_ssl_port           = false
+  non_ssl_port_enabled          = false
   minimum_tls_version           = "1.2"
   public_network_access_enabled = true
 
+  access_keys_authentication_enabled = true
+
   redis_configuration {
-    enable_authentication  = true
     maxmemory_reserved     = 50
     maxmemory_delta        = 50
     maxmemory_policy       = "allkeys-lru"

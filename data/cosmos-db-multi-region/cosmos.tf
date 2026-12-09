@@ -30,7 +30,7 @@ resource "azurerm_key_vault" "main" {
   location                   = azurerm_resource_group.main.location
   tenant_id                  = data.azurerm_client_config.current.tenant_id
   sku_name                   = "standard"
-  enable_rbac_authorization  = true
+  rbac_authorization_enabled = true
   soft_delete_retention_days = 90
   purge_protection_enabled   = true
   tags                       = local.common_tags
@@ -59,7 +59,7 @@ resource "azurerm_cosmosdb_account" "main" {
   kind                = "GlobalDocumentDB"
   tags                = local.common_tags
 
-  enable_multiple_write_locations = var.enable_multi_write
+  multiple_write_locations_enabled = var.enable_multi_write
   # When private endpoints are enabled, lock down public access
   is_virtual_network_filter_enabled = var.enable_private_endpoints
   public_network_access_enabled     = !var.enable_private_endpoints
@@ -121,9 +121,8 @@ resource "azurerm_monitor_diagnostic_setting" "cosmos" {
     category = "ControlPlaneRequests"
   }
 
-  metric {
+  enabled_metric {
     category = "Requests"
-    enabled  = true
   }
 }
 
@@ -157,7 +156,7 @@ resource "azurerm_cosmosdb_sql_container" "containers" {
   resource_group_name = azurerm_resource_group.main.name
   account_name        = azurerm_cosmosdb_account.main.name
   database_name       = each.value.db_key
-  partition_key_path  = each.value.partition_key
+  partition_key_paths = [each.value.partition_key]
   throughput          = var.enable_serverless ? null : coalesce(each.value.throughput, var.default_throughput)
 
   indexing_policy {

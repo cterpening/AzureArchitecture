@@ -26,8 +26,7 @@ resource "azurerm_monitor_diagnostic_setting" "storage" {
     category = "StorageWrite"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

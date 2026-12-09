@@ -84,6 +84,10 @@ Service Fabric is a mature but niche platform. For new greenfield projects in 20
 
 From the repository root, run `python scripts/avm-bicep-batches/check.py compute/service-fabric-stateful/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/service-fabric/cluster 0.5.3](https://github.com/Azure/bicep-registry-modules/tree/avm/res/service-fabric/cluster/0.5.3/avm/res/service-fabric/cluster). The module makes automatic upgrade wave zero and hierarchical zone upgrades explicit. Service Fabric retains three unused versions when application cleanup is enabled.
 
+## Terraform provider upgrade
+
+This starter pins AzureRM 5.16.0. Key Vault explicitly uses Azure RBAC for data access. [Upgrade an existing installation](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
+
 ## AVM compatibility
 
 **Terraform.** The original deploys Microsoft.ServiceFabric/clusters. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload. Microsoft Fabric capacity is a separate Azure service.

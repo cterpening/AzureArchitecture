@@ -42,3 +42,9 @@ variable "workload" {
   type    = string
   default = "defender-containers"
 }
+
+variable "oidc_issuer_enabled" {
+  description = "Enable the cluster OIDC issuer. Set this to true when adopting a cluster that already has an issuer."
+  type        = bool
+  default     = false
+}

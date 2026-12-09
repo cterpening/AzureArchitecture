@@ -21,7 +21,7 @@ resource "azurerm_iot_security_solution" "main" {
   enabled             = true
   tags                = local.tags
 
-  recommendations_enabled {
+  recommendations {
     acr_authentication               = true
     agent_send_unutilized_msg        = true
     baseline                         = true

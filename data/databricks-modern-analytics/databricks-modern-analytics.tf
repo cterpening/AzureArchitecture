@@ -11,14 +11,15 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = "stdbx${var.environment}"
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  account_kind             = "StorageV2"
-  is_hns_enabled           = true
-  tags                     = local.tags
+  name                            = "stdbx${var.environment}"
+  resource_group_name             = azurerm_resource_group.main.name
+  location                        = azurerm_resource_group.main.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  allow_nested_items_to_be_public = true
+  account_kind                    = "StorageV2"
+  is_hns_enabled                  = true
+  tags                            = local.tags
 
   identity {
     type = "SystemAssigned"
@@ -53,6 +54,7 @@ resource "azurerm_key_vault" "main" {
   location                   = azurerm_resource_group.main.location
   resource_group_name        = azurerm_resource_group.main.name
   tenant_id                  = data.azurerm_client_config.current.tenant_id
+  rbac_authorization_enabled = false
   sku_name                   = "standard"
   soft_delete_retention_days = 7
   tags                       = local.tags

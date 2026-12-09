@@ -43,8 +43,7 @@ resource "azurerm_monitor_diagnostic_setting" "sb" {
     category = "VNetAndIPFilteringLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

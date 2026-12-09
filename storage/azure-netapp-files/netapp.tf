@@ -72,7 +72,7 @@ resource "azurerm_netapp_volume" "main" {
     content {
       rule_index          = 1
       allowed_clients     = [export_policy_rule.value.client_cidr]
-      protocols_enabled   = ["NFSv3"]
+      protocol            = ["NFSv3"]
       unix_read_write     = true
       root_access_enabled = export_policy_rule.value.bootstrap_root
     }

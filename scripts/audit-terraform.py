@@ -468,7 +468,10 @@ def main():
     parser.add_argument("--terraform", default="terraform")
     parser.add_argument("--plugin-dir", type=Path, help="Terraform filesystem mirror for offline installation")
     parser.add_argument("--jobs", type=int, default=4)
-    parser.add_argument("--root", action="append", help="Check only this root; repeat as needed")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--root", action="append", help="Check only this root; repeat as needed")
+    scope.add_argument("--native-only", action="store_true",
+                       help="Audit original starters, companions and template, excluding AVM variants")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--results-dir", type=Path, help="Write each completed result immediately for investigation")
     args = parser.parse_args()
@@ -478,6 +481,8 @@ def main():
     version = json.loads(subprocess.check_output([cli, "version", "-json"], cwd=REPO))
     contents = tracked_roots()
     selected = set(Path(item) for item in args.root) if args.root else set(contents)
+    if args.native_only:
+        selected = {root for root in selected if "AVM_Terraform" not in root.parts}
     if selected - set(contents):
         parser.error(f"Unknown Terraform roots: {selected - set(contents)}")
     mirror = args.plugin_dir.resolve() if args.plugin_dir else None

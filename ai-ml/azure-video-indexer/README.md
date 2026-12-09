@@ -28,6 +28,10 @@ Terraform sends the Video Indexer account's `Audit` and `IndexingLogs` categorie
 
 - [Azure Video Indexer overview](https://learn.microsoft.com/en-us/azure/azure-video-indexer/video-indexer-overview)
 
+## Terraform provider upgrade
+
+This starter pins AzureRM 5.16.0. Video Indexer exports its selected diagnostic logs without enabling a metric category. [Upgrade an existing installation](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
+
 ## AVM compatibility
 
 **Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.VideoIndexer/accounts.

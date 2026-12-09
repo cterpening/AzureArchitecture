@@ -14,7 +14,7 @@ run "advertised_group_and_metric" {
     resource_diagnostic_categories = { log_groups = ["exampleGroup"], metrics = ["ExampleMetric"] }
   }
   assert {
-    condition     = one(azurerm_monitor_diagnostic_setting.main[0].enabled_log).category_group == "exampleGroup" && one(azurerm_monitor_diagnostic_setting.main[0].metric).category == "ExampleMetric"
+    condition     = one(azurerm_monitor_diagnostic_setting.main[0].enabled_log).category_group == "exampleGroup" && one(azurerm_monitor_diagnostic_setting.main[0].enabled_metric).category == "ExampleMetric"
     error_message = "Use the confirmed group and metric."
   }
 }

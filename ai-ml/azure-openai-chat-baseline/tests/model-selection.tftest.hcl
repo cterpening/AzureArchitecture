@@ -24,7 +24,7 @@ run "existing_regional_models" {
       azurerm_cognitive_account.openai.location == "eastus" &&
       azurerm_cognitive_deployment.gpt4.model[0].name == "gpt-4o" &&
       azurerm_cognitive_deployment.gpt4.model[0].version == "2024-11-20" &&
-      azurerm_cognitive_deployment.gpt4.scale[0].type == "Standard" &&
+      azurerm_cognitive_deployment.gpt4.sku[0].name == "Standard" &&
       azurerm_cognitive_deployment.embedding.model[0].name == "text-embedding-3-large" &&
       azurerm_search_service.main.authentication_failure_mode == "http401WithBearerChallenge" &&
       azurerm_linux_web_app.main.public_network_access_enabled &&
@@ -83,7 +83,7 @@ run "candidate_in_same_region_and_sku" {
       azurerm_cognitive_account.openai.location == "eastus" &&
       azurerm_cognitive_deployment.gpt4.model[0].name == "gpt-5.1" &&
       azurerm_cognitive_deployment.gpt4.model[0].version == "2025-11-13" &&
-      azurerm_cognitive_deployment.gpt4.scale[0].type == "Standard" &&
+      azurerm_cognitive_deployment.gpt4.sku[0].name == "Standard" &&
       azurerm_cognitive_deployment.gpt4.name == "gpt-4o" &&
       azurerm_cognitive_deployment.embedding.model[0].version == "1" &&
       length(azurerm_log_analytics_workspace.main) == 0

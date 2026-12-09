@@ -64,9 +64,8 @@ resource "azurerm_monitor_diagnostic_setting" "pip_diag" {
     category = "DDoSMitigationReports"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 

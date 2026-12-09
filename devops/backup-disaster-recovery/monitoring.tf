@@ -26,8 +26,7 @@ resource "azurerm_monitor_diagnostic_setting" "vault_primary_diag" {
     category = "CoreAzureBackup"
   }
 
-  metric {
+  enabled_metric {
     category = "Health"
-    enabled  = true
   }
 }

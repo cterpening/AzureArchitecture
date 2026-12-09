@@ -20,25 +20,26 @@ resource "azurerm_network_watcher" "main" {
 
 # Storage Account for NSG Flow Logs
 resource "azurerm_storage_account" "flow_logs" {
-  count                    = var.enable_monitoring && (var.enable_nsg_flow_logs) ? 1 : 0
-  name                     = local.flow_log_storage_name
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  tags                     = local.common_tags
+  count                           = var.enable_monitoring && (var.enable_nsg_flow_logs) ? 1 : 0
+  name                            = local.flow_log_storage_name
+  resource_group_name             = azurerm_resource_group.main.name
+  location                        = azurerm_resource_group.main.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  allow_nested_items_to_be_public = true
+  tags                            = local.common_tags
 }
 
 # NSG Flow Logs for DMZ Subnet
 resource "azurerm_network_watcher_flow_log" "dmz" {
-  count                     = var.enable_monitoring && var.enable_network_watcher && var.enable_nsg_flow_logs ? 1 : 0
-  name                      = "nwfl-dmz-${local.resource_suffix}"
-  network_watcher_name      = azurerm_network_watcher.main[0].name
-  resource_group_name       = azurerm_resource_group.main.name
-  network_security_group_id = azurerm_network_security_group.dmz.id
-  storage_account_id        = azurerm_storage_account.flow_logs[0].id
-  enabled                   = true
-  version                   = 2
+  count                = var.enable_monitoring && var.enable_network_watcher && var.enable_nsg_flow_logs ? 1 : 0
+  name                 = "nwfl-dmz-${local.resource_suffix}"
+  network_watcher_name = azurerm_network_watcher.main[0].name
+  resource_group_name  = azurerm_resource_group.main.name
+  target_resource_id   = azurerm_network_security_group.dmz.id
+  storage_account_id   = azurerm_storage_account.flow_logs[0].id
+  enabled              = true
+  version              = 2
 
   retention_policy {
     enabled = true
@@ -58,14 +59,14 @@ resource "azurerm_network_watcher_flow_log" "dmz" {
 
 # NSG Flow Logs for Internal Subnet
 resource "azurerm_network_watcher_flow_log" "internal" {
-  count                     = var.enable_monitoring && var.enable_network_watcher && var.enable_nsg_flow_logs ? 1 : 0
-  name                      = "nwfl-internal-${local.resource_suffix}"
-  network_watcher_name      = azurerm_network_watcher.main[0].name
-  resource_group_name       = azurerm_resource_group.main.name
-  network_security_group_id = azurerm_network_security_group.internal.id
-  storage_account_id        = azurerm_storage_account.flow_logs[0].id
-  enabled                   = true
-  version                   = 2
+  count                = var.enable_monitoring && var.enable_network_watcher && var.enable_nsg_flow_logs ? 1 : 0
+  name                 = "nwfl-internal-${local.resource_suffix}"
+  network_watcher_name = azurerm_network_watcher.main[0].name
+  resource_group_name  = azurerm_resource_group.main.name
+  target_resource_id   = azurerm_network_security_group.internal.id
+  storage_account_id   = azurerm_storage_account.flow_logs[0].id
+  enabled              = true
+  version              = 2
 
   retention_policy {
     enabled = true
@@ -97,11 +98,10 @@ resource "azurerm_monitor_diagnostic_setting" "vpn_gateway" {
     }
   }
 
-  dynamic "metric" {
+  dynamic "enabled_metric" {
     for_each = var.diagnostic_metric_categories
     content {
-      category = metric.value
-      enabled  = true
+      category = enabled_metric.value
     }
   }
 }
@@ -125,9 +125,8 @@ resource "azurerm_monitor_diagnostic_setting" "firewall" {
     category = "AzureFirewallDnsProxy"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -142,9 +141,8 @@ resource "azurerm_monitor_diagnostic_setting" "bastion" {
     category = "BastionAuditLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -159,9 +157,8 @@ resource "azurerm_monitor_diagnostic_setting" "vnet" {
     category = "VMProtectionAlerts"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 

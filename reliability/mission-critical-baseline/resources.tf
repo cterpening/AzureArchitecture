@@ -81,6 +81,7 @@ resource "azurerm_cdn_frontdoor_security_policy" "main" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_key_vault" "main" {
+  rbac_authorization_enabled = false
   name                       = "kv-${var.project_name}-${local.resource_suffix}"
   resource_group_name        = azurerm_resource_group.primary.name
   location                   = azurerm_resource_group.primary.location
@@ -116,15 +117,21 @@ resource "azurerm_kubernetes_cluster" "primary" {
   dns_prefix          = "${var.project_name}-primary"
   tags                = local.common_tags
 
+  oidc_issuer_enabled = false
+
+  node_provisioning_profile {
+    mode = "Manual"
+  }
+
   default_node_pool {
-    name                = "system"
-    node_count          = var.aks_node_count
-    vm_size             = var.aks_vm_size
-    os_disk_size_gb     = 128
-    zones               = ["1", "2", "3"]
-    enable_auto_scaling = true
-    min_count           = var.aks_node_count
-    max_count           = var.aks_node_count * 3
+    name                 = "system"
+    node_count           = var.aks_node_count
+    vm_size              = var.aks_vm_size
+    os_disk_size_gb      = 128
+    zones                = ["1", "2", "3"]
+    auto_scaling_enabled = true
+    min_count            = var.aks_node_count
+    max_count            = var.aks_node_count * 3
   }
 
   identity {
@@ -152,7 +159,7 @@ resource "azurerm_kubernetes_cluster_node_pool" "user_primary" {
   vm_size               = var.aks_vm_size
   node_count            = var.aks_node_count
   zones                 = ["1", "2", "3"]
-  enable_auto_scaling   = true
+  auto_scaling_enabled  = true
   min_count             = var.aks_node_count
   max_count             = var.aks_node_count * 3
   tags                  = local.common_tags
@@ -169,15 +176,21 @@ resource "azurerm_kubernetes_cluster" "secondary" {
   dns_prefix          = "${var.project_name}-secondary"
   tags                = merge(local.common_tags, { Stamp = "secondary" })
 
+  oidc_issuer_enabled = false
+
+  node_provisioning_profile {
+    mode = "Manual"
+  }
+
   default_node_pool {
-    name                = "system"
-    node_count          = var.aks_node_count
-    vm_size             = var.aks_vm_size
-    os_disk_size_gb     = 128
-    zones               = ["1", "2", "3"]
-    enable_auto_scaling = true
-    min_count           = var.aks_node_count
-    max_count           = var.aks_node_count * 3
+    name                 = "system"
+    node_count           = var.aks_node_count
+    vm_size              = var.aks_vm_size
+    os_disk_size_gb      = 128
+    zones                = ["1", "2", "3"]
+    auto_scaling_enabled = true
+    min_count            = var.aks_node_count
+    max_count            = var.aks_node_count * 3
   }
 
   identity {
@@ -246,7 +259,7 @@ resource "azurerm_cosmosdb_sql_container" "events" {
   resource_group_name = azurerm_cosmosdb_account.main.resource_group_name
   account_name        = azurerm_cosmosdb_account.main.name
   database_name       = azurerm_cosmosdb_sql_database.main.name
-  partition_key_path  = "/tenantId"
+  partition_key_paths = ["/tenantId"]
 }
 
 # ---------------------------------------------------------------------------
@@ -267,11 +280,10 @@ resource "azurerm_eventhub_namespace" "main" {
 }
 
 resource "azurerm_eventhub" "health_events" {
-  name                = "health-events"
-  namespace_name      = azurerm_eventhub_namespace.main.name
-  resource_group_name = azurerm_resource_group.global.name
-  partition_count     = 4
-  message_retention   = 7
+  name              = "health-events"
+  namespace_id      = azurerm_eventhub_namespace.main.id
+  partition_count   = 4
+  message_retention = 7
 }
 
 # ---------------------------------------------------------------------------
@@ -290,9 +302,8 @@ resource "azurerm_monitor_diagnostic_setting" "aks_primary_diag" {
   enabled_log {
     category = "kube-controller-manager"
   }
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -305,8 +316,7 @@ resource "azurerm_monitor_diagnostic_setting" "cosmos_diag" {
   enabled_log {
     category = "DataPlaneRequests"
   }
-  metric {
+  enabled_metric {
     category = "Requests"
-    enabled  = true
   }
 }

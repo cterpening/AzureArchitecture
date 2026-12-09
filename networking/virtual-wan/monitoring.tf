@@ -42,8 +42,7 @@ resource "azurerm_monitor_diagnostic_setting" "hub" {
     category = "TunnelDiagnosticLog"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

@@ -41,7 +41,7 @@ resource "azurerm_monitor_diagnostic_setting" "app_gateway" {
     category = "ApplicationGatewayFirewallLog"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
   }
 }
@@ -57,7 +57,7 @@ resource "azurerm_monitor_diagnostic_setting" "apim" {
     category = "GatewayLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
   }
 }
@@ -73,7 +73,7 @@ resource "azurerm_monitor_diagnostic_setting" "key_vault" {
     category = "AuditEvent"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
   }
 }

@@ -19,6 +19,11 @@ run "default_monitoring" {
   command = plan
 
   assert {
+    condition     = one(azurerm_monitor_diagnostic_setting.redis[0].enabled_metric).category == "AllMetrics"
+    error_message = "Diagnostics must export the configured metric categories when monitoring is enabled."
+  }
+
+  assert {
     condition = (
       azurerm_redis_cache.main.sku_name == "Premium" && azurerm_redis_cache.main.redis_version == "6"
     )
@@ -34,6 +39,11 @@ run "default_monitoring" {
 run "monitoring_opt_out" {
   command = plan
   variables { enable_monitoring = false }
+
+  assert {
+    condition     = length(azurerm_monitor_diagnostic_setting.redis) == 0
+    error_message = "Disabling monitoring must remove the diagnostic settings."
+  }
 
   assert {
     condition = (

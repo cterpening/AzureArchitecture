@@ -22,8 +22,7 @@ resource "azurerm_monitor_diagnostic_setting" "fhir_diag" {
     category = "AuditLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

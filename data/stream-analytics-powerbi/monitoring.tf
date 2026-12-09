@@ -26,8 +26,7 @@ resource "azurerm_monitor_diagnostic_setting" "asa_diag" {
     category = "Authoring"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

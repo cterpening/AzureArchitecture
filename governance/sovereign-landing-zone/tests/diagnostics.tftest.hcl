@@ -10,6 +10,11 @@ run "diagnostics_on" {
   command = plan
 
   assert {
+    condition     = !azurerm_key_vault.main.rbac_authorization_enabled
+    error_message = "The sovereign vault must retain its access policy authorization model."
+  }
+
+  assert {
     condition     = azurerm_monitor_diagnostic_setting.main[0].target_resource_id == azurerm_key_vault.main.id
     error_message = "Diagnostics must target the Microsoft.KeyVault/vaults resource that this starter creates."
   }
@@ -17,7 +22,7 @@ run "diagnostics_on" {
   assert {
     condition = (
       toset([for log in azurerm_monitor_diagnostic_setting.main[0].enabled_log : log.category]) == toset(["AuditEvent"]) &&
-      one(azurerm_monitor_diagnostic_setting.main[0].metric).category == "AllMetrics"
+      one(azurerm_monitor_diagnostic_setting.main[0].enabled_metric).category == "AllMetrics"
     )
     error_message = "The diagnostic setting must request the supported log and metric categories."
   }

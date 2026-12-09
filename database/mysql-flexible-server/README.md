@@ -38,7 +38,7 @@ This pattern provisions a production-ready Azure Database for MySQL Flexible Ser
 ## Prerequisites
 
 - Azure subscription
-- Terraform >= 1.0 (AzureRM provider ~> 3.0) or Azure CLI >= 2.45.0
+- Terraform >= 1.3.0 (AzureRM 5.16.0) or Azure CLI >= 2.45.0
 - Registered resource providers: `Microsoft.DBforMySQL`, `Microsoft.OperationalInsights`, `Microsoft.Insights`
 
 ## Usage

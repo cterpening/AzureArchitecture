@@ -21,7 +21,7 @@ run "selected_exports" {
     resource_diagnostic_categories = { log_categories = ["ExampleLog"], metrics = ["ExampleMetric"] }
   }
   assert {
-    condition     = one(azurerm_monitor_diagnostic_setting.main[0].enabled_log).category == "ExampleLog" && one(azurerm_monitor_diagnostic_setting.main[0].metric).category == "ExampleMetric"
+    condition     = one(azurerm_monitor_diagnostic_setting.main[0].enabled_log).category == "ExampleLog" && one(azurerm_monitor_diagnostic_setting.main[0].enabled_metric).category == "ExampleMetric"
     error_message = "Forward exactly the categories selected by the operator."
   }
 }

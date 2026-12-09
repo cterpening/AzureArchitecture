@@ -13,6 +13,14 @@ run "default_monitoring" {
   command = plan
 
   assert {
+    condition = (
+      azurerm_storage_account.assessment.allow_nested_items_to_be_public &&
+      azurerm_storage_container.results.container_access_type == "private"
+    )
+    error_message = "The assessment account must retain its existing permission for container-level access settings and keep assessment results private."
+  }
+
+  assert {
     condition     = length(azurerm_monitor_diagnostic_setting.vault) == 1 && one(azurerm_monitor_diagnostic_setting.vault[0].enabled_log).category == "AuditEvent"
     error_message = "Unexpected diagnostic settings for default_monitoring."
   }

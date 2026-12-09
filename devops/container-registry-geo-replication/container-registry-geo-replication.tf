@@ -17,14 +17,14 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_key_vault" "main" {
-  name                      = "kv-${var.project_name}-${local.resource_suffix}"
-  resource_group_name       = azurerm_resource_group.main.name
-  location                  = azurerm_resource_group.main.location
-  tenant_id                 = data.azurerm_client_config.current.tenant_id
-  sku_name                  = "premium"
-  purge_protection_enabled  = true
-  enable_rbac_authorization = true
-  tags                      = local.common_tags
+  name                       = "kv-${var.project_name}-${local.resource_suffix}"
+  resource_group_name        = azurerm_resource_group.main.name
+  location                   = azurerm_resource_group.main.location
+  tenant_id                  = data.azurerm_client_config.current.tenant_id
+  sku_name                   = "premium"
+  purge_protection_enabled   = true
+  rbac_authorization_enabled = true
+  tags                       = local.common_tags
 }
 
 resource "azurerm_key_vault_key" "registry_cmk" {
@@ -77,7 +77,6 @@ resource "azurerm_container_registry" "main" {
   }
 
   encryption {
-    enabled            = true
     key_vault_key_id   = azurerm_key_vault_key.registry_cmk.id
     identity_client_id = azurerm_user_assigned_identity.registry.client_id
   }
@@ -85,10 +84,10 @@ resource "azurerm_container_registry" "main" {
   dynamic "georeplications" {
     for_each = var.replication_locations
     content {
-      location                  = georeplications.value
-      zone_redundancy_enabled   = true
-      regional_endpoint_enabled = true
-      tags                      = local.common_tags
+      location                        = georeplications.value
+      zone_redundancy_enabled         = true
+      global_endpoint_routing_enabled = true
+      tags                            = local.common_tags
     }
   }
 }

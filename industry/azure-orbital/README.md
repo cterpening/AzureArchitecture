@@ -1,5 +1,7 @@
 # Azure Orbital Ground Station
 
+The original Terraform starter uses AzureRM 4.81.0. This release supports both the native `azurerm_orbital_spacecraft` resource and the `enabled_metric` diagnostic block. AzureRM 5 removed the spacecraft resource.
+
 Historical example. Azure Orbital Ground Station retired in 2024. The spacecraft resources below describe an existing design. Azure no longer offers this deployment path. [Microsoft retirement notice](https://azure.microsoft.com/en-us/updates?id=Azure-Orbital-Ground-Station-Retirement)
 
 ## Summary

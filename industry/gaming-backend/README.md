@@ -72,6 +72,10 @@ A production-ready reference architecture for cloud-native gaming workloads. Pro
 
 ### Terraform
 
+The original starter uses AzureRM 5.16.0. AKS uses manual node provisioning for the system and game-server pools. The vault uses Azure RBAC. The three blob containers use the asset storage account ID, and the three Event Hubs use the namespace ID. Set `ARM_SUBSCRIPTION_ID` to the target Azure subscription before planning. Run `terraform test` after initialization for the local mock plans that check these contracts and diagnostic metric categories.
+
+Before deploying game assets, resolve the existing access conflict in [storage.tf](storage.tf). The asset account disables anonymous blob access, but `game_assets` requests anonymous blob reads. Azure can reject that container setting. To keep the account private, set the container access type to `private` and configure an authenticated path for clients or the CDN origin in [front-door.tf](front-door.tf). The player-save and telemetry containers are already private.
+
 ```bash
 cd industry/gaming-backend
 

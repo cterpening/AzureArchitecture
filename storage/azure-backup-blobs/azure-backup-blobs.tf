@@ -9,13 +9,14 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = "stbackupblob${var.environment}"
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  min_tls_version          = "TLS1_2"
-  tags                     = local.tags
+  name                            = "stbackupblob${var.environment}"
+  resource_group_name             = azurerm_resource_group.main.name
+  location                        = azurerm_resource_group.main.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  allow_nested_items_to_be_public = true
+  min_tls_version                 = "TLS1_2"
+  tags                            = local.tags
 
   blob_properties {
     versioning_enabled  = true
@@ -37,7 +38,7 @@ resource "azurerm_data_protection_backup_vault" "main" {
 }
 
 resource "azurerm_data_protection_backup_policy_blob_storage" "main" {
-  name               = "bkpol-blobs-${var.environment}"
-  vault_id           = azurerm_data_protection_backup_vault.main.id
-  retention_duration = "P30D"
+  name                                   = "bkpol-blobs-${var.environment}"
+  vault_id                               = azurerm_data_protection_backup_vault.main.id
+  operational_default_retention_duration = "P30D"
 }

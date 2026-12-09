@@ -3,13 +3,14 @@
 # ---------------------------------------------------------------------------
 
 resource "azurerm_storage_account" "main" {
-  name                     = "st${var.project_name}${var.environment}${local.resource_suffix}"
-  location                 = azurerm_resource_group.main.location
-  resource_group_name      = azurerm_resource_group.main.name
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  account_kind             = "StorageV2"
-  min_tls_version          = "TLS1_2"
+  name                            = "st${var.project_name}${var.environment}${local.resource_suffix}"
+  location                        = azurerm_resource_group.main.location
+  resource_group_name             = azurerm_resource_group.main.name
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  allow_nested_items_to_be_public = true
+  account_kind                    = "StorageV2"
+  min_tls_version                 = "TLS1_2"
 
   blob_properties {
     # Soft delete for blob recovery
@@ -27,14 +28,14 @@ resource "azurerm_storage_account" "main" {
 # Container for raw telemetry archive (Stream Analytics output)
 resource "azurerm_storage_container" "telemetry" {
   name                  = "telemetry"
-  storage_account_name  = azurerm_storage_account.main.name
+  storage_account_id    = azurerm_storage_account.main.id
   container_access_type = "private"
 }
 
 # Container for IoT Hub device file uploads
 resource "azurerm_storage_container" "iothub_uploads" {
   name                  = "device-uploads"
-  storage_account_name  = azurerm_storage_account.main.name
+  storage_account_id    = azurerm_storage_account.main.id
   container_access_type = "private"
 }
 
@@ -72,8 +73,7 @@ resource "azurerm_monitor_diagnostic_setting" "storage_blob" {
   enabled_log { category = "StorageWrite" }
   enabled_log { category = "StorageDelete" }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

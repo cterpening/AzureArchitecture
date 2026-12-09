@@ -13,14 +13,6 @@ resource "azurerm_container_registry" "main" {
     content {
       default_action = var.enable_vnet_integration ? "Deny" : "Allow"
 
-      dynamic "virtual_network" {
-        for_each = var.enable_vnet_integration ? [1] : []
-        content {
-          action    = "Allow"
-          subnet_id = azurerm_subnet.batch[0].id
-        }
-      }
-
       dynamic "ip_rule" {
         for_each = var.allowed_ip_ranges
         content {
@@ -31,7 +23,33 @@ resource "azurerm_container_registry" "main" {
     }
   }
 
+  # Set the initial access policy during registry creation. The patch below owns
+  # subsequent updates, including the subnet rule absent from AzureRM 5.
+  lifecycle {
+    ignore_changes = [network_rule_set]
+    precondition {
+      condition     = var.container_registry_sku == "Premium" || (!var.enable_vnet_integration && length(var.allowed_ip_ranges) == 0)
+      error_message = "ACR subnet and IP access rules require the Premium registry SKU."
+    }
+  }
+
   tags = local.common_tags
+}
+
+resource "azapi_update_resource" "registry_network_rules" {
+  count       = var.enable_container_registry && var.container_registry_sku == "Premium" ? 1 : 0
+  type        = "Microsoft.ContainerRegistry/registries@2021-08-01-preview"
+  resource_id = azurerm_container_registry.main[0].id
+
+  body = {
+    properties = {
+      networkRuleSet = {
+        defaultAction       = var.enable_vnet_integration ? "Deny" : "Allow"
+        ipRules             = [for cidr in var.allowed_ip_ranges : { action = "Allow", value = cidr }]
+        virtualNetworkRules = var.enable_vnet_integration ? [{ action = "Allow", id = azurerm_subnet.batch[0].id }] : []
+      }
+    }
+  }
 }
 
 # Grant Batch Pool Identity access to Container Registry
@@ -59,7 +77,7 @@ resource "azurerm_monitor_diagnostic_setting" "acr" {
     category = "ContainerRegistryLoginEvents"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
   }
 }

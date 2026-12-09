@@ -30,11 +30,12 @@ resource "azurerm_email_communication_service_domain" "domain" {
 }
 
 resource "azurerm_storage_account" "storage" {
-  name                     = "st${replace(local.prefix, "-", "")}acs"
-  resource_group_name      = azurerm_resource_group.rg.name
-  location                 = local.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
+  name                            = "st${replace(local.prefix, "-", "")}acs"
+  resource_group_name             = azurerm_resource_group.rg.name
+  location                        = local.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  allow_nested_items_to_be_public = true
 
   identity {
     type = "SystemAssigned"
@@ -44,10 +45,10 @@ resource "azurerm_storage_account" "storage" {
 }
 
 resource "azurerm_eventgrid_system_topic" "acs_events" {
-  name                   = "evgt-${local.prefix}-acs"
-  location               = "global"
-  resource_group_name    = azurerm_resource_group.rg.name
-  source_arm_resource_id = azurerm_communication_service.acs.id
-  topic_type             = "Microsoft.Communication.CommunicationServices"
-  tags                   = local.tags
+  name                = "evgt-${local.prefix}-acs"
+  location            = "global"
+  resource_group_name = azurerm_resource_group.rg.name
+  source_resource_id  = azurerm_communication_service.acs.id
+  topic_type          = "Microsoft.Communication.CommunicationServices"
+  tags                = local.tags
 }

@@ -34,7 +34,7 @@ Azure Lab Services enables educators and trainers to create managed lab environm
 
 ## Notes
 
-`azurerm_lab_service_plan` and `azurerm_lab_service_lab` are deprecated in 3.x (Lab Services retiring 2027). Still valid for the pattern.
+The original Terraform starter uses AzureRM 3.117.1 for `azurerm_lab_service_plan` and `azurerm_lab_service_lab`. Both workload resources are absent from AzureRM 4.58.0, 4.81.0 and 5.16.0. Its opt-in diagnostic export therefore uses the 3.x `metric` block.
 
 ## Usage
 

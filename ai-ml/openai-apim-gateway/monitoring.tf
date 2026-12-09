@@ -34,9 +34,8 @@ resource "azurerm_monitor_diagnostic_setting" "apim_diag" {
     category = "GatewayLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -50,8 +49,7 @@ resource "azurerm_monitor_diagnostic_setting" "openai_diag" {
     category = "Audit"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

@@ -9,21 +9,23 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = "staifoundry${var.environment}"
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  tags                     = local.tags
+  name                            = "staifoundry${var.environment}"
+  resource_group_name             = azurerm_resource_group.main.name
+  location                        = azurerm_resource_group.main.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  allow_nested_items_to_be_public = true
+  tags                            = local.tags
 }
 
 resource "azurerm_key_vault" "main" {
-  name                = "kv-ai-foundry-${var.environment}"
-  resource_group_name = azurerm_resource_group.main.name
-  location            = azurerm_resource_group.main.location
-  sku_name            = "standard"
-  tenant_id           = "00000000-0000-0000-0000-000000000000"
-  tags                = local.tags
+  name                       = "kv-ai-foundry-${var.environment}"
+  resource_group_name        = azurerm_resource_group.main.name
+  location                   = azurerm_resource_group.main.location
+  rbac_authorization_enabled = false
+  sku_name                   = "standard"
+  tenant_id                  = "00000000-0000-0000-0000-000000000000"
+  tags                       = local.tags
 }
 
 resource "azurerm_resource_group_template_deployment" "ai_foundry_hub" {

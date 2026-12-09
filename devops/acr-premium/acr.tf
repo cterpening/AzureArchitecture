@@ -14,9 +14,10 @@ resource "azurerm_container_registry" "main" {
   dynamic "georeplications" {
     for_each = var.geo_replication_locations
     content {
-      location                = georeplications.value
-      zone_redundancy_enabled = false
-      tags                    = local.tags
+      global_endpoint_routing_enabled = false
+      location                        = georeplications.value
+      zone_redundancy_enabled         = false
+      tags                            = local.tags
     }
   }
 }
@@ -34,8 +35,7 @@ resource "azurerm_monitor_diagnostic_setting" "acr" {
     category = "ContainerRegistryRepositoryEvents"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

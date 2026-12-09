@@ -7,6 +7,7 @@ resource "azurerm_key_vault" "main" {
   location                   = local.location
   resource_group_name        = azurerm_resource_group.main.name
   tenant_id                  = data.azurerm_client_config.current.tenant_id
+  rbac_authorization_enabled = false
   sku_name                   = "standard"
   soft_delete_retention_days = 7
   purge_protection_enabled   = true
@@ -136,10 +137,9 @@ resource "azurerm_private_dns_zone" "key_vault" {
 
 # Link Private DNS Zone to VNet
 resource "azurerm_private_dns_zone_virtual_network_link" "key_vault" {
-  count                 = var.enable_private_endpoints ? 1 : 0
-  name                  = "${local.key_vault_name}-dns-link"
-  resource_group_name   = azurerm_resource_group.main.name
-  private_dns_zone_name = azurerm_private_dns_zone.key_vault[0].name
-  virtual_network_id    = azurerm_virtual_network.main[0].id
-  tags                  = local.common_tags
+  count               = var.enable_private_endpoints ? 1 : 0
+  name                = "${local.key_vault_name}-dns-link"
+  private_dns_zone_id = azurerm_private_dns_zone.key_vault[0].id
+  virtual_network_id  = azurerm_virtual_network.main[0].id
+  tags                = local.common_tags
 }

@@ -101,3 +101,7 @@ Use a separate Terraform state for a new installation. To adopt existing resourc
 ## Bicep with Azure Verified Modules
 
 From the repository root, run `python scripts/avm-bicep-batches/check.py compute/container-apps-dapr/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/app/managed-environment 0.17.1](https://github.com/Azure/bicep-registry-modules/tree/avm/res/app/managed-environment/0.17.1/avm/res/app/managed-environment). The Container Apps environment module uses ME_<environment-name> for the infrastructure resource group, truncated to 63 characters, when the original lets Azure choose this name. It preserves public access, zone redundancy, and peer traffic encryption from the original configuration.
+
+## Terraform provider upgrade
+
+This starter pins AzureRM 5.16.0. Diagnostic settings retain `AllMetrics` through `enabled_metric`. [Upgrade an existing installation](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)

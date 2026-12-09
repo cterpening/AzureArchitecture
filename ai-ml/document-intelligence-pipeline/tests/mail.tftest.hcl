@@ -52,7 +52,7 @@ run "staged_mail_processing" {
       toset(keys(azapi_resource.forms_container)) == toset(["pdf-pages", "pdf-inbox", "pdf-results"]) &&
       azurerm_linux_function_app.forms[0].app_settings["DI_MODEL"] == "prebuilt-invoice" &&
       azurerm_linux_function_app.forms[0].storage_uses_managed_identity && azurerm_linux_function_app.forms[0].https_only &&
-      azurerm_cosmosdb_account.forms[0].local_authentication_disabled && azurerm_cosmosdb_sql_container.pages[0].partition_key_paths == tolist(["/documentId"]) &&
+      !azurerm_cosmosdb_account.forms[0].local_authentication_enabled && azurerm_cosmosdb_sql_container.pages[0].partition_key_paths == tolist(["/documentId"]) &&
       length(azurerm_cosmosdb_sql_role_assignment.forms_writer) == 1 && length(azurerm_role_assignment.forms_host) == 3 &&
       azurerm_role_assignment.forms_analyze[0].role_definition_name == "Cognitive Services User" &&
       azurerm_role_assignment.mail_inbox[0].role_definition_name == "Storage Blob Data Contributor"

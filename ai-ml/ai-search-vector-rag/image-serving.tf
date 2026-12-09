@@ -37,7 +37,7 @@ resource "azurerm_storage_account" "image_assets" {
 resource "azurerm_storage_container" "image_assets" {
   count                 = local.image_enabled ? 1 : 0
   name                  = "image-assets"
-  storage_account_name  = azurerm_storage_account.image_assets[0].name
+  storage_account_id    = azurerm_storage_account.image_assets[0].id
   container_access_type = "private"
 }
 

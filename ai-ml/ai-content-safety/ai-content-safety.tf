@@ -79,8 +79,8 @@ resource "azurerm_cognitive_deployment" "gpt4o" {
     version = "2024-11-20" # rev B: pinned from 2024-05-13
   }
 
-  scale {
-    type     = "Standard"
+  sku {
+    name     = "Standard"
     capacity = 10
   }
 }

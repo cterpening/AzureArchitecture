@@ -9,7 +9,7 @@ resource "azurerm_storage_account" "main" {
 
   # Security settings
   min_tls_version                 = "TLS1_2"
-  enable_https_traffic_only       = true
+  https_traffic_only_enabled      = true
   allow_nested_items_to_be_public = false
 
   # Network rules
@@ -49,27 +49,27 @@ resource "azurerm_storage_account" "main" {
 resource "azurerm_storage_container" "generated" {
   count                 = var.document_export_audience != "" ? 1 : 0
   name                  = "generated-documents"
-  storage_account_name  = azurerm_storage_account.main.name
+  storage_account_id    = azurerm_storage_account.main.id
   container_access_type = "private"
 }
 
 resource "azurerm_storage_container" "documents" {
   name                  = "documents"
-  storage_account_name  = azurerm_storage_account.main.name
+  storage_account_id    = azurerm_storage_account.main.id
   container_access_type = "private"
 }
 
 # Storage Container for processed documents
 resource "azurerm_storage_container" "processed" {
   name                  = "processed"
-  storage_account_name  = azurerm_storage_account.main.name
+  storage_account_id    = azurerm_storage_account.main.id
   container_access_type = "private"
 }
 
 # Storage Container for embeddings cache
 resource "azurerm_storage_container" "embeddings" {
   name                  = "embeddings"
-  storage_account_name  = azurerm_storage_account.main.name
+  storage_account_id    = azurerm_storage_account.main.id
   container_access_type = "private"
 }
 
@@ -106,10 +106,9 @@ resource "azurerm_private_dns_zone" "storage_blob" {
 
 # Link Private DNS Zone to VNet
 resource "azurerm_private_dns_zone_virtual_network_link" "storage_blob" {
-  count                 = var.enable_private_endpoints ? 1 : 0
-  name                  = "${local.storage_name}-blob-dns-link"
-  resource_group_name   = azurerm_resource_group.main.name
-  private_dns_zone_name = azurerm_private_dns_zone.storage_blob[0].name
-  virtual_network_id    = azurerm_virtual_network.main[0].id
-  tags                  = local.common_tags
+  count               = var.enable_private_endpoints ? 1 : 0
+  name                = "${local.storage_name}-blob-dns-link"
+  private_dns_zone_id = azurerm_private_dns_zone.storage_blob[0].id
+  virtual_network_id  = azurerm_virtual_network.main[0].id
+  tags                = local.common_tags
 }

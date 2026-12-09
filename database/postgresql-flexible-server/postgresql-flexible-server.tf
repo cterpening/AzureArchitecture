@@ -23,14 +23,14 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_key_vault" "main" {
-  name                      = "kv-${var.project_name}-${local.resource_suffix}"
-  resource_group_name       = azurerm_resource_group.main.name
-  location                  = azurerm_resource_group.main.location
-  tenant_id                 = data.azurerm_client_config.current.tenant_id
-  sku_name                  = "standard"
-  purge_protection_enabled  = true
-  enable_rbac_authorization = true
-  tags                      = local.common_tags
+  name                       = "kv-${var.project_name}-${local.resource_suffix}"
+  resource_group_name        = azurerm_resource_group.main.name
+  location                   = azurerm_resource_group.main.location
+  tenant_id                  = data.azurerm_client_config.current.tenant_id
+  sku_name                   = "standard"
+  purge_protection_enabled   = true
+  rbac_authorization_enabled = true
+  tags                       = local.common_tags
 }
 
 resource "azurerm_role_assignment" "deployer_kv_admin" {
@@ -79,11 +79,10 @@ resource "azurerm_private_dns_zone" "pg" {
 }
 
 resource "azurerm_private_dns_zone_virtual_network_link" "pg" {
-  name                  = "pg-dns-link"
-  private_dns_zone_name = azurerm_private_dns_zone.pg.name
-  resource_group_name   = azurerm_resource_group.main.name
-  virtual_network_id    = azurerm_virtual_network.main.id
-  registration_enabled  = false
+  name                 = "pg-dns-link"
+  private_dns_zone_id  = azurerm_private_dns_zone.pg.id
+  virtual_network_id   = azurerm_virtual_network.main.id
+  registration_enabled = false
 }
 
 resource "azurerm_postgresql_flexible_server" "main" {

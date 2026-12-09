@@ -1,8 +1,37 @@
 # Terraform provider compatibility review
 
-## Integrated comparison on December 9, 2026
+## Five AzureRM migrations
 
-At commit `c2c386e90ec8b4b3c9c63f207fa1b3d9048f80a7`, **55 of 283 roots passed candidate validation, 48 passed their mock suites, and 228 failed validation.** Six passed validation and failed during a mock plan. The template passed validation and has no suite. The 48 successful suites ran 122 cases. [Per-root results and verification history](terraform-provider-compatibility.json)
+The five migration families affected **196 original Terraform roots**. Of these, 190 now pin AzureRM 5.16.0. Four use a 4.x release that supports the new configuration syntax and their existing workload. Two retain AzureRM 3.x. Each exception below has local validation and mock-plan evidence. [Tests with each starter’s own providers](terraform-audit.json)
+
+| Native starter | Tested AzureRM | Reason for retaining this release |
+| --- | --- | --- |
+| [HPC Cache](../compute/azure-hpc-cache/README.md) | 4.58.0 | AzureRM 5 removed the HPC Cache workload resource. |
+| [Azure Orbital](../industry/azure-orbital/README.md) | 4.81.0 | AzureRM 5 removed the spacecraft and contact-profile resources. |
+| [Backup and disaster recovery](../devops/backup-disaster-recovery/README.md) | 4.81.0 | The starter explicitly controls Recovery Services vault soft delete. The 5.x resource removes that argument. |
+| [SAP on Azure](../industry/sap-on-azure/README.md) | 4.81.0 | The VM lifecycle configuration explicitly disables graceful shutdown. AzureRM 5 removes that control. |
+| [MariaDB](../database/mariadb/README.md) | 3.117.1 | Later releases remove the MariaDB server and database resources. Its tests exercise the 3.x diagnostic block. |
+| [Lab Services](../devops/lab-services/README.md) | 3.117.1 | Later releases remove the lab plan and lab resources. The 3.x tests exercise operator-selected metrics and monitoring opt-out. |
+
+The configuration comparison checked the scope, destination and category selections of the diagnostic settings, including eight dynamic metric blocks. All 59 reviewed vaults keep their authorization mode (46 RBAC, 13 access policy). The upgraded AKS clusters use manual node provisioning and preserve their issuer settings. Mock tests also check parent ARM IDs, private checkpoints, listener permissions and public media access. Existing infrastructure needs a state-backed plan before adoption.
+
+## Upgrading an existing installation
+
+Check the AzureRM version in the starter’s native Terraform root. The AVM subdirectory is a separate configuration with its own module and provider requirements. For an existing installation, save a recoverable state snapshot and the current dependency lock file. Follow the upgrade guides for each major version crossed. Set `ARM_SUBSCRIPTION_ID` to the intended subscription for a live plan and check registration of the resource providers used by the workload. AzureRM 5 defaults to registering none. [AzureRM 4 upgrade guide](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/guides/4.0-upgrade-guide.html.markdown) · [AzureRM 5 upgrade guide](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/guides/5.0-upgrade-guide.html.markdown)
+
+| Migration | What to check in the plan |
+| --- | --- |
+| Diagnostic settings | Compare the target, destination and selected categories. Each enabled category gets an `enabled_metric` block. An empty selection should continue to omit metrics. Check enabled and monitoring-disabled cases. |
+| Key Vault | Match `rbac_authorization_enabled` to the deployed vault. Vaults using access policies need `false`. For RBAC vaults, verify the existing principals, role assignments and scopes before applying. |
+| Storage | Check each child’s parent ARM ID and any dependent role scope, URL or output. The migrated accounts explicitly preserve their earlier allowance for public containers where the old provider supplied it by default. Each container still has its own access level. Inventory any externally managed containers before tightening the account setting. For a static website split into a separate resource, import the settings using the storage account’s ARM ID. |
+| Event Hubs | Check the namespace ID, hub name, partitions, retention, consumer groups and authorization rules. Moving a hub to a different namespace changes its identity. |
+| AKS | Check the node provisioning mode, system pool, autoscaling limits and OIDC issuer. The starters with operator-managed pools use `Manual`. Match the issuer setting to the deployed cluster before upgrading. Review any proposed pool rotation or cluster replacement. |
+
+In a disposable checkout, run `terraform init -backend=false` and `terraform validate` from the starter. Run `terraform test` where a starter includes a suite. Use the repository audit for the shared monitoring tests in other roots. For a deployed installation, initialize against its existing backend, run `terraform init -upgrade` with the intended provider constraints, review the lock-file changes, and inspect a saved plan before applying. The local mock suites exercise configuration and provider schemas. State upgrades, effective Azure permissions and workload traffic need the target environment.
+
+## Earlier integrated comparison on December 9, 2026
+
+At commit `c2c386e90ec8b4b3c9c63f207fa1b3d9048f80a7`, **55 of 283 roots passed candidate validation, 48 passed their mock suites, and 228 failed validation.** Six passed validation and failed during a mock plan. The template passed validation and has no suite. The 48 successful suites ran 122 cases. [Archived results for that revision](https://github.com/cterpening/AzureArchitecture/blob/8f9f455e9cb7f5f558f04853d74661b5d4bb41b3/catalog/terraform-provider-compatibility.json)
 
 The full sweep at `c803dc3b44632c60a7b1b8cc64f055bc3db82f32` validated 54 roots and passed 47 suites. The follow-up fingerprinted all 283 roots in both checkouts, including tracked sibling inputs. The checker and candidate versions matched. It retained the results for 281 roots with identical inputs and ran the two changed roots again. The Entra PIM resource-group policy passed both cases. The basic web application passed all three cases after its SQL diagnostic setting switched to `enabled_metric`.
 
@@ -42,11 +71,11 @@ The Terraform Registry served the releases below. Each native Windows AMD64 arch
 | Provider | Roots using or declaring it | Candidate | Windows AMD64 archive SHA-256 |
 | --- | ---: | --- | --- |
 | AzureRM | 283 | [5.16.0](https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.16.0) | `00ce79448baa899f9468bbf1dbf213457f58343337a81e94d5050740ba479aa1` |
-| AzAPI | 14 | [2.14.0](https://github.com/Azure/terraform-provider-azapi/releases/tag/v2.14.0) | `1934365aac45ce429b9fd388e420a668516a199218c55266385c50b0bccd346d` |
+| AzAPI | 15 | [2.14.0](https://github.com/Azure/terraform-provider-azapi/releases/tag/v2.14.0) | `1934365aac45ce429b9fd388e420a668516a199218c55266385c50b0bccd346d` |
 | AzureAD | 1 | [3.10.0](https://github.com/hashicorp/terraform-provider-azuread/releases/tag/v3.10.0) | `9087fe2842d4c9cbb10e58a679cf2ed1fe04528411cb460e6c44112205719a70` |
 | Random | 109 | [3.9.1](https://github.com/hashicorp/terraform-provider-random/releases/tag/v3.9.1) | `8c2b8c6a7ccdec16b73e2fb9f3700ea097f58c592571e4c5de60c93d2301732c` |
 
-## First migration blockers
+## Blockers identified in the initial comparison
 
 Counts are distinct roots emitting each diagnostic. A root can have several blockers, and fixing one can expose another.
 
@@ -81,13 +110,13 @@ Run these commands from the repository root with Git, Python 3.11+ and Terraform
 
 ```powershell
 python -m pip install "python-hcl2>=7,<8"
-python scripts/compare-provider-versions.py --output provider-candidate.json
+python scripts/compare-provider-versions.py --native-only --output provider-candidate.json
 ```
 
-Use `--root governance/resource-graph` to repeat one root, or `--plugin-dir <mirror>` for a filesystem mirror. To reproduce the supporting-provider comparison, provide a mirror containing the four candidate versions and baseline AzureRM 3.117.1 and 4.58.0, then run the command below. The checker selects roots that declare or use the requested providers.
+Use `--root governance/resource-graph` to repeat one root, or `--plugin-dir <mirror>` for a filesystem mirror. For a supporting-provider comparison, include the four candidate versions plus the starter versions of AzureRM (3.117.1, 4.58.0 and 4.81.0) in the mirror, then run the command below. The checker selects roots that declare or use the requested providers.
 
 ```powershell
-python scripts/compare-provider-versions.py --plugin-dir <mirror> --candidate azure/azapi=2.14.0 --candidate hashicorp/azuread=3.10.0 --output supporting-providers.json
+python scripts/compare-provider-versions.py --native-only --plugin-dir <mirror> --candidate azure/azapi=2.14.0 --candidate hashicorp/azuread=3.10.0 --output supporting-providers.json
 ```
 
 The checker reuses the tracked-root inventory and credential-free mock-suite rules from the baseline audit. It selects native providers once per distinct requirement set and places an exact Terraform provider override in a private copy of each root. The output keeps upgrade diagnostics separate from the baseline. [Terraform override semantics](https://developer.hashicorp.com/terraform/language/files/override) · [Baseline audit](terraform-audit.json)

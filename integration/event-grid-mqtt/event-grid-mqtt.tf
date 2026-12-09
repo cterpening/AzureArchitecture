@@ -113,9 +113,8 @@ resource "azurerm_eventhub_namespace" "ehn" {
 }
 
 resource "azurerm_eventhub" "telemetry" {
-  name                = "evh-telemetry"
-  namespace_name      = azurerm_eventhub_namespace.ehn.name
-  resource_group_name = azurerm_resource_group.rg.name
-  partition_count     = 4
-  message_retention   = 1
+  name              = "evh-telemetry"
+  namespace_id      = azurerm_eventhub_namespace.ehn.id
+  partition_count   = 4
+  message_retention = 1
 }

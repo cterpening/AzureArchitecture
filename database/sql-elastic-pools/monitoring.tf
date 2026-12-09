@@ -22,8 +22,7 @@ resource "azurerm_monitor_diagnostic_setting" "sql_server_diag" {
     category = "SQLSecurityAuditEvents"
   }
 
-  metric {
+  enabled_metric {
     category = "Basic"
-    enabled  = true
   }
 }

@@ -6,7 +6,7 @@ resource "azurerm_key_vault" "main" {
   sku_name                   = var.key_vault_sku
   purge_protection_enabled   = var.environment == "prod" ? true : false
   soft_delete_retention_days = 7
-  enable_rbac_authorization  = true
+  rbac_authorization_enabled = true
 
   network_acls {
     default_action = "Allow"

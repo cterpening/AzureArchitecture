@@ -23,8 +23,8 @@ resource "azurerm_cognitive_deployment" "models" {
     version = each.value.version
   }
 
-  scale {
-    type     = "Standard"
+  sku {
+    name     = "Standard"
     capacity = each.value.capacity
   }
 }
@@ -49,9 +49,8 @@ resource "azurerm_monitor_diagnostic_setting" "openai" {
     category = "RequestResponse"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 

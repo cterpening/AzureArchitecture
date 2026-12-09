@@ -37,8 +37,9 @@ resource "azurerm_container_registry" "main" {
   }
 
   georeplications {
-    location                = var.location_secondary
-    zone_redundancy_enabled = false
+    global_endpoint_routing_enabled = false
+    location                        = var.location_secondary
+    zone_redundancy_enabled         = false
   }
 }
 
@@ -49,6 +50,12 @@ resource "azurerm_kubernetes_cluster" "primary" {
   dns_prefix          = "${var.workload}-primary"
   kubernetes_version  = var.cluster_versions.blue
   tags                = local.tags
+
+  oidc_issuer_enabled = false
+
+  node_provisioning_profile {
+    mode = "Manual"
+  }
 
   default_node_pool {
     orchestrator_version = var.cluster_versions.blue
@@ -71,6 +78,12 @@ resource "azurerm_kubernetes_cluster" "secondary" {
   dns_prefix          = "${var.workload}-secondary"
   kubernetes_version  = var.cluster_versions.green
   tags                = local.tags
+
+  oidc_issuer_enabled = false
+
+  node_provisioning_profile {
+    mode = "Manual"
+  }
 
   default_node_pool {
     orchestrator_version = var.cluster_versions.green

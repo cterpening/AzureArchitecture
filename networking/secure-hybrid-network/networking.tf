@@ -202,7 +202,7 @@ resource "azurerm_route_table" "dmz" {
   name                          = "rt-dmz-${local.resource_suffix}"
   location                      = azurerm_resource_group.main.location
   resource_group_name           = azurerm_resource_group.main.name
-  disable_bgp_route_propagation = false
+  bgp_route_propagation_enabled = true
   tags                          = local.common_tags
 
   # Route internet traffic through Azure Firewall
@@ -227,7 +227,7 @@ resource "azurerm_route_table" "internal" {
   name                          = "rt-internal-${local.resource_suffix}"
   location                      = azurerm_resource_group.main.location
   resource_group_name           = azurerm_resource_group.main.name
-  disable_bgp_route_propagation = false
+  bgp_route_propagation_enabled = true
   tags                          = local.common_tags
 
   # Route internet traffic through Azure Firewall

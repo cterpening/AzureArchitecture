@@ -22,8 +22,7 @@ resource "azurerm_monitor_diagnostic_setting" "sb_diag" {
     category = "OperationalLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

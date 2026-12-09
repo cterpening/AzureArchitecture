@@ -40,7 +40,7 @@ resource "azurerm_servicebus_queue" "orders" {
   dead_lettering_on_message_expiration = true
   default_message_ttl                  = "P7D"
   max_size_in_megabytes                = 1024
-  enable_partitioning                  = false
+  partitioning_enabled                 = false
   lock_duration                        = "PT5M"
 }
 

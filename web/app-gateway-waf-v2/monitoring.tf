@@ -37,7 +37,7 @@ resource "azurerm_monitor_diagnostic_setting" "agw" {
     category = "ApplicationGatewayPerformanceLog"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
   }
 }

@@ -26,9 +26,8 @@ resource "azurerm_monitor_diagnostic_setting" "storage" {
     category = "StorageWrite"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -42,8 +41,7 @@ resource "azurerm_monitor_diagnostic_setting" "kv" {
     category = "AuditEvent"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

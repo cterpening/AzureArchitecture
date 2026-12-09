@@ -26,8 +26,7 @@ resource "azurerm_monitor_diagnostic_setting" "main" {
   target_resource_id         = azurerm_container_app_job.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

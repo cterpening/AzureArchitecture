@@ -25,9 +25,8 @@ resource "azurerm_monitor_diagnostic_setting" "main" {
     category_group = "allLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -43,8 +42,7 @@ resource "azurerm_monitor_diagnostic_setting" "hub" {
     category = "VMProtectionAlerts"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

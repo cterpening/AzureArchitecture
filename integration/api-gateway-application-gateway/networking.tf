@@ -151,8 +151,7 @@ resource "azurerm_private_dns_zone" "apim" {
 
 # Link DNS Zone to VNet
 resource "azurerm_private_dns_zone_virtual_network_link" "apim" {
-  name                  = "${local.resource_prefix}-dns-link"
-  resource_group_name   = azurerm_resource_group.main.name
-  private_dns_zone_name = azurerm_private_dns_zone.apim.name
-  virtual_network_id    = azurerm_virtual_network.main.id
+  name                = "${local.resource_prefix}-dns-link"
+  private_dns_zone_id = azurerm_private_dns_zone.apim.id
+  virtual_network_id  = azurerm_virtual_network.main.id
 }

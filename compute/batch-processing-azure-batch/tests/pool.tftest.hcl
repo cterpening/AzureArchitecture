@@ -7,6 +7,7 @@ mock_provider "azurerm" {
   }
 }
 mock_provider "random" {}
+mock_provider "azapi" {}
 
 run "default_linux_pool" {
   command = plan
@@ -57,5 +58,25 @@ run "windows_pool_without_monitoring" {
   assert {
     condition     = length(azurerm_log_analytics_workspace.main) == 0
     error_message = "Opting out of monitoring must omit the workspace."
+  }
+}
+
+run "registry_subnet_and_ip_rules" {
+  command = plan
+
+  variables {
+    enable_container_registry = true
+    enable_vnet_integration   = true
+    allowed_ip_ranges         = ["192.0.2.0/24"]
+  }
+
+  assert {
+    condition = (
+      azapi_update_resource.registry_network_rules[0].body.properties.networkRuleSet.defaultAction == "Deny" &&
+      length(azapi_update_resource.registry_network_rules[0].body.properties.networkRuleSet.virtualNetworkRules) == 1 &&
+      azapi_update_resource.registry_network_rules[0].body.properties.networkRuleSet.ipRules[0].value == "192.0.2.0/24" &&
+      contains([for endpoint in azurerm_subnet.batch[0].service_endpoint : endpoint.service], "Microsoft.ContainerRegistry")
+    )
+    error_message = "The restricted registry must keep the subnet allow rule, IP allowlist and Container Registry service endpoint."
   }
 }

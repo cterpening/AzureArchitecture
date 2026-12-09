@@ -12,7 +12,7 @@ run "workspace_receives_hub_metrics" {
     condition = (
       length(azurerm_monitor_diagnostic_setting.nhns_diag) == 0 &&
       length(azurerm_monitor_diagnostic_setting.hub_metrics) == 1 &&
-      one(azurerm_monitor_diagnostic_setting.hub_metrics[0].metric).category == "AllMetrics" &&
+      one(azurerm_monitor_diagnostic_setting.hub_metrics[0].enabled_metric).category == "AllMetrics" &&
       length(azurerm_monitor_diagnostic_setting.hub_metrics[0].enabled_log) == 0
     )
     error_message = "Default diagnostics must send only hub metrics to the workspace."
@@ -30,7 +30,7 @@ run "namespace_logs_use_explicit_storage" {
     condition = (
       azurerm_monitor_diagnostic_setting.nhns_diag[0].storage_account_id == var.namespace_log_storage_account_id &&
       azurerm_monitor_diagnostic_setting.nhns_diag[0].log_analytics_workspace_id == null &&
-      length(azurerm_monitor_diagnostic_setting.nhns_diag[0].metric) == 0 &&
+      length(azurerm_monitor_diagnostic_setting.nhns_diag[0].enabled_metric) == 0 &&
       one(azurerm_monitor_diagnostic_setting.nhns_diag[0].enabled_log).category == "OperationalLogs"
     )
     error_message = "Namespace operational logs require the supplied archive, without hub metrics."

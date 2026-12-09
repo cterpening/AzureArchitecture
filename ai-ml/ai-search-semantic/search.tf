@@ -32,18 +32,19 @@ resource "azurerm_search_service" "main" {
 # Storage Account for indexer data source (blob documents)
 ###############################################################################
 resource "azurerm_storage_account" "docs" {
-  name                     = local.storage_account_name
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  min_tls_version          = "TLS1_2"
-  tags                     = local.tags
+  name                            = local.storage_account_name
+  resource_group_name             = azurerm_resource_group.main.name
+  location                        = azurerm_resource_group.main.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  allow_nested_items_to_be_public = true
+  min_tls_version                 = "TLS1_2"
+  tags                            = local.tags
 }
 
 resource "azurerm_storage_container" "documents" {
   name                  = "documents"
-  storage_account_name  = azurerm_storage_account.docs.name
+  storage_account_id    = azurerm_storage_account.docs.id
   container_access_type = "private"
 }
 
@@ -69,8 +70,7 @@ resource "azurerm_monitor_diagnostic_setting" "search" {
     category = "OperationLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

@@ -346,3 +346,7 @@ Use a separate Terraform state for a new installation. To adopt existing resourc
 ## Bicep with Azure Verified Modules
 
 From the repository root, run `python scripts/avm-bicep-batches/check.py compute/batch-processing-azure-batch/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/batch/batch-account 0.12.1](https://github.com/Azure/bicep-registry-modules/tree/avm/res/batch/batch-account/0.12.1/avm/res/batch/batch-account). The Batch module retains service-managed encryption and StorageKeys for automatic storage when the original uses those defaults.
+
+## Terraform provider upgrade
+
+This starter pins AzureRM 5.16.0. Diagnostic settings retain `AllMetrics`, `Capacity`, and `Transaction` through `enabled_metric`. Key Vault explicitly uses access policies. Check the parent storage account ARM ID for each container in the plan. The Premium registry still starts with its configured access policy. AzAPI manages the complete ACL after creation, including the Batch subnet rule and IP allowlist. Inspect that patch in the plan before applying. [Container Registry network rules](https://learn.microsoft.com/azure/container-registry/container-registry-vnet) [Upgrade an existing installation](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)

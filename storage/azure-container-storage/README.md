@@ -32,9 +32,11 @@ terraform plan
 ## Notes
 
 - `Standard_L8s_v3` provides local NVMe disks required by Azure Container Storage
-- Azure Container Storage extension (`microsoft.azurecontainerstorage`) not available as a direct azurerm 3.x resource — ARM template used
+- The native Terraform configuration sets AKS node provisioning to `Manual` for its three-node system pool. It installs the `microsoft.azurecontainerstorage` extension through an ARM template deployment.
 - Supports storage pools: Ephemeral NVMe, Azure Disks, and Azure Elastic SAN
 - Creates Kubernetes `StorageClass` objects for PVC provisioning
+
+The native Terraform root defaults `oidc_issuer_enabled` to `false` to preserve its earlier configuration. When adopting a cluster with an enabled OIDC issuer, set `oidc_issuer_enabled = true` before planning. Disabling an enabled issuer forces cluster replacement. [AKS OIDC issuer behavior](https://learn.microsoft.com/azure/aks/use-oidc-issuer)
 
 ## Terraform with Azure Verified Modules
 

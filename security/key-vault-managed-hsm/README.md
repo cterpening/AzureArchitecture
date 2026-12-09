@@ -37,7 +37,7 @@ Enterprise secret and key management using Azure Key Vault with RBAC authorizati
 ## Prerequisites
 
 - Azure subscription
-- Terraform >= 1.0, AzureRM provider ~> 3.0
+- Terraform >= 1.3.0, AzureRM 5.16.0
 - For Managed HSM: quota approval required in target region
 
 ## Usage

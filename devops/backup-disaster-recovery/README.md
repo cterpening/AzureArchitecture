@@ -1,5 +1,7 @@
 # Azure Backup and Disaster Recovery
 
+The original Terraform starter uses AzureRM 4.81.0 so both Recovery Services vaults can keep `soft_delete_enabled = true`. AzureRM 5 removed that setting. The monitor diagnostic settings use `enabled_metric` on the tested 4.x release.
+
 ## Overview
 
 Deploys a complete **Azure Backup and Disaster Recovery** solution with dual Recovery Services Vaults across primary and secondary regions, an Azure VM Backup Policy (daily/weekly/monthly retention), and Azure Site Recovery infrastructure for VM replication failover.

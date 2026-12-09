@@ -54,9 +54,8 @@ resource "azurerm_monitor_diagnostic_setting" "firewall" {
     category = "AZFWThreatIntel"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -74,9 +73,8 @@ resource "azurerm_monitor_diagnostic_setting" "vnet" {
     category = "VMProtectionAlerts"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -94,9 +92,8 @@ resource "azurerm_monitor_diagnostic_setting" "bastion" {
     category = "BastionAuditLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -122,9 +119,8 @@ resource "azurerm_monitor_diagnostic_setting" "firewall_pip" {
     category = "DDoSMitigationReports"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 

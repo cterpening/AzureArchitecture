@@ -22,14 +22,6 @@ resource "azurerm_storage_account" "origin" {
   allow_nested_items_to_be_public = var.origin_kind == "static-web-app-media"
   tags                            = local.tags
 
-  dynamic "static_website" {
-    for_each = var.origin_kind == "blob-website" ? [1] : []
-    content {
-      index_document     = "index.html"
-      error_404_document = "404.html"
-    }
-  }
-
   dynamic "blob_properties" {
     for_each = var.origin_kind == "static-web-app-media" ? [1] : []
     content {
@@ -48,10 +40,17 @@ resource "azurerm_storage_account" "origin" {
   }
 }
 
+resource "azurerm_storage_account_static_website" "origin" {
+  count              = local.create_storage && var.origin_kind == "blob-website" ? 1 : 0
+  storage_account_id = azurerm_storage_account.origin[0].id
+  index_document     = "index.html"
+  error_404_document = "404.html"
+}
+
 resource "azurerm_storage_container" "media" {
   count                 = local.create_web_app ? 1 : 0
   name                  = "media"
-  storage_account_name  = azurerm_storage_account.origin[0].name
+  storage_account_id    = azurerm_storage_account.origin[0].id
   container_access_type = "blob"
 }
 

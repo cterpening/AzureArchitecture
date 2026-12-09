@@ -144,3 +144,14 @@ variable "enable_monitoring" {
   type        = bool
   default     = true
 }
+
+variable "istio_revisions" {
+  description = "AKS Istio control plane revisions supported in the cluster region. Supply one revision or two during a canary upgrade."
+  type        = list(string)
+  default     = []
+  nullable    = false
+  validation {
+    condition     = length(var.istio_revisions) <= 2 && length(distinct(var.istio_revisions)) == length(var.istio_revisions) && alltrue([for revision in var.istio_revisions : can(regex("^asm-[0-9]+-[0-9]+$", revision))])
+    error_message = "Supply up to two distinct AKS Istio revisions, such as asm-1-28."
+  }
+}

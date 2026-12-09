@@ -22,8 +22,7 @@ resource "azurerm_monitor_diagnostic_setting" "cs_diag" {
     category_group = "allLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

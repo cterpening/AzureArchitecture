@@ -22,9 +22,8 @@ resource "azurerm_monitor_diagnostic_setting" "pg_diag" {
     category = "PostgreSQLLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 

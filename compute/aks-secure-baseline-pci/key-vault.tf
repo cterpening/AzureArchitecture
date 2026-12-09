@@ -6,7 +6,7 @@ resource "azurerm_key_vault" "main" {
   sku_name                   = "premium"
   soft_delete_retention_days = 90
   purge_protection_enabled   = true
-  enable_rbac_authorization  = true
+  rbac_authorization_enabled = true
   tags                       = local.common_tags
 
   network_acls {

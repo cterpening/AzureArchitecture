@@ -35,8 +35,7 @@ resource "azurerm_monitor_diagnostic_setting" "cogsvcs" {
     category = "RequestResponse"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

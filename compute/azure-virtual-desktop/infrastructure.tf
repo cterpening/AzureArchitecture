@@ -74,7 +74,7 @@ resource "azurerm_key_vault" "main" {
   location                   = azurerm_resource_group.main.location
   tenant_id                  = data.azurerm_client_config.current.tenant_id
   sku_name                   = "standard"
-  enable_rbac_authorization  = true
+  rbac_authorization_enabled = true
   soft_delete_retention_days = 90
   purge_protection_enabled   = true
   tags                       = local.common_tags
@@ -110,9 +110,9 @@ resource "azurerm_storage_account" "main" {
 }
 
 resource "azurerm_storage_share" "profiles" {
-  name                 = "profiles"
-  storage_account_name = azurerm_storage_account.main.name
-  quota                = 100
+  name               = "profiles"
+  storage_account_id = azurerm_storage_account.main.id
+  quota              = 100
 }
 
 # ---------------------------------------------------------------------------

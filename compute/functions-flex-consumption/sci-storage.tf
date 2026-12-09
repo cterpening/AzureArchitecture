@@ -31,7 +31,7 @@ resource "azurerm_storage_container" "sci" {
 
 resource "azurerm_role_assignment" "sci" {
   for_each             = azurerm_storage_container.sci
-  scope                = each.value.resource_manager_id
+  scope                = each.value.id
   role_definition_name = "Storage Blob Data Contributor"
   principal_id         = azurerm_function_app_flex_consumption.main.identity[0].principal_id
   principal_type       = "ServicePrincipal"

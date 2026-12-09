@@ -4,6 +4,16 @@ mock_provider "azapi" {}
 run "existing_lifecycle_account_only" {
   command = plan
   assert {
+    condition     = azurerm_storage_account.main.allow_nested_items_to_be_public
+    error_message = "The provider upgrade must preserve the account's existing allowance for container access policies."
+  }
+
+  assert {
+    condition     = one(azurerm_monitor_diagnostic_setting.main[0].enabled_metric).category == "Transaction"
+    error_message = "Diagnostics must export the configured metric categories when monitoring is enabled."
+  }
+
+  assert {
     condition     = length(azapi_resource.mainframe) == 0 && length(azurerm_role_assignment.mainframe_transfer) == 0
     error_message = "Archive storage and assignments must require explicit selection."
   }

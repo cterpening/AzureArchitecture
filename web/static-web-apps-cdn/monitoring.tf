@@ -22,9 +22,8 @@ resource "azurerm_monitor_diagnostic_setting" "cdn_diag" {
     category = "AzureCdnAccessLog"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -42,9 +41,8 @@ resource "azurerm_monitor_diagnostic_setting" "storage_diag" {
     category = "StorageWrite"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 

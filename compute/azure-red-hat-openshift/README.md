@@ -68,6 +68,10 @@ From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
 
+## Terraform provider upgrade
+
+This starter pins AzureRM 5.16.0. Diagnostic settings keep the metric categories selected at plan time through `enabled_metric`. [Upgrade an existing installation](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
+
 ## AVM compatibility
 
 **Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.RedHatOpenShift/openShiftClusters.

@@ -21,9 +21,8 @@ resource "azurerm_monitor_diagnostic_setting" "aks" {
   enabled_log { category = "kube-scheduler" }
   enabled_log { category = "guard" }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 
@@ -37,8 +36,7 @@ resource "azurerm_monitor_diagnostic_setting" "firewall" {
   enabled_log { category = "AzureFirewallNetworkRule" }
   enabled_log { category = "AzureFirewallDnsProxy" }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

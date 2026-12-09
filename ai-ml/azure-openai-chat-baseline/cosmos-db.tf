@@ -63,7 +63,7 @@ resource "azurerm_cosmosdb_sql_container" "sessions" {
   resource_group_name = azurerm_resource_group.main.name
   account_name        = azurerm_cosmosdb_account.main.name
   database_name       = azurerm_cosmosdb_sql_database.main.name
-  partition_key_path  = "/userId"
+  partition_key_paths = ["/userId"]
 
   indexing_policy {
     indexing_mode = "consistent"
@@ -87,7 +87,7 @@ resource "azurerm_cosmosdb_sql_container" "messages" {
   resource_group_name = azurerm_resource_group.main.name
   account_name        = azurerm_cosmosdb_account.main.name
   database_name       = azurerm_cosmosdb_sql_database.main.name
-  partition_key_path  = "/sessionId"
+  partition_key_paths = ["/sessionId"]
 
   indexing_policy {
     indexing_mode = "consistent"
@@ -138,10 +138,9 @@ resource "azurerm_private_dns_zone" "cosmos" {
 
 # Link Private DNS Zone to VNet
 resource "azurerm_private_dns_zone_virtual_network_link" "cosmos" {
-  count                 = var.enable_private_endpoints ? 1 : 0
-  name                  = "${local.cosmos_name}-dns-link"
-  resource_group_name   = azurerm_resource_group.main.name
-  private_dns_zone_name = azurerm_private_dns_zone.cosmos[0].name
-  virtual_network_id    = azurerm_virtual_network.main[0].id
-  tags                  = local.common_tags
+  count               = var.enable_private_endpoints ? 1 : 0
+  name                = "${local.cosmos_name}-dns-link"
+  private_dns_zone_id = azurerm_private_dns_zone.cosmos[0].id
+  virtual_network_id  = azurerm_virtual_network.main[0].id
+  tags                = local.common_tags
 }

@@ -34,9 +34,8 @@ resource "azurerm_monitor_diagnostic_setting" "aml_diag" {
     category = "AmlRunStatusChangedEvent"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 moved {

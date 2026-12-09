@@ -33,9 +33,8 @@ resource "azurerm_monitor_diagnostic_setting" "appconfig_diag" {
     category = "HttpRequest"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }
 # Keep the existing workload identity when upgrading a counted configuration.

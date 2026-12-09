@@ -34,3 +34,7 @@ Use a separate Terraform state for a new installation. To adopt existing resourc
 ## Bicep with Azure Verified Modules
 
 From the repository root, run `python scripts/avm-bicep-batches/check.py compute/azure-vmss-autoscale/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/compute/virtual-machine-scale-set 0.12.0](https://github.com/Azure/bicep-registry-modules/tree/avm/res/compute/virtual-machine-scale-set/0.12.0/avm/res/compute/virtual-machine-scale-set). The VMSS module uses Uniform orchestration and preserves the original health-extension and repair settings. Its scale-set defaults explicitly use regular priority, the standard scale-in rule and one platform fault domain. The snapshot resolves only the synthetic administrator username from the already built module.
+
+## Terraform provider upgrade
+
+This starter pins AzureRM 5.16.0. Diagnostic settings retain `AllMetrics` through `enabled_metric`. [Upgrade an existing installation](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)

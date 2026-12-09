@@ -1,14 +1,15 @@
 
 resource "azurerm_storage_account" "adls" {
-  name                     = local.adls_name
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  account_kind             = "StorageV2"
-  is_hns_enabled           = true
-  min_tls_version          = "TLS1_2"
-  tags                     = local.tags
+  name                            = local.adls_name
+  resource_group_name             = azurerm_resource_group.main.name
+  location                        = azurerm_resource_group.main.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  allow_nested_items_to_be_public = true
+  account_kind                    = "StorageV2"
+  is_hns_enabled                  = true
+  min_tls_version                 = "TLS1_2"
+  tags                            = local.tags
 }
 
 resource "azurerm_storage_data_lake_gen2_filesystem" "capture" {
@@ -30,11 +31,10 @@ resource "azurerm_eventhub_namespace" "main" {
 }
 
 resource "azurerm_eventhub" "main" {
-  name                = local.eventhub_name
-  namespace_name      = azurerm_eventhub_namespace.main.name
-  resource_group_name = azurerm_resource_group.main.name
-  partition_count     = 4
-  message_retention   = 7
+  name              = local.eventhub_name
+  namespace_id      = azurerm_eventhub_namespace.main.id
+  partition_count   = 4
+  message_retention = 7
 
   capture_description {
     enabled             = true
@@ -64,8 +64,7 @@ resource "azurerm_monitor_diagnostic_setting" "eh" {
     category = "OperationalLogs"
   }
 
-  metric {
+  enabled_metric {
     category = "AllMetrics"
-    enabled  = true
   }
 }

@@ -45,13 +45,14 @@ resource "azurerm_servicebus_subscription" "orders_fulfillment" {
 }
 
 resource "azurerm_storage_account" "logic_apps" {
-  name                     = "stlogic${var.project_name}${local.resource_suffix}"
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  min_tls_version          = "TLS1_2"
-  tags                     = local.common_tags
+  name                            = "stlogic${var.project_name}${local.resource_suffix}"
+  resource_group_name             = azurerm_resource_group.main.name
+  location                        = azurerm_resource_group.main.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  allow_nested_items_to_be_public = true
+  min_tls_version                 = "TLS1_2"
+  tags                            = local.common_tags
 }
 
 resource "azurerm_service_plan" "logic_apps" {
@@ -64,6 +65,7 @@ resource "azurerm_service_plan" "logic_apps" {
 }
 
 resource "azurerm_logic_app_standard" "main" {
+  client_certificate_mode    = "Optional"
   name                       = "logic-${var.project_name}-${var.environment}-${local.resource_suffix}"
   resource_group_name        = azurerm_resource_group.main.name
   location                   = azurerm_resource_group.main.location

@@ -43,7 +43,7 @@ For an existing gateway, use the Azure guided migration first and validate tunne
 
 - Azure subscription with network gateway quotas
 - ExpressRoute circuit provisioned by a connectivity provider
-- Terraform >= 1.0, AzureRM provider ~> 3.0
+- Terraform >= 1.3.0, AzureRM provider 5.16.0
 - **Note**: gateway provisioning takes 25–45 minutes
 
 ## Usage

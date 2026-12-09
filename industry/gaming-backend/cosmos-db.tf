@@ -60,7 +60,7 @@ resource "azurerm_cosmosdb_sql_container" "players" {
   resource_group_name = azurerm_resource_group.main.name
   account_name        = azurerm_cosmosdb_account.main.name
   database_name       = azurerm_cosmosdb_sql_database.game.name
-  partition_key_path  = "/playerId"
+  partition_key_paths = ["/playerId"]
 
   indexing_policy {
     indexing_mode = "consistent"
@@ -82,7 +82,7 @@ resource "azurerm_cosmosdb_sql_container" "game_sessions" {
   resource_group_name = azurerm_resource_group.main.name
   account_name        = azurerm_cosmosdb_account.main.name
   database_name       = azurerm_cosmosdb_sql_database.game.name
-  partition_key_path  = "/sessionId"
+  partition_key_paths = ["/sessionId"]
   default_ttl         = 86400 # sessions expire after 24 hours
 
   indexing_policy {
@@ -99,7 +99,7 @@ resource "azurerm_cosmosdb_sql_container" "leaderboard" {
   resource_group_name = azurerm_resource_group.main.name
   account_name        = azurerm_cosmosdb_account.main.name
   database_name       = azurerm_cosmosdb_sql_database.game.name
-  partition_key_path  = "/gameMode"
+  partition_key_paths = ["/gameMode"]
 
   indexing_policy {
     indexing_mode = "consistent"
@@ -126,7 +126,7 @@ resource "azurerm_cosmosdb_sql_container" "inventory" {
   resource_group_name = azurerm_resource_group.main.name
   account_name        = azurerm_cosmosdb_account.main.name
   database_name       = azurerm_cosmosdb_sql_database.game.name
-  partition_key_path  = "/playerId"
+  partition_key_paths = ["/playerId"]
 
   indexing_policy {
     indexing_mode = "consistent"

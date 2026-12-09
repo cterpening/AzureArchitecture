@@ -61,8 +61,8 @@ resource "azurerm_cognitive_deployment" "embeddings" {
     version = "1"
   }
 
-  scale {
-    type     = "Standard"
+  sku {
+    name     = "Standard"
     capacity = 30
   }
 }
@@ -77,20 +77,21 @@ resource "azurerm_cognitive_deployment" "gpt4" {
     version = "2024-11-20"
   }
 
-  scale {
-    type     = "Standard"
+  sku {
+    name     = "Standard"
     capacity = 30
   }
 }
 
 resource "azurerm_storage_account" "corpus" {
-  name                     = local.corpus_name
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  min_tls_version          = "TLS1_2"
-  tags                     = local.common_tags
+  name                            = local.corpus_name
+  resource_group_name             = azurerm_resource_group.main.name
+  location                        = azurerm_resource_group.main.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  allow_nested_items_to_be_public = true
+  min_tls_version                 = "TLS1_2"
+  tags                            = local.common_tags
 
   identity {
     type = "SystemAssigned"
@@ -99,7 +100,7 @@ resource "azurerm_storage_account" "corpus" {
 
 resource "azurerm_storage_container" "documents" {
   name                  = "documents"
-  storage_account_name  = azurerm_storage_account.corpus.name
+  storage_account_id    = azurerm_storage_account.corpus.id
   container_access_type = "private"
 }
 
@@ -110,14 +111,14 @@ resource "azurerm_role_assignment" "search_storage" {
 }
 
 resource "azurerm_key_vault" "main" {
-  name                      = local.vault_name
-  resource_group_name       = azurerm_resource_group.main.name
-  location                  = azurerm_resource_group.main.location
-  tenant_id                 = data.azurerm_client_config.current.tenant_id
-  sku_name                  = "standard"
-  purge_protection_enabled  = true
-  enable_rbac_authorization = true
-  tags                      = local.common_tags
+  name                       = local.vault_name
+  resource_group_name        = azurerm_resource_group.main.name
+  location                   = azurerm_resource_group.main.location
+  tenant_id                  = data.azurerm_client_config.current.tenant_id
+  sku_name                   = "standard"
+  purge_protection_enabled   = true
+  rbac_authorization_enabled = true
+  tags                       = local.common_tags
 }
 
 resource "azurerm_role_assignment" "deployer_kv" {
