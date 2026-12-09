@@ -1,0 +1,8 @@
+project_name         = "aigwlab"
+environment          = "dev"
+location             = "eastus2"
+openai_location      = "eastus"
+apim_publisher_name  = "Gateway operators"
+apim_publisher_email = "gateway-operators@example.org"
+enable_monitoring    = true
+# capture_message_content = true  # Optional approved audit; persists prompts and completions.

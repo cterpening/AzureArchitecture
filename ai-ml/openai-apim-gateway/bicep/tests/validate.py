@@ -1,0 +1,135 @@
+"""Offline API Management policy, compiled ARM and deployment snapshot checks."""
+import argparse
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import xml.etree.ElementTree as ET
+
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def cli(binary, *args):
+    proc = subprocess.run([binary, *map(str, args)], capture_output=True, text=True)
+    if proc.returncode or "warning " in proc.stderr.lower():
+        raise RuntimeError(proc.stderr or proc.stdout)
+
+
+def policy_contract(xml, limit):
+    root = ET.fromstring(xml)
+    assert [s.tag for s in root] == ["inbound", "backend", "outbound", "on-error"]
+    inbound = root.find("inbound")
+    assert [p.tag for p in inbound] == ["base", "rate-limit-by-key", "llm-token-limit", "set-header", "set-query-parameter", "set-header"]
+    rate = inbound.find("rate-limit-by-key").attrib
+    assert (rate["calls"], rate["renewal-period"], rate["counter-key"]) == ("60", "60", "@(context.Subscription.Id)")
+    assert rate["increment-condition"] == "@(context.Response.StatusCode >= 200 && context.Response.StatusCode < 300)"
+    tokens = inbound.find("llm-token-limit").attrib
+    assert tokens["tokens-per-minute"] == str(limit) and tokens["counter-key"] == rate["counter-key"]
+    assert tokens["remaining-tokens-header-name"] == "x-remaining-tokens"
+    header, = [p for p in inbound.findall("set-header") if p.get("name") == "api-key"]
+    assert header.get("exists-action") == "override" and header.findtext("value") == "{{openai-api-key}}"
+    assert inbound.find("set-header[@name='Ocp-Apim-Subscription-Key']").get("exists-action") == "delete"
+    assert inbound.find("set-query-parameter[@name='subscription-key']").get("exists-action") == "delete"
+
+
+def evaluate(binary, directory, name, params):
+    data = directory / f"{name}.json"
+    data.write_text(json.dumps(params), encoding="utf-8")
+    source = directory / f"{name}.bicepparam"
+    source.write_text("using './main.bicep'\n" + "".join(
+        f"param {key} = loadJsonContent('./{data.name}').{key}\n" for key in params
+    ), encoding="utf-8")
+    cli(binary, "snapshot", source, "--mode", "overwrite", "--resource-group", "rg-tests", "--location", "eastus",
+        "--subscription-id", "00000000-0000-0000-0000-000000000001", "--tenant-id", "00000000-0000-0000-0000-000000000002")
+    snap = json.loads((directory / f"{name}.snapshot.json").read_text())
+    assert not snap["diagnostics"], snap["diagnostics"]
+    return snap["predictedResources"]
+
+
+def check(resources, enabled, content, limit):
+    def of_type(type_name):
+        return [r for r in resources if r["type"] == type_name]
+
+    apim = "Microsoft.ApiManagement/service"
+    api, = of_type(apim + "/apis")
+    assert api["properties"]["path"] == "openai" and api["properties"]["subscriptionRequired"]
+    assert "Microsoft.CognitiveServices/accounts" in api["properties"]["serviceUrl"] and "'/openai'" in api["properties"]["serviceUrl"]
+    operation, = of_type(apim + "/apis/operations")
+    op = operation["properties"]
+    assert operation["name"].endswith("/chatcompletions_create")
+    assert (op["method"], op["urlTemplate"]) == ("POST", "/deployments/{deployment-id}/chat/completions")
+    assert op["templateParameters"] == [{"name": "deployment-id", "type": "string", "required": True}]
+    assert op["request"]["queryParameters"] == [{"name": "api-version", "type": "string", "required": True}]
+    named, = [r for r in of_type(apim + "/namedValues") if r["properties"]["displayName"] == "openai-api-key"]
+    assert named["properties"]["secret"] and "secrets/openai-api-key" in named["properties"]["keyVault"]["secretIdentifier"]
+    role, = of_type("Microsoft.Authorization/roleAssignments")
+    assert role["properties"]["roleDefinitionId"].endswith("/4633458b-17de-408a-b874-0445c86b69e6")
+    stored, = of_type("Microsoft.KeyVault/vaults/secrets")
+    assert stored["name"].endswith("/openai-api-key")
+    policy, = of_type(apim + "/apis/policies")
+    xml = policy["properties"]["value"]
+    policy_contract(xml, limit)
+    assert xml == (ROOT / "gateway-policy.xml").read_text().replace("__TOKEN_LIMIT__", str(limit))
+    counts = {apim + "/apis/diagnostics": 1, apim + "/loggers": 1, "Microsoft.Insights/diagnosticSettings": 2,
+              "Microsoft.Insights/components": 1, "Microsoft.OperationalInsights/workspaces": 1,
+              "Microsoft.OperationalInsights/workspaces/savedSearches": 2}
+    assert all(len(of_type(k)) == (v if enabled else 0) for k, v in counts.items())
+    if not enabled:
+        return
+    ds, = [r for r in of_type("Microsoft.Insights/diagnosticSettings") if "/Microsoft.ApiManagement/service/" in r["id"]]
+    assert ds["properties"]["logAnalyticsDestinationType"] == "Dedicated"
+    assert {l["category"] for l in ds["properties"]["logs"] if l["enabled"]} == {"GatewayLlmLogs", "GatewayLogs"}
+    diag, = of_type(apim + "/apis/diagnostics")
+    logger, = of_type(apim + "/loggers")
+    config = diag["properties"]
+    assert config["loggerId"] == logger["id"] and logger["properties"]["loggerType"] == "azureMonitor"
+    assert config["sampling"]["percentage"] == 100 and not config["logClientIp"]
+    captured = {"messages": "all", "maxSizeInBytes": 4096}
+    expected = {"logs": "enabled", **({"requests": captured, "responses": captured} if content else {})}
+    assert config["largeLanguageModel"] == expected
+    for stage in ("frontend", "backend"):
+        assert config[stage]["request"]["dataMasking"]["queryParams"] == [{"value": "subscription-key", "mode": "Hide"}]
+        for flow in ("request", "response"):
+            assert config[stage][flow]["body"]["bytes"] == 0 and config[stage][flow]["headers"] == []
+    for saved in of_type("Microsoft.OperationalInsights/workspaces/savedSearches"):
+        name = saved["name"].split("/openai-")[1]
+        assert saved["properties"]["query"] == (ROOT / "queries" / f"{name}.kql").read_text()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--bicep", default="bicep")
+    binary = parser.parse_args().bicep
+    with tempfile.TemporaryDirectory() as temp:
+        temp = Path(temp)
+        directory = temp / "bicep"
+        directory.mkdir()
+        for name in ["gateway-policy.xml", "http-log-settings.json"]:
+            shutil.copyfile(ROOT / name, temp / name)
+        shutil.copytree(ROOT / "queries", temp / "queries")
+        shutil.copyfile(ROOT / "bicep/main.bicep", directory / "main.bicep")
+        arm = directory / "main.json"
+        cli(binary, "build", directory / "main.bicep", "--outfile", arm)
+        decl = json.loads(arm.read_text())["resources"]
+        named, = [r for r in decl if r["type"].endswith("/namedValues") and r["properties"]["displayName"] == "openai-api-key"]
+        assert any("roleAssignments" in dep for dep in named["dependsOn"]) and any("/vaults/secrets" in dep for dep in named["dependsOn"])
+        api_policy, = [r for r in decl if r["type"].endswith("/apis/policies")]
+        assert any("/namedValues" in dep and "openai-api-key" in dep for dep in api_policy["dependsOn"])
+        sample = {k:v["value"] for k, v in json.loads((ROOT / "bicep/parameters.example.json").read_text())["parameters"].items()}
+        check(evaluate(binary, directory, "sample", sample), True, False, 10000)
+        check(evaluate(binary, directory, "content", {**sample, "captureMessageContent": True, "tokenLimitPerMinute": 2500}), True, True, 2500)
+        check(evaluate(binary, directory, "disabled", {**sample, "enableMonitoring": False, "captureMessageContent": True}), False, False, 10000)
+        xml = (ROOT / "gateway-policy.xml").read_text().replace("__TOKEN_LIMIT__", "10000")
+        try:
+            policy_contract(xml.replace("&amp;&amp;", "&&"), 10000)
+        except ET.ParseError:
+            pass
+        else:
+            raise AssertionError("Invalid XML escaped the policy check")
+    print("Bicep compiled; three ARM snapshots, shared policy assertions and malformed XML negative control passed.")
+
+
+if __name__ == "__main__":
+    main()

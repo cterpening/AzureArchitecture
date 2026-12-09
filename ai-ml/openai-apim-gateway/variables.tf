@@ -78,8 +78,18 @@ variable "token_limit_per_minute" {
   type        = number
   default     = 10000
   description = "Per-subscription token throttling limit per minute"
+  validation {
+    condition     = var.token_limit_per_minute >= 1 && floor(var.token_limit_per_minute) == var.token_limit_per_minute
+    error_message = "Use a positive whole number of tokens per minute."
+  }
 }
 variable "tags" {
   type    = map(string)
   default = {}
+}
+
+variable "capture_message_content" {
+  type        = bool
+  default     = false
+  description = "Opt in to logging up to 4096 bytes each of prompts and completions per message when monitoring is enabled."
 }

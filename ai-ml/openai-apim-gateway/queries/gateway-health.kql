@@ -1,0 +1,6 @@
+ApiManagementGatewayLogs
+| where TimeGenerated >= ago(24h) and ApiId =~ "azure-openai" and OperationId =~ "chatcompletions_create"
+| summarize Calls=count(), Throttled=countif(ResponseCode == 429), Backend429=countif(BackendResponseCode == 429),
+            ServerErrors=countif(ResponseCode >= 500), P95LatencyMs=percentile(TotalTime, 95)
+            by _ResourceId, ApimSubscriptionId, bin(TimeGenerated, 15m)
+| order by TimeGenerated desc, Throttled desc

@@ -16,6 +16,11 @@ param openAiLocation string = 'eastus'
 @description('Resource suffix for uniqueness')
 param resourceSuffix string = uniqueString(resourceGroup().id)
 
+param enableMonitoring bool = true
+
+@description('Opt in to logging up to 4096 bytes each of prompts and completions when monitoring is enabled.')
+param captureMessageContent bool = false
+
 @description('Log retention in days')
 param logRetentionDays int = 30
 
@@ -35,6 +40,7 @@ param apimPublisherEmail string = 'platform@example.com'
 param openAiCapacityTpm int = 30
 
 @description('Per-subscription token limit per minute')
+@minValue(1)
 param tokenLimitPerMinute int = 10000
 
 @description('Owner tag value')
@@ -54,7 +60,7 @@ var commonTags = {
 
 var logAnalyticsName = 'log-${projectName}-${environment}-${resourceSuffix}'
 var appInsightsName = 'appi-${projectName}-${environment}-${resourceSuffix}'
-var keyVaultName = 'kv-${projectName}-${resourceSuffix}'
+var keyVaultName = take('kv-${projectName}-${resourceSuffix}', 24)
 var openAiName = 'oai-${projectName}-${environment}-${resourceSuffix}'
 var apimName = 'apim-${projectName}-${environment}-${resourceSuffix}'
 
@@ -62,7 +68,7 @@ var apimName = 'apim-${projectName}-${environment}-${resourceSuffix}'
 // Log Analytics + App Insights
 // ---------------------------------------------------------------------------
 
-resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
+resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = if (enableMonitoring) {
   name: logAnalyticsName
   location: location
   tags: commonTags
@@ -74,14 +80,14 @@ resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
   }
 }
 
-resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
+resource appInsights 'Microsoft.Insights/components@2020-02-02' = if (enableMonitoring) {
   name: appInsightsName
   location: location
   kind: 'web'
   tags: commonTags
   properties: {
     Application_Type: 'web'
-    WorkspaceResourceId: logAnalytics.id
+    WorkspaceResourceId: logAnalytics!.id
   }
 }
 
@@ -184,51 +190,74 @@ resource openAiApi 'Microsoft.ApiManagement/service/apis@2022-08-01' = {
     displayName: 'Azure OpenAI API'
     path: 'openai'
     protocols: ['https']
-    serviceUrl: '${openAiAccount.properties.endpoint}openai'
+    subscriptionRequired: true
+    serviceUrl: uri(openAiAccount.properties.endpoint, '/openai')
     apiType: 'http'
   }
+}
+
+// A versionless Key Vault named value picks up new Azure OpenAI key versions.
+resource apimKvRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(keyVault.id, apim.id, 'Key Vault Secrets User')
+  scope: keyVault
+  properties: {
+    principalId: apim.identity.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '4633458b-17de-408a-b874-0445c86b69e6')
+  }
+}
+resource backendSecret 'Microsoft.KeyVault/vaults/secrets@2023-02-01' = {
+  parent: keyVault
+  name: 'openai-api-key'
+  properties: { value: openAiAccount.listKeys().key1 }
+}
+resource namedValueKey 'Microsoft.ApiManagement/service/namedValues@2024-05-01' = {
+  parent: apim
+  name: 'openai-api-key'
+  properties: {
+    displayName: 'openai-api-key'
+    secret: true
+    keyVault: { secretIdentifier: uri(keyVault.properties.vaultUri, 'secrets/${backendSecret.name}') }
+  }
+  dependsOn: [apimKvRole]
 }
 
 resource apiPolicy 'Microsoft.ApiManagement/service/apis/policies@2022-08-01' = {
   name: 'policy'
   parent: openAiApi
   properties: {
-    format: 'xml'
-    value: '''
-<policies>
-  <inbound>
-    <base />
-    <set-header name="api-key" exists-action="override">
-      <value>{{openai-api-key}}</value>
-    </set-header>
-    <rate-limit-by-key calls="60" renewal-period="60"
-      counter-key="@(context.Subscription.Id)"
-      increment-condition="@(context.Response.StatusCode >= 200 &amp;&amp; context.Response.StatusCode &lt; 300)" />
-  </inbound>
-  <backend>
-    <base />
-  </backend>
-  <outbound>
-    <base />
-  </outbound>
-  <on-error>
-    <base />
-  </on-error>
-</policies>
-'''
+    format: 'rawxml'
+    value: replace(loadTextContent('../gateway-policy.xml'), '__TOKEN_LIMIT__', string(tokenLimitPerMinute))
   }
+  dependsOn: [namedValueKey]
 }
-
+resource chat 'Microsoft.ApiManagement/service/apis/operations@2024-05-01' = {
+  name: 'chatcompletions_create'
+  parent: openAiApi
+  properties: {
+    displayName: 'Create chat completion'
+    method: 'POST'
+    urlTemplate: '/deployments/{deployment-id}/chat/completions'
+    templateParameters: [{ name: 'deployment-id', type: 'string', required: true }]
+    request: { queryParameters: [{ name: 'api-version', type: 'string', required: true }] }
+  }
+  dependsOn: [apiPolicy]
+}
 // ---------------------------------------------------------------------------
 // Diagnostic settings
 // ---------------------------------------------------------------------------
 
-resource apimDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
+resource apimDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = if (enableMonitoring) {
   name: 'diag-apim-${resourceSuffix}'
   scope: apim
   properties: {
-    workspaceId: logAnalytics.id
+    workspaceId: logAnalytics!.id
+    logAnalyticsDestinationType: 'Dedicated'
     logs: [
+      {
+        category: 'GatewayLlmLogs'
+        enabled: true
+      }
       {
         category: 'GatewayLogs'
         enabled: true
@@ -243,11 +272,11 @@ resource apimDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
   }
 }
 
-resource openAiDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
+resource openAiDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = if (enableMonitoring) {
   name: 'diag-oai-${resourceSuffix}'
   scope: openAiAccount
   properties: {
-    workspaceId: logAnalytics.id
+    workspaceId: logAnalytics!.id
     logs: [
       {
         category: 'Audit'
@@ -264,10 +293,42 @@ resource openAiDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' =
 }
 
 // ---------------------------------------------------------------------------
+var httpLogSettings = loadJsonContent('../http-log-settings.json')
+var messageCapture = { messages: 'all', maxSizeInBytes: 4096 }
+resource monitorLogger 'Microsoft.ApiManagement/service/loggers@2024-05-01' = if (enableMonitoring) {
+  parent: apim
+  name: 'azuremonitor'
+  properties: { loggerType: 'azureMonitor', isBuffered: false }
+}
+resource llmDiagnostic 'Microsoft.ApiManagement/service/apis/diagnostics@2025-03-01-preview' = if (enableMonitoring) {
+  parent: openAiApi
+  name: 'azuremonitor'
+  properties: {
+    loggerId: monitorLogger!.id
+    alwaysLog: 'allErrors'
+    verbosity: 'information'
+    logClientIp: false
+    sampling: { samplingType: 'fixed', percentage: 100 }
+    frontend: httpLogSettings
+    backend: httpLogSettings
+    largeLanguageModel: union({ logs: 'enabled' }, captureMessageContent ? { requests: messageCapture, responses: messageCapture } : {})
+  }
+}
+var queries = [
+  { name: 'usage', label: 'Token usage by APIM subscription and model', query: loadTextContent('../queries/usage.kql') }
+  { name: 'gateway-health', label: 'Gateway throttling and latency', query: loadTextContent('../queries/gateway-health.kql') }
+]
+resource savedQueries 'Microsoft.OperationalInsights/workspaces/savedSearches@2020-08-01' = [for q in queries: if (enableMonitoring) {
+  parent: logAnalytics
+  name: 'openai-${q.name}'
+  properties: { category: 'OpenAI gateway', displayName: q.label, query: q.query, version: 1 }
+}]
+
+// ---------------------------------------------------------------------------
 // Outputs
 // ---------------------------------------------------------------------------
 
 output apimGatewayUrl string = apim.properties.gatewayUrl
 output openAiEndpoint string = openAiAccount.properties.endpoint
 output keyVaultUri string = keyVault.properties.vaultUri
-output logAnalyticsWorkspaceId string = logAnalytics.id
+output logAnalyticsWorkspaceId string = enableMonitoring ? logAnalytics!.id : ''

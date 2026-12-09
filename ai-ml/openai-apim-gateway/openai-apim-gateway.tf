@@ -17,7 +17,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_key_vault" "main" {
-  name                      = "kv-${var.project_name}-${local.resource_suffix}"
+  name                      = substr("kv-${var.project_name}-${local.resource_suffix}", 0, 24)
   resource_group_name       = azurerm_resource_group.main.name
   location                  = azurerm_resource_group.main.location
   tenant_id                 = data.azurerm_client_config.current.tenant_id
@@ -97,8 +97,9 @@ resource "azurerm_api_management_named_value" "openai_key" {
   display_name        = "openai-api-key"
   secret              = true
 
+  depends_on = [azurerm_role_assignment.apim_kv]
   value_from_key_vault {
-    secret_id = azurerm_key_vault_secret.openai_key.id
+    secret_id = azurerm_key_vault_secret.openai_key.versionless_id
   }
 }
 
@@ -117,14 +118,15 @@ resource "azurerm_role_assignment" "apim_kv" {
 }
 
 resource "azurerm_api_management_api" "openai" {
-  name                = "azure-openai"
-  resource_group_name = azurerm_resource_group.main.name
-  api_management_name = azurerm_api_management.main.name
-  revision            = "1"
-  display_name        = "Azure OpenAI API"
-  path                = "openai"
-  protocols           = ["https"]
-  service_url         = "${azurerm_cognitive_account.openai.endpoint}openai"
+  name                  = "azure-openai"
+  resource_group_name   = azurerm_resource_group.main.name
+  api_management_name   = azurerm_api_management.main.name
+  revision              = "1"
+  subscription_required = true
+  display_name          = "Azure OpenAI API"
+  path                  = "openai"
+  protocols             = ["https"]
+  service_url           = "${trimsuffix(azurerm_cognitive_account.openai.endpoint, "/")}/openai"
 }
 
 resource "azurerm_api_management_api_policy" "token_limit" {
@@ -132,34 +134,30 @@ resource "azurerm_api_management_api_policy" "token_limit" {
   api_management_name = azurerm_api_management.main.name
   resource_group_name = azurerm_resource_group.main.name
 
-  xml_content = <<-XML
-    <policies>
-      <inbound>
-        <base />
-        <set-header name="api-key" exists-action="override">
-          <value>{{openai-api-key}}</value>
-        </set-header>
-        <rate-limit-by-key calls="60" renewal-period="60"
-          counter-key="@(context.Subscription.Id)"
-          increment-condition="@(context.Response.StatusCode >= 200 && context.Response.StatusCode < 300)" />
-        <azure-openai-token-limit
-          counter-key="@(context.Subscription.Id)"
-          tokens-per-minute="${var.token_limit_per_minute}"
-          estimate-prompt-tokens="true"
-          remaining-tokens-variable-name="remainingTokens" />
-      </inbound>
-      <backend>
-        <base />
-      </backend>
-      <outbound>
-        <base />
-        <set-header name="x-remaining-tokens" exists-action="override">
-          <value>@(context.Variables.GetValueOrDefault&lt;int&gt;("remainingTokens").ToString())</value>
-        </set-header>
-      </outbound>
-      <on-error>
-        <base />
-      </on-error>
-    </policies>
-  XML
+  xml_content = replace(file("${path.module}/gateway-policy.xml"), "__TOKEN_LIMIT__", tostring(var.token_limit_per_minute))
+  depends_on  = [azurerm_api_management_named_value.openai_key]
+}
+
+resource "azurerm_api_management_api_operation" "chat" {
+  operation_id        = "chatcompletions_create"
+  api_name            = azurerm_api_management_api.openai.name
+  api_management_name = azurerm_api_management.main.name
+  resource_group_name = azurerm_resource_group.main.name
+  display_name        = "Create chat completion"
+  method              = "POST"
+  url_template        = "/deployments/{deployment-id}/chat/completions"
+
+  template_parameter {
+    name     = "deployment-id"
+    type     = "string"
+    required = true
+  }
+  request {
+    query_parameter {
+      name     = "api-version"
+      type     = "string"
+      required = true
+    }
+  }
+  depends_on = [azurerm_api_management_api_policy.token_limit]
 }

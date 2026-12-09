@@ -5,6 +5,8 @@
 **Source:** https://learn.microsoft.com/en-us/azure/api-management/api-management-howto-integrate-openai
 **Origin:** azure-architecture-center
 
+**December 2026 implementation update.** The scoring below is historical. Both implementations now require an APIM subscription on the chat route, default to optional metadata-only monitoring, and provide saved searches by subscription and model. The backend still uses a Key Vault named value. [Current behavior and adoption](../README.md)
+
 ---
 
 ## Overall Compliance

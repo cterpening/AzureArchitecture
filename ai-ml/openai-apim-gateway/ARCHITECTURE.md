@@ -1,68 +1,30 @@
-# Architecture — Azure OpenAI with APIM Token Throttling
+# Gateway request and telemetry paths
 
-## Design Goals
+A client authenticates to the `azure-openai` API using its own APIM subscription key. The gateway matches the explicit chat operation, applies per-subscription request and token limits, and forwards the deployment path, API version and request body to Azure OpenAI. APIM replaces the backend `api-key` with the versionless Key Vault named value. The model account’s network access remains public in these templates. Direct calls with model credentials bypass the gateway's attribution and limits. [Shared gateway policy](gateway-policy.xml)
 
-| Goal | Mechanism |
-|---|---|
-| Secure API key management | Key Vault named value + APIM managed identity |
-| Token throttling | `azure-openai-token-limit` policy (10K TPM/subscription) |
-| Call rate limiting | `rate-limit-by-key` policy (60 calls/min/subscription) |
-| Remaining token visibility | `x-remaining-tokens` response header |
-| Full audit trail | APIM GatewayLogs + OpenAI Audit logs → Log Analytics |
+The two limits measure different things. The request counter increments for successful responses. The token policy estimates prompt tokens for admission, uses backend usage when available and can return 429. Regional quota and backend throttling still apply. APIM rate limiting is distributed and is unsuitable as an exact accounting mechanism. [Token policy semantics](https://learn.microsoft.com/en-us/azure/api-management/llm-token-limit-policy)
 
-## Gateway Architecture
+## Collection and attribution
 
-```
-Client Applications
-        │
-        │ HTTPS (subscription key optional)
-        ▼
-┌────────────────────────────────────────────────────┐
-│  Azure API Management                              │
-│  apim-<project>-<env>                              │
-│                                                    │
-│  Inbound policies:                                 │
-│  1. set-header api-key (from Key Vault)            │
-│  2. rate-limit-by-key: 60 calls/min/subscription   │
-│  3. azure-openai-token-limit: 10K TPM/subscription │
-│                                                    │
-│  Outbound:                                         │
-│  4. x-remaining-tokens header injected             │
-└──────────────────────────┬─────────────────────────┘
-                           │ HTTPS (injected API key)
-                           ▼
-              ┌─────────────────────────┐
-              │  Azure OpenAI S0        │
-              │  oai-<project>-<env>    │
-              │  GPT-4 deployment       │
-              │  30K TPM capacity       │
-              └─────────────────────────┘
-                           │
-              ┌────────────▼────────────┐
-              │  Key Vault              │
-              │  openai-api-key secret  │
-              │  APIM MI → Secrets User │
-              └─────────────────────────┘
+The APIM diagnostic export delivers resource-specific gateway request logs and language-model usage records to one Log Analytics workspace. The API-level Azure Monitor logger samples 100 percent of requests. General HTTP body capture is zero on the frontend and the backend. No general HTTP headers are selected. The query-string subscription key is masked and full client IP logging is disabled for this API diagnostic. The default LLM diagnostic activates token metadata and omits prompt/completion capture settings. In an existing tenant, inspect inherited policies and independently managed loggers for any additional collection.
+
+The usage query takes one token-bearing record per gateway, correlation ID and backend request ID, then joins the APIM subscription from the gateway request record. This avoids counting message fragments as independent metered calls. The query exposes missing or zero token usage separately. Shared client keys, failed or interrupted streams, missing log rows and traffic that bypasses the proxy limit attribution. The health query uses gateway records so requests rejected before reaching the model are included. [Gateway request schema](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/apimanagementgatewaylogs) · [Language-model log schema](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/apimanagementgatewayllmlog)
+
+When explicitly enabled, the LLM diagnostic permits message capture up to 4,096 bytes in each direction. General HTTP bodies stay disabled. Treat the resulting workspace as sensitive. The existing Application Insights component is workspace-based; these saved queries read Azure Monitor’s APIM tables. The OpenAI account separately exports Audit and AllMetrics. No price book, prompt-processing pipeline, immutable archive, per-user authentication or public-network isolation is included.
+
+## Adopting existing monitoring
+
+Use the existing provider identity, subscription and workspace when reviewing these IDs. In the examples, set `APIM_ID` and `WORKSPACE_ID` to full Azure resource IDs. Inspect a plan after import. Only import a resource that actually exists and whose ownership you intend to transfer.
+
+```sh
+terraform import -var-file=terraform.tfvars 'azapi_resource.monitor_logger[0]' \
+  "$APIM_ID/loggers/azuremonitor?api-version=2024-05-01"
+terraform import -var-file=terraform.tfvars 'azapi_resource.llm_diagnostic[0]' \
+  "$APIM_ID/apis/azure-openai/diagnostics/azuremonitor?api-version=2025-03-01-preview"
+terraform import -var-file=terraform.tfvars azurerm_api_management_api_operation.chat \
+  "$APIM_ID/apis/azure-openai/operations/chatcompletions_create"
+terraform import -var-file=terraform.tfvars 'azurerm_log_analytics_saved_search.gateway["usage"]' \
+  "$WORKSPACE_ID/savedSearches/openai-usage"
 ```
 
-## Policy Execution Order
-
-| Step | Policy | Effect |
-|---|---|---|
-| 1 | `set-header api-key` | Injects OpenAI API key from KV |
-| 2 | `rate-limit-by-key` | Blocks if > 60 calls/min per subscription |
-| 3 | `azure-openai-token-limit` | Blocks if > 10K tokens/min (prompt estimation) |
-| 4 | `set-header x-remaining-tokens` | Adds remaining TPM budget to response |
-
-## Scaling to Production
-
-| Concern | Recommendation |
-|---|---|
-| APIM SKU | Upgrade Developer → Standard for 99.9% SLA |
-| Multi-endpoint load balancing | Use APIM backend pool with retry policies |
-| PTU + PAYG hybrid | Add circuit breaker policy on 429 responses |
-| Private access | Add VNet integration + private endpoint |
-
-## CAF Tag Compliance
-
-All resources carry the 6 mandatory CAF tags.
+The second saved search uses the map key `gateway-health` and Azure name `openai-gateway-health`. The existing Terraform API, API policy, APIM diagnostic setting and Key Vault secret retain their previous state addresses. Bicep's new secret and named value use `openai-api-key`; deploying them overwrites any same-named values with the selected model account's key. Resolve competing owners before deployment. Where an existing APIM-level Azure Monitor logger serves other APIs, review those consumers before changing or deleting that logger. [AzAPI 1.x import format](https://registry.terraform.io/providers/azure/azapi/1.15.0/docs/resources/azapi_resource#import)

@@ -28,6 +28,8 @@ resource "azurerm_monitor_diagnostic_setting" "apim_diag" {
   target_resource_id         = azurerm_api_management.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
+  log_analytics_destination_type = "Dedicated"
+  enabled_log { category = "GatewayLlmLogs" }
   enabled_log {
     category = "GatewayLogs"
   }

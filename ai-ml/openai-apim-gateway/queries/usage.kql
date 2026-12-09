@@ -1,0 +1,17 @@
+// Each backend request can generate several rows (for example, message chunks).
+let since = ago(24h);
+let clients = ApiManagementGatewayLogs
+| where TimeGenerated >= since and ApiId =~ "azure-openai" and OperationId =~ "chatcompletions_create"
+| summarize arg_max(TimeGenerated, ApimSubscriptionId) by _ResourceId, CorrelationId
+| project _ResourceId, CorrelationId, ApimSubscriptionId;
+ApiManagementGatewayLlmLog
+| where TimeGenerated >= since and isnotempty(DeploymentName)
+| summarize arg_max(TotalTokens, *) by _ResourceId, CorrelationId, RequestId
+| join kind=inner clients on _ResourceId, CorrelationId
+| extend Client = iff(isempty(ApimSubscriptionId), "(unattributed)", ApimSubscriptionId),
+         Model = iff(isempty(ModelName), DeploymentName, ModelName)
+| summarize BackendCalls=count(), MeteredCalls=countif(TotalTokens > 0),
+            MissingOrZeroUsage=countif(isnull(TotalTokens) or TotalTokens == 0),
+            InputTokens=sum(PromptTokens), OutputTokens=sum(CompletionTokens), Tokens=sum(TotalTokens)
+            by _ResourceId, Client, DeploymentName, Model, bin(TimeGenerated, 1h)
+| order by TimeGenerated desc, Tokens desc

@@ -1,0 +1,17 @@
+<policies>
+  <inbound>
+    <base />
+    <rate-limit-by-key calls="60" renewal-period="60" counter-key="@(context.Subscription.Id)"
+      increment-condition="@(context.Response.StatusCode &gt;= 200 &amp;&amp; context.Response.StatusCode &lt; 300)" />
+    <llm-token-limit counter-key="@(context.Subscription.Id)" tokens-per-minute="__TOKEN_LIMIT__"
+      estimate-prompt-tokens="true" remaining-tokens-header-name="x-remaining-tokens" />
+    <set-header name="Ocp-Apim-Subscription-Key" exists-action="delete" />
+    <set-query-parameter name="subscription-key" exists-action="delete" />
+    <set-header name="api-key" exists-action="override">
+      <value>{{openai-api-key}}</value>
+    </set-header>
+  </inbound>
+  <backend><base /></backend>
+  <outbound><base /></outbound>
+  <on-error><base /></on-error>
+</policies>

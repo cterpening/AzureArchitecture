@@ -1,0 +1,13 @@
+{
+  "request": {
+    "body": {"bytes": 0},
+    "headers": [],
+    "dataMasking": {
+      "queryParams": [{"value": "subscription-key", "mode": "Hide"}]
+    }
+  },
+  "response": {
+    "body": {"bytes": 0},
+    "headers": []
+  }
+}
