@@ -64,11 +64,16 @@ foreach ($entry in $withUrl) {
     $status = "UNKNOWN"
     $code   = 0
     try {
-        $resp = Invoke-WebRequest -Uri $entry.source -Method Head -UseBasicParsing `
-                    -TimeoutSec 10 -SkipHttpErrorCheck -ErrorAction Stop
-        if ($resp.StatusCode -in 403, 405, 501) {
-            $resp = Invoke-WebRequest -Uri $entry.source -Method Get -UseBasicParsing `
+        $resp = $null
+        try {
+            $resp = Invoke-WebRequest -Uri $entry.source -Method Head -UseBasicParsing `
                         -TimeoutSec 10 -SkipHttpErrorCheck -ErrorAction Stop
+        } catch [System.OperationCanceledException] {
+            # A slow redirect chain can time out on HEAD even though the article is available.
+        }
+        if ($null -eq $resp -or $resp.StatusCode -in 403, 405, 501) {
+            $resp = Invoke-WebRequest -Uri $entry.source -Method Get -UseBasicParsing `
+                        -TimeoutSec 35 -SkipHttpErrorCheck -ErrorAction Stop
         }
         $code   = $resp.StatusCode
         $status = if ($code -eq 200) { "OK" } else { "HTTP $code" }
